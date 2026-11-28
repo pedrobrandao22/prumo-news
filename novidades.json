@@ -1,14 +1,14 @@
 {
- "gerado": "2026-11-28T10:09-03:00",
+ "gerado": "2026-11-28T10:20-03:00",
  "desde": "2026-11-28T08:17-03:00",
  "feed_atualizado_em": "2026-11-28T08:27:00-03:00",
  "resumo": {
-  "manchetes": 206,
+  "manchetes": 224,
   "assuntos_novos_relevantes": 5,
-  "assuntos_novos": 172,
+  "assuntos_novos": 184,
   "pautas_com_novidade": 2,
   "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 7,
+  "pautas_com_relatos": 6,
   "acionar_itens": 5,
   "ja_avaliados": 0
  },
@@ -159,6 +159,52 @@
   },
   {
    "tipo": "novo",
+   "titulo": "Falha elétrica suspende operação da linha 17-Ouro do Metrô de SP",
+   "secao": "brasil",
+   "n_fontes": 6,
+   "motivo": "assunto novo: 5 veículos em 90 min (brasil)",
+   "chave": [
+    "eletrica",
+    "energia",
+    "falha",
+    "falta",
+    "fornecimento",
+    "linha",
+    "metro",
+    "operacao",
+    "ouro",
+    "paralisa",
+    "paralisada",
+    "suspende",
+    "totalmente"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Falha elétrica suspende operação da linha 17-Ouro do Metrô de SP",
+     "url": "https://www.poder360.com.br/poder-infra/falha-eletrica-suspende-operacao-da-linha-17-ouro-do-metro-de-sp/",
+     "hora": "28/11 10h14",
+     "lide": "A linha liga o Aeroporto de Congonhas, na Zona Sul de São Paulo, à estação Morumbi, na integração com a Linha 9-Esmeralda. Leia no Poder360."
+    },
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Falta de energia paralisa Linha 17-Ouro do metrô em SP",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/11/falta-de-energia-paralisa-linha-17-ouro-do-metro-em-sp.shtml",
+     "hora": "28/11 09h47",
+     "lide": "Equipes atuam para restabelecer a circulação dos trens"
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Linha 17-Ouro do Metrô de SP é totalmente paralisada após falha elétrica",
+     "url": "https://www.infomoney.com.br/brasil/linha-17-ouro-do-metro-de-sp-e-totalmente-paralisada-apos-falha-eletrica/",
+     "hora": "28/11 09h13",
+     "lide": "Queda de energia em subestação interrompeu a circulação do monotrilho neste sábado, 28; ônibus gratuitos atendem passageiros em todo o trajeto"
+    }
+   ]
+  },
+  {
+   "tipo": "novo",
    "titulo": "Argentina fracassa ao tentar barrar exploração britânica de petróleo nas Malvinas",
    "secao": "mundo",
    "n_fontes": 5,
@@ -213,41 +259,42 @@
      "lide": "Tribunal especializado em questões marítimas rejeitou pedido de Javier Milei para suspender projeto de exploração de petróleo nas ilhas, cuja soberania é disputada por Argentina e Reino Unido."
     }
    ]
-  },
+  }
+ ],
+ "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
+ "novos": [
   {
-   "tipo": "novo",
-   "titulo": "Falta de energia paralisa Linha 17-Ouro do metrô em SP",
-   "secao": null,
-   "n_fontes": 5,
-   "motivo": "assunto novo: 5 veículos em 90 min (sem seção)",
-   "chave": [
-    "eletrica",
-    "energia",
-    "falha",
-    "falta",
-    "fornecimento",
-    "linha",
-    "metro",
-    "ouro",
-    "paralisa",
-    "paralisada",
-    "totalmente"
+   "assunto": "Falha elétrica suspende operação da linha 17-Ouro do Metrô de SP",
+   "secao": "brasil",
+   "n_fontes": 6,
+   "fontes": [
+    "ex",
+    "folha",
+    "im",
+    "met",
+    "oglobo",
+    "p360"
    ],
-   "acao": "nova",
+   "ja_e_breve": false,
+   "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Falha elétrica suspende operação da linha 17-Ouro do Metrô de SP",
+     "url": "https://www.poder360.com.br/poder-infra/falha-eletrica-suspende-operacao-da-linha-17-ouro-do-metro-de-sp/",
+     "hora": "28/11 10h14"
+    },
     {
      "veiculo": "Folha Cotidiano",
      "titulo": "Falta de energia paralisa Linha 17-Ouro do metrô em SP",
      "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/11/falta-de-energia-paralisa-linha-17-ouro-do-metro-em-sp.shtml",
-     "hora": "28/11 09h47",
-     "lide": "Equipes atuam para restabelecer a circulação dos trens"
+     "hora": "28/11 09h47"
     },
     {
      "veiculo": "InfoMoney",
      "titulo": "Linha 17-Ouro do Metrô de SP é totalmente paralisada após falha elétrica",
      "url": "https://www.infomoney.com.br/brasil/linha-17-ouro-do-metro-de-sp-e-totalmente-paralisada-apos-falha-eletrica/",
-     "hora": "28/11 09h13",
-     "lide": "Queda de energia em subestação interrompeu a circulação do monotrilho neste sábado, 28; ônibus gratuitos atendem passageiros em todo o trajeto"
+     "hora": "28/11 09h13"
     },
     {
      "veiculo": "Metrópoles",
@@ -255,11 +302,10 @@
      "url": "https://www.metropoles.com/sao-paulo/linha-17-ouro-do-metro-de-sp-e-totalmente-paralisada-por-falta-de-energia",
      "hora": "28/11 09h01"
     }
-   ]
-  }
- ],
- "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
- "novos": [
+   ],
+   "n_fontes_90min": 5,
+   "ultima_iso": "2026-11-28T10:14-03:00"
+  },
   {
    "assunto": "Argentina fracassa ao tentar barrar exploração britânica de petróleo nas Malvinas",
    "secao": "mundo",
@@ -349,48 +395,6 @@
    ],
    "n_fontes_90min": 5,
    "ultima_iso": "2026-11-28T09:36-03:00"
-  },
-  {
-   "assunto": "Falta de energia paralisa Linha 17-Ouro do metrô em SP",
-   "secao": null,
-   "n_fontes": 5,
-   "fontes": [
-    "ex",
-    "folha",
-    "im",
-    "met",
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "Folha Cotidiano",
-     "titulo": "Falta de energia paralisa Linha 17-Ouro do metrô em SP",
-     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/11/falta-de-energia-paralisa-linha-17-ouro-do-metro-em-sp.shtml",
-     "hora": "28/11 09h47"
-    },
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Linha 17-Ouro do Metrô de SP é totalmente paralisada após falha elétrica",
-     "url": "https://www.infomoney.com.br/brasil/linha-17-ouro-do-metro-de-sp-e-totalmente-paralisada-apos-falha-eletrica/",
-     "hora": "28/11 09h13"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Linha 17-Ouro do Metrô de SP é totalmente paralisada por falta de energia",
-     "url": "https://www.metropoles.com/sao-paulo/linha-17-ouro-do-metro-de-sp-e-totalmente-paralisada-por-falta-de-energia",
-     "hora": "28/11 09h01"
-    },
-    {
-     "veiculo": "Exame",
-     "titulo": "Linha 17-Ouro do Metrô de SP é paralisada por falta de energia",
-     "url": "https://exame.com/brasil/linha-17-ouro-do-metro-de-sp-e-paralisada-por-falta-de-energia/",
-     "hora": "28/11 08h57"
-    }
-   ],
-   "n_fontes_90min": 5,
-   "ultima_iso": "2026-11-28T09:47-03:00"
   },
   {
    "assunto": "Fundação criada por FHC desmente relato de Lula sobre saúde do ex-presidente",
@@ -556,6 +560,33 @@
    "ultima_iso": "2026-11-28T09:44-03:00"
   },
   {
+   "assunto": "Dois aviões da American Airlines colidem em solo nos EUA; FAA abre investigação",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "im",
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Dois aviões da American Airlines colidem em solo nos EUA; FAA abre investigação",
+     "url": "https://www.infomoney.com.br/mundo/dois-avioes-da-american-airlines-colidem-em-solo-nos-eua-faa-abre-investigacao/",
+     "hora": "28/11 10h11"
+    },
+    {
+     "veiculo": "Poder360",
+     "titulo": "Aviões da American Airlines batem nos EUA antes da decolagem",
+     "url": "https://www.poder360.com.br/poder-internacional/avioes-da-american-airlines-batem-nos-eua-antes-da-decolagem/",
+     "hora": "28/11 09h29"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-11-28T10:11-03:00"
+  },
+  {
    "assunto": "Mubadala lança oferta para ampliar participação na Kepler Weber até 45%",
    "secao": null,
    "n_fontes": 2,
@@ -673,6 +704,33 @@
    "lixo": true
   },
   {
+   "assunto": "Taiwan: Eleição local e referendo sobre energia nuclear avançam sob tensão com China",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "estadao",
+    "im"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Taiwan: Eleição local e referendo sobre energia nuclear avançam sob tensão com China",
+     "url": "https://www.infomoney.com.br/mundo/taiwan-eleicao-local-e-referendo-sobre-energia-nuclear-avancam-sob-tensao-com-china/",
+     "hora": "28/11 10h20"
+    },
+    {
+     "veiculo": "Estadão Internacional",
+     "titulo": "Taiwan: Eleições locais e referendo sobre energia nuclear avançam sob tensão com a China",
+     "url": "https://www.estadao.com.br/internacional/taiwan-eleicoes-locais-e-referendo-sobre-energia-nuclear-avancam-sob-tensao-com-a-china/",
+     "hora": "28/11 09h13"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-11-28T10:20-03:00"
+  },
+  {
    "assunto": "Tuta é condenado a 18 anos de prisão",
    "secao": null,
    "n_fontes": 2,
@@ -738,26 +796,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-28T08:40-03:00"
-  },
-  {
-   "assunto": "A 1.440 metros de altitude, a cidade mineira erguida em pedra deu nome ao quartzito com origem protegida no Brasil e tem centro tombado desde 1996",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "A 1.440 metros de altitude, a cidade mineira erguida em pedra deu nome ao quartzito com origem protegida no Brasil e tem centro tombado desde 1996",
-     "url": "https://oantagonista.com.br/ladooa/turismo/a-1-440-metros-de-altitude-a-cidade-mineira-erguida-em-pedra-deu-nome-ao-quartzito-com-origem-protegida-no-brasil-e-tem-centro-tombado-desde-1996/",
-     "hora": "28/11 08h51"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T08:51-03:00"
   },
   {
    "assunto": "A ação dos fidalgos (por André Gustavo Stumpf)",
@@ -998,26 +1036,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-28T09:20-03:00"
-  },
-  {
-   "assunto": "Ataque da Ucrânia a navio russo na Líbia não foi coordenado com parceiros, diz Zelensky",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Ataque da Ucrânia a navio russo na Líbia não foi coordenado com parceiros, diz Zelensky",
-     "url": "https://valor.globo.com/mundo/noticia/2026/11/28/ataque-da-ucrnia-a-navio-russo-na-lbia-no-foi-coordenado-com-parceiros-diz-zelensky.ghtml",
-     "hora": "28/11 08h59"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T08:59-03:00"
   }
  ],
  "em_pautas": {
@@ -1048,32 +1066,17 @@
      "titulo": "Quantas vezes o Palmeiras enfrentou argentinos em finais da Libertadores? Veja o retrospecto",
      "url": "https://exame.com/esporte/quantas-vezes-o-palmeiras-enfrentou-argentinos-em-finais-da-libertadores-veja-o-retrospecto/",
      "hora": "28/11 09h41"
+    },
+    {
+     "veiculo": "Exame",
+     "titulo": "Final da Libertadores com Palmeiras projeta impacto de R$ 390 milhões no Uruguai",
+     "url": "https://exame.com/esporte/final-da-libertadores-com-palmeiras-projeta-impacto-de-r-390-milhoes-no-uruguai/",
+     "hora": "28/11 10h07"
     }
    ]
   }
  },
  "novos_relatos": {
-  "caso-master": {
-   "n": 1,
-   "n_fontes": 1,
-   "fontes": [
-    "cnn"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "28/11 04h00",
-   "ultima_iso": "2026-11-28T04:00-03:00",
-   "pauta_atualizada_em": "2026-11-27T21:48-03:00",
-   "horas_sem_atualizar": 12.4,
-   "principal": true,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Caso Master mantém disputa no STF sobre quem vai comandar investigações",
-     "url": "https://www.cnnbrasil.com.br/politica/caso-master-mantem-disputa-no-stf-sobre-quem-vai-comandar-investigacoes/",
-     "hora": "28/11 04h00"
-    }
-   ]
-  },
   "ucrania-trump-rutte-ampliar-guerra": {
    "n": 1,
    "n_fontes": 1,
@@ -1084,7 +1087,7 @@
    "ultima": "28/11 06h00",
    "ultima_iso": "2026-11-28T06:00-03:00",
    "pauta_atualizada_em": "2026-11-27T10:48-03:00",
-   "horas_sem_atualizar": 23.4,
+   "horas_sem_atualizar": 23.5,
    "principal": false,
    "manchetes": [
     {
@@ -1105,12 +1108,18 @@
     "ge"
    ],
    "n_fontes_90min": 2,
-   "ultima": "28/11 09h51",
-   "ultima_iso": "2026-11-28T09:51-03:00",
+   "ultima": "28/11 10h07",
+   "ultima_iso": "2026-11-28T10:07-03:00",
    "pauta_atualizada_em": "2026-11-25T06:52-03:00",
-   "horas_sem_atualizar": 75.3,
+   "horas_sem_atualizar": 75.5,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Final da Libertadores com Palmeiras projeta impacto de R$ 390 milhões no Uruguai",
+     "url": "https://exame.com/esporte/final-da-libertadores-com-palmeiras-projeta-impacto-de-r-390-milhoes-no-uruguai/",
+     "hora": "28/11 10h07"
+    },
     {
      "veiculo": "Exame",
      "titulo": "Relembre as sete finais do Palmeiras na história da Libertadores",
@@ -1140,12 +1149,6 @@
      "titulo": "Pede música: amigos viajam 2 mil km de Kombi para ver o Palmeiras final da Libertadores pela 3ª vez",
      "url": "https://ge.globo.com/sp/tem-esporte/futebol/libertadores/noticia/2026/11/28/pede-musica-amigos-viajam-2-mil-km-de-kombi-para-ver-o-palmeiras-final-da-libertadores-pela-3a-vez.ghtml",
      "hora": "28/11 06h30"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Libertadores tem prorrogação? Veja a regra para Palmeiras x Estudiantes",
-     "url": "https://www.cnnbrasil.com.br/esportes/futebol/futebol-internacional/libertadores-da-america/libertadores-tem-prorrogacao-veja-a-regra-para-palmeiras-x-estudiantes/",
-     "hora": "28/11 05h00"
     }
    ]
   },
@@ -1160,7 +1163,7 @@
    "ultima": "28/11 09h01",
    "ultima_iso": "2026-11-28T09:01-03:00",
    "pauta_atualizada_em": "2026-11-27T18:48-03:00",
-   "horas_sem_atualizar": 15.4,
+   "horas_sem_atualizar": 15.5,
    "principal": false,
    "manchetes": [
     {
@@ -1187,7 +1190,7 @@
    "ultima": "28/11 05h30",
    "ultima_iso": "2026-11-28T05:30-03:00",
    "pauta_atualizada_em": "2026-11-26T21:48-03:00",
-   "horas_sem_atualizar": 36.4,
+   "horas_sem_atualizar": 36.5,
    "principal": false,
    "manchetes": [
     {
@@ -1208,7 +1211,7 @@
    "ultima": "28/11 05h30",
    "ultima_iso": "2026-11-28T05:30-03:00",
    "pauta_atualizada_em": "2026-11-27T06:50-03:00",
-   "horas_sem_atualizar": 27.3,
+   "horas_sem_atualizar": 27.5,
    "principal": false,
    "manchetes": [
     {
@@ -1229,7 +1232,7 @@
    "ultima": "28/11 05h30",
    "ultima_iso": "2026-11-28T05:30-03:00",
    "pauta_atualizada_em": "2026-11-27T05:00-03:00",
-   "horas_sem_atualizar": 29.2,
+   "horas_sem_atualizar": 29.3,
    "principal": false,
    "manchetes": [
     {
@@ -1513,25 +1516,63 @@
      "hora": "28/11 08h43"
     }
    ]
+  },
+  {
+   "assunto": "Dois aviões da American Airlines colidem em solo nos EUA; FAA abre investigação",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Dois aviões da American Airlines colidem em solo nos EUA; FAA abre investigação",
+     "url": "https://www.infomoney.com.br/mundo/dois-avioes-da-american-airlines-colidem-em-solo-nos-eua-faa-abre-investigacao/",
+     "hora": "28/11 10h11"
+    },
+    {
+     "veiculo": "Poder360",
+     "titulo": "Aviões da American Airlines batem nos EUA antes da decolagem",
+     "url": "https://www.poder360.com.br/poder-internacional/avioes-da-american-airlines-batem-nos-eua-antes-da-decolagem/",
+     "hora": "28/11 09h29"
+    }
+   ]
+  },
+  {
+   "assunto": "Taiwan: Eleição local e referendo sobre energia nuclear avançam sob tensão com China",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Taiwan: Eleição local e referendo sobre energia nuclear avançam sob tensão com China",
+     "url": "https://www.infomoney.com.br/mundo/taiwan-eleicao-local-e-referendo-sobre-energia-nuclear-avancam-sob-tensao-com-china/",
+     "hora": "28/11 10h20"
+    },
+    {
+     "veiculo": "Estadão Internacional",
+     "titulo": "Taiwan: Eleições locais e referendo sobre energia nuclear avançam sob tensão com a China",
+     "url": "https://www.estadao.com.br/internacional/taiwan-eleicoes-locais-e-referendo-sobre-energia-nuclear-avancam-sob-tensao-com-a-china/",
+     "hora": "28/11 09h13"
+    }
+   ]
   }
  ],
  "ultima_rodada": "2026-11-28T08:48-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 6 h",
-  "CNN Brasil": "ok: 60 itens, 34 nas últimas 6 h",
-  "Agência Brasil": "ok: 10 itens, 6 nas últimas 6 h",
+  "CNN Brasil": "ok: 60 itens, 29 nas últimas 6 h",
+  "Agência Brasil": "ok: 10 itens, 7 nas últimas 6 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 6 h",
   "g1": "ok: 100 itens, 100 nas últimas 6 h",
   "g1 Política": "ok: 100 itens, 2 nas últimas 6 h",
-  "g1 Economia": "ok: 100 itens, 6 nas últimas 6 h",
-  "g1 Mundo": "ok: 100 itens, 9 nas últimas 6 h",
+  "g1 Economia": "ok: 100 itens, 4 nas últimas 6 h",
+  "g1 Mundo": "ok: 100 itens, 7 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 1 nas últimas 6 h",
-  "ge": "ok: 100 itens, 70 nas últimas 6 h",
-  "Folha Poder": "ok: 100 itens, 3 nas últimas 6 h",
-  "Folha Mercado": "ok: 100 itens, 5 nas últimas 6 h",
-  "Folha Cotidiano": "ok: 100 itens, 6 nas últimas 6 h",
-  "Folha Mundo": "ok: 100 itens, 4 nas últimas 6 h",
-  "Folha Educação": "ok: 100 itens, 1 nas últimas 6 h",
+  "ge": "ok: 100 itens, 47 nas últimas 6 h",
+  "Folha Poder": "ok: 100 itens, 2 nas últimas 6 h",
+  "Folha Mercado": "ok: 100 itens, 2 nas últimas 6 h",
+  "Folha Cotidiano": "ok: 100 itens, 5 nas últimas 6 h",
+  "Folha Mundo": "ok: 100 itens, 3 nas últimas 6 h",
+  "Folha Educação": "ok: 100 itens, 0 nas últimas 6 h",
   "Folha Esporte": "ok: 100 itens, 0 nas últimas 6 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 6 h",
   "BBC News Brasil": "ok: 31 itens, 2 nas últimas 6 h",
@@ -1541,7 +1582,7 @@
   "Estadão Economia": "ok: 20 itens, 2 nas últimas 6 h",
   "Estadão Brasil": "ok: 20 itens, 1 nas últimas 6 h",
   "Estadão Internacional": "ok: 20 itens, 3 nas últimas 6 h",
-  "O Globo": "ok: 100 itens, 65 nas últimas 6 h",
+  "O Globo": "ok: 100 itens, 54 nas últimas 6 h",
   "Valor Econômico": "ok: 100 itens, 22 nas últimas 6 h",
   "Exame": "ok: 25 itens, 25 nas últimas 6 h",
   "Veja": "ok: 20 itens, 20 nas últimas 6 h",
@@ -1552,7 +1593,7 @@
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 6 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
-  "CartaCapital": "ok: 20 itens, 16 nas últimas 6 h",
+  "CartaCapital": "ok: 20 itens, 15 nas últimas 6 h",
   "Brasil de Fato": "ok: 99 itens, 4 nas últimas 6 h",
   "ICL Notícias": "ok: 10 itens, 9 nas últimas 6 h"
  }
