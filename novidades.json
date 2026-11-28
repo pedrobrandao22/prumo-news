@@ -1,22 +1,116 @@
 {
- "gerado": "2026-11-28T19:00-03:00",
+ "gerado": "2026-11-28T19:10-03:00",
  "desde": "2026-11-28T18:40-03:00",
  "feed_atualizado_em": "2026-11-28T18:50:00-03:00",
  "resumo": {
-  "manchetes": 20,
-  "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 14,
+  "manchetes": 52,
+  "assuntos_novos_relevantes": 1,
+  "assuntos_novos": 32,
   "pautas_com_novidade": 2,
-  "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 9,
-  "acionar_itens": 0,
+  "pautas_com_novidade_3_fontes": 1,
+  "pautas_com_relatos": 10,
+  "acionar_itens": 1,
   "ja_avaliados": 0
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (14 assuntos fora do feed, 9 pautas com relatos)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 5 veículos em 90 min (brasil)",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Caso Master: ex-sócio de Vorcaro, Augusto Lima é preso pela PF",
+   "secao": "brasil",
+   "n_fontes": 5,
+   "motivo": "assunto novo: 5 veículos em 90 min (brasil)",
+   "chave": [
+    "augusto",
+    "banco",
+    "brasilia",
+    "caso",
+    "ceo",
+    "compliance",
+    "daniel",
+    "fase",
+    "lima",
+    "master",
+    "operacao",
+    "prende",
+    "preso",
+    "socio",
+    "vorcaro",
+    "zero"
+   ],
+   "pid_provavel": "fictor-operacao-mpsp-master",
+   "acao": "atualiza: fictor-operacao-mpsp-master (provável; confira que é o mesmo assunto)",
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Caso Master: ex-sócio de Vorcaro, Augusto Lima é preso pela PF",
+     "url": "https://www.cnnbrasil.com.br/politica/ex-socio-de-vorcaro-augusto-lima-e-preso-pela-pf/",
+     "hora": "28/11 19h02",
+     "lide": "Empresário é suspeito crimes de organização criminosa, lavagem de dinheiro e crimes contra o Sistema Financeiro Nacional"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "PF prende Augusto Lima, ex-sócio de Vorcaro, em nova fase da Operação Compliance Zero",
+     "url": "https://valor.globo.com/financas/noticia/2026/11/28/pf-prende-augusto-lima-ex-scio-de-vorcaro-em-nova-fase-da-operao-compliance-zero.ghtml",
+     "hora": "28/11 19h00",
+     "lide": "Mandado de prisão foi expedido pelo STF; procurada, defesa de Lima não respondeu até o momento"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "PF prende Augusto Lima, ex-sócio de Vorcaro, na 11ª fase da Compliance Zero",
+     "url": "https://www.metropoles.com/colunas/manoela-alcantara/pf-prende-ex-socio-de-vorcaro-em-nova-fase-da-compliance-zero",
+     "hora": "28/11 18h58",
+     "lide": "Investigado teria descumprido medidas cautelares diversas da prisão impostas pelo TRF1 em dezembro de 2025"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
+  {
+   "assunto": "Caso Master: ex-sócio de Vorcaro, Augusto Lima é preso pela PF",
+   "secao": "brasil",
+   "n_fontes": 5,
+   "fontes": [
+    "cnn",
+    "folha",
+    "g1",
+    "met",
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Caso Master: ex-sócio de Vorcaro, Augusto Lima é preso pela PF",
+     "url": "https://www.cnnbrasil.com.br/politica/ex-socio-de-vorcaro-augusto-lima-e-preso-pela-pf/",
+     "hora": "28/11 19h02"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "PF prende Augusto Lima, ex-sócio de Vorcaro, em nova fase da Operação Compliance Zero",
+     "url": "https://valor.globo.com/financas/noticia/2026/11/28/pf-prende-augusto-lima-ex-scio-de-vorcaro-em-nova-fase-da-operao-compliance-zero.ghtml",
+     "hora": "28/11 19h00"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "PF prende Augusto Lima, ex-sócio de Vorcaro, na 11ª fase da Compliance Zero",
+     "url": "https://www.metropoles.com/colunas/manoela-alcantara/pf-prende-ex-socio-de-vorcaro-em-nova-fase-da-compliance-zero",
+     "hora": "28/11 18h58"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "PF prende Augusto Lima, ex-CEO do Banco Master, em Brasília",
+     "url": "https://g1.globo.com/df/distrito-federal/noticia/2026/11/28/pf-prende-augusto-lima-ex-socio-do-master-por-descumprimento-de-medidas-cautelares.ghtml",
+     "hora": "28/11 18h56"
+    }
+   ],
+   "n_fontes_90min": 5,
+   "ultima_iso": "2026-11-28T19:02-03:00",
+   "pid_provavel": "fictor-operacao-mpsp-master"
+  },
   {
    "assunto": "Botafogo x Bahia: Onde assistir?",
    "secao": "esportes",
@@ -46,11 +140,10 @@
    "lixo": true
   },
   {
-   "assunto": "PF prende Augusto Lima, ex-sócio do Master, por descumprimento de medidas cautelares",
+   "assunto": "AO VIVO: Assista ao GR2",
    "secao": null,
-   "n_fontes": 2,
+   "n_fontes": 1,
    "fontes": [
-    "folha",
     "g1"
    ],
    "ja_e_breve": false,
@@ -58,19 +151,14 @@
    "manchetes": [
     {
      "veiculo": "g1",
-     "titulo": "PF prende Augusto Lima, ex-sócio do Master, por descumprimento de medidas cautelares",
-     "url": "https://g1.globo.com/df/distrito-federal/noticia/2026/11/28/pf-prende-augusto-lima-ex-socio-do-master-por-descumprimento-de-medidas-cautelares.ghtml",
-     "hora": "28/11 18h56"
-    },
-    {
-     "veiculo": "Folha Mercado",
-     "titulo": "PF prende Augusto Lima, ex-sócio de Daniel Vorcaro no Banco Master",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/11/pf-prende-augusto-lima-ex-socio-de-daniel-vorcaro-no-banco-master.shtml",
-     "hora": "28/11 18h47"
+     "titulo": "AO VIVO: Assista ao GR2",
+     "url": "https://g1.globo.com/pe/petrolina-regiao/ao-vivo/ao-vivo-assista-ao-gr2.ghtml",
+     "hora": "28/11 19h01"
     }
    ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-11-28T18:56-03:00"
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-11-28T19:01-03:00",
+   "lixo": true
   },
   {
    "assunto": "Adolescente de 16 anos é morto a facadas em praça na região sul de Palmas",
@@ -91,6 +179,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-28T18:52-03:00"
+  },
+  {
+   "assunto": "Alcolumbre vê Salomão como meio-termo para Lula indicar ao STF",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Alcolumbre vê Salomão como meio-termo para Lula indicar ao STF",
+     "url": "https://www.poder360.com.br/poder-justica/alcolumbre-ve-salomao-como-meio-termo-para-lula-indicar-ao-stf/",
+     "hora": "28/11 19h02"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T19:02-03:00"
   },
   {
    "assunto": "Carlos Miguel defende finalização de bicicleta de Carrillo; confira",
@@ -151,6 +259,46 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-28T18:50-03:00"
+  },
+  {
+   "assunto": "Congresso pode dar um golpe a jato no governo das políticas públicas",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "folha"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "Congresso pode dar um golpe a jato no governo das políticas públicas",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/viniciustorres/2026/11/congresso-pode-dar-um-golpe-a-jato-no-governo-das-politicas-publicas.shtml",
+     "hora": "28/11 18h58"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T18:58-03:00"
+  },
+  {
+   "assunto": "Conheça o atacante Igor Bolt, reforço do Uberlândia para 2027",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Conheça o atacante Igor Bolt, reforço do Uberlândia para 2027",
+     "url": "https://ge.globo.com/mg/triangulo-mineiro/futebol/times/uberlandia/noticia/2026/11/28/conheca-o-atacante-igor-bolt-reforco-do-uberlandia-para-2027.ghtml",
+     "hora": "28/11 18h56"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T18:56-03:00"
   },
   {
    "assunto": "Depois do convite a Trabuco, dois passos podem impulsionar Lula de vez",
@@ -214,6 +362,112 @@
    "pid_provavel": "lula-fhc-morto-vivo-desculpas"
   },
   {
+   "assunto": "Homem é preso por suspeita de abuso sexual contra cadela em Queimados, na Baixada Fluminense",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Homem é preso por suspeita de abuso sexual contra cadela em Queimados, na Baixada Fluminense",
+     "url": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/11/28/homem-e-preso-na-baixada-fluminense.ghtml",
+     "hora": "28/11 19h00"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Idoso de 75 anos é preso em flagrante por suspeita de violência sexual contra menina em Itaperuna",
+     "url": "https://g1.globo.com/rj/norte-fluminense/noticia/2026/11/28/idoso-de-75-anos-e-preso-em-flagrante-por-suspeita-de-violencia-sexual-contra-menina-em-itaperuna.ghtml",
+     "hora": "28/11 18h59"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T19:00-03:00"
+  },
+  {
+   "assunto": "Idosa é atacada na rua com mais de dez facadas; agressor é preso ao entrar em posto policial para evitar linchamento",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Idosa é atacada na rua com mais de dez facadas; agressor é preso ao entrar em posto policial para evitar linchamento",
+     "url": "https://g1.globo.com/pe/pernambuco/noticia/2026/11/28/idosa-e-atacada-na-rua-com-mais-de-dez-facadas-em-paulista.ghtml",
+     "hora": "28/11 18h59"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T18:59-03:00"
+  },
+  {
+   "assunto": "Ipatinga terá voos diários para Guarulhos a partir de setembro de 2027",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Ipatinga terá voos diários para Guarulhos a partir de setembro de 2027",
+     "url": "https://g1.globo.com/mg/vales-mg/noticia/2026/11/28/ipatinga-tera-voos-diarios-para-guarulhos-a-partir-de-setembro-de-2027.ghtml",
+     "hora": "28/11 18h58"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T18:58-03:00"
+  },
+  {
+   "assunto": "Motorista é parado usando um sapato com a sola parcialmente descolada, afirma que está com os pés protegidos e descobre por que um defeito no calçado também pode comprometer a cond",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Motorista é parado usando um sapato com a sola parcialmente descolada, afirma que está com os pés protegidos e descobre por que um defeito no calçado também pode comprometer a cond",
+     "url": "https://oantagonista.com.br/economia/motorista-e-parado-usando-um-sapato-com-a-sola-parcialmente-descolada-afirma-que-esta-com-os-pes-protegidos-e-descobre-por-que-um-defeito-no-calcado-tambem-pode-comprometer-a-conducao-segura/",
+     "hora": "28/11 19h06"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T19:06-03:00"
+  },
+  {
+   "assunto": "Netanyahu propõe comando de governo rotativo com Eisenkot em Israel",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "estadao"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Internacional",
+     "titulo": "Netanyahu propõe comando de governo rotativo com Eisenkot em Israel",
+     "url": "https://www.estadao.com.br/internacional/netanyahu-propoe-comando-de-governo-rotativo-com-eisenkot-em-israel/",
+     "hora": "28/11 18h47"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T18:47-03:00"
+  },
+  {
    "assunto": "O que leva as pessoas a transferir a vida para dentro do ‘GTA 6’",
    "secao": null,
    "n_fontes": 1,
@@ -234,6 +488,106 @@
    "ultima_iso": "2026-11-28T18:43-03:00"
   },
   {
+   "assunto": "Palmeiras vai ao Intercontinental e garante vaga na Copa do Mundo de Clubes de 2029; veja classificados",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Palmeiras vai ao Intercontinental e garante vaga na Copa do Mundo de Clubes de 2029; veja classificados",
+     "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/11/28/palmeiras-vai-ao-intercontinental-e-garante-vaga-na-copa-do-mundo-de-clubes-de-2029-veja-classificados.ghtml",
+     "hora": "28/11 19h04"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T19:04-03:00"
+  },
+  {
+   "assunto": "Polícia Militar prende nove pessoas em fiscalização de adegas em SP",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Polícia Militar prende nove pessoas em fiscalização de adegas em SP",
+     "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/policia-militar-prende-nove-pessoas-em-fiscalizacao-de-adegas-em-sp/",
+     "hora": "28/11 18h47"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T18:47-03:00"
+  },
+  {
+   "assunto": "Presidente afastado do TCE-MT é transferido para a Papudinha",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Presidente afastado do TCE-MT é transferido para a Papudinha",
+     "url": "https://oantagonista.com.br/brasil/presidente-afastado-do-tce-mt-e-transferido-para-a-papudinha/",
+     "hora": "28/11 19h02"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T19:02-03:00"
+  },
+  {
+   "assunto": "Qualidade do ar piora em Manaus mesmo após chuva; Parintins e Barreirinha continuam com índices péssimos",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Qualidade do ar piora em Manaus mesmo após chuva; Parintins e Barreirinha continuam com índices péssimos",
+     "url": "https://g1.globo.com/am/amazonas/noticia/2026/11/28/qualidade-do-ar-piora-em-manaus-mesmo-apos-chuva-parintins-e-barreirinha-continuam-com-indices-pessimos.ghtml",
+     "hora": "28/11 18h59"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T18:59-03:00"
+  },
+  {
+   "assunto": "Quase 85% das leis propostas na Câmara de São Paulo tratam de homenagens e afins",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Quase 85% das leis propostas na Câmara de São Paulo tratam de homenagens e afins",
+     "url": "https://revistaoeste.com/politica/quase-85-das-leis-propostas-na-camara-de-sao-paulo-tratam-de-homenagens-e-afins/",
+     "hora": "28/11 19h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T19:00-03:00"
+  },
+  {
    "assunto": "Quem deve pagar pela publicação da ciência brasileira?",
    "secao": null,
    "n_fontes": 1,
@@ -252,6 +606,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-28T18:45-03:00"
+  },
+  {
+   "assunto": "Real Madrid perde para o Alavés em casa e cai para terceiro lugar no Espanhol",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Real Madrid perde para o Alavés em casa e cai para terceiro lugar no Espanhol",
+     "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/jogo/28-11-2026/realmadrid-alaves.ghtml",
+     "hora": "28/11 19h04"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T19:04-03:00"
   },
   {
    "assunto": "Siga o EPTV 2 Ribeirão e Franca",
@@ -275,6 +649,26 @@
    "lixo": true
   },
   {
+   "assunto": "Superliga masculina de vôlei: Suzano x Praia Clube",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Superliga masculina de vôlei: Suzano x Praia Clube",
+     "url": "https://ge.globo.com/volei/ao-vivo/superliga-masculina-de-volei-suzano-x-praia-clube.ghtml",
+     "hora": "28/11 19h01"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T19:01-03:00"
+  },
+  {
    "assunto": "Suspeito de roubos com moto adulterada morre após abordagem da PM em SP",
    "secao": "brasil",
    "n_fontes": 1,
@@ -295,59 +689,140 @@
    "ultima_iso": "2026-11-28T18:52-03:00"
   },
   {
-   "assunto": "Veja momento em que fortes ondas invadem hotel na costa da Califórnia",
-   "secao": "mundo",
+   "assunto": "Trabuco e Durigan se reúnem na terça; futuro ministro ainda não definiu nomes de sua equipe para transição",
+   "secao": null,
    "n_fontes": 1,
    "fontes": [
-    "met"
+    "g1"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Metrópoles",
-     "titulo": "Veja momento em que fortes ondas invadem hotel na costa da Califórnia",
-     "url": "https://www.metropoles.com/mundo/veja-momento-em-que-fortes-ondas-invadem-hotel-na-costa-da-california",
-     "hora": "28/11 18h54"
+     "veiculo": "g1",
+     "titulo": "Trabuco e Durigan se reúnem na terça; futuro ministro ainda não definiu nomes de sua equipe para transição",
+     "url": "https://g1.globo.com/economia/noticia/2026/11/28/trabuco-e-durigan-se-reunem-na-terca-futuro-ministro-ainda-nao-definiu-nomes-de-sua-equipe-para-transicao.ghtml",
+     "hora": "28/11 19h05"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T18:54-03:00"
+   "ultima_iso": "2026-11-28T19:05-03:00"
   }
  ],
  "em_pautas": {
+  "libertadores-final-palmeiras-estudiantes": {
+   "secao": "esportes",
+   "n_fontes": 4,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Campeão! Palmeiras vence o Estudiantes e leva a Libertadores",
+     "url": "https://jovempan.com.br/esportes/futebol/campeao-palmeiras-vence-o-estudiantes-e-leva-a-libertadores-28-11-2026/",
+     "hora": "28/11 19h05"
+    },
+    {
+     "veiculo": "Folha Esporte",
+     "titulo": "Palmeiras se impõe sobre o Estudiantes e leva o tetra da Copa Libertadores",
+     "url": "https://redir.folha.com.br/redir/online/esporte/rss091/*https://www1.folha.uol.com.br/esporte/2026/11/palmeiras-se-impoe-sobre-o-estudiantes-e-leva-o-tetra-da-copa-libertadores.shtml",
+     "hora": "28/11 19h05"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Palmeiras vence Estudiantes e conquista o tetracampeonato da Libertadores",
+     "url": "https://www.cnnbrasil.com.br/esportes/futebol/futebol-internacional/libertadores-da-america/palmeiras-vence-estudiantes-e-conquista-o-tetracampeonato-da-libertadores/",
+     "hora": "28/11 19h04"
+    },
+    {
+     "veiculo": "ge",
+     "titulo": "Palmeiras x Estudiantes - Taça Conmebol Libertadores 2026 - Ao vivo - globoesporte.com",
+     "url": "https://ge.globo.com/sp/futebol/libertadores/jogo/28-11-2026/palmeiras-estudiantes-lp.ghtml",
+     "hora": "28/11 19h04"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Com título do Palmeiras, relembre todos os campeões da Copa Libertadores",
+     "url": "https://www.metropoles.com/esportes/com-titulo-do-palmeiras-relembre-todos-os-campeoes-da-copa-libertadores",
+     "hora": "28/11 19h06"
+    },
+    {
+     "veiculo": "Folha Esporte",
+     "titulo": "Veja a lista de todos os campeões da Libertadores e o ranking por país",
+     "url": "https://redir.folha.com.br/redir/online/esporte/rss091/*https://www1.folha.uol.com.br/esporte/2026/11/veja-a-lista-de-todos-os-campeoes-da-libertadores-e-o-ranking-por-pais.shtml",
+     "hora": "28/11 19h06"
+    },
+    {
+     "veiculo": "ge",
+     "titulo": "Libertadores: Palmeiras iguala o Flamengo como brasileiro com mais títulos; veja lista de campeões",
+     "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/11/28/libertadores-palmeiras-iguala-o-flamengo-como-brasileiro-com-mais-titulos-veja-lista-de-campeoes.ghtml",
+     "hora": "28/11 19h04"
+    },
+    {
+     "veiculo": "ge",
+     "titulo": "Palmeiras arrecada mais de R$ 180 milhões com título da Libertadores",
+     "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/11/28/palmeiras-arrecada-mais-de-r-180-milhoes-com-titulo-da-libertadores.ghtml",
+     "hora": "28/11 19h04"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Brasileiros seguem sem nunca terem perdido final única da Libertadores",
+     "url": "https://www.metropoles.com/esportes/brasileiros-seguem-sem-nunca-terem-perdido-final-unica-da-libertadores",
+     "hora": "28/11 19h05"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Salão de festas: Palmeiras conquista Libertadores pela 2ª vez no Centenário",
+     "url": "https://www.metropoles.com/esportes/salao-de-festas-palmeiras-conquista-libertadores-pela-2a-vez-no-centenario",
+     "hora": "28/11 19h05"
+    },
+    {
+     "veiculo": "Folha Esporte",
+     "titulo": "Baixe o pôster do Palmeiras campeão da Libertadores 2026",
+     "url": "https://redir.folha.com.br/redir/online/esporte/rss091/*https://www1.folha.uol.com.br/esporte/2026/11/baixe-o-poster-do-palmeiras-campeao-da-libertadores-2026.shtml",
+     "hora": "28/11 19h06"
+    },
+    {
+     "veiculo": "Folha Esporte",
+     "titulo": "Do deboche à redenção, Carlos Miguel vira herói do Palmeiras na Libertadores",
+     "url": "https://redir.folha.com.br/redir/online/esporte/rss091/*https://www1.folha.uol.com.br/esporte/2026/11/do-deboche-a-redencao-carlos-miguel-vira-heroi-do-palmeiras-na-libertadores.shtml",
+     "hora": "28/11 19h06"
+    }
+   ]
+  },
   "serie-b-38-rodada-final": {
    "secao": "esportes",
    "n_fontes": 1,
    "manchetes": [
     {
      "veiculo": "ge",
-     "titulo": "Real Madrid x Alavés - Campeonato Espanhol 2026/27 - Ao vivo - globoesporte.com",
-     "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/jogo/28-11-2026/realmadrid-alaves.ghtml",
-     "hora": "28/11 18h54"
-    },
-    {
-     "veiculo": "ge",
      "titulo": "Fortaleza x Criciúma - Campeonato Brasileiro Série B 2026 - Ao vivo - globoesporte.com",
      "url": "https://ge.globo.com/ce/futebol/brasileirao-serie-b/jogo/28-11-2026/fortaleza-criciuma.ghtml",
-     "hora": "28/11 18h53"
-    }
-   ]
-  },
-  "libertadores-final-palmeiras-estudiantes": {
-   "secao": "esportes",
-   "n_fontes": 1,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Palmeiras x Estudiantes - Taça Conmebol Libertadores 2026 - Ao vivo - globoesporte.com",
-     "url": "https://ge.globo.com/sp/futebol/libertadores/jogo/28-11-2026/palmeiras-estudiantes-lp.ghtml",
-     "hora": "28/11 18h54"
+     "hora": "28/11 19h04"
     }
    ]
   }
  },
  "novos_relatos": {
+  "caso-master": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "28/11 19h02",
+   "ultima_iso": "2026-11-28T19:02-03:00",
+   "pauta_atualizada_em": "2026-11-27T21:48-03:00",
+   "horas_sem_atualizar": 21.4,
+   "principal": true,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Caso Master: ex-sócio de Vorcaro, Augusto Lima é preso pela PF",
+     "url": "https://www.cnnbrasil.com.br/politica/ex-socio-de-vorcaro-augusto-lima-e-preso-pela-pf/",
+     "hora": "28/11 19h02"
+    }
+   ]
+  },
   "lula-trabuco-fazenda-haddad-usp": {
    "n": 2,
    "n_fontes": 1,
@@ -358,7 +833,7 @@
    "ultima": "28/11 18h31",
    "ultima_iso": "2026-11-28T18:31-03:00",
    "pauta_atualizada_em": "2026-11-28T14:48-03:00",
-   "horas_sem_atualizar": 4.2,
+   "horas_sem_atualizar": 4.4,
    "principal": true,
    "manchetes": [
     {
@@ -385,7 +860,7 @@
    "ultima": "28/11 13h10",
    "ultima_iso": "2026-11-28T13:10-03:00",
    "pauta_atualizada_em": "2026-11-27T23:30-03:00",
-   "horas_sem_atualizar": 19.5,
+   "horas_sem_atualizar": 19.7,
    "principal": false,
    "manchetes": [
     {
@@ -397,28 +872,62 @@
    ]
   },
   "libertadores-final-palmeiras-estudiantes": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 11,
+   "n_fontes": 5,
    "fontes": [
-    "ge"
+    "cnn",
+    "folha",
+    "ge",
+    "jp",
+    "met"
    ],
-   "n_fontes_90min": 1,
-   "ultima": "28/11 18h54",
-   "ultima_iso": "2026-11-28T18:54-03:00",
+   "n_fontes_90min": 5,
+   "ultima": "28/11 19h06",
+   "ultima_iso": "2026-11-28T19:06-03:00",
    "pauta_atualizada_em": "2026-11-28T18:48-03:00",
-   "horas_sem_atualizar": 0.2,
+   "horas_sem_atualizar": 0.4,
    "principal": true,
    "manchetes": [
     {
-     "veiculo": "ge",
-     "titulo": "Palmeiras x Estudiantes - Taça Conmebol Libertadores 2026 - Ao vivo - globoesporte.com",
-     "url": "https://ge.globo.com/sp/futebol/libertadores/jogo/28-11-2026/palmeiras-estudiantes-lp.ghtml",
-     "hora": "28/11 18h54"
+     "veiculo": "Metrópoles",
+     "titulo": "Com título do Palmeiras, relembre todos os campeões da Copa Libertadores",
+     "url": "https://www.metropoles.com/esportes/com-titulo-do-palmeiras-relembre-todos-os-campeoes-da-copa-libertadores",
+     "hora": "28/11 19h06"
+    },
+    {
+     "veiculo": "Folha Esporte",
+     "titulo": "Baixe o pôster do Palmeiras campeão da Libertadores 2026",
+     "url": "https://redir.folha.com.br/redir/online/esporte/rss091/*https://www1.folha.uol.com.br/esporte/2026/11/baixe-o-poster-do-palmeiras-campeao-da-libertadores-2026.shtml",
+     "hora": "28/11 19h06"
+    },
+    {
+     "veiculo": "Folha Esporte",
+     "titulo": "Do deboche à redenção, Carlos Miguel vira herói do Palmeiras na Libertadores",
+     "url": "https://redir.folha.com.br/redir/online/esporte/rss091/*https://www1.folha.uol.com.br/esporte/2026/11/do-deboche-a-redencao-carlos-miguel-vira-heroi-do-palmeiras-na-libertadores.shtml",
+     "hora": "28/11 19h06"
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Campeão! Palmeiras vence o Estudiantes e leva a Libertadores",
+     "url": "https://jovempan.com.br/esportes/futebol/campeao-palmeiras-vence-o-estudiantes-e-leva-a-libertadores-28-11-2026/",
+     "hora": "28/11 19h05"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Salão de festas: Palmeiras conquista Libertadores pela 2ª vez no Centenário",
+     "url": "https://www.metropoles.com/esportes/salao-de-festas-palmeiras-conquista-libertadores-pela-2a-vez-no-centenario",
+     "hora": "28/11 19h05"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Brasileiros seguem sem nunca terem perdido final única da Libertadores",
+     "url": "https://www.metropoles.com/esportes/brasileiros-seguem-sem-nunca-terem-perdido-final-unica-da-libertadores",
+     "hora": "28/11 19h05"
     }
    ]
   },
   "serie-b-38-rodada-final": {
-   "n": 3,
+   "n": 2,
    "n_fontes": 1,
    "fontes": [
     "ge"
@@ -427,7 +936,7 @@
    "ultima": "28/11 16h00",
    "ultima_iso": "2026-11-28T16:00-03:00",
    "pauta_atualizada_em": "2026-11-27T23:30-03:00",
-   "horas_sem_atualizar": 19.5,
+   "horas_sem_atualizar": 19.7,
    "principal": false,
    "manchetes": [
     {
@@ -441,12 +950,6 @@
      "titulo": "Subiu! Vila Nova despacha o Atlético-GO e está na Série A após 41 anos",
      "url": "https://ge.globo.com/go/futebol/brasileirao-serie-b/jogo/27-11-2026/vila-nova-atletico-go.ghtml",
      "hora": "28/11 13h13"
-    },
-    {
-     "veiculo": "ge",
-     "titulo": "Vila Nova supera traumas e conquista o acesso para a Série A de 2027",
-     "url": "https://ge.globo.com/go/futebol/times/vila-nova/noticia/2026/11/28/vila-nova-supera-traumas-e-conquista-o-acesso-para-a-serie-a-de-2027.ghtml",
-     "hora": "28/11 13h00"
     }
    ]
   },
@@ -460,7 +963,7 @@
    "ultima": "28/11 18h29",
    "ultima_iso": "2026-11-28T18:29-03:00",
    "pauta_atualizada_em": "2026-11-27T18:48-03:00",
-   "horas_sem_atualizar": 24.2,
+   "horas_sem_atualizar": 24.4,
    "principal": true,
    "manchetes": [
     {
@@ -481,7 +984,7 @@
    "ultima": "28/11 14h27",
    "ultima_iso": "2026-11-28T14:27-03:00",
    "pauta_atualizada_em": "2026-11-26T21:48-03:00",
-   "horas_sem_atualizar": 45.2,
+   "horas_sem_atualizar": 45.4,
    "principal": false,
    "manchetes": [
     {
@@ -502,7 +1005,7 @@
    "ultima": "28/11 14h15",
    "ultima_iso": "2026-11-28T14:15-03:00",
    "pauta_atualizada_em": "2026-11-27T06:50-03:00",
-   "horas_sem_atualizar": 36.2,
+   "horas_sem_atualizar": 36.3,
    "principal": false,
    "manchetes": [
     {
@@ -523,7 +1026,7 @@
    "ultima": "28/11 15h07",
    "ultima_iso": "2026-11-28T15:07-03:00",
    "pauta_atualizada_em": "2026-11-27T14:48-03:00",
-   "horas_sem_atualizar": 28.2,
+   "horas_sem_atualizar": 28.4,
    "principal": true,
    "manchetes": [
     {
@@ -544,7 +1047,7 @@
    "ultima": "28/11 17h29",
    "ultima_iso": "2026-11-28T17:29-03:00",
    "pauta_atualizada_em": "2026-11-28T14:48-03:00",
-   "horas_sem_atualizar": 4.2,
+   "horas_sem_atualizar": 4.4,
    "principal": false,
    "manchetes": [
     {
@@ -1171,7 +1674,7 @@
  "ultima_rodada": "2026-11-28T18:50-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 6 h",
-  "CNN Brasil": "ok: 60 itens, 53 nas últimas 6 h",
+  "CNN Brasil": "ok: 60 itens, 55 nas últimas 6 h",
   "Agência Brasil": "ok: 10 itens, 6 nas últimas 6 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 6 h",
   "g1": "ok: 100 itens, 100 nas últimas 6 h",
@@ -1179,13 +1682,13 @@
   "g1 Economia": "ok: 100 itens, 2 nas últimas 6 h",
   "g1 Mundo": "ok: 100 itens, 12 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 6 h",
-  "ge": "ok: 100 itens, 72 nas últimas 6 h",
-  "Folha Poder": "ok: 100 itens, 8 nas últimas 6 h",
+  "ge": "ok: 100 itens, 73 nas últimas 6 h",
+  "Folha Poder": "ok: 100 itens, 7 nas últimas 6 h",
   "Folha Mercado": "ok: 100 itens, 8 nas últimas 6 h",
   "Folha Cotidiano": "ok: 100 itens, 4 nas últimas 6 h",
   "Folha Mundo": "ok: 100 itens, 4 nas últimas 6 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 6 h",
-  "Folha Esporte": "ok: 100 itens, 1 nas últimas 6 h",
+  "Folha Esporte": "ok: 100 itens, 5 nas últimas 6 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 6 h",
   "BBC News Brasil": "ok: 31 itens, 7 nas últimas 6 h",
   "Agência Senado": "ok: 15 itens, 0 nas últimas 6 h",
@@ -1193,20 +1696,20 @@
   "Estadão Política": "ok: 20 itens, 3 nas últimas 6 h",
   "Estadão Economia": "ok: 20 itens, 3 nas últimas 6 h",
   "Estadão Brasil": "ok: 20 itens, 0 nas últimas 6 h",
-  "Estadão Internacional": "ok: 20 itens, 4 nas últimas 6 h",
+  "Estadão Internacional": "ok: 20 itens, 5 nas últimas 6 h",
   "O Globo": "ok: 100 itens, 33 nas últimas 6 h",
   "Valor Econômico": "ok: 100 itens, 19 nas últimas 6 h",
-  "Exame": "ok: 25 itens, 21 nas últimas 6 h",
+  "Exame": "ok: 25 itens, 19 nas últimas 6 h",
   "Veja": "ok: 20 itens, 20 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 4 nas últimas 6 h",
-  "DW Brasil": "ok: 62 itens, 6 nas últimas 6 h",
-  "Gazeta do Povo República": "ok: 46 itens, 6 nas últimas 6 h",
-  "Gazeta do Povo Economia": "ok: 36 itens, 3 nas últimas 6 h",
+  "DW Brasil": "ok: 61 itens, 6 nas últimas 6 h",
+  "Gazeta do Povo República": "ok: 46 itens, 5 nas últimas 6 h",
+  "Gazeta do Povo Economia": "ok: 36 itens, 2 nas últimas 6 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 6 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
   "CartaCapital": "ok: 20 itens, 15 nas últimas 6 h",
-  "Brasil de Fato": "ok: 99 itens, 6 nas últimas 6 h",
+  "Brasil de Fato": "ok: 99 itens, 5 nas últimas 6 h",
   "ICL Notícias": "ok: 10 itens, 3 nas últimas 6 h"
  }
 }
