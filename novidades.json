@@ -1,33 +1,114 @@
 {
- "gerado": "2026-11-28T15:06-03:00",
+ "gerado": "2026-11-28T15:17-03:00",
  "desde": "2026-11-28T14:40-03:00",
  "feed_atualizado_em": "2026-11-28T14:50:00-03:00",
  "resumo": {
-  "manchetes": 41,
-  "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 36,
-  "pautas_com_novidade": 2,
+  "manchetes": 58,
+  "assuntos_novos_relevantes": 1,
+  "assuntos_novos": 51,
+  "pautas_com_novidade": 3,
   "pautas_com_novidade_3_fontes": 0,
   "pautas_com_relatos": 11,
-  "acionar_itens": 0,
+  "acionar_itens": 2,
   "ja_avaliados": 0
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (36 assuntos fora do feed, 11 pautas com relatos)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 3 veículos em 90 min (politica); pauta principal lula-camilo-santana-casa-civil sem atualização há 24.5 h e 2 veículos com relatos novos",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Atuante no combate ao PCC, Gakiya diz estar disposto a integrar Ministério da Segurança",
+   "secao": "politica",
+   "n_fontes": 3,
+   "motivo": "assunto novo: 3 veículos em 90 min (politica)",
+   "chave": [
+    "aceita",
+    "aceitaria",
+    "alckmin",
+    "atuante",
+    "comandar",
+    "combate",
+    "conversar",
+    "disposto",
+    "estar",
+    "gakiya",
+    "integrar",
+    "jornal",
+    "ministerio",
+    "pcc",
+    "publica",
+    "seguranca"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Atuante no combate ao PCC, Gakiya diz estar disposto a integrar Ministério da Segurança",
+     "url": "https://valor.globo.com/politica/noticia/2026/11/28/atuante-no-combate-ao-pcc-gakiya-diz-estar-disposto-a-integrar-ministrio-da-segurana.ghtml",
+     "hora": "28/11 14h58",
+     "lide": "Promotor é cotado para ocupar cargo de destaque na futura pasta e ressaltou apoio recebido de Alckmin no combate ao crime organizado à época em que vice-presidente governava São Paulo"
+    },
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Alckmin aceita comandar Ministério da Segurança Pública, diz jornal",
+     "url": "https://revistaoeste.com/politica/alckmin-aceita-comandar-ministerio-da-seguranca-publica-diz-jornal/",
+     "hora": "28/11 14h56",
+     "lide": "Vice-presidente já estaria analisando nomes para compor sua equipe, entre os quais o do promotor Lincoln Gakiya"
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Gakiya diz que aceitaria conversar com Alckmin sobre integrar Ministério da Segurança",
+     "url": "https://www.infomoney.com.br/mercados/gakiya-diz-que-aceitaria-conversar-com-alckmin-sobre-integrar-ministerio-da-seguranca/",
+     "hora": "28/11 14h41",
+     "lide": "Promotor do Gaeco afirma ter profundo respeito pelo vice-presidente e atribui a governos do futuro ministro apoio a trabalho integrado entre Ministério Público, polícias e sistema penitenciário paulista"
+    }
+   ]
+  },
+  {
+   "tipo": "pauta",
+   "pid": "lula-camilo-santana-casa-civil",
+   "titulo": "Além de Camilo na Casa Civil, Lula pode confirmar Moretti no Planejamento no início da semana",
+   "n_fontes": 2,
+   "motivo": "pauta principal lula-camilo-santana-casa-civil sem atualização há 24.5 h e 2 veículos com relatos novos",
+   "acao": "atualiza: lula-camilo-santana-casa-civil",
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Além de Camilo na Casa Civil, Lula pode confirmar Moretti no Planejamento no início da semana",
+     "url": "https://veja.abril.com.br/politica/alem-de-camilo-na-casa-civil-lula-pode-confirmar-moretti-no-planejamento-no-inicio-da-semana/",
+     "hora": "28/11 15h07",
+     "lide": "Petista deve dar sequência na montagem do Lula 4 após ter escalado Trabuco para comando da Fazenda"
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Após definir Fazenda e Casa Civil, Lula acerta ida de Alckmin para Segurança Pública",
+     "url": "https://jovempan.com.br/politica/apos-definir-fazenda-e-casa-civil-lula-acerta-ida-de-alckmin-para-seguranca-publica/",
+     "hora": "28/11 13h27",
+     "lide": "Vice-presidente terá como prioridade o combate às facções criminosas; promotor Lincoln Gakiya deve ser convidado para ser o número dois da pasta e está inclinado a aceitar"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Alckmin aceita comandar Ministério da Segurança Pública, diz jornal",
+   "assunto": "Atuante no combate ao PCC, Gakiya diz estar disposto a integrar Ministério da Segurança",
    "secao": "politica",
-   "n_fontes": 2,
+   "n_fontes": 3,
    "fontes": [
     "im",
-    "oeste"
+    "oeste",
+    "valor"
    ],
    "ja_e_breve": false,
-   "relevante": false,
+   "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Atuante no combate ao PCC, Gakiya diz estar disposto a integrar Ministério da Segurança",
+     "url": "https://valor.globo.com/politica/noticia/2026/11/28/atuante-no-combate-ao-pcc-gakiya-diz-estar-disposto-a-integrar-ministrio-da-segurana.ghtml",
+     "hora": "28/11 14h58"
+    },
     {
      "veiculo": "Revista Oeste",
      "titulo": "Alckmin aceita comandar Ministério da Segurança Pública, diz jornal",
@@ -41,8 +122,8 @@
      "hora": "28/11 14h41"
     }
    ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-11-28T14:56-03:00"
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-11-28T14:58-03:00"
   },
   {
    "assunto": "Pé-de-Meia Universitário começa em março de 2027 com bolsa mensal de R$ 700, diz ministro",
@@ -159,6 +240,67 @@
    "ultima_iso": "2026-11-28T14:43-03:00"
   },
   {
+   "assunto": "Banco dos EUA é encerrado em maior falência do setor no país em 2 anos",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Banco dos EUA é encerrado em maior falência do setor no país em 2 anos",
+     "url": "https://www.poder360.com.br/poder-economia/banco-dos-eua-e-encerrado-em-maior-falencia-do-setor-no-pais-em-2-anos/",
+     "hora": "28/11 15h12"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T15:12-03:00"
+  },
+  {
+   "assunto": "Batida entre caminhão e carreta deixa dois mortos na BR-135, em Bocaiuva",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Batida entre caminhão e carreta deixa dois mortos na BR-135, em Bocaiuva",
+     "url": "https://www.metropoles.com/minas-gerais/batida-entre-caminhao-e-carreta-deixa-dois-mortos-na-br-135-em-bocaiuva",
+     "hora": "28/11 15h07"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T15:07-03:00"
+  },
+  {
+   "assunto": "Black Friday 2026: pedidos disparam 34% nos marketplaces, mas consumidor gasta menos por compra",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "ex"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Black Friday 2026: pedidos disparam 34% nos marketplaces, mas consumidor gasta menos por compra",
+     "url": "https://exame.com/negocios/black-friday-2026-pedidos-disparam-34-nos-marketplaces-mas-consumidor-gasta-menos-por-compra/",
+     "hora": "28/11 15h07"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-11-28T15:07-03:00",
+   "lixo": true
+  },
+  {
    "assunto": "Bruxelas ganha novo museu em antigo complexo industrial da Citroën",
    "secao": "mundo",
    "n_fontes": 1,
@@ -217,6 +359,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-28T14:51-03:00"
+  },
+  {
+   "assunto": "Cães divertem pacientes em tratamento contra o câncer em hospital de Ribeirão Preto, SP",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Cães divertem pacientes em tratamento contra o câncer em hospital de Ribeirão Preto, SP",
+     "url": "https://g1.globo.com/sp/ribeirao-preto-franca/noticia/2026/11/28/caes-divertem-pacientes-em-tratamento-contra-o-cancer-em-hospital-de-ribeirao-preto-sp.ghtml",
+     "hora": "28/11 15h10"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T15:10-03:00"
   },
   {
    "assunto": "Destaque da temporada, João Vieira celebra acesso: \"Colocamos nosso nome na história do Vila\"",
@@ -319,6 +481,26 @@
    "ultima_iso": "2026-11-28T15:00-03:00"
   },
   {
+   "assunto": "Faixa reversível será adotada para melhorar o trânsito durante obras na orla de Santos; veja detalhes",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Faixa reversível será adotada para melhorar o trânsito durante obras na orla de Santos; veja detalhes",
+     "url": "https://g1.globo.com/sp/santos-regiao/noticia/2026/11/28/faixa-reversivel-sera-adotada-para-melhorar-o-transito-durante-obras-na-orla-de-santos-veja-detalhes.ghtml",
+     "hora": "28/11 15h12"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T15:12-03:00"
+  },
+  {
    "assunto": "Falha em equipamento causa descarrilamento de trem na Linha 11-Coral em SP",
    "secao": null,
    "n_fontes": 1,
@@ -357,6 +539,46 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-28T14:56-03:00"
+  },
+  {
+   "assunto": "Fotos divulgadas pela polícia do ES mostram David Corrêa, do Vasco, e Hayner, do Vila Nova, com armas pesadas",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Fotos divulgadas pela polícia do ES mostram David Corrêa, do Vasco, e Hayner, do Vila Nova, com armas pesadas",
+     "url": "https://g1.globo.com/es/espirito-santo/noticia/2026/11/28/fotos-divulgadas-pela-policia-do-es-mostram-david-correa-do-vasco-e-hayner-do-vila-nova-com-armas-pesadas.ghtml",
+     "hora": "28/11 15h08"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T15:08-03:00"
+  },
+  {
+   "assunto": "Gakiya se coloca à disposição de Alckmin para novo ministério",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Gakiya se coloca à disposição de Alckmin para novo ministério",
+     "url": "https://oantagonista.com.br/brasil/gakiya-se-coloca-a-disposicao-de-alckmin-para-novo-ministerio/",
+     "hora": "28/11 15h13"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T15:13-03:00"
   },
   {
    "assunto": "Homem sai a pé de carro após batida e morre atropelado na Washington Luís em Rio Preto",
@@ -439,6 +661,26 @@
    "ultima_iso": "2026-11-28T14:44-03:00"
   },
   {
+   "assunto": "Mesmo após o título, por que Coritiba x Flamengo ainda vale muito no Brasileirão? Assista",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Mesmo após o título, por que Coritiba x Flamengo ainda vale muito no Brasileirão? Assista",
+     "url": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/11/28/mesmo-apos-o-titulo-por-que-coritiba-x-flamengo-ainda-vale-muito-no-brasileirao-assista.ghtml",
+     "hora": "28/11 15h07"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T15:07-03:00"
+  },
+  {
    "assunto": "Milei comenta sobre posse de Lula e diz não querer convite",
    "secao": null,
    "n_fontes": 1,
@@ -477,181 +719,9 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-28T14:41-03:00"
-  },
-  {
-   "assunto": "Musk posta vídeo de homem de pijamas vendo filme em táxi autônomo",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "p360"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Poder360",
-     "titulo": "Musk posta vídeo de homem de pijamas vendo filme em táxi autônomo",
-     "url": "https://www.poder360.com.br/poder-tech/musk-posta-video-de-homem-de-pijamas-vendo-filme-em-taxi-autonomo/",
-     "hora": "28/11 14h46"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T14:46-03:00"
-  },
-  {
-   "assunto": "Mãe baleada e filho assassinado foram a apartamento após pai dizer que não estava no imóvel e mandar localização falsa",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Mãe baleada e filho assassinado foram a apartamento após pai dizer que não estava no imóvel e mandar localização falsa",
-     "url": "https://g1.globo.com/ce/ceara/noticia/2026/11/28/mae-baleada-e-filho-assassinado-foram-a-apartamento-apos-pai-dizer-que-nao-estava-no-imovel-e-mandar-localizacao-falsa.ghtml",
-     "hora": "28/11 14h57"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T14:57-03:00"
-  },
-  {
-   "assunto": "Na maior quebra bancária nos EUA desde 2024, United Fidelity Bank é liquidado e tem atividades encerradas",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Na maior quebra bancária nos EUA desde 2024, United Fidelity Bank é liquidado e tem atividades encerradas",
-     "url": "https://valor.globo.com/financas/noticia/2026/11/28/na-maior-quebra-bancaria-nos-eua-desde-2024-united-fidelity-bank-e-liquidado-e-tem-atividades-encerradas.ghtml",
-     "hora": "28/11 14h52"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T14:52-03:00"
-  },
-  {
-   "assunto": "Netanyahu propõe governo de unidade e aceita ser 2º na rotação após Gadi Eisenkot",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "im"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Netanyahu propõe governo de unidade e aceita ser 2º na rotação após Gadi Eisenkot",
-     "url": "https://www.infomoney.com.br/mundo/netanyahu-propoe-governo-de-unidade-e-aceita-ser-2o-na-rotacao-apos-gadi-eisenkot/",
-     "hora": "28/11 14h48"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T14:48-03:00"
-  },
-  {
-   "assunto": "O céu de dezembro terá uma Lua cheia especialmente próxima da Terra",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "O céu de dezembro terá uma Lua cheia especialmente próxima da Terra",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/o-ceu-de-dezembro-tera-uma-lua-cheia-especialmente-proxima-da-terra/",
-     "hora": "28/11 15h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T15:00-03:00"
-  },
-  {
-   "assunto": "Polícia descobre bunker com quase 2 mil pés de maconha debaixo de parquinho infantil na Espanha; vídeo",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Polícia descobre bunker com quase 2 mil pés de maconha debaixo de parquinho infantil na Espanha; vídeo",
-     "url": "https://oglobo.globo.com/mundo/epoca/noticia/2026/11/28/policia-descobre-bunker-com-quase-2-mil-pes-de-maconha-debaixo-de-parquinho-infantil-na-espanha-video.ghtml",
-     "hora": "28/11 14h48"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T14:48-03:00"
-  },
-  {
-   "assunto": "Presídio exclusivo para milicianos no Rio deve se tornar de segurança máxima",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "folha"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Cotidiano",
-     "titulo": "Presídio exclusivo para milicianos no Rio deve se tornar de segurança máxima",
-     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/11/presidio-exclusivo-para-milicianos-no-rio-deve-se-tornar-de-seguranca-maxima.shtml",
-     "hora": "28/11 15h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T15:00-03:00"
-  },
-  {
-   "assunto": "Sanções e bloqueio dos EUA fazem moeda iraniana cair para 3 milhões por dólar e atingir mínima histórica",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Sanções e bloqueio dos EUA fazem moeda iraniana cair para 3 milhões por dólar e atingir mínima histórica",
-     "url": "https://g1.globo.com/mundo/noticia/2026/11/28/sancoes-e-bloqueio-dos-eua-fazem-moeda-iraniana-cair-para-3-milhoes-por-dolar-e-atingir-minima-historica.ghtml",
-     "hora": "28/11 14h46"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T14:46-03:00"
   }
  ],
  "em_pautas": {
-  "libertadores-final-palmeiras-estudiantes": {
-   "secao": "esportes",
-   "n_fontes": 1,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Palmeiras x Estudiantes - Taça Conmebol Libertadores 2026 - Ao vivo - globoesporte.com",
-     "url": "https://ge.globo.com/sp/futebol/libertadores/jogo/28-11-2026/palmeiras-estudiantes-lp.ghtml",
-     "hora": "28/11 14h57"
-    }
-   ]
-  },
   "lula-fhc-morto-vivo-desculpas": {
    "secao": "politica",
    "n_fontes": 1,
@@ -661,6 +731,30 @@
      "titulo": "O morto-vivo e o filho pródigo",
      "url": "https://revistaoeste.com/politica/o-morto-vivo-e-o-filho-prodigo/",
      "hora": "28/11 15h00"
+    }
+   ]
+  },
+  "lula-camilo-santana-casa-civil": {
+   "secao": "politica",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Além de Camilo na Casa Civil, Lula pode confirmar Moretti no Planejamento no início da semana",
+     "url": "https://veja.abril.com.br/politica/alem-de-camilo-na-casa-civil-lula-pode-confirmar-moretti-no-planejamento-no-inicio-da-semana/",
+     "hora": "28/11 15h07"
+    }
+   ]
+  },
+  "libertadores-final-palmeiras-estudiantes": {
+   "secao": "esportes",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Palmeiras x Estudiantes - Taça Conmebol Libertadores 2026 - Ao vivo - globoesporte.com",
+     "url": "https://ge.globo.com/sp/futebol/libertadores/jogo/28-11-2026/palmeiras-estudiantes-lp.ghtml",
+     "hora": "28/11 15h09"
     }
    ]
   }
@@ -676,7 +770,7 @@
    "ultima": "28/11 12h19",
    "ultima_iso": "2026-11-28T12:19-03:00",
    "pauta_atualizada_em": "2026-11-27T06:53-03:00",
-   "horas_sem_atualizar": 32.2,
+   "horas_sem_atualizar": 32.4,
    "principal": false,
    "manchetes": [
     {
@@ -697,7 +791,7 @@
    "ultima": "28/11 13h10",
    "ultima_iso": "2026-11-28T13:10-03:00",
    "pauta_atualizada_em": "2026-11-27T23:30-03:00",
-   "horas_sem_atualizar": 15.6,
+   "horas_sem_atualizar": 15.8,
    "principal": false,
    "manchetes": [
     {
@@ -715,22 +809,22 @@
     "ge"
    ],
    "n_fontes_90min": 1,
-   "ultima": "28/11 14h57",
-   "ultima_iso": "2026-11-28T14:57-03:00",
+   "ultima": "28/11 15h09",
+   "ultima_iso": "2026-11-28T15:09-03:00",
    "pauta_atualizada_em": "2026-11-28T14:48-03:00",
-   "horas_sem_atualizar": 0.3,
+   "horas_sem_atualizar": 0.5,
    "principal": true,
    "manchetes": [
     {
      "veiculo": "ge",
      "titulo": "Palmeiras x Estudiantes - Taça Conmebol Libertadores 2026 - Ao vivo - globoesporte.com",
      "url": "https://ge.globo.com/sp/futebol/libertadores/jogo/28-11-2026/palmeiras-estudiantes-lp.ghtml",
-     "hora": "28/11 14h57"
+     "hora": "28/11 15h09"
     }
    ]
   },
   "serie-b-38-rodada-final": {
-   "n": 6,
+   "n": 5,
    "n_fontes": 4,
    "fontes": [
     "cnn",
@@ -742,7 +836,7 @@
    "ultima": "28/11 14h25",
    "ultima_iso": "2026-11-28T14:25-03:00",
    "pauta_atualizada_em": "2026-11-27T23:30-03:00",
-   "horas_sem_atualizar": 15.6,
+   "horas_sem_atualizar": 15.8,
    "principal": false,
    "manchetes": [
     {
@@ -774,12 +868,6 @@
      "titulo": "Hayner, preso com DVD em investigação de tráfico, é homenageado pelo elenco do Vila Nova na festa do acesso à Série A",
      "url": "https://oglobo.globo.com/esportes/noticia/2026/11/28/hayner-preso-com-dvd-em-investigacao-de-trafico-e-homenageado-pelo-elenco-do-vila-nova-na-festa-do-acesso-a-serie-a.ghtml",
      "hora": "28/11 10h29"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Niteroiense conquista vaga na Segunda Divisão e disputa final da Série B1 do estadual",
-     "url": "https://oglobo.globo.com/rio/bairros/niteroi/noticia/2026/11/28/niteroiense-conquista-vaga-na-segunda-divisao-e-disputa-final-da-serie-b1-do-estadual.ghtml",
-     "hora": "28/11 09h00"
     }
    ]
   },
@@ -793,7 +881,7 @@
    "ultima": "28/11 12h00",
    "ultima_iso": "2026-11-28T12:00-03:00",
    "pauta_atualizada_em": "2026-11-27T18:48-03:00",
-   "horas_sem_atualizar": 20.3,
+   "horas_sem_atualizar": 20.5,
    "principal": true,
    "manchetes": [
     {
@@ -815,7 +903,7 @@
    "ultima": "28/11 14h27",
    "ultima_iso": "2026-11-28T14:27-03:00",
    "pauta_atualizada_em": "2026-11-26T21:48-03:00",
-   "horas_sem_atualizar": 41.3,
+   "horas_sem_atualizar": 41.5,
    "principal": false,
    "manchetes": [
     {
@@ -842,7 +930,7 @@
    "ultima": "28/11 14h15",
    "ultima_iso": "2026-11-28T14:15-03:00",
    "pauta_atualizada_em": "2026-11-27T06:50-03:00",
-   "horas_sem_atualizar": 32.3,
+   "horas_sem_atualizar": 32.5,
    "principal": false,
    "manchetes": [
     {
@@ -854,18 +942,25 @@
    ]
   },
   "lula-camilo-santana-casa-civil": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
-    "jp"
+    "jp",
+    "veja"
    ],
    "n_fontes_90min": 1,
-   "ultima": "28/11 13h27",
-   "ultima_iso": "2026-11-28T13:27-03:00",
+   "ultima": "28/11 15h07",
+   "ultima_iso": "2026-11-28T15:07-03:00",
    "pauta_atualizada_em": "2026-11-27T14:48-03:00",
-   "horas_sem_atualizar": 24.3,
+   "horas_sem_atualizar": 24.5,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Além de Camilo na Casa Civil, Lula pode confirmar Moretti no Planejamento no início da semana",
+     "url": "https://veja.abril.com.br/politica/alem-de-camilo-na-casa-civil-lula-pode-confirmar-moretti-no-planejamento-no-inicio-da-semana/",
+     "hora": "28/11 15h07"
+    },
     {
      "veiculo": "Jovem Pan",
      "titulo": "Após definir Fazenda e Casa Civil, Lula acerta ida de Alckmin para Segurança Pública",
@@ -884,7 +979,7 @@
    "ultima": "28/11 11h49",
    "ultima_iso": "2026-11-28T11:49-03:00",
    "pauta_atualizada_em": "2026-11-27T21:33-03:00",
-   "horas_sem_atualizar": 17.6,
+   "horas_sem_atualizar": 17.7,
    "principal": false,
    "manchetes": [
     {
@@ -906,7 +1001,7 @@
    "ultima": "28/11 10h50",
    "ultima_iso": "2026-11-28T10:50-03:00",
    "pauta_atualizada_em": "2026-11-28T06:47-03:00",
-   "horas_sem_atualizar": 8.3,
+   "horas_sem_atualizar": 8.5,
    "principal": false,
    "manchetes": [
     {
@@ -933,7 +1028,7 @@
    "ultima": "28/11 15h00",
    "ultima_iso": "2026-11-28T15:00-03:00",
    "pauta_atualizada_em": "2026-11-28T14:48-03:00",
-   "horas_sem_atualizar": 0.3,
+   "horas_sem_atualizar": 0.5,
    "principal": false,
    "manchetes": [
     {
@@ -1446,25 +1541,6 @@
  "breves_faltam": 3,
  "breves_sugeridas": [
   {
-   "assunto": "Alckmin aceita comandar Ministério da Segurança Pública, diz jornal",
-   "secao": "politica",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Alckmin aceita comandar Ministério da Segurança Pública, diz jornal",
-     "url": "https://revistaoeste.com/politica/alckmin-aceita-comandar-ministerio-da-seguranca-publica-diz-jornal/",
-     "hora": "28/11 14h56"
-    },
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Gakiya diz que aceitaria conversar com Alckmin sobre integrar Ministério da Segurança",
-     "url": "https://www.infomoney.com.br/mercados/gakiya-diz-que-aceitaria-conversar-com-alckmin-sobre-integrar-ministerio-da-seguranca/",
-     "hora": "28/11 14h41"
-    }
-   ]
-  },
-  {
    "assunto": "TRE-SP recomenda rejeitar contas da campanha de Derrite",
    "secao": "politica",
    "n_fontes": 2,
@@ -1487,7 +1563,7 @@
  "ultima_rodada": "2026-11-28T14:50-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 6 h",
-  "CNN Brasil": "ok: 60 itens, 58 nas últimas 6 h",
+  "CNN Brasil": "ok: 60 itens, 56 nas últimas 6 h",
   "Agência Brasil": "ok: 10 itens, 10 nas últimas 6 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 6 h",
   "g1": "ok: 100 itens, 100 nas últimas 6 h",
@@ -1495,7 +1571,7 @@
   "g1 Economia": "ok: 100 itens, 4 nas últimas 6 h",
   "g1 Mundo": "ok: 100 itens, 11 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 1 nas últimas 6 h",
-  "ge": "ok: 100 itens, 86 nas últimas 6 h",
+  "ge": "ok: 100 itens, 81 nas últimas 6 h",
   "Folha Poder": "ok: 100 itens, 11 nas últimas 6 h",
   "Folha Mercado": "ok: 100 itens, 6 nas últimas 6 h",
   "Folha Cotidiano": "ok: 100 itens, 7 nas últimas 6 h",
@@ -1506,12 +1582,12 @@
   "BBC News Brasil": "ok: 31 itens, 6 nas últimas 6 h",
   "Agência Senado": "ok: 15 itens, 0 nas últimas 6 h",
   "Agência Câmara": "ok: 20 itens, 0 nas últimas 6 h",
-  "Estadão Política": "ok: 20 itens, 6 nas últimas 6 h",
+  "Estadão Política": "ok: 20 itens, 5 nas últimas 6 h",
   "Estadão Economia": "ok: 20 itens, 5 nas últimas 6 h",
   "Estadão Brasil": "ok: 20 itens, 1 nas últimas 6 h",
   "Estadão Internacional": "ok: 20 itens, 4 nas últimas 6 h",
-  "O Globo": "ok: 100 itens, 49 nas últimas 6 h",
-  "Valor Econômico": "ok: 100 itens, 27 nas últimas 6 h",
+  "O Globo": "ok: 100 itens, 47 nas últimas 6 h",
+  "Valor Econômico": "ok: 100 itens, 25 nas últimas 6 h",
   "Exame": "ok: 25 itens, 25 nas últimas 6 h",
   "Veja": "ok: 20 itens, 20 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 0 nas últimas 6 h",
@@ -1521,8 +1597,8 @@
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 6 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
-  "CartaCapital": "ok: 20 itens, 16 nas últimas 6 h",
-  "Brasil de Fato": "ok: 99 itens, 7 nas últimas 6 h",
-  "ICL Notícias": "ok: 10 itens, 7 nas últimas 6 h"
+  "CartaCapital": "ok: 20 itens, 15 nas últimas 6 h",
+  "Brasil de Fato": "ok: 99 itens, 6 nas últimas 6 h",
+  "ICL Notícias": "ok: 10 itens, 6 nas últimas 6 h"
  }
 }
