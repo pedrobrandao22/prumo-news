@@ -1,11 +1,11 @@
 {
- "gerado": "2026-11-28T09:16-03:00",
+ "gerado": "2026-11-28T09:26-03:00",
  "desde": "2026-11-28T08:17-03:00",
  "feed_atualizado_em": "2026-11-28T08:27:00-03:00",
  "resumo": {
-  "manchetes": 99,
+  "manchetes": 125,
   "assuntos_novos_relevantes": 3,
-  "assuntos_novos": 89,
+  "assuntos_novos": 112,
   "pautas_com_novidade": 1,
   "pautas_com_novidade_3_fontes": 0,
   "pautas_com_relatos": 8,
@@ -13,16 +13,17 @@
   "ja_avaliados": 0
  },
  "acionar": true,
- "acionar_motivo": "assunto novo: 3 veículos em 90 min (politica)",
+ "acionar_motivo": "assunto novo: 4 veículos em 90 min (politica)",
  "acionar_itens": [
   {
    "tipo": "novo",
-   "titulo": "Fundação FHC desmente Lula sobre visita ao ex-presidente",
+   "titulo": "Fundação criada por FHC desmente relato de Lula sobre saúde do ex-presidente",
    "secao": "politica",
-   "n_fontes": 3,
-   "motivo": "assunto novo: 3 veículos em 90 min (politica)",
+   "n_fontes": 4,
+   "motivo": "assunto novo: 4 veículos em 90 min (politica)",
    "chave": [
     "corresponde",
+    "criada",
     "desmente",
     "fala",
     "fatos",
@@ -34,11 +35,19 @@
     "presidente",
     "relato",
     "repugnante",
+    "saude",
     "sobretudo",
     "visita"
    ],
    "acao": "nova",
    "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Fundação criada por FHC desmente relato de Lula sobre saúde do ex-presidente",
+     "url": "https://www.infomoney.com.br/politica/fundacao-criada-por-fhc-desmente-relato-de-lula-sobre-saude-do-ex-presidente/",
+     "hora": "28/11 09h16",
+     "lide": "Presidente lamentou que ex-adversário seja \"morto-vivo\" atualmente; entidade diz que último encontro dos dois aconteceu em 2024 e que palavras de Lula \"não correspondem aos fatos\""
+    },
     {
      "veiculo": "Revista Oeste",
      "titulo": "Fundação FHC desmente Lula sobre visita ao ex-presidente",
@@ -52,19 +61,53 @@
      "url": "https://www.cnnbrasil.com.br/politica/fundacao-fhc-lamenta-fala-de-lula-e-diz-que-relato-nao-corresponde-a-fatos/",
      "hora": "28/11 08h28",
      "lide": "Em agenda de governo no Rio de Janeiro, presidente afirmou ter visitado ex-mandatário e disse que ele \"não vive\" mais e é um \"morto-vivo\" por causa de seu estado de saúde"
-    },
-    {
-     "veiculo": "Estadão Política",
-     "titulo": "Fala de Lula sobre FHC foi repugnante e, sobretudo, ingrata",
-     "url": "https://www.estadao.com.br/politica/fabiano-lana/fala-de-lula-sobre-fhc-foi-repugnante-e-sobretudo-ingrata/",
-     "hora": "28/11 08h20",
-     "lide": "Ao, na prática, insultar o ex-presidente, Lula revelou que em alguma parte de sua mente despreza uma parcela da sociedade brasileira que resolveu, no final das contas, apoiá-lo"
     }
    ]
   }
  ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
+  {
+   "assunto": "Fundação criada por FHC desmente relato de Lula sobre saúde do ex-presidente",
+   "secao": "politica",
+   "n_fontes": 4,
+   "fontes": [
+    "cnn",
+    "estadao",
+    "im",
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Fundação criada por FHC desmente relato de Lula sobre saúde do ex-presidente",
+     "url": "https://www.infomoney.com.br/politica/fundacao-criada-por-fhc-desmente-relato-de-lula-sobre-saude-do-ex-presidente/",
+     "hora": "28/11 09h16"
+    },
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Fundação FHC desmente Lula sobre visita ao ex-presidente",
+     "url": "https://revistaoeste.com/politica/fundacao-fhc-desmente-lula-sobre-visita-ao-ex-presidente/",
+     "hora": "28/11 08h36"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Fundação FHC lamenta fala de Lula e diz que relato não corresponde a fatos",
+     "url": "https://www.cnnbrasil.com.br/politica/fundacao-fhc-lamenta-fala-de-lula-e-diz-que-relato-nao-corresponde-a-fatos/",
+     "hora": "28/11 08h28"
+    },
+    {
+     "veiculo": "Estadão Política",
+     "titulo": "Fala de Lula sobre FHC foi repugnante e, sobretudo, ingrata",
+     "url": "https://www.estadao.com.br/politica/fabiano-lana/fala-de-lula-sobre-fhc-foi-repugnante-e-sobretudo-ingrata/",
+     "hora": "28/11 08h20"
+    }
+   ],
+   "n_fontes_90min": 4,
+   "ultima_iso": "2026-11-28T09:16-03:00"
+  },
   {
    "assunto": "Linha 17-Ouro do Metrô de SP é totalmente paralisada após falha elétrica",
    "secao": null,
@@ -141,38 +184,58 @@
    "ultima_iso": "2026-11-28T09:07-03:00"
   },
   {
-   "assunto": "Fundação FHC desmente Lula sobre visita ao ex-presidente",
-   "secao": "politica",
-   "n_fontes": 3,
+   "assunto": "Qual câncer acometeu Vera Viel, esposa de Rodrigo Faro?",
+   "secao": null,
+   "n_fontes": 2,
    "fontes": [
-    "cnn",
-    "estadao",
-    "oeste"
+    "im",
+    "oglobo"
    ],
    "ja_e_breve": false,
-   "relevante": true,
+   "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Revista Oeste",
-     "titulo": "Fundação FHC desmente Lula sobre visita ao ex-presidente",
-     "url": "https://revistaoeste.com/politica/fundacao-fhc-desmente-lula-sobre-visita-ao-ex-presidente/",
-     "hora": "28/11 08h36"
+     "veiculo": "InfoMoney",
+     "titulo": "Qual câncer acometeu Vera Viel, esposa de Rodrigo Faro?",
+     "url": "https://www.infomoney.com.br/saude/qual-cancer-acometeu-vera-viel-esposa-de-rodrigo-faro/",
+     "hora": "28/11 09h23"
     },
     {
-     "veiculo": "CNN Brasil",
-     "titulo": "Fundação FHC lamenta fala de Lula e diz que relato não corresponde a fatos",
-     "url": "https://www.cnnbrasil.com.br/politica/fundacao-fhc-lamenta-fala-de-lula-e-diz-que-relato-nao-corresponde-a-fatos/",
-     "hora": "28/11 08h28"
-    },
-    {
-     "veiculo": "Estadão Política",
-     "titulo": "Fala de Lula sobre FHC foi repugnante e, sobretudo, ingrata",
-     "url": "https://www.estadao.com.br/politica/fabiano-lana/fala-de-lula-sobre-fhc-foi-repugnante-e-sobretudo-ingrata/",
-     "hora": "28/11 08h20"
+     "veiculo": "O Globo",
+     "titulo": "Qual câncer acometeu Vera Viel, esposa de Rodrigo Faro?",
+     "url": "https://oglobo.globo.com/saude/noticia/2026/11/28/qual-cancer-acometeu-vera-viel-esposa-de-rodrigo-faro.ghtml",
+     "hora": "28/11 08h33"
     }
    ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-11-28T08:36-03:00"
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-11-28T09:23-03:00"
+  },
+  {
+   "assunto": "Tribunal do Mar rejeita pedido argentino contra exploração britânica nas Malvinas",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "jp",
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Tribunal do Mar rejeita pedido argentino contra exploração britânica nas Malvinas",
+     "url": "https://jovempan.com.br/mundo/tribunal-do-mar-rejeita-pedido-argentino-contra-exploracao-britanica-nas-malvinas/",
+     "hora": "28/11 09h26"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Tribunal rejeita pedido da Argentina para interromper atividades petrolíferas do Reino Unido perto das Malvinas",
+     "url": "https://valor.globo.com/mundo/noticia/2026/11/28/tribunal-rejeita-pedido-da-argentina-para-interromper-atividades-petroliferas-do-reino-unido-perto-das-malvinas.ghtml",
+     "hora": "28/11 09h10"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-11-28T09:26-03:00"
   },
   {
    "assunto": "'Quem ama cuida': Ademir prepara fuga",
@@ -275,6 +338,26 @@
    "ultima_iso": "2026-11-28T08:31-03:00"
   },
   {
+   "assunto": "Amigos estão desaparecidos há três dias após passeio de canoa nos EUA",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Amigos estão desaparecidos há três dias após passeio de canoa nos EUA",
+     "url": "https://oglobo.globo.com/mundo/epoca/noticia/2026/11/28/amigos-estao-desaparecidos-ha-tres-dias-apos-passeio-de-canoa-nos-eua.ghtml",
+     "hora": "28/11 09h12"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T09:12-03:00"
+  },
+  {
    "assunto": "Ana Castela expõe invasão à sua casa e desabafa: \"Preciso de privacidade\"",
    "secao": null,
    "n_fontes": 1,
@@ -375,6 +458,46 @@
    "ultima_iso": "2026-11-28T09:01-03:00"
   },
   {
+   "assunto": "Argentina perde na Justiça internacional tentativa de barrar exploração de petróleo nas Malvinas",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "ex"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Argentina perde na Justiça internacional tentativa de barrar exploração de petróleo nas Malvinas",
+     "url": "https://exame.com/mundo/argentina-perde-na-justica-internacional-tentativa-de-barrar-exploracao-de-petroleo-nas-malvinas/",
+     "hora": "28/11 09h23"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T09:23-03:00"
+  },
+  {
+   "assunto": "Associação de tribunais de contas lança guia para ajudar estados e municípios a cumprirem plano de educação",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "folha"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Poder",
+     "titulo": "Associação de tribunais de contas lança guia para ajudar estados e municípios a cumprirem plano de educação",
+     "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/colunas/painel/2026/11/associacao-de-tribunais-de-contas-lanca-guia-para-ajudar-estados-e-municipios-a-cumprirem-plano-de-educacao.shtml",
+     "hora": "28/11 09h20"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T09:20-03:00"
+  },
+  {
    "assunto": "Ataque da Ucrânia a navio russo na Líbia não foi coordenado com parceiros, diz Zelensky",
    "secao": "mundo",
    "n_fontes": 1,
@@ -456,6 +579,46 @@
    "ultima_iso": "2026-11-28T09:00-03:00"
   },
   {
+   "assunto": "Berlim insiste em bancar Kiev contra a vontade da maioria dos alemães",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "bdf"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Brasil de Fato",
+     "titulo": "Berlim insiste em bancar Kiev contra a vontade da maioria dos alemães",
+     "url": "https://www.brasildefato.com.br/colunista/leituras-moscovitas/2026/11/28/berlim-insiste-em-bancar-kiev-contra-a-vontade-da-maioria-dos-alemaes/",
+     "hora": "28/11 09h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T09:00-03:00"
+  },
+  {
+   "assunto": "Bope e Choque fazem operação em comunidades da Zona Sudoeste um dia após uma cabeça humana ser jogada no interior do batalhão",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Bope e Choque fazem operação em comunidades da Zona Sudoeste um dia após uma cabeça humana ser jogada no interior do batalhão",
+     "url": "https://oglobo.globo.com/rio/noticia/2026/11/28/bope-e-choque-fazem-operacao-em-comunidades-da-zona-sudoeste-um-dia-apos-uma-cabeca-humana-ser-jogada-no-interior-do-batalhao.ghtml",
+     "hora": "28/11 09h17"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T09:17-03:00"
+  },
+  {
    "assunto": "Bragantino inicia disputa dos títulos do Campeonato Paulista sub-15 e sub-17",
    "secao": "esportes",
    "n_fontes": 1,
@@ -496,6 +659,66 @@
    "ultima_iso": "2026-11-28T08:56-03:00"
   },
   {
+   "assunto": "CSA oficializa Ravel Pelegrini e anuncia mais dois goleiros",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "CSA oficializa Ravel Pelegrini e anuncia mais dois goleiros",
+     "url": "https://ge.globo.com/al/futebol/noticia/2026/11/28/csa-oficializa-ravel-pelegrini-e-anuncia-mais-dois-goleiros.ghtml",
+     "hora": "28/11 09h19"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T09:19-03:00"
+  },
+  {
+   "assunto": "Carlos Bolsonaro usa foto de internação anterior de Jair em vídeo de IA",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Carlos Bolsonaro usa foto de internação anterior de Jair em vídeo de IA",
+     "url": "https://www.poder360.com.br/poder-brasil/carlos-bolsonaro-usa-foto-de-internacao-anterior-de-jair-em-video-de-ia/",
+     "hora": "28/11 09h21"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T09:21-03:00"
+  },
+  {
+   "assunto": "Centrão disputa ministérios para manter influência no quarto mandato de Lula",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Centrão disputa ministérios para manter influência no quarto mandato de Lula",
+     "url": "https://revistaoeste.com/politica/centrao-disputa-ministerios-para-manter-influencia-no-quarto-mandato-de-lula/",
+     "hora": "28/11 09h26"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T09:26-03:00"
+  },
+  {
    "assunto": "Cliente compra produto pela internet, muda de ideia dias depois e descobre que tem direito a desistir sem dar satisfação",
    "secao": null,
    "n_fontes": 1,
@@ -514,207 +737,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-28T08:57-03:00"
-  },
-  {
-   "assunto": "Como dois irmãos construíram um império do uísque e provocaram uma crise na Escócia",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "ex"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "Como dois irmãos construíram um império do uísque e provocaram uma crise na Escócia",
-     "url": "https://exame.com/casual/como-dois-irmaos-construiram-um-imperio-do-uisque-e-provocaram-uma-crise-na-escocia/",
-     "hora": "28/11 09h04"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T09:04-03:00"
-  },
-  {
-   "assunto": "Como funcionava esquema liderado por instrutor de tiro que desviava armas e munições para facções no ES e RJ",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Como funcionava esquema liderado por instrutor de tiro que desviava armas e munições para facções no ES e RJ",
-     "url": "https://g1.globo.com/es/espirito-santo/noticia/2026/11/28/como-funcionava-esquema-liderado-por-instrutor-de-tiro-que-desviava-armas-e-municoes-para-faccoes-no-es-e-rj.ghtml",
-     "hora": "28/11 08h39"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T08:39-03:00"
-  },
-  {
-   "assunto": "Coreia do Sul monitora possível encontro entre Kim Jong-un e Xi Jinping",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "oeste"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Coreia do Sul monitora possível encontro entre Kim Jong-un e Xi Jinping",
-     "url": "https://revistaoeste.com/mundo/kim-jong-un-e-xi-jinping-possivel-encontro/",
-     "hora": "28/11 08h43"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T08:43-03:00"
-  },
-  {
-   "assunto": "Corpo é encontrado com mãos amarradas e marcas de tiros, na Grande João Pessoa",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Corpo é encontrado com mãos amarradas e marcas de tiros, na Grande João Pessoa",
-     "url": "https://g1.globo.com/pb/paraiba/noticia/2026/11/28/corpo-e-encontrado-com-maos-amarradas-e-marcas-de-tiros-na-grande-joao-pessoa.ghtml",
-     "hora": "28/11 08h56"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T08:56-03:00"
-  },
-  {
-   "assunto": "Cripto não está morrendo, é tudo parte de um ciclo, diz co-CEO da Binance",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "ex"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "Cripto não está morrendo, é tudo parte de um ciclo, diz co-CEO da Binance",
-     "url": "https://exame.com/future-of-money/cripto-nao-esta-morrendo-e-tudo-parte-de-um-ciclo-diz-co-ceo-da-binance/",
-     "hora": "28/11 08h32"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T08:32-03:00"
-  },
-  {
-   "assunto": "Da Síria à disputa pela herança e uma década de apuração: como nasceu o livro “Os Safra”",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "ex"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "Da Síria à disputa pela herança e uma década de apuração: como nasceu o livro “Os Safra”",
-     "url": "https://exame.com/exame-in/os-safra-por-dentro-o-que-o-autor-encontrou-alem-da-disputa-pela-heranca/",
-     "hora": "28/11 09h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T09:00-03:00"
-  },
-  {
-   "assunto": "Decoração de Natal de SP alvo de críticas: o que se sabe e o que falta esclarecer?",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "im"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Decoração de Natal de SP alvo de críticas: o que se sabe e o que falta esclarecer?",
-     "url": "https://www.infomoney.com.br/brasil/decoracao-de-natal-de-sp-alvo-de-criticas-o-que-se-sabe-e-o-que-falta-esclarecer/",
-     "hora": "28/11 08h46"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T08:46-03:00"
-  },
-  {
-   "assunto": "Denúncia anônima levou à prisão de pais suspeitos de manter filha em cárcere privado por 15 anos, em João Pessoa",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Denúncia anônima levou à prisão de pais suspeitos de manter filha em cárcere privado por 15 anos, em João Pessoa",
-     "url": "https://g1.globo.com/pb/paraiba/noticia/2026/11/28/denuncia-anonima-prisao-pais-suspeitos-de-manter-filha-em-carcere-privado-em-joao-pessoa.ghtml",
-     "hora": "28/11 08h17"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T08:17-03:00"
-  },
-  {
-   "assunto": "Dicas da Cami: com cinco do Flamengo, veja time da influenciadora para a rodada 37 do Cartola",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Dicas da Cami: com cinco do Flamengo, veja time da influenciadora para a rodada 37 do Cartola",
-     "url": "https://ge.globo.com/cartola/noticia/2026/11/28/dicas-da-cami-com-cinco-do-flamengo-veja-time-da-influenciadora-para-a-rodada-37-do-cartola.ghtml",
-     "hora": "28/11 09h00"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-11-28T09:00-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Do GTA 6 ao topo do Spotify: Justice conta como criou a trilha sonora do jogo",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Do GTA 6 ao topo do Spotify: Justice conta como criou a trilha sonora do jogo",
-     "url": "https://oglobo.globo.com/cultura/musica/noticia/2026/11/28/do-gta-6-ao-topo-do-spotify-justice-conta-como-criou-a-trilha-sonora-do-jogo.ghtml",
-     "hora": "28/11 08h50"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T08:50-03:00"
   }
  ],
  "em_pautas": {
@@ -742,7 +764,7 @@
    "ultima": "28/11 04h00",
    "ultima_iso": "2026-11-28T04:00-03:00",
    "pauta_atualizada_em": "2026-11-27T21:48-03:00",
-   "horas_sem_atualizar": 11.5,
+   "horas_sem_atualizar": 11.6,
    "principal": true,
    "manchetes": [
     {
@@ -763,7 +785,7 @@
    "ultima": "28/11 06h00",
    "ultima_iso": "2026-11-28T06:00-03:00",
    "pauta_atualizada_em": "2026-11-27T10:48-03:00",
-   "horas_sem_atualizar": 22.5,
+   "horas_sem_atualizar": 22.6,
    "principal": false,
    "manchetes": [
     {
@@ -787,7 +809,7 @@
    "ultima": "28/11 08h13",
    "ultima_iso": "2026-11-28T08:13-03:00",
    "pauta_atualizada_em": "2026-11-25T06:52-03:00",
-   "horas_sem_atualizar": 74.4,
+   "horas_sem_atualizar": 74.6,
    "principal": false,
    "manchetes": [
     {
@@ -827,7 +849,7 @@
    "ultima": "28/11 09h01",
    "ultima_iso": "2026-11-28T09:01-03:00",
    "pauta_atualizada_em": "2026-11-27T18:48-03:00",
-   "horas_sem_atualizar": 14.5,
+   "horas_sem_atualizar": 14.6,
    "principal": false,
    "manchetes": [
     {
@@ -854,7 +876,7 @@
    "ultima": "28/11 05h30",
    "ultima_iso": "2026-11-28T05:30-03:00",
    "pauta_atualizada_em": "2026-11-26T21:48-03:00",
-   "horas_sem_atualizar": 35.5,
+   "horas_sem_atualizar": 35.6,
    "principal": false,
    "manchetes": [
     {
@@ -875,7 +897,7 @@
    "ultima": "28/11 05h30",
    "ultima_iso": "2026-11-28T05:30-03:00",
    "pauta_atualizada_em": "2026-11-27T06:50-03:00",
-   "horas_sem_atualizar": 26.4,
+   "horas_sem_atualizar": 26.6,
    "principal": false,
    "manchetes": [
     {
@@ -896,7 +918,7 @@
    "ultima": "28/11 05h30",
    "ultima_iso": "2026-11-28T05:30-03:00",
    "pauta_atualizada_em": "2026-11-27T05:00-03:00",
-   "horas_sem_atualizar": 28.3,
+   "horas_sem_atualizar": 28.4,
    "principal": false,
    "manchetes": [
     {
@@ -923,7 +945,7 @@
    "ultima": "28/11 03h30",
    "ultima_iso": "2026-11-28T03:30-03:00",
    "pauta_atualizada_em": "2026-11-27T14:48-03:00",
-   "horas_sem_atualizar": 18.5,
+   "horas_sem_atualizar": 18.6,
    "principal": false,
    "manchetes": [
     {
@@ -1298,20 +1320,40 @@
  ],
  "breves_no_feed": 6,
  "breves_faltam": 6,
- "breves_sugeridas": [],
+ "breves_sugeridas": [
+  {
+   "assunto": "Tribunal do Mar rejeita pedido argentino contra exploração britânica nas Malvinas",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Tribunal do Mar rejeita pedido argentino contra exploração britânica nas Malvinas",
+     "url": "https://jovempan.com.br/mundo/tribunal-do-mar-rejeita-pedido-argentino-contra-exploracao-britanica-nas-malvinas/",
+     "hora": "28/11 09h26"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Tribunal rejeita pedido da Argentina para interromper atividades petrolíferas do Reino Unido perto das Malvinas",
+     "url": "https://valor.globo.com/mundo/noticia/2026/11/28/tribunal-rejeita-pedido-da-argentina-para-interromper-atividades-petroliferas-do-reino-unido-perto-das-malvinas.ghtml",
+     "hora": "28/11 09h10"
+    }
+   ]
+  }
+ ],
  "ultima_rodada": "2026-11-28T08:48-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 6 h",
-  "CNN Brasil": "ok: 60 itens, 31 nas últimas 6 h",
+  "CNN Brasil": "ok: 60 itens, 35 nas últimas 6 h",
   "Agência Brasil": "ok: 10 itens, 3 nas últimas 6 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 6 h",
-  "g1": "ok: 100 itens, 98 nas últimas 6 h",
+  "g1": "ok: 100 itens, 100 nas últimas 6 h",
   "g1 Política": "ok: 100 itens, 2 nas últimas 6 h",
-  "g1 Economia": "ok: 100 itens, 5 nas últimas 6 h",
-  "g1 Mundo": "ok: 100 itens, 9 nas últimas 6 h",
+  "g1 Economia": "ok: 100 itens, 4 nas últimas 6 h",
+  "g1 Mundo": "ok: 100 itens, 8 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 1 nas últimas 6 h",
-  "ge": "ok: 100 itens, 59 nas últimas 6 h",
-  "Folha Poder": "ok: 100 itens, 2 nas últimas 6 h",
+  "ge": "ok: 100 itens, 61 nas últimas 6 h",
+  "Folha Poder": "ok: 100 itens, 3 nas últimas 6 h",
   "Folha Mercado": "ok: 100 itens, 5 nas últimas 6 h",
   "Folha Cotidiano": "ok: 100 itens, 4 nas últimas 6 h",
   "Folha Mundo": "ok: 100 itens, 4 nas últimas 6 h",
@@ -1321,11 +1363,11 @@
   "BBC News Brasil": "ok: 31 itens, 2 nas últimas 6 h",
   "Agência Senado": "ok: 15 itens, 0 nas últimas 6 h",
   "Agência Câmara": "ok: 20 itens, 0 nas últimas 6 h",
-  "Estadão Política": "ok: 20 itens, 3 nas últimas 6 h",
+  "Estadão Política": "ok: 20 itens, 4 nas últimas 6 h",
   "Estadão Economia": "ok: 20 itens, 2 nas últimas 6 h",
   "Estadão Brasil": "ok: 20 itens, 1 nas últimas 6 h",
   "Estadão Internacional": "ok: 20 itens, 2 nas últimas 6 h",
-  "O Globo": "ok: 100 itens, 75 nas últimas 6 h",
+  "O Globo": "ok: 100 itens, 77 nas últimas 6 h",
   "Valor Econômico": "ok: 100 itens, 19 nas últimas 6 h",
   "Exame": "ok: 25 itens, 25 nas últimas 6 h",
   "Veja": "ok: 20 itens, 18 nas últimas 6 h",
@@ -1337,7 +1379,7 @@
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
   "CartaCapital": "ok: 20 itens, 8 nas últimas 6 h",
-  "Brasil de Fato": "ok: 99 itens, 1 nas últimas 6 h",
+  "Brasil de Fato": "ok: 99 itens, 4 nas últimas 6 h",
   "ICL Notícias": "ok: 10 itens, 9 nas últimas 6 h"
  }
 }
