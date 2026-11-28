@@ -1,22 +1,104 @@
 {
- "gerado": "2026-11-28T08:44-03:00",
+ "gerado": "2026-11-28T08:55-03:00",
  "desde": "2026-11-28T08:17-03:00",
  "feed_atualizado_em": "2026-11-28T08:27:00-03:00",
  "resumo": {
-  "manchetes": 29,
-  "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 26,
+  "manchetes": 53,
+  "assuntos_novos_relevantes": 1,
+  "assuntos_novos": 48,
   "pautas_com_novidade": 0,
   "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 7,
-  "acionar_itens": 0,
+  "pautas_com_relatos": 8,
+  "acionar_itens": 1,
   "ja_avaliados": 0
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (26 assuntos fora do feed, 7 pautas com relatos)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 3 veículos em 90 min (politica)",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Fundação FHC desmente Lula sobre visita ao ex-presidente",
+   "secao": "politica",
+   "n_fontes": 3,
+   "motivo": "assunto novo: 3 veículos em 90 min (politica)",
+   "chave": [
+    "corresponde",
+    "desmente",
+    "fala",
+    "fatos",
+    "fhc",
+    "fundacao",
+    "ingrata",
+    "lamenta",
+    "lula",
+    "presidente",
+    "relato",
+    "repugnante",
+    "sobretudo",
+    "visita"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Fundação FHC desmente Lula sobre visita ao ex-presidente",
+     "url": "https://revistaoeste.com/politica/fundacao-fhc-desmente-lula-sobre-visita-ao-ex-presidente/",
+     "hora": "28/11 08h36",
+     "lide": "Entidade lamenta declaração em que o petista se referiu ao tucano como ‘morto-vivo’"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Fundação FHC lamenta fala de Lula e diz que relato não corresponde a fatos",
+     "url": "https://www.cnnbrasil.com.br/politica/fundacao-fhc-lamenta-fala-de-lula-e-diz-que-relato-nao-corresponde-a-fatos/",
+     "hora": "28/11 08h28",
+     "lide": "Em agenda de governo no Rio de Janeiro, presidente afirmou ter visitado ex-mandatário e disse que ele \"não vive\" mais e é um \"morto-vivo\" por causa de seu estado de saúde"
+    },
+    {
+     "veiculo": "Estadão Política",
+     "titulo": "Fala de Lula sobre FHC foi repugnante e, sobretudo, ingrata",
+     "url": "https://www.estadao.com.br/politica/fabiano-lana/fala-de-lula-sobre-fhc-foi-repugnante-e-sobretudo-ingrata/",
+     "hora": "28/11 08h20",
+     "lide": "Ao, na prática, insultar o ex-presidente, Lula revelou que em alguma parte de sua mente despreza uma parcela da sociedade brasileira que resolveu, no final das contas, apoiá-lo"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
+  {
+   "assunto": "Fundação FHC desmente Lula sobre visita ao ex-presidente",
+   "secao": "politica",
+   "n_fontes": 3,
+   "fontes": [
+    "cnn",
+    "estadao",
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Fundação FHC desmente Lula sobre visita ao ex-presidente",
+     "url": "https://revistaoeste.com/politica/fundacao-fhc-desmente-lula-sobre-visita-ao-ex-presidente/",
+     "hora": "28/11 08h36"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Fundação FHC lamenta fala de Lula e diz que relato não corresponde a fatos",
+     "url": "https://www.cnnbrasil.com.br/politica/fundacao-fhc-lamenta-fala-de-lula-e-diz-que-relato-nao-corresponde-a-fatos/",
+     "hora": "28/11 08h28"
+    },
+    {
+     "veiculo": "Estadão Política",
+     "titulo": "Fala de Lula sobre FHC foi repugnante e, sobretudo, ingrata",
+     "url": "https://www.estadao.com.br/politica/fabiano-lana/fala-de-lula-sobre-fhc-foi-repugnante-e-sobretudo-ingrata/",
+     "hora": "28/11 08h20"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-11-28T08:36-03:00"
+  },
   {
    "assunto": "Explosão perto de escola mata 7 estudantes e fere cerca de 100 no Afeganistão",
    "secao": "mundo",
@@ -45,24 +127,24 @@
    "ultima_iso": "2026-11-28T08:32-03:00"
   },
   {
-   "assunto": "100 melhores músicas da história: Chico, Milton Nascimento e Lô Borges na lista",
-   "secao": "economia",
+   "assunto": "'Quem ama cuida': Ademir prepara fuga",
+   "secao": null,
    "n_fontes": 1,
    "fontes": [
-    "im"
+    "oglobo"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "InfoMoney",
-     "titulo": "100 melhores músicas da história: Chico, Milton Nascimento e Lô Borges na lista",
-     "url": "https://www.infomoney.com.br/brasil/100-melhores-musicas-da-historia-chico-buarque-milton-nascimento-e-lo-borges-na-lista/",
-     "hora": "28/11 08h25"
+     "veiculo": "O Globo",
+     "titulo": "'Quem ama cuida': Ademir prepara fuga",
+     "url": "https://oglobo.globo.com/play/novelas/noticia/2026/11/28/quem-ama-cuida-ademir-prepara-fuga.ghtml",
+     "hora": "28/11 08h40"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T08:25-03:00"
+   "ultima_iso": "2026-11-28T08:40-03:00"
   },
   {
    "assunto": "Acidente entre ônibus e caminhão na Dutra deixa 48 pessoas com ferimentos leves e moderados",
@@ -145,6 +227,26 @@
    "ultima_iso": "2026-11-28T08:30-03:00"
   },
   {
+   "assunto": "Ação de atacante contra o Guarani por salários atrasados cita ajuda para pagar aluguel",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Ação de atacante contra o Guarani por salários atrasados cita ajuda para pagar aluguel",
+     "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/guarani/noticia/2026/11/28/acao-de-atacante-contra-o-guarani-por-salarios-atrasados-cita-ajuda-para-pagar-aluguel.ghtml",
+     "hora": "28/11 08h47"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T08:47-03:00"
+  },
+  {
    "assunto": "BC anuncia leilões de linha no total de até US$ 2 bilhões para 2ª-feira",
    "secao": "economia",
    "n_fontes": 1,
@@ -185,6 +287,26 @@
    "ultima_iso": "2026-11-28T08:38-03:00"
   },
   {
+   "assunto": "Como funcionava esquema liderado por instrutor de tiro que desviava armas e munições para facções no ES e RJ",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Como funcionava esquema liderado por instrutor de tiro que desviava armas e munições para facções no ES e RJ",
+     "url": "https://g1.globo.com/es/espirito-santo/noticia/2026/11/28/como-funcionava-esquema-liderado-por-instrutor-de-tiro-que-desviava-armas-e-municoes-para-faccoes-no-es-e-rj.ghtml",
+     "hora": "28/11 08h39"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T08:39-03:00"
+  },
+  {
    "assunto": "Coreia do Sul monitora possível encontro entre Kim Jong-un e Xi Jinping",
    "secao": "mundo",
    "n_fontes": 1,
@@ -223,6 +345,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-28T08:32-03:00"
+  },
+  {
+   "assunto": "Decoração de Natal de SP alvo de críticas: o que se sabe e o que falta esclarecer?",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "im"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Decoração de Natal de SP alvo de críticas: o que se sabe e o que falta esclarecer?",
+     "url": "https://www.infomoney.com.br/brasil/decoracao-de-natal-de-sp-alvo-de-criticas-o-que-se-sabe-e-o-que-falta-esclarecer/",
+     "hora": "28/11 08h46"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T08:46-03:00"
   },
   {
    "assunto": "Denúncia anônima levou à prisão de pais suspeitos de manter filha em cárcere privado por 15 anos, em João Pessoa",
@@ -278,6 +420,26 @@
    "lixo": true
   },
   {
+   "assunto": "EUA anunciam que dispararam contra navio que tentava furar bloqueio a portos do Irã",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "im"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "EUA anunciam que dispararam contra navio que tentava furar bloqueio a portos do Irã",
+     "url": "https://www.infomoney.com.br/mundo/eua-anunciam-que-dispararam-contra-navio-que-tentava-furar-bloqueio-a-portos-do-ira/",
+     "hora": "28/11 08h50"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T08:50-03:00"
+  },
+  {
    "assunto": "Ecus confirma mais dois reforços para a Série A4 do Paulistão",
    "secao": "esportes",
    "n_fontes": 1,
@@ -298,6 +460,26 @@
    "ultima_iso": "2026-11-28T08:31-03:00"
   },
   {
+   "assunto": "Foguete sul-coreano deve ser lançado de Alcântara (MA) neste domingo; veja detalhes",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Foguete sul-coreano deve ser lançado de Alcântara (MA) neste domingo; veja detalhes",
+     "url": "https://www.cnnbrasil.com.br/ciencia/foguete-sul-coreano-deve-ser-lancado-de-alcantara-ma-neste-domingo-veja-detalhes/",
+     "hora": "28/11 08h46"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T08:46-03:00"
+  },
+  {
    "assunto": "Fundador da Binance, CZ critica ‘complacência’ e ‘falta de foco na segurança’ em caso de ataque hacker",
    "secao": null,
    "n_fontes": 1,
@@ -316,26 +498,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-28T08:26-03:00"
-  },
-  {
-   "assunto": "Fundação FHC desmente Lula sobre visita ao ex-presidente",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "oeste"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Fundação FHC desmente Lula sobre visita ao ex-presidente",
-     "url": "https://revistaoeste.com/politica/fundacao-fhc-desmente-lula-sobre-visita-ao-ex-presidente/",
-     "hora": "28/11 08h36"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T08:36-03:00"
   },
   {
    "assunto": "Gafisa adia balanços de 2026 para o fim de janeiro",
@@ -398,6 +560,106 @@
    "ultima_iso": "2026-11-28T08:26-03:00"
   },
   {
+   "assunto": "Homem é preso após cortar fios de energia em cima de poste no interior do Ceará",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Homem é preso após cortar fios de energia em cima de poste no interior do Ceará",
+     "url": "https://g1.globo.com/ce/ceara/noticia/2026/11/28/homem-e-preso-apos-cortar-fios-de-energia-em-cima-de-poste-no-interior-do-ceara.ghtml",
+     "hora": "28/11 08h42"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T08:42-03:00"
+  },
+  {
+   "assunto": "Incêndio em prédio deixa oito feridos, entre eles um bebê de 4 meses, no Centro de SP",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Incêndio em prédio deixa oito feridos, entre eles um bebê de 4 meses, no Centro de SP",
+     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/11/28/incendio-em-predio-deixa-oito-feridos-entre-eles-um-bebe-de-4-meses-no-centro-de-sp.ghtml",
+     "hora": "28/11 08h47"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T08:47-03:00"
+  },
+  {
+   "assunto": "Kate Middleton escala montanhas e luta contra o câncer em um documentário íntimo",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "im"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Kate Middleton escala montanhas e luta contra o câncer em um documentário íntimo",
+     "url": "https://www.infomoney.com.br/mundo/kate-middleton-escala-montanhas-e-luta-contra-o-cancer-em-um-documentario-intimo/",
+     "hora": "28/11 08h53"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T08:53-03:00"
+  },
+  {
+   "assunto": "Linha 17-Ouro do Metrô de SP é totalmente paralisada após falha no fornecimento de energia",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Linha 17-Ouro do Metrô de SP é totalmente paralisada após falha no fornecimento de energia",
+     "url": "https://oglobo.globo.com/brasil/sao-paulo/noticia/2026/11/28/linha-17-ouro-do-metro-de-sp-e-totalmente-paralisada-apos-falha-no-fornecimento-de-energia.ghtml",
+     "hora": "28/11 08h37"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T08:37-03:00"
+  },
+  {
+   "assunto": "Marinha suspende buscas por pescadores desaparecidos há 9 dias no Pantanal de MS",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Marinha suspende buscas por pescadores desaparecidos há 9 dias no Pantanal de MS",
+     "url": "https://g1.globo.com/ms/mato-grosso-do-sul/noticia/2026/11/28/marinha-suspende-buscas-por-pescadores-desaparecidos-ha-9-dias-no-pantanal-de-ms.ghtml",
+     "hora": "28/11 08h49"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-28T08:49-03:00"
+  },
+  {
    "assunto": "Miguel de Unamuno, ensaísta, romancista, poeta, dramaturgo, filósofo e acadêmico espanhol, sobre como ajudar os outros: “Não dê a ninguém o que ele pede, mas o que você entende que",
    "secao": null,
    "n_fontes": 1,
@@ -436,126 +698,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-28T08:20-03:00"
-  },
-  {
-   "assunto": "S&P eleva rating da África do Sul de BB para BB+ em prêmio por consolidação fiscal",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "im"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "S&P eleva rating da África do Sul de BB para BB+ em prêmio por consolidação fiscal",
-     "url": "https://www.infomoney.com.br/economia/sp-eleva-rating-da-africa-do-sul-de-bb-para-bb-em-premio-por-consolidacao-fiscal/",
-     "hora": "28/11 08h34"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T08:34-03:00"
-  },
-  {
-   "assunto": "SP oferece livros gratuitos para ensinar como funcionam os impostos",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "p360"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Poder360",
-     "titulo": "SP oferece livros gratuitos para ensinar como funcionam os impostos",
-     "url": "https://www.poder360.com.br/poder-cultura/sp-oferece-livros-gratuitos-para-ensinar-como-funcionam-os-impostos/",
-     "hora": "28/11 08h30"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T08:30-03:00"
-  },
-  {
-   "assunto": "Siga: eleição no Corinthians define hoje o novo presidente do clube",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Siga: eleição no Corinthians define hoje o novo presidente do clube",
-     "url": "https://ge.globo.com/futebol/times/corinthians/ao-vivo/aqui-e-corinthians.ghtml",
-     "hora": "28/11 08h33"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T08:33-03:00"
-  },
-  {
-   "assunto": "Turquia, Paquistão e Arábia Saudita avançam na criação de comando militar conjunto",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "oeste"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Turquia, Paquistão e Arábia Saudita avançam na criação de comando militar conjunto",
-     "url": "https://revistaoeste.com/mundo/turquia-paquistao-e-arabia-saudita-avancam-na-criacao-de-comando-militar-conjunto/",
-     "hora": "28/11 08h29"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T08:29-03:00"
-  },
-  {
-   "assunto": "Vila do Triatlo Metrópoles Endurance conta com ativações de patrocinadores",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Vila do Triatlo Metrópoles Endurance conta com ativações de patrocinadores",
-     "url": "https://www.metropoles.com/esportes/vila-do-triatlo-metropoles-endurance-conta-com-ativacoes-de-patrocinadores",
-     "hora": "28/11 08h35"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T08:35-03:00"
-  },
-  {
-   "assunto": "É golpe: Falsas pesquisas de satisfação prometem recompensas de até R$ 2 mil",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "im"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "É golpe: Falsas pesquisas de satisfação prometem recompensas de até R$ 2 mil",
-     "url": "https://www.infomoney.com.br/brasil/e-golpe-falsas-pesquisas-de-satisfacao-prometem-recompensas-de-ate-r-2-mil/",
-     "hora": "28/11 08h41"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-28T08:41-03:00"
   }
  ],
  "em_pautas": {},
@@ -570,7 +712,7 @@
    "ultima": "28/11 04h00",
    "ultima_iso": "2026-11-28T04:00-03:00",
    "pauta_atualizada_em": "2026-11-27T21:48-03:00",
-   "horas_sem_atualizar": 10.9,
+   "horas_sem_atualizar": 11.1,
    "principal": true,
    "manchetes": [
     {
@@ -578,27 +720,6 @@
      "titulo": "Caso Master mantém disputa no STF sobre quem vai comandar investigações",
      "url": "https://www.cnnbrasil.com.br/politica/caso-master-mantem-disputa-no-stf-sobre-quem-vai-comandar-investigacoes/",
      "hora": "28/11 04h00"
-    }
-   ]
-  },
-  "lula-messias-stf-jantar": {
-   "n": 1,
-   "n_fontes": 1,
-   "fontes": [
-    "valor"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "28/11 02h39",
-   "ultima_iso": "2026-11-28T02:39-03:00",
-   "pauta_atualizada_em": "2026-11-27T06:53-03:00",
-   "horas_sem_atualizar": 25.9,
-   "principal": true,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Mobilização para indicação de mulher negra ao STF é legítima, diz ministra de Lula",
-     "url": "https://valor.globo.com/politica/noticia/2026/11/28/mobilizao-para-indicao-de-mulher-negra-ao-stf-legtima-diz-ministra-de-lula.ghtml",
-     "hora": "28/11 02h39"
     }
    ]
   },
@@ -612,7 +733,7 @@
    "ultima": "28/11 06h00",
    "ultima_iso": "2026-11-28T06:00-03:00",
    "pauta_atualizada_em": "2026-11-27T10:48-03:00",
-   "horas_sem_atualizar": 21.9,
+   "horas_sem_atualizar": 22.1,
    "principal": false,
    "manchetes": [
     {
@@ -636,7 +757,7 @@
    "ultima": "28/11 08h13",
    "ultima_iso": "2026-11-28T08:13-03:00",
    "pauta_atualizada_em": "2026-11-25T06:52-03:00",
-   "horas_sem_atualizar": 73.9,
+   "horas_sem_atualizar": 74.1,
    "principal": false,
    "manchetes": [
     {
@@ -671,6 +792,27 @@
     }
    ]
   },
+  "flavio-emendas-eua-2027": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "cc"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "28/11 08h13",
+   "ultima_iso": "2026-11-28T08:13-03:00",
+   "pauta_atualizada_em": "2026-11-27T18:48-03:00",
+   "horas_sem_atualizar": 14.1,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "Em fuga nos EUA, Flávio Bolsonaro ataca Dino por suspender suas emendas",
+     "url": "https://www.cartacapital.com.br/politica/em-fuga-nos-eua-flavio-bolsonaro-ataca-dino-por-suspender-suas-emendas/",
+     "hora": "28/11 08h13"
+    }
+   ]
+  },
   "macron-carne-brasil-itamaraty": {
    "n": 1,
    "n_fontes": 1,
@@ -681,7 +823,7 @@
    "ultima": "28/11 05h30",
    "ultima_iso": "2026-11-28T05:30-03:00",
    "pauta_atualizada_em": "2026-11-26T21:48-03:00",
-   "horas_sem_atualizar": 34.9,
+   "horas_sem_atualizar": 35.1,
    "principal": false,
    "manchetes": [
     {
@@ -702,7 +844,7 @@
    "ultima": "28/11 05h30",
    "ultima_iso": "2026-11-28T05:30-03:00",
    "pauta_atualizada_em": "2026-11-27T06:50-03:00",
-   "horas_sem_atualizar": 25.9,
+   "horas_sem_atualizar": 26.1,
    "principal": false,
    "manchetes": [
     {
@@ -723,7 +865,7 @@
    "ultima": "28/11 05h30",
    "ultima_iso": "2026-11-28T05:30-03:00",
    "pauta_atualizada_em": "2026-11-27T05:00-03:00",
-   "horas_sem_atualizar": 27.7,
+   "horas_sem_atualizar": 27.9,
    "principal": false,
    "manchetes": [
     {
@@ -737,6 +879,27 @@
      "titulo": "Reforma tributária muda dinâmica do mercado imobiliário, pode pressionar margens e encarecer imóveis",
      "url": "https://www.estadao.com.br/economia/negocios/reforma-tributaria-muda-dinamica-do-mercado-imobiliario-pode-pressionar-margens-e-encarecer-imoveis/",
      "hora": "28/11 05h30"
+    }
+   ]
+  },
+  "lula-camilo-santana-casa-civil": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "28/11 03h30",
+   "ultima_iso": "2026-11-28T03:30-03:00",
+   "pauta_atualizada_em": "2026-11-27T14:48-03:00",
+   "horas_sem_atualizar": 18.1,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Camilo Santana larga na frente em disputa interna no PT, mas terá desafios à frente da Casa Civil do Lula 4; saiba quais",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/11/28/camilo-santana-larga-na-frente-em-disputa-interna-no-pt-mas-tera-desafios-a-frente-da-casa-civil-do-lula-4-saiba-quais.ghtml",
+     "hora": "28/11 03h30"
     }
    ]
   }
@@ -1105,44 +1268,44 @@
  "breves_no_feed": 6,
  "breves_faltam": 6,
  "breves_sugeridas": [],
- "ultima_rodada": "2026-11-28T08:27-03:00",
+ "ultima_rodada": "2026-11-28T08:48-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 6 h",
-  "CNN Brasil": "ok: 60 itens, 29 nas últimas 6 h",
+  "CNN Brasil": "ok: 60 itens, 31 nas últimas 6 h",
   "Agência Brasil": "ok: 10 itens, 2 nas últimas 6 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 6 h",
-  "g1": "ok: 100 itens, 84 nas últimas 6 h",
+  "g1": "ok: 100 itens, 93 nas últimas 6 h",
   "g1 Política": "ok: 100 itens, 2 nas últimas 6 h",
   "g1 Economia": "ok: 100 itens, 5 nas últimas 6 h",
   "g1 Mundo": "ok: 100 itens, 8 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 1 nas últimas 6 h",
-  "ge": "ok: 100 itens, 57 nas últimas 6 h",
+  "ge": "ok: 100 itens, 55 nas últimas 6 h",
   "Folha Poder": "ok: 100 itens, 2 nas últimas 6 h",
   "Folha Mercado": "ok: 100 itens, 5 nas últimas 6 h",
   "Folha Cotidiano": "ok: 100 itens, 4 nas últimas 6 h",
-  "Folha Mundo": "ok: 100 itens, 5 nas últimas 6 h",
+  "Folha Mundo": "ok: 100 itens, 4 nas últimas 6 h",
   "Folha Educação": "ok: 100 itens, 1 nas últimas 6 h",
   "Folha Esporte": "ok: 100 itens, 0 nas últimas 6 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 6 h",
   "BBC News Brasil": "ok: 31 itens, 1 nas últimas 6 h",
   "Agência Senado": "ok: 15 itens, 0 nas últimas 6 h",
   "Agência Câmara": "ok: 20 itens, 0 nas últimas 6 h",
-  "Estadão Política": "ok: 20 itens, 2 nas últimas 6 h",
+  "Estadão Política": "ok: 20 itens, 3 nas últimas 6 h",
   "Estadão Economia": "ok: 20 itens, 2 nas últimas 6 h",
   "Estadão Brasil": "ok: 20 itens, 1 nas últimas 6 h",
   "Estadão Internacional": "ok: 20 itens, 2 nas últimas 6 h",
-  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
-  "Valor Econômico": "ok: 100 itens, 16 nas últimas 6 h",
+  "O Globo": "ok: 100 itens, 83 nas últimas 6 h",
+  "Valor Econômico": "ok: 100 itens, 14 nas últimas 6 h",
   "Exame": "ok: 25 itens, 25 nas últimas 6 h",
   "Veja": "ok: 20 itens, 16 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 0 nas últimas 6 h",
-  "DW Brasil": "ok: 59 itens, 1 nas últimas 6 h",
+  "DW Brasil": "ok: 60 itens, 2 nas últimas 6 h",
   "Gazeta do Povo República": "ok: 55 itens, 0 nas últimas 6 h",
   "Gazeta do Povo Economia": "ok: 41 itens, 0 nas últimas 6 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 6 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
-  "CartaCapital": "ok: 20 itens, 4 nas últimas 6 h",
+  "CartaCapital": "ok: 20 itens, 8 nas últimas 6 h",
   "Brasil de Fato": "ok: 99 itens, 1 nas últimas 6 h",
   "ICL Notícias": "ok: 10 itens, 8 nas últimas 6 h"
  }
