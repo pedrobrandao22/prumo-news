@@ -1,22 +1,120 @@
 {
- "gerado": "2026-11-29T05:54-03:00",
+ "gerado": "2026-11-29T06:04-03:00",
  "desde": "2026-11-28T23:58-03:00",
  "feed_atualizado_em": "2026-11-29T00:08:00-03:00",
  "resumo": {
-  "manchetes": 318,
+  "manchetes": 335,
   "assuntos_novos_relevantes": 5,
-  "assuntos_novos": 220,
-  "pautas_com_novidade": 3,
+  "assuntos_novos": 235,
+  "pautas_com_novidade": 4,
   "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 3,
-  "acionar_itens": 0,
+  "pautas_com_relatos": 4,
+  "acionar_itens": 1,
   "ja_avaliados": 0
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (220 assuntos fora do feed, 3 pautas com relatos)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 3 veículos em 90 min (economia)",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "‘Cisne negro’, dólar em queda: o que o mercado diz, em palavras e números, sobre Trabuco na Fazenda",
+   "secao": "economia",
+   "n_fontes": 4,
+   "motivo": "assunto novo: 3 veículos em 90 min (economia)",
+   "chave": [
+    "alta",
+    "cisne",
+    "companheiro",
+    "defesa",
+    "desafios",
+    "dolar",
+    "emprego",
+    "euforia",
+    "fazenda",
+    "firme",
+    "juros",
+    "lula",
+    "mercado",
+    "negro",
+    "numeros",
+    "palavras",
+    "previdencia",
+    "queda",
+    "respaldam",
+    "riscos",
+    "trabuco"
+   ],
+   "pid_provavel": "dolar-volta-acima-5",
+   "acao": "atualiza: dolar-volta-acima-5 (provável; confira que é o mesmo assunto)",
+   "manchetes": [
+    {
+     "veiculo": "Estadão Economia",
+     "titulo": "‘Cisne negro’, dólar em queda: o que o mercado diz, em palavras e números, sobre Trabuco na Fazenda",
+     "url": "https://www.estadao.com.br/economia/cisne-negro-dolar-em-queda-o-que-o-mercado-diz-em-palavras-e-numeros-sobre-trabuco-na-fazenda/",
+     "hora": "29/11 05h30",
+     "lide": "Uma análise do ‘Estadão’ sobre as repercussões mostra que a reação mistura euforia de curto prazo com a ressalva de que o novo ministro precisará de autonomia e de proteção contra o ‘fogo amigo’"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Mercado em alta e defesa firme de Lula respaldam Trabuco na Fazenda",
+     "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/mercado-em-alta-e-defesa-firme-de-lula-respaldam-trabuco-na-fazenda/",
+     "hora": "29/11 04h20",
+     "lide": "Nomeação do executivo do Bradesco ao comando da economia gera euforia no mercado, mas enfrenta críticas de parte da base do governo; presidente chama banqueiro de \"companheiro\""
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Trabuco na Fazenda: após euforia do mercado, veja os desafios para juros, Previdência e emprego",
+     "url": "https://g1.globo.com/economia/noticia/2026/11/29/trabuco-na-fazenda-apos-euforia-do-mercado-veja-os-desafios-para-juros-previdencia-e-emprego.ghtml",
+     "hora": "29/11 04h01",
+     "lide": "Economistas ouvidos pelo g1 esperam maior rigor fiscal e autonomia na condução da economia, mas apontam a necessidade de preservar programas sociais e investimentos."
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
+  {
+   "assunto": "‘Cisne negro’, dólar em queda: o que o mercado diz, em palavras e números, sobre Trabuco na Fazenda",
+   "secao": "economia",
+   "n_fontes": 4,
+   "fontes": [
+    "cnn",
+    "estadao",
+    "g1",
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Economia",
+     "titulo": "‘Cisne negro’, dólar em queda: o que o mercado diz, em palavras e números, sobre Trabuco na Fazenda",
+     "url": "https://www.estadao.com.br/economia/cisne-negro-dolar-em-queda-o-que-o-mercado-diz-em-palavras-e-numeros-sobre-trabuco-na-fazenda/",
+     "hora": "29/11 05h30"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Mercado em alta e defesa firme de Lula respaldam Trabuco na Fazenda",
+     "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/mercado-em-alta-e-defesa-firme-de-lula-respaldam-trabuco-na-fazenda/",
+     "hora": "29/11 04h20"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Trabuco na Fazenda: após euforia do mercado, veja os desafios para juros, Previdência e emprego",
+     "url": "https://g1.globo.com/economia/noticia/2026/11/29/trabuco-na-fazenda-apos-euforia-do-mercado-veja-os-desafios-para-juros-previdencia-e-emprego.ghtml",
+     "hora": "29/11 04h01"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Os desafios e os riscos para o companheiro Trabuco",
+     "url": "https://oglobo.globo.com/blogs/bernardo-mello-franco/coluna/2026/11/os-desafios-e-os-riscos-para-o-companheiro-trabuco.ghtml",
+     "hora": "29/11 01h21"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-11-29T05:30-03:00",
+   "pid_provavel": "dolar-volta-acima-5"
+  },
   {
    "assunto": "Com dois gols contra das anfitriãs, seleção feminina empata com o Japão em amistoso",
    "secao": "esportes",
@@ -50,41 +148,6 @@
    ],
    "n_fontes_90min": 3,
    "ultima_iso": "2026-11-29T05:03-03:00"
-  },
-  {
-   "assunto": "Mercado em alta e defesa firme de Lula respaldam Trabuco na Fazenda",
-   "secao": "economia",
-   "n_fontes": 3,
-   "fontes": [
-    "cnn",
-    "g1",
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Mercado em alta e defesa firme de Lula respaldam Trabuco na Fazenda",
-     "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/mercado-em-alta-e-defesa-firme-de-lula-respaldam-trabuco-na-fazenda/",
-     "hora": "29/11 04h20"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Trabuco na Fazenda: após euforia do mercado, veja os desafios para juros, Previdência e emprego",
-     "url": "https://g1.globo.com/economia/noticia/2026/11/29/trabuco-na-fazenda-apos-euforia-do-mercado-veja-os-desafios-para-juros-previdencia-e-emprego.ghtml",
-     "hora": "29/11 04h01"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Os desafios e os riscos para o companheiro Trabuco",
-     "url": "https://oglobo.globo.com/blogs/bernardo-mello-franco/coluna/2026/11/os-desafios-e-os-riscos-para-o-companheiro-trabuco.ghtml",
-     "hora": "29/11 01h21"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-11-29T04:20-03:00",
-   "pid_provavel": "lula-trabuco-fazenda-haddad-usp"
   },
   {
    "assunto": "Mike Love, vocalista e um dos fundadores dos Beach Boys, morre aos 85 anos",
@@ -351,32 +414,31 @@
    "ultima_iso": "2026-11-29T05:30-03:00"
   },
   {
-   "assunto": "Horóscopo do dia: previsão para os 12 signos em 29/11/2026",
-   "secao": null,
+   "assunto": "Leia as pesquisas sobre a disputa entre direita e esquerda na Espanha",
+   "secao": "mundo",
    "n_fontes": 2,
    "fontes": [
-    "antag",
-    "met"
+    "cnn",
+    "p360"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "O Antagonista",
-     "titulo": "Horóscopo do dia: previsão para os 12 signos em 29/11/2026",
-     "url": "https://oantagonista.com.br/ladooa/variedades/horoscopo-do-dia-previsao-para-os-12-signos-em-29-11-2026/",
-     "hora": "29/11 03h04"
+     "veiculo": "Poder360",
+     "titulo": "Leia as pesquisas sobre a disputa entre direita e esquerda na Espanha",
+     "url": "https://www.poder360.com.br/poder-internacional/leia-as-pesquisas-sobre-a-disputa-entre-direita-e-esquerda-na-espanha/",
+     "hora": "29/11 05h58"
     },
     {
-     "veiculo": "Metrópoles",
-     "titulo": "Horóscopo 2026: confira a previsão de hoje (29/11) para seu signo",
-     "url": "https://www.metropoles.com/vida-e-estilo/horoscopo/horoscopo-2026-confira-a-previsao-de-hoje-29-11-para-seu-signo",
-     "hora": "29/11 02h00"
+     "veiculo": "CNN Brasil",
+     "titulo": "Espanha decide entre governo mais à esquerda ou volta da direita",
+     "url": "https://www.cnnbrasil.com.br/internacional/espanha-decide-pedro-sanchez-alberto-feijoo-vox/",
+     "hora": "29/11 03h00"
     }
    ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-11-29T03:04-03:00",
-   "lixo": true
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-29T05:58-03:00"
   },
   {
    "assunto": "‘Replicar o Janonismo na Espanha são outros quinhentos. A vida digital é diferente da no Brasil', diz autor de manual para derrotar a extrema direita",
@@ -660,26 +722,6 @@
    "ultima_iso": "2026-11-29T03:00-03:00"
   },
   {
-   "assunto": "A hipótese de Riemann, a IA e uma prova que humanos não conseguem ler",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "p360"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Poder360",
-     "titulo": "A hipótese de Riemann, a IA e uma prova que humanos não conseguem ler",
-     "url": "https://www.poder360.com.br/poder-tech/a-hipotese-de-riemann-a-ia-e-uma-prova-que-humanos-nao-conseguem-ler/",
-     "hora": "29/11 05h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-29T05:00-03:00"
-  },
-  {
    "assunto": "A praia mais animada da terra onde Cabral chegou em 1500 reúne megabarracas de axé, mar morno e a maior oferta de hotéis da cidade baiana",
    "secao": null,
    "n_fontes": 1,
@@ -780,6 +822,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-29T05:00-03:00"
+  },
+  {
+   "assunto": "Alagoano de 8 anos tem superdotação reconhecida, toca piano desde os 5 e é campeão de xadrez",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Alagoano de 8 anos tem superdotação reconhecida, toca piano desde os 5 e é campeão de xadrez",
+     "url": "https://g1.globo.com/al/alagoas/noticia/2026/11/29/alagoano-de-8-anos-tem-superdotacao-reconhecida-toca-piano-desde-os-5-e-e-campeao-de-xadrez.ghtml",
+     "hora": "29/11 04h01"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-29T04:01-03:00"
   }
  ],
  "em_pautas": {
@@ -836,6 +898,18 @@
      "hora": "29/11 04h00"
     }
    ]
+  },
+  "lula-janja-coordena-posse": {
+   "secao": "politica",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Política",
+     "titulo": "Trump será convidado para posse de Lula; diplomatas veem caso distinto ao de Milei",
+     "url": "https://www.estadao.com.br/politica/coluna-do-estadao/trump-sera-convidado-para-posse-de-lula-diplomatas-veem-caso-distinto-ao-de-milei/",
+     "hora": "29/11 05h30"
+    }
+   ]
   }
  },
  "novos_relatos": {
@@ -849,7 +923,7 @@
    "ultima": "29/11 04h00",
    "ultima_iso": "2026-11-29T04:00-03:00",
    "pauta_atualizada_em": "2026-11-27T23:30-03:00",
-   "horas_sem_atualizar": 30.4,
+   "horas_sem_atualizar": 30.6,
    "principal": false,
    "manchetes": [
     {
@@ -882,7 +956,7 @@
    "ultima": "29/11 04h00",
    "ultima_iso": "2026-11-29T04:00-03:00",
    "pauta_atualizada_em": "2026-11-27T05:00-03:00",
-   "horas_sem_atualizar": 48.9,
+   "horas_sem_atualizar": 49.1,
    "principal": false,
    "manchetes": [
     {
@@ -890,6 +964,27 @@
      "titulo": "Reforma tributária: a um mês da CBS, falta de regras dificulta preparo das empresas para novo imposto",
      "url": "https://oglobo.globo.com/economia/noticia/2026/11/29/reforma-tributaria-a-um-mes-da-cbs-falta-de-regras-dificulta-preparo-das-empresas-para-novo-imposto.ghtml",
      "hora": "29/11 04h00"
+    }
+   ]
+  },
+  "lula-janja-coordena-posse": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "estadao"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "29/11 05h30",
+   "ultima_iso": "2026-11-29T05:30-03:00",
+   "pauta_atualizada_em": "2026-11-28T18:48-03:00",
+   "horas_sem_atualizar": 11.3,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Política",
+     "titulo": "Trump será convidado para posse de Lula; diplomatas veem caso distinto ao de Milei",
+     "url": "https://www.estadao.com.br/politica/coluna-do-estadao/trump-sera-convidado-para-posse-de-lula-diplomatas-veem-caso-distinto-ao-de-milei/",
+     "hora": "29/11 05h30"
     }
    ]
   },
@@ -903,7 +998,7 @@
    "ultima": "29/11 02h14",
    "ultima_iso": "2026-11-29T02:14-03:00",
    "pauta_atualizada_em": "2026-11-28T18:48-03:00",
-   "horas_sem_atualizar": 11.1,
+   "horas_sem_atualizar": 11.3,
    "principal": false,
    "manchetes": [
     {
@@ -1431,11 +1526,30 @@
      "hora": "29/11 00h00"
     }
    ]
+  },
+  {
+   "assunto": "Leia as pesquisas sobre a disputa entre direita e esquerda na Espanha",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Leia as pesquisas sobre a disputa entre direita e esquerda na Espanha",
+     "url": "https://www.poder360.com.br/poder-internacional/leia-as-pesquisas-sobre-a-disputa-entre-direita-e-esquerda-na-espanha/",
+     "hora": "29/11 05h58"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Espanha decide entre governo mais à esquerda ou volta da direita",
+     "url": "https://www.cnnbrasil.com.br/internacional/espanha-decide-pedro-sanchez-alberto-feijoo-vox/",
+     "hora": "29/11 03h00"
+    }
+   ]
   }
  ],
  "ultima_rodada": "2026-11-29T00:08-03:00",
  "fontes": {
-  "Poder360": "ok: 10 itens, 6 nas últimas 6 h",
+  "Poder360": "ok: 10 itens, 10 nas últimas 6 h",
   "CNN Brasil": "ok: 60 itens, 15 nas últimas 6 h",
   "Agência Brasil": "ok: 10 itens, 0 nas últimas 6 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 6 h",
@@ -1444,30 +1558,30 @@
   "g1 Economia": "ok: 100 itens, 10 nas últimas 6 h",
   "g1 Mundo": "ok: 100 itens, 5 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 2 nas últimas 6 h",
-  "ge": "ok: 100 itens, 45 nas últimas 6 h",
-  "Folha Poder": "ok: 100 itens, 0 nas últimas 6 h",
+  "ge": "ok: 100 itens, 43 nas últimas 6 h",
+  "Folha Poder": "ok: 100 itens, 1 nas últimas 6 h",
   "Folha Mercado": "ok: 100 itens, 2 nas últimas 6 h",
   "Folha Cotidiano": "ok: 100 itens, 4 nas últimas 6 h",
   "Folha Mundo": "ok: 100 itens, 3 nas últimas 6 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 6 h",
   "Folha Esporte": "ok: 100 itens, 2 nas últimas 6 h",
-  "InfoMoney": "ok: 10 itens, 6 nas últimas 6 h",
+  "InfoMoney": "ok: 10 itens, 7 nas últimas 6 h",
   "BBC News Brasil": "ok: 31 itens, 0 nas últimas 6 h",
   "Agência Senado": "ok: 15 itens, 0 nas últimas 6 h",
   "Agência Câmara": "ok: 20 itens, 0 nas últimas 6 h",
-  "Estadão Política": "ok: 20 itens, 0 nas últimas 6 h",
-  "Estadão Economia": "ok: 20 itens, 2 nas últimas 6 h",
-  "Estadão Brasil": "ok: 20 itens, 0 nas últimas 6 h",
+  "Estadão Política": "ok: 20 itens, 3 nas últimas 6 h",
+  "Estadão Economia": "ok: 20 itens, 6 nas últimas 6 h",
+  "Estadão Brasil": "ok: 20 itens, 1 nas últimas 6 h",
   "Estadão Internacional": "ok: 20 itens, 1 nas últimas 6 h",
   "O Globo": "ok: 100 itens, 70 nas últimas 6 h",
-  "Valor Econômico": "ok: 100 itens, 3 nas últimas 6 h",
-  "Exame": "ok: 25 itens, 2 nas últimas 6 h",
-  "Veja": "ok: 20 itens, 0 nas últimas 6 h",
+  "Valor Econômico": "ok: 100 itens, 2 nas últimas 6 h",
+  "Exame": "ok: 25 itens, 3 nas últimas 6 h",
+  "Veja": "ok: 20 itens, 1 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 0 nas últimas 6 h",
   "DW Brasil": "ok: 61 itens, 0 nas últimas 6 h",
   "Gazeta do Povo República": "ok: 45 itens, 1 nas últimas 6 h",
   "Gazeta do Povo Economia": "ok: 27 itens, 1 nas últimas 6 h",
-  "Revista Oeste": "ok: 10 itens, 0 nas últimas 6 h",
+  "Revista Oeste": "ok: 10 itens, 1 nas últimas 6 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
   "CartaCapital": "ok: 20 itens, 5 nas últimas 6 h",
