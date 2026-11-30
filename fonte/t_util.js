@@ -20,6 +20,15 @@ const matarServidores = () => { for (const s of SERVIDORES) { try { if (s.exitCo
 process.on('exit', matarServidores);
 for (const sinal of ['SIGTERM', 'SIGINT', 'SIGHUP']) process.once(sinal, () => { matarServidores(); process.exit(128 + ({ SIGTERM: 15, SIGINT: 2, SIGHUP: 1 })[sinal]) });
 // feed de teste com horário "agora" (para não aparecer o aviso de atraso nas capturas)
+// 30/11: a Agenda da edição fixa tem datas de 26 a 28/11; com o relógio real elas ficam vencidas e a Agenda some do app
+// (bateria vermelha em t_etapa43/44/45). Esta função empurra as datas da agenda para que a primeira caia em hoje (SP).
+function agendaDeHoje(f) {
+  if (!f || !Array.isArray(f.agenda) || !f.agenda.length) return f;
+  const dia = d => Date.parse(d + 'T12:00:00Z'), hoje = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+  const ini = f.agenda.map(a => a.data).sort()[0], dif = Math.round((dia(hoje) - dia(ini)) / 86400e3);
+  f.agenda.forEach(a => { a.data = new Date(dia(a.data) + dif * 86400e3).toISOString().slice(0, 10); });
+  return f;
+}
 function feedFresco(pasta) {
   const f = JSON.parse(fs.readFileSync(path.join(AQUI, 'app', 'feed.json'), 'utf8'));
   const d = new Date(Date.now() - 12 * 60000);
@@ -66,4 +75,4 @@ async function gerarConvite(page) {
   if (!(await page.$('[data-gerarconvite]'))) console.log('    | convite: a folha não abriu ' + JSON.stringify(await page.evaluate(() => ({ uid: typeof S !== 'undefined' && !!S.uid, membro: typeof S !== 'undefined' && !!S.membro, folha: (document.querySelector('.sheet') || {}).textContent || null })).catch(e => String(e))).slice(0, 300));
   await page.$eval('[data-gerarconvite]', e => { e.scrollIntoView({ block: 'center' }); e.click() });
 }
-module.exports = { REPO, servir, feedFresco, sleep, ok, erros, foto, navegador, formatosTodos, esperar, gerarConvite, SHOTS, resumo: () => ({ OKS, FALHAS, RES }) };
+module.exports = { REPO, servir, feedFresco, agendaDeHoje, sleep, ok, erros, foto, navegador, formatosTodos, esperar, gerarConvite, SHOTS, resumo: () => ({ OKS, FALHAS, RES }) };
