@@ -1,26 +1,72 @@
 {
- "gerado": "2026-11-30T14:59-03:00",
+ "gerado": "2026-11-30T15:10-03:00",
  "desde": "2026-11-30T14:40-03:00",
  "feed_atualizado_em": "2026-11-30T14:50:00-03:00",
  "resumo": {
-  "manchetes": 48,
-  "assuntos_novos_relevantes": 1,
-  "assuntos_novos": 44,
+  "manchetes": 99,
+  "assuntos_novos_relevantes": 3,
+  "assuntos_novos": 91,
   "pautas_com_novidade": 2,
   "pautas_com_novidade_3_fontes": 0,
   "pautas_com_relatos": 11,
-  "acionar_itens": 0,
-  "ja_avaliados": 3
+  "acionar_itens": 1,
+  "ja_avaliados": 4
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (44 assuntos fora do feed, 11 pautas com relatos, 3 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 3 veículos em 90 min (politica)",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Valdemar elogia Trabuco e Alckmin e diz querer conversar com Lula: ‘Maior interesse’",
+   "secao": "politica",
+   "n_fontes": 3,
+   "motivo": "assunto novo: 3 veículos em 90 min (politica)",
+   "chave": [
+    "alckmin",
+    "conversar",
+    "conversara",
+    "elogia",
+    "indulto",
+    "interesse",
+    "lula",
+    "maior",
+    "melhor",
+    "poderia",
+    "presos",
+    "querer",
+    "trabuco",
+    "valdemar"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Valdemar elogia Trabuco e Alckmin e diz querer conversar com Lula: ‘Maior interesse’",
+     "url": "https://jovempan.com.br/politica/valdemar-elogia-trabuco-e-alckmin-e-diz-querer-conversar-com-lula-maior-interesse/",
+     "hora": "30/11 15h06",
+     "lide": "Declaração do presidente do PL acontece após o cancelamento de uma reunião com o petista; um dos temas seria um eventual indulto ao ex-presidente Jair Bolsonaro"
+    },
+    {
+     "veiculo": "Exame",
+     "titulo": "Valdemar elogia Trabuco e Alckmin e diz que conversará com Lula sobre indulto a presos do 8/1",
+     "url": "https://exame.com/brasil/valdemar-elogia-trabuco-e-alckmin-e-diz-que-conversara-com-lula-sobre-indulto-a-presos-do-8-1/",
+     "hora": "30/11 14h59"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Valdemar elogia Alckmin e Trabuco no Lula 4: \"Não poderia ser melhor\"",
+     "url": "https://www.metropoles.com/brasil/valdemar-elogia-alckmin-e-trabuco-no-lula-4-nao-poderia-ser-melhor",
+     "hora": "30/11 14h41"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
    "assunto": "Brasil cria 3.271 vagas de trabalho em outubro, pior resultado mensal desde 2020, aponta Caged",
    "secao": "politica",
-   "n_fontes": 3,
+   "n_fontes": 4,
    "fontes": [
     "ex",
     "folha",
@@ -46,10 +92,84 @@
      "titulo": "Brasil tem pior outubro na geração de novos empregos durante governo Lula",
      "url": "https://g1.globo.com/economia/noticia/2026/11/30/brasil-3-mil-empregos-no-mes-de-outubro.ghtml",
      "hora": "30/11 14h43"
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Brasil abre 3.271 vagas formais de trabalho em outubro, bem abaixo do esperado",
+     "url": "https://www.infomoney.com.br/economia/brasil-abre-3-271-vagas-formais-de-trabalho-em-outubro-bem-abaixo-do-esperado/",
+     "hora": "30/11 15h02"
     }
    ],
    "n_fontes_90min": 3,
    "ultima_iso": "2026-11-30T14:45-03:00"
+  },
+  {
+   "assunto": "Dívida pública sobe 1,25% e chega a R$ 9,5 trilhões em outubro",
+   "secao": "economia",
+   "n_fontes": 3,
+   "fontes": [
+    "met",
+    "p360",
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Dívida pública sobe 1,25% e chega a R$ 9,5 trilhões em outubro",
+     "url": "https://www.poder360.com.br/poder-economia/divida-publica-sobe-125-e-chega-a-r-95-trilhoes-em-outubro/",
+     "hora": "30/11 15h08"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Dívida Pública Federal alcança R$ 9,5 trilhões em outubro, alta de 1,25% em relação a setembro",
+     "url": "https://valor.globo.com/financas/noticia/2026/11/30/divida-publica-federal-alcanca-r-95-tri-em-outubro-alta-de-125percent-em-relacao-a-setembro.ghtml",
+     "hora": "30/11 14h59"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Dívida pública federal sobe e atinge R$ 9,5 trilhões em outubro de 2026",
+     "url": "https://www.metropoles.com/brasil/divida-publica-federal-sobe-e-atinge-r-95-trilhoes-em-outubro-de-2026",
+     "hora": "30/11 14h55"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-11-30T15:08-03:00"
+  },
+  {
+   "assunto": "Valdemar elogia Trabuco e Alckmin e diz querer conversar com Lula: ‘Maior interesse’",
+   "secao": "politica",
+   "n_fontes": 3,
+   "fontes": [
+    "ex",
+    "jp",
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Valdemar elogia Trabuco e Alckmin e diz querer conversar com Lula: ‘Maior interesse’",
+     "url": "https://jovempan.com.br/politica/valdemar-elogia-trabuco-e-alckmin-e-diz-querer-conversar-com-lula-maior-interesse/",
+     "hora": "30/11 15h06"
+    },
+    {
+     "veiculo": "Exame",
+     "titulo": "Valdemar elogia Trabuco e Alckmin e diz que conversará com Lula sobre indulto a presos do 8/1",
+     "url": "https://exame.com/brasil/valdemar-elogia-trabuco-e-alckmin-e-diz-que-conversara-com-lula-sobre-indulto-a-presos-do-8-1/",
+     "hora": "30/11 14h59"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Valdemar elogia Alckmin e Trabuco no Lula 4: \"Não poderia ser melhor\"",
+     "url": "https://www.metropoles.com/brasil/valdemar-elogia-alckmin-e-trabuco-no-lula-4-nao-poderia-ser-melhor",
+     "hora": "30/11 14h41"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-11-30T15:06-03:00"
   },
   {
    "assunto": "13º salário cai nesta Cyber Monday: veja como se proteger de golpes em compras",
@@ -112,6 +232,46 @@
    "ultima_iso": "2026-11-30T14:49-03:00"
   },
   {
+   "assunto": "Antes da matrícula, a visita: 10 perguntas que os pais devem fazer no campus da faculdade",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "ex"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Antes da matrícula, a visita: 10 perguntas que os pais devem fazer no campus da faculdade",
+     "url": "https://exame.com/carreira/antes-da-matricula-a-visita-10-perguntas-que-os-pais-devem-fazer-no-campus-da-faculdade/",
+     "hora": "30/11 14h55"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T14:55-03:00"
+  },
+  {
+   "assunto": "Apoio do União Brasil a Lula envolve ministérios e banco estatal; veja lista",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "veja"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Apoio do União Brasil a Lula envolve ministérios e banco estatal; veja lista",
+     "url": "https://veja.abril.com.br/brasil/apoio-do-uniao-brasil-a-lula-envolve-ministerios-e-banco-estatal-veja-lista/",
+     "hora": "30/11 15h01"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T15:01-03:00"
+  },
+  {
    "assunto": "Atlético-MG e Nike lançam edição especial de kit para Everson; veja imagens e o valor",
    "secao": "esportes",
    "n_fontes": 1,
@@ -130,6 +290,67 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-30T14:44-03:00"
+  },
+  {
+   "assunto": "BTG cria fundo para comprar consignados do BRB com travas contra agravamento da crise",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "gp"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Gazeta do Povo Economia",
+     "titulo": "BTG cria fundo para comprar consignados do BRB com travas contra agravamento da crise",
+     "url": "https://www.gazetadopovo.com.br/economia/btg-cria-fundo-para-comprar-consignados-do-brb-com-travas-contra-agravamento-da-crise/",
+     "hora": "30/11 15h07"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T15:07-03:00"
+  },
+  {
+   "assunto": "Babu Santana explica fala sobre privilégios de Ana Paula Renault no BBB 26",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Babu Santana explica fala sobre privilégios de Ana Paula Renault no BBB 26",
+     "url": "https://www.metropoles.com/colunas/fabia-oliveira/babu-santana-explica-fala-sobre-privilegios-de-ana-paula-renault-no-bbb-26",
+     "hora": "30/11 15h02"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-11-30T15:02-03:00",
+   "lixo": true
+  },
+  {
+   "assunto": "CGU nega acesso a documentos da COP30 e avalia impor sigilo",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "CGU nega acesso a documentos da COP30 e avalia impor sigilo",
+     "url": "https://revistaoeste.com/no-ponto/cgu-nega-acesso-a-documentos-da-cop30-e-avalia-impor-sigilo/",
+     "hora": "30/11 15h04"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T15:04-03:00"
   },
   {
    "assunto": "Cancelado debate sobre aumento da violência sexual contra crianças e adolescentes",
@@ -152,6 +373,66 @@
    "ultima_iso": "2026-11-30T14:53-03:00"
   },
   {
+   "assunto": "Cancelado seminário sobre atuação da Comissão da Amazônia em defesa dos povos originários e tradicionais",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "agcamara"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Agência Câmara",
+     "titulo": "Cancelado seminário sobre atuação da Comissão da Amazônia em defesa dos povos originários e tradicionais",
+     "url": "https://www.camara.leg.br/noticias/1323195-cancelado-seminario-sobre-atuacao-da-comissao-da-amazonia-em-defesa-dos-povos-originarios-e-tradicionais",
+     "hora": "30/11 14h58"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T14:58-03:00"
+  },
+  {
+   "assunto": "Carro roubado é encontrado escondido em área de mata em Curvelo",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Carro roubado é encontrado escondido em área de mata em Curvelo",
+     "url": "https://g1.globo.com/mg/grande-minas/noticia/2026/11/30/carro-roubado-e-encontrado-escondido-em-area-de-mata-em-curvelo.ghtml",
+     "hora": "30/11 15h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T15:00-03:00"
+  },
+  {
+   "assunto": "Casal ilhado por alagamento é resgatado pelos bombeiros com sofá adaptado como bote em MG",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Casal ilhado por alagamento é resgatado pelos bombeiros com sofá adaptado como bote em MG",
+     "url": "https://g1.globo.com/mg/sul-de-minas/noticia/2026/11/30/casal-ilhado-por-alagamento-e-resgatado-pelos-bombeiros-com-sofa-adaptado-como-bote-em-mg.ghtml",
+     "hora": "30/11 14h58"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T14:58-03:00"
+  },
+  {
    "assunto": "Combinar cor da parede com madeira e pedra exige olhar técnico",
    "secao": "esportes",
    "n_fontes": 1,
@@ -170,6 +451,86 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-30T14:50-03:00"
+  },
+  {
+   "assunto": "Comissão aprova incentivo a tecnologias de conforto e acessibilidade no transporte público",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "agcamara"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Agência Câmara",
+     "titulo": "Comissão aprova incentivo a tecnologias de conforto e acessibilidade no transporte público",
+     "url": "https://www.camara.leg.br/noticias/1324017-comissao-aprova-incentivo-a-tecnologias-de-conforto-e-acessibilidade-no-transporte-publico",
+     "hora": "30/11 15h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T15:00-03:00"
+  },
+  {
+   "assunto": "Como integrar humanos e máquinas de forma prática e colaborativa?",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "ex"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Como integrar humanos e máquinas de forma prática e colaborativa?",
+     "url": "https://exame.com/inteligencia-artificial/como-integrar-humanos-e-maquinas-de-forma-pratica-e-colaborativa/",
+     "hora": "30/11 15h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T15:00-03:00"
+  },
+  {
+   "assunto": "Como o empreendedor pode cobrar resultados sem sobrecarregar equipes",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "ex"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Como o empreendedor pode cobrar resultados sem sobrecarregar equipes",
+     "url": "https://exame.com/bussola/como-o-empreendedor-pode-cobrar-resultados-sem-sobrecarregar-equipes/",
+     "hora": "30/11 15h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T15:00-03:00"
+  },
+  {
+   "assunto": "Cresol realiza 1º Encontro Nacional do Potencializa Elas",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Cresol realiza 1º Encontro Nacional do Potencializa Elas",
+     "url": "https://g1.globo.com/pr/parana/especial-publicitario/cresol/guia-de-solucoes-financeiras/noticia/2026/11/30/cresol-realiza-1o-encontro-nacional-do-potencializa-elas.ghtml",
+     "hora": "30/11 14h57"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T14:57-03:00"
   },
   {
    "assunto": "De olho no Palmeiras, Toluca jogará semifinal do Mexicano com metade do elenco; entenda",
@@ -192,6 +553,46 @@
    "ultima_iso": "2026-11-30T14:48-03:00"
   },
   {
+   "assunto": "Deborah Secco revela como gravar 'Bruna Surfistinha 2' a fez repensar maternidade: 'Estamos num momento de muito julgamento e preconceito'",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "bbc"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "BBC News Brasil",
+     "titulo": "Deborah Secco revela como gravar 'Bruna Surfistinha 2' a fez repensar maternidade: 'Estamos num momento de muito julgamento e preconceito'",
+     "url": "https://www.bbc.com/portuguese/articles/cmqlq9k4dv06o?at_medium=RSS&at_campaign=rss",
+     "hora": "30/11 15h07"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T15:07-03:00"
+  },
+  {
+   "assunto": "DigiOdonto compra MarcAI e amplia uso de IA na odontologia",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "DigiOdonto compra MarcAI e amplia uso de IA na odontologia",
+     "url": "https://valor.globo.com/patrocinado/dino/noticia/2026/11/30/digiodonto-compra-marcai-e-amplia-uso-de-ia-na-odontologia-1.ghtml",
+     "hora": "30/11 15h01"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T15:01-03:00"
+  },
+  {
    "assunto": "Dino segue Moraes e vota para manter passaportes de Flávio cancelados",
    "secao": "politica",
    "n_fontes": 1,
@@ -212,27 +613,7 @@
    "ultima_iso": "2026-11-30T14:57-03:00"
   },
   {
-   "assunto": "Dívida pública federal sobe e atinge R$ 9,5 trilhões em outubro de 2026",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Dívida pública federal sobe e atinge R$ 9,5 trilhões em outubro de 2026",
-     "url": "https://www.metropoles.com/brasil/divida-publica-federal-sobe-e-atinge-r-95-trilhoes-em-outubro-de-2026",
-     "hora": "30/11 14h55"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T14:55-03:00"
-  },
-  {
-   "assunto": "Eles disseram 'sim' há 70 anos e hoje celebram o amor ao lado de 76 descendentes em bodas de vinho",
+   "assunto": "Eles disseram 'sim' há 70 anos e hoje celebram o amor ao lado de 3 gerações em bodas de vinho",
    "secao": null,
    "n_fontes": 1,
    "fontes": [
@@ -243,13 +624,53 @@
    "manchetes": [
     {
      "veiculo": "g1",
-     "titulo": "Eles disseram 'sim' há 70 anos e hoje celebram o amor ao lado de 76 descendentes em bodas de vinho",
+     "titulo": "Eles disseram 'sim' há 70 anos e hoje celebram o amor ao lado de 3 gerações em bodas de vinho",
      "url": "https://g1.globo.com/ms/mato-grosso-do-sul/noticia/2026/11/30/eles-disseram-sim-ha-70-anos-e-hoje-celebram-o-amor-ao-lado-de-76-descendentes-em-bodas-de-vinho.ghtml",
      "hora": "30/11 14h49"
     }
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-30T14:49-03:00"
+  },
+  {
+   "assunto": "Entenda a derrota da Argentina para limitar exploração de petróleo nas Malvinas",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "ex"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Entenda a derrota da Argentina para limitar exploração de petróleo nas Malvinas",
+     "url": "https://exame.com/mundo/entenda-a-derrota-da-argentina-para-limitar-exploracao-de-petroleo-nas-malvinas/",
+     "hora": "30/11 15h04"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T15:04-03:00"
+  },
+  {
+   "assunto": "Exposição de Cabelo tem na curadoria Luiz Zerbini, igualmente expoente da arte contemporânea",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Exposição de Cabelo tem na curadoria Luiz Zerbini, igualmente expoente da arte contemporânea",
+     "url": "https://oglobo.globo.com/blogs/ancelmo-gois/post/2026/11/exposicao-de-cabelo-tem-na-curadoria-luiz-zerbini-igualmente-expoente-da-arte-contemporanea.ghtml",
+     "hora": "30/11 14h47"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T14:47-03:00"
   },
   {
    "assunto": "Falha técnica causa atrasos e estações lotadas no VLT no litoral de SP na véspera da cobrança de tarifa",
@@ -265,367 +686,6 @@
      "veiculo": "g1",
      "titulo": "Falha técnica causa atrasos e estações lotadas no VLT no litoral de SP na véspera da cobrança de tarifa",
      "url": "https://g1.globo.com/sp/santos-regiao/noticia/2026/11/30/falha-tecnica-causa-atrasos-e-estacoes-lotadas-no-vlt-na-vespera-da-cobranca-de-tarifa-no-litoral-de-sp.ghtml",
-     "hora": "30/11 14h44"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T14:44-03:00"
-  },
-  {
-   "assunto": "Foz do Iguaçu no verão: o que muda nos passeios com o calor",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Foz do Iguaçu no verão: o que muda nos passeios com o calor",
-     "url": "https://g1.globo.com/pr/parana/especial-publicitario/visit-iguassu/visite-foz-do-iguacu/noticia/2026/11/30/foz-do-iguacu-no-verao-o-que-muda-nos-passeios-com-o-calor.ghtml",
-     "hora": "30/11 14h46"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T14:46-03:00"
-  },
-  {
-   "assunto": "Gakiya diz que conversaria com Alckmin sobre cargo no ministério de Segurança Pública",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "ex"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "Gakiya diz que conversaria com Alckmin sobre cargo no ministério de Segurança Pública",
-     "url": "https://exame.com/brasil/gakiya-diz-que-conversaria-com-alckmin-sobre-cargo-no-ministerio-de-seguranca-publica/",
-     "hora": "30/11 14h44"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T14:44-03:00"
-  },
-  {
-   "assunto": "Homem invade quintal de casa em MG e acaba em cima de poste de iluminação",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Homem invade quintal de casa em MG e acaba em cima de poste de iluminação",
-     "url": "https://www.metropoles.com/minas-gerais/homem-invade-quintal-de-casa-em-mg-e-acaba-em-cima-de-poste-de-iluminacao",
-     "hora": "30/11 14h48"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T14:48-03:00"
-  },
-  {
-   "assunto": "Justiça suspende dívida de R$ 862,65 milhões do Corinthians por 60 dias",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "jp"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Justiça suspende dívida de R$ 862,65 milhões do Corinthians por 60 dias",
-     "url": "https://jovempan.com.br/esportes/futebol/corinthians/justica-suspende-divida-de-r-86265-milhoes-do-corinthians-por-60-dias/",
-     "hora": "30/11 14h59"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T14:59-03:00"
-  },
-  {
-   "assunto": "Liberais flexibilizam \"cordão sanitário\" contra ultradireita e reacendem debate na Alemanha",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "dw"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "DW Brasil",
-     "titulo": "Liberais flexibilizam \"cordão sanitário\" contra ultradireita e reacendem debate na Alemanha",
-     "url": "https://www.dw.com/pt-br/liberais-flexibilizam-cordão-sanitário-contra-ultradireita-e-reacendem-debate-na-alemanha/a-80100025?maca=bra-rss-br-all-1030-rdf",
-     "hora": "30/11 14h49"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T14:49-03:00"
-  },
-  {
-   "assunto": "Licor de doce de leite produzido em Guarapari conquista prêmio máximo em concurso internacional",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Licor de doce de leite produzido em Guarapari conquista prêmio máximo em concurso internacional",
-     "url": "https://g1.globo.com/es/espirito-santo/noticia/2026/11/30/licor-de-doce-de-leite-produzido-em-guarapari-conquista-premio-maximo-em-concurso-internacional.ghtml",
-     "hora": "30/11 14h47"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T14:47-03:00"
-  },
-  {
-   "assunto": "Lula se reúne com presidente do BB em momento de expectativa sobre troca de comando",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "im"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Lula se reúne com presidente do BB em momento de expectativa sobre troca de comando",
-     "url": "https://www.infomoney.com.br/politica/lula-se-reune-com-presidente-do-bb-em-momento-de-expectativa-sobre-troca-de-comando/",
-     "hora": "30/11 14h48"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T14:48-03:00"
-  },
-  {
-   "assunto": "MP pede que TCU investigue sigilos do governo Lula; será o relator Nardes",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "im"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "MP pede que TCU investigue sigilos do governo Lula; será o relator Nardes",
-     "url": "https://www.infomoney.com.br/politica/mp-pede-que-tcu-investigue-sigilos-do-governo-lula-sera-o-relator-nardes/",
-     "hora": "30/11 14h54"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T14:54-03:00"
-  },
-  {
-   "assunto": "Menina de 3 anos morre esfaqueada dentro de casa em Contagem; mãe é presa",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Menina de 3 anos morre esfaqueada dentro de casa em Contagem; mãe é presa",
-     "url": "https://www.metropoles.com/minas-gerais/menina-de-3-anos-morre-esfaqueada-dentro-de-casa-em-contagem-mae-e-presa",
-     "hora": "30/11 14h52"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T14:52-03:00"
-  },
-  {
-   "assunto": "Milei se recusa a parabenizar Lula, mas garante que comércio com Brasil segue intacto",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "im"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Milei se recusa a parabenizar Lula, mas garante que comércio com Brasil segue intacto",
-     "url": "https://www.infomoney.com.br/politica/milei-se-recusa-a-parabenizar-lula-mas-garante-que-comercio-com-brasil-segue-intacto/",
-     "hora": "30/11 14h53"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T14:53-03:00"
-  },
-  {
-   "assunto": "Missão Libertadores: Santos depende só de si para conquistar vaga",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Missão Libertadores: Santos depende só de si para conquistar vaga",
-     "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/11/30/missao-libertadores-santos-depende-so-de-si-para-conquistar-vaga.ghtml",
-     "hora": "30/11 14h42"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T14:42-03:00"
-  },
-  {
-   "assunto": "Morador deixa de pagar a taxa do condomínio e descobre que continuar sendo proprietário do apartamento não garante seu direito de votar nas assembleias",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Morador deixa de pagar a taxa do condomínio e descobre que continuar sendo proprietário do apartamento não garante seu direito de votar nas assembleias",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/morador-deixa-de-pagar-a-taxa-do-condominio-e-descobre-que-continuar-sendo-proprietario-do-apartamento-nao-garante-seu-direito-de-votar-nas-assembleias/",
-     "hora": "30/11 14h53"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T14:53-03:00"
-  },
-  {
-   "assunto": "Mãe é presa no RJ por agredir filho adolescente e ameaçar esfaqueá-lo",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Mãe é presa no RJ por agredir filho adolescente e ameaçar esfaqueá-lo",
-     "url": "https://www.metropoles.com/colunas/mirelle-pinheiro/mae-e-presa-no-rj-por-agredir-filho-adolescente-e-ameacar-esfaquea-lo",
-     "hora": "30/11 14h44"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T14:44-03:00"
-  },
-  {
-   "assunto": "Neymar irá reunir Romário, Gabigol e outros nomes do futebol em amistoso beneficente na Vila Belmiro",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Neymar irá reunir Romário, Gabigol e outros nomes do futebol em amistoso beneficente na Vila Belmiro",
-     "url": "https://ge.globo.com/sp/santos-e-regiao/noticia/2026/11/30/neymar-ira-reunir-romario-gabigol-e-outros-nomes-do-futebol-em-amistoso-beneficente-na-vila-belmiro.ghtml",
-     "hora": "30/11 14h54"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T14:54-03:00"
-  },
-  {
-   "assunto": "Oito em cada dez CMOs veem fluência financeira como habilidade crítica até 2028",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "ex"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "Oito em cada dez CMOs veem fluência financeira como habilidade crítica até 2028",
-     "url": "https://exame.com/carreira/oito-em-cada-dez-cmos-veem-fluencia-financeira-como-habilidade-critica-ate-2028/",
-     "hora": "30/11 14h47"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T14:47-03:00"
-  },
-  {
-   "assunto": "Onde assistir ao 'BBB 27'? Veja como acompanhar ao vivo",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "ex"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "Onde assistir ao 'BBB 27'? Veja como acompanhar ao vivo",
-     "url": "https://exame.com/pop/onde-assistir-ao-bbb-27-veja-como-acompanhar-ao-vivo/",
-     "hora": "30/11 14h48"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-11-30T14:48-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Os nomes do Centrão para a Esplanada do Lula 4",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "cc"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "CartaCapital",
-     "titulo": "Os nomes do Centrão para a Esplanada do Lula 4",
-     "url": "https://www.cartacapital.com.br/politica/os-nomes-do-centrao-para-a-esplanada-do-lula-4/",
-     "hora": "30/11 14h47"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T14:47-03:00"
-  },
-  {
-   "assunto": "Paula Fernandes estreia turnê que celebra 30 anos de carreira em SP",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Paula Fernandes estreia turnê que celebra 30 anos de carreira em SP",
-     "url": "https://g1.globo.com/guia/guia-sp/noticia/2026/11/30/paula-fernandes-estreia-turne-que-celebra-30-anos-de-carreira-em-sp.ghtml",
      "hora": "30/11 14h44"
     }
    ],
@@ -672,7 +732,7 @@
    "ultima": "30/11 14h42",
    "ultima_iso": "2026-11-30T14:42-03:00",
    "pauta_atualizada_em": "2026-11-28T21:48-03:00",
-   "horas_sem_atualizar": 41.2,
+   "horas_sem_atualizar": 41.4,
    "principal": false,
    "manchetes": [
     {
@@ -695,6 +755,27 @@
     }
    ]
   },
+  "dolar-volta-acima-5": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "30/11 13h19",
+   "ultima_iso": "2026-11-30T13:19-03:00",
+   "pauta_atualizada_em": "2026-11-30T10:48-03:00",
+   "horas_sem_atualizar": 4.4,
+   "principal": true,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Dólar opera com volatilidade, após forte queda na semana passada; Bolsa avança",
+     "url": "https://oglobo.globo.com/economia/financas/ao-vivo/ibovespa-hoje-acompanhe-bolsa-e-dolar.ghtml",
+     "hora": "30/11 13h19"
+    }
+   ]
+  },
   "fies-2026-2-vagas-remanescentes": {
    "n": 1,
    "n_fontes": 1,
@@ -705,7 +786,7 @@
    "ultima": "30/11 13h49",
    "ultima_iso": "2026-11-30T13:49-03:00",
    "pauta_atualizada_em": "2026-11-19T06:52-03:00",
-   "horas_sem_atualizar": 272.1,
+   "horas_sem_atualizar": 272.3,
    "principal": false,
    "manchetes": [
     {
@@ -726,7 +807,7 @@
    "ultima": "30/11 15h00",
    "ultima_iso": "2026-11-30T15:00-03:00",
    "pauta_atualizada_em": "2026-11-30T14:48-03:00",
-   "horas_sem_atualizar": 0.2,
+   "horas_sem_atualizar": 0.4,
    "principal": true,
    "manchetes": [
     {
@@ -738,17 +819,18 @@
    ]
   },
   "valdemar-lula-encontro-anistia": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 3,
+   "n_fontes": 3,
    "fontes": [
     "g1",
+    "oglobo",
     "p360"
    ],
    "n_fontes_90min": 2,
    "ultima": "30/11 14h39",
    "ultima_iso": "2026-11-30T14:39-03:00",
    "pauta_atualizada_em": "2026-11-30T06:56-03:00",
-   "horas_sem_atualizar": 8.1,
+   "horas_sem_atualizar": 8.2,
    "principal": true,
    "manchetes": [
     {
@@ -762,24 +844,31 @@
      "titulo": "Valdemar Costa Neto diz que pode remarcar encontro com Lula e elogia escolha de Trabuco para Fazenda",
      "url": "https://g1.globo.com/politica/blog/andreia-sadi/post/2026/11/30/valdemar-costa-neto-entevista-estudioi.ghtml",
      "hora": "30/11 14h13"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Valdemar ignorou Flávio Bolsonaro ao marcar encontro com Lula",
+     "url": "https://oglobo.globo.com/blogs/bela-megale/post/2026/11/valdemar-ignorou-flavio-bolsonaro-ao-marcar-encontro-com-lula.ghtml",
+     "hora": "30/11 11h08"
     }
    ]
   },
   "alasca-terremoto-aleutas-tsunami": {
-   "n": 5,
-   "n_fontes": 5,
+   "n": 6,
+   "n_fontes": 6,
    "fontes": [
     "cnn",
     "estadao",
     "g1",
+    "oglobo",
     "valor",
     "veja"
    ],
-   "n_fontes_90min": 4,
+   "n_fontes_90min": 5,
    "ultima": "30/11 13h06",
    "ultima_iso": "2026-11-30T13:06-03:00",
    "pauta_atualizada_em": "2026-11-30T04:44-03:00",
-   "horas_sem_atualizar": 10.3,
+   "horas_sem_atualizar": 10.4,
    "principal": false,
    "manchetes": [
     {
@@ -799,6 +888,12 @@
      "titulo": "Terremoto de magnitude 6,8 atinge o sul do México e aciona alerta sísmico na capital",
      "url": "https://valor.globo.com/mundo/noticia/2026/11/30/terremoto-de-magnitude-68-atinge-o-sul-do-mxico-e-aciona-alerta-ssmico-na-capital.ghtml",
      "hora": "30/11 11h28"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Terremoto de magnitude 6,8 atinge sul do México e é sentido na capital; vídeos mostram tremores",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/11/30/terremoto-de-magnitude-68-atinge-sul-do-mexico-e-e-sentido-na-capital.ghtml",
+     "hora": "30/11 11h10"
     },
     {
      "veiculo": "CNN Brasil",
@@ -825,7 +920,7 @@
    "ultima": "30/11 11h15",
    "ultima_iso": "2026-11-30T11:15-03:00",
    "pauta_atualizada_em": "2026-11-30T02:35-03:00",
-   "horas_sem_atualizar": 12.4,
+   "horas_sem_atualizar": 12.6,
    "principal": false,
    "manchetes": [
     {
@@ -843,17 +938,16 @@
    ]
   },
   "13o-salario-primeira-parcela-30-11": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 1,
+   "n_fontes": 1,
    "fontes": [
-    "ex",
     "valor"
    ],
    "n_fontes_90min": 1,
    "ultima": "30/11 14h02",
    "ultima_iso": "2026-11-30T14:02-03:00",
    "pauta_atualizada_em": "2026-11-30T08:48-03:00",
-   "horas_sem_atualizar": 6.2,
+   "horas_sem_atualizar": 6.4,
    "principal": false,
    "manchetes": [
     {
@@ -861,33 +955,6 @@
      "titulo": "Segunda parcela do décimo terceiro salário será antecipada em 2026; veja até quando deve ser paga",
      "url": "https://valor.globo.com/legislacao/noticia/2026/11/30/segunda-parcela-do-decimo-terceiro-salario-sera-antecipada-em-2026-veja-ate-quando-deve-ser-paga.ghtml",
      "hora": "30/11 14h02"
-    },
-    {
-     "veiculo": "Exame",
-     "titulo": "13º salário não caiu? Prazo da 1ª parcela acaba hoje; veja o que fazer se não receber",
-     "url": "https://exame.com/invest/minhas-financas/13o-salario-nao-caiu-prazo-da-1a-parcela-acaba-hoje-veja-o-que-fazer-se-nao-receber/",
-     "hora": "30/11 12h04"
-    }
-   ]
-  },
-  "focus-mercado-inflacao-dolar-2026": {
-   "n": 1,
-   "n_fontes": 1,
-   "fontes": [
-    "jp"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "30/11 11h37",
-   "ultima_iso": "2026-11-30T11:37-03:00",
-   "pauta_atualizada_em": "2026-11-30T10:48-03:00",
-   "horas_sem_atualizar": 4.2,
-   "principal": false,
-   "manchetes": [
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Mercado eleva projeções de inflação e dólar para 2026",
-     "url": "https://jovempan.com.br/economia/macroeconomia/mercado-eleva-projecoes-de-inflacao-e-dolar-para-2026/",
-     "hora": "30/11 11h37"
     }
    ]
   },
@@ -902,7 +969,7 @@
    "ultima": "30/11 14h11",
    "ultima_iso": "2026-11-30T14:11-03:00",
    "pauta_atualizada_em": "2026-11-30T14:00-03:00",
-   "horas_sem_atualizar": 1.0,
+   "horas_sem_atualizar": 1.2,
    "principal": false,
    "manchetes": [
     {
@@ -929,7 +996,7 @@
    "ultima": "30/11 14h12",
    "ultima_iso": "2026-11-30T14:12-03:00",
    "pauta_atualizada_em": "2026-11-30T13:30-03:00",
-   "horas_sem_atualizar": 1.5,
+   "horas_sem_atualizar": 1.7,
    "principal": false,
    "manchetes": [
     {
@@ -951,7 +1018,7 @@
    "ultima": "30/11 14h38",
    "ultima_iso": "2026-11-30T14:38-03:00",
    "pauta_atualizada_em": "2026-11-30T13:30-03:00",
-   "horas_sem_atualizar": 1.5,
+   "horas_sem_atualizar": 1.7,
    "principal": false,
    "manchetes": [
     {
@@ -970,6 +1037,24 @@
   }
  },
  "fotos_livres": [
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Nova lei atualiza ECA para garantir educação básica obrigatória",
+   "materia": "https://www.camara.leg.br/noticias/1323921-nova-lei-atualiza-eca-para-garantir-educacao-basica-obrigatoria",
+   "img": "https://www.camara.leg.br/midias/image/2026/11/img20260902154538773-768x473.jpeg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "30/11 15h04",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Comissão aprova incentivo a tecnologias de conforto e acessibilidade no transporte público",
+   "materia": "https://www.camara.leg.br/noticias/1324017-comissao-aprova-incentivo-a-tecnologias-de-conforto-e-acessibilidade-no-transporte-publico",
+   "img": "https://www.camara.leg.br/midias/image/2026/11/img20251008101539613-768x473.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "30/11 15h00",
+   "pid_sugerido": null
+  },
   {
    "veiculo": "Agência Câmara",
    "titulo": "Cancelado debate sobre aumento da violência sexual contra crianças e adolescentes",
@@ -1112,33 +1197,6 @@
    "img": "https://www.camara.leg.br/midias/image/2025/05/img20250527164750434-768x473.jpg",
    "credito": "Foto: Agência Câmara",
    "hora": "30/11 09h59",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Para Alcolumbre, Eunício foi um homem firme e honrou a confiança do povo cearense",
-   "materia": "https://www.camara.leg.br/noticias/1323945-para-alcolumbre-eunicio-foi-um-homem-firme-e-honrou-a-confianca-do-povo-cearense",
-   "img": "https://www.camara.leg.br/midias/image/2026/11/img20261112103127717-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "30/11 09h38",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Comissão debate efeitos do fim do regime de transição do pedágio free flow; participe",
-   "materia": "https://www.camara.leg.br/noticias/1323199-comissao-debate-efeitos-do-fim-do-regime-de-transicao-do-pedagio-free-flow-participe",
-   "img": "https://www.camara.leg.br/midias/image/2025/05/pedagio-free-flow-768x487.png",
-   "credito": "Foto: Agência Câmara",
-   "hora": "30/11 08h37",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Hugo Motta lamenta a morte de Eunício e decreta luto oficial de três dias na Câmara",
-   "materia": "https://www.camara.leg.br/noticias/1324049-hugo-motta-lamenta-a-morte-de-eunicio-e-decreta-luto-oficial-de-tres-dias-na-camara",
-   "img": "https://www.camara.leg.br/midias/image/2026/11/img20261117163522818-768x474.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "30/11 00h20",
    "pid_sugerido": null
   }
  ],
@@ -1621,6 +1679,31 @@
      "hora": "30/11 14h43"
     }
    ]
+  },
+  {
+   "assunto": "Dívida pública sobe 1,25% e chega a R$ 9,5 trilhões em outubro",
+   "secao": "economia",
+   "n_fontes": 3,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Dívida pública sobe 1,25% e chega a R$ 9,5 trilhões em outubro",
+     "url": "https://www.poder360.com.br/poder-economia/divida-publica-sobe-125-e-chega-a-r-95-trilhoes-em-outubro/",
+     "hora": "30/11 15h08"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Dívida Pública Federal alcança R$ 9,5 trilhões em outubro, alta de 1,25% em relação a setembro",
+     "url": "https://valor.globo.com/financas/noticia/2026/11/30/divida-publica-federal-alcanca-r-95-tri-em-outubro-alta-de-125percent-em-relacao-a-setembro.ghtml",
+     "hora": "30/11 14h59"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Dívida pública federal sobe e atinge R$ 9,5 trilhões em outubro de 2026",
+     "url": "https://www.metropoles.com/brasil/divida-publica-federal-sobe-e-atinge-r-95-trilhoes-em-outubro-de-2026",
+     "hora": "30/11 14h55"
+    }
+   ]
   }
  ],
  "ultima_rodada": "2026-11-30T14:50-03:00",
@@ -1632,31 +1715,31 @@
   "g1": "ok: 100 itens, 100 nas últimas 6 h",
   "g1 Política": "ok: 100 itens, 9 nas últimas 6 h",
   "g1 Economia": "ok: 100 itens, 14 nas últimas 6 h",
-  "g1 Mundo": "ok: 100 itens, 14 nas últimas 6 h",
+  "g1 Mundo": "ok: 100 itens, 13 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 6 h",
   "ge": "ok: 100 itens, 100 nas últimas 6 h",
   "Folha Poder": "ok: 100 itens, 9 nas últimas 6 h",
-  "Folha Mercado": "ok: 100 itens, 26 nas últimas 6 h",
+  "Folha Mercado": "ok: 100 itens, 25 nas últimas 6 h",
   "Folha Cotidiano": "ok: 100 itens, 8 nas últimas 6 h",
   "Folha Mundo": "ok: 100 itens, 7 nas últimas 6 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 6 h",
   "Folha Esporte": "ok: 100 itens, 4 nas últimas 6 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 6 h",
   "BBC News Brasil": "ok: 31 itens, 5 nas últimas 6 h",
-  "Agência Senado": "ok: 15 itens, 12 nas últimas 6 h",
-  "Agência Câmara": "ok: 20 itens, 18 nas últimas 6 h",
+  "Agência Senado": "ok: 15 itens, 13 nas últimas 6 h",
+  "Agência Câmara": "ok: 20 itens, 20 nas últimas 6 h",
   "Estadão Política": "ok: 20 itens, 9 nas últimas 6 h",
-  "Estadão Economia": "ok: 20 itens, 8 nas últimas 6 h",
+  "Estadão Economia": "ok: 20 itens, 11 nas últimas 6 h",
   "Estadão Brasil": "ok: 20 itens, 4 nas últimas 6 h",
   "Estadão Internacional": "ok: 20 itens, 5 nas últimas 6 h",
-  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
-  "Valor Econômico": "ok: 100 itens, 96 nas últimas 6 h",
+  "O Globo": "ok: 100 itens, 100 nas últimas 6 h",
+  "Valor Econômico": "ok: 100 itens, 93 nas últimas 6 h",
   "Exame": "ok: 25 itens, 25 nas últimas 6 h",
   "Veja": "ok: 20 itens, 20 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 2 nas últimas 6 h",
   "DW Brasil": "ok: 63 itens, 5 nas últimas 6 h",
   "Gazeta do Povo República": "ok: 34 itens, 10 nas últimas 6 h",
-  "Gazeta do Povo Economia": "ok: 24 itens, 8 nas últimas 6 h",
+  "Gazeta do Povo Economia": "ok: 24 itens, 9 nas últimas 6 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 6 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
