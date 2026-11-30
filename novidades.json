@@ -1,30 +1,83 @@
 {
- "gerado": "2026-11-30T04:58-03:00",
+ "gerado": "2026-11-30T05:08-03:00",
  "desde": "2026-11-30T00:03-03:00",
  "feed_atualizado_em": "2026-11-30T00:13:00-03:00",
  "resumo": {
-  "manchetes": 149,
+  "manchetes": 239,
   "assuntos_novos_relevantes": 2,
-  "assuntos_novos": 85,
-  "pautas_com_novidade": 4,
+  "assuntos_novos": 163,
+  "pautas_com_novidade": 10,
   "pautas_com_novidade_3_fontes": 1,
-  "pautas_com_relatos": 4,
-  "acionar_itens": 0,
+  "pautas_com_relatos": 11,
+  "acionar_itens": 1,
   "ja_avaliados": 0
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (85 assuntos fora do feed, 4 pautas com relatos)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 4 veículos em 90 min (mundo)",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "EUA bombardeiam embarcação iraniana que instalava minas no Estreito de Ormuz",
+   "secao": "mundo",
+   "n_fontes": 4,
+   "motivo": "assunto novo: 4 veículos em 90 min (mundo)",
+   "chave": [
+    "atacado",
+    "bombardeiam",
+    "destroem",
+    "destruido",
+    "drone",
+    "embarcacao",
+    "estreito",
+    "eua",
+    "instalar",
+    "instalava",
+    "ira",
+    "iraniana",
+    "iraniano",
+    "lancava",
+    "minas",
+    "navais",
+    "ormuz",
+    "tentava"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "Estadão Internacional",
+     "titulo": "EUA bombardeiam embarcação iraniana que instalava minas no Estreito de Ormuz",
+     "url": "https://www.estadao.com.br/internacional/eua-bombardeiam-embarcacao-iraniana-que-instalava-minas-no-estreito-de-ormuz-npr/",
+     "hora": "30/11 03h23",
+     "lide": "Segundo o Comando Central americano, navio foi destruído antes de conseguir posicionar explosivos no corredor marítimo estratégico"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "EUA dizem ter atacado embarcação iraniana que lançava minas navais no Estreito de Ormuz",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/11/30/eua-dizem-ter-atacado-embarcacao-iraniana-que-lancava-minas-navais-no-estreito-de-ormuz.ghtml",
+     "hora": "30/11 03h05",
+     "lide": "Nas últimas semanas, forças iranianas relataram vários incêndios ou explosões a bordo de navios no estreito, afirmando, com frequência, que embarcações colidiram com minas"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "EUA dizem ter destruído drone do Irã que tentava instalar minas no Estreito de Ormuz",
+     "url": "https://g1.globo.com/mundo/noticia/2026/11/30/eua-destroem-drone-do-ira-que-tentava-instalar-minas-no-estreito-de-ormuz.ghtml",
+     "hora": "30/11 03h01",
+     "lide": "Segundo o Comando Central dos EUA, embarcação não tripulada tentava instalar minas marítimas quando foi atingida por uma aeronave americana."
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
    "assunto": "EUA bombardeiam embarcação iraniana que instalava minas no Estreito de Ormuz",
    "secao": "mundo",
-   "n_fontes": 3,
+   "n_fontes": 4,
    "fontes": [
     "cnn",
     "estadao",
-    "g1"
+    "g1",
+    "oglobo"
    ],
    "ja_e_breve": false,
    "relevante": true,
@@ -34,6 +87,12 @@
      "titulo": "EUA bombardeiam embarcação iraniana que instalava minas no Estreito de Ormuz",
      "url": "https://www.estadao.com.br/internacional/eua-bombardeiam-embarcacao-iraniana-que-instalava-minas-no-estreito-de-ormuz-npr/",
      "hora": "30/11 03h23"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "EUA dizem ter atacado embarcação iraniana que lançava minas navais no Estreito de Ormuz",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/11/30/eua-dizem-ter-atacado-embarcacao-iraniana-que-lancava-minas-navais-no-estreito-de-ormuz.ghtml",
+     "hora": "30/11 03h05"
     },
     {
      "veiculo": "g1",
@@ -48,16 +107,17 @@
      "hora": "30/11 02h17"
     }
    ],
-   "n_fontes_90min": 3,
+   "n_fontes_90min": 4,
    "ultima_iso": "2026-11-30T03:23-03:00"
   },
   {
    "assunto": "Kim Jong-un visitará China antes de possível encontro com Trump",
    "secao": "mundo",
-   "n_fontes": 3,
+   "n_fontes": 4,
    "fontes": [
     "cnn",
     "g1",
+    "oglobo",
     "valor"
    ],
    "ja_e_breve": false,
@@ -76,13 +136,19 @@
      "hora": "30/11 00h52"
     },
     {
+     "veiculo": "O Globo",
+     "titulo": "Líder norte-coreano, Kim Jong-un visitará a China",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/11/30/lider-norte-coreano-kim-jong-un-visitara-a-china.ghtml",
+     "hora": "30/11 00h43"
+    },
+    {
      "veiculo": "Valor Econômico",
      "titulo": "Kim Jong-un visitará China antes de possível retomada de diálogo com Trump",
      "url": "https://valor.globo.com/mundo/noticia/2026/11/30/kim-jong-un-visitara-china-antes-de-possivel-retomada-de-dialogo-com-trump.ghtml",
      "hora": "30/11 00h41"
     }
    ],
-   "n_fontes_90min": 2,
+   "n_fontes_90min": 3,
    "ultima_iso": "2026-11-30T02:35-03:00"
   },
   {
@@ -167,6 +233,33 @@
    "ultima_iso": "2026-11-30T04:30-03:00"
   },
   {
+   "assunto": "SpaceX nega que Irã tenha usado Starlink na guerra no Oriente Médio: 'Nenhuma evidência'",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "oglobo",
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "SpaceX nega que Irã tenha usado Starlink na guerra no Oriente Médio: 'Nenhuma evidência'",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/11/30/spacex-nega-que-ira-tenha-usado-starlink-na-guerra-no-oriente-medio-nenhuma-evidencia.ghtml",
+     "hora": "30/11 02h28"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "SpaceX nega que Irã tenha usado Starlink em ataques contra forças dos EUA",
+     "url": "https://valor.globo.com/mundo/noticia/2026/11/30/spacex-nega-que-ir-tenha-usado-starlink-em-ataques-contra-foras-dos-eua.ghtml",
+     "hora": "30/11 00h21"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T02:28-03:00"
+  },
+  {
    "assunto": "'Avenida Brasil 2': fotos, história e elenco; tudo sobre a volta de Carminha, Nina e Tufão",
    "secao": null,
    "n_fontes": 1,
@@ -185,6 +278,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-30T02:00-03:00"
+  },
+  {
+   "assunto": "'Avenida Brasil 2': Ágatha se envolverá com jogador de futebol. Saiba quem vai interpretá-lo",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "'Avenida Brasil 2': Ágatha se envolverá com jogador de futebol. Saiba quem vai interpretá-lo",
+     "url": "https://oglobo.globo.com/play/novelas/noticia/2026/11/30/avenida-brasil-2-agatha-se-envolvera-com-jogador-de-futebol-saiba-quem-vai-interpreta-lo.ghtml",
+     "hora": "30/11 04h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T04:00-03:00"
   },
   {
    "assunto": "'Cyber monday': o que é a data de ofertas na internet?",
@@ -248,6 +361,66 @@
    "ultima_iso": "2026-11-30T04:00-03:00"
   },
   {
+   "assunto": "'O estado ia quebrar, mesmo sendo rico': Ricardo Couto define governo interino como ‘gestão saneadora’",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "'O estado ia quebrar, mesmo sendo rico': Ricardo Couto define governo interino como ‘gestão saneadora’",
+     "url": "https://oglobo.globo.com/rio/noticia/2026/11/30/o-estado-ia-quebrar-mesmo-sendo-rico-ricardo-couto-define-governo-interino-como-gestao-saneadora.ghtml",
+     "hora": "30/11 04h30"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T04:30-03:00"
+  },
+  {
+   "assunto": "'Quem ama cuida': Adriana coloca Fernando contra a parede",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "'Quem ama cuida': Adriana coloca Fernando contra a parede",
+     "url": "https://oglobo.globo.com/play/novelas/noticia/2026/11/30/quem-ama-cuida-adriana-coloca-fernando-contra-a-parede.ghtml",
+     "hora": "30/11 02h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T02:00-03:00"
+  },
+  {
+   "assunto": "A IA pode ajudar no amor? Homem recorre a chatbots para tentar encontrar o par ideal",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "A IA pode ajudar no amor? Homem recorre a chatbots para tentar encontrar o par ideal",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/11/30/a-ia-pode-ajudar-no-amor-homem-recorre-a-chatbots-para-tentar-encontrar-o-par-ideal.ghtml",
+     "hora": "30/11 04h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T04:00-03:00"
+  },
+  {
    "assunto": "A avaliação da base governista sobre novo titular da Fazenda de Tarcísio",
    "secao": "economia",
    "n_fontes": 1,
@@ -266,6 +439,66 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-30T04:30-03:00"
+  },
+  {
+   "assunto": "A broa de milho está de volta",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "A broa de milho está de volta",
+     "url": "https://oglobo.globo.com/opiniao/miguel-de-almeida/coluna/2026/11/a-broa-de-milho-esta-de-volta.ghtml",
+     "hora": "30/11 00h04"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T00:04-03:00"
+  },
+  {
+   "assunto": "A conta dos juros",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "A conta dos juros",
+     "url": "https://valor.globo.com/opiniao/coluna/a-conta-dos-juros.ghtml",
+     "hora": "30/11 05h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T05:00-03:00"
+  },
+  {
+   "assunto": "A coragem de sustentar a tensão nas decisões",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "A coragem de sustentar a tensão nas decisões",
+     "url": "https://valor.globo.com/carreira/coluna/a-coragem-de-sustentar-a-tensao-nas-decisoes.ghtml",
+     "hora": "30/11 05h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T05:00-03:00"
   },
   {
    "assunto": "A pequena cidade dos EUA que enfrentou o plano da Amazon de entregar produtos por drones",
@@ -308,6 +541,66 @@
    "ultima_iso": "2026-11-30T04:30-03:00"
   },
   {
+   "assunto": "Agonia do Botafogo em 2026 nasceu da glória de 2024",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Agonia do Botafogo em 2026 nasceu da glória de 2024",
+     "url": "https://oglobo.globo.com/esportes/carlos-eduardo-mansur/coluna/2026/11/agonia-do-botafogo-em-2026-nasceu-da-gloria-de-2024.ghtml",
+     "hora": "30/11 04h30"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T04:30-03:00"
+  },
+  {
+   "assunto": "Artilheiro do ano no Brasil, Pedro chega a 30 gols pelo Flamengo em uma temporada pela quarta vez",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Artilheiro do ano no Brasil, Pedro chega a 30 gols pelo Flamengo em uma temporada pela quarta vez",
+     "url": "https://oglobo.globo.com/esportes/futebol/flamengo/noticia/2026/11/30/artilheiro-do-ano-no-brasil-pedro-chega-a-30-gols-pelo-flamengo-em-uma-temporada-pela-quarta-vez.ghtml",
+     "hora": "30/11 03h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T03:00-03:00"
+  },
+  {
+   "assunto": "As lições de um banqueiro no Ministério da Fazenda",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "As lições de um banqueiro no Ministério da Fazenda",
+     "url": "https://valor.globo.com/politica/coluna/as-licoes-de-um-banqueiro-no-ministerio-da-fazenda.ghtml",
+     "hora": "30/11 05h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T05:00-03:00"
+  },
+  {
    "assunto": "Astronautas da Shenzhou-23 concluem missão de seis meses na estação Tiangon",
    "secao": null,
    "n_fontes": 1,
@@ -326,6 +619,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-30T04:00-03:00"
+  },
+  {
+   "assunto": "Atacantes do Fluminense mantêm custo-benefício ruim em reta final da temporada e acendem alerta para 2027",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Atacantes do Fluminense mantêm custo-benefício ruim em reta final da temporada e acendem alerta para 2027",
+     "url": "https://oglobo.globo.com/esportes/futebol/fluminense/noticia/2026/11/30/atacantes-do-fluminense-mantem-custo-beneficio-ruim-em-reta-final-da-temporada-e-acendem-alerta-para-2027.ghtml",
+     "hora": "30/11 03h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T03:00-03:00"
   },
   {
    "assunto": "Ataques militares deixam 49 mortos e mais de 90 feridos em Mianmar",
@@ -408,265 +721,24 @@
    "ultima_iso": "2026-11-30T02:00-03:00"
   },
   {
-   "assunto": "China acelera mercado nacional de eletricidade e amplia uso de energia limpa",
-   "secao": "mundo",
+   "assunto": "Bap, presidente do Flamengo, usou e abusou da Lei Rouanet enquanto 'chefão' da Sky",
+   "secao": "esportes",
    "n_fontes": 1,
    "fontes": [
-    "folha"
+    "oglobo"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Folha Mercado",
-     "titulo": "China acelera mercado nacional de eletricidade e amplia uso de energia limpa",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/economia-sustentavel/2026/11/china-acelera-mercado-nacional-de-eletricidade-e-amplia-uso-de-energia-limpa.shtml",
-     "hora": "30/11 04h00"
+     "veiculo": "O Globo",
+     "titulo": "Bap, presidente do Flamengo, usou e abusou da Lei Rouanet enquanto 'chefão' da Sky",
+     "url": "https://oglobo.globo.com/blogs/ancelmo-gois/post/2026/11/bap-presidente-do-flamengo-usou-e-abusou-da-lei-rouanet-enquanto-chefao-da-sky.ghtml",
+     "hora": "30/11 04h30"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T04:00-03:00"
-  },
-  {
-   "assunto": "China: indicadores de atividade mostram fraqueza da indústria, serviços e construção em novembro",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "China: indicadores de atividade mostram fraqueza da indústria, serviços e construção em novembro",
-     "url": "https://valor.globo.com/mundo/noticia/2026/11/30/china-indicadores-de-atividade-mostram-fraqueza-da-industria-servicos-e-construcao-em-novembro.ghtml",
-     "hora": "30/11 00h34"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T00:34-03:00"
-  },
-  {
-   "assunto": "Chupa ppk: o que você precisa saber para \"enlouquecer\" uma mulher no oral",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Chupa ppk: o que você precisa saber para \"enlouquecer\" uma mulher no oral",
-     "url": "https://www.metropoles.com/colunas/pouca-vergonha/chupa-ppk-o-que-voce-precisa-saber-para-enlouquecer-uma-mulher-no-oral",
-     "hora": "30/11 02h00"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-11-30T02:00-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Cinco vidas nas ruas de BH são tema de documentário que vai a Brasília",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Cinco vidas nas ruas de BH são tema de documentário que vai a Brasília",
-     "url": "https://www.metropoles.com/minas-gerais/cinco-vidas-nas-ruas-de-bh-sao-tema-de-documentario-que-vai-a-brasilia",
-     "hora": "30/11 02h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T02:00-03:00"
-  },
-  {
-   "assunto": "Condomínio aprova a sinalização das ruas internas em assembleia, mas a instalação ainda depende do aval do órgão de trânsito",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Condomínio aprova a sinalização das ruas internas em assembleia, mas a instalação ainda depende do aval do órgão de trânsito",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/condominio-aprova-a-sinalizacao-das-ruas-internas-em-assembleia-mas-a-instalacao-ainda-depende-do-aval-do-orgao-de-transito/",
-     "hora": "30/11 04h23"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T04:23-03:00"
-  },
-  {
-   "assunto": "Confúcio sugeriu olhar para si mesmo ao perceber um defeito nos outros e explicou o que fazer ao encontrar um bom exemplo",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Confúcio sugeriu olhar para si mesmo ao perceber um defeito nos outros e explicou o que fazer ao encontrar um bom exemplo",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/confucio-sugeriu-olhar-para-si-mesmo-ao-perceber-um-defeito-nos-outros-e-explicou-o-que-fazer-ao-encontrar-um-bom-exemplo/",
-     "hora": "30/11 03h03"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T03:03-03:00"
-  },
-  {
-   "assunto": "Crime organizado coopta pilotos e mecânicos no interior paulista",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Crime organizado coopta pilotos e mecânicos no interior paulista",
-     "url": "https://www.metropoles.com/sao-paulo/crime-organizado-coopta-pilotos-e-mecanicos-no-interior-paulista",
-     "hora": "30/11 02h30"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T02:30-03:00"
-  },
-  {
-   "assunto": "Decisão do STF sobre Cleitinho abre caminho para defesa de Van Hattem",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "gp"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Gazeta do Povo República",
-     "titulo": "Decisão do STF sobre Cleitinho abre caminho para defesa de Van Hattem",
-     "url": "https://www.gazetadopovo.com.br/republica/decisao-do-stf-sobre-cleitinho-abre-caminho-para-defesa-de-van-hattem/",
-     "hora": "30/11 01h22"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T01:22-03:00"
-  },
-  {
-   "assunto": "Dia do Evangélico: religião representa quase 30% da população do DF e é a que mais cresce na capital",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Dia do Evangélico: religião representa quase 30% da população do DF e é a que mais cresce na capital",
-     "url": "https://g1.globo.com/df/distrito-federal/noticia/2026/11/30/dia-do-evangelico-religiao-representa-quase-30percent-da-populacao-do-df-e-e-a-que-mais-cresce-na-capital.ghtml",
-     "hora": "30/11 02h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T02:00-03:00"
-  },
-  {
-   "assunto": "Dois filhotes de cachorro são resgatados entre pedras após serem encontrados em trilha ecológica em mata; VÍDEO",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Dois filhotes de cachorro são resgatados entre pedras após serem encontrados em trilha ecológica em mata; VÍDEO",
-     "url": "https://g1.globo.com/pe/pernambuco/noticia/2026/11/30/dois-filhotes-de-cachorro-sao-resgatados-entre-pedras-apos-serem-encontrados-em-trilha-ecologica-em-mata-video.ghtml",
-     "hora": "30/11 01h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T01:00-03:00"
-  },
-  {
-   "assunto": "Ela notou que não tinha professoras negras na faculdade e criou negócio para mudar cenário no Direito",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Ela notou que não tinha professoras negras na faculdade e criou negócio para mudar cenário no Direito",
-     "url": "https://g1.globo.com/empreendedorismo/pegn/noticia/2026/11/30/ela-notou-que-nao-tinha-professoras-negras-na-faculdade-e-criou-negocio-para-mudar-cenario-no-direito.ghtml",
-     "hora": "30/11 02h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T02:00-03:00"
-  },
-  {
-   "assunto": "Emprego: veja as 59 vagas em Petrolina, Salgueiro e Araripina",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Emprego: veja as 59 vagas em Petrolina, Salgueiro e Araripina",
-     "url": "https://g1.globo.com/pe/petrolina-regiao/noticia/2026/11/30/emprego-veja-as-59-vagas-em-petrolina-salgueiro-e-araripina.ghtml",
-     "hora": "30/11 04h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T04:00-03:00"
-  },
-  {
-   "assunto": "Erro comum pode fazer esgoto voltar para sua casa durante as chuvas",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Erro comum pode fazer esgoto voltar para sua casa durante as chuvas",
-     "url": "https://www.metropoles.com/conteudo-especial/erro-esgoto",
-     "hora": "30/11 04h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T04:00-03:00"
+   "ultima_iso": "2026-11-30T04:30-03:00"
   }
  ],
  "em_pautas": {
@@ -724,6 +796,42 @@
     }
    ]
   },
+  "valdemar-lula-encontro-anistia": {
+   "secao": "politica",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Das versões conflitantes à pressão no PT e no PL: entenda por que o encontro entre Valdemar e Lula acabou cancelado",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/11/30/das-versoes-conflitantes-a-pressao-no-pt-e-no-pl-entenda-por-que-o-encontro-entre-valdemar-e-lula-acabou-cancelado.ghtml",
+     "hora": "30/11 03h30"
+    }
+   ]
+  },
+  "caso-master": {
+   "secao": "politica",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "STF concentra julgamentos polêmicos no plenário virtual para tentar aplacar crise em meio ao caso Master",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/11/30/stf-concentra-julgamentos-polemicos-no-plenario-virtual-para-tentar-aplacar-crise-em-meio-ao-caso-master.ghtml",
+     "hora": "30/11 03h30"
+    }
+   ]
+  },
+  "lula-messias-stf-jantar": {
+   "secao": "politica",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "A condição imposta por Lula nas conversas sobre sua indicação ao STF",
+     "url": "https://oglobo.globo.com/blogs/bela-megale/post/2026/11/a-condicao-imposta-por-lula-nas-conversas-sobre-sua-indicacao-ao-stf.ghtml",
+     "hora": "30/11 04h00"
+    }
+   ]
+  },
   "lula-trabuco-fazenda-haddad-usp": {
    "secao": "politica",
    "n_fontes": 1,
@@ -735,9 +843,93 @@
      "hora": "30/11 04h02"
     }
    ]
+  },
+  "dolar-volta-acima-5": {
+   "secao": "economia",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Bolsa, juros e dólar sob efeito Trabuco: veja o que fazer com o dinheiro agora",
+     "url": "https://www.infomoney.com.br/onde-investir/bolsa-juros-e-dolar-sob-efeito-trabuco-veja-o-que-fazer-com-o-dinheiro-agora/",
+     "hora": "30/11 05h00"
+    }
+   ]
+  },
+  "reforma-tributaria-adiamento-pedido": {
+   "secao": "economia",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Prorrogação da reforma tributária na Constituição",
+     "url": "https://valor.globo.com/legislacao/coluna/prorrogacao-da-reforma-tributaria-na-constituicao.ghtml",
+     "hora": "30/11 05h00"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Reforma tributária exige revisão de contratos e de regime nos shoppings",
+     "url": "https://valor.globo.com/publicacoes/especiais/shopping-centers/noticia/2026/11/30/reforma-tributaria-exige-revisao-de-contratos-e-de-regime-nos-shoppings.ghtml",
+     "hora": "30/11 05h00"
+    }
+   ]
+  },
+  "pe-de-meia-parcela-novembro-2026": {
+   "secao": "educacao",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Primeira parcela do 13º salário deve ser paga até hoje; veja o que fazer em caso de atraso",
+     "url": "https://veja.abril.com.br/economia/primeira-parcela-do-13o-salario-deve-ser-paga-ate-hoje-veja-o-que-fazer-em-caso-de-atraso/",
+     "hora": "30/11 05h00"
+    }
+   ]
   }
  },
  "novos_relatos": {
+  "caso-master": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "30/11 03h30",
+   "ultima_iso": "2026-11-30T03:30-03:00",
+   "pauta_atualizada_em": "2026-11-28T21:48-03:00",
+   "horas_sem_atualizar": 31.3,
+   "principal": true,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "STF concentra julgamentos polêmicos no plenário virtual para tentar aplacar crise em meio ao caso Master",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/11/30/stf-concentra-julgamentos-polemicos-no-plenario-virtual-para-tentar-aplacar-crise-em-meio-ao-caso-master.ghtml",
+     "hora": "30/11 03h30"
+    }
+   ]
+  },
+  "lula-messias-stf-jantar": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "30/11 04h00",
+   "ultima_iso": "2026-11-30T04:00-03:00",
+   "pauta_atualizada_em": "2026-11-29T14:49-03:00",
+   "horas_sem_atualizar": 14.3,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "A condição imposta por Lula nas conversas sobre sua indicação ao STF",
+     "url": "https://oglobo.globo.com/blogs/bela-megale/post/2026/11/a-condicao-imposta-por-lula-nas-conversas-sobre-sua-indicacao-ao-stf.ghtml",
+     "hora": "30/11 04h00"
+    }
+   ]
+  },
   "lula-trabuco-fazenda-haddad-usp": {
    "n": 1,
    "n_fontes": 1,
@@ -748,7 +940,7 @@
    "ultima": "30/11 04h02",
    "ultima_iso": "2026-11-30T04:02-03:00",
    "pauta_atualizada_em": "2026-11-29T06:52-03:00",
-   "horas_sem_atualizar": 22.1,
+   "horas_sem_atualizar": 22.3,
    "principal": true,
    "manchetes": [
     {
@@ -756,6 +948,96 @@
      "titulo": "Trabuco na Fazenda expõe dilema de Lula entre mercado e base eleitoral",
      "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/colunas/encaminhado-com-frequencia/2026/11/trabuco-na-fazenda-expoe-dilema-de-lula-entre-mercado-e-base-eleitoral.shtml",
      "hora": "30/11 04h02"
+    }
+   ]
+  },
+  "dolar-volta-acima-5": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "im"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "30/11 05h00",
+   "ultima_iso": "2026-11-30T05:00-03:00",
+   "pauta_atualizada_em": "2026-11-29T06:52-03:00",
+   "horas_sem_atualizar": 22.3,
+   "principal": true,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Bolsa, juros e dólar sob efeito Trabuco: veja o que fazer com o dinheiro agora",
+     "url": "https://www.infomoney.com.br/onde-investir/bolsa-juros-e-dolar-sob-efeito-trabuco-veja-o-que-fazer-com-o-dinheiro-agora/",
+     "hora": "30/11 05h00"
+    }
+   ]
+  },
+  "ucrania-trump-rutte-ampliar-guerra": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "30/11 00h00",
+   "ultima_iso": "2026-11-30T00:00-03:00",
+   "pauta_atualizada_em": "2026-11-27T10:48-03:00",
+   "horas_sem_atualizar": 66.3,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Ucrânia ignora Trump e multiplica ataques de longo alcance à Rússia para asfixiar máquina de guerra de Moscou",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/11/30/ucrania-ignora-trump-e-multiplica-ataques-de-longo-alcance-a-russia-para-asfixiar-maquina-de-guerra-de-moscou.ghtml",
+     "hora": "30/11 00h00"
+    }
+   ]
+  },
+  "pe-de-meia-parcela-novembro-2026": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "veja"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "30/11 05h00",
+   "ultima_iso": "2026-11-30T05:00-03:00",
+   "pauta_atualizada_em": "2026-11-28T18:48-03:00",
+   "horas_sem_atualizar": 34.3,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Primeira parcela do 13º salário deve ser paga até hoje; veja o que fazer em caso de atraso",
+     "url": "https://veja.abril.com.br/economia/primeira-parcela-do-13o-salario-deve-ser-paga-ate-hoje-veja-o-que-fazer-em-caso-de-atraso/",
+     "hora": "30/11 05h00"
+    }
+   ]
+  },
+  "reforma-tributaria-adiamento-pedido": {
+   "n": 2,
+   "n_fontes": 1,
+   "fontes": [
+    "valor"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "30/11 05h00",
+   "ultima_iso": "2026-11-30T05:00-03:00",
+   "pauta_atualizada_em": "2026-11-27T05:00-03:00",
+   "horas_sem_atualizar": 72.1,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Prorrogação da reforma tributária na Constituição",
+     "url": "https://valor.globo.com/legislacao/coluna/prorrogacao-da-reforma-tributaria-na-constituicao.ghtml",
+     "hora": "30/11 05h00"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Reforma tributária exige revisão de contratos e de regime nos shoppings",
+     "url": "https://valor.globo.com/publicacoes/especiais/shopping-centers/noticia/2026/11/30/reforma-tributaria-exige-revisao-de-contratos-e-de-regime-nos-shoppings.ghtml",
+     "hora": "30/11 05h00"
     }
    ]
   },
@@ -769,7 +1051,7 @@
    "ultima": "30/11 02h48",
    "ultima_iso": "2026-11-30T02:48-03:00",
    "pauta_atualizada_em": "2026-11-29T08:49-03:00",
-   "horas_sem_atualizar": 20.2,
+   "horas_sem_atualizar": 20.3,
    "principal": true,
    "manchetes": [
     {
@@ -777,6 +1059,27 @@
      "titulo": "Posse de Lula: preço alto de passagens aéreas faz disparar busca por ônibus",
      "url": "https://www.metropoles.com/distrito-federal/posse-de-lula-preco-alto-de-passagens-aereas-faz-disparar-busca-por-onibus",
      "hora": "30/11 02h48"
+    }
+   ]
+  },
+  "valdemar-lula-encontro-anistia": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "30/11 03h30",
+   "ultima_iso": "2026-11-30T03:30-03:00",
+   "pauta_atualizada_em": "2026-11-29T21:48-03:00",
+   "horas_sem_atualizar": 7.3,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Das versões conflitantes à pressão no PT e no PL: entenda por que o encontro entre Valdemar e Lula acabou cancelado",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/11/30/das-versoes-conflitantes-a-pressao-no-pt-e-no-pl-entenda-por-que-o-encontro-entre-valdemar-e-lula-acabou-cancelado.ghtml",
+     "hora": "30/11 03h30"
     }
    ]
   },
@@ -792,7 +1095,7 @@
    "ultima": "30/11 03h03",
    "ultima_iso": "2026-11-30T03:03-03:00",
    "pauta_atualizada_em": "2026-11-28T18:48-03:00",
-   "horas_sem_atualizar": 34.2,
+   "horas_sem_atualizar": 34.3,
    "principal": false,
    "manchetes": [
     {
@@ -825,7 +1128,7 @@
    "ultima": "30/11 03h00",
    "ultima_iso": "2026-11-30T03:00-03:00",
    "pauta_atualizada_em": "2026-11-29T21:48-03:00",
-   "horas_sem_atualizar": 7.2,
+   "horas_sem_atualizar": 7.3,
    "principal": true,
    "manchetes": [
     {
@@ -1143,34 +1446,9 @@
  "breves_faltam": 5,
  "breves_sugeridas": [
   {
-   "assunto": "EUA bombardeiam embarcação iraniana que instalava minas no Estreito de Ormuz",
-   "secao": "mundo",
-   "n_fontes": 3,
-   "manchetes": [
-    {
-     "veiculo": "Estadão Internacional",
-     "titulo": "EUA bombardeiam embarcação iraniana que instalava minas no Estreito de Ormuz",
-     "url": "https://www.estadao.com.br/internacional/eua-bombardeiam-embarcacao-iraniana-que-instalava-minas-no-estreito-de-ormuz-npr/",
-     "hora": "30/11 03h23"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "EUA dizem ter destruído drone do Irã que tentava instalar minas no Estreito de Ormuz",
-     "url": "https://g1.globo.com/mundo/noticia/2026/11/30/eua-destroem-drone-do-ira-que-tentava-instalar-minas-no-estreito-de-ormuz.ghtml",
-     "hora": "30/11 03h01"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "EUA destroem drone iraniano que tentava instalar minas no Estreito de Ormuz",
-     "url": "https://www.cnnbrasil.com.br/internacional/eua-destroem-drone-iraniano-que-tentava-instalar-minas-no-estreito-de-ormuz/",
-     "hora": "30/11 02h17"
-    }
-   ]
-  },
-  {
    "assunto": "Kim Jong-un visitará China antes de possível encontro com Trump",
    "secao": "mundo",
-   "n_fontes": 3,
+   "n_fontes": 4,
    "manchetes": [
     {
      "veiculo": "CNN Brasil",
@@ -1183,6 +1461,12 @@
      "titulo": "Kim Jong-un visitará China a convite de Xi Jinping",
      "url": "https://g1.globo.com/mundo/noticia/2026/11/30/kim-jong-un-visitara-china-a-convite-de-xi-jinping.ghtml",
      "hora": "30/11 00h52"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Líder norte-coreano, Kim Jong-un visitará a China",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/11/30/lider-norte-coreano-kim-jong-un-visitara-a-china.ghtml",
+     "hora": "30/11 00h43"
     },
     {
      "veiculo": "Valor Econômico",
@@ -1248,6 +1532,25 @@
      "hora": "30/11 03h35"
     }
    ]
+  },
+  {
+   "assunto": "SpaceX nega que Irã tenha usado Starlink na guerra no Oriente Médio: 'Nenhuma evidência'",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "SpaceX nega que Irã tenha usado Starlink na guerra no Oriente Médio: 'Nenhuma evidência'",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/11/30/spacex-nega-que-ira-tenha-usado-starlink-na-guerra-no-oriente-medio-nenhuma-evidencia.ghtml",
+     "hora": "30/11 02h28"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "SpaceX nega que Irã tenha usado Starlink em ataques contra forças dos EUA",
+     "url": "https://valor.globo.com/mundo/noticia/2026/11/30/spacex-nega-que-ir-tenha-usado-starlink-em-ataques-contra-foras-dos-eua.ghtml",
+     "hora": "30/11 00h21"
+    }
+   ]
   }
  ],
  "ultima_rodada": "2026-11-30T00:13-03:00",
@@ -1256,35 +1559,35 @@
   "CNN Brasil": "ok: 60 itens, 16 nas últimas 6 h",
   "Agência Brasil": "ok: 10 itens, 0 nas últimas 6 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 6 h",
-  "g1": "ok: 100 itens, 91 nas últimas 6 h",
+  "g1": "ok: 100 itens, 90 nas últimas 6 h",
   "g1 Política": "ok: 100 itens, 3 nas últimas 6 h",
   "g1 Economia": "ok: 100 itens, 4 nas últimas 6 h",
-  "g1 Mundo": "ok: 100 itens, 6 nas últimas 6 h",
+  "g1 Mundo": "ok: 100 itens, 7 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 6 h",
   "ge": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
   "Folha Poder": "ok: 100 itens, 4 nas últimas 6 h",
   "Folha Mercado": "ok: 100 itens, 13 nas últimas 6 h",
-  "Folha Cotidiano": "ok: 100 itens, 2 nas últimas 6 h",
+  "Folha Cotidiano": "ok: 100 itens, 4 nas últimas 6 h",
   "Folha Mundo": "ok: 100 itens, 2 nas últimas 6 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 6 h",
-  "Folha Esporte": "ok: 100 itens, 1 nas últimas 6 h",
-  "InfoMoney": "ok: 10 itens, 0 nas últimas 6 h",
-  "BBC News Brasil": "ok: 31 itens, 0 nas últimas 6 h",
+  "Folha Esporte": "ok: 100 itens, 0 nas últimas 6 h",
+  "InfoMoney": "ok: 10 itens, 1 nas últimas 6 h",
+  "BBC News Brasil": "ok: 31 itens, 2 nas últimas 6 h",
   "Agência Senado": "ok: 15 itens, 0 nas últimas 6 h",
   "Agência Câmara": "ok: 20 itens, 1 nas últimas 6 h",
   "Estadão Política": "ok: 20 itens, 0 nas últimas 6 h",
   "Estadão Economia": "ok: 20 itens, 0 nas últimas 6 h",
   "Estadão Brasil": "ok: 20 itens, 1 nas últimas 6 h",
   "Estadão Internacional": "ok: 20 itens, 1 nas últimas 6 h",
-  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
-  "Valor Econômico": "ok: 100 itens, 7 nas últimas 6 h",
-  "Exame": "ok: 25 itens, 0 nas últimas 6 h",
-  "Veja": "ok: 20 itens, 0 nas últimas 6 h",
+  "O Globo": "ok: 100 itens, 70 nas últimas 6 h",
+  "Valor Econômico": "ok: 100 itens, 29 nas últimas 6 h",
+  "Exame": "ok: 25 itens, 2 nas últimas 6 h",
+  "Veja": "ok: 20 itens, 1 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 0 nas últimas 6 h",
   "DW Brasil": "ok: 63 itens, 0 nas últimas 6 h",
   "Gazeta do Povo República": "ok: 27 itens, 1 nas últimas 6 h",
   "Gazeta do Povo Economia": "ok: 24 itens, 1 nas últimas 6 h",
-  "Revista Oeste": "ok: 10 itens, 2 nas últimas 6 h",
+  "Revista Oeste": "ok: 10 itens, 1 nas últimas 6 h",
   "Jovem Pan": "ok: 10 itens, 1 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
   "CartaCapital": "ok: 20 itens, 1 nas últimas 6 h",
