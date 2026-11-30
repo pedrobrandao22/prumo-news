@@ -1,26 +1,57 @@
 {
- "gerado": "2026-11-30T19:06-03:00",
+ "gerado": "2026-11-30T19:17-03:00",
  "desde": "2026-11-30T18:42-03:00",
  "feed_atualizado_em": "2026-11-30T18:52:00-03:00",
  "resumo": {
-  "manchetes": 85,
+  "manchetes": 137,
   "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 74,
-  "pautas_com_novidade": 5,
-  "pautas_com_novidade_3_fontes": 1,
-  "pautas_com_relatos": 18,
-  "acionar_itens": 2,
+  "assuntos_novos": 111,
+  "pautas_com_novidade": 7,
+  "pautas_com_novidade_3_fontes": 3,
+  "pautas_com_relatos": 17,
+  "acionar_itens": 3,
   "ja_avaliados": 3
  },
  "acionar": true,
- "acionar_motivo": "pauta caged-outubro-pior-resultado: 5 veículos em 90 min depois da última atualização; pauta stf-maioria-passaportes-flavio: 3 veículos em 90 min depois da última atualização",
+ "acionar_motivo": "pauta lula-camilo-santana-casa-civil: 4 veículos em 90 min depois da última atualização; pauta caged-outubro-pior-resultado: 4 veículos em 90 min depois da última atualização; pauta stf-maioria-passaportes-flavio: 3 veículos em 90 min depois da última atualização",
  "acionar_itens": [
+  {
+   "tipo": "pauta",
+   "pid": "lula-camilo-santana-casa-civil",
+   "titulo": "Lula confirma Alckmin no comando do Ministério da Segurança",
+   "n_fontes": 5,
+   "motivo": "pauta lula-camilo-santana-casa-civil: 4 veículos em 90 min depois da última atualização",
+   "acao": "atualiza: lula-camilo-santana-casa-civil",
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Lula confirma Alckmin no comando do Ministério da Segurança",
+     "url": "https://www.poder360.com.br/brasil/lula-confirma-alckmin-no-comando-do-ministerio-da-seguranca/",
+     "hora": "30/11 19h16",
+     "lide": "Vice-presidente tem 74 anos e experiência como governador de São Paulo; terá de coordenar combate ao crime organizado. Leia no Poder360."
+    },
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Lula confirma Alckmin como ministro da Segurança Pública",
+     "url": "https://www.gazetadopovo.com.br/republica/lula-confirma-alckmin-como-ministro-da-seguranca-publica/",
+     "hora": "30/11 19h15",
+     "lide": "Governo Lula confirma Geraldo Alckmin no comando do Ministério da Segurança Pública a partir de 2027. Leia na Gazeta do Povo."
+    },
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Lula anuncia Alckmin como ministro da Segurança Pública",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/11/lula-anuncia-alckmin-como-ministro-da-seguranca-publica.shtml",
+     "hora": "30/11 19h12",
+     "lide": "Experiência do vice-presidente à frente das polícias de SP pesou na escolha, segundo auxiliares do petista"
+    }
+   ]
+  },
   {
    "tipo": "pauta",
    "pid": "caged-outubro-pior-resultado",
    "titulo": "Alto Tietê tem queda de 86,7% no saldo de empregos formais em outubro, na comparação com 2025, aponta Caged",
-   "n_fontes": 6,
-   "motivo": "pauta caged-outubro-pior-resultado: 5 veículos em 90 min depois da última atualização",
+   "n_fontes": 4,
+   "motivo": "pauta caged-outubro-pior-resultado: 4 veículos em 90 min depois da última atualização",
    "acao": "atualiza: caged-outubro-pior-resultado",
    "manchetes": [
     {
@@ -38,11 +69,11 @@
      "lide": "No mês, a moeda americana teve valorização de 2,28% ante o real"
     },
     {
-     "veiculo": "O Globo",
-     "titulo": "Caged cria apenas 3 mil vagas em outubro e expõe diferença em relação aos dados da PNAD. Entenda",
-     "url": "https://oglobo.globo.com/blogs/miriam-leitao/post/2026/11/caged-cria-apenas-3-mil-vagas-em-outubro-e-expoe-diferenca-em-relacao-aos-dados-da-pnad-entenda.ghtml",
-     "hora": "30/11 17h21",
-     "lide": "Caged cria apenas 3 mil vagas em outubro e expõe diferença em relação aos dados da PNAD. Entenda"
+     "veiculo": "Veja",
+     "titulo": "Criação de empregos formais desacelera em outubro e tem pior resultado de 2026",
+     "url": "https://veja.abril.com.br/economia/criacao-de-empregos-formais-desacelera-em-outubro-e-tem-pior-resultado-de-2026/",
+     "hora": "30/11 17h19",
+     "lide": "Brasil abriu 3 271 vagas com carteira assinada no mês, segundo o Caged; ministro Luiz Marinho atribui perda de ritmo aos juros elevados"
     }
    ]
   },
@@ -79,6 +110,33 @@
  ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
+  {
+   "assunto": "Bolsonaro tem ‘melhora significativa do quadro abdominal’, mas segue na UTI",
+   "secao": "politica",
+   "n_fontes": 2,
+   "fontes": [
+    "met",
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Bolsonaro tem ‘melhora significativa do quadro abdominal’, mas segue na UTI",
+     "url": "https://revistaoeste.com/politica/bolsonaro-tem-melhora-significativa-do-quadro-abdominal-mas-segue-na-uti/",
+     "hora": "30/11 19h11"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Bolsonaro tem melhora abdominal significativa, diz boletim médico",
+     "url": "https://www.metropoles.com/brasil/bolsonaro-tem-melhora-abdominal-significativa-diz-boletim-medico",
+     "hora": "30/11 19h04"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-11-30T19:11-03:00"
+  },
   {
    "assunto": "'Big Brother Brasil': quem venceu as provas de resistência mais longas?",
    "secao": null,
@@ -119,6 +177,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-30T18:44-03:00"
+  },
+  {
+   "assunto": "'Golpe do juiz': mulher diz ter perdido R$ 15 mil após participar de falsa audiência on-line",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "'Golpe do juiz': mulher diz ter perdido R$ 15 mil após participar de falsa audiência on-line",
+     "url": "https://g1.globo.com/sp/ribeirao-preto-franca/noticia/2026/11/30/golpe-do-juiz-mulher-diz-ter-perdido-r-15-mil-apos-participar-de-falsa-audiencia-on-line.ghtml",
+     "hora": "30/11 19h07"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T19:07-03:00"
   },
   {
    "assunto": "1º Hospital Público Veterinário do ES deve começar a funcionar em dezembro; saiba como será o atendimento",
@@ -183,6 +261,26 @@
    "lixo": true
   },
   {
+   "assunto": "Administrador judicial da Fictor pede falência da empresa e suspensão da assembleia de credores",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Administrador judicial da Fictor pede falência da empresa e suspensão da assembleia de credores",
+     "url": "https://valor.globo.com/financas/noticia/2026/11/30/administrador-judicial-da-fictor-pede-falncia-da-empresa-e-suspenso-da-assembleia-de-credores.ghtml",
+     "hora": "30/11 19h09"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T19:09-03:00"
+  },
+  {
    "assunto": "Adolescente de 16 anos esfaqueia colega e fere o próprio pai em frente à escola",
    "secao": "educacao",
    "n_fontes": 1,
@@ -203,6 +301,26 @@
    "ultima_iso": "2026-11-30T19:00-03:00"
   },
   {
+   "assunto": "Adriane Galisteu revela segredo para manter casamento: “Eu obrigo”",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Adriane Galisteu revela segredo para manter casamento: “Eu obrigo”",
+     "url": "https://www.metropoles.com/colunas/fabia-oliveira/adriane-galisteu-revela-segredo-para-manter-casamento-eu-obrigo",
+     "hora": "30/11 19h11"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T19:11-03:00"
+  },
+  {
    "assunto": "Amazon lança pacote de aplicativos com IA para disputar mercado com Microsoft e Google",
    "secao": "economia",
    "n_fontes": 1,
@@ -221,6 +339,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-30T18:59-03:00"
+  },
+  {
+   "assunto": "Apple Music Replay 2026 já está disponível e com novidades; Veja como conferir sua retrospectiva",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "ex"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Apple Music Replay 2026 já está disponível e com novidades; Veja como conferir sua retrospectiva",
+     "url": "https://exame.com/pop/apple-music-replay-2026-ja-esta-disponivel-e-com-novidades-veja-como-conferir-sua-retrospectiva/",
+     "hora": "30/11 19h12"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T19:12-03:00"
   },
   {
    "assunto": "Apple fecha acordos com veículos de imprensa para alimentar IA da Siri",
@@ -263,6 +401,26 @@
    "ultima_iso": "2026-11-30T18:42-03:00"
   },
   {
+   "assunto": "Após euforia do mercado, Trabuco terá desafios com juros, emprego e Previdência",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "icl"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Após euforia do mercado, Trabuco terá desafios com juros, emprego e Previdência",
+     "url": "https://iclnoticias.com.br/economia/apos-euforia-do-mercado-trabuco-tera/",
+     "hora": "30/11 19h13"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T19:13-03:00"
+  },
+  {
    "assunto": "Após título, Leonardo Jardim elege craque do Flamengo no Brasileirão",
    "secao": "esportes",
    "n_fontes": 1,
@@ -281,6 +439,90 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-30T18:49-03:00"
+  },
+  {
+   "assunto": "Assista ao BATV",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Assista ao BATV",
+     "url": "https://g1.globo.com/ba/bahia/ao-vivo/assista-aos-telejornais-da-tv-bahia.ghtml",
+     "hora": "30/11 19h01"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-11-30T19:01-03:00",
+   "lixo": true
+  },
+  {
+   "assunto": "Assista ao Boa Noite Espírito Santo",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Assista ao Boa Noite Espírito Santo",
+     "url": "https://g1.globo.com/es/espirito-santo/ao-vivo/ao-vivo-assista-ao-boa-noite-espirito-santo.ghtml",
+     "hora": "30/11 19h02"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-11-30T19:02-03:00",
+   "lixo": true
+  },
+  {
+   "assunto": "Assista ao JAP2 desta segunda (30)",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Assista ao JAP2 desta segunda (30)",
+     "url": "https://g1.globo.com/ap/ao-vivo/assista-ao-jap2-desta-segunda-30.ghtml",
+     "hora": "30/11 19h03"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-11-30T19:03-03:00",
+   "lixo": true
+  },
+  {
+   "assunto": "Assista ao JRO2 desta segunda-feira, 30",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Assista ao JRO2 desta segunda-feira, 30",
+     "url": "https://g1.globo.com/ro/rondonia/ao-vivo/assista-ao-jro2-desta-segunda-feira-30.ghtml",
+     "hora": "30/11 19h06"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-11-30T19:06-03:00",
+   "lixo": true
   },
   {
    "assunto": "Assista ao Jornal Vanguarda ao vivo no g1",
@@ -304,6 +546,27 @@
    "lixo": true
   },
   {
+   "assunto": "Assista aos telejornais da TV Liberal",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Assista aos telejornais da TV Liberal",
+     "url": "https://g1.globo.com/pa/para/ao-vivo/assista-aos-telejornais-da-tv-liberal.ghtml",
+     "hora": "30/11 19h04"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-11-30T19:04-03:00",
+   "lixo": true
+  },
+  {
    "assunto": "Astrônomos detectam indícios de túneis extensos sob a superfície da Lua",
    "secao": null,
    "n_fontes": 1,
@@ -322,6 +585,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-30T18:53-03:00"
+  },
+  {
+   "assunto": "Atacante Lívia encerra contrato com Atlético-PI e se despede do clube nas redes sociais",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Atacante Lívia encerra contrato com Atlético-PI e se despede do clube nas redes sociais",
+     "url": "https://ge.globo.com/pi/futebol/times/atletico-pi/noticia/2026/11/30/atacante-livia-encerra-contrato-com-atletico-pi-e-se-despede-do-clube-nas-redes-sociais.ghtml",
+     "hora": "30/11 19h09"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T19:09-03:00"
   },
   {
    "assunto": "Atlético-AC anuncia contratações e técnico confirma acerto com dupla do Resende-RJ",
@@ -384,6 +667,26 @@
    "ultima_iso": "2026-11-30T18:49-03:00"
   },
   {
+   "assunto": "Bambuí suspende aulas e Formiga libera alunos de presença obrigatória após casos de sarna humana",
+   "secao": "educacao",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Bambuí suspende aulas e Formiga libera alunos de presença obrigatória após casos de sarna humana",
+     "url": "https://g1.globo.com/mg/centro-oeste/noticia/2026/11/30/bambui-suspende-aulas-e-formiga-libera-alunos-de-presenca-obrigatoria-apos-casos-de-sarna-humana.ghtml",
+     "hora": "30/11 19h07"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T19:07-03:00"
+  },
+  {
    "assunto": "Bolsas dos EUA sobem nesta 2ª com recuperação do setor de IA, mas caem no mês",
    "secao": "mundo",
    "n_fontes": 1,
@@ -404,46 +707,6 @@
    "ultima_iso": "2026-11-30T18:55-03:00"
   },
   {
-   "assunto": "Bolsonaro tem melhora abdominal significativa, diz boletim médico",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Bolsonaro tem melhora abdominal significativa, diz boletim médico",
-     "url": "https://www.metropoles.com/brasil/bolsonaro-tem-melhora-abdominal-significativa-diz-boletim-medico",
-     "hora": "30/11 19h04"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T19:04-03:00"
-  },
-  {
-   "assunto": "Bombeiros montam 'bote' improvisado com sofá para salvar casal ilhado após chuvas em Minas Gerais",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Bombeiros montam 'bote' improvisado com sofá para salvar casal ilhado após chuvas em Minas Gerais",
-     "url": "https://oglobo.globo.com/brasil/noticia/2026/11/30/bombeiros-montam-bote-improvisado-com-sofa-para-salvar-casal-ilhado-apos-chuvas-em-minas-gerais.ghtml",
-     "hora": "30/11 18h49"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T18:49-03:00"
-  },
-  {
    "assunto": "Botafogo desembarca em São Paulo para jogo decisivo contra o rebaixamento; veja relacionados",
    "secao": "esportes",
    "n_fontes": 1,
@@ -462,226 +725,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-30T18:53-03:00"
-  },
-  {
-   "assunto": "Brasil x México: Eliminatórias da Copa do Mundo de basquete",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Brasil x México: Eliminatórias da Copa do Mundo de basquete",
-     "url": "https://ge.globo.com/basquete/ao-vivo/brasil-x-mexico-eliminatorias-da-copa-do-mundo-de-basquete.ghtml",
-     "hora": "30/11 18h49"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T18:49-03:00"
-  },
-  {
-   "assunto": "Bronze no Mundial de marcha, Mayara Vicentainer leva dois prêmios em SC",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Bronze no Mundial de marcha, Mayara Vicentainer leva dois prêmios em SC",
-     "url": "https://ge.globo.com/sc/noticia/2026/11/30/bronze-no-mundial-de-marcha-mayara-vicentainer-leva-dois-premios-em-sc.ghtml",
-     "hora": "30/11 18h52"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T18:52-03:00"
-  },
-  {
-   "assunto": "CEO de empresa ambiental de MS fica ferido após ser atingido por caminhão em rodovia no Paraná",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "CEO de empresa ambiental de MS fica ferido após ser atingido por caminhão em rodovia no Paraná",
-     "url": "https://g1.globo.com/ms/mato-grosso-do-sul/noticia/2026/11/30/ceo-de-empresa-ambiental-de-ms-fica-ferido-apos-ser-atingido-por-caminhao-em-rodovia-no-parana.ghtml",
-     "hora": "30/11 18h42"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T18:42-03:00"
-  },
-  {
-   "assunto": "Com chapa única, Geraldo Neto será eleito presidente do Goiás",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Com chapa única, Geraldo Neto será eleito presidente do Goiás",
-     "url": "https://ge.globo.com/go/futebol/times/goias/noticia/2026/11/30/com-chapa-unica-geraldo-neto-sera-eleito-presidente-do-goias.ghtml",
-     "hora": "30/11 19h03"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T19:03-03:00"
-  },
-  {
-   "assunto": "Comissão avalia ações de proteção durante a COP30 contra exploração sexual infantil",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "agcamara"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Agência Câmara",
-     "titulo": "Comissão avalia ações de proteção durante a COP30 contra exploração sexual infantil",
-     "url": "https://www.camara.leg.br/noticias/1323383-comissao-avalia-acoes-de-protecao-durante-a-cop30-contra-exploracao-sexual-infantil",
-     "hora": "30/11 18h43"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T18:43-03:00"
-  },
-  {
-   "assunto": "Como Jorge Amado virou fonte de renda para a Alemanha comunista",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "dw"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "DW Brasil",
-     "titulo": "Como Jorge Amado virou fonte de renda para a Alemanha comunista",
-     "url": "https://www.dw.com/pt-br/como-jorge-amado-virou-fonte-de-renda-para-a-alemanha-comunista/a-80102502?maca=bra-rss-br-all-1030-rdf",
-     "hora": "30/11 18h59"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T18:59-03:00"
-  },
-  {
-   "assunto": "Cruzeiro-AL contrata atacante com passagens por ASA, CRB e CSA",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Cruzeiro-AL contrata atacante com passagens por ASA, CRB e CSA",
-     "url": "https://ge.globo.com/al/futebol/times/cruzeiro-al/noticia/2026/11/30/cruzeiro-al-contrata-atacante-com-passagens-por-asa-crb-e-csa.ghtml",
-     "hora": "30/11 18h53"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T18:53-03:00"
-  },
-  {
-   "assunto": "Cunhado de Vorcaro sabia da operação de 'intimidação' contra capitão de iate",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Cunhado de Vorcaro sabia da operação de 'intimidação' contra capitão de iate",
-     "url": "https://valor.globo.com/financas/noticia/2026/11/30/cunhado-de-vorcaro-sabia-da-operacao-de-intimidacao-contra-capitao-de-iate.ghtml",
-     "hora": "30/11 18h43"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T18:43-03:00"
-  },
-  {
-   "assunto": "Deputada do PL que incentivou demissão de eleitores do PT pagará R$ 100 mil para encerrar ação",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "icl"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ICL Notícias",
-     "titulo": "Deputada do PL que incentivou demissão de eleitores do PT pagará R$ 100 mil para encerrar ação",
-     "url": "https://iclnoticias.com.br/deputada-do-pl-pagara-assedio-eleitoral/",
-     "hora": "30/11 19h01"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T19:01-03:00"
-  },
-  {
-   "assunto": "Dívida pública chega a R$ 11,3 trilhões e atinge 83,7% do PIB",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Dívida pública chega a R$ 11,3 trilhões e atinge 83,7% do PIB",
-     "url": "https://oantagonista.com.br/economia/divida-publica-chega-a-r-113-trilhoes-e-atinge-837-do-pib/",
-     "hora": "30/11 18h48"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T18:48-03:00"
-  },
-  {
-   "assunto": "Em ação contra estado do Pará e União por queimadas, MPF pede envio de brigadistas e ações contra grileiros",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Em ação contra estado do Pará e União por queimadas, MPF pede envio de brigadistas e ações contra grileiros",
-     "url": "https://oglobo.globo.com/brasil/noticia/2026/11/30/em-acao-contra-estado-do-para-e-uniao-por-queimadas-mpf-pede-envio-de-brigadistas-e-acoes-contra-grileiros.ghtml",
-     "hora": "30/11 18h51"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T18:51-03:00"
   }
  ],
  "em_pautas": {
@@ -715,28 +758,16 @@
     }
    ]
   },
-  "lula-messias-stf-jantar": {
-   "secao": "politica",
-   "n_fontes": 1,
-   "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Movimento negro cobra Lula por indicação de mulher negra ao STF",
-     "url": "https://revistaoeste.com/politica/movimento-negro-cobra-lula-por-indicacao-de-mulher-negra-ao-stf/",
-     "hora": "30/11 18h56"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Alcolumbre resiste a mulher no STF, e Lula pede nomes",
-     "url": "https://oglobo.globo.com/blogs/vera-magalhaes/coluna/2026/11/alcolumbre-resiste-a-mulher-no-stf-e-lula-pede-nomes.ghtml",
-     "hora": "30/11 18h48"
-    }
-   ]
-  },
   "stf-maioria-passaportes-flavio": {
    "secao": "politica",
-   "n_fontes": 3,
+   "n_fontes": 4,
    "manchetes": [
+    {
+     "veiculo": "Folha Poder",
+     "titulo": "Primeira Turma do STF mantém suspensão de passaporte de Flávio Bolsonaro",
+     "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/11/primeira-turma-do-stf-mantem-suspensao-de-passaporte-de-flavio-bolsonaro.shtml",
+     "hora": "30/11 19h14"
+    },
     {
      "veiculo": "Gazeta do Povo República",
      "titulo": "Por unanimidade, STF mantém passaportes de Flávio Bolsonaro cancelados",
@@ -757,10 +788,34 @@
     }
    ]
   },
-  "caso-master": {
+  "lula-messias-stf-jantar": {
    "secao": "politica",
    "n_fontes": 1,
    "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Movimento negro cobra Lula por indicação de mulher negra ao STF",
+     "url": "https://revistaoeste.com/politica/movimento-negro-cobra-lula-por-indicacao-de-mulher-negra-ao-stf/",
+     "hora": "30/11 18h56"
+    }
+   ]
+  },
+  "caso-master": {
+   "secao": "politica",
+   "n_fontes": 3,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Fachin diz que STF definirá relatoria do Caso Master ainda neste ano",
+     "url": "https://www.metropoles.com/colunas/manoela-alcantara/fachin-diz-que-stf-definira-relatoria-do-caso-master-ainda-neste-ano",
+     "hora": "30/11 19h17"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Fachin diz que STF decidirá sobre relatoria do Master ainda este ano",
+     "url": "https://www.cnnbrasil.com.br/politica/fachin-diz-que-stf-decidira-sobre-relatoria-do-master-ainda-este-ano/",
+     "hora": "30/11 19h00"
+    },
     {
      "veiculo": "Revista Oeste",
      "titulo": "Fachin admite possibilidade de Mendonça perder relatoria do caso Master",
@@ -768,27 +823,97 @@
      "hora": "30/11 18h59"
     }
    ]
+  },
+  "bolsonaro-hospital-dores-abdominais": {
+   "secao": "politica",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Bolsonaro mantém dieta liquida e não tem previsão de alta, diz boletim",
+     "url": "https://www.cnnbrasil.com.br/politica/bolsonaro-mantem-dieta-liquida-e-nao-tem-previsao-de-alta-diz-boletim/",
+     "hora": "30/11 19h06"
+    }
+   ]
+  },
+  "lula-camilo-santana-casa-civil": {
+   "secao": "politica",
+   "n_fontes": 9,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Lula escolhe Alckmin para comandar o Ministério da Segurança Pública",
+     "url": "https://revistaoeste.com/politica/lula-escolhe-alckmin-para-comandar-o-ministerio-da-seguranca-publica/",
+     "hora": "30/11 19h16"
+    },
+    {
+     "veiculo": "Poder360",
+     "titulo": "Lula confirma Alckmin no comando do Ministério da Segurança",
+     "url": "https://www.poder360.com.br/brasil/lula-confirma-alckmin-no-comando-do-ministerio-da-seguranca/",
+     "hora": "30/11 19h16"
+    },
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Lula confirma Alckmin como ministro da Segurança Pública",
+     "url": "https://www.gazetadopovo.com.br/republica/lula-confirma-alckmin-como-ministro-da-seguranca-publica/",
+     "hora": "30/11 19h15"
+    },
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Lula anuncia Alckmin como ministro da Segurança Pública",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/11/lula-anuncia-alckmin-como-ministro-da-seguranca-publica.shtml",
+     "hora": "30/11 19h12"
+    }
+   ]
   }
  },
  "novos_relatos": {
   "caso-master": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
+    "met",
     "oeste"
    ],
-   "n_fontes_90min": 1,
-   "ultima": "30/11 18h59",
-   "ultima_iso": "2026-11-30T18:59-03:00",
+   "n_fontes_90min": 2,
+   "ultima": "30/11 19h17",
+   "ultima_iso": "2026-11-30T19:17-03:00",
    "pauta_atualizada_em": "2026-11-30T18:49-03:00",
-   "horas_sem_atualizar": 0.3,
+   "horas_sem_atualizar": 0.5,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Fachin diz que STF definirá relatoria do Caso Master ainda neste ano",
+     "url": "https://www.metropoles.com/colunas/manoela-alcantara/fachin-diz-que-stf-definira-relatoria-do-caso-master-ainda-neste-ano",
+     "hora": "30/11 19h17"
+    },
     {
      "veiculo": "Revista Oeste",
      "titulo": "Fachin admite possibilidade de Mendonça perder relatoria do caso Master",
      "url": "https://revistaoeste.com/politica/fachin-admite-possibilidade-de-mendonca-perder-relatoria-do-caso-master/",
      "hora": "30/11 18h59"
+    }
+   ]
+  },
+  "bolsonaro-hospital-dores-abdominais": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "30/11 19h06",
+   "ultima_iso": "2026-11-30T19:06-03:00",
+   "pauta_atualizada_em": "2026-11-29T21:48-03:00",
+   "horas_sem_atualizar": 21.5,
+   "principal": true,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Bolsonaro mantém dieta liquida e não tem previsão de alta, diz boletim",
+     "url": "https://www.cnnbrasil.com.br/politica/bolsonaro-mantem-dieta-liquida-e-nao-tem-previsao-de-alta-diz-boletim/",
+     "hora": "30/11 19h06"
     }
    ]
   },
@@ -802,7 +927,7 @@
    "ultima": "30/11 17h53",
    "ultima_iso": "2026-11-30T17:53-03:00",
    "pauta_atualizada_em": "2026-11-26T06:52-03:00",
-   "horas_sem_atualizar": 108.2,
+   "horas_sem_atualizar": 108.4,
    "principal": false,
    "manchetes": [
     {
@@ -823,7 +948,7 @@
    "ultima": "30/11 18h56",
    "ultima_iso": "2026-11-30T18:56-03:00",
    "pauta_atualizada_em": "2026-11-30T18:49-03:00",
-   "horas_sem_atualizar": 0.3,
+   "horas_sem_atualizar": 0.5,
    "principal": false,
    "manchetes": [
     {
@@ -844,7 +969,7 @@
    "ultima": "30/11 19h05",
    "ultima_iso": "2026-11-30T19:05-03:00",
    "pauta_atualizada_em": "2026-11-30T18:49-03:00",
-   "horas_sem_atualizar": 0.3,
+   "horas_sem_atualizar": 0.5,
    "principal": true,
    "manchetes": [
     {
@@ -852,27 +977,6 @@
      "titulo": "Dólar sobe 0,95% e fecha novembro em R$ 5,56",
      "url": "https://jovempan.com.br/economia/dolar-sobe-095-e-fecha-novembro-em-r-556/",
      "hora": "30/11 19h05"
-    }
-   ]
-  },
-  "ucrania-trump-rutte-ampliar-guerra": {
-   "n": 1,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "30/11 15h05",
-   "ultima_iso": "2026-11-30T15:05-03:00",
-   "pauta_atualizada_em": "2026-11-27T10:48-03:00",
-   "horas_sem_atualizar": 80.3,
-   "principal": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Novas restrições à cobertura da guerra geram preocupações sobre a liberdade de imprensa na Ucrânia",
-     "url": "https://oglobo.globo.com/mundo/noticia/2026/11/30/novas-restricoes-a-cobertura-da-guerra-geram-preocupacoes-sobre-a-liberdade-de-imprensa-na-ucrania.ghtml",
-     "hora": "30/11 15h05"
     }
    ]
   },
@@ -888,7 +992,7 @@
    "ultima": "30/11 18h37",
    "ultima_iso": "2026-11-30T18:37-03:00",
    "pauta_atualizada_em": "2026-11-30T14:48-03:00",
-   "horas_sem_atualizar": 4.3,
+   "horas_sem_atualizar": 4.5,
    "principal": true,
    "manchetes": [
     {
@@ -922,7 +1026,7 @@
    "ultima": "30/11 15h36",
    "ultima_iso": "2026-11-30T15:36-03:00",
    "pauta_atualizada_em": "2026-11-30T06:56-03:00",
-   "horas_sem_atualizar": 12.2,
+   "horas_sem_atualizar": 12.4,
    "principal": true,
    "manchetes": [
     {
@@ -950,7 +1054,7 @@
    "ultima": "30/11 17h28",
    "ultima_iso": "2026-11-30T17:28-03:00",
    "pauta_atualizada_em": "2026-11-30T14:48-03:00",
-   "horas_sem_atualizar": 4.3,
+   "horas_sem_atualizar": 4.5,
    "principal": true,
    "manchetes": [
     {
@@ -968,18 +1072,46 @@
    ]
   },
   "lula-camilo-santana-casa-civil": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 5,
+   "n_fontes": 5,
    "fontes": [
+    "folha",
+    "gp",
+    "jp",
+    "p360",
     "veja"
    ],
-   "n_fontes_90min": 1,
-   "ultima": "30/11 17h01",
-   "ultima_iso": "2026-11-30T17:01-03:00",
+   "n_fontes_90min": 4,
+   "ultima": "30/11 19h16",
+   "ultima_iso": "2026-11-30T19:16-03:00",
    "pauta_atualizada_em": "2026-11-30T06:01-03:00",
-   "horas_sem_atualizar": 13.1,
+   "horas_sem_atualizar": 13.3,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Lula confirma Alckmin no comando do Ministério da Segurança",
+     "url": "https://www.poder360.com.br/brasil/lula-confirma-alckmin-no-comando-do-ministerio-da-seguranca/",
+     "hora": "30/11 19h16"
+    },
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Lula confirma Alckmin como ministro da Segurança Pública",
+     "url": "https://www.gazetadopovo.com.br/republica/lula-confirma-alckmin-como-ministro-da-seguranca-publica/",
+     "hora": "30/11 19h15"
+    },
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Lula anuncia Alckmin como ministro da Segurança Pública",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/11/lula-anuncia-alckmin-como-ministro-da-seguranca-publica.shtml",
+     "hora": "30/11 19h12"
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Lula oficializa Alckmin como ministro da Segurança Pública",
+     "url": "https://jovempan.com.br/politica/lula-oficializa-alckmin-como-ministro-da-seguranca-publica/",
+     "hora": "30/11 19h10"
+    },
     {
      "veiculo": "Veja",
      "titulo": "Como a nomeação de Camilo Santana na Casa Civil pode impulsionar nome do União em ministério do Lula 4",
@@ -998,7 +1130,7 @@
    "ultima": "30/11 18h33",
    "ultima_iso": "2026-11-30T18:33-03:00",
    "pauta_atualizada_em": "2026-11-30T02:35-03:00",
-   "horas_sem_atualizar": 16.5,
+   "horas_sem_atualizar": 16.7,
    "principal": false,
    "manchetes": [
     {
@@ -1020,7 +1152,7 @@
    "ultima": "30/11 15h21",
    "ultima_iso": "2026-11-30T15:21-03:00",
    "pauta_atualizada_em": "2026-11-30T08:48-03:00",
-   "horas_sem_atualizar": 10.3,
+   "horas_sem_atualizar": 10.5,
    "principal": false,
    "manchetes": [
     {
@@ -1047,7 +1179,7 @@
    "ultima": "30/11 14h11",
    "ultima_iso": "2026-11-30T14:11-03:00",
    "pauta_atualizada_em": "2026-11-30T14:00-03:00",
-   "horas_sem_atualizar": 5.1,
+   "horas_sem_atualizar": 5.3,
    "principal": false,
    "manchetes": [
     {
@@ -1070,7 +1202,7 @@
    "ultima": "30/11 18h19",
    "ultima_iso": "2026-11-30T18:19-03:00",
    "pauta_atualizada_em": "2026-11-30T13:30-03:00",
-   "horas_sem_atualizar": 5.6,
+   "horas_sem_atualizar": 5.8,
    "principal": false,
    "manchetes": [
     {
@@ -1103,7 +1235,7 @@
    "ultima": "30/11 16h26",
    "ultima_iso": "2026-11-30T16:26-03:00",
    "pauta_atualizada_em": "2026-11-30T13:30-03:00",
-   "horas_sem_atualizar": 5.6,
+   "horas_sem_atualizar": 5.8,
    "principal": false,
    "manchetes": [
     {
@@ -1115,21 +1247,19 @@
    ]
   },
   "caged-outubro-pior-resultado": {
-   "n": 6,
-   "n_fontes": 6,
+   "n": 4,
+   "n_fontes": 4,
    "fontes": [
     "estadao",
     "g1",
-    "icl",
-    "oglobo",
     "valor",
     "veja"
    ],
-   "n_fontes_90min": 5,
+   "n_fontes_90min": 4,
    "ultima": "30/11 17h43",
    "ultima_iso": "2026-11-30T17:43-03:00",
    "pauta_atualizada_em": "2026-11-30T15:51-03:00",
-   "horas_sem_atualizar": 3.3,
+   "horas_sem_atualizar": 3.4,
    "principal": false,
    "manchetes": [
     {
@@ -1145,12 +1275,6 @@
      "hora": "30/11 17h28"
     },
     {
-     "veiculo": "O Globo",
-     "titulo": "Caged cria apenas 3 mil vagas em outubro e expõe diferença em relação aos dados da PNAD. Entenda",
-     "url": "https://oglobo.globo.com/blogs/miriam-leitao/post/2026/11/caged-cria-apenas-3-mil-vagas-em-outubro-e-expoe-diferenca-em-relacao-aos-dados-da-pnad-entenda.ghtml",
-     "hora": "30/11 17h21"
-    },
-    {
      "veiculo": "Veja",
      "titulo": "Criação de empregos formais desacelera em outubro e tem pior resultado de 2026",
      "url": "https://veja.abril.com.br/economia/criacao-de-empregos-formais-desacelera-em-outubro-e-tem-pior-resultado-de-2026/",
@@ -1161,12 +1285,6 @@
      "titulo": "Brasil gera 3,2 mil vagas de trabalho formal em outubro, pior resultado para o mês desde 2020",
      "url": "https://www.estadao.com.br/economia/brasil-gera-32-mil-vagas-de-trabalho-formal-em-outubro/",
      "hora": "30/11 16h55"
-    },
-    {
-     "veiculo": "ICL Notícias",
-     "titulo": "Brasil registra 3.271 novos empregos em outubro e tem pior mês em série iniciada em 2020",
-     "url": "https://iclnoticias.com.br/economia/brasil-registra-3271-novos-empregos-em/",
-     "hora": "30/11 15h51"
     }
    ]
   },
@@ -1182,7 +1300,7 @@
    "ultima": "30/11 19h05",
    "ultima_iso": "2026-11-30T19:05-03:00",
    "pauta_atualizada_em": "2026-11-30T18:40-03:00",
-   "horas_sem_atualizar": 0.4,
+   "horas_sem_atualizar": 0.6,
    "principal": false,
    "manchetes": [
     {
@@ -1216,7 +1334,7 @@
    "ultima": "30/11 18h46",
    "ultima_iso": "2026-11-30T18:46-03:00",
    "pauta_atualizada_em": "2026-11-30T18:15-03:00",
-   "horas_sem_atualizar": 0.9,
+   "horas_sem_atualizar": 1.0,
    "principal": false,
    "manchetes": [
     {
@@ -1230,27 +1348,6 @@
      "titulo": "Moraes autoriza ex-comandante do Exército a fazer provas do Enem",
      "url": "https://www.cnnbrasil.com.br/politica/moraes-autoriza-ex-comandante-do-exercito-a-fazer-provas-do-enem/",
      "hora": "30/11 18h15"
-    }
-   ]
-  },
-  "setembro-em-flor-lei": {
-   "n": 1,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "30/11 17h08",
-   "ultima_iso": "2026-11-30T17:08-03:00",
-   "pauta_atualizada_em": "2026-11-30T17:08-03:00",
-   "horas_sem_atualizar": 2.0,
-   "principal": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Focada nos cânceres ginecológicos, campanha Setembro em Flor vira lei",
-     "url": "https://oglobo.globo.com/saude/noticia/2026/11/30/focada-nos-canceres-ginecologicos-campanha-setembro-em-flor-vira-lei.ghtml",
-     "hora": "30/11 17h08"
     }
    ]
   }
@@ -1946,7 +2043,27 @@
  ],
  "breves_no_feed": 12,
  "breves_faltam": 0,
- "breves_sugeridas": [],
+ "breves_sugeridas": [
+  {
+   "assunto": "Bolsonaro tem ‘melhora significativa do quadro abdominal’, mas segue na UTI",
+   "secao": "politica",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Bolsonaro tem ‘melhora significativa do quadro abdominal’, mas segue na UTI",
+     "url": "https://revistaoeste.com/politica/bolsonaro-tem-melhora-significativa-do-quadro-abdominal-mas-segue-na-uti/",
+     "hora": "30/11 19h11"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Bolsonaro tem melhora abdominal significativa, diz boletim médico",
+     "url": "https://www.metropoles.com/brasil/bolsonaro-tem-melhora-abdominal-significativa-diz-boletim-medico",
+     "hora": "30/11 19h04"
+    }
+   ]
+  }
+ ],
  "ultima_rodada": "2026-11-30T18:52-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 6 h",
@@ -1959,27 +2076,27 @@
   "g1 Mundo": "ok: 100 itens, 6 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 6 h",
   "ge": "ok: 100 itens, 100 nas últimas 6 h",
-  "Folha Poder": "ok: 100 itens, 8 nas últimas 6 h",
-  "Folha Mercado": "ok: 100 itens, 18 nas últimas 6 h",
+  "Folha Poder": "ok: 100 itens, 9 nas últimas 6 h",
+  "Folha Mercado": "ok: 100 itens, 17 nas últimas 6 h",
   "Folha Cotidiano": "ok: 100 itens, 8 nas últimas 6 h",
   "Folha Mundo": "ok: 100 itens, 6 nas últimas 6 h",
   "Folha Educação": "ok: 100 itens, 1 nas últimas 6 h",
   "Folha Esporte": "ok: 100 itens, 5 nas últimas 6 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 6 h",
-  "BBC News Brasil": "ok: 31 itens, 6 nas últimas 6 h",
+  "BBC News Brasil": "ok: 31 itens, 4 nas últimas 6 h",
   "Agência Senado": "ok: 15 itens, 15 nas últimas 6 h",
-  "Agência Câmara": "ok: 20 itens, 20 nas últimas 6 h",
-  "Estadão Política": "ok: 20 itens, 10 nas últimas 6 h",
-  "Estadão Economia": "ok: 20 itens, 10 nas últimas 6 h",
-  "Estadão Brasil": "ok: 20 itens, 6 nas últimas 6 h",
+  "Agência Câmara": "ok: 20 itens, 19 nas últimas 6 h",
+  "Estadão Política": "ok: 20 itens, 12 nas últimas 6 h",
+  "Estadão Economia": "ok: 20 itens, 11 nas últimas 6 h",
+  "Estadão Brasil": "ok: 20 itens, 7 nas últimas 6 h",
   "Estadão Internacional": "ok: 20 itens, 4 nas últimas 6 h",
-  "O Globo": "ok: 100 itens, 100 nas últimas 6 h",
-  "Valor Econômico": "ok: 100 itens, 89 nas últimas 6 h",
+  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
+  "Valor Econômico": "ok: 100 itens, 92 nas últimas 6 h",
   "Exame": "ok: 25 itens, 25 nas últimas 6 h",
   "Veja": "ok: 20 itens, 20 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 1 nas últimas 6 h",
-  "DW Brasil": "ok: 63 itens, 8 nas últimas 6 h",
-  "Gazeta do Povo República": "ok: 36 itens, 8 nas últimas 6 h",
+  "DW Brasil": "ok: 61 itens, 9 nas últimas 6 h",
+  "Gazeta do Povo República": "ok: 37 itens, 9 nas últimas 6 h",
   "Gazeta do Povo Economia": "ok: 24 itens, 10 nas últimas 6 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 6 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 6 h",
