@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-01T06:39-03:00",
- "desde": "2026-12-01T00:29-03:00",
+ "gerado": "2026-12-01T06:50-03:00",
+ "desde": "2026-12-01T00:40-03:00",
  "feed_atualizado_em": "2026-12-01T00:14:00-03:00",
  "resumo": {
-  "manchetes": 442,
-  "assuntos_novos_relevantes": 2,
-  "assuntos_novos": 357,
+  "manchetes": 448,
+  "assuntos_novos_relevantes": 3,
+  "assuntos_novos": 359,
   "pautas_com_novidade": 9,
   "pautas_com_novidade_3_fontes": 0,
   "pautas_com_relatos": 9,
@@ -13,19 +13,21 @@
   "ja_avaliados": 0
  },
  "acionar": true,
- "acionar_motivo": "assunto novo: 4 veículos em 90 min (mundo)",
+ "acionar_motivo": "assunto novo: 5 veículos em 90 min (mundo)",
  "acionar_itens": [
   {
    "tipo": "novo",
-   "titulo": "Kim Jong-un faz primeira visita de Estado de líder norte-coreano à China em 44 anos",
+   "titulo": "Kim Jong-un chega a Pequim para visita de Estado e reforça aproximação entre China e Coreia do Norte",
    "secao": "mundo",
-   "n_fontes": 4,
-   "motivo": "assunto novo: 4 veículos em 90 min (mundo)",
+   "n_fontes": 5,
+   "motivo": "assunto novo: 5 veículos em 90 min (mundo)",
    "chave": [
+    "aproximacao",
     "blindado",
     "chega",
     "china",
     "coreano",
+    "coreia",
     "encontro",
     "estado",
     "faz",
@@ -35,11 +37,18 @@
     "norte",
     "pequim",
     "primeira",
+    "reforca",
     "trem",
     "visita"
    ],
    "acao": "nova",
    "manchetes": [
+    {
+     "veiculo": "DW Brasil",
+     "titulo": "Kim Jong-un chega a Pequim para visita de Estado e reforça aproximação entre China e Coreia do Norte",
+     "url": "https://www.dw.com/pt-br/kim-jong-un-chega-a-pequim-para-visita-de-estado-e-reforça-aproximação-entre-china-e-coreia-do-norte/a-80103919?maca=bra-rss-br-all-1030-rdf",
+     "hora": "01/12 06h38"
+    },
     {
      "veiculo": "Jovem Pan",
      "titulo": "Kim Jong-un faz primeira visita de Estado de líder norte-coreano à China em 44 anos",
@@ -53,13 +62,6 @@
      "url": "https://g1.globo.com/mundo/noticia/2026/12/01/kim-jong-un-visita-de-estado-china.ghtml",
      "hora": "01/12 06h21",
      "lide": "Kim visita a capital chinesa a convite do presidente Xi Jinping. Os dois líderes se reunirão nesta terça (1º)."
-    },
-    {
-     "veiculo": "Estadão Internacional",
-     "titulo": "Kim Jong-un chega a Pequim para primeira visita de Estado à China",
-     "url": "https://www.estadao.com.br/internacional/kim-jong-un-chega-a-pequim-para-primeira-visita-de-estado-a-china-npr/",
-     "hora": "01/12 06h14",
-     "lide": "Kim chegou acompanhado da ministra das Relações Exteriores, Choe Son Hui; pauta do encontro entre os líderes ainda não foi divulgada"
     }
    ]
   }
@@ -67,11 +69,12 @@
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Kim Jong-un faz primeira visita de Estado de líder norte-coreano à China em 44 anos",
+   "assunto": "Kim Jong-un chega a Pequim para visita de Estado e reforça aproximação entre China e Coreia do Norte",
    "secao": "mundo",
-   "n_fontes": 4,
+   "n_fontes": 5,
    "fontes": [
     "cnn",
+    "dw",
     "estadao",
     "g1",
     "jp"
@@ -79,6 +82,12 @@
    "ja_e_breve": false,
    "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "DW Brasil",
+     "titulo": "Kim Jong-un chega a Pequim para visita de Estado e reforça aproximação entre China e Coreia do Norte",
+     "url": "https://www.dw.com/pt-br/kim-jong-un-chega-a-pequim-para-visita-de-estado-e-reforça-aproximação-entre-china-e-coreia-do-norte/a-80103919?maca=bra-rss-br-all-1030-rdf",
+     "hora": "01/12 06h38"
+    },
     {
      "veiculo": "Jovem Pan",
      "titulo": "Kim Jong-un faz primeira visita de Estado de líder norte-coreano à China em 44 anos",
@@ -96,50 +105,112 @@
      "titulo": "Kim Jong-un chega a Pequim para primeira visita de Estado à China",
      "url": "https://www.estadao.com.br/internacional/kim-jong-un-chega-a-pequim-para-primeira-visita-de-estado-a-china-npr/",
      "hora": "01/12 06h14"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Kim Jong-un chega a Pequim em trem blindado para encontro com Xi",
-     "url": "https://www.cnnbrasil.com.br/internacional/kim-jong-un-chega-a-pequim-em-trem-blindado-para-encontro-com-xi/",
-     "hora": "01/12 05h58"
     }
    ],
-   "n_fontes_90min": 4,
-   "ultima_iso": "2026-12-01T06:32-03:00"
+   "n_fontes_90min": 5,
+   "ultima_iso": "2026-12-01T06:38-03:00"
   },
   {
-   "assunto": "Como a vitória da direita na Espanha influência a disputa política na Europa? Entenda",
-   "secao": "mundo",
-   "n_fontes": 3,
+   "assunto": "Que horas começa a pré-venda de Sandy e Junior hoje? Veja como comprar sem taxa",
+   "secao": null,
+   "n_fontes": 4,
    "fontes": [
-    "estadao",
-    "g1",
-    "valor"
+    "bbc",
+    "cc",
+    "ex",
+    "oglobo"
    ],
    "ja_e_breve": false,
    "relevante": true,
    "manchetes": [
     {
-     "veiculo": "Estadão Internacional",
-     "titulo": "Como a vitória da direita na Espanha influência a disputa política na Europa? Entenda",
-     "url": "https://www.estadao.com.br/internacional/como-a-vitoria-da-direita-na-espanha-influencia-a-disputa-politica-na-europa-entenda/",
-     "hora": "01/12 05h30"
+     "veiculo": "Exame",
+     "titulo": "Que horas começa a pré-venda de Sandy e Junior hoje? Veja como comprar sem taxa",
+     "url": "https://exame.com/pop/que-horas-comeca-a-pre-venda-de-sandy-e-junior-hoje-veja-como-comprar-sem-taxa/",
+     "hora": "01/12 06h46"
     },
     {
-     "veiculo": "Valor Econômico",
-     "titulo": "O político mais sem graça da Espanha e o avanço da extrema direita",
-     "url": "https://valor.globo.com/politica/coluna/o-politico-mais-sem-graca-da-espanha-e-o-avanco-da-extrema-direita.ghtml",
-     "hora": "01/12 05h00"
+     "veiculo": "Exame",
+     "titulo": "Sandy e Junior: pré-venda de ingressos começa hoje; saiba horário e como comprar",
+     "url": "https://exame.com/pop/sandy-e-junior-pre-venda-de-ingressos-comeca-hoje-saiba-horario-e-como-comprar/",
+     "hora": "01/12 06h39"
     },
     {
-     "veiculo": "g1 Mundo",
-     "titulo": "Guinada conservadora na Espanha e o futuro da extrema direita na Europa - O Assunto #1856",
-     "url": "https://g1.globo.com/podcast/o-assunto/noticia/2026/12/01/guinada-conservadora-na-espanha-e-o-futuro-da-extrema-direita-na-europa-o-assunto-1856.ghtml",
-     "hora": "01/12 00h30"
+     "veiculo": "BBC News Brasil",
+     "titulo": "Venda de ingressos da Copa do Mundo Feminina 2027 começa hoje: tudo que você precisa saber",
+     "url": "https://www.bbc.com/portuguese/articles/c3qj5y4nwvpwo?at_medium=RSS&at_campaign=rss",
+     "hora": "01/12 06h29"
+    },
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "Venda de ingressos para a Copa do Mundo Feminina no Brasil começa nesta terça; saiba como comprar",
+     "url": "https://www.cartacapital.com.br/esporte/venda-de-ingressos-para-a-copa-do-mundo-feminina-no-brasil-comeca-nesta-terca-saiba-como-comprar/",
+     "hora": "01/12 06h23"
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-01T05:30-03:00"
+   "ultima_iso": "2026-12-01T06:46-03:00"
+  },
+  {
+   "assunto": "Venezuela se compromete a renegociar sua dívida com o Brasil",
+   "secao": "mundo",
+   "n_fontes": 3,
+   "fontes": [
+    "cc",
+    "estadao",
+    "folha"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "Venezuela se compromete a renegociar sua dívida com o Brasil",
+     "url": "https://www.cartacapital.com.br/mundo/venezuela-se-compromete-a-renegociar-sua-divida-com-o-brasil/",
+     "hora": "01/12 06h38"
+    },
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "Brasil e Venezuela concordam em conversar sobre dívida pendente de quase US$ 2 bilhões",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/brasil-e-venezuela-concordam-em-conversar-sobre-divida-pendente-de-quase-us-2-bilhoes.shtml",
+     "hora": "01/12 06h00"
+    },
+    {
+     "veiculo": "Estadão Política",
+     "titulo": "Venezuela se compromete a renegociar dívida de US$ 1,2 bilhão com o Brasil",
+     "url": "https://www.estadao.com.br/politica/venezuela-se-compromete-a-renegociar-divida-de-us-12-bilhao-com-o-brasil-npr/",
+     "hora": "01/12 02h14"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-01T06:38-03:00"
+  },
+  {
+   "assunto": "Acidente entre ônibus e van escolar deixa feridos no Ipiranga, zona sul de SP",
+   "secao": "brasil",
+   "n_fontes": 2,
+   "fontes": [
+    "folha",
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Acidente entre ônibus e van escolar deixa feridos no Ipiranga, zona sul de SP",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/acidente-entre-onibus-e-van-escolar-deixa-feridos-no-ipiranga-zona-sul-de-sp.shtml",
+     "hora": "01/12 06h47"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Van escolar tomba após bater em ônibus e deixa cinco vítimas na Zona Sul de SP",
+     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/01/van-escolar-tomba-apos-bater-em-onibus-e-deixa-cinco-vitimas-na-zona-sul-de-sp.ghtml",
+     "hora": "01/12 06h36"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-01T06:47-03:00"
   },
   {
    "assunto": "Adriana e Heitor descobrem anotações: confira resumo de Quem Ama Cuida nesta terça-feira, 01/12",
@@ -202,33 +273,6 @@
    "ultima_iso": "2026-12-01T06:00-03:00"
   },
   {
-   "assunto": "Brasil e Venezuela concordam em conversar sobre dívida pendente de quase US$ 2 bilhões",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "fontes": [
-    "estadao",
-    "folha"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Mercado",
-     "titulo": "Brasil e Venezuela concordam em conversar sobre dívida pendente de quase US$ 2 bilhões",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/brasil-e-venezuela-concordam-em-conversar-sobre-divida-pendente-de-quase-us-2-bilhoes.shtml",
-     "hora": "01/12 06h00"
-    },
-    {
-     "veiculo": "Estadão Política",
-     "titulo": "Venezuela se compromete a renegociar dívida de US$ 1,2 bilhão com o Brasil",
-     "url": "https://www.estadao.com.br/politica/venezuela-se-compromete-a-renegociar-divida-de-us-12-bilhao-com-o-brasil-npr/",
-     "hora": "01/12 02h14"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T06:00-03:00"
-  },
-  {
    "assunto": "Brasil sobe no ranking global de desenvolvimento humano; mundo sofre revês",
    "secao": "mundo",
    "n_fontes": 2,
@@ -281,6 +325,33 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-01T06:25-03:00"
+  },
+  {
+   "assunto": "Como a vitória da direita na Espanha influência a disputa política na Europa? Entenda",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "estadao",
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Internacional",
+     "titulo": "Como a vitória da direita na Espanha influência a disputa política na Europa? Entenda",
+     "url": "https://www.estadao.com.br/internacional/como-a-vitoria-da-direita-na-espanha-influencia-a-disputa-politica-na-europa-entenda/",
+     "hora": "01/12 05h30"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "INFOGRÁFICO: veja como ficou a composição política na Espanha após vitória da direita",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/01/infografico-veja-como-ficou-a-composicao-politica-na-espanha-apos-vitoria-da-direita.ghtml",
+     "hora": "01/12 02h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T05:30-03:00"
   },
   {
    "assunto": "Divisão entre bolsonarismo e Valdemar se acirra no PL, e governo Lula instiga racha",
@@ -418,33 +489,6 @@
    "ultima_iso": "2026-12-01T05:47-03:00"
   },
   {
-   "assunto": "Governo detalha contenção de R$ 12,5 bi, com R$ 2,6 bi sobre emendas",
-   "secao": "politica",
-   "n_fontes": 2,
-   "fontes": [
-    "g1",
-    "p360"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Poder360",
-     "titulo": "Governo detalha contenção de R$ 12,5 bi, com R$ 2,6 bi sobre emendas",
-     "url": "https://www.poder360.com.br/poder-governo/governo-detalha-contencao-de-r-125-bi-com-r-26-bi-sobre-emendas/",
-     "hora": "01/12 03h34"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Governo reduz contenção de despesas em R$ 3,43 bilhões e encerra faseamento",
-     "url": "https://g1.globo.com/economia/noticia/2026/12/01/governo-reduz-contencao-de-despesas-em-r-343-bilhoes-e-encerra-faseamento.ghtml",
-     "hora": "01/12 01h41"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T03:34-03:00"
-  },
-  {
    "assunto": "Governo do Canadá diz ter sido alvo de ataque cibernético com auxílio de IA",
    "secao": "mundo",
    "n_fontes": 2,
@@ -499,6 +543,60 @@
    "ultima_iso": "2026-12-01T06:00-03:00"
   },
   {
+   "assunto": "Mais de 80 vagas de emprego estão disponíveis nos shoppings do Alto Tietê nesta terça-feira; veja lista",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "g1",
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Mais de 80 vagas de emprego estão disponíveis nos shoppings do Alto Tietê nesta terça-feira; veja lista",
+     "url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/concursos-e-emprego/noticia/2026/12/01/mais-de-80-vagas-de-emprego-estao-disponiveis-nos-shoppings-do-alto-tiete-nesta-terca-feira-veja-lista.ghtml",
+     "hora": "01/12 06h43"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "DF tem 546 vagas de emprego nas agências do trabalhador nesta terça-feira",
+     "url": "https://www.metropoles.com/distrito-federal/df-tem-546-vagas-de-emprego-nas-agencias-do-trabalhador-nesta-terca-feira",
+     "hora": "01/12 06h28"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-01T06:43-03:00"
+  },
+  {
+   "assunto": "O político mais sem graça da Espanha e o avanço da extrema direita",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "cnn",
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "O político mais sem graça da Espanha e o avanço da extrema direita",
+     "url": "https://valor.globo.com/politica/coluna/o-politico-mais-sem-graca-da-espanha-e-o-avanco-da-extrema-direita.ghtml",
+     "hora": "01/12 05h00"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Espanha pode influenciar avanço da direita na América Latina, diz professor",
+     "url": "https://www.cnnbrasil.com.br/internacional/espanha-pode-influenciar-avanco-da-direita-na-america-latina-diz-professor/",
+     "hora": "01/12 03h33"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-01T05:00-03:00"
+  },
+  {
    "assunto": "Paulo Vieira diz que 'Pablo e Luisão' é sua 'realização do desejo neurótico de controle'",
    "secao": null,
    "n_fontes": 2,
@@ -524,6 +622,39 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-01T02:00-03:00"
+  },
+  {
+   "assunto": "Tarifa da Sabesp subirá 6,2% em 2027; fundo do Governo de SP injetou R$ 4 bi para amortecer reajuste",
+   "secao": "economia",
+   "n_fontes": 2,
+   "fontes": [
+    "folha",
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "Tarifa da Sabesp subirá 6,2% em 2027; fundo do Governo de SP injetou R$ 4 bi para amortecer reajuste",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/infraestrutura/2026/12/tarifa-da-sabesp-subira-62-em-2027-fundo-do-governo-de-sp-injetou-r-4-bi-para-amortecer-reajuste.shtml",
+     "hora": "01/12 06h38"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Reajuste tarifário da Sabesp testa sistema de subsídios do Estado",
+     "url": "https://valor.globo.com/impresso/noticia/2026/12/01/reajuste-tarifario-da-sabesp-testa-sistema-de-subsidios-do-estado.ghtml",
+     "hora": "01/12 05h00"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Reajuste da Sabesp testa subsídio do governo de SP pós-privatização",
+     "url": "https://valor.globo.com/empresas/noticia/2026/12/01/reajuste-da-sabesp-testa-subsidio-do-governo-de-sp-pos-privatizacao.ghtml",
+     "hora": "01/12 05h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T06:38-03:00"
   },
   {
    "assunto": "Trabuco, JOLTS, PMIs e Nvidia: o que movimenta os mercados nesta terça-feira",
@@ -578,6 +709,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-01T05:30-03:00"
+  },
+  {
+   "assunto": "\"Quero um escravo\": posts antigos de Karoline Lima geram revolta na web",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "\"Quero um escravo\": posts antigos de Karoline Lima geram revolta na web",
+     "url": "https://www.metropoles.com/celebridades/quero-um-escravo-posts-antigos-de-karoline-lima-geram-revolta-na-web",
+     "hora": "01/12 06h40"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T06:40-03:00"
   },
   {
    "assunto": "'Achamos ia pousar no meio da soja, mas bateu e saiu capotando', diz agricultor que presenciou queda de helicóptero do Samu no Paraná",
@@ -718,107 +869,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-01T02:00-03:00"
-  },
-  {
-   "assunto": "'Homem de ação', Abascal pode levar a ultradireita de volta ao poder na Espanha",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "folha"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Mundo",
-     "titulo": "'Homem de ação', Abascal pode levar a ultradireita de volta ao poder na Espanha",
-     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/homem-de-acao-abascal-pode-levar-a-ultradireita-de-volta-ao-poder-na-espanha.shtml",
-     "hora": "01/12 06h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T06:00-03:00"
-  },
-  {
-   "assunto": "'Não tem explicação', diz técnica de enfermagem flagrada agredindo idoso com Alzheimer no RS",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "'Não tem explicação', diz técnica de enfermagem flagrada agredindo idoso com Alzheimer no RS",
-     "url": "https://g1.globo.com/rs/rio-grande-do-sul/noticia/2026/12/01/-tecnica-enfermagem-flagrada-agredindo-idoso.ghtml",
-     "hora": "01/12 04h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T04:00-03:00"
-  },
-  {
-   "assunto": "'O Quebra-Nozes' no Municipal: último lote de ingressos abre nesta terça (1º), saiba como comprar",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "'O Quebra-Nozes' no Municipal: último lote de ingressos abre nesta terça (1º), saiba como comprar",
-     "url": "https://oglobo.globo.com/rioshow/teatro-e-danca/noticia/2026/12/01/o-quebra-nozes-no-municipal-ultimo-lote-de-ingressos-abre-nesta-terca-1o-saiba-como-comprar.ghtml",
-     "hora": "01/12 01h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T01:00-03:00"
-  },
-  {
-   "assunto": "'O Show de Truman' dinamarquês: Comediante é enganado durante 4 meses por quase 150 pessoas em reality; entenda",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "'O Show de Truman' dinamarquês: Comediante é enganado durante 4 meses por quase 150 pessoas em reality; entenda",
-     "url": "https://oglobo.globo.com/cultura/noticia/2026/12/01/o-show-de-truman-dinamarques-comediante-e-enganado-durante-4-meses-por-quase-150-pessoas-em-reality-entenda.ghtml",
-     "hora": "01/12 04h00"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-01T04:00-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "'O valor do salário dos professores continua mínimo', diz Couto, ao defender valorização de docentes e escolas técnicas para melhora na Educação",
-   "secao": "educacao",
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "'O valor do salário dos professores continua mínimo', diz Couto, ao defender valorização de docentes e escolas técnicas para melhora na Educação",
-     "url": "https://oglobo.globo.com/rio/noticia/2026/12/01/o-valor-do-salario-dos-professores-continua-minimo-diz-couto-ao-defender-valorizacao-de-docentes-e-escolas-tecnicas-para-melhora-na-educacao.ghtml",
-     "hora": "01/12 05h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T05:00-03:00"
   }
  ],
  "em_pautas": {
@@ -924,9 +974,9 @@
    "manchetes": [
     {
      "veiculo": "Poder360",
-     "titulo": "Parabéns aos gênios, diz Wajngarten sobre reunião Valdemar-Lula",
-     "url": "https://www.poder360.com.br/poder-congresso/parabens-aos-genios-diz-wajngarten-sobre-reuniao-valdemar-lula/",
-     "hora": "01/12 04h53"
+     "titulo": "Após impasse sobre reunião, Valdemar ameaça travar Congresso por anistia",
+     "url": "https://www.poder360.com.br/poder-congresso/apos-impasse-sobre-reuniao-valdemar-ameaca-travar-congresso-por-anistia/",
+     "hora": "01/12 06h39"
     },
     {
      "veiculo": "Metrópoles",
@@ -996,7 +1046,7 @@
    "ultima": "01/12 03h50",
    "ultima_iso": "2026-12-01T03:50-03:00",
    "pauta_atualizada_em": "2026-11-30T21:48-03:00",
-   "horas_sem_atualizar": 8.9,
+   "horas_sem_atualizar": 9.0,
    "principal": true,
    "manchetes": [
     {
@@ -1018,7 +1068,7 @@
    "ultima": "01/12 05h00",
    "ultima_iso": "2026-12-01T05:00-03:00",
    "pauta_atualizada_em": "2026-11-30T18:49-03:00",
-   "horas_sem_atualizar": 11.8,
+   "horas_sem_atualizar": 12.0,
    "principal": false,
    "manchetes": [
     {
@@ -1051,7 +1101,7 @@
    "ultima": "01/12 05h00",
    "ultima_iso": "2026-12-01T05:00-03:00",
    "pauta_atualizada_em": "2026-11-30T10:48-03:00",
-   "horas_sem_atualizar": 19.9,
+   "horas_sem_atualizar": 20.0,
    "principal": false,
    "manchetes": [
     {
@@ -1078,7 +1128,7 @@
    "ultima": "01/12 05h00",
    "ultima_iso": "2026-12-01T05:00-03:00",
    "pauta_atualizada_em": "2026-11-30T14:48-03:00",
-   "horas_sem_atualizar": 15.9,
+   "horas_sem_atualizar": 16.0,
    "principal": true,
    "manchetes": [
     {
@@ -1099,7 +1149,7 @@
    "ultima": "01/12 04h00",
    "ultima_iso": "2026-12-01T04:00-03:00",
    "pauta_atualizada_em": "2026-11-30T06:56-03:00",
-   "horas_sem_atualizar": 23.7,
+   "horas_sem_atualizar": 23.9,
    "principal": true,
    "manchetes": [
     {
@@ -1120,7 +1170,7 @@
    "ultima": "01/12 05h00",
    "ultima_iso": "2026-12-01T05:00-03:00",
    "pauta_atualizada_em": "2026-11-30T21:48-03:00",
-   "horas_sem_atualizar": 8.9,
+   "horas_sem_atualizar": 9.0,
    "principal": true,
    "manchetes": [
     {
@@ -1153,7 +1203,7 @@
    "ultima": "01/12 04h33",
    "ultima_iso": "2026-12-01T04:33-03:00",
    "pauta_atualizada_em": "2026-11-30T03:23-03:00",
-   "horas_sem_atualizar": 27.3,
+   "horas_sem_atualizar": 27.5,
    "principal": false,
    "manchetes": [
     {
@@ -1174,7 +1224,7 @@
    "ultima": "01/12 05h00",
    "ultima_iso": "2026-12-01T05:00-03:00",
    "pauta_atualizada_em": "2026-11-30T08:48-03:00",
-   "horas_sem_atualizar": 21.9,
+   "horas_sem_atualizar": 22.0,
    "principal": false,
    "manchetes": [
     {
@@ -1195,7 +1245,7 @@
    "ultima": "01/12 05h00",
    "ultima_iso": "2026-12-01T05:00-03:00",
    "pauta_atualizada_em": "2026-11-30T21:48-03:00",
-   "horas_sem_atualizar": 8.9,
+   "horas_sem_atualizar": 9.0,
    "principal": false,
    "manchetes": [
     {
@@ -1382,147 +1432,6 @@
  ],
  "avaliados": [
   {
-   "tipo": "novo",
-   "pid": null,
-   "id": null,
-   "chave": [
-    "271",
-    "assinada",
-    "brasil",
-    "caged",
-    "carteira",
-    "cria",
-    "culpa",
-    "durante",
-    "empregos",
-    "geracao",
-    "governo",
-    "iniciada",
-    "juros",
-    "lula",
-    "mes",
-    "mil",
-    "ministro",
-    "pior",
-    "registra",
-    "serie"
-   ],
-   "n_fontes": 4,
-   "em": "2026-11-30T18:44-03:00"
-  },
-  {
-   "tipo": "novo",
-   "pid": null,
-   "id": null,
-   "chave": [
-    "agenda",
-    "apelo",
-    "ato",
-    "cerimonia",
-    "cobrado",
-    "defesa",
-    "durante",
-    "evento",
-    "grita",
-    "gritos",
-    "ignora",
-    "igualdade",
-    "indicacao",
-    "indicar",
-    "lula",
-    "ministra",
-    "mulher",
-    "negra",
-    "ouve",
-    "palacio",
-    "pedidos",
-    "planalto",
-    "plateia",
-    "protesto",
-    "racial",
-    "stf",
-    "tema"
-   ],
-   "n_fontes": 6,
-   "em": "2026-11-30T18:44-03:00"
-  },
-  {
-   "tipo": "novo",
-   "pid": null,
-   "id": null,
-   "chave": [
-    "autoriza",
-    "batalhao",
-    "bolsonaro",
-    "brasilia",
-    "comandante",
-    "condenado",
-    "defesa",
-    "enem",
-    "exercito",
-    "fazer",
-    "golpista",
-    "libera",
-    "ministro",
-    "moraes",
-    "prisao",
-    "prova",
-    "provas",
-    "realizar",
-    "trama"
-   ],
-   "n_fontes": 5,
-   "em": "2026-11-30T18:44-03:00"
-  },
-  {
-   "tipo": "novo",
-   "pid": null,
-   "id": null,
-   "chave": [
-    "audio",
-    "campanha",
-    "canceres",
-    "conscientizacao",
-    "cria",
-    "engasgos",
-    "flor",
-    "focada",
-    "ginecologicos",
-    "lei",
-    "oficializa",
-    "permanente",
-    "prevencao",
-    "sancionada",
-    "vira"
-   ],
-   "n_fontes": 3,
-   "em": "2026-11-30T18:44-03:00"
-  },
-  {
-   "tipo": "pauta",
-   "pid": "caso-master",
-   "id": null,
-   "chave": null,
-   "n_fontes": 4,
-   "em": "2026-11-30T18:44-03:00"
-  },
-  {
-   "tipo": "pauta",
-   "pid": "dolar-volta-acima-5",
-   "id": null,
-   "chave": null,
-   "n_fontes": 3,
-   "em": "2026-11-30T18:44-03:00"
-  },
-  {
-   "tipo": "pauta",
-   "pid": "michelle-bolsonaro-contas-campanha-mpe",
-   "id": null,
-   "chave": null,
-   "n_fontes": 5,
-   "em": "2026-11-30T18:44-03:00"
-  },
-  {
    "tipo": "pauta",
    "pid": "lula-camilo-santana-casa-civil",
    "id": null,
@@ -1621,27 +1530,46 @@
  "breves_faltam": 6,
  "breves_sugeridas": [
   {
-   "assunto": "Como a vitória da direita na Espanha influência a disputa política na Europa? Entenda",
+   "assunto": "Venezuela se compromete a renegociar sua dívida com o Brasil",
    "secao": "mundo",
    "n_fontes": 3,
    "manchetes": [
     {
-     "veiculo": "Estadão Internacional",
-     "titulo": "Como a vitória da direita na Espanha influência a disputa política na Europa? Entenda",
-     "url": "https://www.estadao.com.br/internacional/como-a-vitoria-da-direita-na-espanha-influencia-a-disputa-politica-na-europa-entenda/",
-     "hora": "01/12 05h30"
+     "veiculo": "CartaCapital",
+     "titulo": "Venezuela se compromete a renegociar sua dívida com o Brasil",
+     "url": "https://www.cartacapital.com.br/mundo/venezuela-se-compromete-a-renegociar-sua-divida-com-o-brasil/",
+     "hora": "01/12 06h38"
     },
     {
-     "veiculo": "Valor Econômico",
-     "titulo": "O político mais sem graça da Espanha e o avanço da extrema direita",
-     "url": "https://valor.globo.com/politica/coluna/o-politico-mais-sem-graca-da-espanha-e-o-avanco-da-extrema-direita.ghtml",
-     "hora": "01/12 05h00"
+     "veiculo": "Folha Mercado",
+     "titulo": "Brasil e Venezuela concordam em conversar sobre dívida pendente de quase US$ 2 bilhões",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/brasil-e-venezuela-concordam-em-conversar-sobre-divida-pendente-de-quase-us-2-bilhoes.shtml",
+     "hora": "01/12 06h00"
     },
     {
-     "veiculo": "g1 Mundo",
-     "titulo": "Guinada conservadora na Espanha e o futuro da extrema direita na Europa - O Assunto #1856",
-     "url": "https://g1.globo.com/podcast/o-assunto/noticia/2026/12/01/guinada-conservadora-na-espanha-e-o-futuro-da-extrema-direita-na-europa-o-assunto-1856.ghtml",
-     "hora": "01/12 00h30"
+     "veiculo": "Estadão Política",
+     "titulo": "Venezuela se compromete a renegociar dívida de US$ 1,2 bilhão com o Brasil",
+     "url": "https://www.estadao.com.br/politica/venezuela-se-compromete-a-renegociar-divida-de-us-12-bilhao-com-o-brasil-npr/",
+     "hora": "01/12 02h14"
+    }
+   ]
+  },
+  {
+   "assunto": "Acidente entre ônibus e van escolar deixa feridos no Ipiranga, zona sul de SP",
+   "secao": "brasil",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Acidente entre ônibus e van escolar deixa feridos no Ipiranga, zona sul de SP",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/acidente-entre-onibus-e-van-escolar-deixa-feridos-no-ipiranga-zona-sul-de-sp.shtml",
+     "hora": "01/12 06h47"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Van escolar tomba após bater em ônibus e deixa cinco vítimas na Zona Sul de SP",
+     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/01/van-escolar-tomba-apos-bater-em-onibus-e-deixa-cinco-vitimas-na-zona-sul-de-sp.ghtml",
+     "hora": "01/12 06h36"
     }
    ]
   },
@@ -1661,25 +1589,6 @@
      "titulo": "Governo pagará Bolsa Família nos dias 10,11e 14 de dezembro; veja calendário",
      "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/governo-pagara-bolsa-familia-nos-dias-1011e-14-de-dezembro-veja-calendario.shtml",
      "hora": "01/12 04h00"
-    }
-   ]
-  },
-  {
-   "assunto": "Brasil e Venezuela concordam em conversar sobre dívida pendente de quase US$ 2 bilhões",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "Folha Mercado",
-     "titulo": "Brasil e Venezuela concordam em conversar sobre dívida pendente de quase US$ 2 bilhões",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/brasil-e-venezuela-concordam-em-conversar-sobre-divida-pendente-de-quase-us-2-bilhoes.shtml",
-     "hora": "01/12 06h00"
-    },
-    {
-     "veiculo": "Estadão Política",
-     "titulo": "Venezuela se compromete a renegociar dívida de US$ 1,2 bilhão com o Brasil",
-     "url": "https://www.estadao.com.br/politica/venezuela-se-compromete-a-renegociar-divida-de-us-12-bilhao-com-o-brasil-npr/",
-     "hora": "01/12 02h14"
     }
    ]
   },
@@ -1722,6 +1631,25 @@
    ]
   },
   {
+   "assunto": "Como a vitória da direita na Espanha influência a disputa política na Europa? Entenda",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Internacional",
+     "titulo": "Como a vitória da direita na Espanha influência a disputa política na Europa? Entenda",
+     "url": "https://www.estadao.com.br/internacional/como-a-vitoria-da-direita-na-espanha-influencia-a-disputa-politica-na-europa-entenda/",
+     "hora": "01/12 05h30"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "INFOGRÁFICO: veja como ficou a composição política na Espanha após vitória da direita",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/01/infografico-veja-como-ficou-a-composicao-politica-na-espanha-apos-vitoria-da-direita.ghtml",
+     "hora": "01/12 02h00"
+    }
+   ]
+  },
+  {
    "assunto": "Divisão entre bolsonarismo e Valdemar se acirra no PL, e governo Lula instiga racha",
    "secao": "politica",
    "n_fontes": 2,
@@ -1758,25 +1686,6 @@
      "hora": "01/12 01h46"
     }
    ]
-  },
-  {
-   "assunto": "Empresas deverão informar ao governo redução de jornada a partir desta terça (1º)",
-   "secao": "politica",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "ICL Notícias",
-     "titulo": "Empresas deverão informar ao governo redução de jornada a partir desta terça (1º)",
-     "url": "https://iclnoticias.com.br/economia/empresas-deverao-informar-ao-governo/",
-     "hora": "01/12 05h00"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Empresas devem informar como reduzirão jornada a partir desta terça (1º/12)",
-     "url": "https://www.metropoles.com/brasil/empresas-devem-informar-como-reduzirao-jornada-a-partir-desta-terca-1o-12",
-     "hora": "01/12 04h00"
-    }
-   ]
   }
  ],
  "ultima_rodada": "2026-12-01T00:14-03:00",
@@ -1788,35 +1697,35 @@
   "g1": "ok: 100 itens, 100 nas últimas 6 h",
   "g1 Política": "ok: 100 itens, 0 nas últimas 6 h",
   "g1 Economia": "ok: 100 itens, 3 nas últimas 6 h",
-  "g1 Mundo": "ok: 100 itens, 10 nas últimas 6 h",
+  "g1 Mundo": "ok: 100 itens, 9 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 6 h",
   "ge": "ok: 100 itens, 30 nas últimas 6 h",
   "Folha Poder": "ok: 100 itens, 4 nas últimas 6 h",
   "Folha Mercado": "ok: 100 itens, 11 nas últimas 6 h",
-  "Folha Cotidiano": "ok: 100 itens, 6 nas últimas 6 h",
+  "Folha Cotidiano": "ok: 100 itens, 7 nas últimas 6 h",
   "Folha Mundo": "ok: 100 itens, 3 nas últimas 6 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 6 h",
   "Folha Esporte": "ok: 100 itens, 0 nas últimas 6 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 6 h",
-  "BBC News Brasil": "ok: 31 itens, 2 nas últimas 6 h",
+  "BBC News Brasil": "ok: 31 itens, 3 nas últimas 6 h",
   "Agência Senado": "ok: 15 itens, 0 nas últimas 6 h",
   "Agência Câmara": "ok: 20 itens, 0 nas últimas 6 h",
   "Estadão Política": "ok: 20 itens, 3 nas últimas 6 h",
   "Estadão Economia": "ok: 20 itens, 1 nas últimas 6 h",
   "Estadão Brasil": "ok: 20 itens, 1 nas últimas 6 h",
   "Estadão Internacional": "ok: 20 itens, 6 nas últimas 6 h",
-  "O Globo": "ok: 100 itens, 86 nas últimas 6 h",
+  "O Globo": "ok: 100 itens, 85 nas últimas 6 h",
   "Valor Econômico": "ok: 100 itens, 66 nas últimas 6 h",
-  "Exame": "ok: 25 itens, 20 nas últimas 6 h",
-  "Veja": "ok: 20 itens, 8 nas últimas 6 h",
+  "Exame": "ok: 25 itens, 22 nas últimas 6 h",
+  "Veja": "ok: 20 itens, 9 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 0 nas últimas 6 h",
-  "DW Brasil": "ok: 60 itens, 0 nas últimas 6 h",
+  "DW Brasil": "ok: 61 itens, 1 nas últimas 6 h",
   "Gazeta do Povo República": "ok: 41 itens, 1 nas últimas 6 h",
   "Gazeta do Povo Economia": "ok: 26 itens, 1 nas últimas 6 h",
   "Revista Oeste": "ok: 10 itens, 2 nas últimas 6 h",
   "Jovem Pan": "ok: 10 itens, 1 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
-  "CartaCapital": "ok: 20 itens, 0 nas últimas 6 h",
+  "CartaCapital": "ok: 20 itens, 2 nas últimas 6 h",
   "Brasil de Fato": "ok: 99 itens, 2 nas últimas 6 h",
   "ICL Notícias": "ok: 10 itens, 7 nas últimas 6 h"
  }
