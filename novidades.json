@@ -1,20 +1,66 @@
 {
- "gerado": "2026-12-01T15:33-03:00",
+ "gerado": "2026-12-01T15:43-03:00",
  "desde": "2026-12-01T14:40-03:00",
  "feed_atualizado_em": "2026-12-01T14:50:00-03:00",
  "resumo": {
-  "manchetes": 211,
-  "assuntos_novos_relevantes": 3,
-  "assuntos_novos": 181,
-  "pautas_com_novidade": 6,
+  "manchetes": 243,
+  "assuntos_novos_relevantes": 5,
+  "assuntos_novos": 206,
+  "pautas_com_novidade": 5,
   "pautas_com_novidade_3_fontes": 0,
   "pautas_com_relatos": 12,
-  "acionar_itens": 0,
+  "acionar_itens": 1,
   "ja_avaliados": 3
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (181 assuntos fora do feed, 12 pautas com relatos, 3 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 3 veículos em 90 min (politica)",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Tarcísio anuncia mãe de Isabella Nardoni como secretária no governo",
+   "secao": "politica",
+   "n_fontes": 3,
+   "motivo": "assunto novo: 3 veículos em 90 min (politica)",
+   "chave": [
+    "anuncia",
+    "confirma",
+    "deficiencia",
+    "direitos",
+    "governo",
+    "isabella",
+    "mae",
+    "nardoni",
+    "pcds",
+    "pessoa",
+    "secretaria",
+    "tarcisio"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Tarcísio anuncia mãe de Isabella Nardoni como secretária no governo",
+     "url": "https://www.poder360.com.br/poder-brasil/tarcisio-anuncia-mae-de-isabella-nardoni-como-secretaria-no-governo/",
+     "hora": "01/12 15h32",
+     "lide": "Deputada eleita em 2027, Ana Carolina Oliveira chefiará a Secretaria dos Direitos da Pessoa com Deficiência. Leia no Poder360."
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Tarcísio confirma mãe de Isabella Nardoni na Secretaria de PCDs em 2027",
+     "url": "https://www.metropoles.com/sao-paulo/tarcisio-confirma-mae-de-isabella-nardoni-no-secretariado-em-2027",
+     "hora": "01/12 15h04",
+     "lide": "Mãe de Isabella Nardoni será responspavel pela pasta dos Direitos da Pessoa com Deficiência no próximo mandato do governador de SP"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Tarcísio anuncia mãe de Isabella Nardoni como nova secretária dos Direitos da Pessoa com Deficiência de SP",
+     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/01/tarcisio-anuncia-mae-de-isabella-nardoni-como-nova-secretaria-dos-direitos-da-pessoa-com-deficiencia-de-sp.ghtml",
+     "hora": "01/12 14h56",
+     "lide": "Ana Carolina Oliveira substituirá Marcos da Costa, que estava no cargo desde 2023; governador também confirmou a permanência de Ana Biselli na Secretaria de Turismo."
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
@@ -52,6 +98,40 @@
    "ultima_iso": "2026-12-01T15:19-03:00"
   },
   {
+   "assunto": "Justiça determina prisão de Leticia Ocampos, ex-primeira-dama do Paraguai",
+   "secao": "mundo",
+   "n_fontes": 3,
+   "fontes": [
+    "g1",
+    "met",
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Justiça determina prisão de Leticia Ocampos, ex-primeira-dama do Paraguai",
+     "url": "https://www.metropoles.com/mundo/justica-prisao-de-leticia-ocampos-ex-primeira-dama-do-paraguai",
+     "hora": "01/12 15h35"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Paraguai determina prisão de ex-primeira-dama em investigação sobre lavagem de dinheiro",
+     "url": "https://valor.globo.com/mundo/noticia/2026/12/01/paraguai-determina-priso-de-ex-primeira-dama-em-investigao-sobre-lavagem-de-dinheiro.ghtml",
+     "hora": "01/12 15h23"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Ex-primeira-dama do Paraguai, esposa de Santiago Peña, é presa por suspeita de lavagem de dinheiro",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/01/ex-primeira-dama-do-paraguai-e-detida-por-suspeita-de-enriquecimento-ilicito.ghtml",
+     "hora": "01/12 14h54"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-01T15:35-03:00"
+  },
+  {
    "assunto": "Relembre cena de Michael Caine em Batman que viralizou nas redes sociais",
    "secao": null,
    "n_fontes": 3,
@@ -85,6 +165,40 @@
    "n_fontes_90min": 3,
    "ultima_iso": "2026-12-01T15:14-03:00",
    "pid_provavel": "michael-caine-morre"
+  },
+  {
+   "assunto": "Tarcísio anuncia mãe de Isabella Nardoni como secretária no governo",
+   "secao": "politica",
+   "n_fontes": 3,
+   "fontes": [
+    "g1",
+    "met",
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Tarcísio anuncia mãe de Isabella Nardoni como secretária no governo",
+     "url": "https://www.poder360.com.br/poder-brasil/tarcisio-anuncia-mae-de-isabella-nardoni-como-secretaria-no-governo/",
+     "hora": "01/12 15h32"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Tarcísio confirma mãe de Isabella Nardoni na Secretaria de PCDs em 2027",
+     "url": "https://www.metropoles.com/sao-paulo/tarcisio-confirma-mae-de-isabella-nardoni-no-secretariado-em-2027",
+     "hora": "01/12 15h04"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Tarcísio anuncia mãe de Isabella Nardoni como nova secretária dos Direitos da Pessoa com Deficiência de SP",
+     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/01/tarcisio-anuncia-mae-de-isabella-nardoni-como-nova-secretaria-dos-direitos-da-pessoa-com-deficiencia-de-sp.ghtml",
+     "hora": "01/12 14h56"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-01T15:32-03:00"
   },
   {
    "assunto": "Trabuco defende ajuste ‘preservando políticas sociais’ em primeiro discurso após indicação ao Ministério da Fazenda",
@@ -155,7 +269,7 @@
    "ultima_iso": "2026-12-01T15:19-03:00"
   },
   {
-   "assunto": "Cleitinho cobra corte de gastos em estatais e questiona benefícios de diretores de Cemig e Gasmig: 'Enxugar o que puder'",
+   "assunto": "Cleitinho cobra cortes de gastos em estatais e questiona benefícios de diretores de Cemig e Gasmig: 'Enxugar o que puder'",
    "secao": null,
    "n_fontes": 2,
    "fontes": [
@@ -167,7 +281,7 @@
    "manchetes": [
     {
      "veiculo": "g1",
-     "titulo": "Cleitinho cobra corte de gastos em estatais e questiona benefícios de diretores de Cemig e Gasmig: 'Enxugar o que puder'",
+     "titulo": "Cleitinho cobra cortes de gastos em estatais e questiona benefícios de diretores de Cemig e Gasmig: 'Enxugar o que puder'",
      "url": "https://g1.globo.com/mg/minas-gerais/noticia/2026/12/01/cleitinho-cobra-corte-de-gastos-em-estatais-e-questiona-beneficios-de-diretores.ghtml",
      "hora": "01/12 15h16"
     },
@@ -350,58 +464,58 @@
    "ultima_iso": "2026-12-01T15:17-03:00"
   },
   {
-   "assunto": "Paraguai determina prisão de ex-primeira-dama em investigação sobre lavagem de dinheiro",
+   "assunto": "Schumer é reeleito líder dos democratas no Senado dos EUA apesar de pressão por renovação",
    "secao": "mundo",
    "n_fontes": 2,
    "fontes": [
-    "g1",
-    "valor"
+    "folha",
+    "veja"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Valor Econômico",
-     "titulo": "Paraguai determina prisão de ex-primeira-dama em investigação sobre lavagem de dinheiro",
-     "url": "https://valor.globo.com/mundo/noticia/2026/12/01/paraguai-determina-priso-de-ex-primeira-dama-em-investigao-sobre-lavagem-de-dinheiro.ghtml",
-     "hora": "01/12 15h23"
+     "veiculo": "Folha Mundo",
+     "titulo": "Schumer é reeleito líder dos democratas no Senado dos EUA apesar de pressão por renovação",
+     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/schumer-e-reeleito-lider-dos-democratas-no-senado-dos-eua-apesar-de-pressao-por-renovacao.shtml",
+     "hora": "01/12 15h34"
     },
     {
-     "veiculo": "g1",
-     "titulo": "Ex-primeira-dama do Paraguai, esposa de Santiago Peña, é presa por suspeita de lavagem de dinheiro",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/01/ex-primeira-dama-do-paraguai-e-detida-por-suspeita-de-enriquecimento-ilicito.ghtml",
-     "hora": "01/12 14h54"
+     "veiculo": "Veja",
+     "titulo": "Após disputa interna, democratas reelegem Chuck Schumer como líder do Senado dos EUA",
+     "url": "https://veja.abril.com.br/mundo/apos-disputa-interna-democratas-reelegem-chuck-schumer-como-lider-do-senado-dos-eua/",
+     "hora": "01/12 14h50"
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-01T15:23-03:00"
+   "ultima_iso": "2026-12-01T15:34-03:00"
   },
   {
-   "assunto": "Tarcísio anuncia mãe de Isabella Nardoni como secretária no governo",
-   "secao": "politica",
+   "assunto": "‘Sentar nessa cadeira é difícil em qualquer lugar do mundo’, diz Galípolo a Trabuco",
+   "secao": "economia",
    "n_fontes": 2,
    "fontes": [
-    "g1",
-    "p360"
+    "icl",
+    "oeste"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Poder360",
-     "titulo": "Tarcísio anuncia mãe de Isabella Nardoni como secretária no governo",
-     "url": "https://www.poder360.com.br/poder-brasil/tarcisio-anuncia-mae-de-isabella-nardoni-como-secretaria-no-governo/",
-     "hora": "01/12 15h32"
+     "veiculo": "ICL Notícias",
+     "titulo": "‘Sentar nessa cadeira é difícil em qualquer lugar do mundo’, diz Galípolo a Trabuco",
+     "url": "https://iclnoticias.com.br/cadeira-dificil-lugar-do-mundo-galipolo-trabuco/",
+     "hora": "01/12 15h41"
     },
     {
-     "veiculo": "g1",
-     "titulo": "Tarcísio anuncia mãe de Isabella Nardoni como nova secretária dos Direitos da Pessoa com Deficiência de SP",
-     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/01/tarcisio-anuncia-mae-de-isabella-nardoni-como-nova-secretaria-dos-direitos-da-pessoa-com-deficiencia-de-sp.ghtml",
-     "hora": "01/12 14h56"
+     "veiculo": "Revista Oeste",
+     "titulo": "Comandar a Fazenda é difícil em qualquer lugar, diz Galípolo",
+     "url": "https://revistaoeste.com/economia/comandar-a-fazenda-e-dificil-em-qualquer-lugar-diz-galipolo/",
+     "hora": "01/12 14h45"
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-01T15:32-03:00"
+   "ultima_iso": "2026-12-01T15:41-03:00"
   },
   {
    "assunto": "\"Foi um milagre\", Neymar relembra lesão na Copa de 2014 e papo com Zuñiga",
@@ -422,6 +536,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-01T15:20-03:00"
+  },
+  {
+   "assunto": "'Barbeiro Mirim' e amigo de 16 anos foram mortos por vingança encomendada por preso, diz polícia",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "'Barbeiro Mirim' e amigo de 16 anos foram mortos por vingança encomendada por preso, diz polícia",
+     "url": "https://g1.globo.com/pe/caruaru-regiao/noticia/2026/12/01/barbeiro-mirim-e-amigo-de-16-anos-foram-mortos-por-vinganca-encomendada-por-preso-diz-policia.ghtml",
+     "hora": "01/12 15h39"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T15:39-03:00"
   },
   {
    "assunto": "10ª Copa TV Tribuna de Voleibol Escolar define confrontos das quartas de final; veja a tabela",
@@ -503,6 +637,26 @@
    "n_fontes_90min": 0,
    "ultima_iso": "2026-12-01T14:40-03:00",
    "lixo": true
+  },
+  {
+   "assunto": "A IA coloca em xeque a cobrança por hora na advocacia e outras convicções do setor",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "ex"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "A IA coloca em xeque a cobrança por hora na advocacia e outras convicções do setor",
+     "url": "https://exame.com/inteligencia-artificial/a-ia-coloca-em-xeque-a-cobranca-por-hora-na-advocacia-e-outras-conviccoes-do-setor/",
+     "hora": "01/12 15h38"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T15:38-03:00"
   },
   {
    "assunto": "A cidade que desbancou São Paulo e Rio no preço dos imóveis",
@@ -663,86 +817,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-01T15:02-03:00"
-  },
-  {
-   "assunto": "Alaíde Costa, aos 90 anos, lança álbum com parceria de Emicida: ‘Estou no auge da carreira’",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "bdf"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Brasil de Fato",
-     "titulo": "Alaíde Costa, aos 90 anos, lança álbum com parceria de Emicida: ‘Estou no auge da carreira’",
-     "url": "https://www.brasildefato.com.br/podcast/bem-viver/2026/12/01/alaide-costa-aos-90-anos-lanca-album-com-parceria-de-emicida-estou-no-auge-da-carreira/",
-     "hora": "01/12 15h01"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T15:01-03:00"
-  },
-  {
-   "assunto": "Alcolumbre deseja êxito a Alckmin e se coloca à disposição para cooperar pela segurança",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "oeste"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Alcolumbre deseja êxito a Alckmin e se coloca à disposição para cooperar pela segurança",
-     "url": "https://revistaoeste.com/politica/alcolumbre-deseja-exito-a-alckmin-e-se-coloca-a-disposicao-para-cooperar-pela-seguranca/",
-     "hora": "01/12 14h46"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T14:46-03:00"
-  },
-  {
-   "assunto": "Além das bolsas de estudo: por que o acesso à universidade não garante a inclusão racial",
-   "secao": "educacao",
-   "n_fontes": 1,
-   "fontes": [
-    "ex"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "Além das bolsas de estudo: por que o acesso à universidade não garante a inclusão racial",
-     "url": "https://exame.com/esg/alem-das-bolsas-de-estudo-por-que-o-acesso-a-universidade-nao-garante-a-inclusao-racial/",
-     "hora": "01/12 14h49"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T14:49-03:00"
-  },
-  {
-   "assunto": "Amazonas confirma retornos de Kauê Fernandes e Ezequiel Ivo para 2027",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Amazonas confirma retornos de Kauê Fernandes e Ezequiel Ivo para 2027",
-     "url": "https://ge.globo.com/am/futebol/times/amazonas-fc/noticia/2026/12/01/amazonas-confirma-retornos-de-kaue-fernandes-e-ezequiel-ivo-para-2027.ghtml",
-     "hora": "01/12 15h11"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T15:11-03:00"
   }
  ],
  "em_pautas": {
@@ -779,18 +853,6 @@
      "titulo": "Cartola 2026: veja seis dicas pouco visadas para a defesa na rodada #38 do Brasileirão",
      "url": "https://ge.globo.com/cartola/dicas/noticia/2026/12/01/cartola-2026-veja-seis-dicas-pouco-visadas-para-a-defesa-na-rodada-38-do-brasileirao.ghtml",
      "hora": "01/12 15h00"
-    }
-   ]
-  },
-  "michael-caine-morre": {
-   "secao": "mundo",
-   "n_fontes": 1,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Quem foi Michael Caine, ator de clássicos e sucessos de bilheteria",
-     "url": "https://www.metropoles.com/celebridades/quem-foi-michael-caine-ator-que-marcou-a-trajetoria-do-oscar",
-     "hora": "01/12 14h55"
     }
    ]
   },
@@ -849,7 +911,7 @@
    "ultima": "01/12 15h00",
    "ultima_iso": "2026-12-01T15:00-03:00",
    "pauta_atualizada_em": "2026-12-01T14:48-03:00",
-   "horas_sem_atualizar": 0.8,
+   "horas_sem_atualizar": 0.9,
    "principal": true,
    "manchetes": [
     {
@@ -877,7 +939,7 @@
    "ultima": "01/12 14h21",
    "ultima_iso": "2026-12-01T14:21-03:00",
    "pauta_atualizada_em": "2026-11-30T18:49-03:00",
-   "horas_sem_atualizar": 20.7,
+   "horas_sem_atualizar": 20.9,
    "principal": false,
    "manchetes": [
     {
@@ -910,7 +972,7 @@
    "ultima": "01/12 13h59",
    "ultima_iso": "2026-12-01T13:59-03:00",
    "pauta_atualizada_em": "2026-12-01T10:48-03:00",
-   "horas_sem_atualizar": 4.8,
+   "horas_sem_atualizar": 4.9,
    "principal": true,
    "manchetes": [
     {
@@ -931,7 +993,7 @@
    "ultima": "01/12 15h00",
    "ultima_iso": "2026-12-01T15:00-03:00",
    "pauta_atualizada_em": "2026-11-30T06:56-03:00",
-   "horas_sem_atualizar": 32.6,
+   "horas_sem_atualizar": 32.8,
    "principal": false,
    "manchetes": [
     {
@@ -958,7 +1020,7 @@
    "ultima": "01/12 13h01",
    "ultima_iso": "2026-12-01T13:01-03:00",
    "pauta_atualizada_em": "2026-11-30T14:48-03:00",
-   "horas_sem_atualizar": 24.8,
+   "horas_sem_atualizar": 24.9,
    "principal": false,
    "manchetes": [
     {
@@ -988,7 +1050,7 @@
    "ultima": "01/12 15h00",
    "ultima_iso": "2026-12-01T15:00-03:00",
    "pauta_atualizada_em": "2026-11-30T14:00-03:00",
-   "horas_sem_atualizar": 25.6,
+   "horas_sem_atualizar": 25.7,
    "principal": false,
    "manchetes": [
     {
@@ -1018,25 +1080,18 @@
    ]
   },
   "stf-maioria-passaportes-flavio": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 1,
+   "n_fontes": 1,
    "fontes": [
-    "bdf",
-    "veja"
+    "bdf"
    ],
    "n_fontes_90min": 1,
-   "ultima": "01/12 14h31",
-   "ultima_iso": "2026-12-01T14:31-03:00",
+   "ultima": "01/12 12h01",
+   "ultima_iso": "2026-12-01T12:01-03:00",
    "pauta_atualizada_em": "2026-12-01T06:52-03:00",
-   "horas_sem_atualizar": 8.7,
+   "horas_sem_atualizar": 8.9,
    "principal": false,
    "manchetes": [
-    {
-     "veiculo": "Veja",
-     "titulo": "A decisão do STF sobre os passaportes de Flávio Bolsonaro",
-     "url": "https://veja.abril.com.br/politica/a-decisao-do-stf-sobre-os-passaportes-de-flavio-bolsonaro/",
-     "hora": "01/12 14h31"
-    },
     {
      "veiculo": "Brasil de Fato",
      "titulo": "Primeira Turma do STF mantém passaportes de Flávio cancelados",
@@ -1056,7 +1111,7 @@
    "ultima": "01/12 14h40",
    "ultima_iso": "2026-12-01T14:40-03:00",
    "pauta_atualizada_em": "2026-12-01T10:48-03:00",
-   "horas_sem_atualizar": 4.8,
+   "horas_sem_atualizar": 4.9,
    "principal": false,
    "manchetes": [
     {
@@ -1083,7 +1138,7 @@
    "ultima": "01/12 11h18",
    "ultima_iso": "2026-12-01T11:18-03:00",
    "pauta_atualizada_em": "2026-12-01T06:52-03:00",
-   "horas_sem_atualizar": 8.7,
+   "horas_sem_atualizar": 8.9,
    "principal": false,
    "manchetes": [
     {
@@ -1105,7 +1160,7 @@
    "ultima": "01/12 14h09",
    "ultima_iso": "2026-12-01T14:09-03:00",
    "pauta_atualizada_em": "2026-12-01T10:48-03:00",
-   "horas_sem_atualizar": 4.8,
+   "horas_sem_atualizar": 4.9,
    "principal": false,
    "manchetes": [
     {
@@ -1133,7 +1188,7 @@
    "ultima": "01/12 15h08",
    "ultima_iso": "2026-12-01T15:08-03:00",
    "pauta_atualizada_em": "2026-12-01T14:00-03:00",
-   "horas_sem_atualizar": 1.6,
+   "horas_sem_atualizar": 1.7,
    "principal": true,
    "manchetes": [
     {
@@ -1151,25 +1206,24 @@
    ]
   },
   "michael-caine-morre": {
-   "n": 15,
-   "n_fontes": 10,
+   "n": 14,
+   "n_fontes": 9,
    "fontes": [
     "cc",
     "cnn",
     "ex",
     "g1",
     "jp",
-    "met",
     "oeste",
     "oglobo",
     "valor",
     "veja"
    ],
-   "n_fontes_90min": 10,
+   "n_fontes_90min": 9,
    "ultima": "01/12 15h03",
    "ultima_iso": "2026-12-01T15:03-03:00",
    "pauta_atualizada_em": "2026-12-01T14:00-03:00",
-   "horas_sem_atualizar": 1.6,
+   "horas_sem_atualizar": 1.7,
    "principal": false,
    "manchetes": [
     {
@@ -1177,12 +1231,6 @@
      "titulo": "Relembre 5 dos melhores filmes de Michael Caine, astro vencedor de dois Oscars",
      "url": "https://veja.abril.com.br/cultura/relembre-5-dos-melhores-filmes-de-michael-caine-astro-vencedor-de-dois-oscars/",
      "hora": "01/12 15h03"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Quem foi Michael Caine, ator de clássicos e sucessos de bilheteria",
-     "url": "https://www.metropoles.com/celebridades/quem-foi-michael-caine-ator-que-marcou-a-trajetoria-do-oscar",
-     "hora": "01/12 14h55"
     },
     {
      "veiculo": "g1",
@@ -1207,11 +1255,35 @@
      "titulo": "Michael Caine morre aos 93 anos",
      "url": "https://revistaoeste.com/mundo/michael-caine-morre-aos-93-anos/",
      "hora": "01/12 14h28"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Morre Michael Caine: Nome artístico do ator foi inspirado em filme; saiba como ele se chamava de verdade",
+     "url": "https://oglobo.globo.com/cultura/filmes/noticia/2026/12/01/morre-michael-caine-nome-artistico-do-ator-foi-inspirado-em-filme-saiba-como-ele-se-chamava-de-verdade.ghtml",
+     "hora": "01/12 14h28"
     }
    ]
   }
  },
  "fotos_livres": [
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Comissão aprova programa de recuperação ambiental para pequenos produtores da Amazônia",
+   "materia": "https://www.camara.leg.br/noticias/1324563-comissao-aprova-programa-de-recuperacao-ambiental-para-pequenos-produtores-da-amazonia",
+   "img": "https://www.camara.leg.br/midias/image/2026/01/img20250930161624824-768x473.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "01/12 15h38",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Comissão aprova incentivo a tecnologias de conforto no transporte público urbano",
+   "materia": "https://www.camara.leg.br/noticias/1324569-comissao-aprova-incentivo-a-tecnologias-de-conforto-no-transporte-publico-urbano",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20260519184212294-768x473.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "01/12 15h31",
+   "pid_sugerido": null
+  },
   {
    "veiculo": "Agência Câmara",
    "titulo": "Comissão aprova venda a policiais e bombeiros de armas excedentes das corporações",
@@ -1372,24 +1444,6 @@
    "img": "https://www.camara.leg.br/midias/image/2026/11/img20260901183824344-768x473.jpg",
    "credito": "Foto: Agência Câmara",
    "hora": "30/11 17h41",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Sancionada lei que cria campanha de conscientização sobre os cânceres ginecológicos",
-   "materia": "https://www.camara.leg.br/noticias/1324040-sancionada-lei-que-cria-campanha-de-conscientizacao-sobre-os-canceres-ginecologicos",
-   "img": "https://www.camara.leg.br/midias/image/2023/11/gettyimages-1277348005-768x432.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "30/11 16h58",
-   "pid_sugerido": "setembro-em-flor-lei"
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Comissão aprova regra contra venda casada na contratação de crédito rural",
-   "materia": "https://www.camara.leg.br/noticias/1324050-comissao-aprova-regra-contra-venda-casada-na-contratacao-de-credito-rural",
-   "img": "https://www.camara.leg.br/midias/image/2026/11/img20261125163722658-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "30/11 16h48",
    "pid_sugerido": null
   }
  ],
@@ -1862,6 +1916,31 @@
    ]
   },
   {
+   "assunto": "Justiça determina prisão de Leticia Ocampos, ex-primeira-dama do Paraguai",
+   "secao": "mundo",
+   "n_fontes": 3,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Justiça determina prisão de Leticia Ocampos, ex-primeira-dama do Paraguai",
+     "url": "https://www.metropoles.com/mundo/justica-prisao-de-leticia-ocampos-ex-primeira-dama-do-paraguai",
+     "hora": "01/12 15h35"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Paraguai determina prisão de ex-primeira-dama em investigação sobre lavagem de dinheiro",
+     "url": "https://valor.globo.com/mundo/noticia/2026/12/01/paraguai-determina-priso-de-ex-primeira-dama-em-investigao-sobre-lavagem-de-dinheiro.ghtml",
+     "hora": "01/12 15h23"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Ex-primeira-dama do Paraguai, esposa de Santiago Peña, é presa por suspeita de lavagem de dinheiro",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/01/ex-primeira-dama-do-paraguai-e-detida-por-suspeita-de-enriquecimento-ilicito.ghtml",
+     "hora": "01/12 14h54"
+    }
+   ]
+  },
+  {
    "assunto": "China testou nova arma espacial em meio à corrida militar em órbita, dizem fontes",
    "secao": "mundo",
    "n_fontes": 2,
@@ -1906,40 +1985,40 @@
    ]
   },
   {
-   "assunto": "Paraguai determina prisão de ex-primeira-dama em investigação sobre lavagem de dinheiro",
+   "assunto": "Schumer é reeleito líder dos democratas no Senado dos EUA apesar de pressão por renovação",
    "secao": "mundo",
    "n_fontes": 2,
    "manchetes": [
     {
-     "veiculo": "Valor Econômico",
-     "titulo": "Paraguai determina prisão de ex-primeira-dama em investigação sobre lavagem de dinheiro",
-     "url": "https://valor.globo.com/mundo/noticia/2026/12/01/paraguai-determina-priso-de-ex-primeira-dama-em-investigao-sobre-lavagem-de-dinheiro.ghtml",
-     "hora": "01/12 15h23"
+     "veiculo": "Folha Mundo",
+     "titulo": "Schumer é reeleito líder dos democratas no Senado dos EUA apesar de pressão por renovação",
+     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/schumer-e-reeleito-lider-dos-democratas-no-senado-dos-eua-apesar-de-pressao-por-renovacao.shtml",
+     "hora": "01/12 15h34"
     },
     {
-     "veiculo": "g1",
-     "titulo": "Ex-primeira-dama do Paraguai, esposa de Santiago Peña, é presa por suspeita de lavagem de dinheiro",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/01/ex-primeira-dama-do-paraguai-e-detida-por-suspeita-de-enriquecimento-ilicito.ghtml",
-     "hora": "01/12 14h54"
+     "veiculo": "Veja",
+     "titulo": "Após disputa interna, democratas reelegem Chuck Schumer como líder do Senado dos EUA",
+     "url": "https://veja.abril.com.br/mundo/apos-disputa-interna-democratas-reelegem-chuck-schumer-como-lider-do-senado-dos-eua/",
+     "hora": "01/12 14h50"
     }
    ]
   },
   {
-   "assunto": "Tarcísio anuncia mãe de Isabella Nardoni como secretária no governo",
-   "secao": "politica",
+   "assunto": "‘Sentar nessa cadeira é difícil em qualquer lugar do mundo’, diz Galípolo a Trabuco",
+   "secao": "economia",
    "n_fontes": 2,
    "manchetes": [
     {
-     "veiculo": "Poder360",
-     "titulo": "Tarcísio anuncia mãe de Isabella Nardoni como secretária no governo",
-     "url": "https://www.poder360.com.br/poder-brasil/tarcisio-anuncia-mae-de-isabella-nardoni-como-secretaria-no-governo/",
-     "hora": "01/12 15h32"
+     "veiculo": "ICL Notícias",
+     "titulo": "‘Sentar nessa cadeira é difícil em qualquer lugar do mundo’, diz Galípolo a Trabuco",
+     "url": "https://iclnoticias.com.br/cadeira-dificil-lugar-do-mundo-galipolo-trabuco/",
+     "hora": "01/12 15h41"
     },
     {
-     "veiculo": "g1",
-     "titulo": "Tarcísio anuncia mãe de Isabella Nardoni como nova secretária dos Direitos da Pessoa com Deficiência de SP",
-     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/01/tarcisio-anuncia-mae-de-isabella-nardoni-como-nova-secretaria-dos-direitos-da-pessoa-com-deficiencia-de-sp.ghtml",
-     "hora": "01/12 14h56"
+     "veiculo": "Revista Oeste",
+     "titulo": "Comandar a Fazenda é difícil em qualquer lugar, diz Galípolo",
+     "url": "https://revistaoeste.com/economia/comandar-a-fazenda-e-dificil-em-qualquer-lugar-diz-galipolo/",
+     "hora": "01/12 14h45"
     }
    ]
   }
@@ -1952,23 +2031,23 @@
   "Metrópoles": "ok: 20 itens, 20 nas últimas 6 h",
   "g1": "ok: 100 itens, 100 nas últimas 6 h",
   "g1 Política": "ok: 100 itens, 6 nas últimas 6 h",
-  "g1 Economia": "ok: 100 itens, 7 nas últimas 6 h",
+  "g1 Economia": "ok: 100 itens, 8 nas últimas 6 h",
   "g1 Mundo": "ok: 100 itens, 9 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 6 h",
   "ge": "ok: 100 itens, 100 nas últimas 6 h",
   "Folha Poder": "ok: 100 itens, 8 nas últimas 6 h",
   "Folha Mercado": "ok: 100 itens, 34 nas últimas 6 h",
   "Folha Cotidiano": "ok: 100 itens, 12 nas últimas 6 h",
-  "Folha Mundo": "ok: 100 itens, 5 nas últimas 6 h",
+  "Folha Mundo": "ok: 100 itens, 6 nas últimas 6 h",
   "Folha Educação": "ok: 100 itens, 1 nas últimas 6 h",
-  "Folha Esporte": "ok: 100 itens, 3 nas últimas 6 h",
+  "Folha Esporte": "ok: 100 itens, 4 nas últimas 6 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 6 h",
   "BBC News Brasil": "ok: 31 itens, 4 nas últimas 6 h",
   "Agência Senado": "ok: 15 itens, 15 nas últimas 6 h",
-  "Agência Câmara": "ok: 20 itens, 12 nas últimas 6 h",
+  "Agência Câmara": "ok: 20 itens, 14 nas últimas 6 h",
   "Estadão Política": "ok: 20 itens, 15 nas últimas 6 h",
   "Estadão Economia": "ok: 20 itens, 9 nas últimas 6 h",
-  "Estadão Brasil": "ok: 20 itens, 6 nas últimas 6 h",
+  "Estadão Brasil": "ok: 20 itens, 5 nas últimas 6 h",
   "Estadão Internacional": "ok: 20 itens, 8 nas últimas 6 h",
   "O Globo": "ok: 100 itens, 100 nas últimas 6 h",
   "Valor Econômico": "ok: 100 itens, 100 nas últimas 6 h",
@@ -1976,7 +2055,7 @@
   "Veja": "ok: 20 itens, 20 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 1 nas últimas 6 h",
   "DW Brasil": "ok: 66 itens, 10 nas últimas 6 h",
-  "Gazeta do Povo República": "ok: 48 itens, 9 nas últimas 6 h",
+  "Gazeta do Povo República": "ok: 47 itens, 10 nas últimas 6 h",
   "Gazeta do Povo Economia": "ok: 30 itens, 6 nas últimas 6 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 6 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 6 h",
