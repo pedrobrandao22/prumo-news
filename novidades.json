@@ -1,22 +1,101 @@
 {
- "gerado": "2026-12-01T07:42-03:00",
+ "gerado": "2026-12-01T07:52-03:00",
  "desde": "2026-12-01T06:47-03:00",
  "feed_atualizado_em": "2026-12-01T06:57:00-03:00",
  "resumo": {
-  "manchetes": 125,
+  "manchetes": 157,
   "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 111,
-  "pautas_com_novidade": 4,
+  "assuntos_novos": 137,
+  "pautas_com_novidade": 5,
   "pautas_com_novidade_3_fontes": 1,
   "pautas_com_relatos": 9,
-  "acionar_itens": 0,
+  "acionar_itens": 1,
   "ja_avaliados": 0
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (111 assuntos fora do feed, 9 pautas com relatos)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "pauta principal caso-master sem atualização há 10.1 h e 2 veículos com relatos novos",
+ "acionar_itens": [
+  {
+   "tipo": "pauta",
+   "pid": "caso-master",
+   "titulo": "Caso Master terá depoimentos de Martha Graeff e galerista nos EUA",
+   "n_fontes": 2,
+   "motivo": "pauta principal caso-master sem atualização há 10.1 h e 2 veículos com relatos novos",
+   "acao": "atualiza: caso-master",
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Caso Master terá depoimentos de Martha Graeff e galerista nos EUA",
+     "url": "https://jovempan.com.br/colunistas/eliseu-caetano/caso-master-tera-depoimentos-de-martha-graeff-e-galerista-nos-eua/",
+     "hora": "01/12 07h43",
+     "lide": "Oitivas na Flórida buscam esclarecer possíveis negócios com bens ligados a Daniel Vorcaro"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "PF indicia Vorcaro pela segunda vez no caso Master; veja próximos passos",
+     "url": "https://www.cnnbrasil.com.br/politica/pf-indicia-vorcaro-pela-segunda-vez-no-caso-master-veja-proximos-passos/",
+     "hora": "01/12 03h50",
+     "lide": "Relatório final enviado ao STF aponta atuação de organização criminosa voltada à obtenção de informações sigilosas, ao monitoramento de autoridades e à intimidação de desafetos; caberá à PGR avaliar elementos e decidir sobre apresentação de eventual denúncia"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
+  {
+   "assunto": "Avião da Azul que saiu de BH declara \"Mayday\" após alerta de fumaça",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "met",
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Avião da Azul que saiu de BH declara \"Mayday\" após alerta de fumaça",
+     "url": "https://www.metropoles.com/minas-gerais/aviao-da-azul-que-saiu-de-bh-declara-mayday-apos-alerta-de-fumaca",
+     "hora": "01/12 07h40"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "'Mayday': avião da Azul faz pouso de emergência em Viracopos após indicação de fumaça no compartimento de cargas",
+     "url": "https://oglobo.globo.com/brasil/noticia/2026/12/01/mayday-aviao-da-azul-faz-pouso-de-emergencia-em-viracopos-apos-indicacao-de-fumaca-no-compartimento-de-cargas.ghtml",
+     "hora": "01/12 06h51"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-01T07:40-03:00"
+  },
+  {
+   "assunto": "Como verificar a carteira estudantil digital",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "oglobo",
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Como verificar a carteira estudantil digital",
+     "url": "https://valor.globo.com/patrocinado/dino/noticia/2026/12/01/como-verificar-a-carteira-estudantil-digital-1.ghtml",
+     "hora": "01/12 07h31"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Como verificar a carteira estudantil digital",
+     "url": "https://oglobo.globo.com/patrocinado/dino/noticia/2026/12/01/como-verificar-a-carteira-estudantil-digital-1.ghtml",
+     "hora": "01/12 07h30"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-01T07:31-03:00"
+  },
   {
    "assunto": "Câmera flagra momento em que van escolar é atingida por ônibus em SP",
    "secao": "brasil",
@@ -35,12 +114,6 @@
      "hora": "01/12 07h30"
     },
     {
-     "veiculo": "Metrópoles",
-     "titulo": "Acidente entre van escolar e ônibus deixa 5 feridos no Ipiranga",
-     "url": "https://www.metropoles.com/sao-paulo/acidente-entre-van-escolar-e-onibus-deixa-5-feridos-no-ipiranga",
-     "hora": "01/12 06h52"
-    },
-    {
      "veiculo": "Folha Cotidiano",
      "titulo": "Acidente entre ônibus e van escolar deixa feridos no Ipiranga, zona sul de SP",
      "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/acidente-entre-onibus-e-van-escolar-deixa-feridos-no-ipiranga-zona-sul-de-sp.shtml",
@@ -49,6 +122,34 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-01T07:30-03:00"
+  },
+  {
+   "assunto": "Karoline Lima é alvo de críticas após supostos posts racistas antigos voltarem a circular",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "met",
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Karoline Lima é alvo de críticas após supostos posts racistas antigos voltarem a circular",
+     "url": "https://oglobo.globo.com/ela/noticia/2026/12/01/karoline-lima-e-alvo-de-criticas-apos-supostos-posts-racistas-antigos-voltarem-a-circular.ghtml",
+     "hora": "01/12 07h36"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Veja posts racistas atribuídos à influenciadora Karoline Lima",
+     "url": "https://www.metropoles.com/celebridades/veja-posts-racistas-atribuidos-a-influenciadora-karoline-lima",
+     "hora": "01/12 06h54"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T07:36-03:00",
+   "lixo": true
   },
   {
    "assunto": "ONU diz ter 'evidências razoáveis' para acreditar que Israel cometeu crimes de guerra no Líbano; Tel Aviv rejeita acusações",
@@ -76,6 +177,33 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-01T07:09-03:00"
+  },
+  {
+   "assunto": "Vereador da Bahia é morto a tiros na porta de casa após estacionar carro",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "g1",
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Vereador da Bahia é morto a tiros na porta de casa após estacionar carro",
+     "url": "https://www.metropoles.com/colunas/mirelle-pinheiro/vereador-da-bahia-e-morto-a-tiros-na-porta-de-casa-apos-estacionar-carro",
+     "hora": "01/12 07h44"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Vereador de cidade baiana é morto a tiros ao estacionar carro na garagem de casa",
+     "url": "https://g1.globo.com/ba/bahia/noticia/2026/12/01/vereador-de-cidade-baiana-e-morto-a-tiros-ao-estacionar-carro-na-garagem-de-casa.ghtml",
+     "hora": "01/12 06h55"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-01T07:44-03:00"
   },
   {
    "assunto": "\"Foi para UTI\": atletas relatam suspeita de leptospirose após prova na lama",
@@ -244,6 +372,26 @@
    "ultima_iso": "2026-12-01T07:12-03:00"
   },
   {
+   "assunto": "Acordos, recursos e cargos: o que move deputados do PL se aproximarem de Lula",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "im"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Acordos, recursos e cargos: o que move deputados do PL se aproximarem de Lula",
+     "url": "https://www.infomoney.com.br/politica/acordos-recursos-e-cargos-o-que-move-deputados-do-pl-se-aproximarem-de-lula/",
+     "hora": "01/12 07h46"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T07:46-03:00"
+  },
+  {
    "assunto": "Agentes do ICE arrastam homem para fora de supermercado nos EUA",
    "secao": "mundo",
    "n_fontes": 1,
@@ -316,6 +464,27 @@
    "ultima_iso": "2026-12-01T07:32-03:00"
   },
   {
+   "assunto": "Assista ao Bom Dia Vanguarda ao vivo no g1",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Assista ao Bom Dia Vanguarda ao vivo no g1",
+     "url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/ao-vivo/assista-ao-bom-dia-vanguarda-ao-vivo-no-g1.ghtml",
+     "hora": "01/12 07h47"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-01T07:47-03:00",
+   "lixo": true
+  },
+  {
    "assunto": "Atividade mais fraca favorece queda dos juros futuros e põe à prova rali do real",
    "secao": "economia",
    "n_fontes": 1,
@@ -336,26 +505,6 @@
    "ultima_iso": "2026-12-01T07:00-03:00"
   },
   {
-   "assunto": "Avião da Azul que saiu de BH declara \"Mayday\" após alerta de fumaça",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Avião da Azul que saiu de BH declara \"Mayday\" após alerta de fumaça",
-     "url": "https://www.metropoles.com/minas-gerais/aviao-da-azul-que-saiu-de-bh-declara-mayday-apos-alerta-de-fumaca",
-     "hora": "01/12 07h40"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T07:40-03:00"
-  },
-  {
    "assunto": "Bolsa Família terá pagamentos antecipados em dezembro; confira o calendário",
    "secao": "economia",
    "n_fontes": 1,
@@ -374,6 +523,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-01T07:34-03:00"
+  },
+  {
+   "assunto": "Bolsas da China caem, enquanto outros mercados da Ásia têm alta",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "folha"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "Bolsas da China caem, enquanto outros mercados da Ásia têm alta",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://aovivo.folha.uol.com.br/mercado/2026/12/01/6570-dolar-empresas-e-bolsas-acompanhe-ao-vivo-o-mercado.shtml#post468082",
+     "hora": "01/12 07h47"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T07:47-03:00"
   },
   {
    "assunto": "Bolsas da Europa avançam com papéis de mineradoras, energia e bancos",
@@ -456,7 +625,7 @@
    "ultima_iso": "2026-12-01T07:09-03:00"
   },
   {
-   "assunto": "Cariacica terá Réveillon antecipado em quase uma semana; veja a data e horário da queima de fogos",
+   "assunto": "Cariacica terá Réveillon 2027 antecipado em quase uma semana; veja a data e horário da queima de fogos",
    "secao": null,
    "n_fontes": 1,
    "fontes": [
@@ -467,7 +636,7 @@
    "manchetes": [
     {
      "veiculo": "g1",
-     "titulo": "Cariacica terá Réveillon antecipado em quase uma semana; veja a data e horário da queima de fogos",
+     "titulo": "Cariacica terá Réveillon 2027 antecipado em quase uma semana; veja a data e horário da queima de fogos",
      "url": "https://g1.globo.com/es/espirito-santo/noticia/2026/12/01/cariacica-tera-reveillon-antecipado-em-quase-uma-semana-veja-a-data-e-horario-da-queima-de-fogos.ghtml",
      "hora": "01/12 07h07"
     }
@@ -516,46 +685,6 @@
    "ultima_iso": "2026-12-01T07:26-03:00"
   },
   {
-   "assunto": "Chuva alaga ruas de Guarulhos, e moradores são resgatados com bote pela Defesa Civil",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Chuva alaga ruas de Guarulhos, e moradores são resgatados com bote pela Defesa Civil",
-     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/01/chuva-alaga-ruas-de-guarulhos-e-moradores-sao-resgatados-com-bote-pela-defesa-civil.ghtml",
-     "hora": "01/12 07h15"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T07:15-03:00"
-  },
-  {
-   "assunto": "Clima: dezembro começa com frente fria e risco de temporais no Sul do país",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Clima: dezembro começa com frente fria e risco de temporais no Sul do país",
-     "url": "https://www.metropoles.com/brasil/clima-dezembro-comeca-com-frente-fria-e-risco-de-temporais-no-sul-do-pais",
-     "hora": "01/12 06h48"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T06:48-03:00"
-  },
-  {
    "assunto": "Clube inglês demite jogador após críticas a funcionários nas redes sociais",
    "secao": "esportes",
    "n_fontes": 1,
@@ -574,86 +703,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-01T07:25-03:00"
-  },
-  {
-   "assunto": "Comitiva de ministros vai ao Pará reforçar combate a incêndios",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "icl"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ICL Notícias",
-     "titulo": "Comitiva de ministros vai ao Pará reforçar combate a incêndios",
-     "url": "https://iclnoticias.com.br/comitiva-de-ministros-vai-ao-para/",
-     "hora": "01/12 07h25"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T07:25-03:00"
-  },
-  {
-   "assunto": "Como a Althaia entrou na corrida das canetas emagrecedoras sem IPO e reinvestindo 85% do lucro",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ex"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "Como a Althaia entrou na corrida das canetas emagrecedoras sem IPO e reinvestindo 85% do lucro",
-     "url": "https://exame.com/exame-in/sem-ipo-althaia-reinveste-85-do-lucro-para-entrar-na-corrida-das-canetas-emagrecedoras/",
-     "hora": "01/12 07h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T07:00-03:00"
-  },
-  {
-   "assunto": "Como um homem foi alvo de 62 processos e ficou preso injustamente por conta de erro",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "im"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Como um homem foi alvo de 62 processos e ficou preso injustamente por conta de erro",
-     "url": "https://www.infomoney.com.br/brasil/como-um-homem-foi-alvo-de-62-processos-e-ficou-preso-injustamente-por-conta-de-erro/",
-     "hora": "01/12 07h40"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T07:40-03:00"
-  },
-  {
-   "assunto": "Como verificar a carteira estudantil digital",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Como verificar a carteira estudantil digital",
-     "url": "https://valor.globo.com/patrocinado/dino/noticia/2026/12/01/como-verificar-a-carteira-estudantil-digital-1.ghtml",
-     "hora": "01/12 07h31"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T07:31-03:00"
   }
  ],
  "em_pautas": {
@@ -722,22 +771,41 @@
      "hora": "01/12 07h38"
     }
    ]
+  },
+  "caso-master": {
+   "secao": "politica",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Caso Master terá depoimentos de Martha Graeff e galerista nos EUA",
+     "url": "https://jovempan.com.br/colunistas/eliseu-caetano/caso-master-tera-depoimentos-de-martha-graeff-e-galerista-nos-eua/",
+     "hora": "01/12 07h43"
+    }
+   ]
   }
  },
  "novos_relatos": {
   "caso-master": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
-    "cnn"
+    "cnn",
+    "jp"
    ],
    "n_fontes_90min": 1,
-   "ultima": "01/12 03h50",
-   "ultima_iso": "2026-12-01T03:50-03:00",
+   "ultima": "01/12 07h43",
+   "ultima_iso": "2026-12-01T07:43-03:00",
    "pauta_atualizada_em": "2026-11-30T21:48-03:00",
-   "horas_sem_atualizar": 9.9,
+   "horas_sem_atualizar": 10.1,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Caso Master terá depoimentos de Martha Graeff e galerista nos EUA",
+     "url": "https://jovempan.com.br/colunistas/eliseu-caetano/caso-master-tera-depoimentos-de-martha-graeff-e-galerista-nos-eua/",
+     "hora": "01/12 07h43"
+    },
     {
      "veiculo": "CNN Brasil",
      "titulo": "PF indicia Vorcaro pela segunda vez no caso Master; veja próximos passos",
@@ -747,18 +815,19 @@
    ]
   },
   "lula-messias-stf-jantar": {
-   "n": 3,
-   "n_fontes": 3,
+   "n": 5,
+   "n_fontes": 4,
    "fontes": [
     "antag",
     "gp",
+    "oglobo",
     "valor"
    ],
    "n_fontes_90min": 2,
    "ultima": "01/12 07h16",
    "ultima_iso": "2026-12-01T07:16-03:00",
    "pauta_atualizada_em": "2026-11-30T18:49-03:00",
-   "horas_sem_atualizar": 12.9,
+   "horas_sem_atualizar": 13.1,
    "principal": false,
    "manchetes": [
     {
@@ -774,10 +843,22 @@
      "hora": "01/12 07h00"
     },
     {
+     "veiculo": "O Globo",
+     "titulo": "O maior defensor da indicação de Salomão para o STF no governo Lula",
+     "url": "https://oglobo.globo.com/blogs/malu-gaspar/post/2026/12/o-maior-defensor-da-indicacao-de-salomao-para-o-stf-no-governo-lula.ghtml",
+     "hora": "01/12 05h00"
+    },
+    {
      "veiculo": "Valor Econômico",
      "titulo": "Lula evita falar sobre pressão para indicar jurista negra para Supremo",
      "url": "https://valor.globo.com/politica/noticia/2026/12/01/lula-evita-falar-sobre-pressao-para-indicar-jurista-negra-para-supremo.ghtml",
      "hora": "01/12 05h00"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Ala do PL prepara gesto para Lula sobre indicação a vaga no STF",
+     "url": "https://oglobo.globo.com/blogs/bela-megale/post/2026/12/ala-do-pl-prepara-gesto-para-lula-sobre-indicacao-a-vaga-no-stf.ghtml",
+     "hora": "01/12 04h00"
     }
    ]
   },
@@ -791,7 +872,7 @@
    "ultima": "01/12 07h38",
    "ultima_iso": "2026-12-01T07:38-03:00",
    "pauta_atualizada_em": "2026-11-30T06:56-03:00",
-   "horas_sem_atualizar": 24.8,
+   "horas_sem_atualizar": 24.9,
    "principal": false,
    "manchetes": [
     {
@@ -812,7 +893,7 @@
    "ultima": "01/12 05h00",
    "ultima_iso": "2026-12-01T05:00-03:00",
    "pauta_atualizada_em": "2026-11-30T10:48-03:00",
-   "horas_sem_atualizar": 20.9,
+   "horas_sem_atualizar": 21.1,
    "principal": false,
    "manchetes": [
     {
@@ -839,7 +920,7 @@
    "ultima": "01/12 05h00",
    "ultima_iso": "2026-12-01T05:00-03:00",
    "pauta_atualizada_em": "2026-11-30T14:48-03:00",
-   "horas_sem_atualizar": 16.9,
+   "horas_sem_atualizar": 17.1,
    "principal": true,
    "manchetes": [
     {
@@ -860,7 +941,7 @@
    "ultima": "01/12 05h00",
    "ultima_iso": "2026-12-01T05:00-03:00",
    "pauta_atualizada_em": "2026-11-30T21:48-03:00",
-   "horas_sem_atualizar": 9.9,
+   "horas_sem_atualizar": 10.1,
    "principal": true,
    "manchetes": [
     {
@@ -893,7 +974,7 @@
    "ultima": "01/12 04h33",
    "ultima_iso": "2026-12-01T04:33-03:00",
    "pauta_atualizada_em": "2026-11-30T03:23-03:00",
-   "horas_sem_atualizar": 28.3,
+   "horas_sem_atualizar": 28.5,
    "principal": false,
    "manchetes": [
     {
@@ -916,7 +997,7 @@
    "ultima": "01/12 07h36",
    "ultima_iso": "2026-12-01T07:36-03:00",
    "pauta_atualizada_em": "2026-12-01T06:52-03:00",
-   "horas_sem_atualizar": 0.8,
+   "horas_sem_atualizar": 1.0,
    "principal": false,
    "manchetes": [
     {
@@ -949,7 +1030,7 @@
    "ultima": "01/12 07h25",
    "ultima_iso": "2026-12-01T07:25-03:00",
    "pauta_atualizada_em": "2026-12-01T06:52-03:00",
-   "horas_sem_atualizar": 0.8,
+   "horas_sem_atualizar": 1.0,
    "principal": false,
    "manchetes": [
     {
@@ -1287,13 +1368,13 @@
   "Agência Brasil": "ok: 10 itens, 2 nas últimas 6 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 6 h",
   "g1": "ok: 100 itens, 100 nas últimas 6 h",
-  "g1 Política": "ok: 100 itens, 1 nas últimas 6 h",
-  "g1 Economia": "ok: 100 itens, 3 nas últimas 6 h",
+  "g1 Política": "ok: 100 itens, 2 nas últimas 6 h",
+  "g1 Economia": "ok: 100 itens, 2 nas últimas 6 h",
   "g1 Mundo": "ok: 100 itens, 12 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 6 h",
-  "ge": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
+  "ge": "ok: 100 itens, 31 nas últimas 6 h",
   "Folha Poder": "ok: 100 itens, 4 nas últimas 6 h",
-  "Folha Mercado": "ok: 100 itens, 13 nas últimas 6 h",
+  "Folha Mercado": "ok: 100 itens, 14 nas últimas 6 h",
   "Folha Cotidiano": "ok: 100 itens, 9 nas últimas 6 h",
   "Folha Mundo": "ok: 100 itens, 3 nas últimas 6 h",
   "Folha Educação": "ok: 100 itens, 1 nas últimas 6 h",
@@ -1304,20 +1385,20 @@
   "Agência Câmara": "ok: 20 itens, 0 nas últimas 6 h",
   "Estadão Política": "ok: 20 itens, 3 nas últimas 6 h",
   "Estadão Economia": "ok: 20 itens, 1 nas últimas 6 h",
-  "Estadão Brasil": "ok: 20 itens, 1 nas últimas 6 h",
+  "Estadão Brasil": "ok: 20 itens, 2 nas últimas 6 h",
   "Estadão Internacional": "ok: 20 itens, 6 nas últimas 6 h",
-  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
-  "Valor Econômico": "ok: 100 itens, 69 nas últimas 6 h",
+  "O Globo": "ok: 100 itens, 89 nas últimas 6 h",
+  "Valor Econômico": "ok: 100 itens, 70 nas últimas 6 h",
   "Exame": "ok: 25 itens, 25 nas últimas 6 h",
-  "Veja": "ok: 20 itens, 15 nas últimas 6 h",
+  "Veja": "ok: 20 itens, 16 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 0 nas últimas 6 h",
   "DW Brasil": "ok: 61 itens, 1 nas últimas 6 h",
   "Gazeta do Povo República": "ok: 42 itens, 1 nas últimas 6 h",
   "Gazeta do Povo Economia": "ok: 26 itens, 0 nas últimas 6 h",
-  "Revista Oeste": "ok: 10 itens, 6 nas últimas 6 h",
-  "Jovem Pan": "ok: 10 itens, 3 nas últimas 6 h",
+  "Revista Oeste": "ok: 10 itens, 7 nas últimas 6 h",
+  "Jovem Pan": "ok: 10 itens, 4 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
-  "CartaCapital": "ok: 20 itens, 2 nas últimas 6 h",
+  "CartaCapital": "ok: 20 itens, 5 nas últimas 6 h",
   "Brasil de Fato": "ok: 99 itens, 2 nas últimas 6 h",
   "ICL Notícias": "ok: 10 itens, 9 nas últimas 6 h"
  }
