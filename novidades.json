@@ -1,22 +1,115 @@
 {
- "gerado": "2026-12-01T10:54-03:00",
+ "gerado": "2026-12-01T11:04-03:00",
  "desde": "2026-12-01T10:40-03:00",
  "feed_atualizado_em": "2026-12-01T10:50:00-03:00",
  "resumo": {
-  "manchetes": 53,
-  "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 46,
-  "pautas_com_novidade": 2,
-  "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 11,
-  "acionar_itens": 0,
-  "ja_avaliados": 1
+  "manchetes": 102,
+  "assuntos_novos_relevantes": 1,
+  "assuntos_novos": 88,
+  "pautas_com_novidade": 4,
+  "pautas_com_novidade_3_fontes": 1,
+  "pautas_com_relatos": 13,
+  "acionar_itens": 1,
+  "ja_avaliados": 2
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (46 assuntos fora do feed, 11 pautas com relatos, 1 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "pauta eunicio-oliveira-morte-congresso: 3 veículos em 90 min depois da última atualização",
+ "acionar_itens": [
+  {
+   "tipo": "pauta",
+   "pid": "eunicio-oliveira-morte-congresso",
+   "titulo": "Com Edinho, Lula vai ao Congresso para velório de Eunício Oliveira",
+   "n_fontes": 4,
+   "motivo": "pauta eunicio-oliveira-morte-congresso: 3 veículos em 90 min depois da última atualização",
+   "acao": "atualiza: eunicio-oliveira-morte-congresso",
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Com Edinho, Lula vai ao Congresso para velório de Eunício Oliveira",
+     "url": "https://www.poder360.com.br/poder-governo/com-edinho-lula-vai-ao-congresso-para-velorio-de-eunicio-oliveira/",
+     "hora": "01/12 11h01",
+     "lide": "Presidente estava acompanhado do presidente do PT e foi recebido pelos chefes do Legislativo. Leia no Poder360."
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Lula vai a velório de Eunício Oliveira no Senado",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/12/01/lula-vai-a-velorio-de-eunicio-oliveira-no-senado.ghtml",
+     "hora": "01/12 10h44",
+     "lide": "Deputado era um dos interlocutores de Lula no MDB e manteve a relação com o petista mesmo quando ele estava fora do poder"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Eunício Oliveira é velado no Congresso",
+     "url": "https://valor.globo.com/politica/noticia/2026/12/01/euncio-oliveira-velado-no-congresso.ghtml",
+     "hora": "01/12 10h32",
+     "lide": "Deputado federal e ex-presidente do Senado morreu no domingo, aos 74 anos; ele passava por um tratamento contra leucemia e mielodisplasia"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
+  {
+   "assunto": "Ibovespa abre estável à espera de novas sinalizações da equipe econômica; BB sobe mais de 3%",
+   "secao": "economia",
+   "n_fontes": 3,
+   "fontes": [
+    "im",
+    "met",
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Ibovespa abre estável à espera de novas sinalizações da equipe econômica; BB sobe mais de 3%",
+     "url": "https://valor.globo.com/financas/noticia/2026/12/01/ibovespa-abre-estavel-a-espera-de-novas-sinalizacoes-da-equipe-economica-bb-sobe-mais-de-3percent.ghtml",
+     "hora": "01/12 10h55"
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Dólar vira para alta com atenção voltada a encontro entre Durigan, Trabuco e Galípolo",
+     "url": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-01122026/",
+     "hora": "01/12 10h53"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Ibovespa abre em leve alta à espera de encontro entre Durigan e Trabuco",
+     "url": "https://www.metropoles.com/brasil/ibovespa-hoje-1-12",
+     "hora": "01/12 10h41"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-01T10:55-03:00"
+  },
+  {
+   "assunto": "Amazônia tem o novembro com maior número de incêndios desde 2004",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "folha",
+    "veja"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Amazônia tem o novembro com maior número de incêndios desde 2004",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/ambiente/2026/12/amazonia-tem-o-novembro-com-maior-numero-de-incendios-desde-2004.shtml",
+     "hora": "01/12 10h59"
+    },
+    {
+     "veiculo": "Veja",
+     "titulo": "Em novembro, Amazônia registra maior número de incêndios desde 2004",
+     "url": "https://veja.abril.com.br/agenda-verde/em-novembro-amazonia-registra-maior-numero-de-incendios-desde-2004/",
+     "hora": "01/12 10h53"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-01T10:59-03:00"
+  },
   {
    "assunto": "Com inspiração retrô e clima de verão, Pantone anuncia Cor do Ano de 2027",
    "secao": "mundo",
@@ -45,31 +138,31 @@
    "ultima_iso": "2026-12-01T10:48-03:00"
   },
   {
-   "assunto": "Dólar vira para alta com atenção voltada a encontro entre Durigan, Trabuco e Galípolo",
+   "assunto": "Dados e contexto tornam a decisão de crédito mais precisa",
    "secao": "economia",
    "n_fontes": 2,
    "fontes": [
-    "im",
-    "met"
+    "oglobo",
+    "valor"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "InfoMoney",
-     "titulo": "Dólar vira para alta com atenção voltada a encontro entre Durigan, Trabuco e Galípolo",
-     "url": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-01122026/",
-     "hora": "01/12 10h53"
+     "veiculo": "Valor Econômico",
+     "titulo": "Dados e contexto tornam a decisão de crédito mais precisa",
+     "url": "https://valor.globo.com/patrocinado/dino/noticia/2026/12/01/dados-e-contexto-tornam-a-decisao-de-credito-mais-precisa-1.ghtml",
+     "hora": "01/12 10h54"
     },
     {
-     "veiculo": "Metrópoles",
-     "titulo": "Ibovespa abre em leve alta à espera de encontro entre Durigan e Trabuco",
-     "url": "https://www.metropoles.com/brasil/ibovespa-hoje-1-12",
-     "hora": "01/12 10h41"
+     "veiculo": "O Globo",
+     "titulo": "Dados e contexto tornam a decisão de crédito mais precisa",
+     "url": "https://oglobo.globo.com/patrocinado/dino/noticia/2026/12/01/dados-e-contexto-tornam-a-decisao-de-credito-mais-precisa-1.ghtml",
+     "hora": "01/12 10h54"
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-01T10:53-03:00"
+   "ultima_iso": "2026-12-01T10:54-03:00"
   },
   {
    "assunto": "Inadimplência recorde: como proteger suas vendas a prazo",
@@ -99,6 +192,33 @@
    "ultima_iso": "2026-12-01T10:46-03:00"
   },
   {
+   "assunto": "Israel: Eisenkot anuncia acordo com oposição para derrubar Netanyahu",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "met",
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Israel: Eisenkot anuncia acordo com oposição para derrubar Netanyahu",
+     "url": "https://www.metropoles.com/mundo/israel-eisenkot-anuncia-acordo-com-oposicao-para-derrubar-netanyahu",
+     "hora": "01/12 10h59"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Após romper diálogo com Netanyahu, Eisenkot anuncia acordo com oposição e encaminha formação de governo em Israel",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/01/apos-romper-dialogo-com-netanyahu-eisenkot-anuncia-acordo-com-oposicao-e-encaminha-formacao-de-governo-em-israel.ghtml",
+     "hora": "01/12 10h58"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-01T10:59-03:00"
+  },
+  {
    "assunto": "'O que mais é necessário?': Tudo que se sabe sobre as denúncias contra ex-técnico do River Plate por assédio sexual",
    "secao": "esportes",
    "n_fontes": 1,
@@ -117,6 +237,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-01T10:45-03:00"
+  },
+  {
+   "assunto": "'Slopaganda': Oxford elege palavra do ano de 2026 ligada à IA",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "ex"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "'Slopaganda': Oxford elege palavra do ano de 2026 ligada à IA",
+     "url": "https://exame.com/marketing/slopaganda-oxford-elege-palavra-do-ano-de-2026-ligada-a-ia/",
+     "hora": "01/12 10h51"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T10:51-03:00"
   },
   {
    "assunto": "A história da distribuidora que começou na cozinha de casa e hoje tem marca própria",
@@ -219,6 +359,26 @@
    "ultima_iso": "2026-12-01T10:41-03:00"
   },
   {
+   "assunto": "Bahia anuncia saída de Everton Ribeiro e prepara homenagens para despedida do camisa 10",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Bahia anuncia saída de Everton Ribeiro e prepara homenagens para despedida do camisa 10",
+     "url": "https://oglobo.globo.com/esportes/noticia/2026/12/01/bahia-anuncia-saida-de-everton-ribeiro.ghtml",
+     "hora": "01/12 10h56"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T10:56-03:00"
+  },
+  {
    "assunto": "Beach Park abre 206 vagas de emprego temporárias para alta estação; veja como se candidatar",
    "secao": null,
    "n_fontes": 1,
@@ -239,6 +399,46 @@
    "ultima_iso": "2026-12-01T10:47-03:00"
   },
   {
+   "assunto": "Boulos deve deixar PSOL para se filiar ao PT ainda neste ano, diz jornal",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "im"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Boulos deve deixar PSOL para se filiar ao PT ainda neste ano, diz jornal",
+     "url": "https://www.infomoney.com.br/politica/boulos-deve-deixar-psol-para-se-filiar-ao-pt-ainda-neste-ano-diz-jornal/",
+     "hora": "01/12 10h55"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T10:55-03:00"
+  },
+  {
+   "assunto": "C&A testa 5x2 em 62 lojas e vê mudança às vésperas do Natal como desafio para varejo",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "folha"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "C&A testa 5x2 em 62 lojas e vê mudança às vésperas do Natal como desafio para varejo",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/ca-testa-5x2-em-62-lojas-e-ve-mudanca-as-vesperas-do-natal-como-desafio-para-varejo.shtml",
+     "hora": "01/12 11h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T11:00-03:00"
+  },
+  {
    "assunto": "Chacina deixa oito mortos e dois feridos em Natal",
    "secao": "brasil",
    "n_fontes": 1,
@@ -257,6 +457,47 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-01T10:43-03:00"
+  },
+  {
+   "assunto": "Character.AI vai a leilão com oferta de US$ 10 milhões — a Disney vai levar?",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "ex"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Character.AI vai a leilão com oferta de US$ 10 milhões — a Disney vai levar?",
+     "url": "https://exame.com/tecnologia/character-ai-leilao-conversas-usuarios/",
+     "hora": "01/12 10h59"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-01T10:59-03:00",
+   "lixo": true
+  },
+  {
+   "assunto": "China prorroga isenção de visto para brasileiros até 2028",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "dw"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "DW Brasil",
+     "titulo": "China prorroga isenção de visto para brasileiros até 2028",
+     "url": "https://www.dw.com/pt-br/china-prorroga-isenção-de-visto-para-brasileiros-até-2028/a-80107155?maca=bra-rss-br-all-1030-rdf",
+     "hora": "01/12 10h52"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T10:52-03:00"
   },
   {
    "assunto": "Chuvas causam quedas de barreiras, cratera e bloqueios em Valença",
@@ -299,6 +540,46 @@
    "ultima_iso": "2026-12-01T10:46-03:00"
   },
   {
+   "assunto": "Com terra até o peito, trabalhador é resgatado de fossa desmoronando em MS; VÍDEO",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Com terra até o peito, trabalhador é resgatado de fossa desmoronando em MS; VÍDEO",
+     "url": "https://g1.globo.com/ms/mato-grosso-do-sul/noticia/2026/12/01/com-terra-ate-o-peito-trabalhador-e-resgatado-de-fossa-desmoronando-em-ms-video.ghtml",
+     "hora": "01/12 11h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T11:00-03:00"
+  },
+  {
+   "assunto": "Como deve ser o tempo em dezembro no Brasil? Onde chove e onde terá calor?",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "veja"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Como deve ser o tempo em dezembro no Brasil? Onde chove e onde terá calor?",
+     "url": "https://veja.abril.com.br/agenda-verde/como-deve-ser-o-tempo-em-dezembro-no-brasil-onde-chove-e-onde-tera-calor/",
+     "hora": "01/12 10h58"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T10:58-03:00"
+  },
+  {
    "assunto": "Condomínio quer dividir a manutenção de uma área comum entre todos, mas o Código Civil prevê quem paga quando só alguns moradores podem usá-la",
    "secao": "brasil",
    "n_fontes": 1,
@@ -317,6 +598,66 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-01T10:43-03:00"
+  },
+  {
+   "assunto": "Congresso dos EUA ouve CEO da Nvidia nesta terça sobre China e segurança nacional",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "jp"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Congresso dos EUA ouve CEO da Nvidia nesta terça sobre China e segurança nacional",
+     "url": "https://jovempan.com.br/mundo/congresso-dos-eua-ouve-ceo-da-nvidia-nesta-terca-sobre-china-e-seguranca-nacional/",
+     "hora": "01/12 10h59"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T10:59-03:00"
+  },
+  {
+   "assunto": "Congresso e governo abrem as portas ao loteamento do Estado",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "folha"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Poder",
+     "titulo": "Congresso e governo abrem as portas ao loteamento do Estado",
+     "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/colunas/dora-kramer/2026/12/congresso-e-governo-abrem-as-portas-ao-loteamento-do-estado.shtml",
+     "hora": "01/12 10h54"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T10:54-03:00"
+  },
+  {
+   "assunto": "Corpo de vítima do acidente de ônibus em Outeiro é velado em Belém",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Corpo de vítima do acidente de ônibus em Outeiro é velado em Belém",
+     "url": "https://g1.globo.com/pa/para/noticia/2026/12/01/corpo-de-vitima-do-acidente-de-onibus-em-outeiro-e-velado-em-belem.ghtml",
+     "hora": "01/12 10h59"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T10:59-03:00"
   },
   {
    "assunto": "Cursos gratuitos de vendas e design de sobrancelhas abrem inscrições em Campo Grande",
@@ -357,294 +698,19 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-01T10:49-03:00"
-  },
-  {
-   "assunto": "Descrito como filósofo em currículos, Trabuco é formado em história",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "folha"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Mercado",
-     "titulo": "Descrito como filósofo em currículos, Trabuco é formado em história",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/descrito-como-filosofo-em-curriculos-trabuco-e-formado-em-historia.shtml",
-     "hora": "01/12 10h44"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T10:44-03:00"
-  },
-  {
-   "assunto": "Documentário sobre Dona Onete mostra a mulher por trás do carimbó",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "veja"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Veja",
-     "titulo": "Documentário sobre Dona Onete mostra a mulher por trás do carimbó",
-     "url": "https://veja.abril.com.br/cultura/documentario-sobre-dona-onete-mostra-a-mulher-por-tras-do-carimbo/",
-     "hora": "01/12 10h43"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T10:43-03:00"
-  },
-  {
-   "assunto": "E se a reforma tributária for adiada?",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "E se a reforma tributária for adiada?",
-     "url": "https://oantagonista.com.br/oraculo/e-se-a-reforma-tributaria-for-adiada/",
-     "hora": "01/12 10h50"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T10:50-03:00"
-  },
-  {
-   "assunto": "Em novembro, Amazônia registra maior número de incêndios desde 2004",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "veja"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Veja",
-     "titulo": "Em novembro, Amazônia registra maior número de incêndios desde 2004",
-     "url": "https://veja.abril.com.br/agenda-verde/em-novembro-amazonia-registra-maior-numero-de-incendios-desde-2004/",
-     "hora": "01/12 10h53"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T10:53-03:00"
-  },
-  {
-   "assunto": "GP do Catar: fiscal erra procedimento e anda ao lado de carros na largada",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "GP do Catar: fiscal erra procedimento e anda ao lado de carros na largada",
-     "url": "https://ge.globo.com/motor/formula-1/noticia/2026/12/01/gp-do-catar-fiscal-erra-procedimento-e-anda-ao-lado-de-carros-na-largada.ghtml",
-     "hora": "01/12 10h45"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T10:45-03:00"
-  },
-  {
-   "assunto": "Governo Trump avalia adquirir participação na Nvidia, diz reportagem",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Governo Trump avalia adquirir participação na Nvidia, diz reportagem",
-     "url": "https://oglobo.globo.com/economia/noticia/2026/12/01/governo-trump-avalia-adquirir-participacao-na-nvidia-diz-reportagem.ghtml",
-     "hora": "01/12 10h45"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T10:45-03:00"
-  },
-  {
-   "assunto": "Governo avalia retorno de Paulo Caffarelli ao comando do Banco do Brasil, em aceno ao mercado",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "estadao"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Estadão Economia",
-     "titulo": "Governo avalia retorno de Paulo Caffarelli ao comando do Banco do Brasil, em aceno ao mercado",
-     "url": "https://www.estadao.com.br/economia/governo-avalia-paulo-caffarelli-comando-banco-do-brasil/",
-     "hora": "01/12 10h40"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T10:40-03:00"
-  },
-  {
-   "assunto": "Grupo Prada muda de nome para 1913 Group",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "folha"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Mercado",
-     "titulo": "Grupo Prada muda de nome para 1913 Group",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/grupo-prada-muda-de-nome-para-1913-group.shtml",
-     "hora": "01/12 10h51"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T10:51-03:00"
-  },
-  {
-   "assunto": "Grupo que movimentou R$ 4 milhões é alvo de operação no interior de SP",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Grupo que movimentou R$ 4 milhões é alvo de operação no interior de SP",
-     "url": "https://g1.globo.com/sp/sao-carlos-regiao/noticia/2026/12/01/grupo-que-movimentou-r-4-milhoes-e-alvo-de-operacao-no-interior-de-sp.ghtml",
-     "hora": "01/12 10h42"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T10:42-03:00"
-  },
-  {
-   "assunto": "Homem é preso suspeito de ameaçar casal de idosos com foice no Sertão da PB",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Homem é preso suspeito de ameaçar casal de idosos com foice no Sertão da PB",
-     "url": "https://g1.globo.com/pb/paraiba/noticia/2026/12/01/homem-e-preso-suspeito-de-ameacar-casal-de-idosos-com-foice-no-sertao-da-pb.ghtml",
-     "hora": "01/12 10h51"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T10:51-03:00"
-  },
-  {
-   "assunto": "Influenciadora que chamou namorados ao palco em show ficou abalada ao saber que morreram horas depois: 'A vida é um sopro'",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Influenciadora que chamou namorados ao palco em show ficou abalada ao saber que morreram horas depois: 'A vida é um sopro'",
-     "url": "https://g1.globo.com/go/goias/noticia/2026/12/01/influenciadora-que-chamou-namorados-ao-palco-em-show-ficou-abalada-ao-saber-que-morreram-horas-depois-a-vida-e-um-sopro.ghtml",
-     "hora": "01/12 10h47"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-01T10:47-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Inmet alerta para risco de tempestades, granizo e ventania no Sul nesta terça",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "veja"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Veja",
-     "titulo": "Inmet alerta para risco de tempestades, granizo e ventania no Sul nesta terça",
-     "url": "https://veja.abril.com.br/agenda-verde/inmet-alerta-para-risco-de-tempestades-granizo-e-ventania-no-sul-nesta-terca/",
-     "hora": "01/12 10h41"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T10:41-03:00"
-  },
-  {
-   "assunto": "Janela para que Lula indique novo ministro ao STF ainda neste ano está se fechando",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "veja"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Veja",
-     "titulo": "Janela para que Lula indique novo ministro ao STF ainda neste ano está se fechando",
-     "url": "https://veja.abril.com.br/brasil/janela-para-que-lula-indique-novo-ministro-ao-stf-ainda-neste-ano-esta-se-fechando/",
-     "hora": "01/12 10h42"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T10:42-03:00"
-  },
-  {
-   "assunto": "Justiça Federal rejeita recurso e mantém leilão de baterias na 4ª feira",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "p360"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Poder360",
-     "titulo": "Justiça Federal rejeita recurso e mantém leilão de baterias na 4ª feira",
-     "url": "https://www.poder360.com.br/poder-energia/justica-federal-rejeita-recurso-e-mantem-leilao-de-baterias-na-4a-feira/",
-     "hora": "01/12 10h48"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T10:48-03:00"
   }
  ],
  "em_pautas": {
   "eunicio-oliveira-morte-congresso": {
    "secao": "politica",
-   "n_fontes": 2,
+   "n_fontes": 3,
    "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Com Edinho, Lula vai ao Congresso para velório de Eunício Oliveira",
+     "url": "https://www.poder360.com.br/poder-governo/com-edinho-lula-vai-ao-congresso-para-velorio-de-eunicio-oliveira/",
+     "hora": "01/12 11h01"
+    },
     {
      "veiculo": "g1",
      "titulo": "Lula, parlamentares e ministros participam de velório de Eunício no Congresso Nacional",
@@ -670,6 +736,30 @@
      "hora": "01/12 10h53"
     }
    ]
+  },
+  "kim-jong-un-visita-china-xi": {
+   "secao": "mundo",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Xi reafirma apoio a Kim Jong-un em visita de Estado do líder norte-coreano à China",
+     "url": "https://exame.com/mundo/xi-reafirma-apoio-a-kim-jong-un-em-visita-de-estado-do-lider-norte-coreano-a-china/",
+     "hora": "01/12 10h56"
+    }
+   ]
+  },
+  "venezuela-renegociar-divida-brasil": {
+   "secao": "mundo",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Venezuela aceita renegociar dívida de R$ 6,3 bilhões com o Brasil",
+     "url": "https://veja.abril.com.br/mundo/venezuela-aceita-renegociar-divida-de-r-63-bilhoes-com-o-brasil/",
+     "hora": "01/12 11h02"
+    }
+   ]
   }
  },
  "novos_relatos": {
@@ -685,7 +775,7 @@
    "ultima": "01/12 10h23",
    "ultima_iso": "2026-12-01T10:23-03:00",
    "pauta_atualizada_em": "2026-11-30T18:49-03:00",
-   "horas_sem_atualizar": 16.1,
+   "horas_sem_atualizar": 16.3,
    "principal": false,
    "manchetes": [
     {
@@ -718,7 +808,7 @@
    "ultima": "01/12 08h00",
    "ultima_iso": "2026-12-01T08:00-03:00",
    "pauta_atualizada_em": "2026-11-30T06:56-03:00",
-   "horas_sem_atualizar": 28.0,
+   "horas_sem_atualizar": 28.1,
    "principal": false,
    "manchetes": [
     {
@@ -739,7 +829,7 @@
    "ultima": "01/12 05h00",
    "ultima_iso": "2026-12-01T05:00-03:00",
    "pauta_atualizada_em": "2026-11-30T10:48-03:00",
-   "horas_sem_atualizar": 24.1,
+   "horas_sem_atualizar": 24.3,
    "principal": false,
    "manchetes": [
     {
@@ -760,7 +850,7 @@
    "ultima": "01/12 05h00",
    "ultima_iso": "2026-12-01T05:00-03:00",
    "pauta_atualizada_em": "2026-11-30T14:48-03:00",
-   "horas_sem_atualizar": 20.1,
+   "horas_sem_atualizar": 20.3,
    "principal": true,
    "manchetes": [
     {
@@ -781,7 +871,7 @@
    "ultima": "01/12 09h27",
    "ultima_iso": "2026-12-01T09:27-03:00",
    "pauta_atualizada_em": "2026-11-30T14:48-03:00",
-   "horas_sem_atualizar": 20.1,
+   "horas_sem_atualizar": 20.3,
    "principal": true,
    "manchetes": [
     {
@@ -805,7 +895,7 @@
    "ultima": "01/12 10h33",
    "ultima_iso": "2026-12-01T10:33-03:00",
    "pauta_atualizada_em": "2026-11-30T21:48-03:00",
-   "horas_sem_atualizar": 13.1,
+   "horas_sem_atualizar": 13.3,
    "principal": true,
    "manchetes": [
     {
@@ -844,7 +934,7 @@
    "ultima": "01/12 10h53",
    "ultima_iso": "2026-12-01T10:53-03:00",
    "pauta_atualizada_em": "2026-11-30T08:48-03:00",
-   "horas_sem_atualizar": 26.1,
+   "horas_sem_atualizar": 26.3,
    "principal": false,
    "manchetes": [
     {
@@ -856,20 +946,27 @@
    ]
   },
   "eunicio-oliveira-morte-congresso": {
-   "n": 3,
-   "n_fontes": 3,
+   "n": 4,
+   "n_fontes": 4,
    "fontes": [
     "gp",
     "oglobo",
+    "p360",
     "valor"
    ],
-   "n_fontes_90min": 2,
-   "ultima": "01/12 10h44",
-   "ultima_iso": "2026-12-01T10:44-03:00",
+   "n_fontes_90min": 3,
+   "ultima": "01/12 11h01",
+   "ultima_iso": "2026-12-01T11:01-03:00",
    "pauta_atualizada_em": "2026-11-30T14:00-03:00",
-   "horas_sem_atualizar": 20.9,
+   "horas_sem_atualizar": 21.1,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Com Edinho, Lula vai ao Congresso para velório de Eunício Oliveira",
+     "url": "https://www.poder360.com.br/poder-governo/com-edinho-lula-vai-ao-congresso-para-velorio-de-eunicio-oliveira/",
+     "hora": "01/12 11h01"
+    },
     {
      "veiculo": "O Globo",
      "titulo": "Lula vai a velório de Eunício Oliveira no Senado",
@@ -900,7 +997,7 @@
    "ultima": "01/12 10h05",
    "ultima_iso": "2026-12-01T10:05-03:00",
    "pauta_atualizada_em": "2026-12-01T06:52-03:00",
-   "horas_sem_atualizar": 4.0,
+   "horas_sem_atualizar": 4.2,
    "principal": false,
    "manchetes": [
     {
@@ -921,7 +1018,7 @@
    "ultima": "01/12 08h05",
    "ultima_iso": "2026-12-01T08:05-03:00",
    "pauta_atualizada_em": "2026-11-30T18:15-03:00",
-   "horas_sem_atualizar": 16.7,
+   "horas_sem_atualizar": 16.8,
    "principal": false,
    "manchetes": [
     {
@@ -942,7 +1039,7 @@
    "ultima": "01/12 09h52",
    "ultima_iso": "2026-12-01T09:52-03:00",
    "pauta_atualizada_em": "2026-11-30T21:49-03:00",
-   "horas_sem_atualizar": 13.1,
+   "horas_sem_atualizar": 13.3,
    "principal": false,
    "manchetes": [
     {
@@ -950,6 +1047,48 @@
      "titulo": "Juiz dos EUA suspende execução de ex-militar condenado por matar 13 em base do Exército",
      "url": "https://www.dw.com/pt-br/juiz-dos-eua-suspende-execução-de-ex-militar-condenado-por-matar-13-em-base-do-exército/a-80105955?maca=bra-rss-br-all-1030-rdf",
      "hora": "01/12 09h52"
+    }
+   ]
+  },
+  "kim-jong-un-visita-china-xi": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "ex"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "01/12 10h56",
+   "ultima_iso": "2026-12-01T10:56-03:00",
+   "pauta_atualizada_em": "2026-12-01T10:48-03:00",
+   "horas_sem_atualizar": 0.3,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Xi reafirma apoio a Kim Jong-un em visita de Estado do líder norte-coreano à China",
+     "url": "https://exame.com/mundo/xi-reafirma-apoio-a-kim-jong-un-em-visita-de-estado-do-lider-norte-coreano-a-china/",
+     "hora": "01/12 10h56"
+    }
+   ]
+  },
+  "venezuela-renegociar-divida-brasil": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "veja"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "01/12 11h02",
+   "ultima_iso": "2026-12-01T11:02-03:00",
+   "pauta_atualizada_em": "2026-12-01T06:52-03:00",
+   "horas_sem_atualizar": 4.2,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Venezuela aceita renegociar dívida de R$ 6,3 bilhões com o Brasil",
+     "url": "https://veja.abril.com.br/mundo/venezuela-aceita-renegociar-divida-de-r-63-bilhoes-com-o-brasil/",
+     "hora": "01/12 11h02"
     }
    ]
   }
@@ -1360,6 +1499,31 @@
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
+   "assunto": "Ibovespa abre estável à espera de novas sinalizações da equipe econômica; BB sobe mais de 3%",
+   "secao": "economia",
+   "n_fontes": 3,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Ibovespa abre estável à espera de novas sinalizações da equipe econômica; BB sobe mais de 3%",
+     "url": "https://valor.globo.com/financas/noticia/2026/12/01/ibovespa-abre-estavel-a-espera-de-novas-sinalizacoes-da-equipe-economica-bb-sobe-mais-de-3percent.ghtml",
+     "hora": "01/12 10h55"
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Dólar vira para alta com atenção voltada a encontro entre Durigan, Trabuco e Galípolo",
+     "url": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-01122026/",
+     "hora": "01/12 10h53"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Ibovespa abre em leve alta à espera de encontro entre Durigan e Trabuco",
+     "url": "https://www.metropoles.com/brasil/ibovespa-hoje-1-12",
+     "hora": "01/12 10h41"
+    }
+   ]
+  },
+  {
    "assunto": "Com inspiração retrô e clima de verão, Pantone anuncia Cor do Ano de 2027",
    "secao": "mundo",
    "n_fontes": 2,
@@ -1379,21 +1543,40 @@
    ]
   },
   {
-   "assunto": "Dólar vira para alta com atenção voltada a encontro entre Durigan, Trabuco e Galípolo",
+   "assunto": "Dados e contexto tornam a decisão de crédito mais precisa",
    "secao": "economia",
    "n_fontes": 2,
    "manchetes": [
     {
-     "veiculo": "InfoMoney",
-     "titulo": "Dólar vira para alta com atenção voltada a encontro entre Durigan, Trabuco e Galípolo",
-     "url": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-01122026/",
-     "hora": "01/12 10h53"
+     "veiculo": "Valor Econômico",
+     "titulo": "Dados e contexto tornam a decisão de crédito mais precisa",
+     "url": "https://valor.globo.com/patrocinado/dino/noticia/2026/12/01/dados-e-contexto-tornam-a-decisao-de-credito-mais-precisa-1.ghtml",
+     "hora": "01/12 10h54"
     },
     {
+     "veiculo": "O Globo",
+     "titulo": "Dados e contexto tornam a decisão de crédito mais precisa",
+     "url": "https://oglobo.globo.com/patrocinado/dino/noticia/2026/12/01/dados-e-contexto-tornam-a-decisao-de-credito-mais-precisa-1.ghtml",
+     "hora": "01/12 10h54"
+    }
+   ]
+  },
+  {
+   "assunto": "Israel: Eisenkot anuncia acordo com oposição para derrubar Netanyahu",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "manchetes": [
+    {
      "veiculo": "Metrópoles",
-     "titulo": "Ibovespa abre em leve alta à espera de encontro entre Durigan e Trabuco",
-     "url": "https://www.metropoles.com/brasil/ibovespa-hoje-1-12",
-     "hora": "01/12 10h41"
+     "titulo": "Israel: Eisenkot anuncia acordo com oposição para derrubar Netanyahu",
+     "url": "https://www.metropoles.com/mundo/israel-eisenkot-anuncia-acordo-com-oposicao-para-derrubar-netanyahu",
+     "hora": "01/12 10h59"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Após romper diálogo com Netanyahu, Eisenkot anuncia acordo com oposição e encaminha formação de governo em Israel",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/01/apos-romper-dialogo-com-netanyahu-eisenkot-anuncia-acordo-com-oposicao-e-encaminha-formacao-de-governo-em-israel.ghtml",
+     "hora": "01/12 10h58"
     }
    ]
   }
@@ -1407,12 +1590,12 @@
   "g1": "ok: 100 itens, 100 nas últimas 6 h",
   "g1 Política": "ok: 100 itens, 4 nas últimas 6 h",
   "g1 Economia": "ok: 100 itens, 5 nas últimas 6 h",
-  "g1 Mundo": "ok: 100 itens, 16 nas últimas 6 h",
+  "g1 Mundo": "ok: 100 itens, 18 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 1 nas últimas 6 h",
-  "ge": "ok: 100 itens, 56 nas últimas 6 h",
-  "Folha Poder": "ok: 100 itens, 3 nas últimas 6 h",
-  "Folha Mercado": "ok: 100 itens, 24 nas últimas 6 h",
-  "Folha Cotidiano": "ok: 100 itens, 9 nas últimas 6 h",
+  "ge": "ok: 100 itens, 58 nas últimas 6 h",
+  "Folha Poder": "ok: 100 itens, 4 nas últimas 6 h",
+  "Folha Mercado": "ok: 100 itens, 25 nas últimas 6 h",
+  "Folha Cotidiano": "ok: 100 itens, 10 nas últimas 6 h",
   "Folha Mundo": "ok: 100 itens, 4 nas últimas 6 h",
   "Folha Educação": "ok: 100 itens, 1 nas últimas 6 h",
   "Folha Esporte": "ok: 100 itens, 1 nas últimas 6 h",
@@ -1424,12 +1607,12 @@
   "Estadão Economia": "ok: 20 itens, 5 nas últimas 6 h",
   "Estadão Brasil": "ok: 20 itens, 2 nas últimas 6 h",
   "Estadão Internacional": "ok: 20 itens, 9 nas últimas 6 h",
-  "O Globo": "ok: 100 itens, 92 nas últimas 6 h",
+  "O Globo": "ok: 100 itens, 95 nas últimas 6 h",
   "Valor Econômico": "ok: 100 itens, 100 nas últimas 6 h",
   "Exame": "ok: 25 itens, 25 nas últimas 6 h",
   "Veja": "ok: 20 itens, 20 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 0 nas últimas 6 h",
-  "DW Brasil": "ok: 65 itens, 5 nas últimas 6 h",
+  "DW Brasil": "ok: 66 itens, 6 nas últimas 6 h",
   "Gazeta do Povo República": "ok: 45 itens, 4 nas últimas 6 h",
   "Gazeta do Povo Economia": "ok: 26 itens, 2 nas últimas 6 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 6 h",
