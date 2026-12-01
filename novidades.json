@@ -1,397 +1,22 @@
 {
- "gerado": "2026-12-01T08:45-03:00",
- "desde": "2026-12-01T06:47-03:00",
- "feed_atualizado_em": "2026-12-01T06:57:00-03:00",
+ "gerado": "2026-12-01T08:56-03:00",
+ "desde": "2026-12-01T08:39-03:00",
+ "feed_atualizado_em": "2026-12-01T08:49:00-03:00",
  "resumo": {
-  "manchetes": 285,
-  "assuntos_novos_relevantes": 6,
-  "assuntos_novos": 239,
-  "pautas_com_novidade": 5,
-  "pautas_com_novidade_3_fontes": 1,
-  "pautas_com_relatos": 9,
-  "acionar_itens": 2,
-  "ja_avaliados": 0
+  "manchetes": 48,
+  "assuntos_novos_relevantes": 0,
+  "assuntos_novos": 45,
+  "pautas_com_novidade": 0,
+  "pautas_com_novidade_3_fontes": 0,
+  "pautas_com_relatos": 8,
+  "acionar_itens": 0,
+  "ja_avaliados": 1
  },
- "acionar": true,
- "acionar_motivo": "pauta kim-jong-un-visita-china-xi: 5 veículos em 90 min depois da última atualização; pauta principal caso-master sem atualização há 11 h e 2 veículos com relatos novos",
- "acionar_itens": [
-  {
-   "tipo": "pauta",
-   "pid": "kim-jong-un-visita-china-xi",
-   "titulo": "Kim Jong Un chega a Pequim para primeira visita de Estado à China",
-   "n_fontes": 5,
-   "motivo": "pauta kim-jong-un-visita-china-xi: 5 veículos em 90 min depois da última atualização",
-   "acao": "atualiza: kim-jong-un-visita-china-xi",
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Kim Jong Un chega a Pequim para primeira visita de Estado à China",
-     "url": "https://www.infomoney.com.br/mundo/kim-jong-un-chega-a-pequim-para-primeira-visita-de-estado-a-china/",
-     "hora": "01/12 08h35",
-     "lide": "Kim deve se reunir com o presidente chinês, Xi Jinping, para discutir as relações bilaterais e outras questões de interesse mútuo, ainda não especificadas"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Kim Jong-un faz 1ª visita de Estado de um líder norte-coreano à China em 44 anos",
-     "url": "https://valor.globo.com/mundo/noticia/2026/12/01/kim-jong-un-faz-1-visita-de-estado-de-um-lder-norte-coreano-china-em-44-anos.ghtml",
-     "hora": "01/12 08h34",
-     "lide": "Pyongyang busca aprofundar cooperação econômica e estratégica com Pequim antes de eventual retomada das negociações com os EUA"
-    },
-    {
-     "veiculo": "Folha Mundo",
-     "titulo": "Kim Jong-un chega à China na 1ª visita de Estado em 44 anos e busca apoio de Xi",
-     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/kim-jong-un-chega-a-china-na-1a-visita-de-estado-em-44-anos-e-busca-apoio-de-xi.shtml",
-     "hora": "01/12 08h33",
-     "lide": "Com segurança reforçada, ditador norte-coreano desembarca de trem blindado com cúpula do regime"
-    }
-   ]
-  },
-  {
-   "tipo": "pauta",
-   "pid": "caso-master",
-   "titulo": "Caso Master terá depoimentos de Martha Graeff e galerista nos EUA",
-   "n_fontes": 2,
-   "motivo": "pauta principal caso-master sem atualização há 11 h e 2 veículos com relatos novos",
-   "acao": "atualiza: caso-master",
-   "manchetes": [
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Caso Master terá depoimentos de Martha Graeff e galerista nos EUA",
-     "url": "https://jovempan.com.br/colunistas/eliseu-caetano/caso-master-tera-depoimentos-de-martha-graeff-e-galerista-nos-eua/",
-     "hora": "01/12 07h43",
-     "lide": "Oitivas na Flórida buscam esclarecer possíveis negócios com bens ligados a Daniel Vorcaro"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "PF indicia Vorcaro pela segunda vez no caso Master; veja próximos passos",
-     "url": "https://www.cnnbrasil.com.br/politica/pf-indicia-vorcaro-pela-segunda-vez-no-caso-master-veja-proximos-passos/",
-     "hora": "01/12 03h50",
-     "lide": "Relatório final enviado ao STF aponta atuação de organização criminosa voltada à obtenção de informações sigilosas, ao monitoramento de autoridades e à intimidação de desafetos; caberá à PGR avaliar elementos e decidir sobre apresentação de eventual denúncia"
-    }
-   ]
-  }
- ],
+ "acionar": false,
+ "acionar_motivo": "nada novo que acione (45 assuntos fora do feed, 8 pautas com relatos, 1 já vistos por uma rodada)",
+ "acionar_itens": [],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
-  {
-   "assunto": "Investigação da ONU conclui que Israel cometeu crimes de guerra no Líbano",
-   "secao": "mundo",
-   "n_fontes": 4,
-   "fontes": [
-    "cnn",
-    "estadao",
-    "g1",
-    "veja"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "Veja",
-     "titulo": "Investigação da ONU conclui que Israel cometeu crimes de guerra no Líbano",
-     "url": "https://veja.abril.com.br/mundo/investigacao-da-onu-conclui-que-israel-cometeu-crimes-de-guerra-no-libano/",
-     "hora": "01/12 08h43"
-    },
-    {
-     "veiculo": "Estadão Internacional",
-     "titulo": "ONU vê indícios de que Israel cometeu crimes de guerra e contra a humanidade no Líbano",
-     "url": "https://www.estadao.com.br/internacional/onu-ve-indicios-de-que-israel-cometeu-crimes-de-guerra-e-contra-a-humanidade-no-libano-npr/",
-     "hora": "01/12 07h56"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "ONU diz ter 'evidências razoáveis' para acreditar que Israel cometeu crimes de guerra no Líbano; Tel Aviv rejeita acusações",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/01/onu-israel-crimes-de-guerra-libano-hezbollah-tel-aviv-rejeita-acusacoes.ghtml",
-     "hora": "01/12 07h09"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "ONU conclui que Israel cometeu crimes de guerra no Líbano",
-     "url": "https://www.cnnbrasil.com.br/internacional/onu-diz-que-israel-cometeu-crimes-de-guerra-no-libano/",
-     "hora": "01/12 07h08"
-    }
-   ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-01T08:43-03:00"
-  },
-  {
-   "assunto": "Comitiva de ministros vai ao Pará reforçar combate a incêndios na Amazônia",
-   "secao": null,
-   "n_fontes": 3,
-   "fontes": [
-    "g1",
-    "icl",
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Comitiva de ministros vai ao Pará reforçar combate a incêndios na Amazônia",
-     "url": "https://www.metropoles.com/brasil/comitiva-de-ministros-vai-ao-para-reforcar-combate-a-incendios-na-amazonia",
-     "hora": "01/12 08h38"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Comitiva de ministros chega a Santarém para reforçar combate a incêndios na Amazônia",
-     "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/01/comitiva-de-ministros-chega-a-santarem-para-reforcar-combate-a-incendios-na-amazonia.ghtml",
-     "hora": "01/12 08h12"
-    },
-    {
-     "veiculo": "ICL Notícias",
-     "titulo": "Comitiva de ministros vai ao Pará reforçar combate a incêndios",
-     "url": "https://iclnoticias.com.br/comitiva-de-ministros-vai-ao-para/",
-     "hora": "01/12 07h25"
-    }
-   ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-01T08:38-03:00"
-  },
-  {
-   "assunto": "Conta de água fica mais cara no RJ a partir desta terça; reajustes chegam a 7,74%",
-   "secao": null,
-   "n_fontes": 3,
-   "fontes": [
-    "g1",
-    "valor",
-    "veja"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Conta de água fica mais cara no RJ a partir desta terça; reajustes chegam a 7,74%",
-     "url": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/01/conta-de-agua-fica-mais-cara-no-rj-a-partir-desta-terca.ghtml",
-     "hora": "01/12 08h36"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Agenda de empresas: Vale realiza evento com investidores em NY; Sabesp anuncia reajuste",
-     "url": "https://valor.globo.com/empresas/noticia/2026/12/01/agenda-de-empresas-vale-realiza-evento-com-investidores-em-ny-sabesp-anuncia-reajuste.ghtml",
-     "hora": "01/12 08h16"
-    },
-    {
-     "veiculo": "Veja",
-     "titulo": "Conta de água vai ficar mais cara em SP? Sabesp anuncia reajuste; veja quanto",
-     "url": "https://veja.abril.com.br/economia/conta-de-agua-vai-ficar-mais-cara-em-sp-sabesp-anuncia-reajuste-veja-quanto/",
-     "hora": "01/12 07h32"
-    }
-   ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-01T08:36-03:00"
-  },
-  {
-   "assunto": "PF deflagra operação contra ataques cibernéticos coordenados a instituições financeiras",
-   "secao": "brasil",
-   "n_fontes": 3,
-   "fontes": [
-    "g1",
-    "valor",
-    "veja"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "PF deflagra operação contra ataques cibernéticos coordenados a instituições financeiras",
-     "url": "https://valor.globo.com/financas/noticia/2026/12/01/pf-deflagra-operao-contra-ataques-cibernticos-coordenados-a-instituies-financeiras.ghtml",
-     "hora": "01/12 08h35"
-    },
-    {
-     "veiculo": "Veja",
-     "titulo": "PF cumpre mandados contra investigados por ataques cibernéticos a instituições financeiras",
-     "url": "https://veja.abril.com.br/brasil/pf-cumpre-mandados-contra-investigados-por-ataques-ciberneticos-a-instituicoes-financeiras/",
-     "hora": "01/12 08h04"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "PF deflagra operação contra ataques cibernéticos a instituições financeiras",
-     "url": "https://g1.globo.com/politica/noticia/2026/12/01/pf-deflagra-operacao-contra-ataques-ciberneticos-a-instituicoes-financeiras.ghtml",
-     "hora": "01/12 07h21"
-    }
-   ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-01T08:35-03:00"
-  },
-  {
-   "assunto": "Trump conversa pela 1ª vez com Eisenkot, encarregado de formar governo em Israel",
-   "secao": "mundo",
-   "n_fontes": 3,
-   "fontes": [
-    "g1",
-    "im",
-    "jp"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Trump conversa pela 1ª vez com Eisenkot, encarregado de formar governo em Israel",
-     "url": "https://jovempan.com.br/mundo/trump-conversa-pela-1a-vez-com-eisenkot-encarregado-de-formar-governo-em-israel/",
-     "hora": "01/12 08h45"
-    },
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Trump conversa pela 1ª vez com Eisenkot, encarregado de formar governo em Israel",
-     "url": "https://www.infomoney.com.br/mundo/trump-conversa-pela-1a-vez-com-eisenkot-encarregado-de-formar-governo-em-israel/",
-     "hora": "01/12 08h36"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Opositor israelense Eisenkot conversa com Trump após fim das negociações com Netanyahu",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/01/eisenkot-conversa-telefone-com-trump.ghtml",
-     "hora": "01/12 07h51"
-    }
-   ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-01T08:45-03:00"
-  },
-  {
-   "assunto": "Van escolar tomba após colisão com ônibus e deixa três pessoas feridas na zona sul de SP",
-   "secao": "brasil",
-   "n_fontes": 3,
-   "fontes": [
-    "cnn",
-    "folha",
-    "jp"
-   ],
-   "ja_e_breve": true,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Van escolar tomba após colisão com ônibus e deixa três pessoas feridas na zona sul de SP",
-     "url": "https://jovempan.com.br/brasil/van-escolar-tomba-apos-colisao-com-onibus-e-deixa-tres-pessoas-feridas-na-zona-sul-de-sp/",
-     "hora": "01/12 08h45"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Vídeo: Ônibus bate em van escolar e deixa três feridos na zona Sul de SP",
-     "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/onibus-bate-em-van-escolar-e-deixa-feridos-na-zona-sul-de-sp-video/",
-     "hora": "01/12 07h43"
-    },
-    {
-     "veiculo": "Folha Cotidiano",
-     "titulo": "Acidente entre ônibus e van escolar deixa feridos no Ipiranga, zona sul de SP",
-     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/acidente-entre-onibus-e-van-escolar-deixa-feridos-no-ipiranga-zona-sul-de-sp.shtml",
-     "hora": "01/12 06h47"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T08:45-03:00"
-  },
-  {
-   "assunto": "Cancelado debate sobre os efeitos do fim do regime de transição do pedágio free flow",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "agcamara",
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Agência Câmara",
-     "titulo": "Cancelado debate sobre os efeitos do fim do regime de transição do pedágio free flow",
-     "url": "https://www.camara.leg.br/noticias/1323199-cancelado-debate-sobre-os-efeitos-do-fim-do-regime-de-transicao-do-pedagio-free-flow",
-     "hora": "01/12 08h35"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Sistema Anchieta-Imigrantes passa a operar com free flow e pedágio de R$ 20,30 por sentido",
-     "url": "https://valor.globo.com/brasil/noticia/2026/12/01/sistema-anchieta-imigrantes-passa-a-operar-com-free-flow-e-pedgio-de-r-2030-por-sentido.ghtml",
-     "hora": "01/12 08h11"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-01T08:35-03:00"
-  },
-  {
-   "assunto": "Carteira de Trabalho Digital usa o CPF na contratação, mas guardar a versão em papel ainda ajuda a comprovar empregos antigos",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "antag",
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Carteira de Trabalho Digital usa o CPF na contratação, mas guardar a versão em papel ainda ajuda a comprovar empregos antigos",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/carteira-de-trabalho-digital-usa-o-cpf-na-contratacao-mas-guardar-a-versao-em-papel-ainda-ajuda-a-comprovar-empregos-antigos/",
-     "hora": "01/12 07h53"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Como verificar a carteira estudantil digital",
-     "url": "https://valor.globo.com/patrocinado/dino/noticia/2026/12/01/como-verificar-a-carteira-estudantil-digital-1.ghtml",
-     "hora": "01/12 07h31"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-01T07:53-03:00"
-  },
-  {
-   "assunto": "Com fim da escala 6x1, supermercados poderão fechar mais cedo no ES",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "ab",
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Com fim da escala 6x1, supermercados poderão fechar mais cedo no ES",
-     "url": "https://g1.globo.com/es/espirito-santo/noticia/2026/12/01/com-fim-da-escala-6x1-supermercados-poderao-fechar-mais-cedo-no-es.ghtml",
-     "hora": "01/12 08h38"
-    },
-    {
-     "veiculo": "Agência Brasil",
-     "titulo": "Fim da escala 6x1 exige atualização no eSocial até 15 de janeiro",
-     "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-11/fim-da-escala-6x1-exige-atualizacao-no-esocial-ate-15-de-janeiro",
-     "hora": "01/12 07h50"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-01T08:38-03:00"
-  },
-  {
-   "assunto": "Crescimento da indústria da zona do euro atinge maior patamar em 4 anos e meio, mostra PMI",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "cnn",
-    "folha"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Mercado",
-     "titulo": "Crescimento da indústria da zona do euro atinge maior patamar em 4 anos e meio, mostra PMI",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://aovivo.folha.uol.com.br/mercado/2026/12/01/6570-dolar-empresas-e-bolsas-acompanhe-ao-vivo-o-mercado.shtml#post468083",
-     "hora": "01/12 07h53"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Importação de soja pelo Brasil atinge maior patamar em 23 anos",
-     "url": "https://www.cnnbrasil.com.br/agro/importacao-de-soja-pelo/",
-     "hora": "01/12 07h00"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-01T07:53-03:00"
-  },
   {
    "assunto": "Defesa é a pasta mais afetada por contenção de R$ 12,5 bilhões no Orçamento",
    "secao": "economia",
@@ -420,250 +45,102 @@
    "ultima_iso": "2026-12-01T08:40-03:00"
   },
   {
-   "assunto": "Ford encerrará produção de automóveis na Alemanha devido aos altos custos e à concorrência chinesa",
+   "assunto": "ONU diz que Israel pode ter cometido crimes contra a Humanidade no Líbano e pede ação internacional",
    "secao": "mundo",
    "n_fontes": 2,
    "fontes": [
-    "g1",
-    "valor"
+    "oglobo",
+    "veja"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Valor Econômico",
-     "titulo": "Ford encerrará produção de automóveis na Alemanha devido aos altos custos e à concorrência chinesa",
-     "url": "https://valor.globo.com/empresas/noticia/2026/12/01/ford-encerrar-produo-de-automveis-na-alemanha-devido-aos-altos-custos-e-concorrncia-chinesa.ghtml",
-     "hora": "01/12 08h23"
+     "veiculo": "O Globo",
+     "titulo": "ONU diz que Israel pode ter cometido crimes contra a Humanidade no Líbano e pede ação internacional",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/01/onu-diz-que-israel-pode-ter-cometido-crimes-contra-a-humanidade-no-libano-e-pede-acao-internacional.ghtml",
+     "hora": "01/12 08h45"
     },
     {
-     "veiculo": "g1",
-     "titulo": "Ford vai encerrar produção de carros na Alemanha após quase 100 anos",
-     "url": "https://g1.globo.com/carros/noticia/2026/12/01/ford-alemanha-encerrar-producao.ghtml",
-     "hora": "01/12 08h20"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-01T08:23-03:00"
-  },
-  {
-   "assunto": "IDH: Brasil fica na 83ª posição do ranking mundial de desenvolvimento",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "fontes": [
-    "cnn",
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "IDH: Brasil fica na 83ª posição do ranking mundial de desenvolvimento",
-     "url": "https://www.cnnbrasil.com.br/internacional/brasil-fica-na-83a-posicao-no-ranking-mundial-de-desenvolvimento/",
-     "hora": "01/12 08h19"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Brasil sobe uma posição no ranking global de desenvolvimento humano, aponta relatório da ONU",
-     "url": "https://g1.globo.com/economia/noticia/2026/12/01/brasil-no-ranking-global-de-desenvolvimento-humano.ghtml",
-     "hora": "01/12 07h48"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-01T08:19-03:00"
-  },
-  {
-   "assunto": "Morre Haloti Ngata, campeão do Super Bowl com os Ravens, aos 42 anos",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "cnn",
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Morre Haloti Ngata, campeão do Super Bowl com os Ravens, aos 42 anos",
-     "url": "https://www.metropoles.com/esportes/morre-haloti-ngata-lenda-do-baltimore-ravens-aos-42-anos",
-     "hora": "01/12 08h05"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Morre Haloti Ngata, campeão do Super Bowl com os Ravens, aos 42 anos",
-     "url": "https://www.cnnbrasil.com.br/esportes/futebol-americano/morre-haloti-ngata-campeao-do-super-bowl-com-os-ravens-aos-42-anos/",
-     "hora": "01/12 07h45"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-01T08:05-03:00"
-  },
-  {
-   "assunto": "O que é a remigração, polêmica proposta de partido de direita radical na Espanha que avança na Europa",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "fontes": [
-    "bbc",
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1 Mundo",
-     "titulo": "O que é a remigração, polêmica proposta de partido de direita radical na Espanha que avança na Europa",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/01/o-que-e-a-remigracao-polemica-proposta-de-partido-de-direita-radical-na-espanha-que-avanca-na-europa.ghtml",
+     "veiculo": "Veja",
+     "titulo": "Relatório da ONU denuncia crimes de guerra de Israel contra civis no Líbano",
+     "url": "https://veja.abril.com.br/mundo/investigacao-da-onu-conclui-que-israel-cometeu-crimes-de-guerra-no-libano/",
      "hora": "01/12 08h43"
-    },
-    {
-     "veiculo": "BBC News Brasil",
-     "titulo": "O que é a remigração, polêmica proposta de partido de direita radical na Espanha que avança na Europa",
-     "url": "https://www.bbc.com/portuguese/articles/cr78218w1d95o?at_medium=RSS&at_campaign=rss",
-     "hora": "01/12 07h27"
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-01T08:43-03:00"
+   "ultima_iso": "2026-12-01T08:45-03:00"
   },
   {
-   "assunto": "Sabesp anuncia aumento de 6,2% na tarifa de água",
-   "secao": "economia",
+   "assunto": "Troca por Sergey e carta a Lula: o que se sabe sobre jogadora brasileira presa na Rússia",
+   "secao": "mundo",
    "n_fontes": 2,
    "fontes": [
-    "cnn",
-    "g1"
+    "im",
+    "jp"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "CNN Brasil",
-     "titulo": "Sabesp anuncia aumento de 6,2% na tarifa de água",
-     "url": "https://www.cnnbrasil.com.br/infra/sabesp-anuncia-aumento-de-62-na-tarifa-de-agua/",
-     "hora": "01/12 07h45"
+     "veiculo": "Jovem Pan",
+     "titulo": "Troca por Sergey e carta a Lula: o que se sabe sobre jogadora brasileira presa na Rússia",
+     "url": "https://jovempan.com.br/mundo/troca-por-sergey-e-carta-a-lula-o-que-se-sabe-sobre-jogadora-brasileira-presa-na-russia/",
+     "hora": "01/12 08h56"
     },
     {
-     "veiculo": "g1",
-     "titulo": "Gestão Tarcísio autoriza aumento de 6,2% nas contas de água da Sabesp em SP; alta começa a valer em 1° de janeiro de 2027",
-     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/01/gestao-tarcisio-autoriza-aumento-de-62percent-nas-contas-de-agua-da-sabesp-em-sp-alta-comeca-a-valer-em-1-de-janeiro-de-2027.ghtml",
-     "hora": "01/12 07h12"
+     "veiculo": "InfoMoney",
+     "titulo": "Rússia quer trocar jogadora brasileira presa por suposto espião de Putin; entenda",
+     "url": "https://www.infomoney.com.br/brasil/russia-quer-trocar-jogadora-brasileira-presa-por-suposto-espiao-de-putin-entenda/",
+     "hora": "01/12 08h56"
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-01T07:45-03:00"
+   "ultima_iso": "2026-12-01T08:56-03:00"
   },
   {
-   "assunto": "The Town 2027 anuncia Bon Jovi; será único show da banda no Brasil",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "ex",
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "The Town 2027 anuncia Bon Jovi; será único show da banda no Brasil",
-     "url": "https://g1.globo.com/pop-arte/musica/the-town/noticia/2026/12/01/the-town-2027-anuncia-jon-bon-jovi.ghtml",
-     "hora": "01/12 08h30"
-    },
-    {
-     "veiculo": "Exame",
-     "titulo": "The Town 2027 anuncia Bon Jovi para show único no Brasil",
-     "url": "https://exame.com/pop/the-town-2027-anuncia-bon-jovi-para-show-unico-no-brasil/",
-     "hora": "01/12 08h04"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-01T08:30-03:00"
-  },
-  {
-   "assunto": "\"Vou matar essa desgraça\": homem é preso por ameaçar ex-mulher e amiga dela",
+   "assunto": "Ataque a tiros deixa pelo menos 8 mortos em Natal",
    "secao": "brasil",
    "n_fontes": 1,
    "fontes": [
-    "met"
+    "antag"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Metrópoles",
-     "titulo": "\"Vou matar essa desgraça\": homem é preso por ameaçar ex-mulher e amiga dela",
-     "url": "https://www.metropoles.com/distrito-federal/na-mira/vou-matar-essa-desgraca-homem-e-preso-por-ameacar-ex-mulher-e-amiga-dela",
-     "hora": "01/12 07h59"
+     "veiculo": "O Antagonista",
+     "titulo": "Ataque a tiros deixa pelo menos 8 mortos em Natal",
+     "url": "https://oantagonista.com.br/brasil/ataque-a-tiros-deixa-pelo-menos-8-mortos-em-natal/",
+     "hora": "01/12 08h53"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T07:59-03:00"
+   "ultima_iso": "2026-12-01T08:53-03:00"
   },
   {
-   "assunto": "'Achavam que aqui teria mais facilidade e impunidade': polícia explica escolha do Brasil por grupo investigado por tráfico de pessoas",
-   "secao": "brasil",
+   "assunto": "Ataque russo isola metades de Kiev, atinge ponte e mata ao menos 4",
+   "secao": "mundo",
    "n_fontes": 1,
    "fontes": [
-    "g1"
+    "folha"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "g1",
-     "titulo": "'Achavam que aqui teria mais facilidade e impunidade': polícia explica escolha do Brasil por grupo investigado por tráfico de pessoas",
-     "url": "https://g1.globo.com/fantastico/noticia/2026/12/01/achavam-que-aqui-teria-mais-facilidade-e-impunidade-policia-explica-escolha-do-brasil-por-grupo-investigado-por-trafico-de-pessoas.ghtml",
-     "hora": "01/12 06h50"
+     "veiculo": "Folha Mundo",
+     "titulo": "Ataque russo isola metades de Kiev, atinge ponte e mata ao menos 4",
+     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/ataque-russo-isola-metades-de-kiev-atinge-ponte-e-mata-ao-menos-4.shtml",
+     "hora": "01/12 08h48"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T06:50-03:00"
+   "ultima_iso": "2026-12-01T08:48-03:00"
   },
   {
-   "assunto": "'Colecionador de dinheiro': morador de Bauru reúne de moedas romanas a edição dos 60 anos do BC em acervo com mais de 2 mil itens",
+   "assunto": "Brasil tem 83º maior IDH do mundo e se aproxima do patamar de 'muito alto'",
    "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "'Colecionador de dinheiro': morador de Bauru reúne de moedas romanas a edição dos 60 anos do BC em acervo com mais de 2 mil itens",
-     "url": "https://g1.globo.com/sp/bauru-marilia/noticia/2026/12/01/colecionador-de-dinheiro-morador-de-bauru-reune-de-moedas-romanas-a-edicao-dos-60-anos-do-bc-em-acervo-com-mais-de-2-mil-itens.ghtml",
-     "hora": "01/12 07h32"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T07:32-03:00"
-  },
-  {
-   "assunto": "'Slopaganda' é eleita palavra do ano pelo Dicionário Oxford",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "'Slopaganda' é eleita palavra do ano pelo Dicionário Oxford",
-     "url": "https://g1.globo.com/educacao/noticia/2026/12/01/slopaganda-e-eleita-palavra-do-ano-pelo-dicionario-oxford.ghtml",
-     "hora": "01/12 07h58"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T07:58-03:00"
-  },
-  {
-   "assunto": "1 bilhão de horas de treino: o que Heineken e Samsung viram no Strava",
-   "secao": "esportes",
    "n_fontes": 1,
    "fontes": [
     "ex"
@@ -673,122 +150,16 @@
    "manchetes": [
     {
      "veiculo": "Exame",
-     "titulo": "1 bilhão de horas de treino: o que Heineken e Samsung viram no Strava",
-     "url": "https://exame.com/tecnologia/1-bilhao-de-horas-de-treino-o-que-heineken-e-samsung-viram-no-strava/",
-     "hora": "01/12 07h51"
+     "titulo": "Brasil tem 83º maior IDH do mundo e se aproxima do patamar de 'muito alto'",
+     "url": "https://exame.com/brasil/brasil-tem-83o-maior-idh-do-mundo-e-se-aproxima-do-patamar-de-muito-alto/",
+     "hora": "01/12 08h47"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T07:51-03:00"
+   "ultima_iso": "2026-12-01T08:47-03:00"
   },
   {
-   "assunto": "13 deputados do PL contrariaram partido em votações de interesse de Lula",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "oeste"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "13 deputados do PL contrariaram partido em votações de interesse de Lula",
-     "url": "https://revistaoeste.com/politica/13-deputados-do-pl-contrariaram-partido-em-votacoes-de-interesse-de-lula/",
-     "hora": "01/12 07h16"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T07:16-03:00"
-  },
-  {
-   "assunto": "81 veículos elétricos são apreendidos na Beira Mar de Fortaleza desde janeiro",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "81 veículos elétricos são apreendidos na Beira Mar de Fortaleza desde janeiro",
-     "url": "https://g1.globo.com/ce/ceara/noticia/2026/12/01/apos-proibicao-81-veiculos-eletricos-sao-apreendidos-na-beira-mar-de-fortaleza.ghtml",
-     "hora": "01/12 07h55"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T07:55-03:00"
-  },
-  {
-   "assunto": "A ameaça silenciosa da resistência aos antibióticos",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "dw"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "DW Brasil",
-     "titulo": "A ameaça silenciosa da resistência aos antibióticos",
-     "url": "https://www.dw.com/pt-br/a-ameaça-silenciosa-da-resistência-aos-antibióticos/a-80067713?maca=bra-rss-br-all-1030-rdf",
-     "hora": "01/12 07h57"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T07:57-03:00"
-  },
-  {
-   "assunto": "A avaliação do governo Rodrigo Cunha à frente da prefeitura de Maceió, segundo pesquisa",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "veja"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Veja",
-     "titulo": "A avaliação do governo Rodrigo Cunha à frente da prefeitura de Maceió, segundo pesquisa",
-     "url": "https://veja.abril.com.br/brasil/a-avaliacao-do-governo-rodrigo-cunha-a-frente-da-prefeitura-de-maceio-segundo-pesquisa/",
-     "hora": "01/12 07h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T07:00-03:00"
-  },
-  {
-   "assunto": "A crise de relevância das universidades federais",
-   "secao": "educacao",
-   "n_fontes": 1,
-   "fontes": [
-    "folha"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Cotidiano",
-     "titulo": "A crise de relevância das universidades federais",
-     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/educacao/2026/12/a-crise-de-relevancia-das-universidades-federais.shtml",
-     "hora": "01/12 07h00"
-    },
-    {
-     "veiculo": "Folha Educação",
-     "titulo": "A crise de relevância das universidades federais",
-     "url": "https://redir.folha.com.br/redir/online/educacao/rss091/*https://www1.folha.uol.com.br/educacao/2026/12/a-crise-de-relevancia-das-universidades-federais.shtml",
-     "hora": "01/12 07h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T07:00-03:00"
-  },
-  {
-   "assunto": "Acidentes com carretas 'travam' descida da serra na Anchieta, SP",
+   "assunto": "Buscas por menino arrastado por enxurrada chegam ao 4º dia com varredura em rio e galerias em SP",
    "secao": null,
    "n_fontes": 1,
    "fontes": [
@@ -799,37 +170,37 @@
    "manchetes": [
     {
      "veiculo": "g1",
-     "titulo": "Acidentes com carretas 'travam' descida da serra na Anchieta, SP",
-     "url": "https://g1.globo.com/sp/santos-regiao/noticia/2026/12/01/acidentes-com-carretas-travam-descida-da-serra-na-anchieta-sp.ghtml",
-     "hora": "01/12 07h12"
+     "titulo": "Buscas por menino arrastado por enxurrada chegam ao 4º dia com varredura em rio e galerias em SP",
+     "url": "https://g1.globo.com/sp/sao-jose-do-rio-preto-aracatuba/noticia/2026/12/01/buscas-por-menino-4o-dia.ghtml",
+     "hora": "01/12 08h46"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T07:12-03:00"
+   "ultima_iso": "2026-12-01T08:46-03:00"
   },
   {
-   "assunto": "Administradora judicial pede falência da Fictor após operação do MP",
-   "secao": "brasil",
+   "assunto": "Deputada que incentivou demissão de petistas posta sobre assédio eleitoral",
+   "secao": "politica",
    "n_fontes": 1,
    "fontes": [
-    "p360"
+    "met"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Poder360",
-     "titulo": "Administradora judicial pede falência da Fictor após operação do MP",
-     "url": "https://www.poder360.com.br/poder-economia/administradora-judicial-pede-falencia-da-fictor-apos-operacao-do-mp/",
-     "hora": "01/12 08h30"
+     "veiculo": "Metrópoles",
+     "titulo": "Deputada que incentivou demissão de petistas posta sobre assédio eleitoral",
+     "url": "https://www.metropoles.com/colunas/grande-angular/deputada-que-incentivou-demissao-de-petistas-posta-sobre-assedio-eleitoral",
+     "hora": "01/12 08h39"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T08:30-03:00"
+   "ultima_iso": "2026-12-01T08:39-03:00"
   },
   {
-   "assunto": "Agenda do dia: Índice da indústria e vagas em aberto nos EUA são destaques",
-   "secao": "mundo",
+   "assunto": "Entidades pressionam STF às vésperas de julgamento da dosimetria e cobram punição a golpistas",
+   "secao": "politica",
    "n_fontes": 1,
    "fontes": [
     "valor"
@@ -839,101 +210,436 @@
    "manchetes": [
     {
      "veiculo": "Valor Econômico",
-     "titulo": "Agenda do dia: Índice da indústria e vagas em aberto nos EUA são destaques",
-     "url": "https://valor.globo.com/financas/noticia/2026/12/01/agenda-do-dia-indice-da-industria-e-vagas-em-aberto-nos-eua-sao-destaques.ghtml",
-     "hora": "01/12 07h50"
+     "titulo": "Entidades pressionam STF às vésperas de julgamento da dosimetria e cobram punição a golpistas",
+     "url": "https://valor.globo.com/politica/noticia/2026/12/01/entidades-pressionam-stf-s-vsperas-de-julgamento-da-dosimetria-e-cobram-punio-a-golpistas.ghtml",
+     "hora": "01/12 08h41"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T07:50-03:00"
-  }
- ],
- "em_pautas": {
-  "lula-messias-stf-jantar": {
-   "secao": "politica",
+   "ultima_iso": "2026-12-01T08:41-03:00"
+  },
+  {
+   "assunto": "Feminicida que matou esposa a facadas é preso após pedir ajuda via Pix",
+   "secao": "brasil",
    "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
    "manchetes": [
     {
-     "veiculo": "O Antagonista",
-     "titulo": "Sem consenso, Lula pode deixar indicação ao STF para 2027",
-     "url": "https://oantagonista.com.br/brasil/sem-consenso-lula-pode-deixar-indicacao-ao-stf-para-2027/",
-     "hora": "01/12 07h00"
-    },
-    {
-     "veiculo": "Gazeta do Povo República",
-     "titulo": "Messias condecora 14 senadores em meio a discussões sobre nova indicação ao STF",
-     "url": "https://www.gazetadopovo.com.br/republica/messias-condecora-14-senadores-em-meio-a-discussoes-sobre-nova-indicacao-ao-stf/",
-     "hora": "01/12 07h16"
+     "veiculo": "Metrópoles",
+     "titulo": "Feminicida que matou esposa a facadas é preso após pedir ajuda via Pix",
+     "url": "https://www.metropoles.com/distrito-federal/na-mira/feminicida-que-matou-esposa-a-facadas-e-preso-apos-pedir-ajuda-via-pix",
+     "hora": "01/12 08h45"
     }
-   ]
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T08:45-03:00"
   },
-  "kim-jong-un-visita-china-xi": {
+  {
+   "assunto": "Festival de teatro em SP terá 68 sessões gratuitas com Taís Araujo, Drica Moraes, Eduardo Moscovis",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Festival de teatro em SP terá 68 sessões gratuitas com Taís Araujo, Drica Moraes, Eduardo Moscovis",
+     "url": "https://g1.globo.com/guia/guia-sp/noticia/2026/12/01/festival-de-teatro-em-sp-tera-68-sessoes-gratuitas-com-tais-araujo-drica-moraes-eduardo-moscovis.ghtml",
+     "hora": "01/12 08h48"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T08:48-03:00"
+  },
+  {
+   "assunto": "Fifa abre venda de ingressos para Copa do Mundo Feminina no Brasil",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Fifa abre venda de ingressos para Copa do Mundo Feminina no Brasil",
+     "url": "https://www.poder360.com.br/poder-sportsmkt/fifa-abre-venda-de-ingressos-para-copa-do-mundo-feminina-no-brasil/",
+     "hora": "01/12 08h40"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T08:40-03:00"
+  },
+  {
+   "assunto": "Filha de Kim esquia em meio ao luxo e expõe as desigualdades na Coreia do Norte",
    "secao": "mundo",
-   "n_fontes": 5,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Filha de Kim esquia em meio ao luxo e expõe as desigualdades na Coreia do Norte",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/01/filha-de-kim-esquia-em-meio-ao-luxo-e-expoe-as-desigualdades-na-coreia-do-norte.ghtml",
+     "hora": "01/12 08h49"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T08:49-03:00"
+  },
+  {
+   "assunto": "Fim da escala 6×1: empresas terão de informar jornada semanal e folgas",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "im"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
    "manchetes": [
     {
      "veiculo": "InfoMoney",
-     "titulo": "Kim Jong Un chega a Pequim para primeira visita de Estado à China",
-     "url": "https://www.infomoney.com.br/mundo/kim-jong-un-chega-a-pequim-para-primeira-visita-de-estado-a-china/",
-     "hora": "01/12 08h35"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Kim Jong-un faz 1ª visita de Estado de um líder norte-coreano à China em 44 anos",
-     "url": "https://valor.globo.com/mundo/noticia/2026/12/01/kim-jong-un-faz-1-visita-de-estado-de-um-lder-norte-coreano-china-em-44-anos.ghtml",
-     "hora": "01/12 08h34"
-    },
-    {
-     "veiculo": "Folha Mundo",
-     "titulo": "Kim Jong-un chega à China na 1ª visita de Estado em 44 anos e busca apoio de Xi",
-     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/kim-jong-un-chega-a-china-na-1a-visita-de-estado-em-44-anos-e-busca-apoio-de-xi.shtml",
-     "hora": "01/12 08h33"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Saiba como funciona o trem blindado que levou Kim Jong-un à China",
-     "url": "https://www.cnnbrasil.com.br/internacional/saiba-como-funciona-o-trem-blindado-que-levou-kim-jong-un-a-china/",
-     "hora": "01/12 07h36"
+     "titulo": "Fim da escala 6×1: empresas terão de informar jornada semanal e folgas",
+     "url": "https://www.infomoney.com.br/brasil/fim-da-escala-6x1-empresas-terao-de-informar-jornada-semanal-e-folgas/",
+     "hora": "01/12 08h41"
     }
-   ]
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T08:41-03:00"
   },
-  "caso-master": {
-   "secao": "politica",
+  {
+   "assunto": "Gerdau, Equatorial, Cemig, Fleury, Renova e mais ações para acompanhar hoje",
+   "secao": "economia",
    "n_fontes": 1,
+   "fontes": [
+    "im"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Jovem Pan",
-     "titulo": "Caso Master terá depoimentos de Martha Graeff e galerista nos EUA",
-     "url": "https://jovempan.com.br/colunistas/eliseu-caetano/caso-master-tera-depoimentos-de-martha-graeff-e-galerista-nos-eua/",
-     "hora": "01/12 07h43"
+     "veiculo": "InfoMoney",
+     "titulo": "Gerdau, Equatorial, Cemig, Fleury, Renova e mais ações para acompanhar hoje",
+     "url": "https://www.infomoney.com.br/mercados/gerdau-equatorial-cemig-fleury-renova-e-mais-acoes-para-acompanhar-hoje/",
+     "hora": "01/12 08h42"
     }
-   ]
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T08:42-03:00"
   },
-  "brasileirao-37-rodada-z4": {
+  {
+   "assunto": "Homem morre e outro fica ferido em tiroteio na avenida Washington Soares, em Fortaleza",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Homem morre e outro fica ferido em tiroteio na avenida Washington Soares, em Fortaleza",
+     "url": "https://g1.globo.com/ce/ceara/noticia/2026/12/01/homem-morre-e-outro-fica-ferido-em-tiroteio-na-avenida-washington-soares-em-fortaleza.ghtml",
+     "hora": "01/12 08h46"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T08:46-03:00"
+  },
+  {
+   "assunto": "MG tem mais de 500 cidades em alerta para tempestades e granizo nesta terça",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "MG tem mais de 500 cidades em alerta para tempestades e granizo nesta terça",
+     "url": "https://www.metropoles.com/minas-gerais/mg-tem-mais-de-500-cidades-em-alerta-para-tempestades-e-granizo-nesta-terca",
+     "hora": "01/12 08h39"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T08:39-03:00"
+  },
+  {
+   "assunto": "MRV aprova rolagem de derivativos com ações próprias até maio de 2028",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "im"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "MRV aprova rolagem de derivativos com ações próprias até maio de 2028",
+     "url": "https://www.infomoney.com.br/mercados/mrv-aprova-rolagem-de-derivativos-com-acoes-proprias-ate-maio-de-2028/",
+     "hora": "01/12 08h41"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T08:41-03:00"
+  },
+  {
+   "assunto": "Marcelo Sangalo campeão de jiu-jitsu: entenda polêmica com vitória do filho de Ivete em primeiro campeonato",
    "secao": "esportes",
    "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Marcelo Sangalo campeão de jiu-jitsu: entenda polêmica com vitória do filho de Ivete em primeiro campeonato",
+     "url": "https://g1.globo.com/ba/bahia/noticia/2026/12/01/marcelo-sangalo-campeao-de-jiu-jitsu-entenda-polemica-com-vitoria-do-filho-de-ivete-em-primeiro-campeonato.ghtml",
+     "hora": "01/12 08h41"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T08:41-03:00"
+  },
+  {
+   "assunto": "Nova proposta de ajuste fiscal deve ser discutida hoje em reunião de líderes",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "im"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Nova proposta de ajuste fiscal deve ser discutida hoje em reunião de líderes",
+     "url": "https://www.infomoney.com.br/brasil/nova-proposta-de-ajuste-fiscal-deve-ser-discutida-hoje-em-reuniao-de-lideres/",
+     "hora": "01/12 08h43"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T08:43-03:00"
+  },
+  {
+   "assunto": "Náutico renova contrato com Arnaldo, que vai para a quarta temporada no clube",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
    "manchetes": [
     {
      "veiculo": "ge",
-     "titulo": "No embalo de luta por Libertadores, Vasco busca um dos melhores turnos de sua história do Brasileirão",
-     "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/01/no-embalo-de-luta-por-libertadores-vasco-busca-um-dos-melhores-turnos-de-sua-historia-do-brasileirao.ghtml",
-     "hora": "01/12 08h00"
+     "titulo": "Náutico renova contrato com Arnaldo, que vai para a quarta temporada no clube",
+     "url": "https://ge.globo.com/pe/futebol/times/nautico/noticia/2026/12/01/nautico-renova-contrato-com-arnaldo-que-vai-para-a-quarta-temporada-no-clube.ghtml",
+     "hora": "01/12 08h42"
     }
-   ]
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T08:42-03:00"
   },
-  "moraes-enem-paulo-sergio-nogueira": {
-   "secao": "politica",
+  {
+   "assunto": "O que é a remigração, polêmica proposta de partido de direita radical na Espanha que avança na Europa",
+   "secao": "mundo",
    "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Revista Oeste",
-     "titulo": "Moraes autoriza ex-ministro da Defesa a fazer o Enem",
-     "url": "https://revistaoeste.com/politica/moraes-autoriza-ex-ministro-da-defesa-paulo-sergio-nogueira-a-fazer-o-enem/",
-     "hora": "01/12 08h05"
+     "veiculo": "g1",
+     "titulo": "O que é a remigração, polêmica proposta de partido de direita radical na Espanha que avança na Europa",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/01/o-que-e-a-remigracao-polemica-proposta-de-partido-de-direita-radical-na-espanha-que-avanca-na-europa.ghtml",
+     "hora": "01/12 08h43"
     }
-   ]
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T08:43-03:00"
+  },
+  {
+   "assunto": "Ocupação Kasa Invisível tem nova ação de despejo em BH; PM cerca imóvel",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Ocupação Kasa Invisível tem nova ação de despejo em BH; PM cerca imóvel",
+     "url": "https://www.metropoles.com/minas-gerais/ocupacao-kasa-invisivel-tem-nova-acao-de-despejo-em-bh-pm-cerca-imovel",
+     "hora": "01/12 08h49"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T08:49-03:00"
+  },
+  {
+   "assunto": "Operação Mirage mira fraude tributária de R$ 282 milhões",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "jp"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Operação Mirage mira fraude tributária de R$ 282 milhões",
+     "url": "https://jovempan.com.br/colunistas/david-de-tarso/operacao-mirage-mira-fraude-tributaria-de-r-282-milhoes/",
+     "hora": "01/12 08h53"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T08:53-03:00"
+  },
+  {
+   "assunto": "Os generais aposentados de Israel que protegem palestinos de ataques na Cisjordânia",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "bbc"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "BBC News Brasil",
+     "titulo": "Os generais aposentados de Israel que protegem palestinos de ataques na Cisjordânia",
+     "url": "https://www.bbc.com/portuguese/articles/c6074m7m71ego?at_medium=RSS&at_campaign=rss",
+     "hora": "01/12 08h50"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T08:50-03:00"
+  },
+  {
+   "assunto": "PF investiga divulgação de fotos íntimas de candidata dias antes da eleição",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "PF investiga divulgação de fotos íntimas de candidata dias antes da eleição",
+     "url": "https://www.metropoles.com/colunas/mirelle-pinheiro/pf-investiga-divulgacao-de-fotos-intimas-de-candidata-dias-antes-da-eleicao",
+     "hora": "01/12 08h48"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T08:48-03:00"
+  },
+  {
+   "assunto": "Padilha seguirá à frente do Ministério da Saúde no Lula 4",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "jp"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Padilha seguirá à frente do Ministério da Saúde no Lula 4",
+     "url": "https://jovempan.com.br/politica/padilha-seguira-a-frente-do-ministerio-da-saude-no-lula-4/",
+     "hora": "01/12 08h49"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T08:49-03:00"
+  },
+  {
+   "assunto": "Polícia Federal faz operação contra hackers que atacaram bancos",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Polícia Federal faz operação contra hackers que atacaram bancos",
+     "url": "https://oglobo.globo.com/brasil/noticia/2026/12/01/policia-federal-faz-operacao-contra-hackers-que-atacaram-bancos.ghtml",
+     "hora": "01/12 08h40"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T08:40-03:00"
+  },
+  {
+   "assunto": "Prada muda nome para 1913 Group em meio à ampliação de portfólio de marcas",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Prada muda nome para 1913 Group em meio à ampliação de portfólio de marcas",
+     "url": "https://valor.globo.com/empresas/noticia/2026/12/01/prada-muda-nome-para-1913-group-em-meio-a-ampliacao-de-portfolio-de-marcas.ghtml",
+     "hora": "01/12 08h45"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T08:45-03:00"
+  },
+  {
+   "assunto": "Presa em galeria com Flordelis, Mãe Loira do Funk canta em coral evangélico em penitenciária",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "veja"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Presa em galeria com Flordelis, Mãe Loira do Funk canta em coral evangélico em penitenciária",
+     "url": "https://veja.abril.com.br/brasil/presa-em-galeria-com-flordelis-mae-loira-do-funk-canta-em-coral-evangelico-em-penitenciaria/",
+     "hora": "01/12 08h45"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T08:45-03:00"
   }
- },
+ ],
+ "em_pautas": {},
  "novos_relatos": {
   "caso-master": {
    "n": 2,
@@ -946,7 +652,7 @@
    "ultima": "01/12 07h43",
    "ultima_iso": "2026-12-01T07:43-03:00",
    "pauta_atualizada_em": "2026-11-30T21:48-03:00",
-   "horas_sem_atualizar": 11.0,
+   "horas_sem_atualizar": 11.1,
    "principal": true,
    "manchetes": [
     {
@@ -964,18 +670,19 @@
    ]
   },
   "lula-messias-stf-jantar": {
-   "n": 3,
-   "n_fontes": 3,
+   "n": 5,
+   "n_fontes": 4,
    "fontes": [
     "antag",
     "gp",
+    "oglobo",
     "valor"
    ],
    "n_fontes_90min": 2,
    "ultima": "01/12 07h16",
    "ultima_iso": "2026-12-01T07:16-03:00",
    "pauta_atualizada_em": "2026-11-30T18:49-03:00",
-   "horas_sem_atualizar": 13.9,
+   "horas_sem_atualizar": 14.1,
    "principal": false,
    "manchetes": [
     {
@@ -991,10 +698,22 @@
      "hora": "01/12 07h00"
     },
     {
+     "veiculo": "O Globo",
+     "titulo": "O maior defensor da indicação de Salomão para o STF no governo Lula",
+     "url": "https://oglobo.globo.com/blogs/malu-gaspar/post/2026/12/o-maior-defensor-da-indicacao-de-salomao-para-o-stf-no-governo-lula.ghtml",
+     "hora": "01/12 05h00"
+    },
+    {
      "veiculo": "Valor Econômico",
      "titulo": "Lula evita falar sobre pressão para indicar jurista negra para Supremo",
      "url": "https://valor.globo.com/politica/noticia/2026/12/01/lula-evita-falar-sobre-pressao-para-indicar-jurista-negra-para-supremo.ghtml",
      "hora": "01/12 05h00"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Ala do PL prepara gesto para Lula sobre indicação a vaga no STF",
+     "url": "https://oglobo.globo.com/blogs/bela-megale/post/2026/12/ala-do-pl-prepara-gesto-para-lula-sobre-indicacao-a-vaga-no-stf.ghtml",
+     "hora": "01/12 04h00"
     }
    ]
   },
@@ -1008,7 +727,7 @@
    "ultima": "01/12 08h00",
    "ultima_iso": "2026-12-01T08:00-03:00",
    "pauta_atualizada_em": "2026-11-30T06:56-03:00",
-   "horas_sem_atualizar": 25.8,
+   "horas_sem_atualizar": 26.0,
    "principal": false,
    "manchetes": [
     {
@@ -1029,7 +748,7 @@
    "ultima": "01/12 05h00",
    "ultima_iso": "2026-12-01T05:00-03:00",
    "pauta_atualizada_em": "2026-11-30T10:48-03:00",
-   "horas_sem_atualizar": 22.0,
+   "horas_sem_atualizar": 22.1,
    "principal": false,
    "manchetes": [
     {
@@ -1056,7 +775,7 @@
    "ultima": "01/12 05h00",
    "ultima_iso": "2026-12-01T05:00-03:00",
    "pauta_atualizada_em": "2026-11-30T14:48-03:00",
-   "horas_sem_atualizar": 18.0,
+   "horas_sem_atualizar": 18.1,
    "principal": true,
    "manchetes": [
     {
@@ -1077,7 +796,7 @@
    "ultima": "01/12 05h00",
    "ultima_iso": "2026-12-01T05:00-03:00",
    "pauta_atualizada_em": "2026-11-30T21:48-03:00",
-   "horas_sem_atualizar": 11.0,
+   "horas_sem_atualizar": 11.1,
    "principal": true,
    "manchetes": [
     {
@@ -1110,7 +829,7 @@
    "ultima": "01/12 04h33",
    "ultima_iso": "2026-12-01T04:33-03:00",
    "pauta_atualizada_em": "2026-11-30T03:23-03:00",
-   "horas_sem_atualizar": 29.4,
+   "horas_sem_atualizar": 29.6,
    "principal": false,
    "manchetes": [
     {
@@ -1131,7 +850,7 @@
    "ultima": "01/12 08h05",
    "ultima_iso": "2026-12-01T08:05-03:00",
    "pauta_atualizada_em": "2026-11-30T18:15-03:00",
-   "horas_sem_atualizar": 14.5,
+   "horas_sem_atualizar": 14.7,
    "principal": false,
    "manchetes": [
     {
@@ -1139,55 +858,6 @@
      "titulo": "Moraes autoriza ex-ministro da Defesa a fazer o Enem",
      "url": "https://revistaoeste.com/politica/moraes-autoriza-ex-ministro-da-defesa-paulo-sergio-nogueira-a-fazer-o-enem/",
      "hora": "01/12 08h05"
-    }
-   ]
-  },
-  "kim-jong-un-visita-china-xi": {
-   "n": 5,
-   "n_fontes": 5,
-   "fontes": [
-    "antag",
-    "cnn",
-    "folha",
-    "im",
-    "valor"
-   ],
-   "n_fontes_90min": 5,
-   "ultima": "01/12 08h35",
-   "ultima_iso": "2026-12-01T08:35-03:00",
-   "pauta_atualizada_em": "2026-12-01T06:52-03:00",
-   "horas_sem_atualizar": 1.9,
-   "principal": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Kim Jong Un chega a Pequim para primeira visita de Estado à China",
-     "url": "https://www.infomoney.com.br/mundo/kim-jong-un-chega-a-pequim-para-primeira-visita-de-estado-a-china/",
-     "hora": "01/12 08h35"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Kim Jong-un faz 1ª visita de Estado de um líder norte-coreano à China em 44 anos",
-     "url": "https://valor.globo.com/mundo/noticia/2026/12/01/kim-jong-un-faz-1-visita-de-estado-de-um-lder-norte-coreano-china-em-44-anos.ghtml",
-     "hora": "01/12 08h34"
-    },
-    {
-     "veiculo": "Folha Mundo",
-     "titulo": "Kim Jong-un chega à China na 1ª visita de Estado em 44 anos e busca apoio de Xi",
-     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/kim-jong-un-chega-a-china-na-1a-visita-de-estado-em-44-anos-e-busca-apoio-de-xi.shtml",
-     "hora": "01/12 08h33"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Saiba como funciona o trem blindado que levou Kim Jong-un à China",
-     "url": "https://www.cnnbrasil.com.br/internacional/saiba-como-funciona-o-trem-blindado-que-levou-kim-jong-un-a-china/",
-     "hora": "01/12 07h36"
-    },
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Kim Jong-un inicia sua visita à China",
-     "url": "https://oantagonista.com.br/mundo/kim-jong-un-inicia-sua-visita-a-china/",
-     "hora": "01/12 07h29"
     }
    ]
   }
@@ -1504,92 +1174,27 @@
    ],
    "n_fontes": 5,
    "em": "2026-12-01T06:50-03:00"
+  },
+  {
+   "tipo": "pauta",
+   "pid": "kim-jong-un-visita-china-xi",
+   "id": null,
+   "chave": null,
+   "n_fontes": 5,
+   "em": "2026-12-01T08:45-03:00"
+  },
+  {
+   "tipo": "pauta",
+   "pid": "caso-master",
+   "id": null,
+   "chave": null,
+   "n_fontes": 2,
+   "em": "2026-12-01T08:45-03:00"
   }
  ],
  "breves_no_feed": 12,
  "breves_faltam": 0,
  "breves_sugeridas": [
-  {
-   "assunto": "Investigação da ONU conclui que Israel cometeu crimes de guerra no Líbano",
-   "secao": "mundo",
-   "n_fontes": 4,
-   "manchetes": [
-    {
-     "veiculo": "Veja",
-     "titulo": "Investigação da ONU conclui que Israel cometeu crimes de guerra no Líbano",
-     "url": "https://veja.abril.com.br/mundo/investigacao-da-onu-conclui-que-israel-cometeu-crimes-de-guerra-no-libano/",
-     "hora": "01/12 08h43"
-    },
-    {
-     "veiculo": "Estadão Internacional",
-     "titulo": "ONU vê indícios de que Israel cometeu crimes de guerra e contra a humanidade no Líbano",
-     "url": "https://www.estadao.com.br/internacional/onu-ve-indicios-de-que-israel-cometeu-crimes-de-guerra-e-contra-a-humanidade-no-libano-npr/",
-     "hora": "01/12 07h56"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "ONU diz ter 'evidências razoáveis' para acreditar que Israel cometeu crimes de guerra no Líbano; Tel Aviv rejeita acusações",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/01/onu-israel-crimes-de-guerra-libano-hezbollah-tel-aviv-rejeita-acusacoes.ghtml",
-     "hora": "01/12 07h09"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "ONU conclui que Israel cometeu crimes de guerra no Líbano",
-     "url": "https://www.cnnbrasil.com.br/internacional/onu-diz-que-israel-cometeu-crimes-de-guerra-no-libano/",
-     "hora": "01/12 07h08"
-    }
-   ]
-  },
-  {
-   "assunto": "PF deflagra operação contra ataques cibernéticos coordenados a instituições financeiras",
-   "secao": "brasil",
-   "n_fontes": 3,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "PF deflagra operação contra ataques cibernéticos coordenados a instituições financeiras",
-     "url": "https://valor.globo.com/financas/noticia/2026/12/01/pf-deflagra-operao-contra-ataques-cibernticos-coordenados-a-instituies-financeiras.ghtml",
-     "hora": "01/12 08h35"
-    },
-    {
-     "veiculo": "Veja",
-     "titulo": "PF cumpre mandados contra investigados por ataques cibernéticos a instituições financeiras",
-     "url": "https://veja.abril.com.br/brasil/pf-cumpre-mandados-contra-investigados-por-ataques-ciberneticos-a-instituicoes-financeiras/",
-     "hora": "01/12 08h04"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "PF deflagra operação contra ataques cibernéticos a instituições financeiras",
-     "url": "https://g1.globo.com/politica/noticia/2026/12/01/pf-deflagra-operacao-contra-ataques-ciberneticos-a-instituicoes-financeiras.ghtml",
-     "hora": "01/12 07h21"
-    }
-   ]
-  },
-  {
-   "assunto": "Trump conversa pela 1ª vez com Eisenkot, encarregado de formar governo em Israel",
-   "secao": "mundo",
-   "n_fontes": 3,
-   "manchetes": [
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Trump conversa pela 1ª vez com Eisenkot, encarregado de formar governo em Israel",
-     "url": "https://jovempan.com.br/mundo/trump-conversa-pela-1a-vez-com-eisenkot-encarregado-de-formar-governo-em-israel/",
-     "hora": "01/12 08h45"
-    },
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Trump conversa pela 1ª vez com Eisenkot, encarregado de formar governo em Israel",
-     "url": "https://www.infomoney.com.br/mundo/trump-conversa-pela-1a-vez-com-eisenkot-encarregado-de-formar-governo-em-israel/",
-     "hora": "01/12 08h36"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Opositor israelense Eisenkot conversa com Trump após fim das negociações com Netanyahu",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/01/eisenkot-conversa-telefone-com-trump.ghtml",
-     "hora": "01/12 07h51"
-    }
-   ]
-  },
   {
    "assunto": "Defesa é a pasta mais afetada por contenção de R$ 12,5 bilhões no Orçamento",
    "secao": "economia",
@@ -1610,83 +1215,45 @@
    ]
   },
   {
-   "assunto": "Ford encerrará produção de automóveis na Alemanha devido aos altos custos e à concorrência chinesa",
+   "assunto": "ONU diz que Israel pode ter cometido crimes contra a Humanidade no Líbano e pede ação internacional",
    "secao": "mundo",
    "n_fontes": 2,
    "manchetes": [
     {
-     "veiculo": "Valor Econômico",
-     "titulo": "Ford encerrará produção de automóveis na Alemanha devido aos altos custos e à concorrência chinesa",
-     "url": "https://valor.globo.com/empresas/noticia/2026/12/01/ford-encerrar-produo-de-automveis-na-alemanha-devido-aos-altos-custos-e-concorrncia-chinesa.ghtml",
-     "hora": "01/12 08h23"
+     "veiculo": "O Globo",
+     "titulo": "ONU diz que Israel pode ter cometido crimes contra a Humanidade no Líbano e pede ação internacional",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/01/onu-diz-que-israel-pode-ter-cometido-crimes-contra-a-humanidade-no-libano-e-pede-acao-internacional.ghtml",
+     "hora": "01/12 08h45"
     },
     {
-     "veiculo": "g1",
-     "titulo": "Ford vai encerrar produção de carros na Alemanha após quase 100 anos",
-     "url": "https://g1.globo.com/carros/noticia/2026/12/01/ford-alemanha-encerrar-producao.ghtml",
-     "hora": "01/12 08h20"
-    }
-   ]
-  },
-  {
-   "assunto": "IDH: Brasil fica na 83ª posição do ranking mundial de desenvolvimento",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "IDH: Brasil fica na 83ª posição do ranking mundial de desenvolvimento",
-     "url": "https://www.cnnbrasil.com.br/internacional/brasil-fica-na-83a-posicao-no-ranking-mundial-de-desenvolvimento/",
-     "hora": "01/12 08h19"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Brasil sobe uma posição no ranking global de desenvolvimento humano, aponta relatório da ONU",
-     "url": "https://g1.globo.com/economia/noticia/2026/12/01/brasil-no-ranking-global-de-desenvolvimento-humano.ghtml",
-     "hora": "01/12 07h48"
-    }
-   ]
-  },
-  {
-   "assunto": "O que é a remigração, polêmica proposta de partido de direita radical na Espanha que avança na Europa",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "g1 Mundo",
-     "titulo": "O que é a remigração, polêmica proposta de partido de direita radical na Espanha que avança na Europa",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/01/o-que-e-a-remigracao-polemica-proposta-de-partido-de-direita-radical-na-espanha-que-avanca-na-europa.ghtml",
+     "veiculo": "Veja",
+     "titulo": "Relatório da ONU denuncia crimes de guerra de Israel contra civis no Líbano",
+     "url": "https://veja.abril.com.br/mundo/investigacao-da-onu-conclui-que-israel-cometeu-crimes-de-guerra-no-libano/",
      "hora": "01/12 08h43"
-    },
-    {
-     "veiculo": "BBC News Brasil",
-     "titulo": "O que é a remigração, polêmica proposta de partido de direita radical na Espanha que avança na Europa",
-     "url": "https://www.bbc.com/portuguese/articles/cr78218w1d95o?at_medium=RSS&at_campaign=rss",
-     "hora": "01/12 07h27"
     }
    ]
   },
   {
-   "assunto": "Sabesp anuncia aumento de 6,2% na tarifa de água",
-   "secao": "economia",
+   "assunto": "Troca por Sergey e carta a Lula: o que se sabe sobre jogadora brasileira presa na Rússia",
+   "secao": "mundo",
    "n_fontes": 2,
    "manchetes": [
     {
-     "veiculo": "CNN Brasil",
-     "titulo": "Sabesp anuncia aumento de 6,2% na tarifa de água",
-     "url": "https://www.cnnbrasil.com.br/infra/sabesp-anuncia-aumento-de-62-na-tarifa-de-agua/",
-     "hora": "01/12 07h45"
+     "veiculo": "Jovem Pan",
+     "titulo": "Troca por Sergey e carta a Lula: o que se sabe sobre jogadora brasileira presa na Rússia",
+     "url": "https://jovempan.com.br/mundo/troca-por-sergey-e-carta-a-lula-o-que-se-sabe-sobre-jogadora-brasileira-presa-na-russia/",
+     "hora": "01/12 08h56"
     },
     {
-     "veiculo": "g1",
-     "titulo": "Gestão Tarcísio autoriza aumento de 6,2% nas contas de água da Sabesp em SP; alta começa a valer em 1° de janeiro de 2027",
-     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/01/gestao-tarcisio-autoriza-aumento-de-62percent-nas-contas-de-agua-da-sabesp-em-sp-alta-comeca-a-valer-em-1-de-janeiro-de-2027.ghtml",
-     "hora": "01/12 07h12"
+     "veiculo": "InfoMoney",
+     "titulo": "Rússia quer trocar jogadora brasileira presa por suposto espião de Putin; entenda",
+     "url": "https://www.infomoney.com.br/brasil/russia-quer-trocar-jogadora-brasileira-presa-por-suposto-espiao-de-putin-entenda/",
+     "hora": "01/12 08h56"
     }
    ]
   }
  ],
- "ultima_rodada": "2026-12-01T06:57-03:00",
+ "ultima_rodada": "2026-12-01T08:49-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 6 h",
   "CNN Brasil": "ok: 60 itens, 48 nas últimas 6 h",
@@ -1695,25 +1262,25 @@
   "g1": "ok: 100 itens, 100 nas últimas 6 h",
   "g1 Política": "ok: 100 itens, 2 nas últimas 6 h",
   "g1 Economia": "ok: 100 itens, 3 nas últimas 6 h",
-  "g1 Mundo": "ok: 100 itens, 12 nas últimas 6 h",
+  "g1 Mundo": "ok: 100 itens, 13 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 1 nas últimas 6 h",
-  "ge": "ok: 100 itens, 43 nas últimas 6 h",
+  "ge": "ok: 100 itens, 44 nas últimas 6 h",
   "Folha Poder": "ok: 100 itens, 5 nas últimas 6 h",
   "Folha Mercado": "ok: 100 itens, 19 nas últimas 6 h",
   "Folha Cotidiano": "ok: 100 itens, 10 nas últimas 6 h",
-  "Folha Mundo": "ok: 100 itens, 4 nas últimas 6 h",
+  "Folha Mundo": "ok: 100 itens, 5 nas últimas 6 h",
   "Folha Educação": "ok: 100 itens, 1 nas últimas 6 h",
   "Folha Esporte": "ok: 100 itens, 0 nas últimas 6 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 6 h",
-  "BBC News Brasil": "ok: 31 itens, 4 nas últimas 6 h",
-  "Agência Senado": "ok: 15 itens, 2 nas últimas 6 h",
+  "BBC News Brasil": "ok: 31 itens, 5 nas últimas 6 h",
+  "Agência Senado": "ok: 15 itens, 4 nas últimas 6 h",
   "Agência Câmara": "ok: 20 itens, 2 nas últimas 6 h",
   "Estadão Política": "ok: 20 itens, 3 nas últimas 6 h",
   "Estadão Economia": "ok: 20 itens, 2 nas últimas 6 h",
   "Estadão Brasil": "ok: 20 itens, 2 nas últimas 6 h",
   "Estadão Internacional": "ok: 20 itens, 8 nas últimas 6 h",
-  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
-  "Valor Econômico": "ok: 100 itens, 82 nas últimas 6 h",
+  "O Globo": "ok: 100 itens, 100 nas últimas 6 h",
+  "Valor Econômico": "ok: 100 itens, 81 nas últimas 6 h",
   "Exame": "ok: 25 itens, 25 nas últimas 6 h",
   "Veja": "ok: 20 itens, 20 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 0 nas últimas 6 h",
@@ -1721,9 +1288,9 @@
   "Gazeta do Povo República": "ok: 42 itens, 1 nas últimas 6 h",
   "Gazeta do Povo Economia": "ok: 26 itens, 1 nas últimas 6 h",
   "Revista Oeste": "ok: 10 itens, 9 nas últimas 6 h",
-  "Jovem Pan": "ok: 10 itens, 6 nas últimas 6 h",
+  "Jovem Pan": "ok: 10 itens, 9 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
-  "CartaCapital": "ok: 20 itens, 5 nas últimas 6 h",
+  "CartaCapital": "ok: 20 itens, 7 nas últimas 6 h",
   "Brasil de Fato": "ok: 99 itens, 2 nas últimas 6 h",
   "ICL Notícias": "ok: 10 itens, 10 nas últimas 6 h"
  }
