@@ -1,20 +1,75 @@
 {
- "gerado": "2026-11-30T22:18-03:00",
+ "gerado": "2026-11-30T22:28-03:00",
  "desde": "2026-11-30T21:41-03:00",
  "feed_atualizado_em": "2026-11-30T21:51:00-03:00",
  "resumo": {
-  "manchetes": 38,
+  "manchetes": 53,
   "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 34,
+  "assuntos_novos": 48,
   "pautas_com_novidade": 1,
-  "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 10,
-  "acionar_itens": 0,
-  "ja_avaliados": 1
+  "pautas_com_novidade_3_fontes": 1,
+  "pautas_com_relatos": 11,
+  "acionar_itens": 2,
+  "ja_avaliados": 2
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (34 assuntos fora do feed, 10 pautas com relatos, 1 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "pauta lula-camilo-santana-casa-civil: 3 veículos em 90 min depois da última atualização; pauta principal dolar-volta-acima-5 sem atualização há 3.7 h e 2 veículos com relatos novos",
+ "acionar_itens": [
+  {
+   "tipo": "pauta",
+   "pid": "lula-camilo-santana-casa-civil",
+   "titulo": "Lula anuncia que Geraldo Alckmin vai comandar o futuro Ministério da Segurança Pública",
+   "n_fontes": 3,
+   "motivo": "pauta lula-camilo-santana-casa-civil: 3 veículos em 90 min depois da última atualização",
+   "acao": "atualiza: lula-camilo-santana-casa-civil",
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Lula anuncia que Geraldo Alckmin vai comandar o futuro Ministério da Segurança Pública",
+     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/11/30/lula-anuncia-que-geraldo-alckmin-vai-comandar-o-futuro-ministerio-da-seguranca-publica.ghtml",
+     "hora": "30/11 22h10",
+     "lide": "Geraldo Alckmin, Ministro da Segurança Pública, terá o desafio de coordenar o combate ao crime organizado após a recriação da pasta por medida provisória."
+    },
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Lula anuncia Geraldo Alckmin como ministro da Segurança Pública",
+     "url": "https://iclnoticias.com.br/alckmin-ministro-seguranca-publica-lula/",
+     "hora": "30/11 21h55",
+     "lide": "Convite a Alckmin foi feito pelo presidente Lula (PT) durante reunião na tarde desta segunda-feira (30), no Palácio do Planalto"
+    },
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Lula arrisca ao escolher Alckmin para a Segurança, diz oposição",
+     "url": "https://oantagonista.com.br/brasil/lula-arrisca-ao-escolher-alckmin-para-a-seguranca-diz-oposicao/",
+     "hora": "30/11 21h49"
+    }
+   ]
+  },
+  {
+   "tipo": "pauta",
+   "pid": "dolar-volta-acima-5",
+   "titulo": "Dólar sobe 1%, aos R$ 5,56, diante de valorização global; Bolsa avança 1%",
+   "n_fontes": 2,
+   "motivo": "pauta principal dolar-volta-acima-5 sem atualização há 3.7 h e 2 veículos com relatos novos",
+   "acao": "atualiza: dolar-volta-acima-5",
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Dólar sobe 1%, aos R$ 5,56, diante de valorização global; Bolsa avança 1%",
+     "url": "https://oglobo.globo.com/economia/financas/ao-vivo/ibovespa-hoje-acompanhe-bolsa-e-dolar.ghtml",
+     "hora": "30/11 19h45",
+     "lide": "Juros futuros estenderam queda da sexta-feira, em reação ao nome de Trabuco à Fazenda"
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Dólar sobe 0,95% e fecha novembro em R$ 5,56",
+     "url": "https://jovempan.com.br/economia/dolar-sobe-095-e-fecha-novembro-em-r-556/",
+     "hora": "30/11 19h05",
+     "lide": "Oscilações pela manhã foram atribuídas a questões técnicas, como a disputa pela formação da última taxa Ptax"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
@@ -36,6 +91,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-30T21:41-03:00"
+  },
+  {
+   "assunto": "A internet não pode ser confundida com as plataformas e as aplicações que a usam",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "estadao"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Economia",
+     "titulo": "A internet não pode ser confundida com as plataformas e as aplicações que a usam",
+     "url": "https://www.estadao.com.br/economia/demi-getschko/a-internet-nao-pode-ser-confundida-com-as-plataformas-e-as-aplicacoes-que-a-usam/",
+     "hora": "30/11 22h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T22:00-03:00"
   },
   {
    "assunto": "A polêmica com Lula que despertou o ‘grande temor dos bolsonaristas’ sobre o PL",
@@ -138,6 +213,26 @@
    "ultima_iso": "2026-11-30T21:43-03:00"
   },
   {
+   "assunto": "Apenas 10% das empresas da Bolsa estão saudáveis, mostra estudo",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "estadao"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Economia",
+     "titulo": "Apenas 10% das empresas da Bolsa estão saudáveis, mostra estudo",
+     "url": "https://www.estadao.com.br/economia/coluna-da-broad/apenas-10-das-empresas-da-bolsa-estao-saudaveis-mostra-estudo/",
+     "hora": "30/11 22h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T22:00-03:00"
+  },
+  {
    "assunto": "BRB e Caixa assinam acordo de confidencialidade sobre possível investimento",
    "secao": "economia",
    "n_fontes": 1,
@@ -178,6 +273,26 @@
    "ultima_iso": "2026-11-30T22:03-03:00"
   },
   {
+   "assunto": "Bolívia: motoristas iniciam greve por tempo indeterminado contra aumento do diesel pelo governo de Rodrigo Paz",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "bdf"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Brasil de Fato",
+     "titulo": "Bolívia: motoristas iniciam greve por tempo indeterminado contra aumento do diesel pelo governo de Rodrigo Paz",
+     "url": "https://www.brasildefato.com.br/2026/11/30/bolivia-motoristas-iniciam-greve-por-tempo-indeterminado-contra-aumento-do-diesel-pelo-governo-de-rodrigo-paz/",
+     "hora": "30/11 21h52"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T21:52-03:00"
+  },
+  {
    "assunto": "Brasil vence o México por 85 x 71 e confirma vaga na Copa do Mundo 2027",
    "secao": "esportes",
    "n_fontes": 1,
@@ -204,6 +319,26 @@
    "ultima_iso": "2026-11-30T22:13-03:00"
   },
   {
+   "assunto": "Brasileira é morta a facadas em Portugal; vítima era ameaçada pelo ex-namorado",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "folha"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Brasileira é morta a facadas em Portugal; vítima era ameaçada pelo ex-namorado",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/11/brasileira-e-morta-a-facadas-em-portugal-vitima-era-ameacada-pelo-ex-namorado.shtml",
+     "hora": "30/11 22h18"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T22:18-03:00"
+  },
+  {
    "assunto": "Buscas por menino de cinco anos chegam ao quarto dia em SP",
    "secao": null,
    "n_fontes": 1,
@@ -222,6 +357,46 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-30T21:55-03:00"
+  },
+  {
+   "assunto": "Comitiva de ministros vai ao Pará reforçar combate a incêndios",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "ab"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Agência Brasil",
+     "titulo": "Comitiva de ministros vai ao Pará reforçar combate a incêndios",
+     "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-11/comitiva-de-ministros-vai-ao-para-reforcar-combate-incendios",
+     "hora": "30/11 21h46"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T21:46-03:00"
+  },
+  {
+   "assunto": "Coreia do Sul se torna o quarto país a superar US$ 1 trilhão em exportações de janeiro a novembro",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Coreia do Sul se torna o quarto país a superar US$ 1 trilhão em exportações de janeiro a novembro",
+     "url": "https://valor.globo.com/mundo/noticia/2026/11/30/coreia-do-sul-se-torna-o-quarto-pas-a-superar-us-1-trilho-em-exportaes-de-janeiro-a-novembro.ghtml",
+     "hora": "30/11 22h22"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T22:22-03:00"
   },
   {
    "assunto": "Corinthians e Sorocaba empatam no jogo de ida da final do Paulista de Futsal",
@@ -325,6 +500,26 @@
    "ultima_iso": "2026-11-30T21:46-03:00"
   },
   {
+   "assunto": "Entenda a polêmica na estreia do filho de Ivete Sangalo no jiu-jitsu",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "veja"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Entenda a polêmica na estreia do filho de Ivete Sangalo no jiu-jitsu",
+     "url": "https://veja.abril.com.br/cultura/entenda-a-polemica-na-estreia-do-filho-de-ivete-sangalo-no-jiu-jitsu/",
+     "hora": "30/11 22h22"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T22:22-03:00"
+  },
+  {
    "assunto": "Equipado com cinco motores a jato acoplados e pesando apenas 1.500 quilos, este ônibus escolar modificado atinge impressionantes 590 km/h enquanto lança labaredas de 24 metros pela",
    "secao": null,
    "n_fontes": 1,
@@ -363,6 +558,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-30T21:53-03:00"
+  },
+  {
+   "assunto": "Franco Ferro é eleito presidente da Câmara de Ribeirão Preto para 2027; veja a nova mesa diretora",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Franco Ferro é eleito presidente da Câmara de Ribeirão Preto para 2027; veja a nova mesa diretora",
+     "url": "https://g1.globo.com/sp/ribeirao-preto-franca/noticia/2026/11/30/franco-ferro-e-eleito-presidente-da-camara-de-ribeirao-preto-para-2027-veja-a-nova-mesa-diretora.ghtml",
+     "hora": "30/11 22h16"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T22:16-03:00"
   },
   {
    "assunto": "Homem é preso suspeito de roubar posto de combustíveis em Três Rios",
@@ -425,6 +640,26 @@
    "ultima_iso": "2026-11-30T21:51-03:00"
   },
   {
+   "assunto": "Israel aprova envio piloto de força internacional criada por Trump para atuar na Faixa de Gaza a partir de janeiro",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "bdf"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Brasil de Fato",
+     "titulo": "Israel aprova envio piloto de força internacional criada por Trump para atuar na Faixa de Gaza a partir de janeiro",
+     "url": "https://www.brasildefato.com.br/2026/11/30/israel-autoriza-inicio-de-plano-de-trump-para-gaza-a-partir-de-janeiro/",
+     "hora": "30/11 21h55"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-11-30T21:55-03:00"
+  },
+  {
    "assunto": "Jornalista: Athletico-PR finaliza acordo com o CSKA por Kevin Viveros",
    "secao": null,
    "n_fontes": 1,
@@ -443,195 +678,19 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-11-30T22:03-03:00"
-  },
-  {
-   "assunto": "Justiça expulsa militares condenados por corrupção e estupro, mas mantém pensões",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "icl"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ICL Notícias",
-     "titulo": "Justiça expulsa militares condenados por corrupção e estupro, mas mantém pensões",
-     "url": "https://iclnoticias.com.br/justica-militar-expulsa-militares-condenados-por-corrupcao-e-estupro-mas-mantem-pensoes/",
-     "hora": "30/11 22h02"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T22:02-03:00"
-  },
-  {
-   "assunto": "Lei das Estatais: o que pode, o que não pode e o que pode mudar",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "nexo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Nexo",
-     "titulo": "Lei das Estatais: o que pode, o que não pode e o que pode mudar",
-     "url": "https://www.nexojornal.com.br/expresso/2026/11/30/pl-estatais-lei-empresas-estatais-o-que-muda-governo-lula",
-     "hora": "30/11 21h53"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T21:53-03:00"
-  },
-  {
-   "assunto": "Lotofácil 3842: sete apostas de MT acertam 14 números e ganham R$ 1,6 mil",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Lotofácil 3842: sete apostas de MT acertam 14 números e ganham R$ 1,6 mil",
-     "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/11/30/lotofacil-3842-sete-apostas-de-mt-acertam-14-numeros-e-ganham-r-16-mil.ghtml",
-     "hora": "30/11 21h59"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-11-30T21:59-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Moraes autoriza ex-ministro de Bolsonaro condenado por tentativa de golpe a prestar Enem",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "estadao"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Estadão Política",
-     "titulo": "Moraes autoriza ex-ministro de Bolsonaro condenado por tentativa de golpe a prestar Enem",
-     "url": "https://www.estadao.com.br/politica/moraes-autoriza-ex-ministro-de-bolsonaro-condenado-por-tentativa-de-golpe-a-prestar-enem-nprp/",
-     "hora": "30/11 21h45"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T21:45-03:00",
-   "pid_provavel": "moraes-enem-paulo-sergio-nogueira"
-  },
-  {
-   "assunto": "Motorista bate em poste, bloqueia rua e deixa moradores no escuro em Campo Grande; VÍDEO",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Motorista bate em poste, bloqueia rua e deixa moradores no escuro em Campo Grande; VÍDEO",
-     "url": "https://g1.globo.com/ms/mato-grosso-do-sul/noticia/2026/11/30/motorista-derruba-poste-e-deixa-moradores-no-escuro-em-bairro-de-campo-grande.ghtml",
-     "hora": "30/11 21h42"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T21:42-03:00"
-  },
-  {
-   "assunto": "Nvidia reforça controle de chips após pressão do Congresso nos EUA",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "p360"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Poder360",
-     "titulo": "Nvidia reforça controle de chips após pressão do Congresso nos EUA",
-     "url": "https://www.poder360.com.br/poder-internacional/nvidia-reforca-controle-de-chips-apos-pressao-do-congresso-nos-eua/",
-     "hora": "30/11 21h57"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T21:57-03:00"
-  },
-  {
-   "assunto": "Palmeiras vence o Corinthians mais uma vez e é campeão do Paulistão Sub-20",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Palmeiras vence o Corinthians mais uma vez e é campeão do Paulistão Sub-20",
-     "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/11/30/palmeiras-volta-a-vencer-o-corinthians-e-e-campeao-do-paulistao-sub-20.ghtml",
-     "hora": "30/11 21h59"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T21:59-03:00"
-  },
-  {
-   "assunto": "Prefeito de cidade em MG usa bote para sair de casa em enchente",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "p360"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Poder360",
-     "titulo": "Prefeito de cidade em MG usa bote para sair de casa em enchente",
-     "url": "https://www.poder360.com.br/poder-brasil/prefeito-de-cidade-em-mg-usa-bote-para-sair-de-casa-em-enchente/",
-     "hora": "30/11 22h15"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T22:15-03:00"
-  },
-  {
-   "assunto": "Professor de ballet é encontrado morto em Porto Alegre; polícia investiga",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "cnn"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Professor de ballet é encontrado morto em Porto Alegre; polícia investiga",
-     "url": "https://www.cnnbrasil.com.br/nacional/sul/rs/professor-de-ballet-e-encontrado-morto-em-porto-alegre-policia-investiga/",
-     "hora": "30/11 21h53"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-11-30T21:53-03:00"
   }
  ],
  "em_pautas": {
   "lula-camilo-santana-casa-civil": {
    "secao": "politica",
-   "n_fontes": 2,
+   "n_fontes": 3,
    "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Lula anuncia que Geraldo Alckmin vai comandar o futuro Ministério da Segurança Pública",
+     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/11/30/lula-anuncia-que-geraldo-alckmin-vai-comandar-o-futuro-ministerio-da-seguranca-publica.ghtml",
+     "hora": "30/11 22h10"
+    },
     {
      "veiculo": "ICL Notícias",
      "titulo": "Lula anuncia Geraldo Alckmin como ministro da Segurança Pública",
@@ -658,7 +717,7 @@
    "ultima": "30/11 17h53",
    "ultima_iso": "2026-11-30T17:53-03:00",
    "pauta_atualizada_em": "2026-11-26T06:52-03:00",
-   "horas_sem_atualizar": 111.4,
+   "horas_sem_atualizar": 111.6,
    "principal": false,
    "manchetes": [
     {
@@ -670,18 +729,25 @@
    ]
   },
   "dolar-volta-acima-5": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
-    "jp"
+    "jp",
+    "oglobo"
    ],
-   "n_fontes_90min": 1,
-   "ultima": "30/11 19h05",
-   "ultima_iso": "2026-11-30T19:05-03:00",
+   "n_fontes_90min": 2,
+   "ultima": "30/11 19h45",
+   "ultima_iso": "2026-11-30T19:45-03:00",
    "pauta_atualizada_em": "2026-11-30T18:49-03:00",
-   "horas_sem_atualizar": 3.5,
+   "horas_sem_atualizar": 3.7,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Dólar sobe 1%, aos R$ 5,56, diante de valorização global; Bolsa avança 1%",
+     "url": "https://oglobo.globo.com/economia/financas/ao-vivo/ibovespa-hoje-acompanhe-bolsa-e-dolar.ghtml",
+     "hora": "30/11 19h45"
+    },
     {
      "veiculo": "Jovem Pan",
      "titulo": "Dólar sobe 0,95% e fecha novembro em R$ 5,56",
@@ -701,7 +767,7 @@
    "ultima": "30/11 21h33",
    "ultima_iso": "2026-11-30T21:33-03:00",
    "pauta_atualizada_em": "2026-11-30T06:56-03:00",
-   "horas_sem_atualizar": 15.4,
+   "horas_sem_atualizar": 15.5,
    "principal": false,
    "manchetes": [
     {
@@ -740,7 +806,7 @@
    "ultima": "30/11 21h01",
    "ultima_iso": "2026-11-30T21:01-03:00",
    "pauta_atualizada_em": "2026-11-30T06:56-03:00",
-   "horas_sem_atualizar": 15.4,
+   "horas_sem_atualizar": 15.5,
    "principal": true,
    "manchetes": [
     {
@@ -752,19 +818,26 @@
    ]
   },
   "lula-camilo-santana-casa-civil": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 3,
+   "n_fontes": 3,
    "fontes": [
     "antag",
+    "g1",
     "icl"
    ],
-   "n_fontes_90min": 2,
-   "ultima": "30/11 21h55",
-   "ultima_iso": "2026-11-30T21:55-03:00",
+   "n_fontes_90min": 3,
+   "ultima": "30/11 22h10",
+   "ultima_iso": "2026-11-30T22:10-03:00",
    "pauta_atualizada_em": "2026-11-30T21:48-03:00",
-   "horas_sem_atualizar": 0.5,
+   "horas_sem_atualizar": 0.7,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Lula anuncia que Geraldo Alckmin vai comandar o futuro Ministério da Segurança Pública",
+     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/11/30/lula-anuncia-que-geraldo-alckmin-vai-comandar-o-futuro-ministerio-da-seguranca-publica.ghtml",
+     "hora": "30/11 22h10"
+    },
     {
      "veiculo": "ICL Notícias",
      "titulo": "Lula anuncia Geraldo Alckmin como ministro da Segurança Pública",
@@ -789,7 +862,7 @@
    "ultima": "30/11 19h21",
    "ultima_iso": "2026-11-30T19:21-03:00",
    "pauta_atualizada_em": "2026-11-30T08:48-03:00",
-   "horas_sem_atualizar": 13.5,
+   "horas_sem_atualizar": 13.7,
    "principal": false,
    "manchetes": [
     {
@@ -812,7 +885,7 @@
    "ultima": "30/11 18h19",
    "ultima_iso": "2026-11-30T18:19-03:00",
    "pauta_atualizada_em": "2026-11-30T13:30-03:00",
-   "horas_sem_atualizar": 8.8,
+   "horas_sem_atualizar": 9.0,
    "principal": false,
    "manchetes": [
     {
@@ -845,7 +918,7 @@
    "ultima": "30/11 16h26",
    "ultima_iso": "2026-11-30T16:26-03:00",
    "pauta_atualizada_em": "2026-11-30T13:30-03:00",
-   "horas_sem_atualizar": 8.8,
+   "horas_sem_atualizar": 9.0,
    "principal": false,
    "manchetes": [
     {
@@ -857,17 +930,18 @@
    ]
   },
   "caged-outubro-pior-resultado": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 3,
+   "n_fontes": 3,
    "fontes": [
     "estadao",
+    "oglobo",
     "valor"
    ],
-   "n_fontes_90min": 2,
+   "n_fontes_90min": 3,
    "ultima": "30/11 17h28",
    "ultima_iso": "2026-11-30T17:28-03:00",
    "pauta_atualizada_em": "2026-11-30T15:51-03:00",
-   "horas_sem_atualizar": 6.5,
+   "horas_sem_atualizar": 6.6,
    "principal": false,
    "manchetes": [
     {
@@ -875,6 +949,12 @@
      "titulo": "Dólar avança quase 1% em dia de Ptax de fim de mês, exterior adverso e Caged fraco",
      "url": "https://valor.globo.com/financas/noticia/2026/11/30/dolar-avanca-quase-1percent-em-dia-de-ptax-de-fim-de-mes-exterior-adverso-e-caged-fraco.ghtml",
      "hora": "30/11 17h28"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Caged cria apenas 3 mil vagas em outubro e expõe diferença em relação aos dados da PNAD. Entenda",
+     "url": "https://oglobo.globo.com/blogs/miriam-leitao/post/2026/11/caged-cria-apenas-3-mil-vagas-em-outubro-e-expoe-diferenca-em-relacao-aos-dados-da-pnad-entenda.ghtml",
+     "hora": "30/11 17h21"
     },
     {
      "veiculo": "Estadão Economia",
@@ -895,7 +975,7 @@
    "ultima": "30/11 18h46",
    "ultima_iso": "2026-11-30T18:46-03:00",
    "pauta_atualizada_em": "2026-11-30T18:15-03:00",
-   "horas_sem_atualizar": 4.1,
+   "horas_sem_atualizar": 4.2,
    "principal": false,
    "manchetes": [
     {
@@ -909,6 +989,27 @@
      "titulo": "Moraes autoriza ex-comandante do Exército a fazer provas do Enem",
      "url": "https://www.cnnbrasil.com.br/politica/moraes-autoriza-ex-comandante-do-exercito-a-fazer-provas-do-enem/",
      "hora": "30/11 18h15"
+    }
+   ]
+  },
+  "setembro-em-flor-lei": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "30/11 17h08",
+   "ultima_iso": "2026-11-30T17:08-03:00",
+   "pauta_atualizada_em": "2026-11-30T17:08-03:00",
+   "horas_sem_atualizar": 5.3,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Focada nos cânceres ginecológicos, campanha Setembro em Flor vira lei",
+     "url": "https://oglobo.globo.com/saude/noticia/2026/11/30/focada-nos-canceres-ginecologicos-campanha-setembro-em-flor-vira-lei.ghtml",
+     "hora": "30/11 17h08"
     }
    ]
   }
@@ -1637,13 +1738,13 @@
   "Metrópoles": "ok: 20 itens, 20 nas últimas 6 h",
   "g1": "ok: 100 itens, 100 nas últimas 6 h",
   "g1 Política": "ok: 100 itens, 8 nas últimas 6 h",
-  "g1 Economia": "ok: 100 itens, 2 nas últimas 6 h",
+  "g1 Economia": "ok: 100 itens, 1 nas últimas 6 h",
   "g1 Mundo": "ok: 100 itens, 5 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 6 h",
-  "ge": "ok: 100 itens, 100 nas últimas 6 h",
+  "ge": "ok: 100 itens, 96 nas últimas 6 h",
   "Folha Poder": "ok: 100 itens, 9 nas últimas 6 h",
   "Folha Mercado": "ok: 100 itens, 16 nas últimas 6 h",
-  "Folha Cotidiano": "ok: 100 itens, 11 nas últimas 6 h",
+  "Folha Cotidiano": "ok: 100 itens, 12 nas últimas 6 h",
   "Folha Mundo": "ok: 100 itens, 5 nas últimas 6 h",
   "Folha Educação": "ok: 100 itens, 2 nas últimas 6 h",
   "Folha Esporte": "ok: 100 itens, 3 nas últimas 6 h",
@@ -1652,22 +1753,22 @@
   "Agência Senado": "ok: 15 itens, 7 nas últimas 6 h",
   "Agência Câmara": "ok: 20 itens, 7 nas últimas 6 h",
   "Estadão Política": "ok: 20 itens, 11 nas últimas 6 h",
-  "Estadão Economia": "ok: 20 itens, 10 nas últimas 6 h",
+  "Estadão Economia": "ok: 20 itens, 15 nas últimas 6 h",
   "Estadão Brasil": "ok: 20 itens, 6 nas últimas 6 h",
   "Estadão Internacional": "ok: 20 itens, 8 nas últimas 6 h",
-  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
-  "Valor Econômico": "ok: 100 itens, 63 nas últimas 6 h",
+  "O Globo": "ok: 100 itens, 65 nas últimas 6 h",
+  "Valor Econômico": "ok: 100 itens, 59 nas últimas 6 h",
   "Exame": "ok: 25 itens, 25 nas últimas 6 h",
   "Veja": "ok: 20 itens, 20 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 3 nas últimas 6 h",
   "DW Brasil": "ok: 60 itens, 6 nas últimas 6 h",
-  "Gazeta do Povo República": "ok: 40 itens, 11 nas últimas 6 h",
+  "Gazeta do Povo República": "ok: 40 itens, 10 nas últimas 6 h",
   "Gazeta do Povo Economia": "ok: 24 itens, 8 nas últimas 6 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 6 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
   "CartaCapital": "ok: 20 itens, 20 nas últimas 6 h",
-  "Brasil de Fato": "ok: 99 itens, 20 nas últimas 6 h",
+  "Brasil de Fato": "ok: 99 itens, 22 nas últimas 6 h",
   "ICL Notícias": "ok: 10 itens, 10 nas últimas 6 h"
  }
 }
