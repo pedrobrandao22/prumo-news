@@ -1,12 +1,12 @@
 /* ===== 216 (02/12, Pedro): o que mudou desde que você leu =====
    "Quando uma notícia é atualizada ou corrigida, tem de ficar claro o que mudou desde a última vez que o leitor leu.
    Principalmente no texto interno: é muito texto para ficar procurando as mudanças ou relendo tudo."
-   1. Na matéria que a pessoa já tinha lido e que mudou depois: um quadro curto, logo antes do texto, com o que entrou
-      desde a leitura (as atualizações e correções novas, a mais nova primeiro, no máximo 3); no texto, as frases que não
-      estavam lá ganham um sublinhado discreto; na lista "Atualizações", no fim, as novas levam um ponto.
+   1. Na matéria que a pessoa já tinha lido e que mudou depois: uma linha pequena antes do texto ("Trechos novos
+      sublinhados · o que mudou"), sem caixa; no texto, as frases que não estavam lá ganham um sublinhado discreto; na
+      lista "Atualizações", no fim, as novas levam um ponto, e a linha do alto leva até ela.
       O app guarda no aparelho só uma marca (número) de cada frase lida, nunca o texto. Quem leu antes desta versão não tem
       essas marcas: vê o quadro e a lista, sem o sublinhado.
-      Texto quase todo reescrito (mais de 70% de frases novas): não sublinha tudo; o quadro avisa que o texto foi reescrito.
+      Texto quase todo reescrito (mais de 70% de frases novas): não sublinha tudo; a linha diz que o texto foi reescrito.
    2. No carrossel do Feed de uma cobertura que mudou depois que a pessoa leu: o quadro "O que mudou" vem logo depois da
       capa (antes só existia nas notícias grandes, e em 3º ou 4º lugar). O carrossel é sempre montado com o título, os
       pontos e o contexto de agora, então o antigo não aparece mais. */
@@ -44,18 +44,18 @@ function mu216NaMateria(pid){try{const m=$("#layer .mat"),p=pautaById(pid),st=MU
   const nov=mu216Novas(p,st.desde);const corpo=m.querySelector(".mat-p");let marc={n:0,tot:0};
   if(corpo&&st.fr&&st.fr.size)marc=mu216Marca(corpo,st.fr);
   if(!nov.length&&!marc.n)return;
-  const q=(()=>{try{return horaDia(st.desde)}catch(e){return ""}})();
-  let h=`<div class="mu216" role="note" aria-label="O que mudou desde a sua leitura"><b>Mudou desde a sua leitura${q?` <span>(${esc(q)})</span>`:""}</b>`;
-  if(nov.length)h+=`<ul>${nov.slice(0,3).map(x=>`<li><time>${esc(horaDia(x.hora))}</time>${x.cor?`<em>Correção</em> `:""}${esc(x.texto)}</li>`).join("")}</ul>`;
-  if(nov.length>3)h+=`<small>e mais ${nov.length-3} ${nov.length-3===1?"atualização":"atualizações"}, no fim da matéria.</small>`;
-  if(marc.reescrito)h+=`<small>O texto abaixo foi reescrito com os fatos novos.</small>`;
-  else if(marc.n)h+=`<small><mark class="mu216-n">Trechos novos</mark> estão sublinhados no texto.</small>`;
-  h+=`</div>`;
+  /* 02/12 (Pedro: "o quadro logo no início ficou muito chamativo; queria algo mais clean"): no alto fica só uma linha
+     pequena, sem caixa; o que mudou está na lista "Atualizações", no fim (as novas com um ponto), e a linha leva até lá */
+  const temLista=!!m.querySelector(".cpx-up")&&nov.length>0;
+  const txt=marc.reescrito?"Texto reescrito desde a sua leitura":marc.n?"Trechos novos sublinhados":"Atualizada desde a sua leitura";
+  const h=`<p class="mu216" role="note">${esc(txt)}${temLista?` · <button type="button" data-mu216>o que mudou</button>`:""}</p>`;
   const ref=corpo||m.querySelector(".mat-30");if(ref)ref.insertAdjacentHTML("beforebegin",h);
   /* na lista do fim, um ponto nas atualizações novas */
   const t0=tms(st.desde),chaves=new Set(nov.map(x=>mu216H(x.texto)));
   m.querySelectorAll(".cpx-up li").forEach(li=>{const t=li.querySelector("time");const tx=(li.textContent||"").slice(t?(t.textContent||"").length:0);if(chaves.has(mu216H(tx)))li.classList.add("mu216-li")});
 }catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mu216]");if(!b)return;const m=$("#layer .mat"),li=m&&(m.querySelector(".cpx-up li.mu216-li")||m.querySelector(".cpx-up"));
+  if(m&&li){const bl=li.closest(".cpx-bl")||li;m.scrollTo({top:m.scrollTop+bl.getBoundingClientRect().top-m.getBoundingClientRect().top-70,behavior:"smooth"})}});
 {const _mm216=mt202Monta;mt202Monta=function(pid,manter){const r=_mm216.apply(this,arguments);try{mu216NaMateria(pid)}catch(e){}return r}}
 
 /* 2. carrossel do Feed: cobertura que mudou depois da leitura abre com "O que mudou" logo depois da capa */
