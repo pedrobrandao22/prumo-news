@@ -1,282 +1,22 @@
 {
- "gerado": "2026-12-02T00:10-03:00",
- "desde": "2026-12-01T21:40-03:00",
- "feed_atualizado_em": "2026-12-01T21:50:00-03:00",
+ "gerado": "2026-12-02T00:20-03:00",
+ "desde": "2026-12-02T00:00-03:00",
+ "feed_atualizado_em": "2026-12-02T00:10:00-03:00",
  "resumo": {
-  "manchetes": 200,
-  "assuntos_novos_relevantes": 5,
-  "assuntos_novos": 156,
-  "pautas_com_novidade": 4,
+  "manchetes": 50,
+  "assuntos_novos_relevantes": 0,
+  "assuntos_novos": 46,
+  "pautas_com_novidade": 2,
   "pautas_com_novidade_3_fontes": 0,
   "pautas_com_relatos": 9,
-  "acionar_itens": 1,
-  "ja_avaliados": 2
+  "acionar_itens": 0,
+  "ja_avaliados": 0
  },
- "acionar": true,
- "acionar_motivo": "assunto novo: 3 veículos em 90 min (politica)",
- "acionar_itens": [
-  {
-   "tipo": "novo",
-   "titulo": "Erika Hilton admite conversas com PT e PSol sobre futuro político",
-   "secao": "politica",
-   "n_fontes": 3,
-   "motivo": "assunto novo: 3 veículos em 90 min (politica)",
-   "chave": [
-    "admite",
-    "conversando",
-    "conversas",
-    "erika",
-    "futuro",
-    "hilton",
-    "momento",
-    "mudanca",
-    "nega",
-    "politico",
-    "psol",
-    "sigo",
-    "troca"
-   ],
-   "acao": "nova",
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Erika Hilton admite conversas com PT e PSol sobre futuro político",
-     "url": "https://www.metropoles.com/brasil/erika-hilton-admite-conversas-com-pt-e-psol-sobre-futuro-politico",
-     "hora": "01/12 22h57",
-     "lide": "Deputada afirmou que avalia possibilidades com as duas legendas, mas ainda não tomou uma decisão sobre eventual mudança partidária"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Erika Hilton diz que está conversando com PSOL e PT e nega troca no momento",
-     "url": "https://www.cnnbrasil.com.br/politica/erika-hilton-diz-que-esta-conversando-com-psol-e-pt-e-nega-troca-no-momento/",
-     "hora": "01/12 22h21",
-     "lide": "Deputada afirmou que avalia possibilidades com as duas siglas e que anunciará uma eventual decisão publicamente"
-    },
-    {
-     "veiculo": "Poder360",
-     "titulo": "“Sigo conversando”, diz Erika Hilton sobre mudança para o PT",
-     "url": "https://www.poder360.com.br/poder-partidos-politicos/sigo-conversando-diz-erika-hilton-sobre-mudanca-para-o-pt/",
-     "hora": "01/12 21h50",
-     "lide": "Deputada disse ainda não ter decisão sobre eventual mudança de partido e afirmou estar em negociação com o Psol e com o PT. Leia no Poder360."
-    }
-   ]
-  }
- ],
+ "acionar": false,
+ "acionar_motivo": "nada novo que acione (46 assuntos fora do feed, 9 pautas com relatos)",
+ "acionar_itens": [],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
-  {
-   "assunto": "TSE decide que autodeclaração de gênero para fins eleitorais pode ser contestada",
-   "secao": "politica",
-   "n_fontes": 5,
-   "fontes": [
-    "cnn",
-    "folha",
-    "g1",
-    "met",
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "TSE decide que autodeclaração de gênero para fins eleitorais pode ser contestada",
-     "url": "https://g1.globo.com/politica/noticia/2026/12/02/tse-decide-que-autodeclaracao-de-genero-para-fins-eleitorais-pode-ser-contestada.ghtml",
-     "hora": "02/12 00h00"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "TSE confirma fraude à cota de gênero e cassa chapa do Solidariedade em Araucária, no Paraná",
-     "url": "https://g1.globo.com/pr/parana/noticia/2026/12/01/tse-confirma-fraude-a-cota-de-genero-e-cassa-chapa-do-solidariedade-em-araucaria-no-parana.ghtml",
-     "hora": "01/12 23h41"
-    },
-    {
-     "veiculo": "Folha Poder",
-     "titulo": "TSE vê fraude à cota de gênero de candidato que se declarou mulher trans e fez campanha como homem",
-     "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/tse-ve-fraude-a-cota-de-genero-de-candidato-que-se-declarou-mulher-trans-e-fez-campanha-como-homem.shtml",
-     "hora": "01/12 22h46"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "TSE barra fraude em cota de gênero e decide que autodeclaração não basta",
-     "url": "https://www.metropoles.com/brasil/tse-barra-fraude-em-cota-de-genero-e-decide-que-autodeclaracao-nao-basta",
-     "hora": "01/12 22h27"
-    }
-   ],
-   "n_fontes_90min": 4,
-   "ultima_iso": "2026-12-02T00:00-03:00"
-  },
-  {
-   "assunto": "Casos de dengue aumentaram mais de 12 vezes desde 1990; Brasil concentra quase metade das infecções no mundo",
-   "secao": null,
-   "n_fontes": 3,
-   "fontes": [
-    "folha",
-    "g1",
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Casos de dengue aumentaram mais de 12 vezes desde 1990; Brasil concentra quase metade das infecções no mundo",
-     "url": "https://g1.globo.com/saude/noticia/2026/12/02/casos-de-dengue-aumentaram-mais-de-12-vezes-desde-1990-brasil-concentra-quase-metade-das-infeccoes-no-mundo.ghtml",
-     "hora": "02/12 00h00"
-    },
-    {
-     "veiculo": "Folha Cotidiano",
-     "titulo": "Brasil melhora esclarecimento de homicídios, mas ainda resolve menos da metade dos casos",
-     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/brasil-melhora-esclarecimento-de-homicidios-mas-ainda-resolve-menos-da-metade-dos-casos.shtml",
-     "hora": "01/12 22h15"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Brasil tem recorde do índice de esclarecimento de homicídios, mas ainda deixa metade sem resposta",
-     "url": "https://oglobo.globo.com/brasil/noticia/2026/12/01/brasil-tem-recorde-do-indice-de-esclarecimento-de-homicidios-mas-ainda-deixa-metade-sem-resposta.ghtml",
-     "hora": "01/12 22h00"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-02T00:00-03:00"
-  },
-  {
-   "assunto": "Câmara dos EUA aprova projeto que obrigaria o Departamento de Justiça a divulgar todos os 'Arquivos Epstein'",
-   "secao": "mundo",
-   "n_fontes": 3,
-   "fontes": [
-    "cnn",
-    "met",
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Câmara dos EUA aprova projeto que obrigaria o Departamento de Justiça a divulgar todos os 'Arquivos Epstein'",
-     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/01/camara-dos-eua-aprova-projeto-que-obrigaria-o-departamento-de-justica-a-divulgar-todos-os-arquivos-epstein.ghtml",
-     "hora": "01/12 23h46"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Caso Epstein: Câmara dos EUA aprova projeto para ampliar acesso a arquivos",
-     "url": "https://www.metropoles.com/mundo/caso-epstein-camara-dos-eua-aprova-projeto-para-ampliar-acesso-a-arquivos",
-     "hora": "01/12 23h08"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Câmara dos EUA aprova projeto para divulgação de mais arquivos Epstein",
-     "url": "https://www.cnnbrasil.com.br/internacional/camara-dos-eua-aprova-projeto-para-divulgacao-de-mais-arquivos-epstein/",
-     "hora": "01/12 22h25"
-    }
-   ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-01T23:46-03:00"
-  },
-  {
-   "assunto": "Erika Hilton admite conversas com PT e PSol sobre futuro político",
-   "secao": "politica",
-   "n_fontes": 3,
-   "fontes": [
-    "cnn",
-    "met",
-    "p360"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Erika Hilton admite conversas com PT e PSol sobre futuro político",
-     "url": "https://www.metropoles.com/brasil/erika-hilton-admite-conversas-com-pt-e-psol-sobre-futuro-politico",
-     "hora": "01/12 22h57"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Erika Hilton diz que está conversando com PSOL e PT e nega troca no momento",
-     "url": "https://www.cnnbrasil.com.br/politica/erika-hilton-diz-que-esta-conversando-com-psol-e-pt-e-nega-troca-no-momento/",
-     "hora": "01/12 22h21"
-    },
-    {
-     "veiculo": "Poder360",
-     "titulo": "“Sigo conversando”, diz Erika Hilton sobre mudança para o PT",
-     "url": "https://www.poder360.com.br/poder-partidos-politicos/sigo-conversando-diz-erika-hilton-sobre-mudanca-para-o-pt/",
-     "hora": "01/12 21h50"
-    }
-   ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-01T22:57-03:00"
-  },
-  {
-   "assunto": "PF anuncia força-tarefa para combater o crime organizado na América do Sul",
-   "secao": "brasil",
-   "n_fontes": 3,
-   "fontes": [
-    "cc",
-    "gp",
-    "jp"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "Gazeta do Povo República",
-     "titulo": "PF anuncia força-tarefa para combater o crime organizado na América do Sul",
-     "url": "https://www.gazetadopovo.com.br/republica/pf-anuncia-forca-tarefa-para-combater-o-crime-organizado-na-america-do-sul/",
-     "hora": "01/12 23h21"
-    },
-    {
-     "veiculo": "CartaCapital",
-     "titulo": "Força-tarefa da Interpol vai atuar nos 12 países da América do Sul",
-     "url": "https://www.cartacapital.com.br/sociedade/forca-tarefa-da-interpol-vai-atuar-nos-12-paises-da-america-do-sul/",
-     "hora": "01/12 22h34"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "PF anuncia força-tarefa para combater crime organizado na América do Sul",
-     "url": "https://jovempan.com.br/brasil/pf-anuncia-forca-tarefa-para-combater-crime-organizado-na-america-do-sul/",
-     "hora": "01/12 22h15"
-    }
-   ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-01T23:21-03:00"
-  },
-  {
-   "assunto": "Mega-Sena acumula em R$ 96 milhões; três apostas da Bahia acertam cinco dezenas e ganham até R$ 83 mil",
-   "secao": "esportes",
-   "n_fontes": 3,
-   "fontes": [
-    "g1",
-    "met",
-    "oeste"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Mega-Sena acumula em R$ 96 milhões; três apostas da Bahia acertam cinco dezenas e ganham até R$ 83 mil",
-     "url": "https://g1.globo.com/ba/bahia/noticia/2026/12/01/mega-sena-acumula-em-r-96-milhoes-tres-apostas-da-bahia-acertam-cinco-dezenas-e-ganham-ate-r-83-mil.ghtml",
-     "hora": "01/12 23h33"
-    },
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Mega-Sena acumula e prêmio se aproxima de R$ 100 milhões",
-     "url": "https://revistaoeste.com/economia/mega-sena-acumula-e-premio-se-aproxima-de-r-100-milhoes/",
-     "hora": "01/12 22h33"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Mega-Sena 3093 acumula, e prêmio atinge R$ 96 milhões. Veja resultado",
-     "url": "https://www.metropoles.com/brasil/mega-sena-3093-acumula-e-premio-atinge-r-96-milhoes-veja-resultado",
-     "hora": "01/12 21h51"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-01T23:33-03:00",
-   "lixo": true
-  },
   {
    "assunto": "Alerta laranja: Frente fria avança e aumenta risco de temporais em SP, Minas e PR nesta quarta-feira; veja previsão",
    "secao": "brasil",
@@ -303,202 +43,6 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-02T00:00-03:00"
-  },
-  {
-   "assunto": "CEO da Nvidia deixa Congresso dos EUA após mais de 11 horas de depoimento",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "fontes": [
-    "cnn",
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "CEO da Nvidia deixa Congresso dos EUA após mais de 11 horas de depoimento",
-     "url": "https://www.cnnbrasil.com.br/internacional/ceo-da-nvidia-deixa-congresso-dos-eua-apos-mais-de-11-horas-de-depoimento/",
-     "hora": "01/12 22h54"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "No Congresso americano, CEO da Nvidia nega ter vazado segredos comerciais para espiã chinesa",
-     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/01/no-congresso-americano-ceo-da-nvidia-nega-ter-vazado-segredos-comerciais-para-espia-chinesa.ghtml",
-     "hora": "01/12 22h29"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-01T22:54-03:00"
-  },
-  {
-   "assunto": "Falha em trem afeta circulação na Linha 11-Coral e 12-Safira, em São Paulo",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "folha",
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Falha em trem afeta circulação na Linha 11-Coral e 12-Safira, em São Paulo",
-     "url": "https://www.metropoles.com/sao-paulo/falha-em-trem-afeta-circulacao-na-linha-11-coral-e-12-safira-em-sao-paulo",
-     "hora": "01/12 22h24"
-    },
-    {
-     "veiculo": "Folha Cotidiano",
-     "titulo": "Falha na linha 12-safira, em SP, faz passageiros andarem nos trilhos; linha 11-coral também é afetada",
-     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/falha-na-linha-12-safira-em-sp-faz-passageiros-andarem-nos-trilhos-linha-11-coral-tambem-e-afetada.shtml",
-     "hora": "01/12 21h59"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-01T22:24-03:00"
-  },
-  {
-   "assunto": "Ivete Sangalo manda recado ao filho após polêmica em campeonato",
-   "secao": "esportes",
-   "n_fontes": 2,
-   "fontes": [
-    "met",
-    "veja"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Ivete Sangalo manda recado ao filho após polêmica em campeonato",
-     "url": "https://www.metropoles.com/celebridades/ivete-sangalo-manda-recado-ao-filho-apos-polemica-em-campeonato",
-     "hora": "01/12 23h51"
-    },
-    {
-     "veiculo": "Veja",
-     "titulo": "A reação de Ivete Sangalo em post do filho sobre campeonato de jiu-jítsu",
-     "url": "https://veja.abril.com.br/cultura/a-reacao-de-ivete-sangalo-em-post-do-filho-sobre-campeonato-de-jiu-jitsu/",
-     "hora": "01/12 22h11"
-    },
-    {
-     "veiculo": "Veja",
-     "titulo": "Filho de Ivete, Marcelo Sangalo se pronuncia após polêmica em luta de jiu-jítsu",
-     "url": "https://veja.abril.com.br/cultura/filho-de-ivete-marcelo-sangalo-se-pronuncia-apos-polemica-em-luta-de-jiu-jitsu/",
-     "hora": "01/12 22h07"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T23:51-03:00"
-  },
-  {
-   "assunto": "Lula orienta Alckmin a priorizar no Ministério da Segurança Pública cerco a finanças de facções",
-   "secao": "politica",
-   "n_fontes": 2,
-   "fontes": [
-    "folha",
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Cotidiano",
-     "titulo": "Lula orienta Alckmin a priorizar no Ministério da Segurança Pública cerco a finanças de facções",
-     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/lula-orienta-alckmin-a-priorizar-no-ministerio-da-seguranca-publica-cerco-a-financas-de-faccoes.shtml",
-     "hora": "01/12 23h00"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Novo Ministério da Segurança, comandado por Geraldo Alckmin, focará na retomada de territórios controlados pelo crime organizado",
-     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/01/novo-ministerio-da-seguranca-comandado-por-geraldo-alckmin-focara-na-retomada-de-territorios-controlados-pelo-crime-organizado.ghtml",
-     "hora": "01/12 22h16"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-01T23:00-03:00"
-  },
-  {
-   "assunto": "Missão inédita e mísseis no espaço: o que se sabe sobre a nova arma espacial testada pela China",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "fontes": [
-    "cnn",
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Missão inédita e mísseis no espaço: o que se sabe sobre a nova arma espacial testada pela China",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/02/missao-inedita-e-misseis-no-espaco-o-que-se-sabe-sobre-a-nova-arma-espacial-testada-pela-china.ghtml",
-     "hora": "02/12 00h00"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "EUA entram em alerta após China testar arma espacial em órbita, diz agência",
-     "url": "https://www.cnnbrasil.com.br/internacional/eua-entram-em-alerta-apos-china-testar-arma-espacial-em-orbita-diz-agencia/",
-     "hora": "01/12 22h14"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-02T00:00-03:00"
-  },
-  {
-   "assunto": "Responsabilidade fiscal e relação com Lula: saiba como foi 1º discurso público de Trabuco",
-   "secao": "economia",
-   "n_fontes": 2,
-   "fontes": [
-    "gp",
-    "jp"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Responsabilidade fiscal e relação com Lula: saiba como foi 1º discurso público de Trabuco",
-     "url": "https://jovempan.com.br/politica/responsabilidade-fiscal-e-relacao-com-lula-saiba-como-foi-1o-discurso-publico-de-trabuco/",
-     "hora": "01/12 22h39"
-    },
-    {
-     "veiculo": "Gazeta do Povo República",
-     "titulo": "Discurso de Trabuco frustra mercado e aumenta pressão por ajuste fiscal",
-     "url": "https://www.gazetadopovo.com.br/economia/discurso-de-trabuco-frustra-mercado-e-aumenta-pressao-por-ajuste-fiscal/",
-     "hora": "01/12 22h25"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-01T22:39-03:00",
-   "pid_provavel": "lula-trabuco-fazenda-haddad-usp"
-  },
-  {
-   "assunto": "Segurança na Copa vai além da Sala Lilás",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "oglobo",
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Segurança na Copa vai além da Sala Lilás",
-     "url": "https://oglobo.globo.com/patrocinado/dino/noticia/2026/12/01/seguranca-na-copa-vai-alem-da-sala-lilas-1.ghtml",
-     "hora": "01/12 23h40"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Segurança na Copa vai além da Sala Lilás",
-     "url": "https://valor.globo.com/patrocinado/dino/noticia/2026/12/01/seguranca-na-copa-vai-alem-da-sala-lilas-1.ghtml",
-     "hora": "01/12 23h40"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-01T23:40-03:00"
   },
   {
    "assunto": "Senado vota projeto que facilita a indicação de políticos para o comando de agências reguladoras nesta quarta",
@@ -548,186 +92,6 @@
    "ultima_iso": "2026-12-02T00:00-03:00"
   },
   {
-   "assunto": "5 deputados do Psol devem migrar para o PT",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "oeste"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "5 deputados do Psol devem migrar para o PT",
-     "url": "https://revistaoeste.com/politica/5-deputados-do-psol-devem-migrar-para-o-pt/",
-     "hora": "01/12 21h53"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T21:53-03:00"
-  },
-  {
-   "assunto": "7 ensinamentos sobre finanças deixados por Warren Buffett",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "gp"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Gazeta do Povo Economia",
-     "titulo": "7 ensinamentos sobre finanças deixados por Warren Buffett",
-     "url": "https://www.gazetadopovo.com.br/mundo/7-ensinamentos-sobre-financas-deixados-por-warren-buffett/",
-     "hora": "01/12 21h50"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T21:50-03:00"
-  },
-  {
-   "assunto": "A confusão entre a tecnologia e um modelo de negócios",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "bdf"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Brasil de Fato",
-     "titulo": "A confusão entre a tecnologia e um modelo de negócios",
-     "url": "https://www.brasildefato.com.br/colunista/rafael-da-guia/2026/12/01/a-confusao-entre-a-tecnologia-e-um-modelo-de-negocios/",
-     "hora": "01/12 21h57"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T21:57-03:00"
-  },
-  {
-   "assunto": "A vida de Warren Buffett antes do “Oráculo de Omaha” em 7 fotos",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "cnn"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "A vida de Warren Buffett antes do “Oráculo de Omaha” em 7 fotos",
-     "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/a-vida-de-warren-buffett-antes-do-oraculo-de-omaha-em-7-fotos/",
-     "hora": "01/12 22h10"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T22:10-03:00"
-  },
-  {
-   "assunto": "Adeus a Warren Buffett: CEOs de gigantes globais se despedem de um dos maiores investidores do mundo",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "ex"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "Adeus a Warren Buffett: CEOs de gigantes globais se despedem de um dos maiores investidores do mundo",
-     "url": "https://exame.com/invest/mercados/adeus-a-warren-buffett-ceos-de-gigantes-globais-se-despedem-de-um-dos-maiores-investidores-do-mundo/",
-     "hora": "01/12 21h40"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T21:40-03:00"
-  },
-  {
-   "assunto": "Ala majoritária do PT quer ampliar participação na liderança do partido da Câmara",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "folha"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Poder",
-     "titulo": "Ala majoritária do PT quer ampliar participação na liderança do partido da Câmara",
-     "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/colunas/painel/2026/12/ala-majoritaria-do-pt-quer-ampliar-participacao-na-lideranca-do-partido-da-camara.shtml",
-     "hora": "01/12 23h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T23:00-03:00"
-  },
-  {
-   "assunto": "Angileri tem edema muscular e vira desfalque no Corinthians",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Angileri tem edema muscular e vira desfalque no Corinthians",
-     "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/01/angileri-sofre-edema-muscular-e-vira-desfalque-no-corinthians.ghtml",
-     "hora": "01/12 22h16"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T22:16-03:00"
-  },
-  {
-   "assunto": "Análise – O segredo de Buffett nos investimentos: saber como e quando mudar de ideia",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "im"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Análise – O segredo de Buffett nos investimentos: saber como e quando mudar de ideia",
-     "url": "https://www.infomoney.com.br/business/global/analise-o-segredo-de-buffett-nos-investimentos-saber-como-e-quando-mudar-de-ideia/",
-     "hora": "01/12 23h04"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T23:04-03:00"
-  },
-  {
-   "assunto": "Análise: Hábitos de consumo mudam e abrem espaço para tecnologia",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "cnn"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Análise: Hábitos de consumo mudam e abrem espaço para tecnologia",
-     "url": "https://www.cnnbrasil.com.br/economia/money/tecnologia/analise-habitos-de-consumo-mudam-e-abrem-espaco-para-tecnologia/",
-     "hora": "01/12 23h08"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T23:08-03:00"
-  },
-  {
    "assunto": "Aos 24 anos, Flor busca o próprio caminho e identidade entre o pop, o rap e a eletrônica do EP em inglês 'Amor fati', sem se escorar no pai, Seu Jorge",
    "secao": null,
    "n_fontes": 1,
@@ -748,66 +112,6 @@
    "ultima_iso": "2026-12-02T00:00-03:00"
   },
   {
-   "assunto": "Austrália: PIB cresce 1,9% ao ano no 3º trimestre, abaixo das expectativas",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Austrália: PIB cresce 1,9% ao ano no 3º trimestre, abaixo das expectativas",
-     "url": "https://valor.globo.com/mundo/noticia/2026/12/01/austrlia-pib-cresce-19-pontos-percentuais-ao-ano-no-3-trimestre-abaixo-das-expectativas.ghtml",
-     "hora": "01/12 22h56"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T22:56-03:00"
-  },
-  {
-   "assunto": "Baruch Spinoza, filósofo holandês: “Não desejamos algo porque é bom; chamamos de bom porque desejamos”, a frase sobre escolhas que parecem racionais",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Baruch Spinoza, filósofo holandês: “Não desejamos algo porque é bom; chamamos de bom porque desejamos”, a frase sobre escolhas que parecem racionais",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/baruch-spinoza-filosofo-holandes-nao-desejamos-algo-porque-e-bom-chamamos-de-bom-porque-desejamos-a-frase-sobre-escolhas-que-parecem-racionais/",
-     "hora": "01/12 23h43"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T23:43-03:00"
-  },
-  {
-   "assunto": "Bill Gates, Tim Cook e outros executivos lamentam morte de Buffett; veja homenagens",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "folha"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Mercado",
-     "titulo": "Bill Gates, Tim Cook e outros executivos lamentam morte de Buffett; veja homenagens",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/bill-gates-tim-cook-e-outros-executivos-lamentam-morte-de-buffett-veja-homenagens.shtml",
-     "hora": "01/12 22h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T22:00-03:00"
-  },
-  {
    "assunto": "Brasil faz hoje 1º leilão de baterias para armazenar energia, com Petrobras e gigantes do setor elétrico no páreo",
    "secao": "economia",
    "n_fontes": 1,
@@ -826,66 +130,521 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-02T00:00-03:00"
+  },
+  {
+   "assunto": "CNN Brasil busca o bi no Prêmio Caboré; resultado sai nesta quarta (2)",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "CNN Brasil busca o bi no Prêmio Caboré; resultado sai nesta quarta (2)",
+     "url": "https://www.cnnbrasil.com.br/economia/money/negocios/cnn-brasil-busca-o-bi-no-premio-cabore-resultado-sai-nesta-quarta-2/",
+     "hora": "02/12 00h01"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T00:01-03:00"
+  },
+  {
+   "assunto": "Calendário de dezembro 2026: veja datas de pagamento do INSS, Bolsa Família, pé-de-meia e mais",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Calendário de dezembro 2026: veja datas de pagamento do INSS, Bolsa Família, pé-de-meia e mais",
+     "url": "https://g1.globo.com/economia/noticia/2026/12/02/calendario-de-dezembro-2026.ghtml",
+     "hora": "02/12 00h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T00:00-03:00"
+  },
+  {
+   "assunto": "Casos de dengue aumentaram mais de 12 vezes desde 1990; Brasil concentra quase metade das infecções no mundo",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Casos de dengue aumentaram mais de 12 vezes desde 1990; Brasil concentra quase metade das infecções no mundo",
+     "url": "https://g1.globo.com/saude/noticia/2026/12/02/casos-de-dengue-aumentaram-mais-de-12-vezes-desde-1990-brasil-concentra-quase-metade-das-infeccoes-no-mundo.ghtml",
+     "hora": "02/12 00h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T00:00-03:00"
+  },
+  {
+   "assunto": "Chacina em Natal deixa 8 mortos: o que se sabe e o que ainda falta esclarecer sobre o crime",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Chacina em Natal deixa 8 mortos: o que se sabe e o que ainda falta esclarecer sobre o crime",
+     "url": "https://g1.globo.com/rn/rio-grande-do-norte/noticia/2026/12/02/chacina-em-natal-deixa-8-mortos-o-que-se-sabe-e-o-que-ainda-falta-esclarecer-sobre-o-crime.ghtml",
+     "hora": "02/12 00h01"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T00:01-03:00"
+  },
+  {
+   "assunto": "Comissão do Congresso analisa medida provisória que criou nova versão do Desenrola",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Comissão do Congresso analisa medida provisória que criou nova versão do Desenrola",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/02/comissao-do-congresso-analisa-medida-provisoria-que-criou-nova-versao-do-desenrola.ghtml",
+     "hora": "02/12 00h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T00:00-03:00"
+  },
+  {
+   "assunto": "DER-SP assume manutenção integral de ponte 'sem dono' entre SP e MG e encerra impasse de quase 10 anos",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "DER-SP assume manutenção integral de ponte 'sem dono' entre SP e MG e encerra impasse de quase 10 anos",
+     "url": "https://g1.globo.com/sp/ribeirao-preto-franca/noticia/2026/12/02/der-sp-assume-manutencao-integral-de-ponte-sem-dono-entre-sp-e-mg-e-encerra-impasse-de-quase-10-anos.ghtml",
+     "hora": "02/12 00h02"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T00:02-03:00"
+  },
+  {
+   "assunto": "De dúvida sobre 'à la minuta' a indiciamento por xenofobia: como prato típico gerou investigação de hostilidade a juiz nordestino no RS",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "De dúvida sobre 'à la minuta' a indiciamento por xenofobia: como prato típico gerou investigação de hostilidade a juiz nordestino no RS",
+     "url": "https://g1.globo.com/rs/rio-grande-do-sul/noticia/2026/12/02/a-la-minuta-indiciamento-xenofobia-como-prato-tipico-investigacao-juiz-nordestino-rs.ghtml",
+     "hora": "02/12 00h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T00:00-03:00"
+  },
+  {
+   "assunto": "De volta à planície, Haddad é sondado para dar aula na UFRJ e no exterior",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "De volta à planície, Haddad é sondado para dar aula na UFRJ e no exterior",
+     "url": "https://oglobo.globo.com/blogs/bernardo-mello-franco/post/2026/12/fora-do-governo-haddad-e-sondado-para-lecionar-em-stanford-e-na-ufrj.ghtml",
+     "hora": "02/12 00h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T00:00-03:00"
+  },
+  {
+   "assunto": "Defesa de Fábio Lino, presidente da OnilX, diz que empresário tinha intenção de devolver os valores de clientes",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Defesa de Fábio Lino, presidente da OnilX, diz que empresário tinha intenção de devolver os valores de clientes",
+     "url": "https://g1.globo.com/pr/norte-noroeste/noticia/2026/12/02/defesa-de-fabio-lino-presidente-da-onilx-intencao-de-devolver-valores-de-clientes.ghtml",
+     "hora": "02/12 00h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T00:00-03:00"
+  },
+  {
+   "assunto": "Deportada pelo ICE para país desconhecido, mãe deixa 4 filhos nos EUA e interrompe sonho universitário do mais velho",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Deportada pelo ICE para país desconhecido, mãe deixa 4 filhos nos EUA e interrompe sonho universitário do mais velho",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/02/deportada-pelo-ice-para-pais-desconhecido-mae-deixa-4-filhos-nos-eua-e-interrompe-sonho-universitario-do-mais-velho.ghtml",
+     "hora": "02/12 00h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T00:00-03:00"
+  },
+  {
+   "assunto": "Em crise financeira, Globo faz novas demissões",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Em crise financeira, Globo faz novas demissões",
+     "url": "https://revistaoeste.com/brasil/em-crise-financeira-globo-faz-novas-demissoes/",
+     "hora": "02/12 00h03"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T00:03-03:00"
+  },
+  {
+   "assunto": "Empresa apoiada pelo Pentágono fecha contrato para terras raras no interior de MG",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Empresa apoiada pelo Pentágono fecha contrato para terras raras no interior de MG",
+     "url": "https://g1.globo.com/mg/triangulo-mineiro/noticia/2026/12/02/empresa-apoiada-pelo-pentagono-fecha-contrato-para-terras-raras-no-interior-de-mg.ghtml",
+     "hora": "02/12 00h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T00:00-03:00"
+  },
+  {
+   "assunto": "Epicteto, filósofo estoico: “Não se proclame filósofo; mostre suas ideias nas ações”, a crítica às pessoas que falam muito e fazem pouco",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Epicteto, filósofo estoico: “Não se proclame filósofo; mostre suas ideias nas ações”, a crítica às pessoas que falam muito e fazem pouco",
+     "url": "https://oantagonista.com.br/ladooa/entretenimento/epicteto-filosofo-estoico-nao-se-proclame-filosofo-mostre-suas-ideias-nas-acoes-a-critica-as-pessoas-que-falam-muito-e-fazem-pouco/",
+     "hora": "02/12 00h13"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T00:13-03:00"
+  },
+  {
+   "assunto": "Ex-BBB Vó Naná é ré em processo de rachadinha envolvendo deputado estadual: 'Ilação', diz defesa",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Ex-BBB Vó Naná é ré em processo de rachadinha envolvendo deputado estadual: 'Ilação', diz defesa",
+     "url": "https://g1.globo.com/sp/campinas-regiao/noticia/2026/12/02/ex-bbb-vo-nana-re-processo-rachadinha-envolvendo-deputado-estadual-ilacao-defesa.ghtml",
+     "hora": "02/12 00h00"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-02T00:00-03:00",
+   "lixo": true
+  },
+  {
+   "assunto": "Fazenda vê possibilidade de PIB negativo no 3º trimestre com ‘ápice’ de efeito restritivo da Selic",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Fazenda vê possibilidade de PIB negativo no 3º trimestre com ‘ápice’ de efeito restritivo da Selic",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/02/fazenda-ve-possibilidade-de-pib-negativo-no-3o-trimestre-com-apice-de-efeito-restritivo-da-selic.ghtml",
+     "hora": "02/12 00h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T00:00-03:00"
+  },
+  {
+   "assunto": "Horóscopo de hoje: veja previsão para seu signo no dia 2/12",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Horóscopo de hoje: veja previsão para seu signo no dia 2/12",
+     "url": "https://oglobo.globo.com/cultura/horoscopo/noticia/2026/12/02/horoscopo-de-hoje-veja-previsao-para-seu-signo-no-dia-212.ghtml",
+     "hora": "02/12 00h01"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-02T00:01-03:00",
+   "lixo": true
+  },
+  {
+   "assunto": "IBGE divulga hoje o PIB do 3º tri: veja por que analistas esperam a primeira retração da economia em 5 anos",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "IBGE divulga hoje o PIB do 3º tri: veja por que analistas esperam a primeira retração da economia em 5 anos",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/02/ibge-divulga-hoje-o-pib-do-3o-tri-veja-por-que-analistas-esperam-a-primeira-retracao-da-economia-em-5-anos.ghtml",
+     "hora": "02/12 00h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T00:00-03:00"
+  },
+  {
+   "assunto": "Imposto do pecado: 58% das emendas à MP pedem redução de taxa sobre produtos que fazem mal à saúde ou ao meio ambiente",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Imposto do pecado: 58% das emendas à MP pedem redução de taxa sobre produtos que fazem mal à saúde ou ao meio ambiente",
+     "url": "https://g1.globo.com/politica/noticia/2026/12/02/imposto-do-pecado-58percent-das-emendas-a-mp-pedem-reducao-de-taxa-sobre-produtos-que-fazem-mal-a-saude-ou-ao-meio-ambiente.ghtml",
+     "hora": "02/12 00h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T00:00-03:00"
+  },
+  {
+   "assunto": "Justiça nega quase 79 mil medidas protetivas em dez meses e supera recorde de 2025",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Justiça nega quase 79 mil medidas protetivas em dez meses e supera recorde de 2025",
+     "url": "https://g1.globo.com/politica/noticia/2026/12/02/medidas-protetivas-no-brasil.ghtml",
+     "hora": "02/12 00h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T00:00-03:00"
+  },
+  {
+   "assunto": "Lula planeja ser, aos 85 anos, um Getúlio vivo",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Lula planeja ser, aos 85 anos, um Getúlio vivo",
+     "url": "https://oglobo.globo.com/opiniao/elio-gaspari/coluna/2026/12/lula-planeja-ser-aos-85-anos-um-getulio-vivo.ghtml",
+     "hora": "02/12 00h05"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T00:05-03:00"
+  },
+  {
+   "assunto": "Líderes do governo se reúnem e devem discutir novo pacote fiscal com Moretti",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Líderes do governo se reúnem e devem discutir novo pacote fiscal com Moretti",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/02/lideres-do-governo-se-reunem-e-devem-discutir-novo-pacote-fiscal-com-moretti.ghtml",
+     "hora": "02/12 00h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T00:00-03:00"
+  },
+  {
+   "assunto": "Mega da Virada 2026: saiba o valor, como fazer bolão e prazo de aposta",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Mega da Virada 2026: saiba o valor, como fazer bolão e prazo de aposta",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/02/mega-da-virada-2026-saiba-o-valor-como-fazer-bolao-e-prazo-de-aposta.ghtml",
+     "hora": "02/12 00h00"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-02T00:00-03:00",
+   "lixo": true
+  },
+  {
+   "assunto": "Missão inédita e mísseis no espaço: o que se sabe sobre a nova arma espacial testada pela China",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Missão inédita e mísseis no espaço: o que se sabe sobre a nova arma espacial testada pela China",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/02/missao-inedita-e-misseis-no-espaco-o-que-se-sabe-sobre-a-nova-arma-espacial-testada-pela-china.ghtml",
+     "hora": "02/12 00h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T00:00-03:00"
+  },
+  {
+   "assunto": "Mudanças pontuais ajudam a renovar a casa antes do fim do ano",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Mudanças pontuais ajudam a renovar a casa antes do fim do ano",
+     "url": "https://g1.globo.com/rj/regiao-dos-lagos/especial-publicitario/vilarejo/vilarejo-solucao-em-casa/noticia/2026/12/02/mudancas-pontuais-ajudam-a-renovar-a-casa-antes-do-fim-do-ano.ghtml",
+     "hora": "02/12 00h03"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T00:03-03:00"
+  },
+  {
+   "assunto": "Nos mares, o fundo do poço de Trump",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Nos mares, o fundo do poço de Trump",
+     "url": "https://oglobo.globo.com/mundo/eduardo-graca/coluna/2026/12/nos-mares-o-fundo-do-poco-de-trump.ghtml",
+     "hora": "02/12 00h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T00:00-03:00"
   }
  ],
  "em_pautas": {
-  "lula-trabuco-fazenda-haddad-usp": {
-   "secao": "politica",
-   "n_fontes": 1,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Resumão diário do JN: Responsabilidade fiscal 'não é escolha de ocasião', diz futuro ministro da Fazenda; STF cobra punição para crimes ambientais na Amazônia",
-     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/01/resumao-diario-do-jn-jn-responsabilidade-fiscal-nao-e-escolha-de-ocasiao-diz-futuro-ministro-da-fazenda-stf-cobra-punicao-para-crimes-ambientais-na-amazonia.ghtml",
-     "hora": "01/12 21h42"
-    }
-   ]
-  },
   "warren-buffett-morre-96-anos": {
    "secao": "mundo",
-   "n_fontes": 2,
+   "n_fontes": 1,
    "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Testamento de Warren Buffett deixa 0,5% da fortuna para herdeiros, que ainda dividirão quantia bilionária",
-     "url": "https://g1.globo.com/economia/noticia/2026/12/02/heranca-warren-buffett.ghtml",
-     "hora": "02/12 00h00"
-    },
-    {
-     "veiculo": "Estadão Economia",
-     "titulo": "O que vai acontecer com o patrimônio de Warren Buffett após a sua morte? Quem herda sua fortuna?",
-     "url": "https://www.estadao.com.br/economia/quem-herda-fortuna-warren-buffett-npr/",
-     "hora": "01/12 22h44"
-    },
     {
      "veiculo": "O Globo",
      "titulo": "Uma lenda do mercado financeiro: veja as principais lições de Warren Buffett, megainvestidor que morreu aos 96 anos",
      "url": "https://oglobo.globo.com/economia/financas/noticia/2026/12/02/uma-lenda-do-mercado-financeiro-veja-as-principais-licoes-de-warren-buffett-megainvestidor-que-morreu-aos-96-anos.ghtml",
      "hora": "02/12 00h00"
-    },
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Como investir como Warren Buffett: 5 lições do maior investidor de todos os tempos",
-     "url": "https://www.infomoney.com.br/business/global/como-investir-como-warren-buffett-5-licoes-do-maior-investidor-de-todos-os-tempos/",
-     "hora": "01/12 22h50"
-    },
-    {
-     "veiculo": "BBC News Brasil",
-     "titulo": "Warren Buffett, 'sábio' dos investimentos e magnata de hábitos modestos, morre aos 96 anos",
-     "url": "https://www.bbc.com/portuguese/articles/cr1ew469x1pyo?at_medium=RSS&at_campaign=rss",
-     "hora": "01/12 22h54"
-    }
-   ]
-  },
-  "michael-caine-morre": {
-   "secao": "mundo",
-   "n_fontes": 1,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Michael Caine morre aos 93 anos; ator britânico atuou em mais de 100 filmes ao longo de oito décadas de carreira",
-     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/01/michael-caine-morre-aos-93-anos-ator-britanico-atuou-em-mais-de-100-filmes-ao-longo-de-oito-decadas-de-carreira.ghtml",
-     "hora": "01/12 23h10"
     }
    ]
   },
@@ -914,7 +673,7 @@
    "ultima": "02/12 00h00",
    "ultima_iso": "2026-12-02T00:00-03:00",
    "pauta_atualizada_em": "2026-11-30T18:49-03:00",
-   "horas_sem_atualizar": 29.4,
+   "horas_sem_atualizar": 29.5,
    "principal": false,
    "manchetes": [
     {
@@ -932,17 +691,16 @@
    ]
   },
   "lula-trabuco-fazenda-haddad-usp": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 1,
+   "n_fontes": 1,
    "fontes": [
-    "estadao",
     "g1"
    ],
    "n_fontes_90min": 1,
    "ultima": "01/12 21h42",
    "ultima_iso": "2026-12-01T21:42-03:00",
    "pauta_atualizada_em": "2026-12-01T14:48-03:00",
-   "horas_sem_atualizar": 9.4,
+   "horas_sem_atualizar": 9.5,
    "principal": true,
    "manchetes": [
     {
@@ -950,12 +708,6 @@
      "titulo": "Resumão diário do JN: Responsabilidade fiscal 'não é escolha de ocasião', diz futuro ministro da Fazenda; STF cobra punição para crimes ambientais na Amazônia",
      "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/01/resumao-diario-do-jn-jn-responsabilidade-fiscal-nao-e-escolha-de-ocasiao-diz-futuro-ministro-da-fazenda-stf-cobra-punicao-para-crimes-ambientais-na-amazonia.ghtml",
      "hora": "01/12 21h42"
-    },
-    {
-     "veiculo": "Estadão Política",
-     "titulo": "A boa escolha do Trabuco para o Ministério da Fazenda",
-     "url": "https://www.estadao.com.br/politica/blog-do-fausto-macedo/a-boa-escolha-do-trabuco-para-o-ministerio-da-fazenda/",
-     "hora": "01/12 18h01"
     }
    ]
   },
@@ -969,7 +721,7 @@
    "ultima": "01/12 21h13",
    "ultima_iso": "2026-12-01T21:13-03:00",
    "pauta_atualizada_em": "2026-12-01T18:49-03:00",
-   "horas_sem_atualizar": 5.4,
+   "horas_sem_atualizar": 5.5,
    "principal": true,
    "manchetes": [
     {
@@ -990,7 +742,7 @@
    "ultima": "01/12 18h47",
    "ultima_iso": "2026-12-01T18:47-03:00",
    "pauta_atualizada_em": "2026-11-30T15:51-03:00",
-   "horas_sem_atualizar": 32.3,
+   "horas_sem_atualizar": 32.5,
    "principal": false,
    "manchetes": [
     {
@@ -1011,7 +763,7 @@
    "ultima": "01/12 19h49",
    "ultima_iso": "2026-12-01T19:49-03:00",
    "pauta_atualizada_em": "2026-12-01T10:48-03:00",
-   "horas_sem_atualizar": 13.4,
+   "horas_sem_atualizar": 13.5,
    "principal": false,
    "manchetes": [
     {
@@ -1033,7 +785,7 @@
    "ultima": "01/12 21h20",
    "ultima_iso": "2026-12-01T21:20-03:00",
    "pauta_atualizada_em": "2026-12-01T10:48-03:00",
-   "horas_sem_atualizar": 13.4,
+   "horas_sem_atualizar": 13.5,
    "principal": false,
    "manchetes": [
     {
@@ -1060,7 +812,7 @@
    "ultima": "01/12 21h28",
    "ultima_iso": "2026-12-01T21:28-03:00",
    "pauta_atualizada_em": "2026-12-01T18:49-03:00",
-   "horas_sem_atualizar": 5.4,
+   "horas_sem_atualizar": 5.5,
    "principal": true,
    "manchetes": [
     {
@@ -1081,7 +833,7 @@
    "ultima": "01/12 23h10",
    "ultima_iso": "2026-12-01T23:10-03:00",
    "pauta_atualizada_em": "2026-12-01T14:00-03:00",
-   "horas_sem_atualizar": 10.2,
+   "horas_sem_atualizar": 10.3,
    "principal": false,
    "manchetes": [
     {
@@ -1104,7 +856,7 @@
    "ultima": "02/12 00h00",
    "ultima_iso": "2026-12-02T00:00-03:00",
    "pauta_atualizada_em": "2026-12-01T21:33-03:00",
-   "horas_sem_atualizar": 2.6,
+   "horas_sem_atualizar": 2.8,
    "principal": false,
    "manchetes": [
     {
@@ -1811,92 +1563,33 @@
    ],
    "n_fontes": 3,
    "em": "2026-12-01T21:44-03:00"
+  },
+  {
+   "tipo": "novo",
+   "pid": null,
+   "id": null,
+   "chave": [
+    "admite",
+    "conversando",
+    "conversas",
+    "erika",
+    "futuro",
+    "hilton",
+    "momento",
+    "mudanca",
+    "nega",
+    "politico",
+    "psol",
+    "sigo",
+    "troca"
+   ],
+   "n_fontes": 3,
+   "em": "2026-12-02T00:10-03:00"
   }
  ],
- "breves_no_feed": 12,
- "breves_faltam": 0,
+ "breves_no_feed": 7,
+ "breves_faltam": 5,
  "breves_sugeridas": [
-  {
-   "assunto": "TSE decide que autodeclaração de gênero para fins eleitorais pode ser contestada",
-   "secao": "politica",
-   "n_fontes": 5,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "TSE decide que autodeclaração de gênero para fins eleitorais pode ser contestada",
-     "url": "https://g1.globo.com/politica/noticia/2026/12/02/tse-decide-que-autodeclaracao-de-genero-para-fins-eleitorais-pode-ser-contestada.ghtml",
-     "hora": "02/12 00h00"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "TSE confirma fraude à cota de gênero e cassa chapa do Solidariedade em Araucária, no Paraná",
-     "url": "https://g1.globo.com/pr/parana/noticia/2026/12/01/tse-confirma-fraude-a-cota-de-genero-e-cassa-chapa-do-solidariedade-em-araucaria-no-parana.ghtml",
-     "hora": "01/12 23h41"
-    },
-    {
-     "veiculo": "Folha Poder",
-     "titulo": "TSE vê fraude à cota de gênero de candidato que se declarou mulher trans e fez campanha como homem",
-     "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/tse-ve-fraude-a-cota-de-genero-de-candidato-que-se-declarou-mulher-trans-e-fez-campanha-como-homem.shtml",
-     "hora": "01/12 22h46"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "TSE barra fraude em cota de gênero e decide que autodeclaração não basta",
-     "url": "https://www.metropoles.com/brasil/tse-barra-fraude-em-cota-de-genero-e-decide-que-autodeclaracao-nao-basta",
-     "hora": "01/12 22h27"
-    }
-   ]
-  },
-  {
-   "assunto": "Câmara dos EUA aprova projeto que obrigaria o Departamento de Justiça a divulgar todos os 'Arquivos Epstein'",
-   "secao": "mundo",
-   "n_fontes": 3,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Câmara dos EUA aprova projeto que obrigaria o Departamento de Justiça a divulgar todos os 'Arquivos Epstein'",
-     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/01/camara-dos-eua-aprova-projeto-que-obrigaria-o-departamento-de-justica-a-divulgar-todos-os-arquivos-epstein.ghtml",
-     "hora": "01/12 23h46"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Caso Epstein: Câmara dos EUA aprova projeto para ampliar acesso a arquivos",
-     "url": "https://www.metropoles.com/mundo/caso-epstein-camara-dos-eua-aprova-projeto-para-ampliar-acesso-a-arquivos",
-     "hora": "01/12 23h08"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Câmara dos EUA aprova projeto para divulgação de mais arquivos Epstein",
-     "url": "https://www.cnnbrasil.com.br/internacional/camara-dos-eua-aprova-projeto-para-divulgacao-de-mais-arquivos-epstein/",
-     "hora": "01/12 22h25"
-    }
-   ]
-  },
-  {
-   "assunto": "PF anuncia força-tarefa para combater o crime organizado na América do Sul",
-   "secao": "brasil",
-   "n_fontes": 3,
-   "manchetes": [
-    {
-     "veiculo": "Gazeta do Povo República",
-     "titulo": "PF anuncia força-tarefa para combater o crime organizado na América do Sul",
-     "url": "https://www.gazetadopovo.com.br/republica/pf-anuncia-forca-tarefa-para-combater-o-crime-organizado-na-america-do-sul/",
-     "hora": "01/12 23h21"
-    },
-    {
-     "veiculo": "CartaCapital",
-     "titulo": "Força-tarefa da Interpol vai atuar nos 12 países da América do Sul",
-     "url": "https://www.cartacapital.com.br/sociedade/forca-tarefa-da-interpol-vai-atuar-nos-12-paises-da-america-do-sul/",
-     "hora": "01/12 22h34"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "PF anuncia força-tarefa para combater crime organizado na América do Sul",
-     "url": "https://jovempan.com.br/brasil/pf-anuncia-forca-tarefa-para-combater-crime-organizado-na-america-do-sul/",
-     "hora": "01/12 22h15"
-    }
-   ]
-  },
   {
    "assunto": "Alerta laranja: Frente fria avança e aumenta risco de temporais em SP, Minas e PR nesta quarta-feira; veja previsão",
    "secao": "brasil",
@@ -1917,102 +1610,39 @@
    ]
   },
   {
-   "assunto": "CEO da Nvidia deixa Congresso dos EUA após mais de 11 horas de depoimento",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "CEO da Nvidia deixa Congresso dos EUA após mais de 11 horas de depoimento",
-     "url": "https://www.cnnbrasil.com.br/internacional/ceo-da-nvidia-deixa-congresso-dos-eua-apos-mais-de-11-horas-de-depoimento/",
-     "hora": "01/12 22h54"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "No Congresso americano, CEO da Nvidia nega ter vazado segredos comerciais para espiã chinesa",
-     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/01/no-congresso-americano-ceo-da-nvidia-nega-ter-vazado-segredos-comerciais-para-espia-chinesa.ghtml",
-     "hora": "01/12 22h29"
-    }
-   ]
-  },
-  {
-   "assunto": "Ivete Sangalo manda recado ao filho após polêmica em campeonato",
-   "secao": "esportes",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Ivete Sangalo manda recado ao filho após polêmica em campeonato",
-     "url": "https://www.metropoles.com/celebridades/ivete-sangalo-manda-recado-ao-filho-apos-polemica-em-campeonato",
-     "hora": "01/12 23h51"
-    },
-    {
-     "veiculo": "Veja",
-     "titulo": "A reação de Ivete Sangalo em post do filho sobre campeonato de jiu-jítsu",
-     "url": "https://veja.abril.com.br/cultura/a-reacao-de-ivete-sangalo-em-post-do-filho-sobre-campeonato-de-jiu-jitsu/",
-     "hora": "01/12 22h11"
-    },
-    {
-     "veiculo": "Veja",
-     "titulo": "Filho de Ivete, Marcelo Sangalo se pronuncia após polêmica em luta de jiu-jítsu",
-     "url": "https://veja.abril.com.br/cultura/filho-de-ivete-marcelo-sangalo-se-pronuncia-apos-polemica-em-luta-de-jiu-jitsu/",
-     "hora": "01/12 22h07"
-    }
-   ]
-  },
-  {
-   "assunto": "Lula orienta Alckmin a priorizar no Ministério da Segurança Pública cerco a finanças de facções",
+   "assunto": "Senado vota projeto que facilita a indicação de políticos para o comando de agências reguladoras nesta quarta",
    "secao": "politica",
    "n_fontes": 2,
    "manchetes": [
     {
-     "veiculo": "Folha Cotidiano",
-     "titulo": "Lula orienta Alckmin a priorizar no Ministério da Segurança Pública cerco a finanças de facções",
-     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/lula-orienta-alckmin-a-priorizar-no-ministerio-da-seguranca-publica-cerco-a-financas-de-faccoes.shtml",
-     "hora": "01/12 23h00"
-    },
-    {
      "veiculo": "g1",
-     "titulo": "Novo Ministério da Segurança, comandado por Geraldo Alckmin, focará na retomada de territórios controlados pelo crime organizado",
-     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/01/novo-ministerio-da-seguranca-comandado-por-geraldo-alckmin-focara-na-retomada-de-territorios-controlados-pelo-crime-organizado.ghtml",
-     "hora": "01/12 22h16"
-    }
-   ]
-  },
-  {
-   "assunto": "Missão inédita e mísseis no espaço: o que se sabe sobre a nova arma espacial testada pela China",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Missão inédita e mísseis no espaço: o que se sabe sobre a nova arma espacial testada pela China",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/02/missao-inedita-e-misseis-no-espaco-o-que-se-sabe-sobre-a-nova-arma-espacial-testada-pela-china.ghtml",
+     "titulo": "Senado vota projeto que facilita a indicação de políticos para o comando de agências reguladoras nesta quarta",
+     "url": "https://g1.globo.com/politica/noticia/2026/12/02/senado-vota-projeto-que-facilita-a-indicacao-de-politicos-para-o-comando-de-agencias-reguladoras-nesta-quarta.ghtml",
      "hora": "02/12 00h00"
     },
     {
-     "veiculo": "CNN Brasil",
-     "titulo": "EUA entram em alerta após China testar arma espacial em órbita, diz agência",
-     "url": "https://www.cnnbrasil.com.br/internacional/eua-entram-em-alerta-apos-china-testar-arma-espacial-em-orbita-diz-agencia/",
-     "hora": "01/12 22h14"
+     "veiculo": "O Globo",
+     "titulo": "Senado deve votar hoje projeto que flexibiliza indicações para agências reguladoras",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/02/senado-deve-votar-hoje-projeto-que-flexibiliza-indicacoes-para-agencias-reguladoras.ghtml",
+     "hora": "02/12 00h00"
     }
    ]
   }
  ],
- "ultima_rodada": "2026-12-01T21:50-03:00",
+ "ultima_rodada": "2026-12-02T00:10-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 6 h",
-  "CNN Brasil": "ok: 60 itens, 58 nas últimas 6 h",
+  "CNN Brasil": "ok: 60 itens, 56 nas últimas 6 h",
   "Agência Brasil": "ok: 10 itens, 10 nas últimas 6 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 6 h",
   "g1": "ok: 100 itens, 100 nas últimas 6 h",
-  "g1 Política": "ok: 100 itens, 10 nas últimas 6 h",
+  "g1 Política": "ok: 100 itens, 9 nas últimas 6 h",
   "g1 Economia": "ok: 100 itens, 7 nas últimas 6 h",
-  "g1 Mundo": "ok: 100 itens, 5 nas últimas 6 h",
+  "g1 Mundo": "ok: 100 itens, 4 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 6 h",
-  "ge": "ok: 100 itens, 72 nas últimas 6 h",
-  "Folha Poder": "ok: 100 itens, 9 nas últimas 6 h",
-  "Folha Mercado": "ok: 100 itens, 15 nas últimas 6 h",
+  "ge": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
+  "Folha Poder": "ok: 100 itens, 8 nas últimas 6 h",
+  "Folha Mercado": "ok: 100 itens, 14 nas últimas 6 h",
   "Folha Cotidiano": "ok: 100 itens, 11 nas últimas 6 h",
   "Folha Mundo": "ok: 100 itens, 10 nas últimas 6 h",
   "Folha Educação": "ok: 100 itens, 1 nas últimas 6 h",
@@ -2021,16 +1651,16 @@
   "BBC News Brasil": "ok: 31 itens, 3 nas últimas 6 h",
   "Agência Senado": "ok: 15 itens, 1 nas últimas 6 h",
   "Agência Câmara": "ok: 20 itens, 6 nas últimas 6 h",
-  "Estadão Política": "ok: 20 itens, 12 nas últimas 6 h",
-  "Estadão Economia": "ok: 20 itens, 12 nas últimas 6 h",
+  "Estadão Política": "ok: 20 itens, 9 nas últimas 6 h",
+  "Estadão Economia": "ok: 20 itens, 11 nas últimas 6 h",
   "Estadão Brasil": "ok: 20 itens, 4 nas últimas 6 h",
   "Estadão Internacional": "ok: 20 itens, 1 nas últimas 6 h",
-  "O Globo": "ok: 100 itens, 57 nas últimas 6 h",
-  "Valor Econômico": "ok: 100 itens, 41 nas últimas 6 h",
-  "Exame": "ok: 25 itens, 17 nas últimas 6 h",
+  "O Globo": "ok: 100 itens, 54 nas últimas 6 h",
+  "Valor Econômico": "ok: 100 itens, 37 nas últimas 6 h",
+  "Exame": "ok: 25 itens, 16 nas últimas 6 h",
   "Veja": "ok: 20 itens, 20 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 4 nas últimas 6 h",
-  "DW Brasil": "ok: 65 itens, 4 nas últimas 6 h",
+  "DW Brasil": "ok: 65 itens, 3 nas últimas 6 h",
   "Gazeta do Povo República": "ok: 54 itens, 8 nas últimas 6 h",
   "Gazeta do Povo Economia": "ok: 34 itens, 2 nas últimas 6 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 6 h",
