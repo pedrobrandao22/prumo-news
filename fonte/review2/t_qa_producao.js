@@ -70,7 +70,7 @@ async function convite(A) { await ev(A, () => go('me')); await sleep(400); await
   const pid = await ev(B, () => FEED.pautas[0].id);
   await ev(B, p => abrirMateria(p), pid); await esperar(B, () => !!document.querySelector('#layer .fc105-mc'), null, 5000); await ev(B, () => document.querySelector('#layer .fc105-mc').scrollIntoView({ block: 'center' })); await sleep(500);
   ok(await ev(B, () => [...document.querySelectorAll('#layer .fc105-mc .btn')].every(x => { const r = x.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && x.scrollWidth <= x.clientWidth + 1 })), 'matéria em 360px com texto grande: "Publicar comentário" e "No story" cabem na tela');
-  ok(await ev(B, () => !!document.querySelector('#layer .fc105-mc [data-cn102envp] path[d^="M4 5.5"]')), '"Publicar comentário" com ícone de comentário');
+  ok(await ev(B, () => /Repostar com comentário/.test((document.querySelector('#layer .fc105-mc [data-cn102envp]') || {}).textContent || '') && !/Publicar comentário/.test(document.querySelector('#layer .fc105-mc').textContent)), 'o repost da matéria chama "Repostar com comentário" (02/12)');
   await B.screenshot({ path: SH + 'qa-producao-materia-360.png' });
   await ev(B, () => document.querySelector('#layer .fc105-mc [data-cn102envs]').click()); await esperar(B, () => ED && ED.modo === 'story' && ED.st.els.some(e => e.t === 'nt'), null, 6000); await sleep(700);
   ok(await ev(B, () => [...document.querySelectorAll('#layer .ce-bot .ce-pub span')].every(s => s.scrollWidth <= s.clientWidth + 1) && [...document.querySelectorAll('#layer .ce-bot .ce-pub')].every(x => x.getBoundingClientRect().right <= innerWidth)), 'story em 360px: "Melhores amigos" e "Seu story" inteiros');
