@@ -30,9 +30,24 @@ texto de volta no pedido da tarefa.
 | Manhã | Notícias | Novas | Atualizadas | Saíram | Breves | Com Direita e Esquerda |
 | --- | --- | --- | --- | --- | --- | --- |
 | 27/11 | 30 | 5 | 6 (3 com texto novo) | 10 | 12 | 3 |
+| 28/11 (saiu às 10h25) | 30 | 1 | 15 (5 com texto novo) | 5 | 7 | 3 |
+| 29/11 | 29 | 2 | 20 (17 com texto novo) | 6 | 14 | 4 |
 
 27/11: publicou às 6h58 (uns 6 minutos), 0 erros no validador (64 avisos; a edição anterior tinha 76), manchete nova
 (Trabuco na Fazenda). Não leu nenhuma página: escreveu só com títulos e lides de novidades.json. Pontos fracos frente
 às manhãs antigas: bem menos notícias atualizadas (6 contra 12 a 17) e menos breves (12 contra 15 a 18).
 "Novas" = notícia que não estava na edição da véspera; "atualizadas" = título ou texto mudou. A rodada antiga levava
 cerca de 15 minutos, com 5 subagentes.
+
+28/11: primeira manhã com o pedido reforçado (ler as fontes do topo da Capa, validar com --topo, regra do topo como
+ERRO). Às 8h05, mais de 1 hora depois de começar, ainda não havia edição nem registro em rodadas.json (as manhãs
+anteriores publicavam em 6 a 8 minutos). Causa não confirmada: não dá para ver a sessão daqui. Às 8h a regra do topo
+voltou a ser só AVISO no validar.py (TOPO_ERRO = False). O pedido da tarefa continua o reforçado.
+28/11, causa achada: a rodada ficou parada esperando o Pedro responder a um pedido de autorização (leitura de página). Ele
+respondeu às 10h21 e a edição saiu às 10h25. A nota da rodada diz "Nenhuma página aberta (leitura negada, 0 de 16)". Ou seja:
+tarefa agendada não consegue abrir página sem alguém aprovar. O pedido em manha-incremental.md foi reescrito para trabalhar com
+títulos e resumos da busca e nunca esperar resposta; a troca no pedido da tarefa depende do sim do Pedro.
+29/11: publicou às 7h03 (11 minutos), 0 erros no validador. Não abriu página ("leitura bloqueada; só buscas, 15") e não
+travou. Topo da Capa: manchete e os três destaques de Política e Economia com versão de lado (três com Direita e Esquerda),
+todos como cobertura, quatro com visual. O pedido da tarefa ainda é o de 27/11 (manda abrir páginas); o corrigido, em
+manha-incremental.md, espera o sim do Pedro.

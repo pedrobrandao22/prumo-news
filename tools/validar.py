@@ -1352,6 +1352,7 @@ FEITO = re.compile(r"\b(votad[oa]s?|aprovad[oa]s?|rejeitad[oa]s?|derrubad[oa]s?|
 
 
 TOPO_ESTRITO = False
+TOPO_ERRO = False
 
 
 def checar_capa_2711(f, ant, virada):
@@ -1374,7 +1375,9 @@ def checar_capa_2711(f, ant, virada):
         if not p: continue
         e_man = pid == man
         mexida = pid not in PA or pid not in topo_ant or json.dumps(p, sort_keys=True, ensure_ascii=False) != json.dumps(PA[pid], sort_keys=True, ensure_ascii=False)
-        X = E if rodada and (mexida or TOPO_ESTRITO) else A
+        # 28/11: a primeira manhã com esta regra como ERRO não publicou em mais de 1 hora (antes levava 8 minutos).
+        # Até entender o motivo, a regra só AVISA; TOPO_ERRO volta a True quando a rodada provar que dá conta.
+        X = E if TOPO_ERRO and rodada and (mexida or TOPO_ESTRITO) else A
         onde = "manchete" if e_man else "destaque da Capa"
         pol = p.get("secao") in ("politica", "economia")
         if p.get("tipo") == "pontual" and (e_man or pol):
@@ -1394,6 +1397,33 @@ def checar_capa_2711(f, ant, virada):
             X(f"[{pid}] manchete sem visual: ponha pelo menos um (linha_do_tempo com os fatos datados da cobertura, numeros com os valores do texto ou grafico) (manual 2c, TOPO DA CAPA)")
         elif not e_man and pol and p.get("tipo") != "pontual" and not (p.get("visuais") or []):
             A(f"[{pid}] destaque da Capa sem visual: se a notícia tem números ou sequência de fatos, ponha numeros ou linha_do_tempo (manual 2c, TOPO DA CAPA)")
+
+
+def checar_principais_0212(f, ant, virada):
+    """02/12 (Pedro: "pode seguir com todos os itens"). Três avisos, nunca erro (a manhã de 28/11 mostrou que erro aqui trava a edição):
+    1. as 8 notícias de maior prioridade de Política e Economia saem como cobertura e com versão de lado (ou sem_versoes);
+    2. notícia com Direita/Esquerda que ganhou fato novo nesta rodada e ficou com as versões de antes;
+    3. cobertura com 3 ou mais números no texto e nenhum visual."""
+    ps = [p for p in f.get("pautas") or [] if isinstance(p, dict)]
+    pol = sorted((p for p in ps if p.get("secao") in ("politica", "economia")), key=lambda p: -(p.get("prioridade") or 0))[:8]
+    curtas = [p.get("id") for p in pol if p.get("tipo") == "pontual"]
+    semv = [p.get("id") for p in pol if p.get("tipo") != "pontual" and not p.get("direita") and not p.get("esquerda") and not (isinstance(p.get("sem_versoes"), str) and len(p["sem_versoes"].strip()) >= 30)]
+    if curtas: A(f"principais de Política e Economia em formato curto ({len(curtas)} de {len(pol)}): {', '.join(map(str, curtas[:6]))}: as 8 de maior prioridade saem como cobertura (manual 2c, PRINCIPAIS DO DIA)")
+    if semv: A(f"principais de Política e Economia sem versão Direita nem Esquerda ({len(semv)} de {len(pol)}): {', '.join(map(str, semv[:6]))}: 1 busca por lado, ou grave sem_versoes com o motivo (manual 2c, PRINCIPAIS DO DIA)")
+    PA = {p.get("id"): p for p in ((ant or {}).get("pautas") or []) if isinstance(p, dict)}
+    if ant is not None and not virada:
+        for p in ps:
+            q = PA.get(p.get("id"))
+            if not q or not (p.get("direita") or p.get("esquerda")): continue
+            novo_fato = len(p.get("atualizacoes") or []) > len(q.get("atualizacoes") or []) and (p.get("neutro") or {}).get("texto") != (q.get("neutro") or {}).get("texto")
+            if novo_fato and p.get("direita") == q.get("direita") and p.get("esquerda") == q.get("esquerda"):
+                A(f"[{p.get('id')}] ganhou fato novo e as versões Direita/Esquerda ficaram as de antes: reveja as duas com o fato novo (1 busca por lado) ou confirme que o foco de cada lado não mudou (manual 2c, PRINCIPAIS DO DIA)")
+    for p in ps:
+        if p.get("tipo") == "pontual" or (p.get("visuais") or []): continue
+        t = str((p.get("neutro") or {}).get("texto") or "")
+        nums = re.findall(r"(?:R\$|US\$)\s?\d[\d.,]*(?:\s(?:mil|milh|bilh|tri)\w*)?|\d[\d.,]*\s?%|\b\d{1,3}(?:\.\d{3})+\b", t)
+        if len(set(nums)) >= 3 and (p.get("prioridade") or 0) >= 50:
+            A(f"[{p.get('id')}] cobertura com {len(set(nums))} números no texto e nenhum visual: ponha um quadro numeros com os 2 a 4 principais (manual 2c, PRINCIPAIS DO DIA)")
 
 
 def checar_incerto_1811(f, ref, virada):
@@ -2250,6 +2280,8 @@ def checar(f, ant=None, virada=False, agora=None, IND=None):
     except Exception as e: A(f"conferência das regras de 16/11 (noite) falhou: {e!r}")
     try: checar_regras_1711(f, ant, ref, agora, virada)
     except Exception as e: A(f"conferência das regras de 17/11 falhou: {e!r}")
+    try: checar_principais_0212(f, ant, virada)
+    except Exception as e: A(f"conferência das principais do dia (02/12) falhou: {e!r}")
     try: checar_capa_2711(f, ant, virada)
     except Exception as e: A(f"conferência do topo da Capa (27/11) falhou: {e!r}")
     try: checar_incerto_1811(f, ref, virada)

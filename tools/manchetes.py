@@ -240,7 +240,7 @@ PAISES = set("""eua israel irao ucrania russia china gaza europa franca argentin
     taiwan libia iraque jordania catar emirados dubai haiti nicaragua honduras guatemala panama iemen kiev moscou pequim
     washington""".split())
 
-BREVES_ALVO = 12  # 20/11: abaixo disso a rodada rápida repõe breves (até 4 por rodada)
+BREVES_ALVO = 15  # 20/11: abaixo disso a rodada rápida repõe breves (até 4 por rodada); 02/12: de 12 para 15 (as edições saíam com 9 a 14)
 
 
 def lixo(titulo):
@@ -533,7 +533,7 @@ def analisar(itens_todos, feed, agora, horas=6, anterior=None, oficiais=None, ro
             "acionar": bool(ativos), "acionar_motivo": motivo, "acionar_itens": ativos[:12], "regra": REGRA,
             "novos": novos[:30], "em_pautas": em_pautas, "novos_relatos": novos_relatos,
             "fotos_livres": fl[:40], "avaliados": avaliados,
-            "breves_no_feed": n_breves, "breves_faltam": max(0, BREVES_ALVO - n_breves), "breves_sugeridas": sugeridas[:8],
+            "breves_no_feed": n_breves, "breves_faltam": max(0, BREVES_ALVO - n_breves), "breves_sugeridas": sugeridas[:12],
             "ultima_rodada": u_rod.isoformat(timespec="minutes") if u_rod else None}
 
 

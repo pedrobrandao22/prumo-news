@@ -3,7 +3,7 @@ process.env.PRUMO_FORMATOS_TODOS = '1';  // testa os formatos escondidos em 17/1
 const U = require('../t_util'); const { ok, sleep, esperar } = U; const fs = require('fs');
 (async () => {
   const S0 = __dirname + '/../site/';
-  const f = JSON.parse(fs.readFileSync(require('../t_util').REPO + '/feed.json', 'utf8')); f.atualizado_em = new Date(Date.now() - 3 * 3600e3 - 5 * 60e3).toISOString().slice(0, 16) + ':00-03:00';
+  const f = U.agendaDeHoje(JSON.parse(fs.readFileSync(require('../t_util').REPO + '/feed.json', 'utf8'))); f.atualizado_em = new Date(Date.now() - 3 * 3600e3 - 5 * 60e3).toISOString().slice(0, 16) + ':00-03:00';
   fs.writeFileSync(S0 + 'feed.json', JSON.stringify(f)); fs.copyFileSync(require('../t_util').REPO + '/fotos-arquivo.json', S0 + 'fotos-arquivo.json');
   const jpg = fs.readFileSync(__dirname + '/etapa13/foto.jpg');
   const srv = U.servir('site', 8843); await sleep(700); const br = await U.navegador();
