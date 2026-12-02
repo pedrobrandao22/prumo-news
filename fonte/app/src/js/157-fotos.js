@@ -145,7 +145,7 @@ function ft157PessoaDaFoto(f){const A=ft157Prep();const nm=faNome(f.url);
     if(x)return {nome,chaves:x.chaves||[]};if(FEED&&FEED.pessoas&&FEED.pessoas[nome])return {nome,chaves:[nome]}}
   return null}
 function ft157PropriaOk(p,f){if(!f||!faValida(f))return false;if(ft157Bloq(f))return false;
-  const pe=ft157PessoaDaFoto(f);if(!pe)return true;if(p.foto_arquivo==="tema")return false;
+  const pe=ft157PessoaDaFoto(f);if(!pe)return true;if(p.foto_arquivo==="tema"&&!(typeof FT187_OBITO!=="undefined"&&FT187_OBITO.test(ft157Frase(String((p.neutro||{}).titulo||"")))))return false;
   const tit=String((p.neutro||{}).titulo||"");return [pe.nome].concat(pe.chaves).some(k=>typeof k==="string"&&k&&posPalavra(tit,k)>=0)}
 
 /* sem repetir foto na edição; a de maior prioridade escolhe primeiro; sem foto que sirva, fica a ilustração */

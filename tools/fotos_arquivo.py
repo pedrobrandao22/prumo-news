@@ -44,6 +44,7 @@ PESSOAS = {
     "Eduardo Bolsonaro": ["Eduardo Bolsonaro"],
     "Michelle Bolsonaro": ["Michelle Bolsonaro", "Michelle"],
     "Alexandre de Moraes": ["Moraes"],
+    "Warren Buffett": ["Warren Buffett", "Buffett"],  # 02/12 (Pedro): obituário saiu sem retrato
     "Hugo Motta": ["Hugo Motta", "Motta"],
     "Davi Alcolumbre": ["Alcolumbre"],
     "Fernando Haddad": ["Haddad"],

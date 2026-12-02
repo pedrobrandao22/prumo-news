@@ -73,6 +73,8 @@ function ft187FotosLugar(A,nome,ra){const ck=(A.gerado||"")+"|"+nome;if(A===FOTO
    principal do título ou o órgão da pessoa; (3) o estádio do mandante; (4) o assunto do título, da tag ou do subtítulo; (5) o tema
    da editoria/subtema e a foto padrão da editoria. Lugar ou assunto brasileiro continua fora de notícia de fora do
    Brasil, e as fotos bloqueadas (157) continuam bloqueadas. */
+/* 02/12 (Pedro): no obituário o retrato de quem morreu vale, mesmo com "foto_arquivo":"tema". Igual ao OBITO de tools/paginas.py */
+var FT187_OBITO=/^\s*(?:Morre[um]?|Faleceu?)\b|\bmorre aos \d|\bMorte de [A-ZÀ-Ý]/;
 var FT187_TRAGICO=/\b(mort[eoa]s?|morre|morreu|morrem|matou|mata|assassin|pres[oa]s?\b|prisão|prende|detid|acidente|ataque|atentado|tiroteio|velório|enterro|luto|desaparec|internad|interna[çc]|UTI\b|hospita|cirurgi|cassa|cassação|condena|réu\b|inelegív|denunciad)/i;
 /* corretor 19/11 (causa fotos-2): três brechas da regra aberta de 18/11 à noite.
    (a) "Governo Trump", "gestão Lula": o nome é adjetivo do governo, não a pessoa do fato; não dá retrato nem "Quem é".
@@ -112,7 +114,7 @@ faListas=function(p,A){const L=[];if(!A||!p)return L;if(A===FOTOS_ARQ)ft157Prep(
     sub=typeof p.subtitulo==="string"?p.subtitulo:"",extra=[p.tag,p.tema].filter(x=>typeof x==="string"&&x).join(" · "),sec=secOf(p),T=A.temas||{};
   let fo=null;const fora=()=>{if(fo===null)fo=!!ft157Fora(p);return fo};
   const ditos=new Set(),esp=sec==="esportes";const pega=(l,lugar)=>{if(!Array.isArray(l))return;const k=l.map(f=>f&&f.url).sort().join("|");const ok=l.filter(f=>faValida(f)&&!ft157Bloq(f)&&!(lugar&&fora()&&ft157Br(f))&&!(lugar&&ft187OutroLugar(f,ditos))&&!(esp&&ft187JogoAlheio(f,tit)));if(ok.length&&!L.some(x=>x.ft187o===k)){ok.ft187o=k;L.push(ok)}};
-  if(p.foto_arquivo!=="tema"||!FT187_TRAGICO.test(tit)){const pe=ft157Pessoa(ft187SemGoverno(fr),A);if(pe)pega(pe.fotos,false)}
+  if(p.foto_arquivo!=="tema"||!FT187_TRAGICO.test(tit)||FT187_OBITO.test(fr)){const pe=ft157Pessoa(ft187SemGoverno(fr),A);if(pe)pega(pe.fotos,false)}
   ft187Lugares(ft187SemGoverno(fr),A).forEach(([nome,ra,br])=>{if(br&&fora())return;ditos.add(nome);(FT187_DENTRO[nome]||[]).forEach(x=>ditos.add(x));const ok=ft187FotosLugar(A,nome,ra).filter(f=>!(esp&&ft187JogoAlheio(f,tit)));if(ok.length&&!L.some(x=>x.ft187n===nome)){ok.ft187n=nome;L.push(ok)}});
   const md=ft187Mandante(p,fr,A).filter(f=>!ft187JogoAlheio(f,tit));if(md.length)L.push(md);
   /* assunto: em Esportes, só assunto de esporte (Japão no jogo da Seleção não é Tóquio) e nunca o clube numa final (campo neutro) */

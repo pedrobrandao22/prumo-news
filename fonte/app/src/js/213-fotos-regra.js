@@ -23,13 +23,38 @@ function ft213Ok(f,txt){if(!f||typeof f.url!=="string")return true;const n=ft213
   const txt=ft213N(String((p.neutro||{}).titulo||"")+" "+(typeof p.subtitulo==="string"?p.subtitulo:""));
   return L.map(l=>{if(!Array.isArray(l))return l;const r=l.filter(f=>ft213Ok(f,txt));if(r.length===l.length)return l;r.ft157o=l.ft157o;return r}).filter(l=>!Array.isArray(l)||l.length)}catch(e){return L}}}
 
-/* 2. a escolha do robô das páginas */
-var FT213_ESC=null;
-function ft213Carrega(){try{fetch("m/fotos.json?t="+Math.floor(Date.now()/3e5),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
-  if(d&&typeof d==="object"&&d.mapa&&typeof d.mapa==="object"){FT213_ESC=d;try{for(const k in FA_CACHE)delete FA_CACHE[k]}catch(e){}}}).catch(()=>{})}catch(e){}}
-function ft213Vale(){const F=typeof FEED!=="undefined"&&FEED;return !!(FT213_ESC&&F&&FT213_ESC.feed&&F.atualizado_em&&FT213_ESC.feed===F.atualizado_em)}
+/* 2. a escolha do robô das páginas
+   02/12 (Pedro: a morte de Warren Buffett apareceu sem imagem; "melhor uma imagem que não represente 100% do que
+   nenhuma"). A escolha do robô só valia quando m/fotos.json era da MESMA edição que o app tinha aberto, era lida uma vez
+   na abertura (e de 10 em 10 min) e, quando chegava depois de a Capa estar desenhada, nada era redesenhado. Resultado:
+   quem abria rápido, ou voltava ao app depois de uma edição nova, via o desenho (ilustração) no lugar da foto. Agora:
+   - a escolha vale por notícia (o id é o mesmo de uma edição para a outra), mesmo que o arquivo seja da edição anterior;
+   - a última escolha fica guardada no aparelho e já vale na abertura seguinte, antes de a rede responder;
+   - o arquivo é lido de novo quando a edição muda e quando a pessoa volta ao app (e insiste enquanto o robô não alcança
+     a edição aberta);
+   - quando a escolha chega e muda a foto de alguma notícia da edição, a Capa (ou o Feed) é redesenhada. */
+var FT213_ESC=(function(){try{const d=JSON.parse(localStorage.getItem("prumo-fotos-esc")||"null");return d&&typeof d==="object"&&d.mapa&&typeof d.mapa==="object"?d:null}catch(e){return null}})();
+var FT213_T=0,FT213_N=0,FT213_PEND=false;
+function ft213Sig(){try{const E=FT213_ESC&&FT213_ESC.mapa;if(!E||!FEED||!Array.isArray(FEED.pautas))return "";return FEED.pautas.map(p=>p&&p.id&&E[p.id]&&E[p.id].url||"").join("|")}catch(e){return ""}}
+function ft213Livre(){try{return !$("#layer").innerHTML&&!(typeof temJanela==="function"&&temJanela())}catch(e){return false}}
+function ft213Redesenha(){try{if(!FEED)return;if(!ft213Livre()){FT213_PEND=true;return}FT213_PEND=false;
+  if(VIEW==="capa"&&typeof renderCapa==="function")renderCapa();else if(VIEW==="feed"&&typeof renderPosts==="function"&&scrollY<200)renderPosts(true)}catch(e){}}
+function ft213Atrasado(){try{return !!(FEED&&FEED.atualizado_em&&(!FT213_ESC||FT213_ESC.feed!==FEED.atualizado_em))}catch(e){return false}}
+function ft213Carrega(forca){try{if(!forca&&Date.now()-FT213_T<15000)return;FT213_T=Date.now();
+  fetch("m/fotos.json?t="+Math.floor(Date.now()/6e4),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
+  if(d&&typeof d==="object"&&d.mapa&&typeof d.mapa==="object"){const antes=ft213Sig();FT213_ESC=d;try{localStorage.setItem("prumo-fotos-esc",JSON.stringify(d))}catch(e){}
+    try{for(const k in FA_CACHE)delete FA_CACHE[k]}catch(e){}
+    if(ft213Sig()!==antes)ft213Redesenha()}
+  /* o robô ainda não alcançou a edição aberta (ele roda logo depois de cada edição): tenta de novo, até 8 vezes */
+  if(ft213Atrasado()&&FT213_N<8){FT213_N++;setTimeout(()=>ft213Carrega(true),45000)}else if(!ft213Atrasado())FT213_N=0}).catch(()=>{})}catch(e){}}
+function ft213Vale(){return !!(FT213_ESC&&typeof FEED!=="undefined"&&FEED)}
 {const _fm213=faMapa;faMapa=function(){const M=_fm213.apply(this,arguments);try{if(!ft213Vale())return M;
-  const E=FT213_ESC.mapa,R=Object.assign({},M||{});(FEED.pautas||[]).forEach(p=>{if(!p||!p.id)return;if(p.id in E)R[p.id]=E[p.id]?Object.assign({arquivo:true},E[p.id]):undefined});return R}catch(e){return M}}}
+  const mesma=!ft213Atrasado();if(!mesma)ft213Carrega();
+  const E=FT213_ESC.mapa,R=Object.assign({},M||{});(FEED.pautas||[]).forEach(p=>{if(!p||!p.id||!(p.id in E))return;
+    if(E[p.id])R[p.id]=Object.assign({arquivo:true},E[p.id]);else if(mesma)R[p.id]=undefined});return R}catch(e){return M}}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){FT213_N=0;ft213Carrega()}});
+/* a escolha chegou com uma matéria ou janela aberta: redesenha quando a tela ficar livre */
+setInterval(()=>{if(FT213_PEND&&ft213Livre())ft213Redesenha()},1500);
 /* 26/11: a foto escolhida pelo robô que tem cópia no site (banco por assunto, acervo/c/…) abre a cópia do site, leve, em vez de ir buscar na fonte */
 {const _al213=acvLocais;acvLocais=function(){const m=_al213.apply(this,arguments);try{const E=FT213_ESC&&FT213_ESC.mapa;if(E)for(const k in E){const f=E[k];
   if(f&&typeof f.url==="string"&&typeof f.local==="string"&&!m.has(f.url)&&/^acervo\/[\w\/.-]+\.(?:webp|jpe?g)$/i.test(f.local)&&!/\.\./.test(f.local)){try{m.set(f.url,new URL(f.local,location.href).href)}catch(e){}}}}catch(e){}return m}}
@@ -57,7 +82,7 @@ async function ip27Troca(id){const x=pubDe(id);if(!x||x.autor!==S.uid)return;con
   try{const r=await SB.from("publicacoes").update({estilo:es}).eq("id",id);if(r&&r.error)throw r.error}catch(e){toast("Não deu para salvar agora.");return}
   x.estilo.semIlu=tirar;toast(tirar?"Foto tirada do fundo.":"Foto de volta no fundo.");try{renderPosts(true)}catch(e){}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-uilu]");if(!b)return;e.stopPropagation();const id=b.dataset.uilu;closeLayer();ip27Troca(id)},true);
-ft213Carrega();setInterval(ft213Carrega,6e5);
+ft213Carrega(true);setInterval(()=>ft213Carrega(),6e5);
 
 /* 3. descrição em inglês */
 var FT213_EN=/\b(the|of|and|in|at|on|with|from|taking|off|view|building|airport|runway|airliner|street|square|house|tower|city|night|sunset|downtown|state|united|states|department|headquarters|kyiv|plaza|bridge|church|palace)\b/i;
