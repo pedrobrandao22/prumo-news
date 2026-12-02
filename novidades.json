@@ -1,55 +1,199 @@
 {
- "gerado": "2026-12-02T15:03-03:00",
+ "gerado": "2026-12-02T15:14-03:00",
  "desde": "2026-12-02T14:41-03:00",
  "feed_atualizado_em": "2026-12-02T14:51:00-03:00",
  "resumo": {
-  "manchetes": 78,
+  "manchetes": 137,
   "assuntos_novos_relevantes": 1,
-  "assuntos_novos": 72,
-  "pautas_com_novidade": 1,
+  "assuntos_novos": 118,
+  "pautas_com_novidade": 3,
   "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 12,
-  "acionar_itens": 0,
+  "pautas_com_relatos": 15,
+  "acionar_itens": 2,
   "ja_avaliados": 2
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (72 assuntos fora do feed, 12 pautas com relatos, 2 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "pauta principal lula-trabuco-fazenda-haddad-usp sem atualização há 6.4 h e 2 veículos com relatos novos; assunto novo: 7 veículos em 90 min (esportes)",
+ "acionar_itens": [
+  {
+   "tipo": "pauta",
+   "pid": "lula-trabuco-fazenda-haddad-usp",
+   "titulo": "Dario Durigan anuncia início da transição na Fazenda com Trabuco",
+   "n_fontes": 2,
+   "motivo": "pauta principal lula-trabuco-fazenda-haddad-usp sem atualização há 6.4 h e 2 veículos com relatos novos",
+   "acao": "atualiza: lula-trabuco-fazenda-haddad-usp",
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Dario Durigan anuncia início da transição na Fazenda com Trabuco",
+     "url": "https://www.poder360.com.br/poder-economia/dario-durigan-anuncia-inicio-da-transicao-na-fazenda-com-trabuco/",
+     "hora": "02/12 15h06",
+     "lide": "Os 2 estão reunidos neste momento na sede do ministério, em Brasília; banqueiro assume em 2027. Leia no Poder360."
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Durigan e Trabuco dão início à transição no Ministério da Fazenda",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/02/durigan-e-trabuco-dao-inicio-a-transicao-no-ministerio-da-fazenda.ghtml",
+     "hora": "02/12 14h38",
+     "lide": "Mais cedo, o ministro disse que o banqueiro deve participar das discussões do novo projeto fiscal"
+    }
+   ]
+  },
+  {
+   "tipo": "novo",
+   "titulo": "Morre Palhinha, bicampeão mundial pelo São Paulo e ídolo do Cruzeiro, aos 58 anos",
+   "secao": "esportes",
+   "n_fontes": 7,
+   "motivo": "assunto novo: 7 veículos em 90 min (esportes)",
+   "chave": [
+    "acidente",
+    "bicampeao",
+    "carro",
+    "cruzeiro",
+    "idolo",
+    "interior",
+    "jogador",
+    "morre",
+    "mundial",
+    "palhinha",
+    "paulo"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Morre Palhinha, bicampeão mundial pelo São Paulo e ídolo do Cruzeiro, aos 58 anos",
+     "url": "https://veja.abril.com.br/esporte/morre-palhinha-bicampeao-mundial-pelo-sao-paulo-e-idolo-do-cruzeiro-aos-58-anos/",
+     "hora": "02/12 15h06",
+     "lide": "Ex-atacante da seleção brasileira foi vítima de um acidente automobilístico na Rodovia SP-333, no interior paulista"
+    },
+    {
+     "veiculo": "Folha Esporte",
+     "titulo": "Ídolo do São Paulo, Palhinha morre em acidente de carro aos 58 anos",
+     "url": "https://redir.folha.com.br/redir/online/esporte/rss091/*https://www1.folha.uol.com.br/esporte/2026/12/idolo-do-sao-paulo-ex-atacante-palhinha-morre-em-acidente-de-carro-aos-58-anos.shtml",
+     "hora": "02/12 14h57",
+     "lide": "Ele foi bicampeão da Libertadores e da Copa Intercontinental, em 1992 e 1993"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Ídolo do São Paulo, Palhinha morre em acidente de carro aos 58 anos",
+     "url": "https://www.metropoles.com/esportes/idolo-do-sao-paulo-palhinha-morre-em-acidente-de-carro",
+     "hora": "02/12 14h53"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Ídolo do São Paulo, Palhinha morre em acidente de carro",
-   "secao": "brasil",
-   "n_fontes": 3,
+   "assunto": "Morre Palhinha, bicampeão mundial pelo São Paulo e ídolo do Cruzeiro, aos 58 anos",
+   "secao": "esportes",
+   "n_fontes": 7,
    "fontes": [
+    "cnn",
     "ex",
+    "folha",
     "g1",
-    "met"
+    "met",
+    "oglobo",
+    "veja"
    ],
    "ja_e_breve": false,
    "relevante": true,
    "manchetes": [
     {
-     "veiculo": "Metrópoles",
-     "titulo": "Ídolo do São Paulo, Palhinha morre em acidente de carro",
-     "url": "https://www.metropoles.com/esportes/idolo-do-sao-paulo-palhinha-morre-em-acidente-de-carro",
-     "hora": "02/12 14h53"
+     "veiculo": "Veja",
+     "titulo": "Morre Palhinha, bicampeão mundial pelo São Paulo e ídolo do Cruzeiro, aos 58 anos",
+     "url": "https://veja.abril.com.br/esporte/morre-palhinha-bicampeao-mundial-pelo-sao-paulo-e-idolo-do-cruzeiro-aos-58-anos/",
+     "hora": "02/12 15h06"
     },
     {
-     "veiculo": "Exame",
-     "titulo": "Bicampeão mundial pelo São Paulo, Palhinha morre em acidente de carro",
-     "url": "https://exame.com/esporte/bicampeao-mundial-pelo-sao-paulo-palhinha-morre-em-acidente-de-carro/",
-     "hora": "02/12 14h52"
+     "veiculo": "Veja",
+     "titulo": "Ídolo do São Paulo, ex-jogador Palhinha morre aos 58 anos em acidente de carro",
+     "url": "https://veja.abril.com.br/esporte/idolo-do-sao-paulo-ex-jogador-palhinha-morre-aos-58-anos-em-acidente-de-carro/",
+     "hora": "02/12 15h05"
+    },
+    {
+     "veiculo": "Folha Esporte",
+     "titulo": "Ídolo do São Paulo, Palhinha morre em acidente de carro aos 58 anos",
+     "url": "https://redir.folha.com.br/redir/online/esporte/rss091/*https://www1.folha.uol.com.br/esporte/2026/12/idolo-do-sao-paulo-ex-atacante-palhinha-morre-em-acidente-de-carro-aos-58-anos.shtml",
+     "hora": "02/12 14h57"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Ídolo do São Paulo, Palhinha morre em acidente de carro aos 58 anos",
+     "url": "https://www.metropoles.com/esportes/idolo-do-sao-paulo-palhinha-morre-em-acidente-de-carro",
+     "hora": "02/12 14h53"
+    }
+   ],
+   "n_fontes_90min": 7,
+   "ultima_iso": "2026-12-02T15:06-03:00"
+  },
+  {
+   "assunto": "Comissão da Câmara discute redução da maioridade penal; ASSISTA",
+   "secao": "politica",
+   "n_fontes": 2,
+   "fontes": [
+    "g1",
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Comissão da Câmara discute redução da maioridade penal; ASSISTA",
+     "url": "https://g1.globo.com/politica/ao-vivo/camara-votacao-reducao-maioridade-penal.ghtml",
+     "hora": "02/12 15h09"
     },
     {
      "veiculo": "g1",
-     "titulo": "Ídolo do São Paulo, Palhinha morre em acidente no interior de SP aos 58 anos",
-     "url": "https://g1.globo.com/sp/bauru-marilia/noticia/2026/12/02/motorista-morre-em-acidente-na-sp-333-em-guaranta.ghtml",
-     "hora": "02/12 14h49"
+     "titulo": "Relator da Câmara propõe reduzir a 16 anos maioridade penal para todos os crimes",
+     "url": "https://g1.globo.com/politica/noticia/2026/12/02/relator-da-camara-propoe-reduzir-maioridade-penal-para-16-anos-para-todos-os-crimes.ghtml",
+     "hora": "02/12 15h08"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Relator propõe reduzir maioridade penal para 16 anos por qualquer crime",
+     "url": "https://www.metropoles.com/brasil/relator-propoe-reduzir-maioridade-penal-para-16-anos-por-qualquer-crime",
+     "hora": "02/12 14h54"
     }
    ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-02T14:53-03:00"
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-02T15:09-03:00"
+  },
+  {
+   "assunto": "Direita usa decisão sobre triplex do Guarujá para atacar Lula nas redes",
+   "secao": "politica",
+   "n_fontes": 2,
+   "fontes": [
+    "oeste",
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Direita usa decisão sobre triplex do Guarujá para atacar Lula nas redes",
+     "url": "https://oglobo.globo.com/blogs/sonar-a-escuta-das-redes/coluna/2026/12/direita-usa-decisao-sobre-triplex-do-guaruja-para-atacar-lula-nas-redes.ghtml",
+     "hora": "02/12 15h03"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Justiça penhora R$ 1,5 milhão da OAS para pagar valores pedidos por Lula após venda de triplex no Guarujá",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/12/02/justica-penhora-r-15-milhao-da-oas-para-pagar-valores-pedidos-por-lula-apos-venda-de-triplex-no-guaruja.ghtml",
+     "hora": "02/12 14h53"
+    },
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Justiça bloqueia até R$ 1,5 milhão de venda do tríplex de Lula",
+     "url": "https://revistaoeste.com/politica/justica-bloqueia-ate-r-15-milhao-de-venda-do-triplex-de-lula/",
+     "hora": "02/12 14h52"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-02T15:03-03:00"
   },
   {
    "assunto": "Palhinha participou de evento de clube da Série A3 de SP um dia antes de morrer",
@@ -107,6 +251,66 @@
    "pid_provavel": "dolar-volta-acima-5"
   },
   {
+   "assunto": "\"Sutiã da droga\": mulher é presa tentando entrar com maconha na Papuda",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "\"Sutiã da droga\": mulher é presa tentando entrar com maconha na Papuda",
+     "url": "https://www.metropoles.com/distrito-federal/na-mira/sutia-da-droga-mulher-e-presa-tentando-entrar-com-maconha-na-papuda",
+     "hora": "02/12 15h07"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T15:07-03:00"
+  },
+  {
+   "assunto": "7 dicas para automatizar o atendimento pelo WhatsApp e vender mais neste fim de ano",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "7 dicas para automatizar o atendimento pelo WhatsApp e vender mais neste fim de ano",
+     "url": "https://oantagonista.com.br/ladooa/variedades/7-dicas-para-automatizar-o-atendimento-pelo-whatsapp-e-vender-mais-neste-fim-de-ano/",
+     "hora": "02/12 15h05"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T15:05-03:00"
+  },
+  {
+   "assunto": "A 1ª fase da regulação de criptoativos no Brasil acabou, mas a batalha regulatória não",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "ex"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "A 1ª fase da regulação de criptoativos no Brasil acabou, mas a batalha regulatória não",
+     "url": "https://exame.com/future-of-money/a-1a-fase-da-regulacao-de-criptoativos-no-brasil-acabou-mas-a-batalha-regulatoria-nao/",
+     "hora": "02/12 15h11"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T15:11-03:00"
+  },
+  {
    "assunto": "A Princesa do Norte mineiro tem qualidade de vida melhor que a de 19 capitais brasileiras, incluindo Rio de Janeiro e Porto Alegre",
    "secao": null,
    "n_fontes": 1,
@@ -125,6 +329,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-02T14:43-03:00"
+  },
+  {
+   "assunto": "A armadilha do “vai que eu preciso”: como a ansiedade de guardar tudo transforma a casa em um depósito",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "A armadilha do “vai que eu preciso”: como a ansiedade de guardar tudo transforma a casa em um depósito",
+     "url": "https://www.cnnbrasil.com.br/curiosidades/a-armadilha-do-vai-que-eu-preciso-como-a-ansiedade-de-guardar-tudo-transforma-a-casa-em-um-deposito/",
+     "hora": "02/12 15h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T15:00-03:00"
   },
   {
    "assunto": "Acender das luzes de Natal deve ocorrer no sábado (5) em Rio Branco",
@@ -205,6 +429,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-02T14:57-03:00"
+  },
+  {
+   "assunto": "Aneel multa Enel SP em R$ 7,47 milhões por negar informações a diretor",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Aneel multa Enel SP em R$ 7,47 milhões por negar informações a diretor",
+     "url": "https://www.cnnbrasil.com.br/infra/aneel-multa-enel-sp-em-r-747-milhoes-por-negar-informacoes-a-diretor/",
+     "hora": "02/12 15h04"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T15:04-03:00"
   },
   {
    "assunto": "Anitta revela motivo para não ir ao Grammy em 2027",
@@ -307,6 +551,86 @@
    "ultima_iso": "2026-12-02T15:01-03:00"
   },
   {
+   "assunto": "BTG e Itaú BBA aprovam 'freio' da 3tentos",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "BTG e Itaú BBA aprovam 'freio' da 3tentos",
+     "url": "https://oglobo.globo.com/blogs/capital/post/2026/12/btg-e-itau-bba-aprovam-freio-da-3tentos.ghtml",
+     "hora": "02/12 14h44"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T14:44-03:00"
+  },
+  {
+   "assunto": "Banco chinês com US$ 250 bilhões em ativos firma parceria com ApexBrasil. Foco em investimentos e apoio a internacionalização",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Banco chinês com US$ 250 bilhões em ativos firma parceria com ApexBrasil. Foco em investimentos e apoio a internacionalização",
+     "url": "https://oglobo.globo.com/blogs/miriam-leitao/post/2026/12/banco-chines-com-us-250-bilhoes-em-ativos-firma-parceria-com-apexbrasil-foco-em-investimentos-e-apoio-a-internacionalizacao.ghtml",
+     "hora": "02/12 15h04"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T15:04-03:00"
+  },
+  {
+   "assunto": "Belém tem a maior taxa de detecção de Aids entre capitais, diz Ministério da Saúde",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Belém tem a maior taxa de detecção de Aids entre capitais, diz Ministério da Saúde",
+     "url": "https://g1.globo.com/pa/para/noticia/2026/12/02/belem-tem-a-maior-taxa-de-deteccao-de-aids-entre-capitais-diz-ministerio-da-saude.ghtml",
+     "hora": "02/12 15h09"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T15:09-03:00"
+  },
+  {
+   "assunto": "Benefícios do vinho para o coração podem não estar ligados ao álcool, sugere estudo",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "dw"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "DW Brasil",
+     "titulo": "Benefícios do vinho para o coração podem não estar ligados ao álcool, sugere estudo",
+     "url": "https://www.dw.com/pt-br/benefícios-do-vinho-para-o-coração-podem-não-estar-ligados-ao-álcool-sugere-estudo/a-80121848?maca=bra-rss-br-all-1030-rdf",
+     "hora": "02/12 15h04"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T15:04-03:00"
+  },
+  {
    "assunto": "Bia Kicis critica marido de Sasha por fala sobre criação do filho",
    "secao": null,
    "n_fontes": 1,
@@ -407,7 +731,7 @@
    "ultima_iso": "2026-12-02T14:55-03:00"
   },
   {
-   "assunto": "CDH enviará ao Executivo sugestão sobre auxílio-saúde de servidores",
+   "assunto": "CDH aprova emenda sobre terras para mulheres na reforma agrária",
    "secao": "politica",
    "n_fontes": 1,
    "fontes": [
@@ -418,233 +742,13 @@
    "manchetes": [
     {
      "veiculo": "Agência Senado",
-     "titulo": "CDH enviará ao Executivo sugestão sobre auxílio-saúde de servidores",
-     "url": "https://www12.senado.leg.br/noticias/materias/2026/12/02/cdh-enviara-ao-executivo-sugestao-sobre-auxilio-saude-de-servidores",
-     "hora": "02/12 15h02"
+     "titulo": "CDH aprova emenda sobre terras para mulheres na reforma agrária",
+     "url": "https://www12.senado.leg.br/noticias/materias/2026/12/02/cdh-aprova-emenda-sobre-terras-para-mulheres-na-reforma-agraria",
+     "hora": "02/12 15h04"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-02T15:02-03:00"
-  },
-  {
-   "assunto": "CE aprova transformar em lei programa do MEC para alunos do 6º ao 9º ano",
-   "secao": "educacao",
-   "n_fontes": 1,
-   "fontes": [
-    "agsenado"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Agência Senado",
-     "titulo": "CE aprova transformar em lei programa do MEC para alunos do 6º ao 9º ano",
-     "url": "https://www12.senado.leg.br/noticias/materias/2026/12/02/ce-aprova-transformar-em-lei-programa-do-mec-para-alunos-do-6o-ao-9o-ano",
-     "hora": "02/12 14h46"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-02T14:46-03:00"
-  },
-  {
-   "assunto": "CSA fecha com mais um jogador de fora do Brasil",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "CSA fecha com mais um jogador de fora do Brasil",
-     "url": "https://ge.globo.com/al/futebol/times/csa/noticia/2026/12/02/csa-fecha-com-mais-um-jogador-de-fora-do-brasil.ghtml",
-     "hora": "02/12 15h02"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-02T15:02-03:00"
-  },
-  {
-   "assunto": "Chuva e ventania derrubam árvores, atingem carros e danificam unidades de saúde em Pindamonhangaba",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Chuva e ventania derrubam árvores, atingem carros e danificam unidades de saúde em Pindamonhangaba",
-     "url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2026/12/02/chuva-e-ventania-derrubam-arvores-atingem-carros-e-danificam-unidades-de-saude-em-pindamonhangaba.ghtml",
-     "hora": "02/12 14h50"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-02T14:50-03:00"
-  },
-  {
-   "assunto": "Com média de 74,5 anos, AP ocupa a última posição em expectativa de vida no país, aponta IBGE",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Com média de 74,5 anos, AP ocupa a última posição em expectativa de vida no país, aponta IBGE",
-     "url": "https://g1.globo.com/ap/amapa/noticia/2026/12/02/com-media-de-745-anos-ap-ocupa-a-ultima-posicao-em-expectativa-de-vida-no-pais-aponta-ibge.ghtml",
-     "hora": "02/12 14h58"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-02T14:58-03:00"
-  },
-  {
-   "assunto": "Comissão aprova requisitos para exercício da profissão de detetive particular",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "agcamara"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Agência Câmara",
-     "titulo": "Comissão aprova requisitos para exercício da profissão de detetive particular",
-     "url": "https://www.camara.leg.br/noticias/1324983-comissao-aprova-requisitos-para-exercicio-da-profissao-de-detetive-particular",
-     "hora": "02/12 14h50"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-02T14:50-03:00"
-  },
-  {
-   "assunto": "Comissão da Câmara pode votar nesta quarta PEC que reduz maioridade penal",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Comissão da Câmara pode votar nesta quarta PEC que reduz maioridade penal",
-     "url": "https://g1.globo.com/politica/ao-vivo/camara-votacao-reducao-maioridade-penal.ghtml",
-     "hora": "02/12 14h56"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-02T14:56-03:00"
-  },
-  {
-   "assunto": "Congresso começa análise de MP do 'imposto do pecado'; governo precisa de aprovação até o fim do ano",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Congresso começa análise de MP do 'imposto do pecado'; governo precisa de aprovação até o fim do ano",
-     "url": "https://g1.globo.com/politica/noticia/2026/12/02/congresso-comeca-analise-de-mp-do-imposto-do-pecado-governo-precisa-de-aprovacao-ate-o-fim-do-ano.ghtml",
-     "hora": "02/12 14h45"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-02T14:45-03:00"
-  },
-  {
-   "assunto": "Construção de nova unidade de saúde é iniciada na avenida Tapuias",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Construção de nova unidade de saúde é iniciada na avenida Tapuias",
-     "url": "https://g1.globo.com/sp/bauru-marilia/especial-publicitario/prefeitura-de-tupa/tupa-e-minha-cidade/noticia/2026/12/02/construcao-de-nova-unidade-de-saude-e-iniciada-na-avenida-tapuias.ghtml",
-     "hora": "02/12 14h53"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-02T14:53-03:00"
-  },
-  {
-   "assunto": "Corinthians pode perder pontos no Brasileirão por transfer bans? Entenda",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ex"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "Corinthians pode perder pontos no Brasileirão por transfer bans? Entenda",
-     "url": "https://exame.com/esporte/corinthians-pode-perder-pontos-no-brasileirao-por-transfer-bans-entenda/",
-     "hora": "02/12 14h46"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-02T14:46-03:00"
-  },
-  {
-   "assunto": "Câmara entrega Medalha Mérito Legislativo a 40 pessoas e instituições",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "agcamara"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Agência Câmara",
-     "titulo": "Câmara entrega Medalha Mérito Legislativo a 40 pessoas e instituições",
-     "url": "https://www.camara.leg.br/noticias/1324980-camara-entrega-medalha-merito-legislativo-a-40-pessoas-e-instituicoes",
-     "hora": "02/12 14h54"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-02T14:54-03:00"
-  },
-  {
-   "assunto": "Durigan diz que PIB veio ‘um pouco abaixo’ do esperado e que é preciso reduzir juros",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "jp"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Durigan diz que PIB veio ‘um pouco abaixo’ do esperado e que é preciso reduzir juros",
-     "url": "https://jovempan.com.br/economia/durigan-diz-que-pib-veio-um-pouco-abaixo-do-esperado-e-que-e-preciso-reduzir-juros/",
-     "hora": "02/12 14h49"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-02T14:49-03:00"
+   "ultima_iso": "2026-12-02T15:04-03:00"
   }
  ],
  "em_pautas": {
@@ -659,9 +763,109 @@
      "hora": "02/12 14h48"
     }
    ]
+  },
+  "lula-trabuco-fazenda-haddad-usp": {
+   "secao": "politica",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Dario Durigan anuncia início da transição na Fazenda com Trabuco",
+     "url": "https://www.poder360.com.br/poder-economia/dario-durigan-anuncia-inicio-da-transicao-na-fazenda-com-trabuco/",
+     "hora": "02/12 15h06"
+    },
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Trabuco participará de “todas as decisões da Fazenda” até o final do ano, avisa Durigan",
+     "url": "https://oantagonista.com.br/economia/trabuco-participara-de-todas-as-decisoes-da-fazenda-ate-o-final-do-ano-avisa-durigan/",
+     "hora": "02/12 15h00"
+    }
+   ]
+  },
+  "lula-messias-stf-jantar": {
+   "secao": "politica",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Lula se reúne com Alcolumbre para discutir agenda e adia indicação ao STF para 2027",
+     "url": "https://www.infomoney.com.br/politica/lula-se-reune-com-alcolumbre-para-discutir-agenda-e-adia-indicacao-ao-stf-para-2027/",
+     "hora": "02/12 15h06"
+    }
+   ]
   }
  },
  "novos_relatos": {
+  "lula-messias-stf-jantar": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "im"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "02/12 15h06",
+   "ultima_iso": "2026-12-02T15:06-03:00",
+   "pauta_atualizada_em": "2026-12-02T14:55-03:00",
+   "horas_sem_atualizar": 0.3,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Lula se reúne com Alcolumbre para discutir agenda e adia indicação ao STF para 2027",
+     "url": "https://www.infomoney.com.br/politica/lula-se-reune-com-alcolumbre-para-discutir-agenda-e-adia-indicacao-ao-stf-para-2027/",
+     "hora": "02/12 15h06"
+    }
+   ]
+  },
+  "lula-trabuco-fazenda-haddad-usp": {
+   "n": 2,
+   "n_fontes": 2,
+   "fontes": [
+    "oglobo",
+    "p360"
+   ],
+   "n_fontes_90min": 2,
+   "ultima": "02/12 15h06",
+   "ultima_iso": "2026-12-02T15:06-03:00",
+   "pauta_atualizada_em": "2026-12-02T08:48-03:00",
+   "horas_sem_atualizar": 6.4,
+   "principal": true,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Dario Durigan anuncia início da transição na Fazenda com Trabuco",
+     "url": "https://www.poder360.com.br/poder-economia/dario-durigan-anuncia-inicio-da-transicao-na-fazenda-com-trabuco/",
+     "hora": "02/12 15h06"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Durigan e Trabuco dão início à transição no Ministério da Fazenda",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/02/durigan-e-trabuco-dao-inicio-a-transicao-no-ministerio-da-fazenda.ghtml",
+     "hora": "02/12 14h38"
+    }
+   ]
+  },
+  "dolar-volta-acima-5": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "02/12 12h31",
+   "ultima_iso": "2026-12-02T12:31-03:00",
+   "pauta_atualizada_em": "2026-12-02T10:55-03:00",
+   "horas_sem_atualizar": 4.3,
+   "principal": true,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Dólar opera estável, aos R$ 5,58, e Bolsa tem leve queda",
+     "url": "https://oglobo.globo.com/economia/financas/ao-vivo/ibovespa-hoje-acompanhe-bolsa-e-dolar.ghtml",
+     "hora": "02/12 12h31"
+    }
+   ]
+  },
   "brasileirao-37-rodada-z4": {
    "n": 3,
    "n_fontes": 2,
@@ -673,7 +877,7 @@
    "ultima": "02/12 12h00",
    "ultima_iso": "2026-12-02T12:00-03:00",
    "pauta_atualizada_em": "2026-12-02T06:52-03:00",
-   "horas_sem_atualizar": 8.2,
+   "horas_sem_atualizar": 8.4,
    "principal": true,
    "manchetes": [
     {
@@ -706,7 +910,7 @@
    "ultima": "02/12 13h05",
    "ultima_iso": "2026-12-02T13:05-03:00",
    "pauta_atualizada_em": "2026-11-30T14:48-03:00",
-   "horas_sem_atualizar": 48.3,
+   "horas_sem_atualizar": 48.4,
    "principal": false,
    "manchetes": [
     {
@@ -727,7 +931,7 @@
    "ultima": "02/12 09h52",
    "ultima_iso": "2026-12-02T09:52-03:00",
    "pauta_atualizada_em": "2026-12-02T08:48-03:00",
-   "horas_sem_atualizar": 6.3,
+   "horas_sem_atualizar": 6.4,
    "principal": false,
    "manchetes": [
     {
@@ -748,7 +952,7 @@
    "ultima": "02/12 10h59",
    "ultima_iso": "2026-12-02T10:59-03:00",
    "pauta_atualizada_em": "2026-12-01T10:48-03:00",
-   "horas_sem_atualizar": 28.3,
+   "horas_sem_atualizar": 28.4,
    "principal": false,
    "manchetes": [
     {
@@ -770,7 +974,7 @@
    "ultima": "02/12 14h04",
    "ultima_iso": "2026-12-02T14:04-03:00",
    "pauta_atualizada_em": "2026-12-01T18:49-03:00",
-   "horas_sem_atualizar": 20.2,
+   "horas_sem_atualizar": 20.4,
    "principal": true,
    "manchetes": [
     {
@@ -797,7 +1001,7 @@
    "ultima": "02/12 14h25",
    "ultima_iso": "2026-12-02T14:25-03:00",
    "pauta_atualizada_em": "2026-12-01T21:33-03:00",
-   "horas_sem_atualizar": 17.5,
+   "horas_sem_atualizar": 17.7,
    "principal": false,
    "manchetes": [
     {
@@ -818,7 +1022,7 @@
    "ultima": "02/12 10h54",
    "ultima_iso": "2026-12-02T10:54-03:00",
    "pauta_atualizada_em": "2026-12-01T20:50-03:00",
-   "horas_sem_atualizar": 18.2,
+   "horas_sem_atualizar": 18.4,
    "principal": false,
    "manchetes": [
     {
@@ -839,7 +1043,7 @@
    "ultima": "02/12 14h31",
    "ultima_iso": "2026-12-02T14:31-03:00",
    "pauta_atualizada_em": "2026-12-02T06:41-03:00",
-   "horas_sem_atualizar": 8.4,
+   "horas_sem_atualizar": 8.6,
    "principal": false,
    "manchetes": [
     {
@@ -860,7 +1064,7 @@
    "ultima": "02/12 11h19",
    "ultima_iso": "2026-12-02T11:19-03:00",
    "pauta_atualizada_em": "2026-12-02T08:48-03:00",
-   "horas_sem_atualizar": 6.3,
+   "horas_sem_atualizar": 6.4,
    "principal": true,
    "manchetes": [
     {
@@ -882,7 +1086,7 @@
    "ultima": "02/12 14h09",
    "ultima_iso": "2026-12-02T14:09-03:00",
    "pauta_atualizada_em": "2026-12-02T08:48-03:00",
-   "horas_sem_atualizar": 6.3,
+   "horas_sem_atualizar": 6.4,
    "principal": false,
    "manchetes": [
     {
@@ -915,7 +1119,7 @@
    "ultima": "02/12 14h28",
    "ultima_iso": "2026-12-02T14:28-03:00",
    "pauta_atualizada_em": "2026-12-02T14:20-03:00",
-   "horas_sem_atualizar": 0.7,
+   "horas_sem_atualizar": 0.9,
    "principal": false,
    "manchetes": [
     {
@@ -936,7 +1140,7 @@
    "ultima": "02/12 14h48",
    "ultima_iso": "2026-12-02T14:48-03:00",
    "pauta_atualizada_em": "2026-12-02T14:20-03:00",
-   "horas_sem_atualizar": 0.7,
+   "horas_sem_atualizar": 0.9,
    "principal": false,
    "manchetes": [
     {
@@ -949,6 +1153,15 @@
   }
  },
  "fotos_livres": [
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Relatório setorial de Infraestrutura do Orçamento de 2027 mostra aumento de investimentos",
+   "materia": "https://www.camara.leg.br/noticias/1325027-relatorio-setorial-de-infraestrutura-do-orcamento-de-2027-mostra-aumento-de-investimentos",
+   "img": "https://www.camara.leg.br/midias/image/2026/11/img20261116162820322-768x512.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "02/12 15h09",
+   "pid_sugerido": null
+  },
   {
    "veiculo": "Agência Câmara",
    "titulo": "Câmara entrega Medalha Mérito Legislativo a 40 pessoas e instituições",
@@ -1109,15 +1322,6 @@
    "img": "https://www.camara.leg.br/midias/image/2026/12/img20260812113104648-768x473.jpeg",
    "credito": "Foto: Agência Câmara",
    "hora": "01/12 18h37",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Lei homenageia legado dos poloneses no Brasil",
-   "materia": "https://www.camara.leg.br/noticias/1324437-lei-homenageia-legado-dos-poloneses-no-brasil",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/festa-polonesa-em-curitiba-768x509.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "01/12 18h27",
    "pid_sugerido": null
   }
  ],
@@ -1636,27 +1840,52 @@
  "breves_faltam": 2,
  "breves_sugeridas": [
   {
-   "assunto": "Ídolo do São Paulo, Palhinha morre em acidente de carro",
-   "secao": "brasil",
-   "n_fontes": 3,
+   "assunto": "Comissão da Câmara discute redução da maioridade penal; ASSISTA",
+   "secao": "politica",
+   "n_fontes": 2,
    "manchetes": [
     {
-     "veiculo": "Metrópoles",
-     "titulo": "Ídolo do São Paulo, Palhinha morre em acidente de carro",
-     "url": "https://www.metropoles.com/esportes/idolo-do-sao-paulo-palhinha-morre-em-acidente-de-carro",
-     "hora": "02/12 14h53"
-    },
-    {
-     "veiculo": "Exame",
-     "titulo": "Bicampeão mundial pelo São Paulo, Palhinha morre em acidente de carro",
-     "url": "https://exame.com/esporte/bicampeao-mundial-pelo-sao-paulo-palhinha-morre-em-acidente-de-carro/",
-     "hora": "02/12 14h52"
+     "veiculo": "g1",
+     "titulo": "Comissão da Câmara discute redução da maioridade penal; ASSISTA",
+     "url": "https://g1.globo.com/politica/ao-vivo/camara-votacao-reducao-maioridade-penal.ghtml",
+     "hora": "02/12 15h09"
     },
     {
      "veiculo": "g1",
-     "titulo": "Ídolo do São Paulo, Palhinha morre em acidente no interior de SP aos 58 anos",
-     "url": "https://g1.globo.com/sp/bauru-marilia/noticia/2026/12/02/motorista-morre-em-acidente-na-sp-333-em-guaranta.ghtml",
-     "hora": "02/12 14h49"
+     "titulo": "Relator da Câmara propõe reduzir a 16 anos maioridade penal para todos os crimes",
+     "url": "https://g1.globo.com/politica/noticia/2026/12/02/relator-da-camara-propoe-reduzir-maioridade-penal-para-16-anos-para-todos-os-crimes.ghtml",
+     "hora": "02/12 15h08"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Relator propõe reduzir maioridade penal para 16 anos por qualquer crime",
+     "url": "https://www.metropoles.com/brasil/relator-propoe-reduzir-maioridade-penal-para-16-anos-por-qualquer-crime",
+     "hora": "02/12 14h54"
+    }
+   ]
+  },
+  {
+   "assunto": "Direita usa decisão sobre triplex do Guarujá para atacar Lula nas redes",
+   "secao": "politica",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Direita usa decisão sobre triplex do Guarujá para atacar Lula nas redes",
+     "url": "https://oglobo.globo.com/blogs/sonar-a-escuta-das-redes/coluna/2026/12/direita-usa-decisao-sobre-triplex-do-guaruja-para-atacar-lula-nas-redes.ghtml",
+     "hora": "02/12 15h03"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Justiça penhora R$ 1,5 milhão da OAS para pagar valores pedidos por Lula após venda de triplex no Guarujá",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/12/02/justica-penhora-r-15-milhao-da-oas-para-pagar-valores-pedidos-por-lula-apos-venda-de-triplex-no-guaruja.ghtml",
+     "hora": "02/12 14h53"
+    },
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Justiça bloqueia até R$ 1,5 milhão de venda do tríplex de Lula",
+     "url": "https://revistaoeste.com/politica/justica-bloqueia-ate-r-15-milhao-de-venda-do-triplex-de-lula/",
+     "hora": "02/12 14h52"
     }
    ]
   },
@@ -1687,31 +1916,31 @@
   "Agência Brasil": "ok: 10 itens, 10 nas últimas 6 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 6 h",
   "g1": "ok: 100 itens, 100 nas últimas 6 h",
-  "g1 Política": "ok: 100 itens, 10 nas últimas 6 h",
-  "g1 Economia": "ok: 100 itens, 18 nas últimas 6 h",
+  "g1 Política": "ok: 100 itens, 11 nas últimas 6 h",
+  "g1 Economia": "ok: 100 itens, 13 nas últimas 6 h",
   "g1 Mundo": "ok: 100 itens, 14 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 6 h",
   "ge": "ok: 100 itens, 100 nas últimas 6 h",
   "Folha Poder": "ok: 100 itens, 6 nas últimas 6 h",
-  "Folha Mercado": "ok: 100 itens, 37 nas últimas 6 h",
+  "Folha Mercado": "ok: 100 itens, 36 nas últimas 6 h",
   "Folha Cotidiano": "ok: 100 itens, 8 nas últimas 6 h",
   "Folha Mundo": "ok: 100 itens, 4 nas últimas 6 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 6 h",
-  "Folha Esporte": "ok: 100 itens, 0 nas últimas 6 h",
+  "Folha Esporte": "ok: 100 itens, 1 nas últimas 6 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 6 h",
-  "BBC News Brasil": "ok: 31 itens, 6 nas últimas 6 h",
+  "BBC News Brasil": "ok: 31 itens, 7 nas últimas 6 h",
   "Agência Senado": "ok: 15 itens, 15 nas últimas 6 h",
-  "Agência Câmara": "ok: 20 itens, 9 nas últimas 6 h",
+  "Agência Câmara": "ok: 20 itens, 10 nas últimas 6 h",
   "Estadão Política": "ok: 20 itens, 15 nas últimas 6 h",
-  "Estadão Economia": "ok: 20 itens, 14 nas últimas 6 h",
-  "Estadão Brasil": "ok: 20 itens, 2 nas últimas 6 h",
+  "Estadão Economia": "ok: 20 itens, 13 nas últimas 6 h",
+  "Estadão Brasil": "ok: 20 itens, 3 nas últimas 6 h",
   "Estadão Internacional": "ok: 20 itens, 6 nas últimas 6 h",
-  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
+  "O Globo": "ok: 100 itens, 100 nas últimas 6 h",
   "Valor Econômico": "ok: 100 itens, 100 nas últimas 6 h",
   "Exame": "ok: 25 itens, 25 nas últimas 6 h",
   "Veja": "ok: 20 itens, 20 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 1 nas últimas 6 h",
-  "DW Brasil": "ok: 68 itens, 8 nas últimas 6 h",
+  "DW Brasil": "ok: 68 itens, 9 nas últimas 6 h",
   "Gazeta do Povo República": "ok: 53 itens, 11 nas últimas 6 h",
   "Gazeta do Povo Economia": "ok: 34 itens, 9 nas últimas 6 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 6 h",
