@@ -259,6 +259,9 @@ def FT_BR(f):
 
 
 TRAGICO = re.compile(r"\b(mort[eoa]s?|morre|morreu|morrem|matou|mata|assassin|pres[oa]s?\b|prisão|prende|detid|acidente|ataque|atentado|tiroteio|velório|enterro|luto|desaparec|internad|interna[çc]|UTI\b|hospita|cirurgi|cassa|cassação|condena|réu\b|inelegív|denunciad)", re.I)
+# 02/12 (Pedro, morte de Warren Buffett sem retrato): no obituário ("Morre aos 96 anos…", "Morre Fulano", "Morte de Fulano")
+# o retrato de quem morreu é a foto certa, mesmo com "foto_arquivo": "tema". Igual ao FT187_OBITO do app.
+OBITO = re.compile(r"^\s*(?:Morre[um]?|Faleceu?)\b|\bmorre aos \d|\bMorte de [A-ZÀ-Ý]")
 FINAL = re.compile(r"[Ff]ina(?:l|is)|[Dd]ecide|[Dd]ecis")
 
 
@@ -364,7 +367,7 @@ def fa_listas(p, A):
         ok = [f for f in l if fa_valida(f) and not bloqueada(f) and not (lugar and fo() and FT_BR(f))
               and not (lugar and outro_lugar(f, ditos)) and not (esp and jogo_alheio(f, tit))]
         if ok: vistos.append(k); L.append(ok)
-    if p.get("foto_arquivo") != "tema" or not TRAGICO.search(tit):
+    if p.get("foto_arquivo") != "tema" or not TRAGICO.search(tit) or OBITO.search(fr):
         pe = pessoa_titulo(sem_governo(fr), A)
         if pe: pega(pe["fotos"], False)
     for nome, ra, br in lugares_do_titulo(sem_governo(fr), A):
@@ -443,8 +446,8 @@ def propria_ok(p, f, A, pessoas_feed):
     if not fa_valida(f) or bloqueada(f) or not confirma(p, f): return False
     pe = pessoa_da_foto(f, A, pessoas_feed)
     if not pe: return True
-    if p.get("foto_arquivo") == "tema": return False
     tit = str((p.get("neutro") or {}).get("titulo") or "")
+    if p.get("foto_arquivo") == "tema" and not OBITO.search(frase_principal(tit)): return False
     return any(isinstance(k, str) and k and pos_palavra(tit, k) >= 0 for k in [pe[0]] + list(pe[1]))
 
 
