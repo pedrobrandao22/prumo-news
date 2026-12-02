@@ -23,6 +23,18 @@ class T(unittest.TestCase):
         s.pauta(n, a)["tipo"] = "pontual"; x = s.pauta(n, b); x["tipo"] = "cobertura"; x["direita"] = x["esquerda"] = None; x.pop("sem_versoes", None)
         e, av = s.roda(n, s.base); s.assertEqual(e, [])
         s.assertTrue(any("formato curto" in l and a in l for l in av)); s.assertTrue(any("sem versão" in l and b in l for l in av))
+    def test_carrossel_novo_na_cobertura_com_fato_novo(s):
+        # 02/12 (Pedro): cobertura que ganha fato novo sem reescrever os pontos sai com o carrossel velho no Feed
+        ant = copy.deepcopy(s.base); pid = s.pol[0]["id"]; q = s.pauta(ant, pid); q["tipo"] = "cobertura"
+        n = copy.deepcopy(ant); p = s.pauta(n, pid); p["atualizacoes"] = list(p.get("atualizacoes") or []) + [{"hora": "2026-11-26T12:00:00-03:00", "texto": "Fato novo de teste."}]
+        json.dump(n, open(os.path.join(s.d, "novo.json"), "w", encoding="utf-8"), ensure_ascii=False); json.dump(ant, open(os.path.join(s.d, "anterior.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        roda = lambda: [l for l in subprocess.run([sys.executable, "-I", os.path.join(AQUI, "validar.py"), "novo.json", "--prev", "anterior.json"], cwd=s.d, capture_output=True, text=True).stdout.splitlines() if "CARROSSEL NOVO" in l]
+        L = roda(); s.assertTrue(any(l.startswith("AVISO") and pid in l for l in L), L); s.assertFalse(any(l.startswith("ERRO") for l in L))
+        p["neutro"]["pontos"] = ["Ponto novo com o fato.", "Dois.", "Três."]; json.dump(n, open(os.path.join(s.d, "novo.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        s.assertEqual(roda(), [])
+        p["neutro"]["pontos"] = q["neutro"].get("pontos"); p["tipo"] = "pontual"; q["tipo"] = "pontual"   # pontual não precisa
+        json.dump(n, open(os.path.join(s.d, "novo.json"), "w", encoding="utf-8"), ensure_ascii=False); json.dump(ant, open(os.path.join(s.d, "anterior.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        s.assertEqual(roda(), [])
     def test_versao_velha_depois_de_fato_novo(s):
         ant = copy.deepcopy(s.base); pid = s.pol[0]["id"]; q = s.pauta(ant, pid); q["tipo"] = "cobertura"; q["direita"] = dict(LADO); q["esquerda"] = dict(LADO)
         n = copy.deepcopy(ant); p = s.pauta(n, pid); p["atualizacoes"] = list(p.get("atualizacoes") or []) + [{"hora": "2026-11-26T12:00:00-03:00", "texto": "Fato novo de teste."}]; p["neutro"]["texto"] = p["neutro"]["texto"] + " Fato novo de teste."
