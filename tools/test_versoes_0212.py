@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""02/12: tools/versoes.py — lista do que falta e conferência das respostas da tarefa "Versões".
+
+  python3 tools/test_versoes_0212.py
+"""
+import contextlib, io, json, os, sys, tempfile, unittest
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
+import versoes as VS  # noqa: E402
+
+V = {"titulo": "Título de lado", "texto": "Para esse lado, o fato pesa.", "pontos": ["Um.", "Dois.", "Três."]}
+
+
+def P(i, sec, t="Governo corta 10 bilhões do Orçamento", **k):
+    return dict({"id": i, "secao": sec, "hora": "2026-12-02T10:00:00-03:00", "neutro": {"titulo": t, "texto": "O governo cortou 10 bilhões do Orçamento na terça (1).", "pontos": ["a", "b", "c"]}, "atualizacoes": []}, **k)
+
+
+def roda(fn, args):
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out): rc = fn(args)
+    return rc, out.getvalue()
+
+
+class Versoes(unittest.TestCase):
+    def test_classifica(s):
+        s.assertEqual(VS.classifica(P("a", "politica"), None), "escrever")
+        s.assertEqual(VS.classifica(P("b", "economia", direita=V), None), "escrever")          # só um lado: falta o outro
+        s.assertEqual(VS.classifica(P("c", "esportes"), None), "")
+        s.assertEqual(VS.classifica(P("d", "brasil", t="Chuva alaga ruas em Recife"), None), "")
+        s.assertEqual(VS.classifica(P("e", "brasil", t="Governo anuncia decreto de armas"), None), "escrever")
+        p = P("f", "politica", direita=V, esquerda=V); p["versoes_ref"] = VS.assinatura(p)
+        s.assertEqual(VS.classifica(p, None), "")
+        p["atualizacoes"].append({"hora": "x", "texto": "fato novo"})                          # ganhou fato novo
+        s.assertEqual(VS.classifica(p, None), "ajustar")
+        q = P("g", "mundo", t="Trump anuncia tarifa"); q["versoes_ref"] = "sem:" + VS.assinatura(q)
+        s.assertEqual(VS.classifica(q, None), "")                                              # já avaliada: sem leitura política
+
+    def test_lado_dos_veiculos(s):
+        s.assertEqual([VS.lado(x) for x in ("Gazeta do Povo República", "gp", "Revista Oeste", "ICL Notícias", "cc", "Brasil 247", "g1", "Folha")], ["d", "d", "d", "e", "e", "e", "", ""])
+
+    def _patch(s, feed, resp):
+        with tempfile.TemporaryDirectory() as d:
+            a, b, c = (os.path.join(d, x) for x in ("f.json", "r.json", "p.json"))
+            json.dump(feed, open(a, "w")); json.dump(resp, open(b, "w"))
+            rc, out = roda(VS.cmd_patch, [a, b, "-o", c])
+            return rc, out, (json.load(open(c))["ops"] if os.path.exists(c) else None)
+
+    def test_patch_escreve(s):
+        F = {"pautas": [P("a", "politica")]}
+        r = {"a": {"d": {"t": "Corte é pouco diante do gasto", "x": "Para a direita, cortar 10 bilhões é pouco.", "p": ["Um.", "Dois.", "Três."]},
+                   "e": {"t": "Corte atinge serviços públicos", "x": "Para a esquerda, o corte pesa nos serviços.", "p": ["Um.", "Dois.", "Três."]},
+                   "c": "A direita destaca que é pouco; a esquerda, o peso nos serviços."}}
+        rc, out, ops = s._patch(F, r)
+        s.assertEqual(rc, 0, out)
+        s.assertEqual([o["path"] for o in ops], ["direita", "esquerda", "o_que_muda", "versoes_ref"])
+
+    def test_patch_recusa(s):
+        F = {"pautas": [P("a", "politica"), P("z", "esportes")]}
+        base = {"t": "Corte é pouco", "x": "Para a direita, é pouco.", "p": ["Um.", "Dois.", "Três."]}
+        casos = [({"a": {"d": dict(base, x="Para a direita, faltam 50 bilhões."), "e": base, "c": "A direita x; a esquerda y."}}, "números"),
+                 ({"a": {"d": dict(base, x="O ministro disse: “vamos cortar muito mais do que isso”."), "e": base, "c": "A direita x; a esquerda y."}}, "aspas"),
+                 ({"a": {"d": base, "c": "A direita x; a esquerda y."}}, "duas versões"),
+                 ({"a": {"d": dict(base, p=["Um."]), "e": base, "c": "A direita x; a esquerda y."}}, "3 frases"),
+                 ({"a": {"sem": True}}, "sempre têm"),
+                 ({"z": {"d": base, "e": base, "c": "A direita x; a esquerda y."}}, "Esportes"),
+                 ({"a": {"d": base, "e": base, "c": "Os dois lados discordam."}}, "compara")]
+        for r, trecho in casos:
+            rc, out, ops = s._patch(F, r)
+            s.assertEqual(rc, 1, out); s.assertIn(trecho, out); s.assertIsNone(ops)
+
+    def test_patch_ajusta_so_o_que_muda(s):
+        p = P("a", "politica", direita=dict(V), esquerda=dict(V), o_que_muda="A direita x; a esquerda y.")
+        rc, out, ops = s._patch({"pautas": [p]}, {"a": {"d": {"x": "Para a direita, o corte de 10 bilhões veio tarde."}}})
+        s.assertEqual(rc, 0, out)
+        s.assertEqual([o["path"] for o in ops], ["direita.texto", "versoes_ref"])                # título, pontos e a esquerda ficam como estavam
+        rc, out, ops = s._patch({"pautas": [p]}, {"a": {"ok": True}})
+        s.assertEqual([o["path"] for o in ops], ["versoes_ref"])
+
+    def test_lista_curta(s):
+        F = {"pautas": [P("a", "politica", prioridade=50), P("b", "brasil", t="Chuva alaga ruas", prioridade=90), P("c", "economia", prioridade=80, direita=V, esquerda=V)]}
+        with tempfile.TemporaryDirectory() as d:
+            a = os.path.join(d, "f.json"); json.dump(F, open(a, "w"))
+            rc, out = roda(VS.cmd_lista, [a])
+        s.assertIn("[a] politica", out); s.assertNotIn("[b]", out); s.assertIn("1 de 2 com Direita e Esquerda", out)
+        F["pautas"][0].update(direita=V, esquerda=V)
+        for p in F["pautas"]: p["hora"] = "2026-11-20T10:00:00-03:00"
+        with tempfile.TemporaryDirectory() as d:
+            a = os.path.join(d, "f.json"); json.dump(F, open(a, "w"))
+            rc, out = roda(VS.cmd_lista, [a])
+        s.assertTrue(out.startswith("NADA A FAZER"), out)
+
+
+if __name__ == "__main__":
+    unittest.main()
