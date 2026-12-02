@@ -1954,7 +1954,8 @@ def checar(f, ant=None, virada=False, agora=None, IND=None):
     for sx in ("politica", "economia"):
         da = [p for p in ps if p.get("secao") == sx and p.get("tipo") != "pontual"]
         com = sum(1 for p in da if p.get("direita") and p.get("esquerda"))
-        if da and com * 2 < len(da): A(f"{sx}: só {com} de {len(da)} pautas com leitura de direita e esquerda (meta: metade ou mais, quando houver leitura política real)")
+        # 02/12 (Pedro): toda notícia de Política e Economia tem as duas versões; quem completa é a tarefa "Versões" (tools/versoes.py)
+        if da and com < len(da): A(f"{sx}: {com} de {len(da)} pautas com Direita e Esquerda (meta: todas; a tarefa Versões completa as que faltam, tools/versoes.py)")
         # 19/11 (Pedro: "endurecer de leve"): pauta sem versão, mas com veículo da direita ou da esquerda nos links — conferir se contam diferente
         esp = f.get("espectro") if isinstance(f.get("espectro"), dict) else {}
         nome_id = {v: k for k, v in (f.get("fontes") or {}).items() if isinstance(v, str)}
@@ -2356,7 +2357,6 @@ def checar_cobertura(p, pid, ref):
     if tp == "pontual":
         if st == "ao_vivo": E(f"[{pid}] pontual não fica ao vivo: vire cobertura ou use ativa")
         if not p.get("por_que"): A(f"[{pid}] pontual sem por_que (1 frase: por que importa)")
-        if p.get("direita") or p.get("esquerda"): A(f"[{pid}] pontual com versões de viés (o formato curto não mostra)")
         if p.get("etapa") or p.get("faq"): A(f"[{pid}] pontual com etapa/faq (só coberturas mostram)")
         if len(re.findall(r"[.!?](?:\s|$)", (p.get("neutro") or {}).get("texto", ""))) > 3: A(f"[{pid}] pontual com texto longo (2 a 3 frases)")
     if p.get("por_que") and len(p["por_que"]) > 200: A(f"[{pid}] por_que longo ({len(p['por_que'])} caracteres; 1 frase)")

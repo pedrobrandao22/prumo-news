@@ -51,3 +51,7 @@ títulos e resumos da busca e nunca esperar resposta; a troca no pedido da taref
 travou. Topo da Capa: manchete e os três destaques de Política e Economia com versão de lado (três com Direita e Esquerda),
 todos como cobertura, quatro com visual. O pedido da tarefa ainda é o de 27/11 (manda abrir páginas); o corrigido, em
 manha-incremental.md, espera o sim do Pedro.
+
+## Tarefa "Versões" (02/12)
+
+`versoes.md` é o pedido da tarefa agendada "Prumo News versões (Direita e Esquerda, depois de cada rodada)", `trig_01Hc73mjtZSWdY3tpCvM3Qvb`, às 7h12, 9h12, 11h12, 15h12, 19h12 e 22h12. Ela só roda `tools/versoes.py lista`, escreve as respostas, confere com `versoes.py patch` e publica pelo `aplicar.py`. Sem busca, sem manual, sem ler o feed inteiro. Decisão do Pedro em 02/12: toda notícia de Política e Economia tem Direita e Esquerda; quando um lado não noticiou, o Prumo escreve como esse lado tende a ver; sem etiqueta no app. Primeira passada feita à mão em 02/12 às 15h29: de 4 para 18 de 18.
