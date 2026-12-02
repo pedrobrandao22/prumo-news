@@ -1,126 +1,206 @@
 {
- "gerado": "2026-12-02T20:14-03:00",
+ "gerado": "2026-12-02T20:24-03:00",
  "desde": "2026-12-02T19:03-03:00",
  "feed_atualizado_em": "2026-12-02T19:13:00-03:00",
  "resumo": {
-  "manchetes": 217,
+  "manchetes": 243,
   "assuntos_novos_relevantes": 2,
-  "assuntos_novos": 185,
+  "assuntos_novos": 203,
   "pautas_com_novidade": 2,
   "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 14,
-  "acionar_itens": 0,
+  "pautas_com_relatos": 13,
+  "acionar_itens": 1,
   "ja_avaliados": 6
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (185 assuntos fora do feed, 14 pautas com relatos, 6 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 3 veículos em 90 min (politica)",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Justiça manda bloquear R$ 1,5 milhão de leilão de tríplex em Guarujá para pagar Lula",
+   "secao": "politica",
+   "n_fontes": 3,
+   "motivo": "assunto novo: 3 veículos em 90 min (politica)",
+   "chave": [
+    "bloquear",
+    "bloqueia",
+    "determina",
+    "guaruja",
+    "juiz",
+    "justica",
+    "leilao",
+    "leiloar",
+    "lula",
+    "manda",
+    "milhao",
+    "oas",
+    "pagar",
+    "pague",
+    "ressarcir",
+    "triplex"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "Folha Poder",
+     "titulo": "Justiça manda bloquear R$ 1,5 milhão de leilão de tríplex em Guarujá para pagar Lula",
+     "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/justica-manda-bloquear-r-15-milhao-de-leilao-de-triplex-em-guaruja-para-pagar-lula.shtml",
+     "hora": "02/12 20h18",
+     "lide": "Decisão atende a pedido de ressarcimento feito por advogados do presidente ligado a espólio da ex-primeira-dama Marisa Letícia"
+    },
+    {
+     "veiculo": "Poder360",
+     "titulo": "Juiz bloqueia R$ 1,5 milhão de leilão do triplex para ressarcir Lula",
+     "url": "https://www.poder360.com.br/poder-justica/juiz-bloqueia-r-15-milhao-de-leilao-do-triplex-para-ressarcir-lula/",
+     "hora": "02/12 20h00",
+     "lide": "Medida busca assegurar o pagamento de uma dívida com o espólio da ex-primeira-dama Marisa Letícia. Leia no Poder360."
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Justiça determina que OAS pague R$ 1,5 milhão a Lula após leiloar triplex do Guarujá",
+     "url": "https://valor.globo.com/politica/noticia/2026/12/02/justia-determina-que-oas-pague-r-15-milho-a-lula-aps-leiloar-triplex-do-guaruj.ghtml",
+     "hora": "02/12 19h13",
+     "lide": "Valor é referente a restituição de valores pagos, com correção monetária, pela ex-primeira-dama Marisa Letícia por outra unidade no empreendimento da construtora OAS no litoral paulista"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Senado adia projeto que facilita indicações a agências reguladoras",
+   "assunto": "Senado adia votação de projeto que facilita nomeações políticas em agências reguladoras",
    "secao": "politica",
-   "n_fontes": 7,
+   "n_fontes": 10,
    "fontes": [
     "cnn",
+    "estadao",
     "folha",
     "g1",
+    "gp",
     "jp",
     "met",
     "oglobo",
-    "p360"
+    "p360",
+    "valor"
    ],
    "ja_e_breve": true,
    "relevante": true,
    "manchetes": [
     {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Senado adia votação de projeto que facilita nomeações políticas em agências reguladoras",
+     "url": "https://www.gazetadopovo.com.br/republica/senado-adia-votacao-de-projeto-que-facilita-nomeacoes-politicas-em-agencias-reguladoras/",
+     "hora": "02/12 20h21"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Senado adia votação do texto que reduz quarentena para agências reguladoras",
+     "url": "https://valor.globo.com/politica/noticia/2026/12/02/senado-adia-votao-de-texto-que-reduz-quarentena-para-agncias-reguladoras.ghtml",
+     "hora": "02/12 20h12"
+    },
+    {
+     "veiculo": "Estadão Economia",
+     "titulo": "Senado adia votação de projeto das agências em meio a negociações sobre quarentena e nepotismo",
+     "url": "https://www.estadao.com.br/economia/senado-adia-votacao-de-projeto-das-agencias-em-meio-a-negociacoes-sobre-quarentena-e-nepotismo/",
+     "hora": "02/12 20h03"
+    },
+    {
      "veiculo": "Poder360",
      "titulo": "Senado adia projeto que facilita indicações a agências reguladoras",
      "url": "https://www.poder360.com.br/poder-congresso/senado-adia-projeto-que-facilita-indicacoes-a-agencias-reguladoras/",
      "hora": "02/12 19h51"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Senado adia para quinta-feira votação sobre quarentena para diretorias de agências",
-     "url": "https://jovempan.com.br/politica/senado-adia-para-quinta-feira-votacao-sobre-quarentena-para-diretorias-de-agencias/",
-     "hora": "02/12 19h49"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Senado adia votação de texto que afrouxa regras para políticos em agências",
-     "url": "https://www.metropoles.com/brasil/senado-adia-votacao-de-texto-que-afrouxa-regras-para-politicos-em-agencias",
-     "hora": "02/12 19h48"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Sem acordo, Senado adia votação de texto que reduz quarentena para agências",
-     "url": "https://www.cnnbrasil.com.br/politica/sem-acordo-senado-adia-votacao-de-texto-que-reduz-quarentena-para-agencias/",
-     "hora": "02/12 19h42"
     }
    ],
-   "n_fontes_90min": 7,
-   "ultima_iso": "2026-12-02T19:51-03:00"
+   "n_fontes_90min": 10,
+   "ultima_iso": "2026-12-02T20:21-03:00"
   },
   {
-   "assunto": "Governo diz que vai prestar informações e esclarecimentos em investigação saudita contra frango brasileiro",
-   "secao": "mundo",
+   "assunto": "Justiça manda bloquear R$ 1,5 milhão de leilão de tríplex em Guarujá para pagar Lula",
+   "secao": "politica",
    "n_fontes": 3,
    "fontes": [
-    "g1",
-    "met",
-    "oglobo"
+    "folha",
+    "p360",
+    "valor"
    ],
    "ja_e_breve": false,
    "relevante": true,
    "manchetes": [
     {
-     "veiculo": "O Globo",
-     "titulo": "Governo diz que vai prestar informações e esclarecimentos em investigação saudita contra frango brasileiro",
-     "url": "https://oglobo.globo.com/economia/noticia/2026/12/02/governo-diz-que-vai-prestar-informacoes-e-esclarecimentos-em-investigacao-saudita-contra-frango-brasileiro.ghtml",
-     "hora": "02/12 19h48"
+     "veiculo": "Folha Poder",
+     "titulo": "Justiça manda bloquear R$ 1,5 milhão de leilão de tríplex em Guarujá para pagar Lula",
+     "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/justica-manda-bloquear-r-15-milhao-de-leilao-de-triplex-em-guaruja-para-pagar-lula.shtml",
+     "hora": "02/12 20h18"
     },
     {
-     "veiculo": "g1",
-     "titulo": "Investigação da Arábia Saudita sobre frango brasileiro não restringe importações, diz governo",
-     "url": "https://g1.globo.com/economia/agronegocios/noticia/2026/12/02/investigacao-da-arabia-saudita-sobre-frango-brasileiro-nao-restringe-importacoes-diz-governo.ghtml",
-     "hora": "02/12 19h42"
+     "veiculo": "Poder360",
+     "titulo": "Juiz bloqueia R$ 1,5 milhão de leilão do triplex para ressarcir Lula",
+     "url": "https://www.poder360.com.br/poder-justica/juiz-bloqueia-r-15-milhao-de-leilao-do-triplex-para-ressarcir-lula/",
+     "hora": "02/12 20h00"
     },
     {
-     "veiculo": "Metrópoles",
-     "titulo": "Arábia Saudita abre investigação sobre exportações de frango do Brasil",
-     "url": "https://www.metropoles.com/mundo/arabia-saudita-abre-investigacao-sobre-exportacoes-de-frango-do-brasil",
-     "hora": "02/12 19h22"
+     "veiculo": "Valor Econômico",
+     "titulo": "Justiça determina que OAS pague R$ 1,5 milhão a Lula após leiloar triplex do Guarujá",
+     "url": "https://valor.globo.com/politica/noticia/2026/12/02/justia-determina-que-oas-pague-r-15-milho-a-lula-aps-leiloar-triplex-do-guaruj.ghtml",
+     "hora": "02/12 19h13"
     }
    ],
    "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-02T19:48-03:00"
+   "ultima_iso": "2026-12-02T20:18-03:00"
   },
   {
-   "assunto": "Brentford marca no fim e empata com o Arsenal na Premier League",
-   "secao": "esportes",
+   "assunto": "Alckmin defende corte do fluxo de dinheiro que financia facções",
+   "secao": "politica",
    "n_fontes": 2,
    "fontes": [
-    "ge",
-    "met"
+    "antag",
+    "folha"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Metrópoles",
-     "titulo": "Brentford marca no fim e empata com o Arsenal na Premier League",
-     "url": "https://www.metropoles.com/esportes/brentford-marca-no-fim-e-empata-com-o-arsenal-na-premier-league",
-     "hora": "02/12 19h26"
+     "veiculo": "O Antagonista",
+     "titulo": "Alckmin defende corte do fluxo de dinheiro que financia facções",
+     "url": "https://oantagonista.com.br/brasil/alckmin-defende-corte-do-fluxo-de-dinheiro-que-financia-faccoes/",
+     "hora": "02/12 20h16"
     },
     {
-     "veiculo": "ge",
-     "titulo": "Arsenal sofre gol no fim, empata terceira seguida na Premier League e vê vantagem diminuir",
-     "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-ingles/jogo/02-12-2026/brentford-Arsenal.ghtml",
-     "hora": "02/12 19h24"
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Alckmin, futuro ministro da Segurança, defende cortar fluxo do dinheiro no combate a organizações criminosas",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/alckmin-futuro-ministro-da-seguranca-defende-cortar-fluxo-do-dinheiro-no-combate-a-organizacoes-criminosas.shtml",
+     "hora": "02/12 19h28"
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-02T19:26-03:00"
+   "ultima_iso": "2026-12-02T20:16-03:00"
+  },
+  {
+   "assunto": "Deputado apresenta relatório para mudar conta das baterias durante o leilão e inclui jabutis",
+   "secao": "politica",
+   "n_fontes": 2,
+   "fontes": [
+    "folha",
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "Deputado apresenta relatório para mudar conta das baterias durante o leilão e inclui jabutis",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/deputado-apresenta-relatorio-para-mudar-conta-das-baterias-durante-o-leilao-e-inclui-jabutis.shtml",
+     "hora": "02/12 20h17"
+    },
+    {
+     "veiculo": "Poder360",
+     "titulo": "Câmara pauta PL que muda custeio de baterias durante 1º leilão do país",
+     "url": "https://www.poder360.com.br/poder-energia/camara-pauta-pl-que-muda-custeio-de-baterias-durante-1o-leilao-do-pais/",
+     "hora": "02/12 19h03"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-02T20:17-03:00"
   },
   {
    "assunto": "Gilmar elogia escolha de Alckmin para Segurança Pública",
@@ -150,31 +230,31 @@
    "ultima_iso": "2026-12-02T19:47-03:00"
   },
   {
-   "assunto": "Juiz bloqueia R$ 1,5 milhão de leilão do triplex para ressarcir Lula",
-   "secao": "politica",
+   "assunto": "Governo diz que vai prestar informações e esclarecimentos em investigação saudita contra frango brasileiro",
+   "secao": "mundo",
    "n_fontes": 2,
    "fontes": [
-    "p360",
-    "valor"
+    "g1",
+    "oglobo"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Poder360",
-     "titulo": "Juiz bloqueia R$ 1,5 milhão de leilão do triplex para ressarcir Lula",
-     "url": "https://www.poder360.com.br/poder-justica/juiz-bloqueia-r-15-milhao-de-leilao-do-triplex-para-ressarcir-lula/",
-     "hora": "02/12 20h00"
+     "veiculo": "O Globo",
+     "titulo": "Governo diz que vai prestar informações e esclarecimentos em investigação saudita contra frango brasileiro",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/02/governo-diz-que-vai-prestar-informacoes-e-esclarecimentos-em-investigacao-saudita-contra-frango-brasileiro.ghtml",
+     "hora": "02/12 19h48"
     },
     {
-     "veiculo": "Valor Econômico",
-     "titulo": "Justiça determina que OAS pague R$ 1,5 milhão a Lula após leiloar triplex do Guarujá",
-     "url": "https://valor.globo.com/politica/noticia/2026/12/02/justia-determina-que-oas-pague-r-15-milho-a-lula-aps-leiloar-triplex-do-guaruj.ghtml",
-     "hora": "02/12 19h13"
+     "veiculo": "g1",
+     "titulo": "Investigação da Arábia Saudita sobre frango brasileiro não restringe importações, diz governo",
+     "url": "https://g1.globo.com/economia/agronegocios/noticia/2026/12/02/investigacao-da-arabia-saudita-sobre-frango-brasileiro-nao-restringe-importacoes-diz-governo.ghtml",
+     "hora": "02/12 19h42"
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-02T20:00-03:00"
+   "ultima_iso": "2026-12-02T19:48-03:00"
   },
   {
    "assunto": "Lula escolhe deputado Pedro Lucas para comandar Ministério da Integração",
@@ -265,6 +345,33 @@
    "ultima_iso": "2026-12-02T20:01-03:00"
   },
   {
+   "assunto": "STF valida dispensa de licenças ambientais para atividades de baixo risco",
+   "secao": "politica",
+   "n_fontes": 2,
+   "fontes": [
+    "folha",
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "STF valida dispensa de licenças ambientais para atividades de baixo risco",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/02/stf-valida-dispensa-de-licencas-ambientais-para-atividades-de-baixo-risco.ghtml",
+     "hora": "02/12 20h17"
+    },
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "STF valida dispensa de licenças ambientais para atividades de baixo risco",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/stf-valida-dispensa-de-licencas-ambientais-para-atividades-de-baixo-risco.shtml",
+     "hora": "02/12 19h10"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-02T20:17-03:00"
+  },
+  {
    "assunto": "Santos x Botafogo - Campeonato Brasileiro 2026 - Ao vivo - globoesporte.com",
    "secao": "esportes",
    "n_fontes": 2,
@@ -279,23 +386,29 @@
      "veiculo": "ge",
      "titulo": "Santos x Botafogo - Campeonato Brasileiro 2026 - Ao vivo - globoesporte.com",
      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/brasileirao-serie-a/jogo/02-12-2026/santos-botafogo.ghtml",
-     "hora": "02/12 20h07"
+     "hora": "02/12 20h19"
+    },
+    {
+     "veiculo": "ge",
+     "titulo": "Athletico-PR x São Paulo - Campeonato Brasileiro 2026 - Ao vivo - globoesporte.com",
+     "url": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/jogo/02-12-2026/atletico-pr-sao-paulo.ghtml",
+     "hora": "02/12 20h19"
     },
     {
      "veiculo": "ge",
      "titulo": "Vasco x Vitória - Campeonato Brasileiro 2026 - Ao vivo - globoesporte.com",
      "url": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/jogo/02-12-2026/vasco-vitoria.ghtml",
-     "hora": "02/12 20h06"
+     "hora": "02/12 20h19"
     },
     {
-     "veiculo": "InfoMoney",
-     "titulo": "Vasco x Vitória no Campeonato Brasileiro: Onde assistir?",
-     "url": "https://www.infomoney.com.br/esportes/vasco-vitoria-onde-assistir-brasileirao-2026/",
-     "hora": "02/12 19h07"
+     "veiculo": "ge",
+     "titulo": "Cruzeiro x Internacional - Campeonato Brasileiro 2026 - Ao vivo - globoesporte.com",
+     "url": "https://ge.globo.com/mg/futebol/brasileirao-serie-a/jogo/02-12-2026/cruzeiro-internacional.ghtml",
+     "hora": "02/12 20h18"
     }
    ],
    "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-02T20:07-03:00",
+   "ultima_iso": "2026-12-02T20:19-03:00",
    "lixo": true
   },
   {
@@ -407,6 +520,26 @@
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-02T19:40-03:00",
    "lixo": true
+  },
+  {
+   "assunto": "'Pensei em fake news', diz dançarina que encontrou R$ 1,7 mil esquecidos em poupança após baixar app da Caixa",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "'Pensei em fake news', diz dançarina que encontrou R$ 1,7 mil esquecidos em poupança após baixar app da Caixa",
+     "url": "https://g1.globo.com/pi/piaui/noticia/2026/12/02/dancarina-dinheiro-esquecido-caixa.ghtml",
+     "hora": "02/12 20h16"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T20:16-03:00"
   },
   {
    "assunto": "2027 será o ano em que empresas brasileiras terão de enfrentar dívidas acumuladas nos últimos anos, alerta especialista",
@@ -529,26 +662,6 @@
    "ultima_iso": "2026-12-02T19:14-03:00"
   },
   {
-   "assunto": "Alckmin, futuro ministro da Segurança, defende cortar fluxo do dinheiro no combate a organizações criminosas",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "folha"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Cotidiano",
-     "titulo": "Alckmin, futuro ministro da Segurança, defende cortar fluxo do dinheiro no combate a organizações criminosas",
-     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/alckmin-futuro-ministro-da-seguranca-defende-cortar-fluxo-do-dinheiro-no-combate-a-organizacoes-criminosas.shtml",
-     "hora": "02/12 19h28"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-02T19:28-03:00"
-  },
-  {
    "assunto": "Anitta lamenta ranking sem mulheres no Spotify: ‘Que tristeza, mundão!’",
    "secao": null,
    "n_fontes": 1,
@@ -587,6 +700,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-02T19:12-03:00"
+  },
+  {
+   "assunto": "Arsenal sofre gol no fim, empata terceira seguida na Premier League e vê vantagem diminuir",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Arsenal sofre gol no fim, empata terceira seguida na Premier League e vê vantagem diminuir",
+     "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-ingles/jogo/02-12-2026/brentford-Arsenal.ghtml",
+     "hora": "02/12 19h24"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-02T19:24-03:00"
   },
   {
    "assunto": "Assista aos telejornais da TV Bahia",
@@ -690,66 +823,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-02T19:27-03:00"
-  },
-  {
-   "assunto": "Babá é presa suspeita de maus-tratos contra crianças de 3 e 4 anos, uma com câncer, em Belém",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Babá é presa suspeita de maus-tratos contra crianças de 3 e 4 anos, uma com câncer, em Belém",
-     "url": "https://g1.globo.com/pa/para/noticia/2026/12/02/baba-e-presa-suspeita-de-maus-tratos-contra-criancas-de-3-e-4-anos-uma-com-cancer-em-belem.ghtml",
-     "hora": "02/12 20h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-02T20:00-03:00"
-  },
-  {
-   "assunto": "Bahia, uma ponte entre o Brasil e a China (por Jerônimo Rodrigues)",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Bahia, uma ponte entre o Brasil e a China (por Jerônimo Rodrigues)",
-     "url": "https://www.metropoles.com/ponto-de-vista/bahia-uma-ponte-entre-o-brasil-e-a-china-por-jeronimo-rodrigues",
-     "hora": "02/12 19h51"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-02T19:51-03:00"
-  },
-  {
-   "assunto": "Bancada do MDB no Senado fecha apoio unânime a Renan Filho para Ministério dos Transportes",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Bancada do MDB no Senado fecha apoio unânime a Renan Filho para Ministério dos Transportes",
-     "url": "https://g1.globo.com/politica/blog/gerson-camarotti/post/2026/12/02/bancada-do-mdb-no-senado-fecha-apoio-unanime-a-renan-filho-para-ministerio-dos-transportes.ghtml",
-     "hora": "02/12 19h28"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-02T19:28-03:00"
   }
  ],
  "em_pautas": {
@@ -789,7 +862,7 @@
    "ultima": "02/12 18h49",
    "ultima_iso": "2026-12-02T18:49-03:00",
    "pauta_atualizada_em": "2026-12-02T18:49-03:00",
-   "horas_sem_atualizar": 1.4,
+   "horas_sem_atualizar": 1.6,
    "principal": false,
    "manchetes": [
     {
@@ -810,7 +883,7 @@
    "ultima": "02/12 18h49",
    "ultima_iso": "2026-12-02T18:49-03:00",
    "pauta_atualizada_em": "2026-12-02T10:55-03:00",
-   "horas_sem_atualizar": 9.3,
+   "horas_sem_atualizar": 9.5,
    "principal": true,
    "manchetes": [
     {
@@ -831,7 +904,7 @@
    "ultima": "02/12 18h52",
    "ultima_iso": "2026-12-02T18:52-03:00",
    "pauta_atualizada_em": "2026-11-30T10:48-03:00",
-   "horas_sem_atualizar": 57.4,
+   "horas_sem_atualizar": 57.6,
    "principal": false,
    "manchetes": [
     {
@@ -852,7 +925,7 @@
    "ultima": "02/12 16h53",
    "ultima_iso": "2026-12-02T16:53-03:00",
    "pauta_atualizada_em": "2026-11-30T14:48-03:00",
-   "horas_sem_atualizar": 53.4,
+   "horas_sem_atualizar": 53.6,
    "principal": false,
    "manchetes": [
     {
@@ -873,7 +946,7 @@
    "ultima": "02/12 18h02",
    "ultima_iso": "2026-12-02T18:02-03:00",
    "pauta_atualizada_em": "2026-12-02T06:52-03:00",
-   "horas_sem_atualizar": 13.4,
+   "horas_sem_atualizar": 13.5,
    "principal": true,
    "manchetes": [
     {
@@ -895,7 +968,7 @@
    "ultima": "02/12 16h45",
    "ultima_iso": "2026-12-02T16:45-03:00",
    "pauta_atualizada_em": "2026-12-01T18:49-03:00",
-   "horas_sem_atualizar": 25.4,
+   "horas_sem_atualizar": 25.6,
    "principal": true,
    "manchetes": [
     {
@@ -923,7 +996,7 @@
    "ultima": "02/12 18h14",
    "ultima_iso": "2026-12-02T18:14-03:00",
    "pauta_atualizada_em": "2026-12-01T21:33-03:00",
-   "horas_sem_atualizar": 22.7,
+   "horas_sem_atualizar": 22.9,
    "principal": false,
    "manchetes": [
     {
@@ -950,7 +1023,7 @@
    "ultima": "02/12 16h31",
    "ultima_iso": "2026-12-02T16:31-03:00",
    "pauta_atualizada_em": "2026-12-02T08:48-03:00",
-   "horas_sem_atualizar": 11.4,
+   "horas_sem_atualizar": 11.6,
    "principal": true,
    "manchetes": [
     {
@@ -958,27 +1031,6 @@
      "titulo": "‘Tem pastel na quinta?’; Promotoria identifica senhas para propinas de esquema do PCC em prefeituras",
      "url": "https://www.estadao.com.br/politica/blog-do-fausto-macedo/tem-pastel-na-quinta-promotoria-identifica-senhas-para-propinas-de-esquema-do-pcc-em-prefeituras/",
      "hora": "02/12 16h31"
-    }
-   ]
-  },
-  "chips-nvidia-china-tencent-alibaba-bytedance": {
-   "n": 1,
-   "n_fontes": 1,
-   "fontes": [
-    "valor"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "02/12 14h09",
-   "ultima_iso": "2026-12-02T14:09-03:00",
-   "pauta_atualizada_em": "2026-12-02T08:48-03:00",
-   "horas_sem_atualizar": 11.4,
-   "principal": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "FT: Jensen Huang admite que chips da Nvidia foram contrabandeados para a China",
-     "url": "https://valor.globo.com/empresas/noticia/2026/12/02/ft-jensen-huang-admite-que-chips-da-nvidia-foram-contrabandeados-para-a-china.ghtml",
-     "hora": "02/12 14h09"
     }
    ]
   },
@@ -994,7 +1046,7 @@
    "ultima": "02/12 20h10",
    "ultima_iso": "2026-12-02T20:10-03:00",
    "pauta_atualizada_em": "2026-12-02T14:55-03:00",
-   "horas_sem_atualizar": 5.3,
+   "horas_sem_atualizar": 5.5,
    "principal": true,
    "manchetes": [
     {
@@ -1027,7 +1079,7 @@
    "ultima": "02/12 14h48",
    "ultima_iso": "2026-12-02T14:48-03:00",
    "pauta_atualizada_em": "2026-12-02T14:20-03:00",
-   "horas_sem_atualizar": 5.9,
+   "horas_sem_atualizar": 6.1,
    "principal": false,
    "manchetes": [
     {
@@ -1048,7 +1100,7 @@
    "ultima": "02/12 18h20",
    "ultima_iso": "2026-12-02T18:20-03:00",
    "pauta_atualizada_em": "2026-12-02T13:30-03:00",
-   "horas_sem_atualizar": 6.7,
+   "horas_sem_atualizar": 6.9,
    "principal": false,
    "manchetes": [
     {
@@ -1072,7 +1124,7 @@
    "ultima": "02/12 19h34",
    "ultima_iso": "2026-12-02T19:34-03:00",
    "pauta_atualizada_em": "2026-12-02T17:50-03:00",
-   "horas_sem_atualizar": 2.4,
+   "horas_sem_atualizar": 2.6,
    "principal": false,
    "manchetes": [
     {
@@ -1112,7 +1164,7 @@
    "ultima": "02/12 18h51",
    "ultima_iso": "2026-12-02T18:51-03:00",
    "pauta_atualizada_em": "2026-12-02T18:03-03:00",
-   "horas_sem_atualizar": 2.2,
+   "horas_sem_atualizar": 2.4,
    "principal": false,
    "manchetes": [
     {
@@ -1138,6 +1190,15 @@
    "img": "https://agenciabrasil.ebc.com.br/ebc.png?id=1711097&o=rss",
    "credito": "Foto: Agência Brasil",
    "hora": "02/12 17h57",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Especialistas apontam irregularidades na veiculação de conteúdos nas redes sociais durante campanha eleitoral deste ano",
+   "materia": "https://www.camara.leg.br/noticias/1325185-especialistas-apontam-irregularidades-na-veiculacao-de-conteudos-nas-redes-sociais-durante-campanha-eleitoral-deste-ano",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261202102550521-768x473.jpeg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "02/12 20h13",
    "pid_sugerido": null
   },
   {
@@ -1300,15 +1361,6 @@
    "img": "https://www.camara.leg.br/midias/image/2026/11/int4501-1-768x512.jpg",
    "credito": "Foto: Agência Câmara",
    "hora": "02/12 15h29",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Relatório setorial de Infraestrutura do Orçamento de 2027 mostra aumento de investimentos",
-   "materia": "https://www.camara.leg.br/noticias/1325027-relatorio-setorial-de-infraestrutura-do-orcamento-de-2027-mostra-aumento-de-investimentos",
-   "img": "https://www.camara.leg.br/midias/image/2026/11/img20261116162820322-768x512.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "02/12 15h09",
    "pid_sugerido": null
   }
  ],
@@ -2109,46 +2161,40 @@
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
-   "assunto": "Governo diz que vai prestar informações e esclarecimentos em investigação saudita contra frango brasileiro",
-   "secao": "mundo",
-   "n_fontes": 3,
+   "assunto": "Alckmin defende corte do fluxo de dinheiro que financia facções",
+   "secao": "politica",
+   "n_fontes": 2,
    "manchetes": [
     {
-     "veiculo": "O Globo",
-     "titulo": "Governo diz que vai prestar informações e esclarecimentos em investigação saudita contra frango brasileiro",
-     "url": "https://oglobo.globo.com/economia/noticia/2026/12/02/governo-diz-que-vai-prestar-informacoes-e-esclarecimentos-em-investigacao-saudita-contra-frango-brasileiro.ghtml",
-     "hora": "02/12 19h48"
+     "veiculo": "O Antagonista",
+     "titulo": "Alckmin defende corte do fluxo de dinheiro que financia facções",
+     "url": "https://oantagonista.com.br/brasil/alckmin-defende-corte-do-fluxo-de-dinheiro-que-financia-faccoes/",
+     "hora": "02/12 20h16"
     },
     {
-     "veiculo": "g1",
-     "titulo": "Investigação da Arábia Saudita sobre frango brasileiro não restringe importações, diz governo",
-     "url": "https://g1.globo.com/economia/agronegocios/noticia/2026/12/02/investigacao-da-arabia-saudita-sobre-frango-brasileiro-nao-restringe-importacoes-diz-governo.ghtml",
-     "hora": "02/12 19h42"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Arábia Saudita abre investigação sobre exportações de frango do Brasil",
-     "url": "https://www.metropoles.com/mundo/arabia-saudita-abre-investigacao-sobre-exportacoes-de-frango-do-brasil",
-     "hora": "02/12 19h22"
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Alckmin, futuro ministro da Segurança, defende cortar fluxo do dinheiro no combate a organizações criminosas",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/alckmin-futuro-ministro-da-seguranca-defende-cortar-fluxo-do-dinheiro-no-combate-a-organizacoes-criminosas.shtml",
+     "hora": "02/12 19h28"
     }
    ]
   },
   {
-   "assunto": "Brentford marca no fim e empata com o Arsenal na Premier League",
-   "secao": "esportes",
+   "assunto": "Deputado apresenta relatório para mudar conta das baterias durante o leilão e inclui jabutis",
+   "secao": "politica",
    "n_fontes": 2,
    "manchetes": [
     {
-     "veiculo": "Metrópoles",
-     "titulo": "Brentford marca no fim e empata com o Arsenal na Premier League",
-     "url": "https://www.metropoles.com/esportes/brentford-marca-no-fim-e-empata-com-o-arsenal-na-premier-league",
-     "hora": "02/12 19h26"
+     "veiculo": "Folha Mercado",
+     "titulo": "Deputado apresenta relatório para mudar conta das baterias durante o leilão e inclui jabutis",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/deputado-apresenta-relatorio-para-mudar-conta-das-baterias-durante-o-leilao-e-inclui-jabutis.shtml",
+     "hora": "02/12 20h17"
     },
     {
-     "veiculo": "ge",
-     "titulo": "Arsenal sofre gol no fim, empata terceira seguida na Premier League e vê vantagem diminuir",
-     "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-ingles/jogo/02-12-2026/brentford-Arsenal.ghtml",
-     "hora": "02/12 19h24"
+     "veiculo": "Poder360",
+     "titulo": "Câmara pauta PL que muda custeio de baterias durante 1º leilão do país",
+     "url": "https://www.poder360.com.br/poder-energia/camara-pauta-pl-que-muda-custeio-de-baterias-durante-1o-leilao-do-pais/",
+     "hora": "02/12 19h03"
     }
    ]
   },
@@ -2172,21 +2218,21 @@
    ]
   },
   {
-   "assunto": "Juiz bloqueia R$ 1,5 milhão de leilão do triplex para ressarcir Lula",
-   "secao": "politica",
+   "assunto": "Governo diz que vai prestar informações e esclarecimentos em investigação saudita contra frango brasileiro",
+   "secao": "mundo",
    "n_fontes": 2,
    "manchetes": [
     {
-     "veiculo": "Poder360",
-     "titulo": "Juiz bloqueia R$ 1,5 milhão de leilão do triplex para ressarcir Lula",
-     "url": "https://www.poder360.com.br/poder-justica/juiz-bloqueia-r-15-milhao-de-leilao-do-triplex-para-ressarcir-lula/",
-     "hora": "02/12 20h00"
+     "veiculo": "O Globo",
+     "titulo": "Governo diz que vai prestar informações e esclarecimentos em investigação saudita contra frango brasileiro",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/02/governo-diz-que-vai-prestar-informacoes-e-esclarecimentos-em-investigacao-saudita-contra-frango-brasileiro.ghtml",
+     "hora": "02/12 19h48"
     },
     {
-     "veiculo": "Valor Econômico",
-     "titulo": "Justiça determina que OAS pague R$ 1,5 milhão a Lula após leiloar triplex do Guarujá",
-     "url": "https://valor.globo.com/politica/noticia/2026/12/02/justia-determina-que-oas-pague-r-15-milho-a-lula-aps-leiloar-triplex-do-guaruj.ghtml",
-     "hora": "02/12 19h13"
+     "veiculo": "g1",
+     "titulo": "Investigação da Arábia Saudita sobre frango brasileiro não restringe importações, diz governo",
+     "url": "https://g1.globo.com/economia/agronegocios/noticia/2026/12/02/investigacao-da-arabia-saudita-sobre-frango-brasileiro-nao-restringe-importacoes-diz-governo.ghtml",
+     "hora": "02/12 19h42"
     }
    ]
   },
@@ -2206,6 +2252,25 @@
      "titulo": "Lula escolhe para Integração Nacional deputado que apoiou Flávio e causou constrangimento ao recusar pasta em 2025",
      "url": "https://oglobo.globo.com/politica/noticia/2026/12/02/lula-escolhe-para-integracao-nacional-deputado-que-apoiou-flavio-e-causou-constrangimento-ao-recusar-pasta-em-2025.ghtml",
      "hora": "02/12 19h16"
+    }
+   ]
+  },
+  {
+   "assunto": "STF valida dispensa de licenças ambientais para atividades de baixo risco",
+   "secao": "politica",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "STF valida dispensa de licenças ambientais para atividades de baixo risco",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/02/stf-valida-dispensa-de-licencas-ambientais-para-atividades-de-baixo-risco.ghtml",
+     "hora": "02/12 20h17"
+    },
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "STF valida dispensa de licenças ambientais para atividades de baixo risco",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/stf-valida-dispensa-de-licencas-ambientais-para-atividades-de-baixo-risco.shtml",
+     "hora": "02/12 19h10"
     }
    ]
   },
@@ -2241,8 +2306,8 @@
   "g1 Mundo": "ok: 100 itens, 8 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 6 h",
   "ge": "ok: 100 itens, 99 nas últimas 6 h",
-  "Folha Poder": "ok: 100 itens, 13 nas últimas 6 h",
-  "Folha Mercado": "ok: 100 itens, 25 nas últimas 6 h",
+  "Folha Poder": "ok: 100 itens, 14 nas últimas 6 h",
+  "Folha Mercado": "ok: 100 itens, 26 nas últimas 6 h",
   "Folha Cotidiano": "ok: 100 itens, 12 nas últimas 6 h",
   "Folha Mundo": "ok: 100 itens, 4 nas últimas 6 h",
   "Folha Educação": "ok: 100 itens, 1 nas últimas 6 h",
@@ -2253,21 +2318,21 @@
   "Agência Câmara": "ok: 20 itens, 20 nas últimas 6 h",
   "Estadão Política": "ok: 20 itens, 12 nas últimas 6 h",
   "Estadão Economia": "ok: 20 itens, 14 nas últimas 6 h",
-  "Estadão Brasil": "ok: 20 itens, 6 nas últimas 6 h",
-  "Estadão Internacional": "ok: 20 itens, 6 nas últimas 6 h",
+  "Estadão Brasil": "ok: 20 itens, 8 nas últimas 6 h",
+  "Estadão Internacional": "ok: 20 itens, 5 nas últimas 6 h",
   "O Globo": "ok: 100 itens, 100 nas últimas 6 h",
-  "Valor Econômico": "ok: 100 itens, 96 nas últimas 6 h",
+  "Valor Econômico": "ok: 100 itens, 93 nas últimas 6 h",
   "Exame": "ok: 25 itens, 25 nas últimas 6 h",
   "Veja": "ok: 20 itens, 20 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 3 nas últimas 6 h",
   "DW Brasil": "ok: 64 itens, 6 nas últimas 6 h",
-  "Gazeta do Povo República": "ok: 51 itens, 7 nas últimas 6 h",
+  "Gazeta do Povo República": "ok: 52 itens, 8 nas últimas 6 h",
   "Gazeta do Povo Economia": "ok: 29 itens, 6 nas últimas 6 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 6 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
   "CartaCapital": "ok: 20 itens, 20 nas últimas 6 h",
-  "Brasil de Fato": "ok: 99 itens, 29 nas últimas 6 h",
+  "Brasil de Fato": "ok: 99 itens, 28 nas últimas 6 h",
   "ICL Notícias": "ok: 10 itens, 10 nas últimas 6 h"
  }
 }
