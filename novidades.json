@@ -1,19 +1,19 @@
 {
- "gerado": "2026-12-01T22:57-03:00",
+ "gerado": "2026-12-01T23:07-03:00",
  "desde": "2026-12-01T21:40-03:00",
  "feed_atualizado_em": "2026-12-01T21:50:00-03:00",
  "resumo": {
-  "manchetes": 91,
-  "assuntos_novos_relevantes": 1,
-  "assuntos_novos": 79,
+  "manchetes": 111,
+  "assuntos_novos_relevantes": 2,
+  "assuntos_novos": 96,
   "pautas_com_novidade": 2,
   "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 10,
-  "acionar_itens": 1,
+  "pautas_com_relatos": 9,
+  "acionar_itens": 2,
   "ja_avaliados": 1
  },
  "acionar": true,
- "acionar_motivo": "assunto novo: 4 veículos em 90 min (politica)",
+ "acionar_motivo": "assunto novo: 4 veículos em 90 min (politica); assunto novo: 3 veículos em 90 min (politica)",
  "acionar_itens": [
   {
    "tipo": "novo",
@@ -67,6 +67,51 @@
      "hora": "01/12 21h49"
     }
    ]
+  },
+  {
+   "tipo": "novo",
+   "titulo": "Erika Hilton admite conversas com PT e PSol sobre futuro político",
+   "secao": "politica",
+   "n_fontes": 3,
+   "motivo": "assunto novo: 3 veículos em 90 min (politica)",
+   "chave": [
+    "admite",
+    "conversando",
+    "conversas",
+    "erika",
+    "futuro",
+    "hilton",
+    "momento",
+    "mudanca",
+    "nega",
+    "politico",
+    "psol",
+    "sigo",
+    "troca"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Erika Hilton admite conversas com PT e PSol sobre futuro político",
+     "url": "https://www.metropoles.com/brasil/erika-hilton-admite-conversas-com-pt-e-psol-sobre-futuro-politico",
+     "hora": "01/12 22h57"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Erika Hilton diz que está conversando com PSOL e PT e nega troca no momento",
+     "url": "https://www.cnnbrasil.com.br/politica/erika-hilton-diz-que-esta-conversando-com-psol-e-pt-e-nega-troca-no-momento/",
+     "hora": "01/12 22h21",
+     "lide": "Deputada afirmou que avalia possibilidades com as duas siglas e que anunciará uma eventual decisão publicamente"
+    },
+    {
+     "veiculo": "Poder360",
+     "titulo": "“Sigo conversando”, diz Erika Hilton sobre mudança para o PT",
+     "url": "https://www.poder360.com.br/poder-partidos-politicos/sigo-conversando-diz-erika-hilton-sobre-mudanca-para-o-pt/",
+     "hora": "01/12 21h50",
+     "lide": "Deputada disse ainda não ter decisão sobre eventual mudança de partido e afirmou estar em negociação com o Psol e com o PT. Leia no Poder360."
+    }
+   ]
   }
  ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
@@ -113,6 +158,40 @@
    "ultima_iso": "2026-12-01T22:46-03:00"
   },
   {
+   "assunto": "Erika Hilton admite conversas com PT e PSol sobre futuro político",
+   "secao": "politica",
+   "n_fontes": 3,
+   "fontes": [
+    "cnn",
+    "met",
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Erika Hilton admite conversas com PT e PSol sobre futuro político",
+     "url": "https://www.metropoles.com/brasil/erika-hilton-admite-conversas-com-pt-e-psol-sobre-futuro-politico",
+     "hora": "01/12 22h57"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Erika Hilton diz que está conversando com PSOL e PT e nega troca no momento",
+     "url": "https://www.cnnbrasil.com.br/politica/erika-hilton-diz-que-esta-conversando-com-psol-e-pt-e-nega-troca-no-momento/",
+     "hora": "01/12 22h21"
+    },
+    {
+     "veiculo": "Poder360",
+     "titulo": "“Sigo conversando”, diz Erika Hilton sobre mudança para o PT",
+     "url": "https://www.poder360.com.br/poder-partidos-politicos/sigo-conversando-diz-erika-hilton-sobre-mudanca-para-o-pt/",
+     "hora": "01/12 21h50"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-01T22:57-03:00"
+  },
+  {
    "assunto": "Brasil melhora esclarecimento de homicídios, mas ainda resolve menos da metade dos casos",
    "secao": null,
    "n_fontes": 2,
@@ -138,33 +217,6 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-01T22:15-03:00"
-  },
-  {
-   "assunto": "Erika Hilton diz que está conversando com PSOL e PT e nega troca no momento",
-   "secao": "politica",
-   "n_fontes": 2,
-   "fontes": [
-    "cnn",
-    "p360"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Erika Hilton diz que está conversando com PSOL e PT e nega troca no momento",
-     "url": "https://www.cnnbrasil.com.br/politica/erika-hilton-diz-que-esta-conversando-com-psol-e-pt-e-nega-troca-no-momento/",
-     "hora": "01/12 22h21"
-    },
-    {
-     "veiculo": "Poder360",
-     "titulo": "“Sigo conversando”, diz Erika Hilton sobre mudança para o PT",
-     "url": "https://www.poder360.com.br/poder-partidos-politicos/sigo-conversando-diz-erika-hilton-sobre-mudanca-para-o-pt/",
-     "hora": "01/12 21h50"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-01T22:21-03:00"
   },
   {
    "assunto": "Falha em trem afeta circulação na Linha 11-Coral e 12-Safira, em São Paulo",
@@ -219,6 +271,33 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-01T22:34-03:00"
+  },
+  {
+   "assunto": "Lula orienta Alckmin a priorizar no Ministério da Segurança Pública cerco a finanças de facções",
+   "secao": "politica",
+   "n_fontes": 2,
+   "fontes": [
+    "folha",
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Lula orienta Alckmin a priorizar no Ministério da Segurança Pública cerco a finanças de facções",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/lula-orienta-alckmin-a-priorizar-no-ministerio-da-seguranca-publica-cerco-a-financas-de-faccoes.shtml",
+     "hora": "01/12 23h00"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Novo Ministério da Segurança, comandado por Geraldo Alckmin, focará na retomada de territórios controlados pelo crime organizado",
+     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/01/novo-ministerio-da-seguranca-comandado-por-geraldo-alckmin-focara-na-retomada-de-territorios-controlados-pelo-crime-organizado.ghtml",
+     "hora": "01/12 22h16"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-01T23:00-03:00"
   },
   {
    "assunto": "Mega-Sena acumula e prêmio se aproxima de R$ 100 milhões",
@@ -403,6 +482,66 @@
    "ultima_iso": "2026-12-01T21:40-03:00"
   },
   {
+   "assunto": "Ala majoritária do PT quer ampliar participação na liderança do partido da Câmara",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "folha"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Poder",
+     "titulo": "Ala majoritária do PT quer ampliar participação na liderança do partido da Câmara",
+     "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/colunas/painel/2026/12/ala-majoritaria-do-pt-quer-ampliar-participacao-na-lideranca-do-partido-da-camara.shtml",
+     "hora": "01/12 23h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T23:00-03:00"
+  },
+  {
+   "assunto": "Análise – O segredo de Buffett nos investimentos: saber como e quando mudar de ideia",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "im"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Análise – O segredo de Buffett nos investimentos: saber como e quando mudar de ideia",
+     "url": "https://www.infomoney.com.br/business/global/analise-o-segredo-de-buffett-nos-investimentos-saber-como-e-quando-mudar-de-ideia/",
+     "hora": "01/12 23h04"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T23:04-03:00"
+  },
+  {
+   "assunto": "Austrália: PIB cresce 1,9% ao ano no 3º trimestre, abaixo das expectativas",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Austrália: PIB cresce 1,9% ao ano no 3º trimestre, abaixo das expectativas",
+     "url": "https://valor.globo.com/mundo/noticia/2026/12/01/austrlia-pib-cresce-19-pontos-percentuais-ao-ano-no-3-trimestre-abaixo-das-expectativas.ghtml",
+     "hora": "01/12 22h56"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T22:56-03:00"
+  },
+  {
    "assunto": "Bill Gates, Tim Cook e outros executivos lamentam morte de Buffett; veja homenagens",
    "secao": "brasil",
    "n_fontes": 1,
@@ -461,6 +600,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-01T22:03-03:00"
+  },
+  {
+   "assunto": "Buffett acelerou doações bilionárias nos últimos meses de vida; entenda por quê",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "im"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Buffett acelerou doações bilionárias nos últimos meses de vida; entenda por quê",
+     "url": "https://www.infomoney.com.br/business/global/buffett-acelerou-doacoes-bilionarias-nos-ultimos-meses-de-vida-entenda-por-que/",
+     "hora": "01/12 22h57"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-01T22:57-03:00"
   },
   {
    "assunto": "Buffett usava cupom no McDonald’s e nunca trocou sua casa de 1958 por uma mansão",
@@ -642,107 +801,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-01T22:00-03:00"
-  },
-  {
-   "assunto": "Dia de Doar: data lembra que a solidariedade pode ser um hábito",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Dia de Doar: data lembra que a solidariedade pode ser um hábito",
-     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/01/dia-de-doar-data-lembra-que-a-solidariedade-pode-ser-um-habito.ghtml",
-     "hora": "01/12 21h53"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T21:53-03:00"
-  },
-  {
-   "assunto": "Ditador da Coreia do Norte viaja à China para visita de Estado que não acontecia há mais de 40 anos",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Ditador da Coreia do Norte viaja à China para visita de Estado que não acontecia há mais de 40 anos",
-     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/01/ditador-da-coreia-do-norte-viaja-a-china-para-visita-de-estado-que-nao-acontecia-ha-mais-de-40-anos.ghtml",
-     "hora": "01/12 22h39"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T22:39-03:00",
-   "pid_provavel": "kim-jong-un-visita-china-xi"
-  },
-  {
-   "assunto": "EUA entram em alerta após China testar arma espacial em órbita, diz agência",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "cnn"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "EUA entram em alerta após China testar arma espacial em órbita, diz agência",
-     "url": "https://www.cnnbrasil.com.br/internacional/eua-entram-em-alerta-apos-china-testar-arma-espacial-em-orbita-diz-agencia/",
-     "hora": "01/12 22h14"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T22:14-03:00"
-  },
-  {
-   "assunto": "Economista exalta tom conciliador de Trabuco: “Ajuda a distensionar”",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "cnn"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Economista exalta tom conciliador de Trabuco: “Ajuda a distensionar”",
-     "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/economista-exalta-tom-conciliador-de-trabuco-ajuda-a-distensionar/",
-     "hora": "01/12 22h33"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T22:33-03:00"
-  },
-  {
-   "assunto": "Entidade muçulmana de SP repudia plano de Manga de proibir burca e niqab",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Entidade muçulmana de SP repudia plano de Manga de proibir burca e niqab",
-     "url": "https://www.metropoles.com/sao-paulo/entidade-muculmana-de-sp-repudia-plano-de-manga-de-proibir-burca-e-niqab",
-     "hora": "01/12 22h53"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-01T22:53-03:00"
   }
  ],
  "em_pautas": {
@@ -764,7 +822,7 @@
    "manchetes": [
     {
      "veiculo": "BBC News Brasil",
-     "titulo": "Morre aos 96 anos Warren Buffett, 'sábio' dos investimentos e magnata de hábitos modestos",
+     "titulo": "Warren Buffett, 'sábio' dos investimentos e magnata de hábitos modestos, morre aos 96 anos",
      "url": "https://www.bbc.com/portuguese/articles/cr1ew469x1pyo?at_medium=RSS&at_campaign=rss",
      "hora": "01/12 22h54"
     }
@@ -782,7 +840,7 @@
    "ultima": "01/12 20h48",
    "ultima_iso": "2026-12-01T20:48-03:00",
    "pauta_atualizada_em": "2026-11-30T18:49-03:00",
-   "horas_sem_atualizar": 28.1,
+   "horas_sem_atualizar": 28.3,
    "principal": false,
    "manchetes": [
     {
@@ -804,7 +862,7 @@
    "ultima": "01/12 21h42",
    "ultima_iso": "2026-12-01T21:42-03:00",
    "pauta_atualizada_em": "2026-12-01T14:48-03:00",
-   "horas_sem_atualizar": 8.2,
+   "horas_sem_atualizar": 8.3,
    "principal": true,
    "manchetes": [
     {
@@ -821,27 +879,6 @@
     }
    ]
   },
-  "valdemar-lula-encontro-anistia": {
-   "n": 1,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "01/12 20h40",
-   "ultima_iso": "2026-12-01T20:40-03:00",
-   "pauta_atualizada_em": "2026-12-01T06:52-03:00",
-   "horas_sem_atualizar": 16.1,
-   "principal": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Feliciano defende diálogo de Valdemar com Lula sobre anistia",
-     "url": "https://oantagonista.com.br/brasil/feliciano-defende-dialogo-de-valdemar-com-lula-sobre-anistia/",
-     "hora": "01/12 20h40"
-    }
-   ]
-  },
   "lula-camilo-santana-casa-civil": {
    "n": 1,
    "n_fontes": 1,
@@ -852,7 +889,7 @@
    "ultima": "01/12 21h13",
    "ultima_iso": "2026-12-01T21:13-03:00",
    "pauta_atualizada_em": "2026-12-01T18:49-03:00",
-   "horas_sem_atualizar": 4.1,
+   "horas_sem_atualizar": 4.3,
    "principal": true,
    "manchetes": [
     {
@@ -873,7 +910,7 @@
    "ultima": "01/12 18h47",
    "ultima_iso": "2026-12-01T18:47-03:00",
    "pauta_atualizada_em": "2026-11-30T15:51-03:00",
-   "horas_sem_atualizar": 31.1,
+   "horas_sem_atualizar": 31.3,
    "principal": false,
    "manchetes": [
     {
@@ -894,7 +931,7 @@
    "ultima": "01/12 19h49",
    "ultima_iso": "2026-12-01T19:49-03:00",
    "pauta_atualizada_em": "2026-12-01T10:48-03:00",
-   "horas_sem_atualizar": 12.2,
+   "horas_sem_atualizar": 12.3,
    "principal": false,
    "manchetes": [
     {
@@ -916,7 +953,7 @@
    "ultima": "01/12 21h20",
    "ultima_iso": "2026-12-01T21:20-03:00",
    "pauta_atualizada_em": "2026-12-01T10:48-03:00",
-   "horas_sem_atualizar": 12.2,
+   "horas_sem_atualizar": 12.3,
    "principal": false,
    "manchetes": [
     {
@@ -943,7 +980,7 @@
    "ultima": "01/12 21h28",
    "ultima_iso": "2026-12-01T21:28-03:00",
    "pauta_atualizada_em": "2026-12-01T18:49-03:00",
-   "horas_sem_atualizar": 4.1,
+   "horas_sem_atualizar": 4.3,
    "principal": true,
    "manchetes": [
     {
@@ -965,7 +1002,7 @@
    "ultima": "01/12 17h43",
    "ultima_iso": "2026-12-01T17:43-03:00",
    "pauta_atualizada_em": "2026-12-01T14:00-03:00",
-   "horas_sem_atualizar": 9.0,
+   "horas_sem_atualizar": 9.1,
    "principal": false,
    "manchetes": [
     {
@@ -993,12 +1030,12 @@
    "ultima": "01/12 22h54",
    "ultima_iso": "2026-12-01T22:54-03:00",
    "pauta_atualizada_em": "2026-12-01T21:33-03:00",
-   "horas_sem_atualizar": 1.4,
+   "horas_sem_atualizar": 1.6,
    "principal": false,
    "manchetes": [
     {
      "veiculo": "BBC News Brasil",
-     "titulo": "Morre aos 96 anos Warren Buffett, 'sábio' dos investimentos e magnata de hábitos modestos",
+     "titulo": "Warren Buffett, 'sábio' dos investimentos e magnata de hábitos modestos, morre aos 96 anos",
      "url": "https://www.bbc.com/portuguese/articles/cr1ew469x1pyo?at_medium=RSS&at_campaign=rss",
      "hora": "01/12 22h54"
     },
@@ -1700,25 +1737,6 @@
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
-   "assunto": "Erika Hilton diz que está conversando com PSOL e PT e nega troca no momento",
-   "secao": "politica",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Erika Hilton diz que está conversando com PSOL e PT e nega troca no momento",
-     "url": "https://www.cnnbrasil.com.br/politica/erika-hilton-diz-que-esta-conversando-com-psol-e-pt-e-nega-troca-no-momento/",
-     "hora": "01/12 22h21"
-    },
-    {
-     "veiculo": "Poder360",
-     "titulo": "“Sigo conversando”, diz Erika Hilton sobre mudança para o PT",
-     "url": "https://www.poder360.com.br/poder-partidos-politicos/sigo-conversando-diz-erika-hilton-sobre-mudanca-para-o-pt/",
-     "hora": "01/12 21h50"
-    }
-   ]
-  },
-  {
    "assunto": "Força-tarefa da Interpol vai atuar nos 12 países da América do Sul",
    "secao": "brasil",
    "n_fontes": 2,
@@ -1736,6 +1754,25 @@
      "hora": "01/12 22h15"
     }
    ]
+  },
+  {
+   "assunto": "Lula orienta Alckmin a priorizar no Ministério da Segurança Pública cerco a finanças de facções",
+   "secao": "politica",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Lula orienta Alckmin a priorizar no Ministério da Segurança Pública cerco a finanças de facções",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/lula-orienta-alckmin-a-priorizar-no-ministerio-da-seguranca-publica-cerco-a-financas-de-faccoes.shtml",
+     "hora": "01/12 23h00"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Novo Ministério da Segurança, comandado por Geraldo Alckmin, focará na retomada de territórios controlados pelo crime organizado",
+     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/01/novo-ministerio-da-seguranca-comandado-por-geraldo-alckmin-focara-na-retomada-de-territorios-controlados-pelo-crime-organizado.ghtml",
+     "hora": "01/12 22h16"
+    }
+   ]
   }
  ],
  "ultima_rodada": "2026-12-01T21:50-03:00",
@@ -1745,27 +1782,27 @@
   "Agência Brasil": "ok: 10 itens, 10 nas últimas 6 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 6 h",
   "g1": "ok: 100 itens, 100 nas últimas 6 h",
-  "g1 Política": "ok: 100 itens, 11 nas últimas 6 h",
+  "g1 Política": "ok: 100 itens, 9 nas últimas 6 h",
   "g1 Economia": "ok: 100 itens, 5 nas últimas 6 h",
   "g1 Mundo": "ok: 100 itens, 5 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 6 h",
   "ge": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
-  "Folha Poder": "ok: 100 itens, 7 nas últimas 6 h",
+  "Folha Poder": "ok: 100 itens, 9 nas últimas 6 h",
   "Folha Mercado": "ok: 100 itens, 20 nas últimas 6 h",
-  "Folha Cotidiano": "ok: 100 itens, 11 nas últimas 6 h",
-  "Folha Mundo": "ok: 100 itens, 9 nas últimas 6 h",
-  "Folha Educação": "ok: 100 itens, 1 nas últimas 6 h",
-  "Folha Esporte": "ok: 100 itens, 2 nas últimas 6 h",
+  "Folha Cotidiano": "ok: 100 itens, 13 nas últimas 6 h",
+  "Folha Mundo": "ok: 100 itens, 12 nas últimas 6 h",
+  "Folha Educação": "ok: 100 itens, 2 nas últimas 6 h",
+  "Folha Esporte": "ok: 100 itens, 3 nas últimas 6 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 6 h",
   "BBC News Brasil": "ok: 31 itens, 5 nas últimas 6 h",
-  "Agência Senado": "ok: 15 itens, 6 nas últimas 6 h",
+  "Agência Senado": "ok: 15 itens, 5 nas últimas 6 h",
   "Agência Câmara": "ok: 20 itens, 10 nas últimas 6 h",
   "Estadão Política": "ok: 20 itens, 14 nas últimas 6 h",
   "Estadão Economia": "ok: 20 itens, 14 nas últimas 6 h",
   "Estadão Brasil": "ok: 20 itens, 5 nas últimas 6 h",
   "Estadão Internacional": "ok: 20 itens, 4 nas últimas 6 h",
-  "O Globo": "ok: 100 itens, 57 nas últimas 6 h",
-  "Valor Econômico": "ok: 100 itens, 60 nas últimas 6 h",
+  "O Globo": "ok: 100 itens, 54 nas últimas 6 h",
+  "Valor Econômico": "ok: 100 itens, 59 nas últimas 6 h",
   "Exame": "ok: 25 itens, 25 nas últimas 6 h",
   "Veja": "ok: 20 itens, 20 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 4 nas últimas 6 h",
@@ -1776,7 +1813,7 @@
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
   "CartaCapital": "ok: 20 itens, 20 nas últimas 6 h",
-  "Brasil de Fato": "ok: 99 itens, 25 nas últimas 6 h",
+  "Brasil de Fato": "ok: 99 itens, 24 nas últimas 6 h",
   "ICL Notícias": "ok: 10 itens, 10 nas últimas 6 h"
  }
 }
