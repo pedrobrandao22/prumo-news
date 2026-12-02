@@ -1416,7 +1416,18 @@ def checar_principais_0212(f, ant, virada):
             q = PA.get(p.get("id"))
             if not q or not (p.get("direita") or p.get("esquerda")): continue
             novo_fato = len(p.get("atualizacoes") or []) > len(q.get("atualizacoes") or []) and (p.get("neutro") or {}).get("texto") != (q.get("neutro") or {}).get("texto")
-            if novo_fato and p.get("direita") == q.get("direita") and p.get("esquerda") == q.get("esquerda"):
+            pass
+        # 02/12 (Pedro): cobertura que ganha fato novo ganha carrossel novo no Feed (título, pontos e contexto de agora)
+        for p in ps:
+            q = PA.get(p.get("id"))
+            if not q or p.get("tipo") == "pontual": continue
+            if len(p.get("atualizacoes") or []) > len(q.get("atualizacoes") or []) and (p.get("neutro") or {}).get("pontos") == (q.get("neutro") or {}).get("pontos"):
+                A(f"[{p.get('id')}] cobertura ganhou fato novo e os pontos ficaram os de antes: o carrossel do Feed sai com 'O essencial' velho. Reescreva neutro.pontos com o fato novo (e o contexto, se mudou) (manual 2c, CARROSSEL NOVO)")
+        for p in ps:
+            q = PA.get(p.get("id"))
+            if not q or not (p.get("direita") or p.get("esquerda")): continue
+            novo_fato = len(p.get("atualizacoes") or []) > len(q.get("atualizacoes") or []) and (p.get("neutro") or {}).get("texto") != (q.get("neutro") or {}).get("texto")
+            if novo_fato and p.get("direita") == q.get("direita") and p.get("esquerda") == q.get("esquerda") and not p.get("versoes_ref"):
                 A(f"[{p.get('id')}] ganhou fato novo e as versões Direita/Esquerda ficaram as de antes: reveja as duas com o fato novo (1 busca por lado) ou confirme que o foco de cada lado não mudou (manual 2c, PRINCIPAIS DO DIA)")
     for p in ps:
         if p.get("tipo") == "pontual" or (p.get("visuais") or []): continue
