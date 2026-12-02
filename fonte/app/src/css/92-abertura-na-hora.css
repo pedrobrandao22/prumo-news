@@ -1,0 +1,7 @@
+/* 215 (02/12): a Capa sem piscar */
+/* volta ao app depois de muito tempo: a Capa velha some enquanto o app confere a edição (no máximo 1,5 s) e volta já certa */
+html.ab215-volta #v-capa>.cp{opacity:0}
+html:not(.ab215-volta) #v-capa>.cp{transition:opacity .16s ease-out}
+/* edição nova com o app aberto: a troca é suave e curta */
+html.ab215-vt::view-transition-old(root),html.ab215-vt::view-transition-new(root){animation-duration:.2s}
+@media (prefers-reduced-motion:reduce){html:not(.ab215-volta) #v-capa>.cp{transition:none}}

@@ -79,7 +79,7 @@ async function checarFeed(forcar){
     if(igual){if(forcar)toast("Nada novo desde as "+hhmm(FEED.atualizado_em));return}
     fl119Guardar(f);
     const quieto=(VIEW==="feed"||VIEW==="capa")&&scrollY<60&&!$("#layer").innerHTML;
-    if(forcar||quieto){aplicarNovo(f);if(forcar)toast("Atualizado: edição das "+hhmm(f.atualizado_em))}
+    if(forcar){aplicarNovo(f);toast("Atualizado: edição das "+hhmm(f.atualizado_em))}else if(quieto){ab215Troca(()=>aplicarNovo(f))}  /* 215: a troca sozinha entra suave, sem piscar */
     else{NOVO=f;mostrarPilula(Math.max(1,diffFeed(f)))}
   }catch(e){window.CHK_FALHOU=Date.now();if(forcar)toast("Sem conexão agora. Tente de novo.")}
 }
