@@ -15,16 +15,49 @@ function feedTxt(f){try{return JSON.stringify(sanear(JSON.parse(JSON.stringify(f
 function abreNaCapa(){try{return !navigator.webdriver||localStorage.getItem("prumo-teste-capa")==="1"}catch(e){return !navigator.webdriver}}
 function renderFeedInicial(){if(abreNaCapa()){window.__feedAdiado=true;return}renderFeed()}
 function prepararFeed(f){f=sanear(f)||f;FEED=f;document.body.classList.remove("semfeed");calcularNovidades();renderFeed();setTimeout(registrarConhecidas,4000);subEdicao();carregarRodadas()}
+/* ---------- 215 (02/12): a Capa já abre com a edição de agora ----------
+   Antes: com edição guardada no aparelho, a Capa saía na hora com a edição VELHA e, ~1 s depois, era trocada inteira pela nova
+   (a tela "piscava"). Agora, quem abre o app com rede espera o feed-leve (que já vem junto com a página, pré-carga do 000):
+   - mesma edição: desenha a guardada (nada mais é baixado);
+   - edição nova: desenha a Capa direto com o leve (como na 1ª visita); o detalhe entra depois, no lugar;
+   - sem feed-leve (ou leve mais velho que a guardada): desenha a guardada já e confere o feed.json por trás;
+   - a rede não respondeu em AB215.prazo: desenha a guardada; a nova, quando chegar, entra com transição suave se a pessoa
+     ainda não mexeu, ou fica guardada (NOVO) e entra quando a pessoa volta ao alto (nunca troca a tela debaixo do dedo).
+   Sem rede (navigator.onLine falso ou pedido que falha): a guardada na hora, como antes. */
+var AB215={esp:false,prazo:2500,veu:0};
+function ab215Guardada(cached){if(FEED)return;FEED=cached;document.body.classList.remove("semfeed");calcularNovidades();
+  if(typeof FEED_ADIADO==="undefined"||typeof RF_REAL!=="function"||typeof renderCapa!=="function"){renderFeedInicial();return}  // o resto do código ainda não rodou: ele desenha
+  if(VIEW==="feed"){renderFeed();return}
+  try{renderCapa()}catch(e){}
+  FEED_ADIADO=true;rfQuandoCalmo(()=>{if(FEED_ADIADO&&VIEW!=="feed"){FEED_ADIADO=false;try{RF_REAL()}catch(e){}}})}
+function ab215Quieto(){try{return (VIEW==="feed"||VIEW==="capa")&&scrollY<60&&!$("#layer").innerHTML&&!(typeof MEXEU!=="undefined"&&MEXEU)&&!(typeof MEXEU_CEDO!=="undefined"&&MEXEU_CEDO)}catch(e){return false}}
 async function loadFeed(){
+  if(AB215.esp)return;
   aplicarFonte();
   const cached=lsGet("radar-feed",null);fl119Conhecida(cached);
   if(!cached)document.body.classList.add("semfeed");
-  if(cached&&sanear(cached)){FEED=cached;document.body.classList.remove("semfeed");calcularNovidades();renderFeedInicial()}
-  try{const x=await fl119Obter(cached,!cached&&abreNaCapa());  // feed-leve.json + detalhe, ou o feed.json (119-feed-leve.js)
+  const okc=!!(cached&&sanear(cached));
+  const esperar=okc&&!FEED&&abreNaCapa()&&navigator.onLine!==false;
+  let venceu=false,tm=0;
+  if(esperar){AB215.esp=true;tm=setTimeout(()=>{venceu=true;AB215.esp=false;ab215Guardada(cached)},AB215.prazo)}
+  else if(okc){FEED=cached;document.body.classList.remove("semfeed");calcularNovidades();renderFeedInicial()}
+  try{let L0;
+    if(esperar){L0=await fl119LevePedido();  // sem leve (ou leve mais velho que a guardada): não espera o feed.json inteiro
+      if(!venceu&&!fl119Decide(cached,L0)){clearTimeout(tm);venceu=true;AB215.esp=false;ab215Guardada(cached)}}
+    let x=await fl119Obter(cached,abreNaCapa()&&(!cached||(esperar&&!venceu)),L0);  // feed-leve.json + detalhe, ou o feed.json (119-feed-leve.js)
+    clearTimeout(tm);AB215.esp=false;
     const eraOff=OFFLINE;OFFLINE=false;
-    if(x.leve){fl119Pintar(x);AVISO_FEED_OK=true;avisoAtrasoDepois();return}  // primeira visita pelo leve: o aviso de atraso também vale
+    if(x.leve&&venceu){let f;try{f=await fl119Juntar(x.leve)}catch(e){const r=await fetch("feed.json",{cache:"no-cache"});if(!r.ok)throw 0;f=await r.json()}x={f}}  // a guardada já está na tela
+    if(x.leve){fl119Pintar(x);AVISO_FEED_OK=true;avisoAtrasoDepois();return}  // a Capa pelo leve (1ª visita, ou edição nova)
     const f=x.f;
-    if(!cached||!fl119Igual(cached,x)){prepararFeed(f);fl119Guardar(f)}else{if(eraOff)renderPosts();else setTimeout(registrarConhecidas,4000);subEdicao();carregarRodadas()}}
-  catch(e){OFFLINE=true;if(!cached)$("#posts").innerHTML=`<div class="empty"><b>Não consegui carregar as notícias</b>Verifique a conexão. O Prumo tenta de novo sozinho quando você voltar ao app.<button type="button" class="btn" data-retry style="margin-top:12px">Tentar de novo</button></div>`;else{renderPosts();if(VIEW==="capa")renderCapa()}}
+    if(!cached||!fl119Igual(cached,x)){
+      if(venceu&&FEED){fl119Guardar(f);
+        if(ab215Quieto()&&typeof ab215Troca==="function")ab215Troca(()=>prepararFeed(f));
+        else if(typeof mostrarPilula==="function"){NOVO=f;mostrarPilula(Math.max(1,diffFeed(f)))}
+        else prepararFeed(f)}
+      else{prepararFeed(f);fl119Guardar(f)}}
+    else{if(esperar&&!venceu)ab215Guardada(cached);if(eraOff)renderPosts();else setTimeout(registrarConhecidas,4000);subEdicao();carregarRodadas()}}
+  catch(e){clearTimeout(tm);AB215.esp=false;OFFLINE=true;if(esperar&&!venceu)ab215Guardada(cached);
+    if(!cached)$("#posts").innerHTML=`<div class="empty"><b>Não consegui carregar as notícias</b>Verifique a conexão. O Prumo tenta de novo sozinho quando você voltar ao app.<button type="button" class="btn" data-retry style="margin-top:12px">Tentar de novo</button></div>`;else{try{renderPosts();if(VIEW==="capa")renderCapa()}catch(_){}}}
   AVISO_FEED_OK=true;avisoAtrasoDepois()
 }

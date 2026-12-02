@@ -28,8 +28,8 @@ function fl119Montar(j,d){const meta=j&&j._leve;
 async function fl119Juntar(L){const r=await fetch(L.det);if(!r.ok)throw new Error("fl119 det "+r.status);const d=await r.json();
   const f=fl119Montar(JSON.parse(L.txt),d);FL119.v.set(f,L.v);return f}
 /* a edição que vale agora: {igual} (a mesma que já está na tela), {leve} (desenhar a Capa já) ou {f} (o feed inteiro) */
-async function fl119Obter(atual,podeLeve){
-  const L=await fl119LevePedido();
+async function fl119Obter(atual,podeLeve,L0){
+  const L=L0!==undefined?L0:await fl119LevePedido();  // 215: a abertura já leu o leve (para decidir se espera) e passa aqui
   if(L){const vAtual=atual&&FL119.v.get(atual);
     if(vAtual&&vAtual===L.v)return {igual:true};
     const velho=atual&&Date.parse(L.atualizado_em||"")<Date.parse(atual.atualizado_em||"");  // o robô ainda não refez o leve
@@ -38,6 +38,9 @@ async function fl119Obter(atual,podeLeve){
       try{return {f:await fl119Juntar(L)}}catch(e){}}}
   const r=await feedPedido();if(!r.ok)throw 0;return {f:await r.json()}}
 /* a mesma edição? (pela versão, sem comparar o texto inteiro, quando dá) */
+/* 215: o leve basta para decidir já? (a mesma edição da guardada, ou uma mais nova) — senão o app vai ao feed.json */
+function fl119Decide(atual,L){if(!L)return false;const vAtual=atual&&FL119.v.get(atual);if(vAtual&&vAtual===L.v)return true;
+  return !(atual&&Date.parse(L.atualizado_em||"")<Date.parse(atual.atualizado_em||""))}
 function fl119Igual(atual,x){if(x.igual)return true;if(!atual)return false;const ig=feedTxt(x.f)===JSON.stringify(atual);
   if(ig){const v=FL119.v.get(x.f);if(v)FL119.v.set(atual,v)}return ig}
 /* guarda a edição no aparelho com a versão dela ("prumo-fl-v" diz de que versão é o "radar-feed") */

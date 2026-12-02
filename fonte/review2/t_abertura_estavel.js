@@ -17,7 +17,7 @@ const spIso = ms => new Date(Date.now() + ms - 3 * 3600e3).toISOString().slice(0
 const spHora = ms => { const s = spIso(ms); return s.slice(8, 10) + '/' + s.slice(5, 7) + ' ' + s.slice(11, 13) + 'h' + s.slice(14, 16) };
 const livre = porta => new Promise(ok => { const s = net.createServer().once('error', () => ok(false)).once('listening', () => s.close(() => ok(true))).listen(porta) });
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
-let EXTRA = '', VERSAO = null;
+let EXTRA = '', VERSAO = null, ATRASO_LEVE = 0;
 function servidor(porta) {  // parecido com o GitHub Pages (gzip, ETag/304), com atraso e banda de 4G divididos entre as respostas
   const FILA = []; let TIQUE = null;
   const tique = () => { let orc = Math.round(KBPS * 1000 / 8 / 40);
@@ -34,7 +34,7 @@ function servidor(porta) {  // parecido com o GitHub Pages (gzip, ETag/304), com
       if (req.headers['if-none-match'] === etag) { res.writeHead(304, h); return res.end() }
       if (/text|javascript|json|svg/.test(tipo) && /gzip/.test(req.headers['accept-encoding'] || '')) { corpo = zlib.gzipSync(corpo); h['Content-Encoding'] = 'gzip' }
       h['Content-Length'] = corpo.length; res.writeHead(200, h); FILA.push({ res, corpo, i: 0 }); if (!TIQUE) TIQUE = setInterval(tique, 25);
-    }, RTT + (nova ? 2 * RTT : 0)) });
+    }, RTT + (nova ? 2 * RTT : 0) + (ATRASO_LEVE && /feed-leve\.json/.test(req.url) ? ATRASO_LEVE : 0)) });
   s.keepAliveTimeout = 60000; s.listen(porta); return s;
 }
 // gravador da abertura (roda antes de qualquer script da página)
@@ -42,11 +42,12 @@ const INIT = `(() => {
   try { localStorage.setItem('prumo-teste-capa','1'); localStorage.setItem('prumo-teste-tour','1'); localStorage.setItem('prumo-teste-semreels','1');
     localStorage.setItem('prumo-teste-anim','1'); localStorage.setItem('prumo-teste-versao','1');
     const P = JSON.parse(localStorage.getItem('radar-prefs') || '{}'); if (P.tema !== 'escuro') { P.tema = 'escuro'; localStorage.setItem('radar-prefs', JSON.stringify(P)) } } catch (e) {}
-  const T = () => Math.round(performance.now()); const M = window.__ab = { cls: 0, ls: [], raiz: 0, cpiTroca: 0, temas: [], capa: 0, ev: [], opMin: 1, ultTroca: 0 };
+  const T = () => Math.round(performance.now()); const M = window.__ab = { cls: 0, ls: [], raiz: 0, cpiTroca: 0, temas: [], capa: 0, ev: [], opMin: 1, ultTroca: 0, mans: [] };
   try { new PerformanceObserver(l => l.getEntries().forEach(e => { if (e.hadRecentInput) return; M.cls += e.value; M.ls.push([Math.round(e.startTime), +e.value.toFixed(4), (e.sources || []).map(s => s.node && (s.node.id || s.node.className || s.node.nodeName)).join(' ').slice(0, 120)]) })).observe({ type: 'layout-shift', buffered: true }) } catch (e) {}
   let raiz0 = null; const vistos = new Map();
   const olha = () => { const b = document.body; if (b) { const bg = getComputedStyle(b).backgroundColor; if (M.temas[M.temas.length - 1] !== bg) { M.temas.push(bg); M.ev.push([T(), 'fundo ' + bg]) } }
     const c = document.getElementById('v-capa'); if (!c) return; const r = c.firstElementChild;
+    const mt = c.querySelector('.cpi-man .cp-t'); if (mt && mt.textContent && M.mans[M.mans.length - 1] !== mt.textContent) { M.mans.push(mt.textContent); M.ev.push([T(), 'manchete: ' + mt.textContent.slice(0, 40)]) }
     if (r && r.querySelector('.cpi')) { const o = +getComputedStyle(c).opacity; if (o < M.opMin) M.opMin = o }
     if (r && r !== raiz0 && r.querySelector('.cpi')) { M.raiz++; M.ultTroca = T(); M.ev.push([T(), 'Capa trocada inteira #' + M.raiz]); if (!M.capa) M.capa = T() }
     raiz0 = r; c.querySelectorAll('.cpi[id]').forEach(e => { const o = vistos.get(e.id); if (o && o !== e && o.isConnected === false) M.cpiTroca++; vistos.set(e.id, e) }) };
@@ -106,6 +107,24 @@ const INIT = `(() => {
     await p.evaluate(async () => { await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready }); await p.goto(`http://localhost:${P1}/`); await sleep(3000); await ctx.close();
     ctx = await contexto(); ({ p, M } = await abrir(ctx, 'volta ao app')); confere('volta ao app', M, { fotos: true });
     if (!PASTA_OUTRA) ok(M.sw, 'volta ao app: com o service worker no controle');
+    await ctx.close();
+    // 215 (02/12): saiu edição nova enquanto o app estava fechado — a Capa já abre com ela; a manchete guardada (velha) não aparece
+    const publica = marca => { const G = JSON.parse(JSON.stringify(F)); G.atualizado_em = spIso(-60000); G.pautas.forEach(x => { if (x.neutro && x.neutro.titulo) x.neutro.titulo = marca + x.neutro.titulo; (x.enquadramentos || []).forEach(e => { if (e && e.titulo) e.titulo = marca + e.titulo }) });
+      fs.writeFileSync(path.join(DIR, 'feed.json'), JSON.stringify(G)); cp.execFileSync('python3', ['-I', path.join(U.REPO, 'tools', 'feed_leve.py'), path.join(DIR, 'feed.json')]) };
+    publica('Nova: ');
+    ctx = await contexto(); ({ p, M } = await abrir(ctx, 'edição nova')); confere('edição nova', M);
+    if (!PASTA_OUTRA) { ok(M.mans.length === 1 && /^Nova: /.test(M.mans[0]), `edição nova: a Capa já abre com a manchete nova, sem mostrar a guardada antes (${JSON.stringify(M.mans.map(x => x.slice(0, 30)))})`);
+      const g = await p.evaluate(() => { try { return JSON.parse(localStorage.getItem('radar-feed')).pautas[0].neutro.titulo } catch (e) { return '' } });
+      ok(/^Nova: /.test(g), 'edição nova: a edição nova fica guardada no aparelho (com o detalhe)');
+      await p.click('#v-capa .cpi-man .cpi-b').catch(() => { }); await sleep(900);
+      ok(await p.evaluate(() => !!document.querySelector('#layer .mat, #v-capa .cpi-man [aria-expanded="true"], #v-capa .cpi-man.ab, #layer > *')), 'edição nova: a manchete abre ao toque') }
+    await ctx.close();
+    // 215: rede que não responde em 2,5 s — abre a guardada; a nova entra depois, sem recarregar (transição suave, quem não mexeu)
+    publica('Mais nova: '); ATRASO_LEVE = 9000;
+    ctx = await contexto(); ({ p, M } = await abrir(ctx, 'rede lenta', 16000)); ATRASO_LEVE = 0;
+    if (!PASTA_OUTRA) { ok(M.capa > 0 && M.capa < 9000 && /^Nova: /.test(M.mans[0] || ''), `rede lenta: a edição guardada aparece sem esperar a rede além do prazo (Capa em ${M.capa} ms)`);
+      ok(/^Mais nova: /.test(M.mans[M.mans.length - 1] || '') && M.mans.length === 2 && M.navs === 1, `rede lenta: a edição nova entra depois, uma troca só e sem recarregar (${JSON.stringify(M.mans.map(x => x.slice(0, 22)))})`);
+      ok(!M.cons.length, 'rede lenta: console limpo', M.cons) }
     await ctx.close();
     EXTRA = '<i id="marca-nova"></i>'; VERSAO = 'ab141ab141ab';
     ctx = await contexto(); ({ p, M } = await abrir(ctx, 'versão nova', 14000)); confere('versão nova', M);
