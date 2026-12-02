@@ -152,6 +152,15 @@ async function medir(p, tela, disp) {
           const sem = FEED.pautas.filter(x => !d.mapa[x.id]).map(x => x.id); return { sem, n: FEED.pautas.length } });
         if (r.fora) return true;   // a página das notícias ainda não acompanhou a edição: confere na próxima passada
         return r.sem.length ? `${r.sem.length} de ${r.n} sem foto: ${r.sem.slice(0, 5).join(', ')}` : true });
+      // 02/12: o robô de retratos ficou 7 dias falhando (25/11 a 02/12) sem ninguém ver; o acervo tem de ser de ontem ou de hoje
+      await tenta('robo-de-fotos-em-dia', 'O robô de fotos (retratos) não roda há mais de 2 dias', 'Fotos', async () => {
+        const g = await p.evaluate(async () => { try { return (await (await fetch('fotos-arquivo.json?t=' + Date.now())).json()).gerado || '' } catch (e) { return '' } });
+        const h = g ? (Date.now() - Date.parse(g)) / 36e5 : 1e9; return h < 50 ? true : `fotos-arquivo.json gerado em ${g || '?'} (${Math.round(h)} h atrás)` });
+      // toda notícia da Capa aparece com imagem (02/12, Pedro)
+      await tenta('capa-toda-com-imagem', 'Há notícia na Capa sem imagem', 'Capa', async () => {
+        await p.evaluate(() => go('capa')); await p.waitForTimeout(1500);
+        const sem = await p.evaluate(() => [...document.querySelectorAll('#v-capa .cpi')].filter(e => !e.querySelector('.cp-th, .art, img, svg[role="img"]')).map(e => e.id.replace('cpi-', '')));
+        return sem.length ? `${sem.length} sem imagem: ${sem.slice(0, 5).join(', ')}` : true });
       // link de notícia (o que chega pelo WhatsApp): abre o app já na matéria, sem conta
       await tenta('link-de-noticia-abre-a-materia', 'Link de notícia (m/) não abre a matéria', 'Link (m/)', async () => {
         const r = await p.evaluate(async () => { const x = FEED.pautas[Math.min(2, FEED.pautas.length - 1)]; const ind = await (await fetch('m/indice.json?t=' + Date.now())).json(); return { sl: ind[x.id] || x.id, tit: (x.neutro || {}).titulo || '' } });
