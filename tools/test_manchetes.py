@@ -28,6 +28,20 @@ POL = [mk("Haddad deixa o Ministério da Fazenda e Lula anuncia Durigan interino
        mk("Saída de Haddad: Durigan assume Fazenda interinamente, anuncia Lula", "met", "12:05", "politica")]
 
 
+def t_fila_curtas_pega_as_horas_anteriores_a_ultima_publicacao():
+    # 03/12: manchetes de ANTES do atualizado_em do feed (10h50) não entram em "novos", mas entram na fila das curtas
+    velhas = [mk("Endrick pede para deixar o Real Madrid e quer jogar no Milan", "ge", "09:10", "esportes"),
+              mk("Endrick pede para sair do Real Madrid e prioriza o Milan", "glo", "09:30"),
+              mk("Assunto que só um veículo deu de manhã cedo", "cnn", "09:00")]
+    out = rodar(velhas + POL)
+    assert not any("Endrick" in n["assunto"] for n in out["novos"]), "novos continua só com o que saiu depois da publicação"
+    f = out["_fila_curtas"]
+    e = [g for g in f if "Endrick" in g["assunto"]]
+    assert len(e) == 1 and e[0]["n_fontes"] == 2 and len(e[0]["manchetes"]) == 2, f
+    assert any("Haddad" in g["assunto"] or "Durigan" in g["assunto"] for g in f) and not any("só um veículo" in g["assunto"] for g in f)
+    assert f[0]["n_fontes"] >= f[-1]["n_fontes"]
+
+
 def t_compat():
     out = rodar(POL)
     for k in ("gerado", "desde", "feed_atualizado_em", "resumo", "acionar", "novos", "em_pautas", "fotos_livres"):

@@ -517,6 +517,26 @@ def analisar(itens_todos, feed, agora, horas=6, anterior=None, oficiais=None, ro
     # nem item do acionar (esses são notícia). A rápida escreve a breve com as palavras do Prumo, só com o que as
     # manchetes de 2 veículos dizem igual.
     tit_acionar = {norm(str(a.get("titulo") or "")) for a in ativos}
+    # 03/12 (curtas): fila dos assuntos das últimas horas que não são notícia do Prumo, com 2+ veículos. A lista "novos"
+    # recomeça a cada publicação do feed (janela "desde"); a tarefa das curtas roda logo depois da rodada e ficava sem nada.
+    fila = []
+    try:
+        gs = []
+        for x in sorted((x for x in todos if not x.get("pid") and not x.get("lixo")), key=lambda x: x["hora"]):
+            alvo = None
+            for g in gs:
+                am = g["itens"][:8]
+                if sum(1 for m in am if parecido(x["tk"], m["tk"])) * 2 >= len(am): alvo = g; break
+            if alvo is None: alvo = {"tk": set(), "itens": []}; gs.append(alvo)
+            alvo["itens"].append(x); alvo["tk"] |= x["tk"]
+        for g in gs:
+            fts = {x["fonte"] for x in g["itens"]}
+            if len(fts) < 2: continue
+            fila.append({"assunto": lista_de(g["itens"])[0]["titulo"], "secao": secao_de(g["itens"]), "n_fontes": len(fts), "manchetes": lista_de(g["itens"]),
+                         "ultima_iso": max(x["hora"] for x in g["itens"]).isoformat(timespec="minutes")})
+        fila.sort(key=lambda g: g["ultima_iso"], reverse=True); fila.sort(key=lambda g: -g["n_fontes"])   # mais veículos primeiro; no empate, o mais recente
+    except Exception:
+        fila = []
     sugeridas = []
     for g in novos:
         if g.get("lixo") or g["ja_e_breve"] or g.get("pid_provavel") or g["n_fontes"] < 2 or not g["secao"]: continue
@@ -534,7 +554,7 @@ def analisar(itens_todos, feed, agora, horas=6, anterior=None, oficiais=None, ro
             "novos": novos[:30], "em_pautas": em_pautas, "novos_relatos": novos_relatos,
             "fotos_livres": fl[:40], "avaliados": avaliados,
             "breves_no_feed": n_breves, "breves_faltam": max(0, BREVES_ALVO - n_breves), "breves_sugeridas": sugeridas[:12],
-            "ultima_rodada": u_rod.isoformat(timespec="minutes") if u_rod else None}
+            "ultima_rodada": u_rod.isoformat(timespec="minutes") if u_rod else None, "_fila_curtas": fila[:60]}
 
 
 def coletar(agora, horas):
@@ -662,6 +682,12 @@ def main(argv):
         for k, v in status.items(): print(f"  {k}: {v}")
         return 0
     out = analisar(itens, feed, agora, horas, anterior, oficiais, rodadas, fotos)
+    fila = out.pop("_fila_curtas", [])
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(argv[1])), "curtas-fila.json"), "w", encoding="utf-8") as fh:
+            json.dump({"gerado": out["gerado"], "horas": horas, "novos": fila}, fh, ensure_ascii=False, indent=0)
+    except Exception as e:
+        print("curtas-fila.json não gravado:", repr(e)[:80])
     out["fontes"] = status
     anexar_manchetes(out, anterior)
     limpar_novos(out, feed)
