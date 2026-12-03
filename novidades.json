@@ -1,169 +1,105 @@
 {
- "gerado": "2026-12-03T05:59-03:00",
+ "gerado": "2026-12-03T06:10-03:00",
  "desde": "2026-12-03T00:00-03:00",
  "feed_atualizado_em": "2026-12-03T00:10:00-03:00",
  "resumo": {
-  "manchetes": 540,
-  "assuntos_novos_relevantes": 10,
-  "assuntos_novos": 407,
+  "manchetes": 563,
+  "assuntos_novos_relevantes": 9,
+  "assuntos_novos": 445,
   "pautas_com_novidade": 7,
   "pautas_com_novidade_3_fontes": 2,
-  "pautas_com_relatos": 10,
-  "acionar_itens": 0,
+  "pautas_com_relatos": 9,
+  "acionar_itens": 1,
   "ja_avaliados": 3
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (407 assuntos fora do feed, 10 pautas com relatos, 3 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "pauta principal lula-camilo-santana-casa-civil sem atualização há 23.3 h e 2 veículos com relatos novos",
+ "acionar_itens": [
+  {
+   "tipo": "pauta",
+   "pid": "lula-camilo-santana-casa-civil",
+   "titulo": "Lula vai ao Senado para promulgação da PEC da Segurança",
+   "n_fontes": 2,
+   "motivo": "pauta principal lula-camilo-santana-casa-civil sem atualização há 23.3 h e 2 veículos com relatos novos",
+   "acao": "atualiza: lula-camilo-santana-casa-civil",
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Lula vai ao Senado para promulgação da PEC da Segurança",
+     "url": "https://www.poder360.com.br/?p=2657936",
+     "hora": "03/12 06h00"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Lula prioriza deputados na negociação com Centrão por ministérios",
+     "url": "https://www.metropoles.com/brasil/lula-prioriza-deputados-na-negociacao-com-centrao-por-ministerios",
+     "hora": "03/12 04h30"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Com Lula e Alckmin, Congresso promulga PEC que muda regras da segurança",
+   "assunto": "Com Lula e Alckmin, Congresso promulga PEC da Segurança Pública",
    "secao": "politica",
-   "n_fontes": 4,
+   "n_fontes": 5,
    "fontes": [
-    "cnn",
-    "g1",
+    "ex",
     "met",
-    "oglobo"
+    "oglobo",
+    "p360",
+    "veja"
    ],
    "ja_e_breve": false,
    "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Com Lula e Alckmin, Congresso promulga PEC da Segurança Pública",
+     "url": "https://veja.abril.com.br/brasil/com-lula-e-alckmin-congresso-promulga-pec-da-seguranca-publica/",
+     "hora": "03/12 06h01"
+    },
+    {
+     "veiculo": "Poder360",
+     "titulo": "Lula vai ao Senado para promulgação da PEC da Segurança",
+     "url": "https://www.poder360.com.br/?p=2657936",
+     "hora": "03/12 06h00"
+    },
+    {
+     "veiculo": "Exame",
+     "titulo": "Congresso promulga PEC da Segurança Pública nesta 5ª, e Lula deve criar novo ministério",
+     "url": "https://exame.com/brasil/congresso-promulga-pec-da-seguranca-publica-nesta-5a-e-lula-deve-criar-novo-ministerio/",
+     "hora": "03/12 06h00"
+    },
     {
      "veiculo": "Metrópoles",
      "titulo": "Com Lula e Alckmin, Congresso promulga PEC que muda regras da segurança",
      "url": "https://www.metropoles.com/brasil/com-lula-e-alckmin-congresso-promulga-pec-que-muda-regras-da-seguranca",
      "hora": "03/12 04h00"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Com Lula, Congresso promulga PEC da Segurança Pública nesta quinta-feira",
-     "url": "https://www.cnnbrasil.com.br/politica/com-lula-congresso-promulga-pec-da-seguranca-publica-nesta-quinta-feira/",
-     "hora": "03/12 03h45"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Alckmin articula mais recursos para segurança e busca pontes com o Congresso antes de assumir ministério",
-     "url": "https://oglobo.globo.com/politica/noticia/2026/12/03/alckmin-articula-mais-recursos-para-seguranca-e-busca-pontes-com-o-congresso-antes-de-assumir-ministerio.ghtml",
-     "hora": "03/12 03h30"
-    },
-    {
-     "veiculo": "g1 Política",
-     "titulo": "Congresso promulga PEC da Segurança nesta quinta; Alckmin cuidará da área em novo ministério de Lula",
-     "url": "https://g1.globo.com/politica/noticia/2026/12/03/congresso-promulga-pec-da-seguranca-nesta-quinta-alckmin-cuidara-da-area-em-novo-ministerio-de-lula.ghtml",
-     "hora": "03/12 00h00"
     }
    ],
    "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-03T04:00-03:00"
+   "ultima_iso": "2026-12-03T06:01-03:00"
   },
   {
-   "assunto": "Confira os melhores momentos da última rodada do Campeonato Brasileiro",
+   "assunto": "Ceni pede reforços e celebra Bahia na fase de grupos da Libertadores: \"Ponto máximo\"",
    "secao": "esportes",
    "n_fontes": 4,
-   "fontes": [
-    "cnn",
-    "ge",
-    "met",
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Confira os melhores momentos da última rodada do Campeonato Brasileiro",
-     "url": "https://www.metropoles.com/esportes/confira-os-melhores-momentos-da-ultima-rodada-do-campeonato-brasileiro",
-     "hora": "03/12 03h37"
-    },
-    {
-     "veiculo": "ge",
-     "titulo": "Palmeiras e Coritiba empatam na despedida do Campeonato Brasileiro",
-     "url": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/jogo/02-12-2026/palmeiras-coritiba.ghtml",
-     "hora": "03/12 01h22"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Botafogo e Internacional estão rebaixados; colunistas do GLOBO comentam a última rodada do Brasileiro",
-     "url": "https://oglobo.globo.com/esportes/ao-vivo/campeonato-brasileiro-acompanhe-a-ultima-rodada-em-tempo-real-com-analise-dos-colunistas-do-globo.ghtml",
-     "hora": "03/12 00h59"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Com reservas, Palmeiras empata com Coritiba na última rodada do Brasileiro",
-     "url": "https://www.cnnbrasil.com.br/esportes/brasileirao/com-reservas-palmeiras-empata-com-coritiba-na-ultima-rodada-do-brasileiro/",
-     "hora": "03/12 00h38"
-    }
-   ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-03T03:37-03:00"
-  },
-  {
-   "assunto": "Leonardo Jardim deixa o comando do Flamengo após fim do Brasileiro",
-   "secao": "esportes",
-   "n_fontes": 4,
-   "fontes": [
-    "cnn",
-    "folha",
-    "ge",
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "Folha Esporte",
-     "titulo": "Leonardo Jardim deixa o comando do Flamengo após fim do Brasileiro",
-     "url": "https://redir.folha.com.br/redir/online/esporte/rss091/*https://www1.folha.uol.com.br/esporte/2026/12/leonardo-jardim-deixa-o-comando-do-flamengo-apos-fim-do-brasileiro.shtml",
-     "hora": "03/12 01h18"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Leonardo Jardim deixa o Flamengo com quatro derrotas, mesmo número de Jorge Jesus",
-     "url": "https://oglobo.globo.com/esportes/noticia/2026/12/03/leonardo-jardim-deixa-o-flamengo-com-quatro-derrotas-mesmo-numero-de-jorge-jesus.ghtml",
-     "hora": "03/12 00h57"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Após título do Brasileirão, Flamengo oficializa saída do diretor José Boto",
-     "url": "https://www.cnnbrasil.com.br/esportes/futebol/flamengo/apos-titulo-do-brasileirao-flamengo-oficializa-saida-do-diretor-jose-boto/",
-     "hora": "03/12 00h49"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Flamengo confirma saída do técnico Leonardo Jardim após título brasileiro",
-     "url": "https://www.cnnbrasil.com.br/esportes/futebol/flamengo/flamengo-confirma-saida-tecnico-leonardo-jardim-apos-titulo-brasileiro/",
-     "hora": "03/12 00h49"
-    }
-   ],
-   "n_fontes_90min": 4,
-   "ultima_iso": "2026-12-03T01:18-03:00",
-   "pid_provavel": "flamengo-saida-jardim-boto"
-  },
-  {
-   "assunto": "Análise: Vitória volta a falhar fora de casa e deixa vaga na Sul-Americana escapar",
-   "secao": "esportes",
-   "n_fontes": 3,
    "fontes": [
     "cc",
     "cnn",
-    "ge"
+    "ge",
+    "jp"
    ],
    "ja_e_breve": false,
    "relevante": true,
    "manchetes": [
     {
      "veiculo": "ge",
-     "titulo": "Análise: Vitória volta a falhar fora de casa e deixa vaga na Sul-Americana escapar",
-     "url": "https://ge.globo.com/ba/futebol/times/vitoria/noticia/2026/12/03/analise-vitoria-volta-a-falhar-fora-de-casa-e-deixa-vaga-na-sul-americana-escapar.ghtml",
-     "hora": "03/12 04h00"
-    },
-    {
-     "veiculo": "ge",
-     "titulo": "Corinthians vence o Remo, garante permanência na Série A e confirma vaga na Sul-Americana",
-     "url": "https://ge.globo.com/pa/futebol/brasileirao-serie-a/jogo/02-12-2026/remo-corinthians.ghtml",
-     "hora": "03/12 01h23"
+     "titulo": "Ceni pede reforços e celebra Bahia na fase de grupos da Libertadores: \"Ponto máximo\"",
+     "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/03/ceni-pede-reforcos-e-celebra-bahia-na-fase-de-grupos-da-libertadores-ponto-maximo.ghtml",
+     "hora": "03/12 01h57"
     },
     {
      "veiculo": "ge",
@@ -172,14 +108,20 @@
      "hora": "03/12 01h23"
     },
     {
-     "veiculo": "ge",
-     "titulo": "Santos goleia, garante vaga na Libertadores e rebaixa o Botafogo no Brasileirão",
-     "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/brasileirao-serie-a/jogo/02-12-2026/santos-botafogo.ghtml",
-     "hora": "03/12 01h21"
+     "veiculo": "CartaCapital",
+     "titulo": "Bahia vence o Atlético-MG e garante vaga na fase de grupos da Libertadores",
+     "url": "https://www.cartacapital.com.br/esporte/bahia-vence-o-atletico-mg-e-garante-vaga-na-fase-de-grupos-da-libertadores/",
+     "hora": "03/12 00h39"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Atlético-MG perde para o Bahia, aumenta jejum e fica fora da Libertadores",
+     "url": "https://www.cnnbrasil.com.br/esportes/brasileirao/atletico-mg-perde-para-o-bahia-aumenta-jejum-e-fica-fora-da-libertadores/",
+     "hora": "03/12 00h30"
     }
    ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-03T04:00-03:00"
+   "n_fontes_90min": 4,
+   "ultima_iso": "2026-12-03T01:57-03:00"
   },
   {
    "assunto": "Após salvar o Grêmio, Renato Gaúcho desabafa: ‘Espero que nunca mais precise’",
@@ -251,72 +193,79 @@
    "pid_provavel": "brasileirao-37-rodada-z4"
   },
   {
-   "assunto": "Buffett, um bilionário diferente dos outros",
-   "secao": null,
+   "assunto": "Confira os melhores momentos da última rodada do Campeonato Brasileiro",
+   "secao": "esportes",
    "n_fontes": 3,
    "fontes": [
-    "g1",
-    "oglobo",
-    "valor"
+    "cnn",
+    "ge",
+    "met"
    ],
    "ja_e_breve": false,
    "relevante": true,
    "manchetes": [
     {
-     "veiculo": "Valor Econômico",
-     "titulo": "Buffett, um bilionário diferente dos outros",
-     "url": "https://valor.globo.com/financas/coluna/buffett-um-bilionario-diferente-dos-outros.ghtml",
-     "hora": "03/12 05h00"
+     "veiculo": "Metrópoles",
+     "titulo": "Confira os melhores momentos da última rodada do Campeonato Brasileiro",
+     "url": "https://www.metropoles.com/esportes/confira-os-melhores-momentos-da-ultima-rodada-do-campeonato-brasileiro",
+     "hora": "03/12 03h37"
     },
     {
-     "veiculo": "O Globo",
-     "titulo": "Warren Buffet: onde o bilionário guardava sua fortuna?",
-     "url": "https://oglobo.globo.com/economia/epoca/noticia/2026/12/03/warren-buffet-onde-o-bilionario-guardava-sua-fortuna.ghtml",
-     "hora": "03/12 02h00"
+     "veiculo": "ge",
+     "titulo": "Palmeiras e Coritiba empatam na despedida do Campeonato Brasileiro",
+     "url": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/jogo/02-12-2026/palmeiras-coritiba.ghtml",
+     "hora": "03/12 01h22"
     },
     {
-     "veiculo": "g1 Economia",
-     "titulo": "Quem são os filhos de Warren Buffett que vão ter que doar 99,5% da fortuna deixada pelo bilionário",
-     "url": "https://g1.globo.com/economia/noticia/2026/12/03/quem-sao-os-filhos-de-warren-buffett-que-vao-ter-que-doar-995percent-da-fortuna-deixada-pelo-bilionario.ghtml",
-     "hora": "03/12 00h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T05:00-03:00"
-  },
-  {
-   "assunto": "Nepal declara mortas as 3.915 pessoas desaparecidas em decorrência da avalanche de agosto",
-   "secao": "mundo",
-   "n_fontes": 3,
-   "fontes": [
-    "estadao",
-    "g1",
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "Estadão Internacional",
-     "titulo": "Nepal declara mortas as 3.915 pessoas desaparecidas em decorrência da avalanche de agosto",
-     "url": "https://www.estadao.com.br/internacional/nepal-declara-mortas-as-3915-pessoas-desaparecidas-em-decorrencia-da-avalanche-de-agosto-npr/",
-     "hora": "03/12 02h45"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Nepal declara mortas 3.915 pessoas desaparecidas após avalanche em agosto",
-     "url": "https://oglobo.globo.com/blogs/clima-extremo/noticia/2026/12/03/nepal-declara-mortas-3915-pessoas-desaparecidas-apos-avalanche-em-agosto.ghtml",
-     "hora": "03/12 01h00"
-    },
-    {
-     "veiculo": "g1 Mundo",
-     "titulo": "Nepal declara mortas 3.915 pessoas desaparecidas após avalanche em agosto",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/03/nepal-declara-mortas-3915-pessoas-desaparecidas-apos-avalanche-em-agosto.ghtml",
-     "hora": "03/12 00h53"
+     "veiculo": "CNN Brasil",
+     "titulo": "Com reservas, Palmeiras empata com Coritiba na última rodada do Brasileiro",
+     "url": "https://www.cnnbrasil.com.br/esportes/brasileirao/com-reservas-palmeiras-empata-com-coritiba-na-ultima-rodada-do-brasileiro/",
+     "hora": "03/12 00h38"
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-03T02:45-03:00"
+   "ultima_iso": "2026-12-03T03:37-03:00"
+  },
+  {
+   "assunto": "Leonardo Jardim deixa o comando do Flamengo após fim do Brasileiro",
+   "secao": "esportes",
+   "n_fontes": 3,
+   "fontes": [
+    "cnn",
+    "folha",
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Folha Esporte",
+     "titulo": "Leonardo Jardim deixa o comando do Flamengo após fim do Brasileiro",
+     "url": "https://redir.folha.com.br/redir/online/esporte/rss091/*https://www1.folha.uol.com.br/esporte/2026/12/leonardo-jardim-deixa-o-comando-do-flamengo-apos-fim-do-brasileiro.shtml",
+     "hora": "03/12 01h18"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Após título do Brasileirão, Flamengo oficializa saída do diretor José Boto",
+     "url": "https://www.cnnbrasil.com.br/esportes/futebol/flamengo/apos-titulo-do-brasileirao-flamengo-oficializa-saida-do-diretor-jose-boto/",
+     "hora": "03/12 00h49"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Flamengo confirma saída do técnico Leonardo Jardim após título brasileiro",
+     "url": "https://www.cnnbrasil.com.br/esportes/futebol/flamengo/flamengo-confirma-saida-tecnico-leonardo-jardim-apos-titulo-brasileiro/",
+     "hora": "03/12 00h49"
+    },
+    {
+     "veiculo": "ge",
+     "titulo": "Flamengo anuncia saídas de Leonardo Jardim e José Boto",
+     "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/03/leonardo-jardim-e-jose-boto-confirmam-saida-do-flamengo-rascunho.ghtml",
+     "hora": "03/12 00h22"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-03T01:18-03:00",
+   "pid_provavel": "flamengo-saida-jardim-boto"
   },
   {
    "assunto": "Sobreviventes: Grêmio vence o Mirassol, e ambos se salvam do rebaixamento",
@@ -359,6 +308,40 @@
    "ultima_iso": "2026-12-03T02:38-03:00"
   },
   {
+   "assunto": "Supersalários devem ficar fora da PEC do ajuste fiscal e ser tratados em projeto de lei",
+   "secao": "politica",
+   "n_fontes": 3,
+   "fontes": [
+    "cnn",
+    "estadao",
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Supersalários devem ficar fora da PEC do ajuste fiscal e ser tratados em projeto de lei",
+     "url": "https://oglobo.globo.com/economia/fabio-graner/post/2026/12/supersalarios-devem-ficar-fora-da-pec-do-ajuste-fiscal-e-ser-tratados-em-projeto-de-lei.ghtml",
+     "hora": "03/12 06h00"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Governo deve concluir PEC da segunda rodada do ajuste fiscal nesta quinta",
+     "url": "https://www.cnnbrasil.com.br/politica/governo-deve-concluir-pec-da-segunda-rodada-do-ajuste-fiscal-nesta-quinta/",
+     "hora": "03/12 04h00"
+    },
+    {
+     "veiculo": "Estadão Economia",
+     "titulo": "Moretti diz que expectativa do governo é fechar PEC com novas medidas de ajuste fiscal nesta quinta",
+     "url": "https://www.estadao.com.br/economia/moretti-diz-que-expectativa-do-governo-e-fechar-pec-com-novas-medidas-de-ajuste-fiscal-nesta-quinta/",
+     "hora": "03/12 00h13"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-03T06:00-03:00"
+  },
+  {
    "assunto": "Vasco se despede da torcida sem Libertadores, mas com atuação promissora em triunfo sobre o Vitória; análise",
    "secao": "esportes",
    "n_fontes": 3,
@@ -381,6 +364,12 @@
      "titulo": "Vasco derrota o Vitória em São Januário, mas fica fora da Libertadores",
      "url": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/jogo/02-12-2026/vasco-vitoria.ghtml",
      "hora": "03/12 01h20"
+    },
+    {
+     "veiculo": "ge",
+     "titulo": "Rafael Lacerda lamenta Vitória sem vaga na Sul-Americana após derrota para o Vasco: \"Frustração\"",
+     "url": "https://ge.globo.com/ba/futebol/times/vitoria/noticia/2026/12/03/rafael-lacerda-lamenta-vitoria-sem-vaga-na-sul-americana-apos-derrota-para-o-vasco-frustracao.ghtml",
+     "hora": "03/12 00h56"
     },
     {
      "veiculo": "Jovem Pan",
@@ -453,6 +442,33 @@
    "ultima_iso": "2026-12-03T01:53-03:00"
   },
   {
+   "assunto": "Botafogo rebaixado: os seis erros que levaram o clube à Série B",
+   "secao": "esportes",
+   "n_fontes": 2,
+   "fontes": [
+    "ge",
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Botafogo rebaixado: os seis erros que levaram o clube à Série B",
+     "url": "https://oglobo.globo.com/esportes/futebol/botafogo/noticia/2026/12/03/botafogo-rebaixado-os-seis-erros-que-levaram-o-clube-a-serie-b.ghtml",
+     "hora": "03/12 06h00"
+    },
+    {
+     "veiculo": "ge",
+     "titulo": "Análise: Botafogo cai para a Série B envergonhado e encerra ano caótico com erros por todas as partes",
+     "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/03/analise-botafogo-cai-para-a-serie-b-envergonhado-e-encerra-ano-caotico-com-erros-por-todas-as-partes.ghtml",
+     "hora": "03/12 03h02"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-03T06:00-03:00"
+  },
+  {
    "assunto": "Bragantino vence o Fluminense, termina em 8º, mas fica fora da Libertadores",
    "secao": "esportes",
    "n_fontes": 2,
@@ -478,33 +494,6 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-03T01:22-03:00"
-  },
-  {
-   "assunto": "Carlos Vinicius confirma saída do Grêmio, e Renato entrega acerto com o Vasco",
-   "secao": "esportes",
-   "n_fontes": 2,
-   "fontes": [
-    "ge",
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Carlos Vinicius confirma saída do Grêmio, e Renato entrega acerto com o Vasco",
-     "url": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/12/03/carlos-vinicius-confirma-saida-do-gremio-e-renato-entrega-acerto-com-o-vasco.ghtml",
-     "hora": "03/12 01h34"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Renato confirma acerto de Carlos Vinícius com o Vasco, e atacante se despede do Grêmio: 'Coração em paz'",
-     "url": "https://oglobo.globo.com/esportes/futebol/vasco/noticia/2026/12/03/com-acordo-com-o-vasco-carlos-vinicius-fala-em-tom-de-despedida-do-gremio-coracao-em-paz.ghtml",
-     "hora": "03/12 01h07"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-03T01:34-03:00"
   },
   {
    "assunto": "Cruzeiro vence com gol nos acréscimos e rebaixa o Internacional para a Série B",
@@ -559,6 +548,33 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-03T05:00-03:00"
+  },
+  {
+   "assunto": "Entre PT, Centrão e Faria Lima, Lula define 10 ministros de olho na governabilidade",
+   "secao": "politica",
+   "n_fontes": 2,
+   "fontes": [
+    "jp",
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Entre PT, Centrão e Faria Lima, Lula define 10 ministros de olho na governabilidade",
+     "url": "https://jovempan.com.br/noticias/entre-pt-centrao-e-faria-lima-lula-define-10-ministros-de-olho-na-governabilidade/",
+     "hora": "03/12 06h00"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Lula define ministros do Centrão, e MDB terá pasta no Planalto",
+     "url": "https://valor.globo.com/politica/noticia/2026/12/03/lula-define-ministros-do-centrao-e-mdb-tera-pasta-no-planalto.ghtml",
+     "hora": "03/12 05h00"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-03T06:00-03:00"
   },
   {
    "assunto": "Ex-general Juan José Zúñiga é condenado na Bolívia por tentativa de golpe",
@@ -643,58 +659,37 @@
    "lixo": true
   },
   {
-   "assunto": "Globoplay e Eletromidia são premiados no Caboré",
-   "secao": null,
+   "assunto": "Governo Lula define novos membros do Conselho Nacional de Educação, e Alcolumbre emplaca indicado",
+   "secao": "politica",
    "n_fontes": 2,
    "fontes": [
-    "oglobo",
+    "folha",
     "valor"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Governo Lula define novos membros do Conselho Nacional de Educação, e Alcolumbre emplaca indicado",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/educacao/2026/12/governo-lula-define-novos-membros-do-conselho-nacional-de-educacao-e-alcolumbre-emplaca-indicado.shtml",
+     "hora": "03/12 06h00"
+    },
+    {
+     "veiculo": "Folha Educação",
+     "titulo": "Governo Lula define novos membros do Conselho Nacional de Educação, e Alcolumbre emplaca indicado",
+     "url": "https://redir.folha.com.br/redir/online/educacao/rss091/*https://www1.folha.uol.com.br/educacao/2026/12/governo-lula-define-novos-membros-do-conselho-nacional-de-educacao-e-alcolumbre-emplaca-indicado.shtml",
+     "hora": "03/12 06h00"
+    },
+    {
      "veiculo": "Valor Econômico",
-     "titulo": "Globoplay e Eletromidia são premiados no Caboré",
-     "url": "https://valor.globo.com/empresas/noticia/2026/12/03/globoplay-e-eletromidia-sao-premiados-no-cabore.ghtml",
+     "titulo": "Lula dá um baile em Alcolumbre e Moraes",
+     "url": "https://valor.globo.com/politica/coluna/lula-da-um-baile-em-alcolumbre-e-moraes.ghtml",
      "hora": "03/12 05h00"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Globoplay e Eletromidia, do Grupo Globo, conquistam o Prêmio Caboré 2026",
-     "url": "https://oglobo.globo.com/economia/negocios/noticia/2026/12/03/globoplay-e-eletromidia-do-grupo-globo-conquistam-o-premio-cabore-2026.ghtml",
-     "hora": "03/12 01h38"
     }
    ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T05:00-03:00"
-  },
-  {
-   "assunto": "Governo deve concluir PEC da segunda rodada do ajuste fiscal nesta quinta",
-   "secao": "politica",
-   "n_fontes": 2,
-   "fontes": [
-    "cnn",
-    "estadao"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Governo deve concluir PEC da segunda rodada do ajuste fiscal nesta quinta",
-     "url": "https://www.cnnbrasil.com.br/politica/governo-deve-concluir-pec-da-segunda-rodada-do-ajuste-fiscal-nesta-quinta/",
-     "hora": "03/12 04h00"
-    },
-    {
-     "veiculo": "Estadão Economia",
-     "titulo": "Moretti diz que expectativa do governo é fechar PEC com novas medidas de ajuste fiscal nesta quinta",
-     "url": "https://www.estadao.com.br/economia/moretti-diz-que-expectativa-do-governo-e-fechar-pec-com-novas-medidas-de-ajuste-fiscal-nesta-quinta/",
-     "hora": "03/12 00h13"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T04:00-03:00"
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-03T06:00-03:00"
   },
   {
    "assunto": "Grande São Paulo e faixa leste do estado têm alerta de perigo para tempestades nesta quinta (3)",
@@ -778,6 +773,60 @@
    "ultima_iso": "2026-12-03T05:30-03:00"
   },
   {
+   "assunto": "Multicampeão e prodígio no Flamengo: quem é Gabriel Werneck, destaque do Brasil no Mundial sub-17",
+   "secao": "esportes",
+   "n_fontes": 2,
+   "fontes": [
+    "ge",
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Multicampeão e prodígio no Flamengo: quem é Gabriel Werneck, destaque do Brasil no Mundial sub-17",
+     "url": "https://ge.globo.com/mg/zona-da-mata-centro-oeste/futebol/noticia/2026/12/03/multicampeao-e-prodigio-no-flamengo-quem-e-gabriel-werneck-destaque-do-brasil-no-mundial-sub-17.ghtml",
+     "hora": "03/12 04h00"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Destaque no Mundial sub-17, Richard Wendel, joia do Fluminense, leva história de superação à seleção",
+     "url": "https://oglobo.globo.com/esportes/selecao-brasileira/noticia/2026/12/03/destaque-no-mundial-sub-17-richard-wendel-joia-do-fluminense-leva-historia-de-superacao-a-selecao.ghtml",
+     "hora": "03/12 03h00"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-03T04:00-03:00"
+  },
+  {
+   "assunto": "Nepal declara mortas as 3.915 pessoas desaparecidas em decorrência da avalanche de agosto",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "estadao",
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Internacional",
+     "titulo": "Nepal declara mortas as 3.915 pessoas desaparecidas em decorrência da avalanche de agosto",
+     "url": "https://www.estadao.com.br/internacional/nepal-declara-mortas-as-3915-pessoas-desaparecidas-em-decorrencia-da-avalanche-de-agosto-npr/",
+     "hora": "03/12 02h45"
+    },
+    {
+     "veiculo": "g1 Mundo",
+     "titulo": "Nepal declara mortas 3.915 pessoas desaparecidas após avalanche em agosto",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/03/nepal-declara-mortas-3915-pessoas-desaparecidas-apos-avalanche-em-agosto.ghtml",
+     "hora": "03/12 00h53"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-03T02:45-03:00"
+  },
+  {
    "assunto": "No Brasil, fortuna dos bilionários cresce 55,5% no ano",
    "secao": null,
    "n_fontes": 2,
@@ -805,7 +854,7 @@
    "ultima_iso": "2026-12-03T05:00-03:00"
   },
   {
-   "assunto": "Prazo para justificativa de ausência no 1º turno acaba nesta quinta (3)",
+   "assunto": "Prazo para justificar ausência no 1º turno das eleições de 2026 termina nesta quinta-feira (3)",
    "secao": null,
    "n_fontes": 2,
    "fontes": [
@@ -816,20 +865,20 @@
    "relevante": false,
    "manchetes": [
     {
+     "veiculo": "g1",
+     "titulo": "Prazo para justificar ausência no 1º turno das eleições de 2026 termina nesta quinta-feira (3)",
+     "url": "https://g1.globo.com/to/tocantins/noticia/2026/12/03/prazo-para-justificar-ausencia-no-1o-turno-das-eleicoes-de-2026-termina-nesta-quinta-feira-3.ghtml",
+     "hora": "03/12 06h00"
+    },
+    {
      "veiculo": "CNN Brasil",
      "titulo": "Prazo para justificativa de ausência no 1º turno acaba nesta quinta (3)",
      "url": "https://www.cnnbrasil.com.br/eleicoes/prazo-para-justificativa-de-ausencia-no-1o-turno-acaba-nesta-quinta-3/",
      "hora": "03/12 05h00"
-    },
-    {
-     "veiculo": "g1 Política",
-     "titulo": "Eleitor pode justificar ausência no 1º turno até esta quinta-feira (3)",
-     "url": "https://g1.globo.com/politica/eleicoes/2026/noticia/2026/12/03/justificar-ausencia-1-turno-prazo.ghtml",
-     "hora": "03/12 00h00"
     }
    ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T05:00-03:00"
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-03T06:00-03:00"
   },
   {
    "assunto": "Super El Niño mais intenso desde 1950 deve persistir até março de 2027, prevê agência da ONU",
@@ -859,101 +908,44 @@
    "ultima_iso": "2026-12-03T04:01-03:00"
   },
   {
-   "assunto": "Uso indevido de dados pessoais lidera preocupações com IA no Brasil",
-   "secao": null,
+   "assunto": "Trem do samba, inauguração da árvore de Botafogo, Caetano, Guilherme Arantes, Ferrugem: o que fazer no Rio",
+   "secao": "esportes",
    "n_fontes": 2,
    "fontes": [
-    "cnn",
-    "valor"
+    "g1",
+    "oglobo"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "CNN Brasil",
-     "titulo": "Uso indevido de dados pessoais lidera preocupações com IA no Brasil",
-     "url": "https://www.cnnbrasil.com.br/economia/money/inteligencia-artificial/uso-indevido-de-dados-pessoais-lidera-preocupacoes-com-ia-no-brasil/",
-     "hora": "03/12 04h10"
+     "veiculo": "g1",
+     "titulo": "Trem do samba, inauguração da árvore de Botafogo, Caetano, Guilherme Arantes, Ferrugem: o que fazer no Rio",
+     "url": "https://g1.globo.com/guia/guia-rj/noticia/2026/12/03/o-que-fazer-no-rio-3-9.ghtml",
+     "hora": "03/12 05h56"
     },
     {
-     "veiculo": "Valor Econômico",
-     "titulo": "Brasil lidera uso de tecnologia para avaliar campanhas de marketing na América Latina",
-     "url": "https://valor.globo.com/empresas/marketing/noticia/2026/12/03/brasil-lidera-uso-de-tecnologia-para-avaliar-campanhas-de-marketing-na-america-latina.ghtml",
-     "hora": "03/12 00h01"
+     "veiculo": "O Globo",
+     "titulo": "Caetano Veloso, Thiaguinho, Capital Inicial, Armandinho, Ferrugem e mais shows no Rio de Janeiro",
+     "url": "https://oglobo.globo.com/rioshow/shows-e-concertos/guia/caetano-veloso-thiaguinho-capital-inicial-armandinho-ferrugem-e-mais-shows-no-rio-de-janeiro.ghtml",
+     "hora": "03/12 04h00"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T04:10-03:00"
-  },
-  {
-   "assunto": "Vasco 3 x 0 Vitória: assista aos gols e aos melhores momentos",
-   "secao": "esportes",
-   "n_fontes": 2,
-   "fontes": [
-    "ge",
-    "jp"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Vasco 3 x 0 Vitória: assista aos gols e aos melhores momentos",
-     "url": "https://ge.globo.com/ba/futebol/times/vitoria/noticia/2026/12/03/vasco-3-x-0-vitoria-assista-aos-gols-e-aos-melhores-momentos.ghtml",
-     "hora": "03/12 00h36"
-    },
-    {
-     "veiculo": "ge",
-     "titulo": "Palmeiras 1 x 1 Coritiba: veja os gols e melhores momentos do jogo do Brasileirão",
-     "url": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/12/03/palmeiras-1-x-1-coritiba-veja-os-gols-e-melhores-momentos-do-jogo-do-brasileirao.ghtml",
-     "hora": "03/12 00h21"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Bahia vence o Atlético-MG por 2 a 1",
-     "url": "https://jovempan.com.br/esportes/futebol/bahia-vence-o-atletico-mg-por-2-a-1-02-12-2026/",
-     "hora": "03/12 00h02"
-    },
-    {
-     "veiculo": "ge",
-     "titulo": "Bahia 2 x 1 Atlético-MG: assista aos gols e aos melhores momentos do jogo",
-     "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/03/bahia-2-x-1-atletico-mg-assista-aos-gols-e-melhores-momentos-do-jogo.ghtml",
-     "hora": "03/12 00h01"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-03T00:36-03:00"
+   "ultima_iso": "2026-12-03T05:56-03:00"
   }
  ],
  "em_pautas": {
-  "chips-nvidia-china-tencent-alibaba-bytedance": {
-   "secao": "mundo",
+  "copa-do-brasil-final-palmeiras-gremio": {
+   "secao": "esportes",
    "n_fontes": 3,
    "manchetes": [
     {
-     "veiculo": "Valor Econômico",
-     "titulo": "CEO da Nvidia admite que chips foram contrabandeados à China",
-     "url": "https://valor.globo.com/empresas/noticia/2026/12/03/ceo-da-nvidia-admite-que-chips-foram-contrabandeados-a-china.ghtml",
-     "hora": "03/12 05h00"
+     "veiculo": "ge",
+     "titulo": "De saída do Grêmio, Carlos Vinícius é aguardado no Vasco após final da Copa do Brasil",
+     "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/03/de-saida-do-gremio-carlos-vinicius-e-aguardado-no-vasco-apos-final-da-copa-do-brasil.ghtml",
+     "hora": "03/12 06h00"
     },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Advogado da Nvidia contradiz CEO em depoimento no Congresso dos EUA",
-     "url": "https://www.cnnbrasil.com.br/internacional/advogado-da-nvidia-contradiz-ceo-em-depoimento-no-congresso-dos-eua/",
-     "hora": "03/12 03h52"
-    },
-    {
-     "veiculo": "g1 Mundo",
-     "titulo": "Em depoimento ao Senado, CEO da Nvidia vai dizer que empresa não vendeu chips a clientes que poderiam desviá-los para a China",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/03/em-depoimento-ao-senado-ceo-da-nvidia-vai-dizer-que-empresa-nao-vendeu-chips-a-clientes-que-poderiam-desvia-los-para-a-china.ghtml",
-     "hora": "03/12 00h00"
-    }
-   ]
-  },
-  "copa-do-brasil-final-palmeiras-gremio": {
-   "secao": "esportes",
-   "n_fontes": 2,
-   "manchetes": [
     {
      "veiculo": "g1",
      "titulo": "Final da Copa do Brasil entre Grêmio e Palmeiras terá 26 voos extras para Brasília; jogo é neste domingo",
@@ -1037,12 +1029,6 @@
      "titulo": "Indicação para o STF só em 2027: veja cotados que embolaram decisão de Lula",
      "url": "https://www.metropoles.com/brasil/indicacao-stf-2027-cotados-decisao-lula",
      "hora": "03/12 04h30"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Lula dá um baile em Alcolumbre e Moraes",
-     "url": "https://valor.globo.com/politica/coluna/lula-da-um-baile-em-alcolumbre-e-moraes.ghtml",
-     "hora": "03/12 05h00"
     }
    ]
   },
@@ -1069,6 +1055,18 @@
      "hora": "03/12 05h00"
     }
    ]
+  },
+  "chips-nvidia-china-tencent-alibaba-bytedance": {
+   "secao": "mundo",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "CEO da Nvidia admite que chips foram contrabandeados à China",
+     "url": "https://valor.globo.com/empresas/noticia/2026/12/03/ceo-da-nvidia-admite-que-chips-foram-contrabandeados-a-china.ghtml",
+     "hora": "03/12 05h00"
+    }
+   ]
   }
  },
  "novos_relatos": {
@@ -1082,7 +1080,7 @@
    "ultima": "03/12 05h00",
    "ultima_iso": "2026-12-03T05:00-03:00",
    "pauta_atualizada_em": "2026-12-01T21:48-03:00",
-   "horas_sem_atualizar": 32.2,
+   "horas_sem_atualizar": 32.4,
    "principal": true,
    "manchetes": [
     {
@@ -1105,7 +1103,7 @@
    "ultima": "03/12 05h00",
    "ultima_iso": "2026-12-03T05:00-03:00",
    "pauta_atualizada_em": "2026-12-02T18:49-03:00",
-   "horas_sem_atualizar": 11.2,
+   "horas_sem_atualizar": 11.4,
    "principal": false,
    "manchetes": [
     {
@@ -1144,7 +1142,7 @@
    "ultima": "03/12 00h02",
    "ultima_iso": "2026-12-03T00:02-03:00",
    "pauta_atualizada_em": "2026-12-02T21:48-03:00",
-   "horas_sem_atualizar": 8.2,
+   "horas_sem_atualizar": 8.4,
    "principal": true,
    "manchetes": [
     {
@@ -1156,18 +1154,25 @@
    ]
   },
   "lula-camilo-santana-casa-civil": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
-    "met"
+    "met",
+    "p360"
    ],
    "n_fontes_90min": 1,
-   "ultima": "03/12 04h30",
-   "ultima_iso": "2026-12-03T04:30-03:00",
+   "ultima": "03/12 06h00",
+   "ultima_iso": "2026-12-03T06:00-03:00",
    "pauta_atualizada_em": "2026-12-02T06:52-03:00",
-   "horas_sem_atualizar": 23.1,
+   "horas_sem_atualizar": 23.3,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Lula vai ao Senado para promulgação da PEC da Segurança",
+     "url": "https://www.poder360.com.br/?p=2657936",
+     "hora": "03/12 06h00"
+    },
     {
      "veiculo": "Metrópoles",
      "titulo": "Lula prioriza deputados na negociação com Centrão por ministérios",
@@ -1176,40 +1181,26 @@
     }
    ]
   },
-  "kim-jong-un-visita-china-xi": {
-   "n": 1,
-   "n_fontes": 1,
+  "copa-do-brasil-final-palmeiras-gremio": {
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
-    "cnn"
+    "g1",
+    "ge"
    ],
    "n_fontes_90min": 1,
-   "ultima": "02/12 23h59",
-   "ultima_iso": "2026-12-02T23:59-03:00",
-   "pauta_atualizada_em": "2026-12-02T08:48-03:00",
-   "horas_sem_atualizar": 21.2,
+   "ultima": "03/12 06h00",
+   "ultima_iso": "2026-12-03T06:00-03:00",
+   "pauta_atualizada_em": "2026-12-01T06:52-03:00",
+   "horas_sem_atualizar": 47.3,
    "principal": false,
    "manchetes": [
     {
-     "veiculo": "CNN Brasil",
-     "titulo": "Kim Jong-un visita cidade chinesa antes de retornar à Coreia do Norte",
-     "url": "https://www.cnnbrasil.com.br/internacional/kim-jong-un-visita-cidade-chinesa-antes-de-retornar-a-coreia-do-norte/",
-     "hora": "02/12 23h59"
-    }
-   ]
-  },
-  "copa-do-brasil-final-palmeiras-gremio": {
-   "n": 1,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "03/12 02h00",
-   "ultima_iso": "2026-12-03T02:00-03:00",
-   "pauta_atualizada_em": "2026-12-01T06:52-03:00",
-   "horas_sem_atualizar": 47.1,
-   "principal": false,
-   "manchetes": [
+     "veiculo": "ge",
+     "titulo": "De saída do Grêmio, Carlos Vinícius é aguardado no Vasco após final da Copa do Brasil",
+     "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/03/de-saida-do-gremio-carlos-vinicius-e-aguardado-no-vasco-apos-final-da-copa-do-brasil.ghtml",
+     "hora": "03/12 06h00"
+    },
     {
      "veiculo": "g1",
      "titulo": "Final da Copa do Brasil entre Grêmio e Palmeiras terá 26 voos extras para Brasília; jogo é neste domingo",
@@ -1228,7 +1219,7 @@
    "ultima": "03/12 00h22",
    "ultima_iso": "2026-12-03T00:22-03:00",
    "pauta_atualizada_em": "2026-12-02T04:00-03:00",
-   "horas_sem_atualizar": 26.0,
+   "horas_sem_atualizar": 26.2,
    "principal": false,
    "manchetes": [
     {
@@ -1240,17 +1231,16 @@
    ]
   },
   "chips-nvidia-china-tencent-alibaba-bytedance": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 1,
+   "n_fontes": 1,
    "fontes": [
-    "g1",
     "valor"
    ],
    "n_fontes_90min": 1,
    "ultima": "03/12 05h00",
    "ultima_iso": "2026-12-03T05:00-03:00",
    "pauta_atualizada_em": "2026-12-02T08:48-03:00",
-   "horas_sem_atualizar": 21.2,
+   "horas_sem_atualizar": 21.4,
    "principal": false,
    "manchetes": [
     {
@@ -1258,12 +1248,6 @@
      "titulo": "CEO da Nvidia admite que chips foram contrabandeados à China",
      "url": "https://valor.globo.com/empresas/noticia/2026/12/03/ceo-da-nvidia-admite-que-chips-foram-contrabandeados-a-china.ghtml",
      "hora": "03/12 05h00"
-    },
-    {
-     "veiculo": "g1 Mundo",
-     "titulo": "Em depoimento ao Senado, CEO da Nvidia vai dizer que empresa não vendeu chips a clientes que poderiam desviá-los para a China",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/03/em-depoimento-ao-senado-ceo-da-nvidia-vai-dizer-que-empresa-nao-vendeu-chips-a-clientes-que-poderiam-desvia-los-para-a-china.ghtml",
-     "hora": "03/12 00h00"
     }
    ]
   },
@@ -1279,7 +1263,7 @@
    "ultima": "03/12 05h00",
    "ultima_iso": "2026-12-03T05:00-03:00",
    "pauta_atualizada_em": "2026-12-02T14:55-03:00",
-   "horas_sem_atualizar": 15.1,
+   "horas_sem_atualizar": 15.3,
    "principal": true,
    "manchetes": [
     {
@@ -1318,7 +1302,7 @@
    "ultima": "03/12 05h00",
    "ultima_iso": "2026-12-03T05:00-03:00",
    "pauta_atualizada_em": "2026-12-02T17:50-03:00",
-   "horas_sem_atualizar": 12.2,
+   "horas_sem_atualizar": 12.3,
    "principal": false,
    "manchetes": [
     {
@@ -1899,40 +1883,40 @@
  "breves_faltam": 5,
  "breves_sugeridas": [
   {
-   "assunto": "Com Lula e Alckmin, Congresso promulga PEC que muda regras da segurança",
+   "assunto": "Com Lula e Alckmin, Congresso promulga PEC da Segurança Pública",
    "secao": "politica",
-   "n_fontes": 4,
+   "n_fontes": 5,
    "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Com Lula e Alckmin, Congresso promulga PEC da Segurança Pública",
+     "url": "https://veja.abril.com.br/brasil/com-lula-e-alckmin-congresso-promulga-pec-da-seguranca-publica/",
+     "hora": "03/12 06h01"
+    },
+    {
+     "veiculo": "Poder360",
+     "titulo": "Lula vai ao Senado para promulgação da PEC da Segurança",
+     "url": "https://www.poder360.com.br/?p=2657936",
+     "hora": "03/12 06h00"
+    },
+    {
+     "veiculo": "Exame",
+     "titulo": "Congresso promulga PEC da Segurança Pública nesta 5ª, e Lula deve criar novo ministério",
+     "url": "https://exame.com/brasil/congresso-promulga-pec-da-seguranca-publica-nesta-5a-e-lula-deve-criar-novo-ministerio/",
+     "hora": "03/12 06h00"
+    },
     {
      "veiculo": "Metrópoles",
      "titulo": "Com Lula e Alckmin, Congresso promulga PEC que muda regras da segurança",
      "url": "https://www.metropoles.com/brasil/com-lula-e-alckmin-congresso-promulga-pec-que-muda-regras-da-seguranca",
      "hora": "03/12 04h00"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Com Lula, Congresso promulga PEC da Segurança Pública nesta quinta-feira",
-     "url": "https://www.cnnbrasil.com.br/politica/com-lula-congresso-promulga-pec-da-seguranca-publica-nesta-quinta-feira/",
-     "hora": "03/12 03h45"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Alckmin articula mais recursos para segurança e busca pontes com o Congresso antes de assumir ministério",
-     "url": "https://oglobo.globo.com/politica/noticia/2026/12/03/alckmin-articula-mais-recursos-para-seguranca-e-busca-pontes-com-o-congresso-antes-de-assumir-ministerio.ghtml",
-     "hora": "03/12 03h30"
-    },
-    {
-     "veiculo": "g1 Política",
-     "titulo": "Congresso promulga PEC da Segurança nesta quinta; Alckmin cuidará da área em novo ministério de Lula",
-     "url": "https://g1.globo.com/politica/noticia/2026/12/03/congresso-promulga-pec-da-seguranca-nesta-quinta-alckmin-cuidara-da-area-em-novo-ministerio-de-lula.ghtml",
-     "hora": "03/12 00h00"
     }
    ]
   },
   {
    "assunto": "Confira os melhores momentos da última rodada do Campeonato Brasileiro",
    "secao": "esportes",
-   "n_fontes": 4,
+   "n_fontes": 3,
    "manchetes": [
     {
      "veiculo": "Metrópoles",
@@ -1947,72 +1931,10 @@
      "hora": "03/12 01h22"
     },
     {
-     "veiculo": "O Globo",
-     "titulo": "Botafogo e Internacional estão rebaixados; colunistas do GLOBO comentam a última rodada do Brasileiro",
-     "url": "https://oglobo.globo.com/esportes/ao-vivo/campeonato-brasileiro-acompanhe-a-ultima-rodada-em-tempo-real-com-analise-dos-colunistas-do-globo.ghtml",
-     "hora": "03/12 00h59"
-    },
-    {
      "veiculo": "CNN Brasil",
      "titulo": "Com reservas, Palmeiras empata com Coritiba na última rodada do Brasileiro",
      "url": "https://www.cnnbrasil.com.br/esportes/brasileirao/com-reservas-palmeiras-empata-com-coritiba-na-ultima-rodada-do-brasileiro/",
      "hora": "03/12 00h38"
-    }
-   ]
-  },
-  {
-   "assunto": "Análise: Vitória volta a falhar fora de casa e deixa vaga na Sul-Americana escapar",
-   "secao": "esportes",
-   "n_fontes": 3,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Análise: Vitória volta a falhar fora de casa e deixa vaga na Sul-Americana escapar",
-     "url": "https://ge.globo.com/ba/futebol/times/vitoria/noticia/2026/12/03/analise-vitoria-volta-a-falhar-fora-de-casa-e-deixa-vaga-na-sul-americana-escapar.ghtml",
-     "hora": "03/12 04h00"
-    },
-    {
-     "veiculo": "ge",
-     "titulo": "Corinthians vence o Remo, garante permanência na Série A e confirma vaga na Sul-Americana",
-     "url": "https://ge.globo.com/pa/futebol/brasileirao-serie-a/jogo/02-12-2026/remo-corinthians.ghtml",
-     "hora": "03/12 01h23"
-    },
-    {
-     "veiculo": "ge",
-     "titulo": "Bahia bate o Atlético-MG e garante vaga direta na fase de grupos da Libertadores",
-     "url": "https://ge.globo.com/ba/futebol/brasileirao-serie-a/jogo/02-12-2026/bahia-atletico-mg.ghtml",
-     "hora": "03/12 01h23"
-    },
-    {
-     "veiculo": "ge",
-     "titulo": "Santos goleia, garante vaga na Libertadores e rebaixa o Botafogo no Brasileirão",
-     "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/brasileirao-serie-a/jogo/02-12-2026/santos-botafogo.ghtml",
-     "hora": "03/12 01h21"
-    }
-   ]
-  },
-  {
-   "assunto": "Nepal declara mortas as 3.915 pessoas desaparecidas em decorrência da avalanche de agosto",
-   "secao": "mundo",
-   "n_fontes": 3,
-   "manchetes": [
-    {
-     "veiculo": "Estadão Internacional",
-     "titulo": "Nepal declara mortas as 3.915 pessoas desaparecidas em decorrência da avalanche de agosto",
-     "url": "https://www.estadao.com.br/internacional/nepal-declara-mortas-as-3915-pessoas-desaparecidas-em-decorrencia-da-avalanche-de-agosto-npr/",
-     "hora": "03/12 02h45"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Nepal declara mortas 3.915 pessoas desaparecidas após avalanche em agosto",
-     "url": "https://oglobo.globo.com/blogs/clima-extremo/noticia/2026/12/03/nepal-declara-mortas-3915-pessoas-desaparecidas-apos-avalanche-em-agosto.ghtml",
-     "hora": "03/12 01h00"
-    },
-    {
-     "veiculo": "g1 Mundo",
-     "titulo": "Nepal declara mortas 3.915 pessoas desaparecidas após avalanche em agosto",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/03/nepal-declara-mortas-3915-pessoas-desaparecidas-apos-avalanche-em-agosto.ghtml",
-     "hora": "03/12 00h53"
     }
    ]
   },
@@ -2048,6 +1970,31 @@
    ]
   },
   {
+   "assunto": "Supersalários devem ficar fora da PEC do ajuste fiscal e ser tratados em projeto de lei",
+   "secao": "politica",
+   "n_fontes": 3,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Supersalários devem ficar fora da PEC do ajuste fiscal e ser tratados em projeto de lei",
+     "url": "https://oglobo.globo.com/economia/fabio-graner/post/2026/12/supersalarios-devem-ficar-fora-da-pec-do-ajuste-fiscal-e-ser-tratados-em-projeto-de-lei.ghtml",
+     "hora": "03/12 06h00"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Governo deve concluir PEC da segunda rodada do ajuste fiscal nesta quinta",
+     "url": "https://www.cnnbrasil.com.br/politica/governo-deve-concluir-pec-da-segunda-rodada-do-ajuste-fiscal-nesta-quinta/",
+     "hora": "03/12 04h00"
+    },
+    {
+     "veiculo": "Estadão Economia",
+     "titulo": "Moretti diz que expectativa do governo é fechar PEC com novas medidas de ajuste fiscal nesta quinta",
+     "url": "https://www.estadao.com.br/economia/moretti-diz-que-expectativa-do-governo-e-fechar-pec-com-novas-medidas-de-ajuste-fiscal-nesta-quinta/",
+     "hora": "03/12 00h13"
+    }
+   ]
+  },
+  {
    "assunto": "Vasco se despede da torcida sem Libertadores, mas com atuação promissora em triunfo sobre o Vitória; análise",
    "secao": "esportes",
    "n_fontes": 3,
@@ -2065,10 +2012,54 @@
      "hora": "03/12 01h20"
     },
     {
+     "veiculo": "ge",
+     "titulo": "Rafael Lacerda lamenta Vitória sem vaga na Sul-Americana após derrota para o Vasco: \"Frustração\"",
+     "url": "https://ge.globo.com/ba/futebol/times/vitoria/noticia/2026/12/03/rafael-lacerda-lamenta-vitoria-sem-vaga-na-sul-americana-apos-derrota-para-o-vasco-frustracao.ghtml",
+     "hora": "03/12 00h56"
+    },
+    {
      "veiculo": "Jovem Pan",
      "titulo": "Vasco vence o Vitória por 3 a 0",
      "url": "https://jovempan.com.br/esportes/futebol/vasco-vence-o-vitoria-por-3-a-0-02-12-2026/",
      "hora": "03/12 00h08"
+    }
+   ]
+  },
+  {
+   "assunto": "Botafogo rebaixado: os seis erros que levaram o clube à Série B",
+   "secao": "esportes",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Botafogo rebaixado: os seis erros que levaram o clube à Série B",
+     "url": "https://oglobo.globo.com/esportes/futebol/botafogo/noticia/2026/12/03/botafogo-rebaixado-os-seis-erros-que-levaram-o-clube-a-serie-b.ghtml",
+     "hora": "03/12 06h00"
+    },
+    {
+     "veiculo": "ge",
+     "titulo": "Análise: Botafogo cai para a Série B envergonhado e encerra ano caótico com erros por todas as partes",
+     "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/03/analise-botafogo-cai-para-a-serie-b-envergonhado-e-encerra-ano-caotico-com-erros-por-todas-as-partes.ghtml",
+     "hora": "03/12 03h02"
+    }
+   ]
+  },
+  {
+   "assunto": "Entre PT, Centrão e Faria Lima, Lula define 10 ministros de olho na governabilidade",
+   "secao": "politica",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Entre PT, Centrão e Faria Lima, Lula define 10 ministros de olho na governabilidade",
+     "url": "https://jovempan.com.br/noticias/entre-pt-centrao-e-faria-lima-lula-define-10-ministros-de-olho-na-governabilidade/",
+     "hora": "03/12 06h00"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Lula define ministros do Centrão, e MDB terá pasta no Planalto",
+     "url": "https://valor.globo.com/politica/noticia/2026/12/03/lula-define-ministros-do-centrao-e-mdb-tera-pasta-no-planalto.ghtml",
+     "hora": "03/12 05h00"
     }
    ]
   },
@@ -2092,21 +2083,27 @@
    ]
   },
   {
-   "assunto": "Governo deve concluir PEC da segunda rodada do ajuste fiscal nesta quinta",
+   "assunto": "Governo Lula define novos membros do Conselho Nacional de Educação, e Alcolumbre emplaca indicado",
    "secao": "politica",
    "n_fontes": 2,
    "manchetes": [
     {
-     "veiculo": "CNN Brasil",
-     "titulo": "Governo deve concluir PEC da segunda rodada do ajuste fiscal nesta quinta",
-     "url": "https://www.cnnbrasil.com.br/politica/governo-deve-concluir-pec-da-segunda-rodada-do-ajuste-fiscal-nesta-quinta/",
-     "hora": "03/12 04h00"
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Governo Lula define novos membros do Conselho Nacional de Educação, e Alcolumbre emplaca indicado",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/educacao/2026/12/governo-lula-define-novos-membros-do-conselho-nacional-de-educacao-e-alcolumbre-emplaca-indicado.shtml",
+     "hora": "03/12 06h00"
     },
     {
-     "veiculo": "Estadão Economia",
-     "titulo": "Moretti diz que expectativa do governo é fechar PEC com novas medidas de ajuste fiscal nesta quinta",
-     "url": "https://www.estadao.com.br/economia/moretti-diz-que-expectativa-do-governo-e-fechar-pec-com-novas-medidas-de-ajuste-fiscal-nesta-quinta/",
-     "hora": "03/12 00h13"
+     "veiculo": "Folha Educação",
+     "titulo": "Governo Lula define novos membros do Conselho Nacional de Educação, e Alcolumbre emplaca indicado",
+     "url": "https://redir.folha.com.br/redir/online/educacao/rss091/*https://www1.folha.uol.com.br/educacao/2026/12/governo-lula-define-novos-membros-do-conselho-nacional-de-educacao-e-alcolumbre-emplaca-indicado.shtml",
+     "hora": "03/12 06h00"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Lula dá um baile em Alcolumbre e Moraes",
+     "url": "https://valor.globo.com/politica/coluna/lula-da-um-baile-em-alcolumbre-e-moraes.ghtml",
+     "hora": "03/12 05h00"
     }
    ]
   },
@@ -2149,63 +2146,44 @@
    ]
   },
   {
-   "assunto": "Pedro Emanuel, do Vasco, exalta guinada do Z-4 à busca por vaga na Libertadores: 'Fiquei contente pela desilusão da torcida'",
+   "assunto": "Multicampeão e prodígio no Flamengo: quem é Gabriel Werneck, destaque do Brasil no Mundial sub-17",
    "secao": "esportes",
    "n_fontes": 2,
    "manchetes": [
     {
-     "veiculo": "O Globo",
-     "titulo": "Pedro Emanuel, do Vasco, exalta guinada do Z-4 à busca por vaga na Libertadores: 'Fiquei contente pela desilusão da torcida'",
-     "url": "https://oglobo.globo.com/esportes/futebol/vasco/noticia/2026/12/03/pedro-emanuel-do-vasco-exalta-guinada-do-z-4-a-busca-por-vaga-na-libertadores-fiquei-contente-pela-desilusao-da-torcida.ghtml",
-     "hora": "03/12 03h08"
-    },
-    {
      "veiculo": "ge",
-     "titulo": "Pedro Emanuel projeta Vasco em 2027 e minimiza ficar fora da Libertadores: \"Era um bônus antes do tempo\"",
-     "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/03/pedro-emanuel-exalta-evolucao-do-vasco-na-reta-final-e-mira-planejamento-de-2027.ghtml",
-     "hora": "03/12 00h31"
-    }
-   ]
-  },
-  {
-   "assunto": "Super El Niño mais intenso desde 1950 deve persistir até março de 2027, prevê agência da ONU",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Super El Niño mais intenso desde 1950 deve persistir até março de 2027, prevê agência da ONU",
-     "url": "https://www.cnnbrasil.com.br/ciencia/super-el-nino-mais-intenso-desde-1950-deve-persistir-ate-marco-de-2027-preve-agencia-da-onu/",
-     "hora": "03/12 04h01"
+     "titulo": "Multicampeão e prodígio no Flamengo: quem é Gabriel Werneck, destaque do Brasil no Mundial sub-17",
+     "url": "https://ge.globo.com/mg/zona-da-mata-centro-oeste/futebol/noticia/2026/12/03/multicampeao-e-prodigio-no-flamengo-quem-e-gabriel-werneck-destaque-do-brasil-no-mundial-sub-17.ghtml",
+     "hora": "03/12 04h00"
     },
     {
-     "veiculo": "g1",
-     "titulo": "El Niño mais forte já registrado deve durar até pelo menos março de 2027, diz ONU",
-     "url": "https://g1.globo.com/meio-ambiente/noticia/2026/12/03/el-nino-mais-forte-marco-2027-onu.ghtml",
-     "hora": "03/12 04h00"
+     "veiculo": "O Globo",
+     "titulo": "Destaque no Mundial sub-17, Richard Wendel, joia do Fluminense, leva história de superação à seleção",
+     "url": "https://oglobo.globo.com/esportes/selecao-brasileira/noticia/2026/12/03/destaque-no-mundial-sub-17-richard-wendel-joia-do-fluminense-leva-historia-de-superacao-a-selecao.ghtml",
+     "hora": "03/12 03h00"
     }
    ]
   }
  ],
  "ultima_rodada": "2026-12-03T00:10-03:00",
  "fontes": {
-  "Poder360": "ok: 10 itens, 2 nas últimas 6 h",
-  "CNN Brasil": "ok: 60 itens, 43 nas últimas 6 h",
+  "Poder360": "ok: 10 itens, 8 nas últimas 6 h",
+  "CNN Brasil": "ok: 60 itens, 39 nas últimas 6 h",
   "Agência Brasil": "ok: 10 itens, 1 nas últimas 6 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 6 h",
   "g1": "ok: 100 itens, 100 nas últimas 6 h",
-  "g1 Política": "ok: 100 itens, 5 nas últimas 6 h",
-  "g1 Economia": "ok: 100 itens, 12 nas últimas 6 h",
-  "g1 Mundo": "ok: 100 itens, 6 nas últimas 6 h",
-  "g1 Educação": "ok: 100 itens, 1 nas últimas 6 h",
+  "g1 Política": "ok: 100 itens, 1 nas últimas 6 h",
+  "g1 Economia": "ok: 100 itens, 8 nas últimas 6 h",
+  "g1 Mundo": "ok: 100 itens, 4 nas últimas 6 h",
+  "g1 Educação": "ok: 100 itens, 0 nas últimas 6 h",
   "ge": "ok: 100 itens, 100 nas últimas 6 h",
-  "Folha Poder": "ok: 100 itens, 1 nas últimas 6 h",
+  "Folha Poder": "ok: 100 itens, 2 nas últimas 6 h",
   "Folha Mercado": "ok: 100 itens, 10 nas últimas 6 h",
-  "Folha Cotidiano": "ok: 100 itens, 4 nas últimas 6 h",
-  "Folha Mundo": "ok: 100 itens, 3 nas últimas 6 h",
-  "Folha Educação": "ok: 100 itens, 0 nas últimas 6 h",
+  "Folha Cotidiano": "ok: 100 itens, 5 nas últimas 6 h",
+  "Folha Mundo": "ok: 100 itens, 4 nas últimas 6 h",
+  "Folha Educação": "ok: 100 itens, 1 nas últimas 6 h",
   "Folha Esporte": "ok: 100 itens, 3 nas últimas 6 h",
-  "InfoMoney": "ok: 10 itens, 6 nas últimas 6 h",
+  "InfoMoney": "ok: 10 itens, 9 nas últimas 6 h",
   "BBC News Brasil": "ok: 31 itens, 1 nas últimas 6 h",
   "Agência Senado": "ok: 15 itens, 0 nas últimas 6 h",
   "Agência Câmara": "ok: 20 itens, 0 nas últimas 6 h",
@@ -2214,9 +2192,9 @@
   "Estadão Brasil": "ok: 20 itens, 2 nas últimas 6 h",
   "Estadão Internacional": "ok: 20 itens, 4 nas últimas 6 h",
   "O Globo": "ok: 100 itens, 100 nas últimas 6 h",
-  "Valor Econômico": "ok: 100 itens, 72 nas últimas 6 h",
-  "Exame": "ok: 25 itens, 9 nas últimas 6 h",
-  "Veja": "ok: 20 itens, 1 nas últimas 6 h",
+  "Valor Econômico": "ok: 100 itens, 73 nas últimas 6 h",
+  "Exame": "ok: 25 itens, 18 nas últimas 6 h",
+  "Veja": "ok: 20 itens, 7 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 0 nas últimas 6 h",
   "DW Brasil": "ok: 64 itens, 0 nas últimas 6 h",
   "Gazeta do Povo República": "ok: 54 itens, 5 nas últimas 6 h",
@@ -2224,8 +2202,8 @@
   "Revista Oeste": "ok: 10 itens, 3 nas últimas 6 h",
   "Jovem Pan": "ok: 10 itens, 9 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
-  "CartaCapital": "ok: 20 itens, 19 nas últimas 6 h",
+  "CartaCapital": "ok: 20 itens, 13 nas últimas 6 h",
   "Brasil de Fato": "ok: 99 itens, 0 nas últimas 6 h",
-  "ICL Notícias": "ok: 10 itens, 3 nas últimas 6 h"
+  "ICL Notícias": "ok: 10 itens, 4 nas últimas 6 h"
  }
 }
