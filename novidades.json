@@ -1,27 +1,95 @@
 {
- "gerado": "2026-12-03T08:50-03:00",
+ "gerado": "2026-12-03T09:01-03:00",
  "desde": "2026-12-03T07:03-03:00",
  "feed_atualizado_em": "2026-12-03T07:13:00-03:00",
  "resumo": {
-  "manchetes": 256,
-  "assuntos_novos_relevantes": 2,
-  "assuntos_novos": 209,
+  "manchetes": 288,
+  "assuntos_novos_relevantes": 4,
+  "assuntos_novos": 239,
   "pautas_com_novidade": 7,
   "pautas_com_novidade_3_fontes": 0,
   "pautas_com_relatos": 10,
-  "acionar_itens": 0,
-  "ja_avaliados": 2
+  "acionar_itens": 1,
+  "ja_avaliados": 3
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (209 assuntos fora do feed, 10 pautas com relatos, 2 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 4 veículos em 90 min (brasil)",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Garimpo ilegal transforma Vale do Tapajós em 'laboratório' da economia do crime na Amazônia, aponta estudo",
+   "secao": "brasil",
+   "n_fontes": 4,
+   "motivo": "assunto novo: 4 veículos em 90 min (brasil)",
+   "chave": [
+    "acre",
+    "alta",
+    "amapa",
+    "amazonia",
+    "aponta",
+    "chegam",
+    "cidades",
+    "crime",
+    "criminosas",
+    "economia",
+    "estado",
+    "estudo",
+    "expansao",
+    "faccoes",
+    "feminicidio",
+    "feminicidios",
+    "garimpo",
+    "homicidios",
+    "ilegal",
+    "indices",
+    "laboratorio",
+    "legal",
+    "letal",
+    "levantamento",
+    "lidera",
+    "maior",
+    "mantem",
+    "maranhao",
+    "metade",
+    "mortes",
+    "municipios",
+    "pais",
+    "presentes",
+    "registra",
+    "rondonia",
+    "tapajos",
+    "taxa",
+    "tocantins",
+    "transforma",
+    "unico"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Garimpo ilegal transforma Vale do Tapajós em 'laboratório' da economia do crime na Amazônia, aponta estudo",
+     "url": "https://g1.globo.com/pa/para/noticia/2026/12/03/garimpo-ilegal-transforma-vale-do-tapajos-em-laboratorio-da-economia-do-crime-na-amazonia-aponta-estudo.ghtml",
+     "hora": "03/12 08h43",
+     "lide": "Relatório revela como redes de financiamento, internet via satélite e rotas de fuga de criminosos contornam operações federais."
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Estudo: Facções estão presentes em 54,7% dos municípios da Amazônia Legal",
+     "url": "https://www.cnnbrasil.com.br/nacional/brasil/estudo-faccoes-estao-presentes-em-547-dos-municipios-da-amazonia-legal/",
+     "hora": "03/12 08h37",
+     "lide": "Levantamento do Fórum Brasileiro de Segurança Pública identificou atuação de grupos criminosos em 423 cidades da região; número cresceu 23,3% em um ano e mais que dobrou desde 2023"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
    "assunto": "Garimpo ilegal transforma Vale do Tapajós em 'laboratório' da economia do crime na Amazônia, aponta estudo",
    "secao": "brasil",
-   "n_fontes": 3,
+   "n_fontes": 4,
    "fontes": [
+    "cnn",
     "folha",
     "g1",
     "oglobo"
@@ -36,6 +104,12 @@
      "hora": "03/12 08h43"
     },
     {
+     "veiculo": "CNN Brasil",
+     "titulo": "Estudo: Facções estão presentes em 54,7% dos municípios da Amazônia Legal",
+     "url": "https://www.cnnbrasil.com.br/nacional/brasil/estudo-faccoes-estao-presentes-em-547-dos-municipios-da-amazonia-legal/",
+     "hora": "03/12 08h37"
+    },
+    {
      "veiculo": "g1",
      "titulo": "Acre registra a maior taxa de feminicídio da Amazônia Legal em 2025, aponta estudo",
      "url": "https://g1.globo.com/ac/acre/noticia/2026/12/03/acre-registra-a-maior-taxa-de-feminicidio-da-amazonia-legal-em-2025-aponta-estudo.ghtml",
@@ -46,16 +120,44 @@
      "titulo": "Amapá lidera índices de violência letal da Amazônia Legal e mantém maior taxa de mortes do país, aponta estudo",
      "url": "https://g1.globo.com/ap/amapa/noticia/2026/12/03/amapa-lidera-indices-de-violencia-letal-da-amazonia-legal-aponta-estudo.ghtml",
      "hora": "03/12 08h23"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Rondônia tem a 2ª maior taxa de feminicídios da Amazônia Legal, aponta estudo",
-     "url": "https://g1.globo.com/ro/rondonia/noticia/2026/12/03/rondonia-tem-a-2a-maior-taxa-de-feminicidios-da-amazonia-legal-aponta-estudo.ghtml",
-     "hora": "03/12 08h18"
     }
    ],
-   "n_fontes_90min": 3,
+   "n_fontes_90min": 4,
    "ultima_iso": "2026-12-03T08:43-03:00"
+  },
+  {
+   "assunto": "Ataque russo contra shopping na capital da Ucrânia mata quatro pessoas",
+   "secao": "mundo",
+   "n_fontes": 3,
+   "fontes": [
+    "cc",
+    "cnn",
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Ataque russo contra shopping na capital da Ucrânia mata quatro pessoas",
+     "url": "https://valor.globo.com/mundo/noticia/2026/12/03/ataque-russo-contra-shopping-na-capital-da-ucrnia-mata-quatro-pessoas.ghtml",
+     "hora": "03/12 08h55"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Vídeo mostra explosão em shopping de Kiev após ataque de míssil russo",
+     "url": "https://www.cnnbrasil.com.br/internacional/video-mostra-explosao-em-shopping-de-kiev-apos-ataque-de-missil-russo/",
+     "hora": "03/12 08h12"
+    },
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "Bombardeio russo contra shopping em Kiev deixa quatro mortos",
+     "url": "https://www.cartacapital.com.br/mundo/bombardeio-russo-contra-shopping-em-kiev-deixa-quatro-mortos/",
+     "hora": "03/12 07h07"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-03T08:55-03:00"
   },
   {
    "assunto": "PF bloqueia R$ 11,3 mi em operação contra fraude tributária",
@@ -96,6 +198,40 @@
    ],
    "n_fontes_90min": 3,
    "ultima_iso": "2026-12-03T08:50-03:00"
+  },
+  {
+   "assunto": "Quem escreveu a Bíblia? Senado aprova projeto que proíbe alteração do livro sagrado",
+   "secao": "politica",
+   "n_fontes": 3,
+   "fontes": [
+    "agsenado",
+    "bbc",
+    "gp"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "BBC News Brasil",
+     "titulo": "Quem escreveu a Bíblia? Senado aprova projeto que proíbe alteração do livro sagrado",
+     "url": "https://www.bbc.com/portuguese/articles/cwvg2jm2959mo?at_medium=RSS&at_campaign=rss",
+     "hora": "03/12 08h52"
+    },
+    {
+     "veiculo": "Agência Senado",
+     "titulo": "Áudio: Senado aprova, com alterações, o Estatuto do Aprendiz",
+     "url": "https://www12.senado.leg.br/noticias/audios/2026/12/senado-aprova-com-alteracoes-o-estatuto-do-aprendiz",
+     "hora": "03/12 08h34"
+    },
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Senado aprova Estatuto do Aprendiz com alteração de Tereza Cristina que reduz multas",
+     "url": "https://www.gazetadopovo.com.br/republica/senado-aprova-estatuto-do-aprendiz-com-alteracao-de-tereza-cristina-que-reduz-multas/",
+     "hora": "03/12 08h21"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-03T08:52-03:00"
   },
   {
    "assunto": "A surpreendente e polêmica destituição do presidente do comitê que concede o Prêmio Nobel da Paz",
@@ -150,66 +286,6 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-03T08:29-03:00"
-  },
-  {
-   "assunto": "CPFL arremata contrato em leilão de baterias com receita anual de R$ 74,2 milhões",
-   "secao": "esportes",
-   "n_fontes": 2,
-   "fontes": [
-    "im",
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "CPFL arremata contrato em leilão de baterias com receita anual de R$ 74,2 milhões",
-     "url": "https://valor.globo.com/empresas/noticia/2026/12/03/cpfl-arremata-contrato-em-leilo-de-baterias-com-receita-anual-de-r-742-milhes.ghtml",
-     "hora": "03/12 08h44"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Engie arremata contratos em leilão de baterias de energia com capacidade de 300 MW",
-     "url": "https://valor.globo.com/empresas/noticia/2026/12/03/engie-arremata-contratos-em-leilao-de-baterias-de-energia-com-capacidade-de-300-mw.ghtml",
-     "hora": "03/12 08h41"
-    },
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Engie (EGIE3) arremata projetos de armazenamento de energia na Bahia",
-     "url": "https://www.infomoney.com.br/mercados/engie-egie3-arremata-projetos-de-armazenamento-de-energia-na-bahia/",
-     "hora": "03/12 08h02"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-03T08:44-03:00"
-  },
-  {
-   "assunto": "Deputado do PL chama Cleitinho de ‘Judas’ por encontro com Lula",
-   "secao": "politica",
-   "n_fontes": 2,
-   "fontes": [
-    "met",
-    "oeste"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Deputado do PL chama Cleitinho de ‘Judas’ por encontro com Lula",
-     "url": "https://revistaoeste.com/politica/deputado-do-pl-chama-cleitinho-de-judas-por-encontro-com-lula/",
-     "hora": "03/12 08h45"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Deputado cita Bolsonaro e chama Cleitinho de \"Judas\" por \"bajular\" Lula",
-     "url": "https://www.metropoles.com/minas-gerais/deputado-cita-bolsonaro-e-chama-cleitinho-de-judas-por-bajular-lula",
-     "hora": "03/12 07h37"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-03T08:45-03:00"
   },
   {
    "assunto": "Exército diz ter imposto prejuízo de mais de R$ 655 milhões ao crime organizado em operações na faixa de fronteira do país",
@@ -291,33 +367,6 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-03T08:14-03:00"
-  },
-  {
-   "assunto": "Grêmio: Renato Gaúcho entrega saída de Carlos Vinícius para o Vasco",
-   "secao": "esportes",
-   "n_fontes": 2,
-   "fontes": [
-    "cnn",
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Grêmio: Renato Gaúcho entrega saída de Carlos Vinícius para o Vasco",
-     "url": "https://www.metropoles.com/esportes/gremio-renato-gaucho-entrega-saida-de-carlos-vinicius-para-o-vasco",
-     "hora": "03/12 07h48"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Renato Gaúcho celebra permanência do Grêmio na Série A e fala de renovação",
-     "url": "https://www.cnnbrasil.com.br/esportes/futebol/gremio/renato-gaucho-celebra-permanencia-do-gremio-na-serie-a-e-fala-de-renovacao/",
-     "hora": "03/12 07h41"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-03T07:48-03:00"
   },
   {
    "assunto": "Herdeiros de Warren Buffett terão que doar 99,5% da fortuna; saiba quem são",
@@ -434,79 +483,51 @@
    "ultima_iso": "2026-12-03T08:00-03:00"
   },
   {
-   "assunto": "Vídeo mostra explosão em shopping de Kiev após ataque de míssil russo",
-   "secao": "mundo",
+   "assunto": "Vacinação contra HPV é ampliada; veja quem pode tomar a vacina",
+   "secao": null,
    "n_fontes": 2,
    "fontes": [
-    "cc",
-    "cnn"
+    "oglobo",
+    "veja"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "CNN Brasil",
-     "titulo": "Vídeo mostra explosão em shopping de Kiev após ataque de míssil russo",
-     "url": "https://www.cnnbrasil.com.br/internacional/video-mostra-explosao-em-shopping-de-kiev-apos-ataque-de-missil-russo/",
-     "hora": "03/12 08h12"
+     "veiculo": "O Globo",
+     "titulo": "Vacinação contra HPV é ampliada; veja quem pode tomar a vacina",
+     "url": "https://oglobo.globo.com/saude/noticia/2026/12/03/vacinacao-contra-hpv-e-ampliada-veja-quem-pode-tomar-a-vacina.ghtml",
+     "hora": "03/12 08h52"
     },
     {
-     "veiculo": "CartaCapital",
-     "titulo": "Bombardeio russo contra shopping em Kiev deixa quatro mortos",
-     "url": "https://www.cartacapital.com.br/mundo/bombardeio-russo-contra-shopping-em-kiev-deixa-quatro-mortos/",
-     "hora": "03/12 07h07"
+     "veiculo": "Veja",
+     "titulo": "Vacina contra HPV tem público ampliado: saiba onde tomar e como funciona o novo esquema",
+     "url": "https://veja.abril.com.br/saude/vacina-contra-hpv-tem-publico-ampliado-saiba-onde-tomar-e-como-funciona-o-novo-esquema/",
+     "hora": "03/12 07h13"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T08:12-03:00",
-   "lixo": true
+   "ultima_iso": "2026-12-03T08:52-03:00"
   },
   {
-   "assunto": "Áudio: Senado aprova, com alterações, o Estatuto do Aprendiz",
-   "secao": "politica",
-   "n_fontes": 2,
-   "fontes": [
-    "agsenado",
-    "gp"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Agência Senado",
-     "titulo": "Áudio: Senado aprova, com alterações, o Estatuto do Aprendiz",
-     "url": "https://www12.senado.leg.br/noticias/audios/2026/12/senado-aprova-com-alteracoes-o-estatuto-do-aprendiz",
-     "hora": "03/12 08h34"
-    },
-    {
-     "veiculo": "Gazeta do Povo República",
-     "titulo": "Senado aprova Estatuto do Aprendiz com alteração de Tereza Cristina que reduz multas",
-     "url": "https://www.gazetadopovo.com.br/republica/senado-aprova-estatuto-do-aprendiz-com-alteracao-de-tereza-cristina-que-reduz-multas/",
-     "hora": "03/12 08h21"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-03T08:34-03:00"
-  },
-  {
-   "assunto": "\"Boa noite, Cinderela\": mulher é presa por dopar e roubar turistas no Rio",
-   "secao": "brasil",
+   "assunto": "'Máquina de guerra': China apresenta soldado robô que atua ao lado de quadrúpedes em feira militar; veja vídeo",
+   "secao": "mundo",
    "n_fontes": 1,
    "fontes": [
-    "met"
+    "oglobo"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Metrópoles",
-     "titulo": "\"Boa noite, Cinderela\": mulher é presa por dopar e roubar turistas no Rio",
-     "url": "https://www.metropoles.com/brasil/boa-noite-cinderela-mulher-e-presa-por-dopar-e-roubar-turistas-no-rio",
-     "hora": "03/12 07h48"
+     "veiculo": "O Globo",
+     "titulo": "'Máquina de guerra': China apresenta soldado robô que atua ao lado de quadrúpedes em feira militar; veja vídeo",
+     "url": "https://oglobo.globo.com/economia/epoca/noticia/2026/12/03/maquina-de-guerra-china-apresenta-soldado-robo-que-atua-ao-lado-de-quadrupedes-em-feira-militar-veja-video.ghtml",
+     "hora": "03/12 08h42"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T07:48-03:00"
+   "ultima_iso": "2026-12-03T08:42-03:00"
   },
   {
    "assunto": "'Não ignorem isso': gigantes da tecnologia fazem alerta conjunto sobre os impactos da IA na segurança digital",
@@ -751,6 +772,26 @@
    "ultima_iso": "2026-12-03T08:15-03:00"
   },
   {
+   "assunto": "Altos agenda apresentação do elenco e início da pré-temporada para 2027",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Altos agenda apresentação do elenco e início da pré-temporada para 2027",
+     "url": "https://ge.globo.com/pi/futebol/times/altos/noticia/2026/12/03/altos-agenda-apresentacao-do-elenco-e-inicio-da-pre-temporada-para-2027.ghtml",
+     "hora": "03/12 08h58"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-03T08:58-03:00"
+  },
+  {
    "assunto": "Ampla maioria dos eleitores acha necessário e urgente um ajuste fiscal",
    "secao": "economia",
    "n_fontes": 1,
@@ -769,6 +810,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-03T08:00-03:00"
+  },
+  {
+   "assunto": "Análise: Corinthians se garante na Série A e mostra repertório com Seedorf",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Análise: Corinthians se garante na Série A e mostra repertório com Seedorf",
+     "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/03/analise-corinthians-se-garante-na-serie-a-e-mostra-repertorio-com-seedorf.ghtml",
+     "hora": "03/12 08h11"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-03T08:11-03:00"
   }
  ],
  "em_pautas": {
@@ -880,7 +941,7 @@
    "ultima": "03/12 05h00",
    "ultima_iso": "2026-12-03T05:00-03:00",
    "pauta_atualizada_em": "2026-12-01T21:48-03:00",
-   "horas_sem_atualizar": 35.0,
+   "horas_sem_atualizar": 35.2,
    "principal": false,
    "manchetes": [
     {
@@ -902,7 +963,7 @@
    "ultima": "03/12 05h00",
    "ultima_iso": "2026-12-03T05:00-03:00",
    "pauta_atualizada_em": "2026-12-02T18:49-03:00",
-   "horas_sem_atualizar": 14.0,
+   "horas_sem_atualizar": 14.2,
    "principal": true,
    "manchetes": [
     {
@@ -941,7 +1002,7 @@
    "ultima": "03/12 08h49",
    "ultima_iso": "2026-12-03T08:49-03:00",
    "pauta_atualizada_em": "2026-12-03T06:52-03:00",
-   "horas_sem_atualizar": 2.0,
+   "horas_sem_atualizar": 2.2,
    "principal": true,
    "manchetes": [
     {
@@ -963,7 +1024,7 @@
    "ultima": "03/12 08h46",
    "ultima_iso": "2026-12-03T08:46-03:00",
    "pauta_atualizada_em": "2026-12-03T06:52-03:00",
-   "horas_sem_atualizar": 2.0,
+   "horas_sem_atualizar": 2.2,
    "principal": true,
    "manchetes": [
     {
@@ -991,7 +1052,7 @@
    "ultima": "03/12 08h16",
    "ultima_iso": "2026-12-03T08:16-03:00",
    "pauta_atualizada_em": "2026-12-03T06:52-03:00",
-   "horas_sem_atualizar": 2.0,
+   "horas_sem_atualizar": 2.2,
    "principal": true,
    "manchetes": [
     {
@@ -1018,7 +1079,7 @@
    "ultima": "03/12 07h21",
    "ultima_iso": "2026-12-03T07:21-03:00",
    "pauta_atualizada_em": "2026-12-02T08:48-03:00",
-   "horas_sem_atualizar": 24.0,
+   "horas_sem_atualizar": 24.2,
    "principal": false,
    "manchetes": [
     {
@@ -1039,7 +1100,7 @@
    "ultima": "03/12 05h00",
    "ultima_iso": "2026-12-03T05:00-03:00",
    "pauta_atualizada_em": "2026-12-02T08:48-03:00",
-   "horas_sem_atualizar": 24.0,
+   "horas_sem_atualizar": 24.2,
    "principal": false,
    "manchetes": [
     {
@@ -1060,7 +1121,7 @@
    "ultima": "03/12 05h00",
    "ultima_iso": "2026-12-03T05:00-03:00",
    "pauta_atualizada_em": "2026-12-02T17:50-03:00",
-   "horas_sem_atualizar": 15.0,
+   "horas_sem_atualizar": 15.2,
    "principal": false,
    "manchetes": [
     {
@@ -1081,7 +1142,7 @@
    "ultima": "03/12 08h32",
    "ultima_iso": "2026-12-03T08:32-03:00",
    "pauta_atualizada_em": "2026-12-03T06:52-03:00",
-   "horas_sem_atualizar": 2.0,
+   "horas_sem_atualizar": 2.2,
    "principal": false,
    "manchetes": [
     {
@@ -1102,7 +1163,7 @@
    "ultima": "03/12 08h35",
    "ultima_iso": "2026-12-03T08:35-03:00",
    "pauta_atualizada_em": "2026-12-03T06:52-03:00",
-   "horas_sem_atualizar": 2.0,
+   "horas_sem_atualizar": 2.2,
    "principal": true,
    "manchetes": [
     {
@@ -1115,6 +1176,15 @@
   }
  },
  "fotos_livres": [
+  {
+   "veiculo": "Agência Brasil",
+   "titulo": "Frente fria aumenta volume de chuvas no Centro-Oeste e Sudeste do país",
+   "materia": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/frente-fria-aumenta-volume-de-chuvas-no-centro-oeste-e-sudeste-do-pais",
+   "img": "https://agenciabrasil.ebc.com.br/ebc.png?id=1711131&o=rss",
+   "credito": "Foto: Agência Brasil",
+   "hora": "03/12 08h19",
+   "pid_sugerido": null
+  },
   {
    "veiculo": "Agência Câmara",
    "titulo": "Comissões debatem acesso de mulheres a cargos de liderança no sistema de Justiça",
@@ -1454,33 +1524,27 @@
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
-   "assunto": "Garimpo ilegal transforma Vale do Tapajós em 'laboratório' da economia do crime na Amazônia, aponta estudo",
-   "secao": "brasil",
+   "assunto": "Ataque russo contra shopping na capital da Ucrânia mata quatro pessoas",
+   "secao": "mundo",
    "n_fontes": 3,
    "manchetes": [
     {
-     "veiculo": "g1",
-     "titulo": "Garimpo ilegal transforma Vale do Tapajós em 'laboratório' da economia do crime na Amazônia, aponta estudo",
-     "url": "https://g1.globo.com/pa/para/noticia/2026/12/03/garimpo-ilegal-transforma-vale-do-tapajos-em-laboratorio-da-economia-do-crime-na-amazonia-aponta-estudo.ghtml",
-     "hora": "03/12 08h43"
+     "veiculo": "Valor Econômico",
+     "titulo": "Ataque russo contra shopping na capital da Ucrânia mata quatro pessoas",
+     "url": "https://valor.globo.com/mundo/noticia/2026/12/03/ataque-russo-contra-shopping-na-capital-da-ucrnia-mata-quatro-pessoas.ghtml",
+     "hora": "03/12 08h55"
     },
     {
-     "veiculo": "g1",
-     "titulo": "Acre registra a maior taxa de feminicídio da Amazônia Legal em 2025, aponta estudo",
-     "url": "https://g1.globo.com/ac/acre/noticia/2026/12/03/acre-registra-a-maior-taxa-de-feminicidio-da-amazonia-legal-em-2025-aponta-estudo.ghtml",
-     "hora": "03/12 08h26"
+     "veiculo": "CNN Brasil",
+     "titulo": "Vídeo mostra explosão em shopping de Kiev após ataque de míssil russo",
+     "url": "https://www.cnnbrasil.com.br/internacional/video-mostra-explosao-em-shopping-de-kiev-apos-ataque-de-missil-russo/",
+     "hora": "03/12 08h12"
     },
     {
-     "veiculo": "g1",
-     "titulo": "Amapá lidera índices de violência letal da Amazônia Legal e mantém maior taxa de mortes do país, aponta estudo",
-     "url": "https://g1.globo.com/ap/amapa/noticia/2026/12/03/amapa-lidera-indices-de-violencia-letal-da-amazonia-legal-aponta-estudo.ghtml",
-     "hora": "03/12 08h23"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Rondônia tem a 2ª maior taxa de feminicídios da Amazônia Legal, aponta estudo",
-     "url": "https://g1.globo.com/ro/rondonia/noticia/2026/12/03/rondonia-tem-a-2a-maior-taxa-de-feminicidios-da-amazonia-legal-aponta-estudo.ghtml",
-     "hora": "03/12 08h18"
+     "veiculo": "CartaCapital",
+     "titulo": "Bombardeio russo contra shopping em Kiev deixa quatro mortos",
+     "url": "https://www.cartacapital.com.br/mundo/bombardeio-russo-contra-shopping-em-kiev-deixa-quatro-mortos/",
+     "hora": "03/12 07h07"
     }
    ]
   },
@@ -1516,6 +1580,31 @@
    ]
   },
   {
+   "assunto": "Quem escreveu a Bíblia? Senado aprova projeto que proíbe alteração do livro sagrado",
+   "secao": "politica",
+   "n_fontes": 3,
+   "manchetes": [
+    {
+     "veiculo": "BBC News Brasil",
+     "titulo": "Quem escreveu a Bíblia? Senado aprova projeto que proíbe alteração do livro sagrado",
+     "url": "https://www.bbc.com/portuguese/articles/cwvg2jm2959mo?at_medium=RSS&at_campaign=rss",
+     "hora": "03/12 08h52"
+    },
+    {
+     "veiculo": "Agência Senado",
+     "titulo": "Áudio: Senado aprova, com alterações, o Estatuto do Aprendiz",
+     "url": "https://www12.senado.leg.br/noticias/audios/2026/12/senado-aprova-com-alteracoes-o-estatuto-do-aprendiz",
+     "hora": "03/12 08h34"
+    },
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Senado aprova Estatuto do Aprendiz com alteração de Tereza Cristina que reduz multas",
+     "url": "https://www.gazetadopovo.com.br/republica/senado-aprova-estatuto-do-aprendiz-com-alteracao-de-tereza-cristina-que-reduz-multas/",
+     "hora": "03/12 08h21"
+    }
+   ]
+  },
+  {
    "assunto": "Alemanha convoca embaixador da Rússia após ataque danificar embaixada em Kiev",
    "secao": "mundo",
    "n_fontes": 2,
@@ -1531,50 +1620,6 @@
      "titulo": "Alemanha convoca embaixador russo após ataque com drone danificar embaixada em Kiev",
      "url": "https://oglobo.globo.com/mundo/noticia/2026/12/03/alemanha-convoca-embaixador-russo-apos-ataque-com-drone-danificar-embaixada-em-kiev.ghtml",
      "hora": "03/12 07h40"
-    }
-   ]
-  },
-  {
-   "assunto": "CPFL arremata contrato em leilão de baterias com receita anual de R$ 74,2 milhões",
-   "secao": "esportes",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "CPFL arremata contrato em leilão de baterias com receita anual de R$ 74,2 milhões",
-     "url": "https://valor.globo.com/empresas/noticia/2026/12/03/cpfl-arremata-contrato-em-leilo-de-baterias-com-receita-anual-de-r-742-milhes.ghtml",
-     "hora": "03/12 08h44"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Engie arremata contratos em leilão de baterias de energia com capacidade de 300 MW",
-     "url": "https://valor.globo.com/empresas/noticia/2026/12/03/engie-arremata-contratos-em-leilao-de-baterias-de-energia-com-capacidade-de-300-mw.ghtml",
-     "hora": "03/12 08h41"
-    },
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Engie (EGIE3) arremata projetos de armazenamento de energia na Bahia",
-     "url": "https://www.infomoney.com.br/mercados/engie-egie3-arremata-projetos-de-armazenamento-de-energia-na-bahia/",
-     "hora": "03/12 08h02"
-    }
-   ]
-  },
-  {
-   "assunto": "Deputado do PL chama Cleitinho de ‘Judas’ por encontro com Lula",
-   "secao": "politica",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Deputado do PL chama Cleitinho de ‘Judas’ por encontro com Lula",
-     "url": "https://revistaoeste.com/politica/deputado-do-pl-chama-cleitinho-de-judas-por-encontro-com-lula/",
-     "hora": "03/12 08h45"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Deputado cita Bolsonaro e chama Cleitinho de \"Judas\" por \"bajular\" Lula",
-     "url": "https://www.metropoles.com/minas-gerais/deputado-cita-bolsonaro-e-chama-cleitinho-de-judas-por-bajular-lula",
-     "hora": "03/12 07h37"
     }
    ]
   },
@@ -1613,25 +1658,6 @@
      "titulo": "Grupo suspeito de sequestrar integrante de facção rival é alvo de operação, no Litoral Sul da PB",
      "url": "https://g1.globo.com/pb/paraiba/noticia/2026/12/03/grupo-suspeito-de-sequestrar-integrante-de-faccao-rival-e-alvo-de-operacao-no-litoral-sul-da-pb.ghtml",
      "hora": "03/12 07h14"
-    }
-   ]
-  },
-  {
-   "assunto": "Grêmio: Renato Gaúcho entrega saída de Carlos Vinícius para o Vasco",
-   "secao": "esportes",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Grêmio: Renato Gaúcho entrega saída de Carlos Vinícius para o Vasco",
-     "url": "https://www.metropoles.com/esportes/gremio-renato-gaucho-entrega-saida-de-carlos-vinicius-para-o-vasco",
-     "hora": "03/12 07h48"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Renato Gaúcho celebra permanência do Grêmio na Série A e fala de renovação",
-     "url": "https://www.cnnbrasil.com.br/esportes/futebol/gremio/renato-gaucho-celebra-permanencia-do-gremio-na-serie-a-e-fala-de-renovacao/",
-     "hora": "03/12 07h41"
     }
    ]
   },
@@ -1697,39 +1723,20 @@
      "hora": "03/12 08h00"
     }
    ]
-  },
-  {
-   "assunto": "Áudio: Senado aprova, com alterações, o Estatuto do Aprendiz",
-   "secao": "politica",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "Agência Senado",
-     "titulo": "Áudio: Senado aprova, com alterações, o Estatuto do Aprendiz",
-     "url": "https://www12.senado.leg.br/noticias/audios/2026/12/senado-aprova-com-alteracoes-o-estatuto-do-aprendiz",
-     "hora": "03/12 08h34"
-    },
-    {
-     "veiculo": "Gazeta do Povo República",
-     "titulo": "Senado aprova Estatuto do Aprendiz com alteração de Tereza Cristina que reduz multas",
-     "url": "https://www.gazetadopovo.com.br/republica/senado-aprova-estatuto-do-aprendiz-com-alteracao-de-tereza-cristina-que-reduz-multas/",
-     "hora": "03/12 08h21"
-    }
-   ]
   }
  ],
  "ultima_rodada": "2026-12-03T08:49-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 6 h",
-  "CNN Brasil": "ok: 60 itens, 43 nas últimas 6 h",
-  "Agência Brasil": "ok: 10 itens, 6 nas últimas 6 h",
+  "CNN Brasil": "ok: 60 itens, 49 nas últimas 6 h",
+  "Agência Brasil": "ok: 10 itens, 7 nas últimas 6 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 6 h",
   "g1": "ok: 100 itens, 100 nas últimas 6 h",
-  "g1 Política": "ok: 100 itens, 6 nas últimas 6 h",
-  "g1 Economia": "ok: 100 itens, 11 nas últimas 6 h",
-  "g1 Mundo": "ok: 100 itens, 10 nas últimas 6 h",
+  "g1 Política": "ok: 100 itens, 7 nas últimas 6 h",
+  "g1 Economia": "ok: 100 itens, 14 nas últimas 6 h",
+  "g1 Mundo": "ok: 100 itens, 9 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 6 h",
-  "ge": "ok: 100 itens, 53 nas últimas 6 h",
+  "ge": "ok: 100 itens, 55 nas últimas 6 h",
   "Folha Poder": "ok: 100 itens, 2 nas últimas 6 h",
   "Folha Mercado": "ok: 100 itens, 13 nas últimas 6 h",
   "Folha Cotidiano": "ok: 100 itens, 12 nas últimas 6 h",
@@ -1743,19 +1750,19 @@
   "Estadão Política": "ok: 20 itens, 3 nas últimas 6 h",
   "Estadão Economia": "ok: 20 itens, 2 nas últimas 6 h",
   "Estadão Brasil": "ok: 20 itens, 4 nas últimas 6 h",
-  "Estadão Internacional": "ok: 20 itens, 5 nas últimas 6 h",
+  "Estadão Internacional": "ok: 20 itens, 4 nas últimas 6 h",
   "O Globo": "ok: 100 itens, 100 nas últimas 6 h",
-  "Valor Econômico": "ok: 100 itens, 83 nas últimas 6 h",
+  "Valor Econômico": "ok: 100 itens, 85 nas últimas 6 h",
   "Exame": "ok: 25 itens, 25 nas últimas 6 h",
   "Veja": "ok: 20 itens, 20 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 0 nas últimas 6 h",
   "DW Brasil": "ok: 63 itens, 3 nas últimas 6 h",
   "Gazeta do Povo República": "ok: 54 itens, 2 nas últimas 6 h",
   "Gazeta do Povo Economia": "ok: 28 itens, 3 nas últimas 6 h",
-  "Revista Oeste": "ok: 10 itens, 9 nas últimas 6 h",
+  "Revista Oeste": "ok: 10 itens, 10 nas últimas 6 h",
   "Jovem Pan": "ok: 10 itens, 6 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
-  "CartaCapital": "ok: 20 itens, 6 nas últimas 6 h",
+  "CartaCapital": "ok: 20 itens, 12 nas últimas 6 h",
   "Brasil de Fato": "ok: 99 itens, 1 nas últimas 6 h",
   "ICL Notícias": "ok: 10 itens, 10 nas últimas 6 h"
  }
