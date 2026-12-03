@@ -35,7 +35,7 @@ const nomeFonte=k=>FEED?.fontes?.[k]||k;
 const ALLSECS=()=>FEED?.secoes?.length?FEED.secoes:[{id:"politica",nome:"Política"}];
 const SECS=()=>{const all=ALLSECS(),ord=PREF.ordem2||[];const sorted=[...all].sort((a,b)=>{const ia=ord.indexOf(a.id),ib=ord.indexOf(b.id);return (ia<0?99+all.indexOf(a):ia)-(ib<0?99+all.indexOf(b):ib)});return sorted.filter(s=>!(PREF.ocultas||[]).includes(s.id))};
 const secOf=p=>p.secao||"politica";
-const secNome=id=>ALLSECS().find(s=>s.id===id)?.nome||id;
+const secNome=id=>ALLSECS().find(s=>s.id===id)?.nome||(id==="demais"?"Demais notícias":id);  /* 03/12: "demais" é a seção das curtas fora das seções (222) */
 const secCor=id=>`var(--s-${safeId(id)},var(--accent))`;
 const REGUA=()=>FEED?.regua||Object.keys(FEED?.fontes||{}).slice(0,10);
 const temaDe=p=>p.tema||p.tag||"";
