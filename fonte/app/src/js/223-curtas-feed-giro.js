@@ -15,9 +15,15 @@ function ct223Hash(s){let h=0;s=String(s||"");for(let i=0;i<s.length;i++)h=(h*31
 function ct223Fotos(){const l=ct222Lista().filter(b=>b.texto);const k=(FEED&&FEED.atualizado_em||"")+"|"+l.length+"|"+((typeof FOTOS_ARQ!=="undefined"&&FOTOS_ARQ&&FOTOS_ARQ.gerado)||"");
   if(CT223.fk===k)return CT223.fc;const m={},usadas=new Set();
   l.slice().sort((a,b)=>(+b.veiculos||0)-(+a.veiculos||0)).forEach(b=>{try{
-    const f=fotoDe({id:"ct-"+ct223Hash(b.url),secao:b.secao==="demais"?"brasil":(b.secao||"brasil"),tema:"",tipo:"pontual",neutro:{titulo:b.titulo,texto:b.texto,pontos:[]}});
+    /* 03/12 (Pedro: "nas curtas pode apertar; aqui a imagem não é tão relevante"): a foto só vale quando o assunto dela abre o
+       título. Procura só no começo do título (60%), sem o texto: "Incêndio atinge supermercado… e esvazia hospital" não
+       ganha foto de hospital, nem "Noruega troca o presidente do Nobel, e Trump critica" o retrato do Trump. */
+    const f=fotoDe({id:"ct-"+ct223Hash(b.url),secao:b.secao==="demais"?"brasil":(b.secao||"brasil"),tema:"",tipo:"pontual",neutro:{titulo:ct223Comeco(b.titulo),texto:"",pontos:[]}});
+    /* e o título inteiro com o texto também tem de dar foto: "Bolsa Família" cortado puxava a foto da Bolsa de Valores */
+    if(f&&!fotoDe({id:"ct-"+ct223Hash(b.url)+"i",secao:b.secao==="demais"?"brasil":(b.secao||"brasil"),tema:"",tipo:"pontual",neutro:{titulo:b.titulo,texto:b.texto,pontos:[]}}))return;
     if(f&&f.url&&!usadas.has(f.url)){usadas.add(f.url);m[b.url]=f}}catch(e){}});
   CT223.fk=k;CT223.fc=m;return m}
+function ct223Comeco(t){t=String(t||"");const n=Math.max(30,Math.round(t.length*.6));if(t.length<=n)return t;const c=t.slice(0,n+1);const k=c.lastIndexOf(" ");return (k>20?c.slice(0,k):c.slice(0,n)).replace(/[\s,;:—–-]+$/,"")}
 function ct223Foto(b){if(!CT223.foto||!b||!b.texto)return null;try{return ct223Fotos()[b.url]||null}catch(e){return null}}
 function ct223Img(f,cls){return `<img class="${cls}" src="${escU(fotoSrc(f.url))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="const p=this.parentElement;this.remove();if(p)p.classList.add('ct223-semf')">`}
 /* 2. Capa: miniatura à direita */
