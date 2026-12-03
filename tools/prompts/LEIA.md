@@ -32,6 +32,7 @@ texto de volta no pedido da tarefa.
 | 27/11 | 30 | 5 | 6 (3 com texto novo) | 10 | 12 | 3 |
 | 28/11 (saiu às 10h25) | 30 | 1 | 15 (5 com texto novo) | 5 | 7 | 3 |
 | 29/11 | 29 | 2 | 20 (17 com texto novo) | 6 | 14 | 4 |
+| 03/12 (1ª com o pedido de 02/12; saiu às 7h03) | 30 | 3 | 14 (8 com fato novo) | 10 | 15 | 20 (Política e Economia: 16 de 16, com a tarefa Versões) |
 
 27/11: publicou às 6h58 (uns 6 minutos), 0 erros no validador (64 avisos; a edição anterior tinha 76), manchete nova
 (Trabuco na Fazenda). Não leu nenhuma página: escreveu só com títulos e lides de novidades.json. Pontos fracos frente
