@@ -8,7 +8,7 @@ SEGURANÇA
 
 PASSO 1 — Repositório e lista
 add_repo (ToolSearch "select:mcp__claude-code-remote__add_repo") com owner "pedrobrandao22", repo "prumo-news", access "push". `git clone --depth 1 https://github.com/pedrobrandao22/prumo-news /tmp/prumo-v`. Depois:
-`cd /tmp/prumo-v/tools && cp ../feed.json /tmp/anterior.json && cp ../novidades.json /tmp/nov.json && python3 -I versoes.py lista /tmp/anterior.json /tmp/nov.json; echo ======; python3 -I curtas.py lista /tmp/anterior.json /tmp/nov.json`
+`cd /tmp/prumo-v/tools && cp ../feed.json /tmp/anterior.json && cp ../novidades.json /tmp/nov.json && (cp ../curtas-fila.json /tmp/fila.json 2>/dev/null || cp ../novidades.json /tmp/fila.json) && python3 -I versoes.py lista /tmp/anterior.json /tmp/nov.json; echo ======; python3 -I curtas.py lista /tmp/anterior.json /tmp/fila.json`
 Se as DUAS listas começarem com "NADA A FAZER": termine agora, repetindo as duas linhas. Não faça mais nada. Se só uma disser "NADA A FAZER", pule a parte dela (passos 2-3 são das versões; o passo 3B é das curtas).
 
 PASSO 2 — Escrever /tmp/respostas.json
@@ -34,7 +34,7 @@ Escreva /tmp/curtas.json: {"c1": {"t": título, "x": texto, "s": seção}, "c2":
 - s = politica, economia, brasil, mundo, esportes, educacao ou demais. "demais" é a seção "Demais notícias": tecnologia, saúde, ciência, cultura, entretenimento, serviço e o que não couber nas outras. Corrija a seção sugerida quando estiver errada.
 - Responda {"fora": true} quando: a linha "(!) pode já ser a notícia do Prumo" for mesmo o MESMO assunto de uma notícia que já temos; as manchetes do item falam de assuntos diferentes entre si; é o mesmo assunto de outro item da lista (fique com um); é propaganda, release de empresa, promoção, crime local sem alcance, fofoca, loteria ou serviço sem interesse geral.
 - Neutro e sóbrio como o resto do Prumo: frases curtas, sem adjetivo de efeito, sem opinião. Curta não tem Direita e Esquerda.
-`python3 -I curtas.py patch /tmp/anterior.json /tmp/nov.json /tmp/curtas.json -o /tmp/patch-c.json` — se listar ERROS, corrija só as respostas apontadas (até 3 vezes; a que não passar vira {"fora": true}). Se a lista disser "SAEM N curtas" e não houver curta nova, use /tmp/curtas.json = {}.
+`python3 -I curtas.py patch /tmp/anterior.json /tmp/fila.json /tmp/curtas.json -o /tmp/patch-c.json` — se listar ERROS, corrija só as respostas apontadas (até 3 vezes; a que não passar vira {"fora": true}). Se a lista disser "SAEM N curtas" e não houver curta nova, use /tmp/curtas.json = {}.
 `python3 -I aplicar.py /tmp/meio.json /tmp/patch-c.json -o /tmp/novo.json` e `python3 -I validar.py /tmp/novo.json --prev /tmp/anterior.json --json` — olhe só os ERROS que citam breve ou curta; corrija e refaça. Erro que já existia e não é seu: ignore.
 
 PASSO 4 — Publicar
