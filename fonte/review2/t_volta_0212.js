@@ -51,7 +51,7 @@ const PORTA = 9441, BASE = `http://localhost:${PORTA}/index.html`;
   e = await est(); ok(!e.veu, 'página rolada: sem véu');
   await sleep(1200); e = await est(); ok(/^Ed3: /.test(e.man) && e.pil, `página rolada: a Capa não troca debaixo do dedo; a edição nova fica guardada para a volta ao alto (${e.pil} · ${e.man.slice(0, 12)} · rolagem ${e.sy})`);
   await page.evaluate(() => window.scrollTo(0, 0)); ok(await esperar(page, () => /^Ed4: /.test(window.__est().man), null, 4000), 'página rolada: de volta ao alto, a edição nova entra');
-  ok(!errs.length, 'console limpo', errs);
+  ok(!page._erros.length, 'console limpo', page._erros);
   await b.close();
   const R = U.resumo(); console.log(`\nRESUMO t_volta_0212: ${R.OKS} ok, ${R.FALHAS} falhas`); process.exit(R.FALHAS ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2) });

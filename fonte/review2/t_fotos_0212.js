@@ -41,7 +41,7 @@ const PORTA = 9442, BASE = `http://localhost:${PORTA}/index.html`;
   await page.evaluate(() => abrirMateria(FEED.pautas[0].id)); await sleep(2600);
   c = await conta(); ok(await page.evaluate(() => !!document.querySelector('#layer .mat')) && (c.fotos > 0 || await page.evaluate(() => FT213_PEND === true)), `com a matéria aberta, a escolha fica para quando a tela estiver livre (fotos ${c.fotos})`);
   await page.evaluate(() => closeLayer()); ok(await esperar(page, () => !!document.querySelector('#v-capa .cpi-man img[src*="acervo/c/teste-"]'), null, 5000), 'fechou a matéria: a Capa ganha as fotos');
-  ok(!errs.length, 'console limpo', errs);
+  ok(!page._erros.length, 'console limpo', page._erros);
   await b.close();
   const R = U.resumo(); console.log(`\nRESUMO t_fotos_0212: ${R.OKS} ok, ${R.FALHAS} falhas`); process.exit(R.FALHAS ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2) });

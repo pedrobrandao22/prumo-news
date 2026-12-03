@@ -65,7 +65,7 @@ const PORTA = 9443, BASE = `http://localhost:${PORTA}/index.html`;
   await publica(G => { const p = acha(G, cob.id); const c = { hora: iso(0), texto: 'O placar correto é 16 a 9, não 15 a 9.' }; p.correcoes = (p.correcoes || []).concat([c]); p.atualizacoes = p.atualizacoes.concat([c]); p.hora = iso(0) });
   await page.evaluate(() => checarFeed(true)); await sleep(900);
   await abre(cob.id); e = await est(); ok(!!e.box && e.lisTx.includes('16 a 9'), 'correção: a linha aparece e a correção fica marcada na lista', e.lisTx.slice(0, 200));
-  ok(!errs.length, 'console limpo', errs);
+  ok(!page._erros.length, 'console limpo', page._erros);
   await b.close();
   const R = U.resumo(); console.log(`\nRESUMO t_mudou_0212: ${R.OKS} ok, ${R.FALHAS} falhas`); process.exit(R.FALHAS ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2) });
