@@ -23,3 +23,16 @@ Vale para tudo o que for feito daqui em diante e para uma revisão geral, tela p
 - Feed: ações de cada post (curtir, comentar, repostar, enviar, guardar): quais ficam à vista.
 - Perfil e Conversas: menus e atalhos repetidos.
 - Textos de ajuda e dicas ("ou deslize para…"): manter só os que evitam erro.
+
+## 1ª passada da revisão geral (03/12): Capa, matéria, Feed e comentários
+Tudo em `app/src/css/99-revisao-simplicidade.css` (um bloco por item, R1 a R8) e `app/src/js/221-revisao-simplicidade.js`.
+- Crédito da foto: uma vez só, dentro da imagem (saíram as duas menções do fim da matéria). No Feed, igual ao da matéria.
+- Matéria: sem o rótulo "NESTA MATÉRIA"; #hashtags no fim do texto, não entre a foto e o título; "Noticiado por N veículos"
+  curto; palavras com explicação com pontilhado fino; horas da lista "Atualizações" pequenas e cinza; fim sem "ou deslize
+  para o lado" e sem "Ver no feed"; "Seguir a cobertura" como botão claro.
+- Comentários: sem a fila de emojis acima da caixa.
+- Capa: sem "Atualizado hoje às…" no fim.
+Teste: review2/t_simplicidade_0312 (bateria curta).
+
+## Falta olhar (2ª passada)
+Perfil de quem tem conta, Conversas, Notificações, Buscar, criar publicação, página da cobertura, menu de ajustes.
