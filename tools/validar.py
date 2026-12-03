@@ -1658,6 +1658,7 @@ def checar_breves_1811(f, ant, ref, nov=None):
     hoje = ref.date()
     for b in f.get("breves") or []:
         if not isinstance(b, dict) or b.get("urgente") is True: continue
+        if b.get("texto"): continue   # 03/12: curta (título + texto do Prumo) pode cobrir assunto de 3+ veículos até a rodada fazer a notícia completa
         nova = novas is not None and b.get("url") not in novas
         if novas is not None and not nova: continue
         if novas is None and (dt(b.get("hora")) or ref).date() != hoje: continue
@@ -2096,13 +2097,17 @@ def checar(f, ant=None, virada=False, agora=None, IND=None):
 
     # breves
     cb = Counter(b.get("secao") for b in f.get("breves") or [])
+    # 03/12 (Pedro): o volume do Prumo vem das curtas (breve com "texto", tools/curtas.py): não há mais teto por seção;
+    # o aviso fica só para a seção que ficou quase sem nada
     for s in SECOES:
-        if not 2 <= cb.get(s, 0) <= 4: A(f"breves de {s}: {cb.get(s, 0)} (manual: 2 a 4)")
+        if cb.get(s, 0) < 2 and s != "educacao": A(f"breves de {s}: {cb.get(s, 0)} (mínimo 2; a tarefa das curtas completa, tools/curtas.py)")
     for b in f.get("breves") or []:
         u = urlparse(str(b.get("url", "")))
         if u.scheme not in ("http", "https") or not u.netloc: E(f"breve com link inválido: {b.get('titulo', '')[:50]}")
         if b.get("url") in seen_links: A(f"breve repete o link da pauta {sorted(seen_links[b['url']])}: {b.get('titulo', '')[:50]}")
-        if b.get("secao") not in SECOES: E(f"breve com secao inválida: {b.get('titulo', '')[:50]}")
+        if b.get("secao") not in SECOES and b.get("secao") != "demais": E(f"breve com secao inválida: {b.get('titulo', '')[:50]}")
+        if b.get("secao") == "demais" and not b.get("texto"): E(f"breve de 'demais' sem texto (a seção Demais notícias é só para curtas): {b.get('titulo', '')[:50]}")
+        if b.get("texto") is not None and not (60 <= len(str(b.get("texto"))) <= 340): E(f"curta com texto de {len(str(b.get('texto')))} caracteres (de 90 a 330): {b.get('titulo', '')[:50]}")
         if len(b.get("titulo", "")) > 90: A(f"breve com título longo ({len(b['titulo'])}): {b['titulo'][:50]}")
         if b.get("urgente"):
             if not ISO.match(str(b.get("hora", ""))): E(f"breve urgente sem hora ISO -03:00: {b.get('titulo', '')[:50]}")
