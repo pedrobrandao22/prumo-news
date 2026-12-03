@@ -1,20 +1,74 @@
 {
- "gerado": "2026-12-03T09:22-03:00",
+ "gerado": "2026-12-03T09:33-03:00",
  "desde": "2026-12-03T07:03-03:00",
  "feed_atualizado_em": "2026-12-03T07:13:00-03:00",
  "resumo": {
-  "manchetes": 334,
-  "assuntos_novos_relevantes": 5,
-  "assuntos_novos": 277,
-  "pautas_com_novidade": 7,
+  "manchetes": 376,
+  "assuntos_novos_relevantes": 7,
+  "assuntos_novos": 309,
+  "pautas_com_novidade": 8,
   "pautas_com_novidade_3_fontes": 0,
   "pautas_com_relatos": 11,
   "acionar_itens": 2,
   "ja_avaliados": 2
  },
  "acionar": true,
- "acionar_motivo": "assunto novo: 4 veículos em 90 min (brasil); assunto novo: 4 veículos em 90 min (mundo)",
+ "acionar_motivo": "assunto novo: 5 veículos em 90 min (mundo); assunto novo: 4 veículos em 90 min (brasil)",
  "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Produção industrial tem nova queda em outubro e fica abaixo do esperado",
+   "secao": "mundo",
+   "n_fontes": 5,
+   "motivo": "assunto novo: 5 veículos em 90 min (mundo)",
+   "chave": [
+    "abaixo",
+    "abre",
+    "alta",
+    "brasil",
+    "brasileira",
+    "cai",
+    "dados",
+    "dolar",
+    "emprego",
+    "esperado",
+    "eua",
+    "fica",
+    "ibge",
+    "industrial",
+    "mercado",
+    "olho",
+    "producao",
+    "queda",
+    "recua",
+    "recuo",
+    "seguida"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Produção industrial tem nova queda em outubro e fica abaixo do esperado",
+     "url": "https://revistaoeste.com/economia/producao-industrial-tem-nova-queda-em-outubro-e-fica-abaixo-do-esperado/",
+     "hora": "03/12 09h23",
+     "lide": "Indústria brasileira recuou 0,2% em outubro, na comparação com o mês anterior; desde maio, setor acumula perdas de 4,5%"
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Produção industrial no Brasil cai 0,2% em outubro, diz IBGE",
+     "url": "https://www.infomoney.com.br/economia/producao-industrial-no-brasil-cai-02-em-outubro-diz-ibge/",
+     "hora": "03/12 09h21",
+     "lide": "Na comparação com o mesmo mês do ano anterior, a produção caiu 2,8%"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "IBGE: produção industrial tem 3ª queda seguida com recuo de 0,2% em outubro",
+     "url": "https://www.metropoles.com/brasil/ibge-producao-industrial-tem-3a-queda-seguida-com-recuo-de-02-em-outubro",
+     "hora": "03/12 09h12",
+     "lide": "Desde maio não houve avanço no setor industrial, tendo sido as cinco baixas e um resultado neutro (0,0%) em julho"
+    }
+   ]
+  },
   {
    "tipo": "novo",
    "titulo": "Garimpo ilegal transforma Vale do Tapajós em 'laboratório' da economia do crime na Amazônia, aponta estudo",
@@ -80,41 +134,35 @@
      "lide": "Levantamento do Fórum Brasileiro de Segurança Pública identificou atuação de grupos criminosos em 423 cidades da região; número cresceu 23,3% em um ano e mais que dobrou desde 2023"
     }
    ]
-  },
+  }
+ ],
+ "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
+ "novos": [
   {
-   "tipo": "novo",
-   "titulo": "Produção industrial no Brasil cai 0,2% em outubro, diz IBGE",
+   "assunto": "Produção industrial tem nova queda em outubro e fica abaixo do esperado",
    "secao": "mundo",
-   "n_fontes": 4,
-   "motivo": "assunto novo: 4 veículos em 90 min (mundo)",
-   "chave": [
-    "abre",
-    "alta",
-    "brasil",
-    "brasileira",
-    "cai",
-    "dados",
-    "dolar",
-    "emprego",
-    "eua",
-    "ibge",
-    "industrial",
-    "mercado",
-    "olho",
-    "producao",
-    "queda",
-    "recua",
-    "recuo",
-    "seguida"
+   "n_fontes": 5,
+   "fontes": [
+    "g1",
+    "im",
+    "met",
+    "oeste",
+    "p360"
    ],
-   "acao": "nova",
+   "ja_e_breve": false,
+   "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Produção industrial tem nova queda em outubro e fica abaixo do esperado",
+     "url": "https://revistaoeste.com/economia/producao-industrial-tem-nova-queda-em-outubro-e-fica-abaixo-do-esperado/",
+     "hora": "03/12 09h23"
+    },
     {
      "veiculo": "InfoMoney",
      "titulo": "Produção industrial no Brasil cai 0,2% em outubro, diz IBGE",
      "url": "https://www.infomoney.com.br/economia/producao-industrial-no-brasil-cai-02-em-outubro-diz-ibge/",
-     "hora": "03/12 09h21",
-     "lide": "Na comparação com o mesmo mês do ano anterior, a produção caiu 2,8%"
+     "hora": "03/12 09h21"
     },
     {
      "veiculo": "Metrópoles",
@@ -126,14 +174,12 @@
      "veiculo": "Poder360",
      "titulo": "Produção industrial recua 0,2% em outubro, diz IBGE",
      "url": "https://www.poder360.com.br/poder-economia/producao-industrial-recua-em-outubro-diz-ibge/",
-     "hora": "03/12 09h01",
-     "lide": "O setor acumula perda desde maio e mantém uma trajetória predominantemente negativa em 2026. Leia no Poder360."
+     "hora": "03/12 09h01"
     }
-   ]
-  }
- ],
- "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
- "novos": [
+   ],
+   "n_fontes_90min": 5,
+   "ultima_iso": "2026-12-03T09:23-03:00"
+  },
   {
    "assunto": "Garimpo ilegal transforma Vale do Tapajós em 'laboratório' da economia do crime na Amazônia, aponta estudo",
    "secao": "brasil",
@@ -176,45 +222,80 @@
    "ultima_iso": "2026-12-03T08:43-03:00"
   },
   {
-   "assunto": "Produção industrial no Brasil cai 0,2% em outubro, diz IBGE",
-   "secao": "mundo",
+   "assunto": "Senado aprova projeto que proíbe alterações na Bíblia; veja o que será permitido",
+   "secao": "politica",
    "n_fontes": 4,
    "fontes": [
-    "g1",
-    "im",
-    "met",
-    "p360"
+    "agsenado",
+    "bbc",
+    "gp",
+    "im"
    ],
    "ja_e_breve": false,
    "relevante": true,
    "manchetes": [
     {
      "veiculo": "InfoMoney",
-     "titulo": "Produção industrial no Brasil cai 0,2% em outubro, diz IBGE",
-     "url": "https://www.infomoney.com.br/economia/producao-industrial-no-brasil-cai-02-em-outubro-diz-ibge/",
-     "hora": "03/12 09h21"
+     "titulo": "Senado aprova projeto que proíbe alterações na Bíblia; veja o que será permitido",
+     "url": "https://www.infomoney.com.br/politica/senado-aprova-projeto-que-proibe-alteracoes-na-biblia-veja-o-que-sera-permitido/",
+     "hora": "03/12 09h28"
     },
     {
-     "veiculo": "Metrópoles",
-     "titulo": "IBGE: produção industrial tem 3ª queda seguida com recuo de 0,2% em outubro",
-     "url": "https://www.metropoles.com/brasil/ibge-producao-industrial-tem-3a-queda-seguida-com-recuo-de-02-em-outubro",
-     "hora": "03/12 09h12"
+     "veiculo": "BBC News Brasil",
+     "titulo": "Quem escreveu a Bíblia? Senado aprova projeto que proíbe alteração do livro sagrado",
+     "url": "https://www.bbc.com/portuguese/articles/cwvg2jm2959mo?at_medium=RSS&at_campaign=rss",
+     "hora": "03/12 08h52"
     },
     {
-     "veiculo": "Poder360",
-     "titulo": "Produção industrial recua 0,2% em outubro, diz IBGE",
-     "url": "https://www.poder360.com.br/poder-economia/producao-industrial-recua-em-outubro-diz-ibge/",
-     "hora": "03/12 09h01"
+     "veiculo": "Agência Senado",
+     "titulo": "Áudio: Senado aprova, com alterações, o Estatuto do Aprendiz",
+     "url": "https://www12.senado.leg.br/noticias/audios/2026/12/senado-aprova-com-alteracoes-o-estatuto-do-aprendiz",
+     "hora": "03/12 08h34"
     },
     {
-     "veiculo": "g1",
-     "titulo": "Dólar abre em alta com mercado de olho na produção industrial brasileira e nos dados de emprego dos EUA",
-     "url": "https://g1.globo.com/economia/noticia/2026/12/03/dolar-ibovespa.ghtml",
-     "hora": "03/12 09h00"
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Senado aprova Estatuto do Aprendiz com alteração de Tereza Cristina que reduz multas",
+     "url": "https://www.gazetadopovo.com.br/republica/senado-aprova-estatuto-do-aprendiz-com-alteracao-de-tereza-cristina-que-reduz-multas/",
+     "hora": "03/12 08h21"
     }
    ],
    "n_fontes_90min": 4,
-   "ultima_iso": "2026-12-03T09:21-03:00"
+   "ultima_iso": "2026-12-03T09:28-03:00"
+  },
+  {
+   "assunto": "Advogado da Nvidia diz que 'big techs' chinesas opinaram sobre restrições dos EUA à venda de chips",
+   "secao": "mundo",
+   "n_fontes": 3,
+   "fontes": [
+    "g1",
+    "oglobo",
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Advogado da Nvidia diz que 'big techs' chinesas opinaram sobre restrições dos EUA à venda de chips",
+     "url": "https://valor.globo.com/empresas/noticia/2026/12/03/advogado-da-nvidia-diz-que-big-techs-chinesas-opinaram-sobre-restricoes-dos-eua-a-venda-de-chips.ghtml",
+     "hora": "03/12 08h27"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Big techs e agência de segurança dos EUA fazem alerta sobre riscos da IA à criptografia. Bitcoin desaba",
+     "url": "https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/03/apple-google-e-amazon-se-unem-a-governo-dos-eua-em-apelo-por-mudar-criptografia-diante-de-riscos-da-ia.ghtml",
+     "hora": "03/12 07h56"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "'Não ignorem isso': gigantes da tecnologia fazem alerta conjunto sobre os impactos da IA na segurança digital",
+     "url": "https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/03/openai-google-seguranca-digital.ghtml",
+     "hora": "03/12 07h49"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-03T08:27-03:00",
+   "pid_provavel": "chips-nvidia-china-tencent-alibaba-bytedance"
   },
   {
    "assunto": "Ataque russo contra shopping na capital da Ucrânia mata quatro pessoas",
@@ -251,7 +332,7 @@
    "ultima_iso": "2026-12-03T08:55-03:00"
   },
   {
-   "assunto": "Em movimento inédito, Noruega decide não renovar mandato de presidente do comitê do Nobel da Paz",
+   "assunto": "Em decisão inédita, Noruega encerra mandato de presidente do comitê do Nobel da Paz",
    "secao": "mundo",
    "n_fontes": 3,
    "fontes": [
@@ -264,12 +345,12 @@
    "manchetes": [
     {
      "veiculo": "Veja",
-     "titulo": "Em movimento inédito, Noruega decide não renovar mandato de presidente do comitê do Nobel da Paz",
+     "titulo": "Em decisão inédita, Noruega encerra mandato de presidente do comitê do Nobel da Paz",
      "url": "https://veja.abril.com.br/mundo/em-movimento-inedito-noruega-decide-nao-renovar-mandato-de-presidente-do-comite-do-nobel-da-paz/",
      "hora": "03/12 09h06"
     },
     {
-     "veiculo": "g1",
+     "veiculo": "g1 Mundo",
      "titulo": "A surpreendente e polêmica destituição do presidente do comitê que concede o Prêmio Nobel da Paz",
      "url": "https://g1.globo.com/mundo/noticia/2026/12/03/a-surpreendente-e-polemica-destituicao-do-presidente-do-comite-que-concede-o-premio-nobel-da-paz.ghtml",
      "hora": "03/12 07h36"
@@ -285,38 +366,71 @@
    "ultima_iso": "2026-12-03T09:06-03:00"
   },
   {
-   "assunto": "Quem escreveu a Bíblia? Senado aprova projeto que proíbe alteração do livro sagrado",
-   "secao": "politica",
+   "assunto": "Ministério da Justiça bloqueia 2,7 mil sites e domínios por pirataria digital",
+   "secao": "brasil",
    "n_fontes": 3,
    "fontes": [
-    "agsenado",
-    "bbc",
-    "gp"
+    "g1",
+    "oeste",
+    "veja"
    ],
    "ja_e_breve": false,
    "relevante": true,
    "manchetes": [
     {
-     "veiculo": "BBC News Brasil",
-     "titulo": "Quem escreveu a Bíblia? Senado aprova projeto que proíbe alteração do livro sagrado",
-     "url": "https://www.bbc.com/portuguese/articles/cwvg2jm2959mo?at_medium=RSS&at_campaign=rss",
-     "hora": "03/12 08h52"
+     "veiculo": "Revista Oeste",
+     "titulo": "Ministério da Justiça bloqueia 2,7 mil sites e domínios por pirataria digital",
+     "url": "https://revistaoeste.com/politica/ministerio-da-justica-bloqueia-27-mil-sites-e-dominios-por-pirataria-digital/",
+     "hora": "03/12 09h32"
     },
     {
-     "veiculo": "Agência Senado",
-     "titulo": "Áudio: Senado aprova, com alterações, o Estatuto do Aprendiz",
-     "url": "https://www12.senado.leg.br/noticias/audios/2026/12/senado-aprova-com-alteracoes-o-estatuto-do-aprendiz",
-     "hora": "03/12 08h34"
+     "veiculo": "Veja",
+     "titulo": "Operação do Ministério da Justiça mira pirataria digital em 11 países e impacta 24 mi usuários",
+     "url": "https://veja.abril.com.br/brasil/operacao-do-ministerio-da-justica-mira-pirataria-digital-em-11-paises-e-impacta-24-mi-usuarios/",
+     "hora": "03/12 08h44"
     },
     {
-     "veiculo": "Gazeta do Povo República",
-     "titulo": "Senado aprova Estatuto do Aprendiz com alteração de Tereza Cristina que reduz multas",
-     "url": "https://www.gazetadopovo.com.br/republica/senado-aprova-estatuto-do-aprendiz-com-alteracao-de-tereza-cristina-que-reduz-multas/",
-     "hora": "03/12 08h21"
+     "veiculo": "g1",
+     "titulo": "Polícia Civil deflagra operação contra pirataria digital, em João Pessoa",
+     "url": "https://g1.globo.com/pb/paraiba/noticia/2026/12/03/policia-civil-deflagra-operacao-contra-pirataria-digital-em-joao-pessoa.ghtml",
+     "hora": "03/12 08h18"
+    },
+    {
+     "veiculo": "g1 Política",
+     "titulo": "Ministério da Justiça faz operação contra pirataria digital em 11 países e bloqueia mais de 2,7 mil sites",
+     "url": "https://g1.globo.com/politica/noticia/2026/12/03/ministerio-da-justica-faz-operacao-contra-pirataria-digital-em-11-paises-e-bloqueia-mais-de-27-mil-sites.ghtml",
+     "hora": "03/12 07h33"
     }
    ],
    "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-03T08:52-03:00"
+   "ultima_iso": "2026-12-03T09:32-03:00"
+  },
+  {
+   "assunto": "Ajuste fiscal: nova votação no Congresso vai testar negociações de Lula com Centrão e Frente Ampla",
+   "secao": "politica",
+   "n_fontes": 2,
+   "fontes": [
+    "g1",
+    "veja"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Ajuste fiscal: nova votação no Congresso vai testar negociações de Lula com Centrão e Frente Ampla",
+     "url": "https://g1.globo.com/politica/blog/valdo-cruz/post/2026/12/03/ajuste-fiscal-nova-votacao-no-congresso-vai-testar-negociacoes-de-lula-com-centrao-e-frente-ampla.ghtml",
+     "hora": "03/12 09h21"
+    },
+    {
+     "veiculo": "Veja",
+     "titulo": "Ampla maioria dos eleitores acha necessário e urgente um ajuste fiscal",
+     "url": "https://veja.abril.com.br/coluna/jose-casado/ampla-maioria-dos-eleitores-acha-necessario-e-urgente-um-ajuste-fiscal/",
+     "hora": "03/12 08h00"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-03T09:21-03:00"
   },
   {
    "assunto": "Alemanha convoca embaixador da Rússia após ataque danificar embaixada em Kiev",
@@ -346,6 +460,60 @@
    "ultima_iso": "2026-12-03T08:29-03:00"
   },
   {
+   "assunto": "Alta de candidaturas abre nova fase do recrutamento digital",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "oglobo",
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Alta de candidaturas abre nova fase do recrutamento digital",
+     "url": "https://valor.globo.com/patrocinado/dino/noticia/2026/12/03/alta-de-candidaturas-abre-nova-fase-do-recrutamento-digital-1.ghtml",
+     "hora": "03/12 09h21"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Alta de candidaturas abre nova fase do recrutamento digital",
+     "url": "https://oglobo.globo.com/patrocinado/dino/noticia/2026/12/03/alta-de-candidaturas-abre-nova-fase-do-recrutamento-digital-1.ghtml",
+     "hora": "03/12 09h21"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-03T09:21-03:00"
+  },
+  {
+   "assunto": "Caso Gritzbach: Justiça condena policiais, empresários e advogado delatados por envolvimento com PCC",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "jp",
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Caso Gritzbach: Justiça condena policiais, empresários e advogado delatados por envolvimento com PCC",
+     "url": "https://oglobo.globo.com/brasil/sao-paulo/noticia/2026/12/03/caso-gritzbach-justica-condena-policiais-empresarios-e-advogado-delatados-por-envolvimento-com-pcc.ghtml",
+     "hora": "03/12 09h17"
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Caso Gritzbach: Justiça condena policiais, advogado e empresário delatados pelo corretor",
+     "url": "https://jovempan.com.br/brasil/caso-gritzbach-justica-condena-policiais-advogado-e-empresario-delatados-pelo-corretor/",
+     "hora": "03/12 09h13"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-03T09:17-03:00"
+  },
+  {
    "assunto": "Direita e ultradireita iniciam negociações para formar novo governo na Espanha",
    "secao": "mundo",
    "n_fontes": 2,
@@ -371,39 +539,6 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-03T09:02-03:00"
-  },
-  {
-   "assunto": "Dólar abre em alta a R$ 5,60 de olho em PEC fiscal e cenário internacional",
-   "secao": "economia",
-   "n_fontes": 2,
-   "fontes": [
-    "met",
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Dólar abre em alta a R$ 5,60 de olho em PEC fiscal e cenário internacional",
-     "url": "https://www.metropoles.com/brasil/dolar-nesta-quinta-3-12",
-     "hora": "03/12 09h19"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Dólar e juros futuros abrem em alta com atenções voltadas para novo pacote fiscal e dados de atividade",
-     "url": "https://valor.globo.com/financas/ao-vivo/2023/06/16/dolar-avanca-e-ibovespa-recua-em-dia-de-correcao-siga-os-mercados.ghtml",
-     "hora": "03/12 09h11"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Manhã no mercado: Investidores olham dados de atividade e se atentam a novo pacote fiscal",
-     "url": "https://valor.globo.com/financas/noticia/2026/12/03/manha-no-mercado-investidores-olham-dados-de-atividade-e-se-atentam-a-novo-pacote-fiscal.ghtml",
-     "hora": "03/12 08h21"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-03T09:19-03:00"
   },
   {
    "assunto": "Exército diz ter imposto prejuízo de mais de R$ 655 milhões ao crime organizado em operações na faixa de fronteira do país",
@@ -487,37 +622,31 @@
    "ultima_iso": "2026-12-03T09:10-03:00"
   },
   {
-   "assunto": "Operação do Ministério da Justiça mira pirataria digital em 11 países e impacta 24 mi usuários",
-   "secao": "brasil",
+   "assunto": "Meta pode ser multada após UE acusar empresa de não proteger usuários do Facebook e do Instagram contra golpistas",
+   "secao": null,
    "n_fontes": 2,
    "fontes": [
     "g1",
-    "veja"
+    "valor"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Veja",
-     "titulo": "Operação do Ministério da Justiça mira pirataria digital em 11 países e impacta 24 mi usuários",
-     "url": "https://veja.abril.com.br/brasil/operacao-do-ministerio-da-justica-mira-pirataria-digital-em-11-paises-e-impacta-24-mi-usuarios/",
+     "veiculo": "Valor Econômico",
+     "titulo": "Meta pode ser multada após UE acusar empresa de não proteger usuários do Facebook e do Instagram contra golpistas",
+     "url": "https://valor.globo.com/empresas/noticia/2026/12/03/meta-pode-ser-multada-aps-ue-acusar-empresa-de-no-proteger-usurios-do-facebook-e-do-instagram-contra-golpistas.ghtml",
+     "hora": "03/12 09h26"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Meta pode ser multada pela UE por não proteger usuários do Facebook e Instagram contra golpes",
+     "url": "https://g1.globo.com/tecnologia/noticia/2026/12/03/meta-pode-ser-multada-por-nao-proteger-usuarios-contra-golpes.ghtml",
      "hora": "03/12 08h44"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Polícia Civil deflagra operação contra pirataria digital, em João Pessoa",
-     "url": "https://g1.globo.com/pb/paraiba/noticia/2026/12/03/policia-civil-deflagra-operacao-contra-pirataria-digital-em-joao-pessoa.ghtml",
-     "hora": "03/12 08h18"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Ministério da Justiça faz operação contra pirataria digital em 11 países e bloqueia mais de 2,7 mil sites",
-     "url": "https://g1.globo.com/politica/noticia/2026/12/03/ministerio-da-justica-faz-operacao-contra-pirataria-digital-em-11-paises-e-bloqueia-mais-de-27-mil-sites.ghtml",
-     "hora": "03/12 07h33"
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-03T08:44-03:00"
+   "ultima_iso": "2026-12-03T09:26-03:00"
   },
   {
    "assunto": "Os dois 'problemas' para a posse de Lula",
@@ -682,6 +811,33 @@
    "ultima_iso": "2026-12-03T08:52-03:00"
   },
   {
+   "assunto": "Vou de Busão facilita compra digital entre SP e Sorocaba",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "oglobo",
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Vou de Busão facilita compra digital entre SP e Sorocaba",
+     "url": "https://valor.globo.com/patrocinado/dino/noticia/2026/12/03/vou-de-busao-facilita-compra-digital-entre-sp-e-sorocaba-1.ghtml",
+     "hora": "03/12 09h26"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Vou de Busão facilita compra digital entre SP e Sorocaba",
+     "url": "https://oglobo.globo.com/patrocinado/dino/noticia/2026/12/03/vou-de-busao-facilita-compra-digital-entre-sp-e-sorocaba-1.ghtml",
+     "hora": "03/12 09h26"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-03T09:26-03:00"
+  },
+  {
    "assunto": "VÍDEO: Imagens mostram torcedores do Santos e Botafogo em confusão na Rodovia dos Imigrantes",
    "secao": "esportes",
    "n_fontes": 2,
@@ -730,26 +886,6 @@
    "ultima_iso": "2026-12-03T08:42-03:00"
   },
   {
-   "assunto": "'Não ignorem isso': gigantes da tecnologia fazem alerta conjunto sobre os impactos da IA na segurança digital",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "'Não ignorem isso': gigantes da tecnologia fazem alerta conjunto sobre os impactos da IA na segurança digital",
-     "url": "https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/03/openai-google-seguranca-digital.ghtml",
-     "hora": "03/12 07h49"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T07:49-03:00"
-  },
-  {
    "assunto": "7 lições de Warren Buffett, que começou a investir aos 11 e se aposentou com US$ 144 bi",
    "secao": null,
    "n_fontes": 1,
@@ -790,6 +926,46 @@
    "ultima_iso": "2026-12-03T07:17-03:00"
   },
   {
+   "assunto": "A decisão da ministra do TSE que determinou o futuro da federação PRD-Solidariedade",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "estadao"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Política",
+     "titulo": "A decisão da ministra do TSE que determinou o futuro da federação PRD-Solidariedade",
+     "url": "https://www.estadao.com.br/politica/coluna-do-estadao/a-decisao-da-ministra-do-tse-que-determinou-o-futuro-da-federacao-prd-solidariedade/",
+     "hora": "03/12 09h30"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-03T09:30-03:00"
+  },
+  {
+   "assunto": "A executiva que aproximou Zuckerberg de Trump tem um novo desafio: o Congresso",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "ex"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "A executiva que aproximou Zuckerberg de Trump tem um novo desafio: o Congresso",
+     "url": "https://exame.com/inteligencia-artificial/a-executiva-que-aproximou-zuckerberg-de-trump-tem-um-novo-desafio-o-congresso/",
+     "hora": "03/12 09h29"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-03T09:29-03:00"
+  },
+  {
    "assunto": "A expectativa de ganhos e despesas de trabalhadores de aplicativo em dezembro",
    "secao": null,
    "n_fontes": 1,
@@ -808,128 +984,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-03T08:30-03:00"
-  },
-  {
-   "assunto": "A história de princesa de Nanda Marques: de animadora de festas à novela da Globo",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "veja"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Veja",
-     "titulo": "A história de princesa de Nanda Marques: de animadora de festas à novela da Globo",
-     "url": "https://veja.abril.com.br/cultura/a-historia-de-princesa-de-nanda-marques-de-animadora-de-festas-a-novela-da-globo/",
-     "hora": "03/12 08h00"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-03T08:00-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Advogado da Nvidia contradiz depoimento de Huang, dizem deputados",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "p360"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Poder360",
-     "titulo": "Advogado da Nvidia contradiz depoimento de Huang, dizem deputados",
-     "url": "https://www.poder360.com.br/poder-tech/advogado-da-nvidia-contradiz-depoimento-de-huang-dizem-deputados/",
-     "hora": "03/12 09h09"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T09:09-03:00"
-  },
-  {
-   "assunto": "Advogado da Nvidia diz que 'big techs' chinesas opinaram sobre restrições dos EUA à venda de chips",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Advogado da Nvidia diz que 'big techs' chinesas opinaram sobre restrições dos EUA à venda de chips",
-     "url": "https://valor.globo.com/empresas/noticia/2026/12/03/advogado-da-nvidia-diz-que-big-techs-chinesas-opinaram-sobre-restricoes-dos-eua-a-venda-de-chips.ghtml",
-     "hora": "03/12 08h27"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T08:27-03:00",
-   "pid_provavel": "chips-nvidia-china-tencent-alibaba-bytedance"
-  },
-  {
-   "assunto": "Agenda de empresas: Governo deve anunciar pacote de ajuda a aéreas; Vibra aprova R$ 1 bi em dividendos",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Agenda de empresas: Governo deve anunciar pacote de ajuda a aéreas; Vibra aprova R$ 1 bi em dividendos",
-     "url": "https://valor.globo.com/empresas/noticia/2026/12/03/agenda-de-empresas-governo-deve-anunciar-pacote-de-ajuda-a-aereas-vibra-aprova-r-1-bi-em-dividendos.ghtml",
-     "hora": "03/12 08h38"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T08:38-03:00"
-  },
-  {
-   "assunto": "Agenda do dia: Pesquisa industrial nacional de outubro é o destaque",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Agenda do dia: Pesquisa industrial nacional de outubro é o destaque",
-     "url": "https://valor.globo.com/financas/noticia/2026/12/03/agenda-do-dia-pesquisa-industrial-nacional-de-outubro-e-o-destaque.ghtml",
-     "hora": "03/12 08h28"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T08:28-03:00"
-  },
-  {
-   "assunto": "Alckmin, o amigo certo nas horas incertas (por Felipe Sampaio)",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Alckmin, o amigo certo nas horas incertas (por Felipe Sampaio)",
-     "url": "https://www.metropoles.com/blog-do-noblat/artigos/alckmin-o-amigo-certo-nas-horas-incertas-por-felipe-sampaio",
-     "hora": "03/12 09h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T09:00-03:00"
   }
  ],
  "em_pautas": {
@@ -957,7 +1011,7 @@
     }
    ]
   },
-  "lula-camilo-santana-casa-civil": {
+  "pec-seguranca-promulgacao": {
    "secao": "politica",
    "n_fontes": 2,
    "manchetes": [
@@ -1028,22 +1082,41 @@
      "hora": "03/12 09h11"
     }
    ]
+  },
+  "caso-master": {
+   "secao": "politica",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Política",
+     "titulo": "O efeito duplo da posição de Gonet no caso Master e o juiz que quer escolher seu futuro ‘julgador’",
+     "url": "https://www.estadao.com.br/politica/ricardo-correa/o-efeito-duplo-da-posicao-de-gonet-no-caso-master-e-o-juiz-que-quer-escolher-seu-futuro-julgador/",
+     "hora": "03/12 09h30"
+    }
+   ]
   }
  },
  "novos_relatos": {
   "caso-master": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
+    "estadao",
     "oglobo"
    ],
    "n_fontes_90min": 1,
-   "ultima": "03/12 05h00",
-   "ultima_iso": "2026-12-03T05:00-03:00",
+   "ultima": "03/12 09h30",
+   "ultima_iso": "2026-12-03T09:30-03:00",
    "pauta_atualizada_em": "2026-12-01T21:48-03:00",
-   "horas_sem_atualizar": 35.6,
+   "horas_sem_atualizar": 35.8,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "Estadão Política",
+     "titulo": "O efeito duplo da posição de Gonet no caso Master e o juiz que quer escolher seu futuro ‘julgador’",
+     "url": "https://www.estadao.com.br/politica/ricardo-correa/o-efeito-duplo-da-posicao-de-gonet-no-caso-master-e-o-juiz-que-quer-escolher-seu-futuro-julgador/",
+     "hora": "03/12 09h30"
+    },
     {
      "veiculo": "O Globo",
      "titulo": "A irritação de Alexandre de Moraes com Gonet no caso Master",
@@ -1062,7 +1135,7 @@
    "ultima": "03/12 05h00",
    "ultima_iso": "2026-12-03T05:00-03:00",
    "pauta_atualizada_em": "2026-12-02T18:49-03:00",
-   "horas_sem_atualizar": 14.6,
+   "horas_sem_atualizar": 14.7,
    "principal": true,
    "manchetes": [
     {
@@ -1095,7 +1168,7 @@
    "ultima": "03/12 09h09",
    "ultima_iso": "2026-12-03T09:09-03:00",
    "pauta_atualizada_em": "2026-12-03T06:52-03:00",
-   "horas_sem_atualizar": 2.5,
+   "horas_sem_atualizar": 2.7,
    "principal": true,
    "manchetes": [
     {
@@ -1117,7 +1190,7 @@
    "ultima": "03/12 08h46",
    "ultima_iso": "2026-12-03T08:46-03:00",
    "pauta_atualizada_em": "2026-12-03T06:52-03:00",
-   "horas_sem_atualizar": 2.5,
+   "horas_sem_atualizar": 2.7,
    "principal": true,
    "manchetes": [
     {
@@ -1144,7 +1217,7 @@
    "ultima": "03/12 08h14",
    "ultima_iso": "2026-12-03T08:14-03:00",
    "pauta_atualizada_em": "2026-12-03T06:52-03:00",
-   "horas_sem_atualizar": 2.5,
+   "horas_sem_atualizar": 2.7,
    "principal": true,
    "manchetes": [
     {
@@ -1165,7 +1238,7 @@
    "ultima": "03/12 07h21",
    "ultima_iso": "2026-12-03T07:21-03:00",
    "pauta_atualizada_em": "2026-12-02T08:48-03:00",
-   "horas_sem_atualizar": 24.6,
+   "horas_sem_atualizar": 24.8,
    "principal": false,
    "manchetes": [
     {
@@ -1186,7 +1259,7 @@
    "ultima": "03/12 05h00",
    "ultima_iso": "2026-12-03T05:00-03:00",
    "pauta_atualizada_em": "2026-12-02T08:48-03:00",
-   "horas_sem_atualizar": 24.6,
+   "horas_sem_atualizar": 24.8,
    "principal": false,
    "manchetes": [
     {
@@ -1207,7 +1280,7 @@
    "ultima": "03/12 05h00",
    "ultima_iso": "2026-12-03T05:00-03:00",
    "pauta_atualizada_em": "2026-12-02T17:50-03:00",
-   "horas_sem_atualizar": 15.5,
+   "horas_sem_atualizar": 15.7,
    "principal": false,
    "manchetes": [
     {
@@ -1228,7 +1301,7 @@
    "ultima": "03/12 08h32",
    "ultima_iso": "2026-12-03T08:32-03:00",
    "pauta_atualizada_em": "2026-12-03T06:52-03:00",
-   "horas_sem_atualizar": 2.5,
+   "horas_sem_atualizar": 2.7,
    "principal": false,
    "manchetes": [
     {
@@ -1249,7 +1322,7 @@
    "ultima": "03/12 08h35",
    "ultima_iso": "2026-12-03T08:35-03:00",
    "pauta_atualizada_em": "2026-12-03T06:52-03:00",
-   "horas_sem_atualizar": 2.5,
+   "horas_sem_atualizar": 2.7,
    "principal": true,
    "manchetes": [
     {
@@ -1270,7 +1343,7 @@
    "ultima": "03/12 09h11",
    "ultima_iso": "2026-12-03T09:11-03:00",
    "pauta_atualizada_em": "2026-12-03T06:52-03:00",
-   "horas_sem_atualizar": 2.5,
+   "horas_sem_atualizar": 2.7,
    "principal": true,
    "manchetes": [
     {
@@ -1631,6 +1704,37 @@
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
+   "assunto": "Senado aprova projeto que proíbe alterações na Bíblia; veja o que será permitido",
+   "secao": "politica",
+   "n_fontes": 4,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Senado aprova projeto que proíbe alterações na Bíblia; veja o que será permitido",
+     "url": "https://www.infomoney.com.br/politica/senado-aprova-projeto-que-proibe-alteracoes-na-biblia-veja-o-que-sera-permitido/",
+     "hora": "03/12 09h28"
+    },
+    {
+     "veiculo": "BBC News Brasil",
+     "titulo": "Quem escreveu a Bíblia? Senado aprova projeto que proíbe alteração do livro sagrado",
+     "url": "https://www.bbc.com/portuguese/articles/cwvg2jm2959mo?at_medium=RSS&at_campaign=rss",
+     "hora": "03/12 08h52"
+    },
+    {
+     "veiculo": "Agência Senado",
+     "titulo": "Áudio: Senado aprova, com alterações, o Estatuto do Aprendiz",
+     "url": "https://www12.senado.leg.br/noticias/audios/2026/12/senado-aprova-com-alteracoes-o-estatuto-do-aprendiz",
+     "hora": "03/12 08h34"
+    },
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Senado aprova Estatuto do Aprendiz com alteração de Tereza Cristina que reduz multas",
+     "url": "https://www.gazetadopovo.com.br/republica/senado-aprova-estatuto-do-aprendiz-com-alteracao-de-tereza-cristina-que-reduz-multas/",
+     "hora": "03/12 08h21"
+    }
+   ]
+  },
+  {
    "assunto": "Ataque russo contra shopping na capital da Ucrânia mata quatro pessoas",
    "secao": "mundo",
    "n_fontes": 3,
@@ -1656,18 +1760,18 @@
    ]
   },
   {
-   "assunto": "Em movimento inédito, Noruega decide não renovar mandato de presidente do comitê do Nobel da Paz",
+   "assunto": "Em decisão inédita, Noruega encerra mandato de presidente do comitê do Nobel da Paz",
    "secao": "mundo",
    "n_fontes": 3,
    "manchetes": [
     {
      "veiculo": "Veja",
-     "titulo": "Em movimento inédito, Noruega decide não renovar mandato de presidente do comitê do Nobel da Paz",
+     "titulo": "Em decisão inédita, Noruega encerra mandato de presidente do comitê do Nobel da Paz",
      "url": "https://veja.abril.com.br/mundo/em-movimento-inedito-noruega-decide-nao-renovar-mandato-de-presidente-do-comite-do-nobel-da-paz/",
      "hora": "03/12 09h06"
     },
     {
-     "veiculo": "g1",
+     "veiculo": "g1 Mundo",
      "titulo": "A surpreendente e polêmica destituição do presidente do comitê que concede o Prêmio Nobel da Paz",
      "url": "https://g1.globo.com/mundo/noticia/2026/12/03/a-surpreendente-e-polemica-destituicao-do-presidente-do-comite-que-concede-o-premio-nobel-da-paz.ghtml",
      "hora": "03/12 07h36"
@@ -1681,27 +1785,52 @@
    ]
   },
   {
-   "assunto": "Quem escreveu a Bíblia? Senado aprova projeto que proíbe alteração do livro sagrado",
-   "secao": "politica",
+   "assunto": "Ministério da Justiça bloqueia 2,7 mil sites e domínios por pirataria digital",
+   "secao": "brasil",
    "n_fontes": 3,
    "manchetes": [
     {
-     "veiculo": "BBC News Brasil",
-     "titulo": "Quem escreveu a Bíblia? Senado aprova projeto que proíbe alteração do livro sagrado",
-     "url": "https://www.bbc.com/portuguese/articles/cwvg2jm2959mo?at_medium=RSS&at_campaign=rss",
-     "hora": "03/12 08h52"
+     "veiculo": "Revista Oeste",
+     "titulo": "Ministério da Justiça bloqueia 2,7 mil sites e domínios por pirataria digital",
+     "url": "https://revistaoeste.com/politica/ministerio-da-justica-bloqueia-27-mil-sites-e-dominios-por-pirataria-digital/",
+     "hora": "03/12 09h32"
     },
     {
-     "veiculo": "Agência Senado",
-     "titulo": "Áudio: Senado aprova, com alterações, o Estatuto do Aprendiz",
-     "url": "https://www12.senado.leg.br/noticias/audios/2026/12/senado-aprova-com-alteracoes-o-estatuto-do-aprendiz",
-     "hora": "03/12 08h34"
+     "veiculo": "Veja",
+     "titulo": "Operação do Ministério da Justiça mira pirataria digital em 11 países e impacta 24 mi usuários",
+     "url": "https://veja.abril.com.br/brasil/operacao-do-ministerio-da-justica-mira-pirataria-digital-em-11-paises-e-impacta-24-mi-usuarios/",
+     "hora": "03/12 08h44"
     },
     {
-     "veiculo": "Gazeta do Povo República",
-     "titulo": "Senado aprova Estatuto do Aprendiz com alteração de Tereza Cristina que reduz multas",
-     "url": "https://www.gazetadopovo.com.br/republica/senado-aprova-estatuto-do-aprendiz-com-alteracao-de-tereza-cristina-que-reduz-multas/",
-     "hora": "03/12 08h21"
+     "veiculo": "g1",
+     "titulo": "Polícia Civil deflagra operação contra pirataria digital, em João Pessoa",
+     "url": "https://g1.globo.com/pb/paraiba/noticia/2026/12/03/policia-civil-deflagra-operacao-contra-pirataria-digital-em-joao-pessoa.ghtml",
+     "hora": "03/12 08h18"
+    },
+    {
+     "veiculo": "g1 Política",
+     "titulo": "Ministério da Justiça faz operação contra pirataria digital em 11 países e bloqueia mais de 2,7 mil sites",
+     "url": "https://g1.globo.com/politica/noticia/2026/12/03/ministerio-da-justica-faz-operacao-contra-pirataria-digital-em-11-paises-e-bloqueia-mais-de-27-mil-sites.ghtml",
+     "hora": "03/12 07h33"
+    }
+   ]
+  },
+  {
+   "assunto": "Ajuste fiscal: nova votação no Congresso vai testar negociações de Lula com Centrão e Frente Ampla",
+   "secao": "politica",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Ajuste fiscal: nova votação no Congresso vai testar negociações de Lula com Centrão e Frente Ampla",
+     "url": "https://g1.globo.com/politica/blog/valdo-cruz/post/2026/12/03/ajuste-fiscal-nova-votacao-no-congresso-vai-testar-negociacoes-de-lula-com-centrao-e-frente-ampla.ghtml",
+     "hora": "03/12 09h21"
+    },
+    {
+     "veiculo": "Veja",
+     "titulo": "Ampla maioria dos eleitores acha necessário e urgente um ajuste fiscal",
+     "url": "https://veja.abril.com.br/coluna/jose-casado/ampla-maioria-dos-eleitores-acha-necessario-e-urgente-um-ajuste-fiscal/",
+     "hora": "03/12 08h00"
     }
    ]
   },
@@ -1744,31 +1873,6 @@
    ]
   },
   {
-   "assunto": "Dólar abre em alta a R$ 5,60 de olho em PEC fiscal e cenário internacional",
-   "secao": "economia",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Dólar abre em alta a R$ 5,60 de olho em PEC fiscal e cenário internacional",
-     "url": "https://www.metropoles.com/brasil/dolar-nesta-quinta-3-12",
-     "hora": "03/12 09h19"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Dólar e juros futuros abrem em alta com atenções voltadas para novo pacote fiscal e dados de atividade",
-     "url": "https://valor.globo.com/financas/ao-vivo/2023/06/16/dolar-avanca-e-ibovespa-recua-em-dia-de-correcao-siga-os-mercados.ghtml",
-     "hora": "03/12 09h11"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Manhã no mercado: Investidores olham dados de atividade e se atentam a novo pacote fiscal",
-     "url": "https://valor.globo.com/financas/noticia/2026/12/03/manha-no-mercado-investidores-olham-dados-de-atividade-e-se-atentam-a-novo-pacote-fiscal.ghtml",
-     "hora": "03/12 08h21"
-    }
-   ]
-  },
-  {
    "assunto": "Governo do Reino Unido nega proteção oficial ao príncipe Harry, diz imprensa britânica",
    "secao": "mundo",
    "n_fontes": 2,
@@ -1784,31 +1888,6 @@
      "titulo": "Harry e Meghan têm pedido por mais proteção policial negado no Reino Unido",
      "url": "https://www.cnnbrasil.com.br/internacional/harry-e-meghan-tem-pedido-por-mais-protecao-policial-negado-no-reino-unido/",
      "hora": "03/12 07h07"
-    }
-   ]
-  },
-  {
-   "assunto": "Operação do Ministério da Justiça mira pirataria digital em 11 países e impacta 24 mi usuários",
-   "secao": "brasil",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "Veja",
-     "titulo": "Operação do Ministério da Justiça mira pirataria digital em 11 países e impacta 24 mi usuários",
-     "url": "https://veja.abril.com.br/brasil/operacao-do-ministerio-da-justica-mira-pirataria-digital-em-11-paises-e-impacta-24-mi-usuarios/",
-     "hora": "03/12 08h44"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Polícia Civil deflagra operação contra pirataria digital, em João Pessoa",
-     "url": "https://g1.globo.com/pb/paraiba/noticia/2026/12/03/policia-civil-deflagra-operacao-contra-pirataria-digital-em-joao-pessoa.ghtml",
-     "hora": "03/12 08h18"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Ministério da Justiça faz operação contra pirataria digital em 11 países e bloqueia mais de 2,7 mil sites",
-     "url": "https://g1.globo.com/politica/noticia/2026/12/03/ministerio-da-justica-faz-operacao-contra-pirataria-digital-em-11-paises-e-bloqueia-mais-de-27-mil-sites.ghtml",
-     "hora": "03/12 07h33"
     }
    ]
   },
@@ -1892,31 +1971,31 @@
  "ultima_rodada": "2026-12-03T08:49-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 6 h",
-  "CNN Brasil": "ok: 60 itens, 49 nas últimas 6 h",
+  "CNN Brasil": "ok: 60 itens, 56 nas últimas 6 h",
   "Agência Brasil": "ok: 10 itens, 8 nas últimas 6 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 6 h",
   "g1": "ok: 100 itens, 100 nas últimas 6 h",
-  "g1 Política": "ok: 100 itens, 7 nas últimas 6 h",
+  "g1 Política": "ok: 100 itens, 8 nas últimas 6 h",
   "g1 Economia": "ok: 100 itens, 11 nas últimas 6 h",
   "g1 Mundo": "ok: 100 itens, 10 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 6 h",
-  "ge": "ok: 100 itens, 54 nas últimas 6 h",
+  "ge": "ok: 100 itens, 55 nas últimas 6 h",
   "Folha Poder": "ok: 100 itens, 2 nas últimas 6 h",
-  "Folha Mercado": "ok: 100 itens, 14 nas últimas 6 h",
+  "Folha Mercado": "ok: 100 itens, 16 nas últimas 6 h",
   "Folha Cotidiano": "ok: 100 itens, 12 nas últimas 6 h",
   "Folha Mundo": "ok: 100 itens, 3 nas últimas 6 h",
   "Folha Educação": "ok: 100 itens, 2 nas últimas 6 h",
   "Folha Esporte": "ok: 100 itens, 0 nas últimas 6 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 6 h",
   "BBC News Brasil": "ok: 31 itens, 7 nas últimas 6 h",
-  "Agência Senado": "ok: 15 itens, 3 nas últimas 6 h",
+  "Agência Senado": "ok: 15 itens, 6 nas últimas 6 h",
   "Agência Câmara": "ok: 20 itens, 5 nas últimas 6 h",
-  "Estadão Política": "ok: 20 itens, 3 nas últimas 6 h",
+  "Estadão Política": "ok: 20 itens, 5 nas últimas 6 h",
   "Estadão Economia": "ok: 20 itens, 2 nas últimas 6 h",
   "Estadão Brasil": "ok: 20 itens, 2 nas últimas 6 h",
   "Estadão Internacional": "ok: 20 itens, 3 nas últimas 6 h",
   "O Globo": "ok: 100 itens, 100 nas últimas 6 h",
-  "Valor Econômico": "ok: 100 itens, 87 nas últimas 6 h",
+  "Valor Econômico": "ok: 100 itens, 94 nas últimas 6 h",
   "Exame": "ok: 25 itens, 25 nas últimas 6 h",
   "Veja": "ok: 20 itens, 20 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 0 nas últimas 6 h",
@@ -1927,7 +2006,7 @@
   "Jovem Pan": "ok: 10 itens, 9 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
   "CartaCapital": "ok: 20 itens, 12 nas últimas 6 h",
-  "Brasil de Fato": "ok: 99 itens, 1 nas últimas 6 h",
+  "Brasil de Fato": "ok: 99 itens, 2 nas últimas 6 h",
   "ICL Notícias": "ok: 10 itens, 10 nas últimas 6 h"
  }
 }
