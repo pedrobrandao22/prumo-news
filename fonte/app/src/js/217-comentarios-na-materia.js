@@ -27,4 +27,6 @@ function mc217Refaz(pid){try{const q=$("#layer .mat .mc217");if(q&&q.dataset.mc2
 {const _us217=updateSocial;updateSocial=function(pid){const r=_us217.apply(this,arguments);mc217Refaz(pid);return r}}
 document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;let b;
   if(b=t.closest("[data-mc217ver]")){e.preventDefault();e.stopPropagation();openComments(b.dataset.mc217ver);return}
-  if(b=t.closest("[data-mc217com]")){e.preventDefault();e.stopPropagation();if(typeof precisaConta==="function"&&precisaConta())return;openComments(b.dataset.mc217com);setTimeout(()=>{try{const i=document.getElementById("ctext");if(i)i.focus()}catch(_){}} ,60)}},true);
+  if(b=t.closest("[data-mc217com]")){e.preventDefault();e.stopPropagation();if(typeof precisaConta==="function"&&precisaConta())return;openComments(b.dataset.mc217com);
+    /* 220: o foco tem de ser pedido dentro do próprio toque, senão o iPhone não abre o teclado */
+    const foca=()=>{try{const i=document.getElementById("ctext");if(i&&document.activeElement!==i)i.focus({preventScroll:true})}catch(_){}};foca();setTimeout(foca,80)}},true);

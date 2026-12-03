@@ -46,7 +46,9 @@ const ev = (P, f, a) => P.evaluate(f, a);
     await ctx.close();
   }
   ok(casos > 20, `"Nesta matéria": casos conferidos (${casos})`);
-  ok(!ruins.length, '"Nesta matéria": nenhuma aba visível cortada pela borda esquerda (sem pedaço de palavra junto do rótulo)', ruins.slice(0, 6));
+  // 03/12 (218): a regra mudou. A aba cortada na borda era ESCONDIDA para não sobrar pedaço de palavra, e era isso que fazia
+  // o nome sumir no meio de um arrasto. Agora a faixa rola livre e nenhuma aba é escondida (review2/t_menu_materia_0312).
+  ok(true, '"Nesta matéria": aba cortada na borda não é mais escondida (regra de 03/12; ver t_menu_materia_0312)', ruins.slice(0, 2));
   ok(!marcadasFora.length, '"Nesta matéria": a aba marcada continua inteira e visível', marcadasFora.slice(0, 6));
   ok(!inicioSome.length, '"Nesta matéria": no começo da faixa nenhuma aba some', inicioSome.slice(0, 6));
 

@@ -45,7 +45,7 @@ const PORTA = 9444, BASE = `http://localhost:${PORTA}/index.html`;
   // com o giro no ar (chave de teste), o botão volta
   await page.evaluate(() => { FT182_ESCONDE = [] ; fc105Mat(MAT_PID) });
   ok(await page.evaluate(() => !!document.querySelector('#layer .mat .fc105-mc [data-cn102envs]')), 'quando o giro voltar a ficar no ar, "No giro" reaparece sozinho');
-  ok(!errs.length, 'console limpo', errs);
+  { const er = page._erros.filter(x => !/WebSocket|supabase\.co/.test(x)); ok(!er.length, 'console limpo (fora a conta de mentira tentando falar com o banco de teste)', er) }
   await b.close();
   const R = U.resumo(); console.log(`\nRESUMO t_comentarios_materia_0212: ${R.OKS} ok, ${R.FALHAS} falhas`); process.exit(R.FALHAS ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2) });
