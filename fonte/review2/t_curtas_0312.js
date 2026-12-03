@@ -26,6 +26,7 @@ const PORTA = 9452, BASE = `http://localhost:${PORTA}/index.html`;
   ok(/Primeira frase/.test(f.tx) && /Ler em g1/.test(f.a || '') && /teste-politica/.test(f.href || ''), `folha da curta: texto inteiro e o link do veículo (${f.a})`);
   ok(!f.nota && /3 veículos/.test(f.meta), 'folha da curta: sem o aviso antigo de "só título e link"; diz quantos veículos noticiaram');
   await page.evaluate(() => closeLayer()); await sleep(300);
+  ok(await page.evaluate(() => ct223Comeco('Incêndio atinge supermercado em Belo Horizonte e esvazia hospital') === 'Incêndio atinge supermercado em Belo' && ct223Comeco('Título curto') === 'Título curto'), 'foto da curta: procura só no começo do título (o assunto do fim não puxa foto)');
   // seção oculta pelo leitor não aparece
   await page.evaluate(() => { PREF.ocultas = ['politica']; renderCapa() }); await sleep(300);
   ok(await page.evaluate(() => ![...document.querySelectorAll('#v-capa .ct222-s h4')].some(h => h.textContent === 'Política')), 'Capa: seção que o leitor escondeu não traz curtas');
