@@ -15,8 +15,10 @@ const PORTA = 9452, BASE = `http://localhost:${PORTA}/index.html`;
       txt: !!s[0].querySelector('li .ct222-x'), semTxt: s.find(x => /Mundo/.test(x.querySelector('h4').textContent)) ? !s.find(x => /Mundo/.test(x.querySelector('h4').textContent)).querySelector('.ct222-x') : null, img: document.querySelectorAll('#v-capa .ct222 img').length } });
   ok(cp.h === 'Mais notícias', `Capa: bloco "Mais notícias" (${cp.h})`);
   ok(cp.secs[0] === 'Política' && cp.secs[cp.secs.length - 1] === 'Demais notícias', `Capa: curtas por seção, "Demais notícias" por último (${cp.secs.join(', ')})`);
+  const ord = await page.evaluate(() => [...document.querySelectorAll('#v-capa .cp-h h3')].map(h => h.textContent.trim()));
+  ok(ord.indexOf('Mais notícias') >= 0 && (ord.indexOf('Para acompanhar') < 0 || ord.indexOf('Mais notícias') < ord.indexOf('Para acompanhar')) && (ord.indexOf('Últimas') < 0 || ord.indexOf('Mais notícias') < ord.indexOf('Últimas')), `Capa: "Mais notícias" vem antes de "Para acompanhar" e de "Últimas" (${ord.slice(-5).join(' | ')})`);
   ok(cp.polVis === 4 && /mais 2 de Política/.test(cp.mais || ''), `Capa: 4 por seção e "mais N" para o resto (${cp.polVis}, ${cp.mais})`);
-  ok(cp.txt && cp.semTxt === true && cp.img === 0, 'Capa: a curta mostra o texto; a breve antiga só o título; sem imagem');
+  ok(cp.txt && cp.semTxt === true, 'Capa: a curta mostra o texto; a breve antiga só o título');
   await page.evaluate(() => document.querySelector('#v-capa .ct222-mais button').click()); await sleep(200);
   ok(await page.evaluate(() => [...document.querySelectorAll('#v-capa .ct222-s')[0].querySelectorAll('li')].filter(e => getComputedStyle(e).display !== 'none').length) === 6, 'Capa: "mais N" abre as outras da seção e some');
   await page.evaluate(() => document.querySelector('#v-capa .ct222-s li button[data-ct222]').click()); await esperar(page, () => !!document.querySelector('.sheet .ct222-tx'), null, 4000); await sleep(300);
@@ -31,9 +33,33 @@ const PORTA = 9452, BASE = `http://localhost:${PORTA}/index.html`;
   // Feed: lista do fim com o texto
   await page.evaluate(() => { go('feed'); try { renderPosts() } catch (e) { } }); await esperar(page, () => !!document.querySelector('#posts .post'), null, 8000); await sleep(700);
   const fd = await page.evaluate(() => { const x = document.getElementById('extra'); return { h: [...x.querySelectorAll('h4')].map(e => e.textContent), n: x.querySelectorAll('.brv li').length, tx: x.querySelectorAll('.brv .ct222-x').length } });
-  ok(fd.h.includes('Mais notícias') && fd.n === 8 && fd.tx === 7, `Feed: "Mais notícias" no fim, com o texto das curtas (${JSON.stringify(fd)})`);
-  await page.evaluate(() => document.querySelector('#extra .brv-b').click()); await sleep(500);
-  ok(await page.evaluate(() => !!document.querySelector('.sheet .ct222-tx')), 'Feed: tocar na curta abre a mesma folha com o texto');
+  fd.vis = await page.evaluate(() => [...document.querySelectorAll('#extra .brv li')].filter(li => !li.hidden).length);
+  ok(fd.h.includes('Mais notícias') && fd.n === 8 && fd.vis === 1, `Feed: a lista do fim fica só com a breve antiga (as curtas estão nos carrosséis) (${JSON.stringify(fd)})`);
+  // 223: carrosséis no Feed
+  for (let k = 0; k < 10; k++) { await page.evaluate(() => { window.scrollTo(0, document.body.scrollHeight); try { carregarMais(true) } catch (e) { } }); await sleep(250) }
+  const cr = await page.evaluate(() => { const c = [...document.querySelectorAll('#posts .ct223-p')]; const pol = c.find(x => x.dataset.ct223sec === 'politica');
+    return { secs: c.map(x => x.dataset.ct223sec), h: c.map(x => x.querySelector('h3').textContent), nPol: pol ? pol.querySelectorAll('.ct223-sl').length : 0, pag: pol ? pol.querySelector('.ct223-sl i em').textContent : '', dup: c.length !== new Set(c.map(x => x.dataset.ct223sec)).size,
+      antes: pol ? [...document.querySelectorAll('#posts > *')].filter(e => e.matches('.post')).findIndex(e => !!(pol.compareDocumentPosition(e) & 4)) : -9, larg: pol ? Math.round(pol.querySelector('.ct223-sl').getBoundingClientRect().width / innerWidth * 100) : 0 } });
+  ok(cr.secs.join() === 'politica,demais' && cr.h[0] === 'Outras notícias de Política' && cr.h[1] === 'Demais notícias' && !cr.dup, `Feed: um carrossel de curtas por seção (${cr.h.join(' | ')})`);
+  ok(cr.nPol === 6 && cr.pag === '1 de 6' && cr.larg > 70 && cr.larg < 95, `Feed: 1 curta por página, com a próxima aparecendo na beirada (${cr.nPol}, ${cr.pag}, ${cr.larg}%)`);
+  ok(cr.antes === 3 || cr.antes === -1, `Feed: o 1º carrossel vem depois da 3ª notícia (ou no fim, se houver menos) (${cr.antes})`);
+  await page.evaluate(() => document.querySelector('#posts .ct223-sl').click()); await sleep(500);
+  ok(await page.evaluate(() => !!document.querySelector('.sheet .ct222-tx')), 'Feed: tocar na curta do carrossel abre a folha com o texto');
+  await page.evaluate(() => closeLayer()); await sleep(300);
+  await page.evaluate(() => { FILTRO = 'politica'; renderPosts() }); await sleep(500);
+  ok(await page.evaluate(() => [...document.querySelectorAll('#posts .ct223-p')].map(x => x.dataset.ct223sec).join()) === 'politica', 'Feed filtrado por seção: só o carrossel daquela seção');
+  await page.evaluate(() => { FILTRO = 'tudo'; renderPosts(); window.scrollTo(0, 0) }); await sleep(500);
+  // 223: giro "Mais notícias"
+  const q = await page.evaluate(() => { renderSecs(); const b = document.querySelector('#secs [data-ct223giro]'); return b ? { a: b.getAttribute('aria-label'), n: document.querySelectorAll('#secs [data-ct223giro]').length, ordem: storyOrdem().slice(-1)[0] } : null });
+  ok(q && /7 curtas/.test(q.a) && q.n === 1 && q.ordem === '_mais', `giro: quadro "Mais notícias" no topo do Feed, no fim da fila (${JSON.stringify(q)})`);
+  await page.evaluate(() => document.querySelector('#secs [data-ct223giro]').click()); await esperar(page, () => !!document.querySelector('#layer .ct223-st'), null, 5000); await sleep(600);
+  const g1 = await page.evaluate(() => ({ h: document.querySelector('#layer .ct223-st h2').textContent, tx: document.querySelector('#layer .ct223-sx').textContent, bars: document.querySelectorAll('#layer .ct223-st .bars i').length, ler: (document.querySelector('#layer .ct223-ler') || {}).href || '', i: ST.i }));
+  ok(/^Curta \d de/.test(g1.h) && /Primeira frase/.test(g1.tx) && g1.bars === 7 && /teste-/.test(g1.ler), `giro: 1 curta por quadro, com título, texto e link do veículo (${g1.h}, ${g1.bars} quadros)`);
+  await page.evaluate(() => storyGo(1)); await sleep(700);
+  ok(await page.evaluate(() => ST.sec === '_mais' && ST.i === 1 && !!document.querySelector('#layer .ct223-st')), 'giro: toque à direita passa para a próxima curta');
+  await page.evaluate(() => { ST.i = ST.itens.length - 1; drawStory(); }); await sleep(300); await page.evaluate(() => storyGo(1)); await sleep(900);
+  ok(await page.evaluate(() => !document.querySelector('#layer .story')), 'giro: depois da última curta, o giro fecha');
+  ok(await page.evaluate(() => { renderSecs(); const r = document.querySelector('#secs [data-ct223giro] .ig-r'); return !!r && document.querySelectorAll('#secs [data-ct223giro]').length === 1 }), 'giro: o quadro continua um só depois de redesenhar');
   ok(!(page._erros || []).length, `sem erro de página (${(page._erros || []).slice(0, 2).join(' | ')})`);
   await b.close();
   const R = U.resumo(); console.log(`\nRESUMO t_curtas_0312: ${R.OKS} ok, ${R.FALHAS} falhas`); process.exit(R.FALHAS ? 1 : 0);
