@@ -1,22 +1,81 @@
 {
- "gerado": "2026-12-03T11:18-03:00",
+ "gerado": "2026-12-03T11:28-03:00",
  "desde": "2026-12-03T11:03-03:00",
  "feed_atualizado_em": "2026-12-03T11:13:00-03:00",
  "resumo": {
-  "manchetes": 41,
+  "manchetes": 82,
   "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 38,
-  "pautas_com_novidade": 2,
-  "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 10,
-  "acionar_itens": 0,
-  "ja_avaliados": 3
+  "assuntos_novos": 71,
+  "pautas_com_novidade": 4,
+  "pautas_com_novidade_3_fontes": 1,
+  "pautas_com_relatos": 11,
+  "acionar_itens": 1,
+  "ja_avaliados": 4
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (38 assuntos fora do feed, 10 pautas com relatos, 3 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "pauta fachin-arquiva-inquerito-bolsonaro-vacina-aids: 3 veículos em 90 min depois da última atualização",
+ "acionar_itens": [
+  {
+   "tipo": "pauta",
+   "pid": "fachin-arquiva-inquerito-bolsonaro-vacina-aids",
+   "titulo": "Fachin arquiva inquérito contra Bolsonaro por fala durante a pandemia",
+   "n_fontes": 3,
+   "motivo": "pauta fachin-arquiva-inquerito-bolsonaro-vacina-aids: 3 veículos em 90 min depois da última atualização",
+   "acao": "atualiza: fachin-arquiva-inquerito-bolsonaro-vacina-aids",
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Fachin arquiva inquérito contra Bolsonaro por fala durante a pandemia",
+     "url": "https://revistaoeste.com/politica/fachin-arquiva-inquerito-contra-bolsonaro-por-fala-durante-a-pandemia/",
+     "hora": "03/12 11h23",
+     "lide": "Presidente do STF seguiu parecer da PGR, para quem faltam provas suficientes contra o ex-presidente ou o tenente-coronel Mauro Cid"
+    },
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Fachin arquiva inquérito contra Bolsonaro por declarações durante a pandemia",
+     "url": "https://www.gazetadopovo.com.br/republica/fachin-arquiva-inquerito-bolsonaro-declaracoes-pandemia/",
+     "hora": "03/12 11h20",
+     "lide": "Ministro acolheu pedido da PGR por falta de provas suficientes de crime em falas do ex-presidente sobre vacinas e uso de máscaras. Leia na Gazeta do Povo."
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Fachin arquiva inquérito sobre fala de Bolsonaro que ligou vacina da Covid à Aids",
+     "url": "https://www.infomoney.com.br/brasil/fachin-arquiva-inquerito-sobre-fala-de-bolsonaro-que-ligou-vacina-da-covid-a-aids/",
+     "hora": "03/12 10h56",
+     "lide": "A decisão atendeu a um pedido da Procuradoria-Geral da República (PGR), que não encontrou indícios suficientes de crime"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
+  {
+   "assunto": "Governo articula com Motta, mas Alcolumbre resiste à MP das bets",
+   "secao": "politica",
+   "n_fontes": 2,
+   "fontes": [
+    "met",
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Governo articula com Motta, mas Alcolumbre resiste à MP das bets",
+     "url": "https://www.poder360.com.br/poder-congresso/governo-articula-com-motta-mas-alcolumbre-resiste-a-mp-das-bets/",
+     "hora": "03/12 11h20"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Governo procura Motta para instalar MP do fim das bets na próxima semana",
+     "url": "https://www.metropoles.com/brasil/governo-procura-motta-para-instalar-mp-do-fim-das-bets-na-proxima-semana",
+     "hora": "03/12 11h12"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-03T11:20-03:00"
+  },
   {
    "assunto": "A cirurgia que não parece cirurgia ganha espaço no Vale do São Francisco",
    "secao": null,
@@ -36,6 +95,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-03T11:08-03:00"
+  },
+  {
+   "assunto": "Amigo se emociona e lembra infância ao lado de Palhinha em MG: “Ele dormia com a bola”",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Amigo se emociona e lembra infância ao lado de Palhinha em MG: “Ele dormia com a bola”",
+     "url": "https://ge.globo.com/mg/zona-da-mata-centro-oeste/futebol/noticia/2026/12/03/amigo-se-emociona-e-lembra-infancia-ao-lado-de-palhinha-em-mg-ele-dormia-com-a-bola.ghtml",
+     "hora": "03/12 11h24"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-03T11:24-03:00"
   },
   {
    "assunto": "Amora Mautner destaca elenco de ‘Quem Ama Cuida’ no prêmio Cariocas do Ano",
@@ -58,6 +137,27 @@
    "ultima_iso": "2026-12-03T11:12-03:00"
   },
   {
+   "assunto": "Assista aos telejornais da TV Liberal",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Assista aos telejornais da TV Liberal",
+     "url": "https://g1.globo.com/pa/para/ao-vivo/assista-aos-telejornais-da-tv-liberal.ghtml",
+     "hora": "03/12 11h23"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-03T11:23-03:00",
+   "lixo": true
+  },
+  {
    "assunto": "Ataque perto de embaixada em Kiev acirra atrito entre Berlim e Moscou",
    "secao": "mundo",
    "n_fontes": 1,
@@ -76,6 +176,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-03T11:05-03:00"
+  },
+  {
+   "assunto": "Ataque russo atinge shopping em Kiev e mata 4 pessoas; VÍDEO",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1 Mundo",
+     "titulo": "Ataque russo atinge shopping em Kiev e mata 4 pessoas; VÍDEO",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/03/ataque-russo-a-shopping-em-kiev-mata-4-pessoas-video.ghtml",
+     "hora": "03/12 11h24"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-03T11:24-03:00"
   },
   {
    "assunto": "Bradesco e Volpe apostam na tokenização com investimento na AmFi",
@@ -111,11 +231,71 @@
      "veiculo": "ge",
      "titulo": "Brasil x Marrocos - Mundial Sub-17 2026 - Ao vivo - globoesporte.com",
      "url": "https://ge.globo.com/pr/futebol/jogo/03-12-2026/brasil-marrocos-mundial-sub-17.ghtml",
-     "hora": "03/12 11h15"
+     "hora": "03/12 11h22"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T11:15-03:00"
+   "ultima_iso": "2026-12-03T11:22-03:00"
+  },
+  {
+   "assunto": "Campanha 'MS pela vida' arrecada alimentos, colchões e produtos de limpeza para famílias atingidas pelas chuvas em MS",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Campanha 'MS pela vida' arrecada alimentos, colchões e produtos de limpeza para famílias atingidas pelas chuvas em MS",
+     "url": "https://g1.globo.com/ms/mato-grosso-do-sul/noticia/2026/12/03/campanha-ms-pela-vida-arrecada-alimentos-colchoes-e-produtos-de-limpeza-para-familias-atingidas-pelas-chuvas-em-ms.ghtml",
+     "hora": "03/12 11h14"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-03T11:14-03:00"
+  },
+  {
+   "assunto": "Cinepark aproxima Cresol Excelência dos moradores de Lages",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Cinepark aproxima Cresol Excelência dos moradores de Lages",
+     "url": "https://g1.globo.com/sc/santa-catarina/especial-publicitario/cresol/noticia/2026/12/03/cinepark-aproxima-cresol-excelencia-dos-moradores-de-lages.ghtml",
+     "hora": "03/12 11h22"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-03T11:22-03:00"
+  },
+  {
+   "assunto": "Consumo de salgadinhos na adolescência é associado a maior risco de inflamação no intestino",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "veja"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Consumo de salgadinhos na adolescência é associado a maior risco de inflamação no intestino",
+     "url": "https://veja.abril.com.br/saude/consumo-de-salgadinhos-na-adolescencia-e-associado-a-maior-risco-de-inflamacao-no-intestino/",
+     "hora": "03/12 11h21"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-03T11:21-03:00"
   },
   {
    "assunto": "Criança de 11 anos leva coice de cavalo em Brejo da Madre de Deus e é socorrida para hospital; VÍDEO",
@@ -204,6 +384,73 @@
    "ultima_iso": "2026-12-03T11:03-03:00"
   },
   {
+   "assunto": "Doca e mais 7 integrantes do CV são indiciados por morte de PMs no RJ",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Doca e mais 7 integrantes do CV são indiciados por morte de PMs no RJ",
+     "url": "https://www.metropoles.com/colunas/mirelle-pinheiro/doca-e-mais-7-integrantes-do-cv-sao-indiciados-por-morte-de-pms-no-rj",
+     "hora": "03/12 11h16"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-03T11:16-03:00"
+  },
+  {
+   "assunto": "Dólar hoje avança acima de R$ 5,60 com exterior e transição na Fazenda no radar",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "im"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Dólar hoje avança acima de R$ 5,60 com exterior e transição na Fazenda no radar",
+     "url": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-03122026/",
+     "hora": "03/12 11h28"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-03T11:28-03:00"
+  },
+  {
+   "assunto": "EPTV 1 Piracicaba ao vivo",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "EPTV 1 Piracicaba ao vivo",
+     "url": "https://g1.globo.com/sp/piracicaba-regiao/ao-vivo/eptv-1-piracicaba-ao-vivo.ghtml",
+     "hora": "03/12 11h22"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "EPTV 1 Campinas ao vivo",
+     "url": "https://g1.globo.com/sp/campinas-regiao/ao-vivo/veja-o-eptv-1-ao-vivo.ghtml",
+     "hora": "03/12 11h21"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-03T11:22-03:00",
+   "lixo": true
+  },
+  {
    "assunto": "EUA alertam para urgência de reforço em criptografia devido a riscos gerados por IA",
    "secao": "mundo",
    "n_fontes": 1,
@@ -224,6 +471,66 @@
    "ultima_iso": "2026-12-03T11:04-03:00"
   },
   {
+   "assunto": "Eisenkot retoma impulso para formar governo em Israel após racha entre aliados",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Eisenkot retoma impulso para formar governo em Israel após racha entre aliados",
+     "url": "https://valor.globo.com/mundo/noticia/2026/12/03/eisenkot-retoma-impulso-para-formar-governo-em-israel-aps-racha-entre-aliados.ghtml",
+     "hora": "03/12 11h19"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-03T11:19-03:00"
+  },
+  {
+   "assunto": "Embraer entregou 19 aeronaves em novembro, segundo relatório do Citi",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "im"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Embraer entregou 19 aeronaves em novembro, segundo relatório do Citi",
+     "url": "https://www.infomoney.com.br/mercados/embraer-entregou-19-aeronaves-em-novembro-segundo-relatorio-do-citi/",
+     "hora": "03/12 11h25"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-03T11:25-03:00"
+  },
+  {
+   "assunto": "Equipe joseense conquista medalha de bronze no Brasileiro de Voleibol Sentado Masculino",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Equipe joseense conquista medalha de bronze no Brasileiro de Voleibol Sentado Masculino",
+     "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/noticia/2026/12/03/equipe-joseense-conquista-medalha-de-bronze-no-brasileiro-de-voleibol-sentado-masculino.ghtml",
+     "hora": "03/12 11h24"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-03T11:24-03:00"
+  },
+  {
    "assunto": "Estrangeiros retiram mais de R$ 708 milhões na B3 em 1º de dezembro",
    "secao": null,
    "n_fontes": 1,
@@ -242,6 +549,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-03T11:08-03:00"
+  },
+  {
+   "assunto": "Ex-PM é preso após matar irmã a facadas em briga sobre posição de armário",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Ex-PM é preso após matar irmã a facadas em briga sobre posição de armário",
+     "url": "https://www.metropoles.com/sao-paulo/ex-pm-e-preso-apos-matar-irma-a-facadas-em-briga-sobre-posicao-de-armario",
+     "hora": "03/12 11h16"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-03T11:16-03:00"
   },
   {
    "assunto": "Ficou Tite...",
@@ -284,26 +611,6 @@
    "ultima_iso": "2026-12-03T11:09-03:00"
   },
   {
-   "assunto": "Governo procura Motta para instalar MP do fim das bets na próxima semana",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Governo procura Motta para instalar MP do fim das bets na próxima semana",
-     "url": "https://www.metropoles.com/brasil/governo-procura-motta-para-instalar-mp-do-fim-das-bets-na-proxima-semana",
-     "hora": "03/12 11h12"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T11:12-03:00"
-  },
-  {
    "assunto": "Guarda municipal de 60 anos é preso por importunação sexual contra estudantes de 10 a 12 anos em Porto Alegre",
    "secao": null,
    "n_fontes": 1,
@@ -344,287 +651,57 @@
    "ultima_iso": "2026-12-03T11:13-03:00"
   },
   {
-   "assunto": "Imprensa internacional detona \"jogo de compadres\" entre Grêmio x Mirassol",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Imprensa internacional detona \"jogo de compadres\" entre Grêmio x Mirassol",
-     "url": "https://www.metropoles.com/esportes/imprensa-internacional-detona-jogo-de-compadres-entre-gremio-x-mirassol",
-     "hora": "03/12 11h03"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T11:03-03:00"
-  },
-  {
-   "assunto": "Justiça dá vitória ao GPA em disputa com o Grupo Casino",
+   "assunto": "INSS reduz em 80% queixas por demora após pico em fevereiro; veja principais reclamações",
    "secao": "economia",
    "n_fontes": 1,
    "fontes": [
-    "im"
+    "icl"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "InfoMoney",
-     "titulo": "Justiça dá vitória ao GPA em disputa com o Grupo Casino",
-     "url": "https://www.infomoney.com.br/mercados/justica-da-vitoria-ao-gpa-em-disputa-com-o-grupo-casino/",
-     "hora": "03/12 11h17"
+     "veiculo": "ICL Notícias",
+     "titulo": "INSS reduz em 80% queixas por demora após pico em fevereiro; veja principais reclamações",
+     "url": "https://iclnoticias.com.br/economia/inss-reduz-em-80-queixas-por-demora/",
+     "hora": "03/12 11h23"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T11:17-03:00"
-  },
-  {
-   "assunto": "Lei amplia acesso a adicional de fronteira, mas veta reajuste e outras mudanças",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "agsenado"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Agência Senado",
-     "titulo": "Lei amplia acesso a adicional de fronteira, mas veta reajuste e outras mudanças",
-     "url": "https://www12.senado.leg.br/noticias/materias/2026/12/03/lei-amplia-acesso-a-adicional-de-fronteira-mas-veta-reajuste-e-outras-mudancas",
-     "hora": "03/12 11h06"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T11:06-03:00"
-  },
-  {
-   "assunto": "Liev Tolstói, escritor e pensador russo: “Todas as famílias felizes se parecem; cada família infeliz é infeliz à sua maneira”, a frase sobre conflitos dentro de casa",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Liev Tolstói, escritor e pensador russo: “Todas as famílias felizes se parecem; cada família infeliz é infeliz à sua maneira”, a frase sobre conflitos dentro de casa",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/liev-tolstoi-escritor-e-pensador-russo-todas-as-familias-felizes-se-parecem-cada-familia-infeliz-e-infeliz-a-sua-maneira-a-frase-sobre-conflitos-dentro-de-casa/",
-     "hora": "03/12 11h13"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T11:13-03:00"
-  },
-  {
-   "assunto": "MDB no Senado fecha apoio à volta de Renan Filho ao Ministério dos Transportes",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "MDB no Senado fecha apoio à volta de Renan Filho ao Ministério dos Transportes",
-     "url": "https://oantagonista.com.br/brasil/mdb-no-senado-fecha-apoio-a-volta-de-renan-filho-ao-ministerio-dos-transportes/",
-     "hora": "03/12 11h16"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T11:16-03:00"
-  },
-  {
-   "assunto": "Mastercard lança solução que permite receber pagamentos pelo app do banco",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Mastercard lança solução que permite receber pagamentos pelo app do banco",
-     "url": "https://valor.globo.com/financas/noticia/2026/12/03/mastercard-lana-soluo-que-permite-receber-pagamentos-pelo-app-do-banco.ghtml",
-     "hora": "03/12 11h06"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T11:06-03:00"
-  },
-  {
-   "assunto": "Motorista pega o celular no sinal vermelho achando que carro parado não conta, mas câmeras já flagram a infração e a lei trata o caso como dirigir usando o aparelho",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Motorista pega o celular no sinal vermelho achando que carro parado não conta, mas câmeras já flagram a infração e a lei trata o caso como dirigir usando o aparelho",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/motorista-pega-o-celular-no-sinal-vermelho-achando-que-carro-parado-nao-conta-mas-cameras-ja-flagram-a-infracao-e-a-lei-trata-o-caso-como-dirigir-usando-o-aparelho/",
-     "hora": "03/12 11h03"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T11:03-03:00"
-  },
-  {
-   "assunto": "Mulher de Alex Telles desabafa após rebaixamento do Botafogo: 'Responsabilidade de muita gente'",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Mulher de Alex Telles desabafa após rebaixamento do Botafogo: 'Responsabilidade de muita gente'",
-     "url": "https://oglobo.globo.com/esportes/noticia/2026/12/03/mulher-de-alex-telles-desabafa-apos-rebaixamento-do-botafogo-responsabilidade-de-muita-gente.ghtml",
-     "hora": "03/12 11h09"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T11:09-03:00"
-  },
-  {
-   "assunto": "PF investiga venda de diplomas após falsa enfermeira ser flagrada em UTI",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "PF investiga venda de diplomas após falsa enfermeira ser flagrada em UTI",
-     "url": "https://www.metropoles.com/colunas/mirelle-pinheiro/pf-investiga-venda-de-diplomas-apos-falsa-enfermeira-ser-flagrada-em-uti",
-     "hora": "03/12 11h15"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T11:15-03:00"
-  },
-  {
-   "assunto": "Polícia estoura desmanche de carros roubados e prende nove em Caxias",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Polícia estoura desmanche de carros roubados e prende nove em Caxias",
-     "url": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/03/policia-estoura-desmanche-de-carros-roubados-em-caxias.ghtml",
-     "hora": "03/12 11h03"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T11:03-03:00"
-  },
-  {
-   "assunto": "Renato Gaúcho lamenta queda do Internacional: \"Estão sofrendo demais\"",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Renato Gaúcho lamenta queda do Internacional: \"Estão sofrendo demais\"",
-     "url": "https://www.metropoles.com/esportes/renato-gaucho-lamenta-queda-do-internacional-estao-sofrendo-demais",
-     "hora": "03/12 11h04"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T11:04-03:00"
-  },
-  {
-   "assunto": "S&P 500 pode subir quase 18% até o fim de 2027, projeta XP",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "veja"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Veja",
-     "titulo": "S&P 500 pode subir quase 18% até o fim de 2027, projeta XP",
-     "url": "https://veja.abril.com.br/coluna/macro-intelligence/sp-500-pode-subir-quase-18-ate-o-fim-de-2027-projeta-xp/",
-     "hora": "03/12 11h09"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T11:09-03:00"
-  },
-  {
-   "assunto": "Senado aprova Estatuto do Aprendiz, que estabelece regras para contratos e cotas de jovens nas empresas",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Senado aprova Estatuto do Aprendiz, que estabelece regras para contratos e cotas de jovens nas empresas",
-     "url": "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/03/estatudo-aprendiz-senado.ghtml",
-     "hora": "03/12 11h04"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T11:04-03:00"
-  },
-  {
-   "assunto": "Senado vota nesta 5º projeto que facilita indicações políticas e flexibiliza nepotismo em agências",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "ex"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "Senado vota nesta 5º projeto que facilita indicações políticas e flexibiliza nepotismo em agências",
-     "url": "https://exame.com/brasil/senado-vota-nesta-5o-projeto-que-facilita-indicacoes-politicas-e-flexibiliza-nepotismo-em-agencias/",
-     "hora": "03/12 11h08"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-03T11:08-03:00"
+   "ultima_iso": "2026-12-03T11:23-03:00"
   }
  ],
  "em_pautas": {
+  "pec-seguranca-promulgacao": {
+   "secao": "politica",
+   "n_fontes": 4,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Com Lula e Alckmin, Congresso promulga PEC da Segurança Pública",
+     "url": "https://www.metropoles.com/brasil/congresso-promulga-pec-da-seguranca-publica",
+     "hora": "03/12 11h22"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Com presença de Lula, Congresso inicia sessão de promulgação da PEC da Segurança Pública",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/12/03/com-presenca-de-lula-congresso-sessao-de-promulgacao-da-pec-da-seguranca-publica.ghtml",
+     "hora": "03/12 11h22"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "ASSISTA: Congresso promulga daqui a pouco a PEC da Segurança Pública",
+     "url": "https://g1.globo.com/politica/ao-vivo/congresso-pec-da-seguranca-publica.ghtml",
+     "hora": "03/12 11h16"
+    },
+    {
+     "veiculo": "Agência Senado",
+     "titulo": "Vídeo: Ao vivo: Congresso promulga Emenda Constitucional da Segurança Pública - 3/12/26",
+     "url": "https://www12.senado.leg.br/noticias/videos/2026/12/ao-vivo-congresso-promulga-emenda-constitucional-da-seguranca-publica-3-12-26",
+     "hora": "03/12 11h08"
+    }
+   ]
+  },
   "el-nino-onu-pico-dezembro-janeiro": {
    "secao": "mundo",
    "n_fontes": 1,
@@ -648,6 +725,24 @@
      "hora": "03/12 11h18"
     }
    ]
+  },
+  "fachin-arquiva-inquerito-bolsonaro-vacina-aids": {
+   "secao": "politica",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Fachin arquiva inquérito contra Bolsonaro por fala durante a pandemia",
+     "url": "https://revistaoeste.com/politica/fachin-arquiva-inquerito-contra-bolsonaro-por-fala-durante-a-pandemia/",
+     "hora": "03/12 11h23"
+    },
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Fachin arquiva inquérito contra Bolsonaro por declarações durante a pandemia",
+     "url": "https://www.gazetadopovo.com.br/republica/fachin-arquiva-inquerito-bolsonaro-declaracoes-pandemia/",
+     "hora": "03/12 11h20"
+    }
+   ]
   }
  },
  "novos_relatos": {
@@ -662,7 +757,7 @@
    "ultima": "03/12 09h39",
    "ultima_iso": "2026-12-03T09:39-03:00",
    "pauta_atualizada_em": "2026-12-01T21:48-03:00",
-   "horas_sem_atualizar": 37.5,
+   "horas_sem_atualizar": 37.7,
    "principal": false,
    "manchetes": [
     {
@@ -691,7 +786,7 @@
    "ultima": "03/12 11h18",
    "ultima_iso": "2026-12-03T11:18-03:00",
    "pauta_atualizada_em": "2026-12-02T18:49-03:00",
-   "horas_sem_atualizar": 16.5,
+   "horas_sem_atualizar": 16.7,
    "principal": true,
    "manchetes": [
     {
@@ -714,6 +809,27 @@
     }
    ]
   },
+  "dolar-volta-acima-5": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "folha"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "03/12 10h03",
+   "ultima_iso": "2026-12-03T10:03-03:00",
+   "pauta_atualizada_em": "2026-12-03T06:52-03:00",
+   "horas_sem_atualizar": 4.6,
+   "principal": true,
+   "manchetes": [
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "Dólar sobe com força da moeda no exterior e transição de Trabuco na Fazenda; Bolsa cai",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-sobe-com-valorizacao-no-exterior-e-espera-pela-definicao-da-equipe-de-trabuco-na-fazenda.shtml",
+     "hora": "03/12 10h03"
+    }
+   ]
+  },
   "brasileirao-37-rodada-z4": {
    "n": 2,
    "n_fontes": 2,
@@ -725,7 +841,7 @@
    "ultima": "03/12 10h24",
    "ultima_iso": "2026-12-03T10:24-03:00",
    "pauta_atualizada_em": "2026-12-03T06:52-03:00",
-   "horas_sem_atualizar": 4.4,
+   "horas_sem_atualizar": 4.6,
    "principal": true,
    "manchetes": [
     {
@@ -752,7 +868,7 @@
    "ultima": "03/12 08h14",
    "ultima_iso": "2026-12-03T08:14-03:00",
    "pauta_atualizada_em": "2026-12-03T06:52-03:00",
-   "horas_sem_atualizar": 4.4,
+   "horas_sem_atualizar": 4.6,
    "principal": true,
    "manchetes": [
     {
@@ -774,7 +890,7 @@
    "ultima": "03/12 10h37",
    "ultima_iso": "2026-12-03T10:37-03:00",
    "pauta_atualizada_em": "2026-12-02T08:48-03:00",
-   "horas_sem_atualizar": 26.5,
+   "horas_sem_atualizar": 26.7,
    "principal": false,
    "manchetes": [
     {
@@ -801,7 +917,7 @@
    "ultima": "03/12 10h10",
    "ultima_iso": "2026-12-03T10:10-03:00",
    "pauta_atualizada_em": "2026-12-01T10:48-03:00",
-   "horas_sem_atualizar": 48.5,
+   "horas_sem_atualizar": 48.7,
    "principal": false,
    "manchetes": [
     {
@@ -822,7 +938,7 @@
    "ultima": "03/12 08h32",
    "ultima_iso": "2026-12-03T08:32-03:00",
    "pauta_atualizada_em": "2026-12-03T06:52-03:00",
-   "horas_sem_atualizar": 4.4,
+   "horas_sem_atualizar": 4.6,
    "principal": false,
    "manchetes": [
     {
@@ -834,39 +950,45 @@
    ]
   },
   "pec-seguranca-promulgacao": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
-    "g1"
+    "met",
+    "oglobo"
    ],
-   "n_fontes_90min": 1,
-   "ultima": "03/12 10h15",
-   "ultima_iso": "2026-12-03T10:15-03:00",
+   "n_fontes_90min": 2,
+   "ultima": "03/12 11h22",
+   "ultima_iso": "2026-12-03T11:22-03:00",
    "pauta_atualizada_em": "2026-12-03T06:52-03:00",
-   "horas_sem_atualizar": 4.4,
+   "horas_sem_atualizar": 4.6,
    "principal": true,
    "manchetes": [
     {
-     "veiculo": "g1",
-     "titulo": "Congresso deve promulgar hoje a PEC da Segurança Pública",
-     "url": "https://g1.globo.com/politica/ao-vivo/congresso-pec-da-seguranca-publica.ghtml",
-     "hora": "03/12 10h15"
+     "veiculo": "Metrópoles",
+     "titulo": "Com Lula e Alckmin, Congresso promulga PEC da Segurança Pública",
+     "url": "https://www.metropoles.com/brasil/congresso-promulga-pec-da-seguranca-publica",
+     "hora": "03/12 11h22"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Com presença de Lula, Congresso inicia sessão de promulgação da PEC da Segurança Pública",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/12/03/com-presenca-de-lula-congresso-sessao-de-promulgacao-da-pec-da-seguranca-publica.ghtml",
+     "hora": "03/12 11h22"
     }
    ]
   },
   "el-nino-onu-pico-dezembro-janeiro": {
-   "n": 3,
-   "n_fontes": 3,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
     "ex",
-    "p360",
-    "veja"
+    "p360"
    ],
-   "n_fontes_90min": 3,
+   "n_fontes_90min": 2,
    "ultima": "03/12 11h11",
    "ultima_iso": "2026-12-03T11:11-03:00",
    "pauta_atualizada_em": "2026-12-03T06:52-03:00",
-   "horas_sem_atualizar": 4.4,
+   "horas_sem_atualizar": 4.6,
    "principal": false,
    "manchetes": [
     {
@@ -880,28 +1002,36 @@
      "titulo": "El Niño pode durar até maio e terá pico entre dezembro e janeiro, diz ONU",
      "url": "https://exame.com/esg/el-nino-pode-durar-ate-maio-e-tera-pico-entre-dezembro-e-janeiro-diz-onu/",
      "hora": "03/12 10h21"
-    },
-    {
-     "veiculo": "Veja",
-     "titulo": "O novo alerta da ONU sobre a força do El Niño e até quando o fenômeno deve durar",
-     "url": "https://veja.abril.com.br/agenda-verde/o-novo-alerta-da-onu-sobre-a-forca-do-el-nino-ultrapassa-os-limites/",
-     "hora": "03/12 10h17"
     }
    ]
   },
   "fachin-arquiva-inquerito-bolsonaro-vacina-aids": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 3,
+   "n_fontes": 3,
    "fontes": [
-    "im"
+    "gp",
+    "im",
+    "oeste"
    ],
-   "n_fontes_90min": 1,
-   "ultima": "03/12 10h56",
-   "ultima_iso": "2026-12-03T10:56-03:00",
+   "n_fontes_90min": 3,
+   "ultima": "03/12 11h23",
+   "ultima_iso": "2026-12-03T11:23-03:00",
    "pauta_atualizada_em": "2026-12-03T10:12-03:00",
-   "horas_sem_atualizar": 1.1,
+   "horas_sem_atualizar": 1.3,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Fachin arquiva inquérito contra Bolsonaro por fala durante a pandemia",
+     "url": "https://revistaoeste.com/politica/fachin-arquiva-inquerito-contra-bolsonaro-por-fala-durante-a-pandemia/",
+     "hora": "03/12 11h23"
+    },
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Fachin arquiva inquérito contra Bolsonaro por declarações durante a pandemia",
+     "url": "https://www.gazetadopovo.com.br/republica/fachin-arquiva-inquerito-bolsonaro-declaracoes-pandemia/",
+     "hora": "03/12 11h20"
+    },
     {
      "veiculo": "InfoMoney",
      "titulo": "Fachin arquiva inquérito sobre fala de Bolsonaro que ligou vacina da Covid à Aids",
@@ -1367,7 +1497,27 @@
  ],
  "breves_no_feed": 15,
  "breves_faltam": 0,
- "breves_sugeridas": [],
+ "breves_sugeridas": [
+  {
+   "assunto": "Governo articula com Motta, mas Alcolumbre resiste à MP das bets",
+   "secao": "politica",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Governo articula com Motta, mas Alcolumbre resiste à MP das bets",
+     "url": "https://www.poder360.com.br/poder-congresso/governo-articula-com-motta-mas-alcolumbre-resiste-a-mp-das-bets/",
+     "hora": "03/12 11h20"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Governo procura Motta para instalar MP do fim das bets na próxima semana",
+     "url": "https://www.metropoles.com/brasil/governo-procura-motta-para-instalar-mp-do-fim-das-bets-na-proxima-semana",
+     "hora": "03/12 11h12"
+    }
+   ]
+  }
+ ],
  "ultima_rodada": "2026-12-03T11:13-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 6 h",
@@ -1377,36 +1527,36 @@
   "g1": "ok: 100 itens, 100 nas últimas 6 h",
   "g1 Política": "ok: 100 itens, 12 nas últimas 6 h",
   "g1 Economia": "ok: 100 itens, 8 nas últimas 6 h",
-  "g1 Mundo": "ok: 100 itens, 12 nas últimas 6 h",
+  "g1 Mundo": "ok: 100 itens, 13 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 6 h",
-  "ge": "ok: 100 itens, 67 nas últimas 6 h",
+  "ge": "ok: 100 itens, 70 nas últimas 6 h",
   "Folha Poder": "ok: 100 itens, 4 nas últimas 6 h",
-  "Folha Mercado": "ok: 100 itens, 11 nas últimas 6 h",
+  "Folha Mercado": "ok: 100 itens, 12 nas últimas 6 h",
   "Folha Cotidiano": "ok: 100 itens, 11 nas últimas 6 h",
   "Folha Mundo": "ok: 100 itens, 3 nas últimas 6 h",
   "Folha Educação": "ok: 100 itens, 3 nas últimas 6 h",
   "Folha Esporte": "ok: 100 itens, 5 nas últimas 6 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 6 h",
   "BBC News Brasil": "ok: 31 itens, 8 nas últimas 6 h",
-  "Agência Senado": "ok: 15 itens, 12 nas últimas 6 h",
+  "Agência Senado": "ok: 15 itens, 13 nas últimas 6 h",
   "Agência Câmara": "ok: 20 itens, 7 nas últimas 6 h",
   "Estadão Política": "ok: 20 itens, 8 nas últimas 6 h",
-  "Estadão Economia": "ok: 20 itens, 7 nas últimas 6 h",
+  "Estadão Economia": "ok: 20 itens, 8 nas últimas 6 h",
   "Estadão Brasil": "ok: 20 itens, 4 nas últimas 6 h",
   "Estadão Internacional": "ok: 20 itens, 5 nas últimas 6 h",
   "O Globo": "ok: 100 itens, 100 nas últimas 6 h",
-  "Valor Econômico": "ok: 100 itens, 68 nas últimas 6 h",
+  "Valor Econômico": "ok: 100 itens, 70 nas últimas 6 h",
   "Exame": "ok: 25 itens, 25 nas últimas 6 h",
   "Veja": "ok: 20 itens, 20 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 0 nas últimas 6 h",
   "DW Brasil": "ok: 62 itens, 5 nas últimas 6 h",
-  "Gazeta do Povo República": "ok: 57 itens, 8 nas últimas 6 h",
+  "Gazeta do Povo República": "ok: 58 itens, 9 nas últimas 6 h",
   "Gazeta do Povo Economia": "ok: 28 itens, 3 nas últimas 6 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 6 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
   "CartaCapital": "ok: 20 itens, 18 nas últimas 6 h",
-  "Brasil de Fato": "ok: 99 itens, 4 nas últimas 6 h",
+  "Brasil de Fato": "ok: 99 itens, 7 nas últimas 6 h",
   "ICL Notícias": "ok: 10 itens, 10 nas últimas 6 h"
  }
 }
