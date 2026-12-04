@@ -114,6 +114,11 @@ def cmd_lista(args):
         print(f"NADA A FAZER · curtas no ar: {n_curtas(F)} de {META} · assuntos novos nos veículos: {tot}"); return 0
     if v: print(f"SAEM {len(v)} curtas que viraram notícia completa (o patch tira sozinho; sem curta nova, use respostas {{}})")
     print(f"CURTAS · no ar: {n_curtas(F)} de {META} · assuntos novos nos veículos: {tot} · nesta rodada: {len(sel)}")
+    # 04/12 (Leitor: "ataque em Kiev e atrito Alemanha-Rússia viraram duas curtas"): quem escreve vê o que já está no ar
+    noar = [b for b in F.get("breves") or [] if isinstance(b, dict) and b.get("texto")]
+    if noar:
+        print("\nJÁ NO AR (curtas publicadas; se um item abaixo for o MESMO acontecimento de uma destas, responda fora):")
+        for b in noar[-40:]: print(f"  - [{b.get('secao')}] {str(b.get('titulo'))[:90]}")
     for i, c in enumerate(sel, 1):
         print(f"\n[c{i}] seção sugerida: {c['secao']} · {c['n']} veículos")
         if c.get("perto"): print(f"  (!) pode já ser a notícia do Prumo «{c['perto'][:90]}»: se for o mesmo assunto, responda fora")
