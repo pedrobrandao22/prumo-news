@@ -115,7 +115,19 @@ function matTempo(p){
   try{p=mc1111Tempo(p)}catch(e){}
   const h0=(()=>{const vt=(Array.isArray(p.visuais)?p.visuais:[]).find(v=>v&&v.tipo==="linha_do_tempo"&&Array.isArray(v.itens)&&v.itens.length>=2);let its=[],tit="Como a história andou";
   if(vt){tit=vt.titulo||tit;its=vt.itens.filter(i=>i&&i.texto).map(i=>({q:String(i.quando||""),t:String(i.texto)}))}
-  else{const ts=(Array.isArray(p.titulos)?p.titulos:[]).filter(x=>x&&x.titulo&&x.hora);if(ts.length>=3&&tms(ts[ts.length-1].hora)-tms(ts[0].hora)>36*3600e3)its=ts.map(x=>({q:dataCurta(String(x.hora).slice(0,10)),t:x.titulo,r:dataSP(x.hora)}))}
+  /* 04/12 (Leitor): a linha feita dos títulos antigos (a) repetia quase a mesma linha a cada rodada e (b) punha a data em
+     que o Prumo escreveu, não a do fato (fechamento de quarta aparecia em "3 de dez"). Agora: só entra quando a notícia
+     não tem a lista "Atualizações" (que já conta a mesma história), títulos parecidos em sequência viram um só (fica o
+     mais novo) e, quando o título diz o dia ("quarta (2)", "(1/12)"), a data mostrada é a do fato. */
+  else if((p.atualizacoes||[]).filter(u=>u&&u.texto).length<2){let ts=(Array.isArray(p.titulos)?p.titulos:[]).filter(x=>x&&x.titulo&&x.hora);
+    const tk=t=>new Set((String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().match(/[a-z0-9]{4,}/g)||[])),
+      par=(a,b)=>{const A=tk(a),B=tk(b);let i=0;A.forEach(w=>{if(B.has(w))i++});return i>=3&&i/Math.max(1,Math.min(A.size,B.size))>=.6};
+    ts=ts.filter((x,k)=>!(ts[k+1]&&par(x.titulo,ts[k+1].titulo)));
+    const dia=x=>{const iso=String(x.hora).slice(0,10),m=String(x.titulo).match(/\((\d{1,2})(?:\/(\d{1,2}))?\)/);if(!m)return iso;
+      let y=+iso.slice(0,4),mo=+iso.slice(5,7);const d=+m[1],hd=+iso.slice(8,10);if(d<1||d>31)return iso;
+      if(m[2]){const mm=+m[2];if(mm<1||mm>12)return iso;if(mm>mo+1)y--;mo=mm}else if(d>hd+1){mo--;if(mo<1){mo=12;y--}}
+      return `${y}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}`};
+    if(ts.length>=3&&tms(ts[ts.length-1].hora)-tms(ts[0].hora)>36*3600e3)its=ts.map(x=>({q:dataCurta(dia(x)),t:x.titulo,r:dataSP(x.hora)}))}
   if(its.length<2)return "";return `<div class="mat-tl"><b>${esc(tit)}</b><ol>${its.slice(-7).map((i,k,a)=>`<li${k===a.length-1?' class="ult"':""}${i.r?` data-dt185-ref="${esc(i.r)}"`:""}><time>${esc(i.q)}</time><span>${esc(i.t)}</span></li>`).join("")}</ol></div>`})();
   /* 104: data que ainda vai acontecer aparece como próximo passo */
   const h1=(h=>{if(!h)return h;try{const tp=document.createElement("template");tp.innerHTML=h;

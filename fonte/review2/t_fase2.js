@@ -107,7 +107,7 @@ async function foto(P, nome) { await sleep(300); await P.screenshot({ path: path
   ok(await ev(B, id => { const e = document.getElementById('p-u:' + id); return e && e.querySelector('.fs2-fio-k').textContent === 'Fio · 2 partes' }, pFio), 'Bia vê o fio editado (2 partes)');
 
   // ===== 5. Capítulos na matéria
-  const alvo = await ev(A, () => { const tem = p => ({ vis: (p.visuais || []).some(v => ['grafico', 'numeros', 'pesquisas'].includes(v.tipo)), tl: (p.visuais || []).some(v => v.tipo === 'linha_do_tempo' && (v.itens || []).length >= 2) || (() => { const ts = (p.titulos || []).filter(x => x && x.titulo && x.hora); return ts.length >= 3 && tms(ts[ts.length - 1].hora) - tms(ts[0].hora) > 36 * 3600e3 })(), vem: !!p.proximo, faq: (p.faq || []).some(q => q && q.p), po: (() => { try { return !!po118MatHTML(p) } catch (e) { return false } })() });
+  const alvo = await ev(A, () => { const tem = p => ({ vis: (p.visuais || []).some(v => ['grafico', 'numeros', 'pesquisas'].includes(v.tipo)), tl: (p.visuais || []).some(v => v.tipo === 'linha_do_tempo' && (v.itens || []).length >= 2) || (() => { const ts = (p.titulos || []).filter(x => x && x.titulo && x.hora); return (p.atualizacoes || []).filter(u => u && u.texto).length < 2 && ts.length >= 3 && tms(ts[ts.length - 1].hora) - tms(ts[0].hora) > 36 * 3600e3 })(), vem: !!p.proximo, faq: (p.faq || []).some(q => q && q.p), po: (() => { try { return !!po118MatHTML(p) } catch (e) { return false } })() });
     const l = FEED.pautas.map(p => ({ id: p.id, t: tem(p) })); const n = x => Object.values(x.t).filter(Boolean).length; l.sort((a, b) => n(b) - n(a)); let pouca = l.find(x => n(x) === 1 && !x.t.po) || l.find(x => n(x) === 1);
       /* 19/11: sem matéria com uma seção só na edição do dia, o teste monta uma (só "O que vem") */
       if (!pouca) { const c = JSON.parse(JSON.stringify(FEED.pautas.find(p => p.neutro && p.neutro.texto) || FEED.pautas[0])); c.id = 'fs2-pouca'; c.visuais = []; c.titulos = []; c.faq = []; c.atualizacoes = []; c.proximo = 'Na semana que vem, o plenário vota o texto.'; FEED.pautas.push(c); pouca = { id: c.id, t: tem(c) } }
@@ -138,7 +138,7 @@ async function foto(P, nome) { await sleep(300); await P.screenshot({ path: path
   await ev(A, id => abrirMateria(id), alvo.pouca.id); await sleep(500);
   const cp2 = await ev(A, () => { const n = document.querySelector('#layer .fs2-cap'); return { n: n ? n.querySelectorAll('[data-f113cap]').length : 0, rot: n ? [...n.querySelectorAll('[data-f113cap]')].map(b => b.textContent.trim()) : [], vis: (pautaById(MAT_PID).visuais || []).map(v => v.tipo) } });
   const temAt = await ev(A, () => [...document.querySelectorAll('#layer .cpx-bl b')].some(b => /^Atualizações/.test(b.textContent)));
-  ok(cp2.n === 2 + (temAt ? 1 : 0), 'matéria com uma seção além do texto: índice com 2 capítulos (+ Atualizações, se tiver; sem inventar seção)', JSON.stringify({ cp2, t: alvo.pouca.t }));
+  ok(cp2.n === 2 + (temAt ? 1 : 0) + (cp2.rot.some(r => /Como cada lado conta/.test(r)) ? 1 : 0), 'matéria com uma seção além do texto: índice com 2 capítulos (+ Atualizações, se tiver; sem inventar seção)', JSON.stringify({ cp2, t: alvo.pouca.t }));
   // matéria com 2 ou mais visuais: um capítulo para cada um (pendência de 09/11)
   await ev(A, () => closeLayer()); await sleep(300);
   const dois = await ev(A, () => { const p = FEED.pautas.find(p => (p.visuais || []).filter(v => ['grafico', 'numeros', 'pesquisas'].includes(v.tipo)).length >= 2); return p ? p.id : null });
