@@ -29,7 +29,7 @@ const U = require('../t_util'); const { ok, sleep, esperar } = U; const fs = req
   await P.evaluate(() => { FILTRO = 'tudo'; renderPosts(); window.scrollTo(0, 0) }); await sleep(200);
   // aba de abertura: abrir notícia pela capa não muda
   await P.click('#t-capa'); await sleep(300);
-  await P.evaluate(() => { document.querySelector('#v-capa [data-capair]').click() }); await sleep(500);
+  await P.evaluate(() => { if (!document.querySelector('#v-capa [data-capair]')) { CP224.on = false; renderCapa() } /* 04/12: com a Capa enxuta, Últimas pode não ter item na edição de teste */ document.querySelector('#v-capa [data-capair]').click() }); await sleep(500);
   ok(await P.evaluate(() => VIEW === 'capa' && !!document.querySelector('#layer .mat') && localStorage.getItem('prumo-aba') === 'capa'), 'abrir notícia da capa (Últimas) abre a matéria e não troca a aba de abertura (etapa 20)');
   await P.evaluate(() => history.back()); await sleep(500);
   ok(await P.evaluate(() => VIEW === 'capa'), 'voltar volta para a capa');
