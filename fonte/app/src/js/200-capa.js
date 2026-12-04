@@ -194,6 +194,10 @@ function capaSeMudou(){const v=$("#v-capa");if(!v||!v.querySelector(".cpi")||cap
    107 (comentários de amigos), 116 (aviso da rodada); 141 troca no lugar só o que mudou (a Capa não pisca);
    depois 159 ("Para acompanhar", sino, balança), 168 (hora da última novidade, agenda que já passou) e 184 (card dos
    indicadores na coluna do lado, contagem do card visto). */
+/* 224 (04/12, Leitor: "Capa comprida e repetitiva: as mesmas notícias do topo voltam em Para acompanhar e Últimas").
+   Com CP224.on, "Para acompanhar" e "Últimas" só trazem o que ainda NÃO apareceu como cartão mais acima (5 no máximo cada)
+   e o fim da Capa deixa de cobrar ("Faltam 28 notícias…"). Desligado (false) até o Pedro ver a imagem e aprovar. */
+var CP224={on:false};
 function renderCapa(){nm186EmDia();
   const desenha=()=>{const v=$("#v-capa");if(!v)return;carregarCapaFixa();
   if(!FEED){if(v.querySelector(".cp.f4-pre"))return;  /* 121: o alto da Capa já desenhado com o feed-leve fica até a Capa de verdade */
@@ -213,20 +217,21 @@ function renderCapa(){nm186EmDia();
   if(dest.length)h+=`<div class="cp-dest">${dest.map((p,i)=>cpItem(p,{tam:i<2?"d1":"d2",sub:true,arte:true})  /* 02/12 (Pedro): toda notícia da Capa tem imagem */).join("")}</div>`;
   h+=dia1min(ps);h+=instHTML();
   h+=capaIndicadores();
-  const NSEC={politica:5,economia:5};
+  const NSEC={politica:5,economia:5};const naTela=new Set(usados);  /* 224: o que já apareceu como cartão */
   SECS().forEach(s=>{const l=ord.filter(p=>secOf(p)===s.id&&!usados.has(p.id)).slice(0,NSEC[s.id]||3);if(!l.length)return;
+    l.forEach(p=>naTela.add(p.id));
     h+=`<div class="cp-h"><h3><i style="background:${secCor(s.id)}"></i>${esc(s.nome)}</h3><button type="button" data-capasec="${esc(s.id)}">Ver a seção ›</button></div><div class="cp-sl">${l.map((p,i)=>cpItem(p,{tam:i?"li":"um",sub:!i,arte:true})).join("")}</div>`});
-  const acomp=ps.filter(p=>typeof cobTemPagina==="function"&&cobTemPagina(p)).sort((a,b)=>tms(ultimaAtualizacao(b)||b.hora)-tms(ultimaAtualizacao(a)||a.hora)).slice(0,8);
+  const acomp=ps.filter(p=>typeof cobTemPagina==="function"&&cobTemPagina(p)&&!(CP224.on&&naTela.has(p.id))).sort((a,b)=>tms(ultimaAtualizacao(b)||b.hora)-tms(ultimaAtualizacao(a)||a.hora)).slice(0,CP224.on?5:8);
   try{if(typeof ct222Capa==="function")h+=ct222Capa()}catch(e){}  /* 222/223 (03/12): "Mais notícias", as curtas por seção, logo depois das seções e antes de "Para acompanhar" (Pedro) */
   if(acomp.length)h+=`<div class="cp-h"><h3>Para acompanhar</h3></div><ul class="cp-l">${acomp.map(p=>{const et=cobEtapaAtual(p);return `<li><button type="button" data-cobpag="${esc(p.id)}"><span class="s">${esc(quando(ultimaAtualizacao(p)||p.hora))}</span><b>${esc(temaDe(p)||versao(p,L).titulo)}${et?" · "+esc(et):p.status==="ao_vivo"?" · ao vivo":p.status==="encerrada"?" · encerrada":""}</b></button></li>`}).join("")}</ul>`;
-  const ult=tickerItens(8);
+  const ult=CP224.on?tickerItens(14).filter(i=>!naTela.has(i.pid)).slice(0,5):tickerItens(8);
   if(ult.length)h+=`<div class="cp-h"><h3>Últimas</h3></div><ul class="cp-l">${ult.map(i=>{const p=pautaById(i.pid);return `<li><button type="button" data-capair="${esc(i.pid)}"><span class="s">${i.hora?esc(horaDia(i.hora))+" · ":""}${esc(p?temaDe(p)||secNome(i.sec):secNome(i.sec))}</span><b>${esc(i.txt)}</b></button></li>`}).join("")}</ul>`;
   const hj=hojeSP(),am=somaDias(hj,1),ag=(FEED.agenda||[]).map(a=>({...a,_d:agData(a,hj)})).filter(a=>a._d===hj||a._d===am||(fimDeSemana()&&a._d>am&&a._d<=somaDias(hj,7))).sort((x,y)=>x._d.localeCompare(y._d)||agMin(x)-agMin(y)).slice(0,fimDeSemana()?14:99);
   if(ag.length)h+=`<div class="cp-h"><h3>${fimDeSemana()?"Agenda da semana":"Agenda"}</h3></div><ul class="cp-l">${ag.map(a=>{const pid=agPid(a);return `<li><button type="button" ${pid?`data-capair="${esc(pid)}"`:"disabled"}><span class="s">${agDiaTxt(a._d,hj,am)}${agHoraTxt(a)?" · "+esc(agHoraTxt(a)):""}</span><b>${esc(a.texto)}</b></button></li>`}).join("")}</ul>`;
   const enq=ps.filter(p=>p.enquete&&(p.enquete.opcoes||[]).length);const pend=S.uid&&S.membro?enq.filter(p=>meuVoto(p.id)==null).length:0;const qz=(FEED.quiz||[]).length&&!(S.quiz||{})[S.uid||"eu"];
   if(qz||pend)h+=`<button type="button" class="cp-int" data-vgo="play"><span><b>${qz?"Quiz do dia":"Enquetes"}</b><span>${[qz?`${FEED.quiz.length} perguntas sobre esta edição`:"",pend?`${pend} ${pend===1?"enquete espera":"enquetes esperam"} o seu voto`:""].filter(Boolean).join(" · ")}</span></span><span class="chev" aria-hidden="true">›</span></button>`;
   const falta=ps.filter(p=>!lidaAtual(p)).length;
-  h+=`<div class="cp-fim">${falta?`<b>Faltam ${falta} ${falta===1?"notícia":"notícias"} para ficar em dia</b><button type="button" class="btn ghost" data-vgo="feed" style="margin-top:6px">Abrir o feed</button>`:`<b>Você está em dia</b><span>Leu tudo desta edição. A próxima atualização aparece aqui.</span>`}<span class="cp-fim-at">Atualizado ${esc(diaHora(horaEdicaoIso()))}.</span></div></div>`;
+  h+=`<div class="cp-fim">${falta?(CP224.on?`<b>Esse é o principal de hoje</b><span>${falta===1?"Há mais 1 notícia":`Há mais ${falta} notícias`} no Feed, se quiser seguir.</span>`:`<b>Faltam ${falta} ${falta===1?"notícia":"notícias"} para ficar em dia</b>`)+`<button type="button" class="btn ghost" data-vgo="feed" style="margin-top:6px">Abrir o feed</button>`:`<b>Você está em dia</b><span>Leu tudo desta edição. A próxima atualização aparece aqui.</span>`}<span class="cp-fim-at">Atualizado ${esc(diaHora(horaEdicaoIso()))}.</span></div></div>`;
   v.innerHTML=h;lenteBotao()};
   if(!CP200_PRONTA){desenha();return}  /* ainda carregando (edição guardada, 029): só o desenho, como antes dos complementos */
   const monta=()=>{desenha();

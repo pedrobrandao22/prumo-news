@@ -7,7 +7,7 @@ const U = require('../t_util'); const { ok, sleep, esperar } = U; const fs = req
   f.pautas.forEach((p, i) => { p.foto = { url: 'https://upload.wikimedia.org/wikipedia/commons/a/ab/' + (p.id === f.capa.manchete ? 'SoOriginal' : 'Foto' + i) + '.jpg', credito: 'Foto: Fulano/Agência Senado', alt: 'teste', mostra: p.neutro.titulo } });  // 18/11 (187): foto própria só com "mostra"
   const man = f.pautas.find(p => p.id === f.capa.manchete);
   man.visuais = [{ tipo: 'grafico', forma: 'colunas', titulo: 'Dólar no fim de cada mês', unidade: 'R$', casas: 2, fonte: 'Banco Central', itens: [{ rotulo: 'mai', valor: 5.61 }, { rotulo: 'jun', valor: 5.44 }, { rotulo: 'jul', valor: 5.21 }, { rotulo: 'out', valor: 5.36, destaque: true }] }];
-  man.titulos = [{ hora: '2026-10-20T07:00:00-03:00', titulo: 'Marco um' }, { hora: '2026-10-24T07:00:00-03:00', titulo: 'Marco dois' }, { hora: '2026-10-28T07:00:00-03:00', titulo: man.neutro.titulo }];
+  man.atualizacoes = (man.atualizacoes || []).slice(0, 1); /* 04/12: a linha feita dos títulos só entra quando a notícia não tem a lista Atualizações */ man.titulos = [{ hora: '2026-10-20T07:00:00-03:00', titulo: 'Marco um' }, { hora: '2026-10-24T07:00:00-03:00', titulo: 'Marco dois' }, { hora: '2026-10-28T07:00:00-03:00', titulo: man.neutro.titulo }];
   man.visuais = man.visuais.filter(v => v.tipo !== 'linha_do_tempo');
   fs.writeFileSync(__dirname + '/../site/feed.json', JSON.stringify(f));
   const conh = {}; f.pautas.forEach((p, i) => { if (i % 5) conh[p.id] = '2099-01-01T00:00:00-03:00' });
