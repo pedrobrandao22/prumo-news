@@ -264,7 +264,7 @@ function md214Cot(){try{const L=document.getElementById("layer"),meta=L&&L.query
   const p=MD214_PID&&pautaById(MD214_PID);if(!p)return;const tem=o=>!!(o&&typeof o==="object"&&o._m186&&Object.keys(o._m186).length);
   let viva=tem(p);if(!viva)for(const k in p){const v=p[k];if(v&&typeof v==="object"&&(tem(v)||(Array.isArray(v)&&v.some(tem)))){viva=true;break}}
   if(!viva)return;const lg=typeof ui184Legenda==="function"&&typeof ui184Itens==="function"?ui184Legenda(ui184Itens()):"";if(!lg)return;
-  meta.insertAdjacentHTML("beforeend",`<span class="md214-cot"> · cotação: ${esc(lg.replace(/^Atualizad[oa]\s+/i,""))}</span>`)}catch(e){}}
+  meta.insertAdjacentHTML("beforeend",`<span class="md214-cot">cotação: ${esc(lg.replace(/^Atualizad[oa]\s+/i,""))}</span>`)}catch(e){}}
 new MutationObserver(md214Cot).observe(document.getElementById("layer"),{childList:true});
 
 /* ---- Voltar para a matéria anterior: volta onde a pessoa parou, mesmo quando a matéria termina de montar depois
