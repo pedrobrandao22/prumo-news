@@ -1399,6 +1399,64 @@ def checar_capa_2711(f, ant, virada):
             A(f"[{pid}] destaque da Capa sem visual: se a notícia tem números ou sequência de fatos, ponha numeros ou linha_do_tempo (manual 2c, TOPO DA CAPA)")
 
 
+def checar_leitor_0412(f):
+    """04/12 (1º relatório do robô Leitor; Pedro: "pode seguir com todas"). Avisos, nunca erro:
+    1. dia da semana com data entre parênteses que não é deste mês e vem sem o mês ("quinta (26)" lida em dezembro):
+       o leitor entende que foi ontem; escreva "quinta (26/11)";
+    2. notícia entre as 8 de maior prioridade sem nada novo há mais de 36 horas (a Capa fica com notícia parada no alto);
+    3. duas curtas da mesma seção sobre o mesmo assunto."""
+    import datetime as _dt
+    try: hoje = _dt.date.fromisoformat(str(f.get("atualizado_em"))[:10])
+    except Exception: return
+    DIAS = {"segunda": 0, "terca": 1, "quarta": 2, "quinta": 3, "sexta": 4, "sabado": 5, "domingo": 6}
+    def _n(x): return unicodedata.normalize("NFD", str(x or "")).encode("ascii", "ignore").decode().lower()
+    def _mes(d, delta):
+        m = d.month - 1 + delta; return d.year + m // 12, m % 12 + 1
+    ps = [p for p in f.get("pautas") or [] if isinstance(p, dict)]
+    for p in ps:
+        n = p.get("neutro") or {}
+        txt = " ".join(str(x) for x in (n.get("titulo"), n.get("texto"), p.get("subtitulo"), p.get("contexto") if isinstance(p.get("contexto"), str) else json.dumps(p.get("contexto") or "", ensure_ascii=False)))
+        ruins = []
+        for m in re.finditer(r"\b(segunda|ter[cç]a|quarta|quinta|sexta|s[aá]bado|domingo)(?:-feira)?,? \((\d{1,2})\)", txt, re.I):
+            wd, d = DIAS.get(_n(m.group(1))), int(m.group(2))
+            if wd is None or not 1 <= d <= 31: continue
+            def bate(delta):
+                y, mo = _mes(hoje, delta)
+                try: return _dt.date(y, mo, d).weekday() == wd
+                except ValueError: return False
+            if bate(0): continue
+            if bate(-1): ruins.append(f"{m.group(0)} é do mês passado: escreva ({d}/{_mes(hoje, -1)[1]})")
+            elif bate(1): continue
+            else: ruins.append(f"{m.group(0)}: o dia da semana não bate com a data")
+        if ruins: A(f"[{p.get('id')}] data que confunde o leitor: {'; '.join(dict.fromkeys(ruins))[:260]}")
+    def _ult(p):
+        hs = [p.get("hora")] + [u.get("hora") for u in (p.get("atualizacoes") or []) if isinstance(u, dict)]
+        ts = []
+        for h in hs:
+            try: ts.append(_dt.datetime.fromisoformat(str(h)))
+            except Exception: pass
+        return max(ts) if ts else None
+    try: agora = _dt.datetime.fromisoformat(str(f.get("atualizado_em")))
+    except Exception: agora = None
+    if agora:
+        paradas = []
+        for p in sorted(ps, key=lambda p: -(p.get("prioridade") or 0))[:8]:
+            u = _ult(p)
+            try:
+                if u and (agora - u).total_seconds() > 36 * 3600 and p.get("status") != "encerrada": paradas.append(f"{p.get('id')} ({int((agora - u).total_seconds() // 3600)} h)")
+            except Exception: pass
+        if paradas: A(f"notícia parada no alto da Capa (entre as 8 de maior prioridade, sem fato novo há mais de 36 h): {', '.join(paradas[:6])}: atualize com o que aconteceu ou baixe a prioridade")
+    def _tk(t): return {w for w in re.findall(r"[a-z0-9]{4,}", _n(t))}
+    cs = [b for b in f.get("breves") or [] if isinstance(b, dict) and b.get("texto")]
+    vistos = set()
+    for i, a_ in enumerate(cs):
+        for b_ in cs[i + 1:]:
+            if a_.get("secao") != b_.get("secao"): continue
+            ta, tb = _tk(a_.get("titulo")), _tk(b_.get("titulo")); k = len(ta & tb)
+            if k >= 3 and k / max(1, min(len(ta), len(tb))) >= 0.5 and (a_.get("url"), b_.get("url")) not in vistos:
+                vistos.add((a_.get("url"), b_.get("url"))); A(f"duas curtas de {a_.get('secao')} sobre o mesmo assunto: «{str(a_.get('titulo'))[:60]}» e «{str(b_.get('titulo'))[:60]}»: fique com uma (breve_remove)")
+
+
 def checar_principais_0212(f, ant, virada):
     """02/12 (Pedro: "pode seguir com todos os itens"). Três avisos, nunca erro (a manhã de 28/11 mostrou que erro aqui trava a edição):
     1. as 8 notícias de maior prioridade de Política e Economia saem como cobertura e com versão de lado (ou sem_versoes);
@@ -2299,6 +2357,8 @@ def checar(f, ant=None, virada=False, agora=None, IND=None):
     except Exception as e: A(f"conferência das regras de 17/11 falhou: {e!r}")
     try: checar_principais_0212(f, ant, virada)
     except Exception as e: A(f"conferência das principais do dia (02/12) falhou: {e!r}")
+    try: checar_leitor_0412(f)
+    except Exception as e: A(f"conferência do que o Leitor estranhou (04/12) falhou: {e!r}")
     try: checar_capa_2711(f, ant, virada)
     except Exception as e: A(f"conferência do topo da Capa (27/11) falhou: {e!r}")
     try: checar_incerto_1811(f, ref, virada)
