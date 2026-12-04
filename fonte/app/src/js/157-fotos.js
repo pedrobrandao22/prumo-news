@@ -80,6 +80,8 @@ function ft157Cred(c){let t=String(c==null?"":c);if(!t)return t;
    .replace(/Brazilian Government/g,"Governo Federal").replace(/State Government Photographer/g,"Governo estadual")
    .replace(/\s+at\s+\w+\s+Wikipedia/g,"").replace(/\s+in contract with a local company/g,"").replace(/\s+edit by\s+/g," (edição de ")
    .replace(/\(Public domain\)/gi,"(domínio público)").replace(/\.\s*(?=\/)/,"");
+  /* escrita não latina (persa, árabe, hebraico, hindi…) no crédito fica ilegível para o leitor: sai, com o rótulo "عکاس:" */
+  t=t.replace(/[^\s\/()]*[\u0590-\u08FF\u0900-\u0DFF\u0E00-\u0EFF\u1000-\u109F\uFB1D-\uFDFF\uFE70-\uFEFF][^\/()]*?(?=\s*(?:\/|\(|$))/g,"").replace(/:\s*(?=\/|$)/,": autor desconhecido").replace(/^\//,"autor desconhecido/");
   t=t.replace(/(\(edição de [^()/]*)(?=\/)/,"$1)").replace(/:\s*\/\s*(Wikimedia|Commons)/,": autor desconhecido/$1").replace(/\s{2,}/g," ").replace(/\s+\//g,"/").replace(/\/\s+/g,"/").trim();
   return t}
 

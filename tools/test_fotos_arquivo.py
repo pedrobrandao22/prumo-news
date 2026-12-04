@@ -216,6 +216,8 @@ class TesteRevisao1511(unittest.TestCase):
             "Foto de arquivo: Sérgio Valle Duarte .mw-parser-output .messagebox{margin:4px 0;/Wikimedia Commons (CC BY 3.0)": "Foto de arquivo: Sérgio Valle Duarte/Wikimedia Commons (CC BY 3.0)",
             "Foto de arquivo: Staff Sgt. Craig Cisek, U.S. Air Force/Wikimedia Commons (Public domain)": "Foto de arquivo: Craig Cisek/Força Aérea dos EUA/Wikimedia Commons (domínio público)",
             "Foto de arquivo: José Cruz/ABr/Wikimedia Commons (CC BY 3.0 br)": "Foto de arquivo: José Cruz/ABr/Wikimedia Commons (CC BY 3.0 br)",
+            "Foto de arquivo: عکاس: محمدمهدی دورانی/Wikimedia Commons (CC BY 4.0)": "Foto de arquivo: autor desconhecido/Wikimedia Commons (CC BY 4.0)",
+            "عکاس: محمدمهدی دورانی/Wikimedia Commons (CC BY 4.0)": "autor desconhecido/Wikimedia Commons (CC BY 4.0)",
             FA.CRED_CAMARA: FA.CRED_CAMARA,
         }
         for a, b in casos.items():

@@ -427,6 +427,10 @@ def limpa_credito(c):
         t = re.sub(a, b, t)
     t = re.sub(r"\(Public domain\)", "(domínio público)", t, flags=re.I)
     t = re.sub(r"\.\s*(?=/)", "", t, count=1)
+    # escrita não latina (persa, árabe, hebraico, hindi…) no crédito fica ilegível para o leitor: sai, com o rótulo
+    t = re.sub(r"[^\s/()]*[\u0590-\u08FF\u0900-\u0DFF\u0E00-\u0EFF\u1000-\u109F\uFB1D-\uFDFF\uFE70-\uFEFF][^/()]*?(?=\s*(?:/|\(|$))", "", t)
+    t = re.sub(r":\s*(?=/|$)", ": autor desconhecido", t, count=1)
+    t = re.sub(r"^/", "autor desconhecido/", t)
     t = re.sub(r"(\(edição de [^()/]*)(?=/)", r"\1)", t, count=1)
     t = re.sub(r":\s*/\s*(Wikimedia|Commons)", r": autor desconhecido/\1", t, count=1)
     t = re.sub(r"\s{2,}", " ", t); t = re.sub(r"\s+/", "/", t); t = re.sub(r"/\s+", "/", t)
