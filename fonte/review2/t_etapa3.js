@@ -25,7 +25,7 @@ const fs = require('fs');
   ok(await P.evaluate(() => document.querySelectorAll('.cp-dest>.cpi').length === 4), 'capa: 4 destaques');
   ok(await P.evaluate(() => document.querySelectorAll('.ui184 .ui184-c').length === 4 && /R\$ 5,09/.test(document.querySelector('.ui184').textContent)), 'capa: indicadores (card único, 17/11)');
   ok(await P.evaluate(() => !!document.querySelector('.cp-vivo') && document.querySelectorAll('.cp-h').length >= 6), 'capa: faixa ao vivo e faixas por seção');
-  ok(await P.evaluate(() => { return /Para acompanhar/.test(document.querySelector('#v-capa').textContent) && /Últimas/.test(document.querySelector('#v-capa').textContent) }), 'capa: Para acompanhar e Últimas');
+  ok(await P.evaluate(() => { CP224.on = false; renderCapa(); /* 04/12: as listas inteiras, sem a Capa enxuta */ return /Para acompanhar/.test(document.querySelector('#v-capa').textContent) && /Últimas/.test(document.querySelector('#v-capa').textContent) }), 'capa: Para acompanhar e Últimas');
   await P.screenshot({ path: D + '1-capa.png' });
   await P.evaluate(() => window.scrollTo(0, 900)); await sleep(300); await P.screenshot({ path: D + '2-capa-meio.png' });
   await P.evaluate(() => window.scrollTo(0, 99999)); await sleep(300); await P.screenshot({ path: D + '3-capa-fim.png' });

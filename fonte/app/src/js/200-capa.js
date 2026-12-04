@@ -196,8 +196,8 @@ function capaSeMudou(){const v=$("#v-capa");if(!v||!v.querySelector(".cpi")||cap
    indicadores na coluna do lado, contagem do card visto). */
 /* 224 (04/12, Leitor: "Capa comprida e repetitiva: as mesmas notícias do topo voltam em Para acompanhar e Últimas").
    Com CP224.on, "Para acompanhar" e "Últimas" só trazem o que ainda NÃO apareceu como cartão mais acima (5 no máximo cada)
-   e o fim da Capa deixa de cobrar ("Faltam 28 notícias…"). Desligado (false) até o Pedro ver a imagem e aprovar. */
-var CP224={on:false};
+   e o fim da Capa deixa de cobrar ("Faltam 28 notícias…"). Ligado em 04/12 (Pedro viu a imagem: "De acordo. Pode seguir"). Para desfazer: on:false. */
+var CP224={on:true};
 function renderCapa(){nm186EmDia();
   const desenha=()=>{const v=$("#v-capa");if(!v)return;carregarCapaFixa();
   if(!FEED){if(v.querySelector(".cp.f4-pre"))return;  /* 121: o alto da Capa já desenhado com o feed-leve fica até a Capa de verdade */

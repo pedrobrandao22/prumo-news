@@ -6546,7 +6546,7 @@ html:root:not(.x211-nunca) .top.rolou{background:var(--bg)!important;-webkit-bac
 .po118-sw button{flex:1 1 auto;white-space:normal;line-height:1.2;padding:4px 10px}
 
 /* Atividade: cobertura fora da edição como as outras pílulas (curta, à esquerda; "fora da edição" menor) */
-.at-chip-fora{display:inline-flex!important;width:auto!important;justify-content:flex-start;text-align:left;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.at-chip-fora{display:inline-flex!important;width:auto!important;justify-content:flex-start;text-align:left;white-space:normal;overflow-wrap:anywhere;border-radius:16px;max-width:100%;overflow:visible}
 .at-chip-fora small{font-size:11.5px;opacity:.8;margin-left:3px}
 
 
@@ -6683,6 +6683,162 @@ html.fa214-esp #v-capa .art.paper:not(.foto) > svg,html.fa214-esp #posts .art.pa
 .nav .toque-cedo-b{opacity:1!important;animation:none!important;color:var(--ink)!important}
 #tc214{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 76px);transform:translate(-50%,8px);z-index:60;padding:8px 14px;border-radius:999px;background:var(--ink,#14213a);color:var(--bg,#fff);font:600 13.5px/1.2 var(--f-ui,system-ui);opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
 #tc214.on{opacity:.94;transform:translate(-50%,0)}
+/* 215 (02/12): a Capa sem piscar */
+/* volta ao app depois de muito tempo: a Capa velha some enquanto o app confere a edição (no máximo 1,5 s) e volta já certa */
+html.ab215-volta #v-capa>.cp{opacity:0}
+html:not(.ab215-volta) #v-capa>.cp{transition:opacity .16s ease-out}
+/* edição nova com o app aberto: a troca é suave e curta */
+html.ab215-vt::view-transition-old(root),html.ab215-vt::view-transition-new(root){animation-duration:.2s}
+@media (prefers-reduced-motion:reduce){html:not(.ab215-volta) #v-capa>.cp{transition:none}}
+/* 02/12 (Pedro: "sempre ter uma imagem"): toda notícia da Capa tem miniatura — também os dois destaques logo abaixo da
+   manchete (antes só texto) e os itens de lista de cada seção (miniatura menor, para a lista continuar compacta). */
+.cpi-li>.cpi-b>.cp-th{width:76px;align-self:flex-start;margin-top:2px}
+.cpi-d1>.cpi-b>.cp-th{align-self:flex-start;margin-top:4px}
+/* 216 (02/12): o que mudou desde que você leu — discreto */
+.mu216{margin:0 0 12px;font-family:var(--f-ui,inherit);font-size:13px;line-height:1.4;color:var(--muted)}
+.mu216 button{font:inherit;color:var(--accent);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+mark.mu216-n{background:none;color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent);text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-skip-ink:none}
+.cpx-up li.mu216-li>time::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:middle}
+/* 217 (02/12): comentários na matéria */
+.mc217-h{display:flex;align-items:baseline;gap:8px;margin:0 0 10px}
+.mc217-h b{font:700 12.5px/1 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.mc217-h span{font:500 13px/1 var(--f-ui);color:var(--muted)}
+.mc217-l{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:2px}
+.mc217-l button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;padding:8px 0;color:inherit;font:inherit;cursor:pointer}
+.mc217-l .av,.mc217-novo .av{flex:none;width:30px;height:30px;font-size:13px}
+.mc217-c{display:block;min-width:0;font:400 calc(15px*var(--fz,1))/1.4 var(--f-ui);color:var(--ink-2)}
+.mc217-c b{color:var(--ink);font-weight:650;margin-right:6px}
+.mc217-t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mc217-c b+.mc217-t{display:-webkit-box}
+.mc217-c i{display:block;font-style:normal;font-size:12.5px;color:var(--muted);margin-top:2px}
+.fc105-mc p.mc217-vz{margin:0 0 10px;font:400 14.5px/1.4 var(--f-ui);color:var(--muted)}
+.mc217-ver{display:block;background:none;border:0;padding:6px 0 10px;font:600 14px/1.2 var(--f-ui);color:var(--accent);cursor:pointer}
+.mc217-novo{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:6px 14px 6px 8px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--muted);font:400 15px/1.2 var(--f-ui);text-align:left;cursor:text}
+.mc217-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mc217-b .btn{min-height:40px;font-size:14px}
+/* 218 (03/12): o menu "Nesta matéria" sem ímã, sem aba escondida e sem mudar de largura */
+html.fs2 .fs2-cap-l{scroll-snap-type:none!important;scroll-padding-left:0!important;padding-left:0!important;touch-action:pan-x;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 20px),transparent)!important;mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 20px),transparent)!important}
+html.fs2 .fs2-cap-l>li:first-child{padding-left:8px}
+html.fs2 .fs2-cap-l li{scroll-snap-align:none!important}
+html.fs2 .fs2-cap-b.f113-corta{visibility:visible!important}
+html.fs2 .fs2-cap-b{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:pan-x;font-weight:600!important}
+/* a aba marcada fica mais forte sem ficar mais larga (traço em volta da letra, não negrito) */
+html.fs2 .fs2-cap-b[aria-current="true"]{font-weight:600!important;-webkit-text-stroke:.45px currentColor}
+html.fs2 .fs2-cap-b[aria-current="true"] i{-webkit-text-stroke:0}
+/* 219 (03/12, Pedro): o crédito da foto parecia um botão ("Arquivo · Ricardo Stuckert" numa pílula escura). Agora é só
+   um texto pequeno no canto da foto, sem fundo, e não responde a toque (o toque vai para a foto). O crédito aparece
+   uma vez só, dentro da imagem (Pedro, 03/12). Ele não pode sumir de lá: as fotos são de licença livre,
+   que exige dizer o autor. */
+.foto .cred,#layer .mat .cred{background:none!important;border-radius:0!important;padding:0!important;right:8px!important;bottom:6px!important;
+  font:500 10px/1.2 var(--f-ui)!important;letter-spacing:.01em;color:#fff!important;opacity:.95;text-shadow:0 1px 2px rgb(0 0 0 / .8),0 0 7px rgb(0 0 0 / .5);
+  pointer-events:none!important;cursor:default!important;text-decoration:none!important}
+/* 220 (03/12): folha de comentários */
+.clist li .cc8{min-width:44px!important;min-height:44px!important;margin:-6px -8px 0 auto!important;justify-content:center;-webkit-tap-highlight-color:transparent}
+.clist li .cc8 .ico{width:20px!important;height:20px!important}
+.clist li.cm220-pop .cc8 .ico{animation:cm220pop .42s ease-out}
+@keyframes cm220pop{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.clist li.cm220-pop .cc8 .ico{animation:none}}
+#cbox .clist li i .c-a[data-denc],#cbox .clist li i .c-a[data-apagar]{display:none}
+#cbox .clist li.cm220-ab i .c-a[data-denc],#cbox .clist li.cm220-ab i .c-a[data-apagar]{display:inline}
+#cbox .clist li i .cm220-m{letter-spacing:.08em;padding-inline:8px}
+#cbox .clist > li > div{-webkit-user-select:none;user-select:none}
+/* 04/12 (achado do testador): ao abrir o ⋯, "Apagar"/"Denunciar" entram na mesma linha e o ⋯ não cai para baixo */
+#cbox .clist li i{white-space:nowrap}
+#cbox .clist li.cm220-ab i .c-a{margin-left:2px;padding-inline:6px}
+/* 221 (03/12, Pedro): revisão geral de simplicidade — 1ª passada (Capa, matéria, Feed e comentários).
+   Regra e candidatos em fonte/REVISAO-SIMPLICIDADE.md. Cada bloco abaixo é independente: para desfazer um, apague o bloco. */
+
+/* R1. Feed: o crédito da foto igual ao da matéria — texto pequeno no canto de baixo, sem pílula e sem toque */
+.fcv .fcv-c{top:auto!important;bottom:8px!important;right:10px!important;background:none!important;border-radius:0!important;padding:0!important;
+  font:500 10px/1.2 var(--f-ui)!important;color:#fff!important;opacity:.95;text-shadow:0 1px 2px rgb(0 0 0 / .8),0 0 7px rgb(0 0 0 / .5);pointer-events:none!important;max-width:70%!important}
+
+/* R2. Matéria: o menu de seções sem o rótulo "NESTA MATÉRIA" (as abas já dizem o que são; sobra espaço para elas) */
+html.fs2 .fs2-cap-k{display:none!important}
+html.fs2 .fs2-cap-l>li:first-child{padding-left:0!important}
+
+/* R3. Matéria: palavras com explicação (glossário e pessoas) com marca mais leve — um pontilhado fino e cinza, igual para os dois */
+#layer .mat .gl{text-decoration:underline dotted!important;text-decoration-thickness:1px!important;text-decoration-color:color-mix(in srgb,var(--muted) 55%,transparent)!important;text-underline-offset:4px!important}
+
+/* R4. Matéria: lista "Atualizações" com a hora pequena e cinza, em linha própria (antes: laranja, grande e em negrito) */
+#layer .mat .cpx-up li>time{display:block!important;font:500 12.5px/1.3 var(--f-ui)!important;color:var(--muted)!important;letter-spacing:.01em;margin:0 0 1px!important}
+
+/* R5. Matéria, fim: sai a dica "ou deslize para o lado" e o atalho "Ver no feed"; "Seguir a cobertura" vira botão claro
+   (o único bloco escuro do fim passa a ser a "Próxima") */
+#layer .mat .mat-dica{display:none!important}
+#layer .mat .mat-rod [data-capair]{display:none!important}
+#layer .mat .mt158-seg>.btn{background:none!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+
+/* R6. Comentários: sai a fila de emojis acima da caixa de escrever (o teclado já tem emojis) */
+.sheet .vp99-emo{display:none!important}
+
+/* R7. Capa, fim: sai a linha "Atualizado hoje às…" (a hora da edição já está no alto) */
+#v-capa .cp-fim-at{display:none!important}
+
+/* R8. Matéria: as #hashtags saem do alto (ficavam entre a foto e o título) e vão para o fim do texto, menores */
+#layer .mat .ht-mat.rs221-fim{margin:18px 0 0!important;font-size:13px!important;opacity:.9}
+/* 222 (03/12): curtas — "Mais notícias" na Capa e o texto da curta no Feed */
+.ct222{display:grid;gap:22px;margin:4px 0 8px}
+.ct222-s h4{margin:0 0 2px;font:700 12px/1.2 var(--f-ui);letter-spacing:.09em;text-transform:uppercase;color:var(--c,var(--accent))}
+.ct222-s ul{list-style:none;margin:0;padding:0}
+.ct222-s li{border-top:1px solid var(--line)}
+.ct222-s li:first-child{border-top:0}
+.ct222-s li>button{display:block;width:100%;text-align:left;background:none;border:0;padding:11px 0;color:inherit;font:inherit;cursor:pointer}
+.ct222-s li b{display:block;font:600 calc(17px*var(--fz,1))/1.28 var(--f-display);color:var(--ink)}
+.ct222-x{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:4px 0 0;font:400 calc(14.5px*var(--fz,1))/1.42 var(--f-ui);color:var(--ink-2)}
+.ct222-s li i{display:block;margin-top:5px;font:400 12px/1.2 var(--f-ui);font-style:normal;color:var(--muted)}
+.ct222-s .ug{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#fff;background:#b3261e;border-radius:4px;padding:1px 5px;margin-right:6px}
+.ct222-s li.ct222-ex{display:none}
+.ct222-s.ct222-ab li.ct222-ex{display:block}
+.ct222-s.ct222-ab li.ct222-mais{display:none}
+.ct222-s li.ct222-mais>button{padding:10px 0;font:600 13.5px/1.2 var(--f-ui);color:var(--accent)}
+.ct222-tx{margin:0;font:400 calc(16.5px*var(--fz,1))/1.5 var(--f-text,var(--f-display));color:var(--ink)}
+.brv small.ct222-x{margin:3px 0 1px;font-weight:400;text-align:left}
+/* 223 (03/12): curtas com foto, carrosséis no Feed e giro "Mais notícias" */
+/* Capa: miniatura à direita */
+.ct222-s li.ct223-cf>button{display:grid;grid-template-columns:1fr 76px;column-gap:12px;align-items:start}
+.ct222-s li.ct223-cf>button>*{grid-column:1}
+.ct222-s li.ct223-cf .ct223-th{grid-column:2;grid-row:1 / span 3;width:76px;height:76px;border-radius:8px;overflow:hidden;background:var(--line);margin-top:2px}
+.ct222-s li.ct223-cf .ct223-th img{width:100%;height:100%;object-fit:cover;display:block}
+.ct222-s li.ct223-cf .ct223-th.ct223-semf{display:none}
+/* folha da curta */
+.ct223-fo{position:relative;margin:0 0 4px;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:var(--line)}
+.ct223-fo img{width:100%;height:100%;object-fit:cover;display:block}
+.ct223-fo.ct223-semf{display:none}
+.ct223-cr{position:absolute;right:8px;bottom:6px;font:400 10.5px/1.2 var(--f-ui);color:#fff;text-shadow:0 1px 2px rgb(0 0 0 / .7);pointer-events:none}
+/* Feed: carrossel de curtas */
+.ct223-p{padding:18px 0 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 6px}
+.ct223-ph{display:flex;align-items:baseline;gap:10px}
+.ct223-ph span{font:700 12px/1.2 var(--f-ui);letter-spacing:.09em;text-transform:uppercase;color:var(--c,var(--accent))}
+.ct223-ph em{font:400 13px/1.2 var(--f-ui);font-style:normal;color:var(--muted)}
+.ct223-p h3{margin:4px 0 12px;font:600 calc(20px*var(--fz,1))/1.25 var(--f-display);color:var(--ink)}
+.ct223-tr{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px;scroll-padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ct223-tr::-webkit-scrollbar{display:none}
+.ct223-sl{flex:0 0 84%;max-width:340px;scroll-snap-align:start;display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card,var(--bg));color:inherit;font:inherit;cursor:pointer;min-height:300px}
+.ct223-sl:only-child{flex-basis:100%;max-width:none}
+.ct223-im{position:relative;display:block;height:150px;background:var(--line);flex:none}
+.ct223-im img{width:100%;height:100%;object-fit:cover;display:block}
+.ct223-im.ct223-semf{display:none}
+.ct223-sl .ct223-tx{display:flex;flex-direction:column;gap:6px;padding:14px 14px 12px;flex:1;border-top:3px solid var(--c,var(--accent))}
+.ct223-sl.ct223-cfo .ct223-tx{border-top:0}
+.ct223-sl .ct223-tx b{font:600 calc(17.5px*var(--fz,1))/1.27 var(--f-display);color:var(--ink)}
+.ct223-sl .ct223-tx>span{font:400 calc(14.5px*var(--fz,1))/1.43 var(--f-ui);color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.ct223-sl.ct223-cfo .ct223-tx>span{-webkit-line-clamp:4}
+.ct223-sl .ct223-tx i{margin-top:auto;padding-top:6px;display:flex;justify-content:space-between;gap:8px;font:400 12px/1.2 var(--f-ui);font-style:normal;color:var(--muted)}
+.ct223-sl .ct223-tx i em{font-style:normal;white-space:nowrap}
+/* giro */
+.ct223-tl{background:linear-gradient(165deg,#263447,#10151d)}
+.ct223-tl .vn-tl-bg img{width:100%;height:100%;object-fit:cover;display:block}
+.ct223-st:not(.com-foto) .sg-bg{background:linear-gradient(170deg,color-mix(in srgb,var(--c,#345) 55%,#0d1117),#0d1117)}
+.ct223-av{background:#2b3a4f}
+.ct223-av i{font-style:normal;color:#fff;font-weight:700}
+.ct223-sx{margin:10px 0 0;font:400 calc(17px*var(--ssk,1))/1.45 var(--f-ui);color:#fff;text-shadow:0 1px 2px rgb(0 0 0 / .5)}
+.ct223-sm{display:block;margin-top:10px;font:400 12.5px/1.2 var(--f-ui);color:rgb(255 255 255 / .75)}
+.ct223-sf{display:flex;justify-content:center}
+.ct223-ler{display:inline-block;padding:10px 18px;border-radius:999px;background:rgb(255 255 255 / .16);color:#fff;font:600 14px/1 var(--f-ui);text-decoration:none;backdrop-filter:blur(6px)}
+.ct223-sl:not(.ct223-cfo) .ct223-tx{padding-top:18px}
+.ct223-sl:not(.ct223-cfo) .ct223-tx b{font-size:calc(20px*var(--fz,1))}
+.ct223-sl:not(.ct223-cfo) .ct223-tx>span{font-size:calc(15.5px*var(--fz,1));-webkit-line-clamp:9}
 /* 181: "só seguir" — só vale com o SQL de 17/11 (o corpo ganha a classe sg181-on) */
 .sg181-on .cp152-pub,.sg181-on [data-cfppub],.sg181-on .ce-pub.ma,.sg181-on .co160-am,.sg181-on .dm104-am,.sg181-on .fd104-ma,
 .sg181-on [data-pedir],.sg181-on [data-cancelar],.sg181-on .pf-ped,.sg181-on .cs123-ps,.sg181-on .cs123-cfg{display:none!important}
@@ -6965,7 +7121,7 @@ const nomeFonte=k=>FEED?.fontes?.[k]||k;
 const ALLSECS=()=>FEED?.secoes?.length?FEED.secoes:[{id:"politica",nome:"Política"}];
 const SECS=()=>{const all=ALLSECS(),ord=PREF.ordem2||[];const sorted=[...all].sort((a,b)=>{const ia=ord.indexOf(a.id),ib=ord.indexOf(b.id);return (ia<0?99+all.indexOf(a):ia)-(ib<0?99+all.indexOf(b):ib)});return sorted.filter(s=>!(PREF.ocultas||[]).includes(s.id))};
 const secOf=p=>p.secao||"politica";
-const secNome=id=>ALLSECS().find(s=>s.id===id)?.nome||id;
+const secNome=id=>ALLSECS().find(s=>s.id===id)?.nome||(id==="demais"?"Demais notícias":id);  /* 03/12: "demais" é a seção das curtas fora das seções (222) */
 const secCor=id=>`var(--s-${safeId(id)},var(--accent))`;
 const REGUA=()=>FEED?.regua||Object.keys(FEED?.fontes||{}).slice(0,10);
 const temaDe=p=>p.tema||p.tag||"";
@@ -7752,17 +7908,50 @@ function feedTxt(f){try{return JSON.stringify(sanear(JSON.parse(JSON.stringify(f
 function abreNaCapa(){try{return !navigator.webdriver||localStorage.getItem("prumo-teste-capa")==="1"}catch(e){return !navigator.webdriver}}
 function renderFeedInicial(){if(abreNaCapa()){window.__feedAdiado=true;return}renderFeed()}
 function prepararFeed(f){f=sanear(f)||f;FEED=f;document.body.classList.remove("semfeed");calcularNovidades();renderFeed();setTimeout(registrarConhecidas,4000);subEdicao();carregarRodadas()}
+/* ---------- 215 (02/12): a Capa já abre com a edição de agora ----------
+   Antes: com edição guardada no aparelho, a Capa saía na hora com a edição VELHA e, ~1 s depois, era trocada inteira pela nova
+   (a tela "piscava"). Agora, quem abre o app com rede espera o feed-leve (que já vem junto com a página, pré-carga do 000):
+   - mesma edição: desenha a guardada (nada mais é baixado);
+   - edição nova: desenha a Capa direto com o leve (como na 1ª visita); o detalhe entra depois, no lugar;
+   - sem feed-leve (ou leve mais velho que a guardada): desenha a guardada já e confere o feed.json por trás;
+   - a rede não respondeu em AB215.prazo: desenha a guardada; a nova, quando chegar, entra com transição suave se a pessoa
+     ainda não mexeu, ou fica guardada (NOVO) e entra quando a pessoa volta ao alto (nunca troca a tela debaixo do dedo).
+   Sem rede (navigator.onLine falso ou pedido que falha): a guardada na hora, como antes. */
+var AB215={esp:false,prazo:2500,veu:0};
+function ab215Guardada(cached){if(FEED)return;FEED=cached;document.body.classList.remove("semfeed");calcularNovidades();
+  if(typeof FEED_ADIADO==="undefined"||typeof RF_REAL!=="function"||typeof renderCapa!=="function"){renderFeedInicial();return}  // o resto do código ainda não rodou: ele desenha
+  if(VIEW==="feed"){renderFeed();return}
+  try{renderCapa()}catch(e){}
+  FEED_ADIADO=true;rfQuandoCalmo(()=>{if(FEED_ADIADO&&VIEW!=="feed"){FEED_ADIADO=false;try{RF_REAL()}catch(e){}}})}
+function ab215Quieto(){try{return (VIEW==="feed"||VIEW==="capa")&&scrollY<60&&!$("#layer").innerHTML&&!(typeof MEXEU!=="undefined"&&MEXEU)&&!(typeof MEXEU_CEDO!=="undefined"&&MEXEU_CEDO)}catch(e){return false}}
 async function loadFeed(){
+  if(AB215.esp)return;
   aplicarFonte();
   const cached=lsGet("radar-feed",null);fl119Conhecida(cached);
   if(!cached)document.body.classList.add("semfeed");
-  if(cached&&sanear(cached)){FEED=cached;document.body.classList.remove("semfeed");calcularNovidades();renderFeedInicial()}
-  try{const x=await fl119Obter(cached,!cached&&abreNaCapa());  // feed-leve.json + detalhe, ou o feed.json (119-feed-leve.js)
+  const okc=!!(cached&&sanear(cached));
+  const esperar=okc&&!FEED&&abreNaCapa()&&navigator.onLine!==false;
+  let venceu=false,tm=0;
+  if(esperar){AB215.esp=true;tm=setTimeout(()=>{venceu=true;AB215.esp=false;ab215Guardada(cached)},AB215.prazo)}
+  else if(okc){FEED=cached;document.body.classList.remove("semfeed");calcularNovidades();renderFeedInicial()}
+  try{let L0;
+    if(esperar){L0=await fl119LevePedido();  // sem leve (ou leve mais velho que a guardada): não espera o feed.json inteiro
+      if(!venceu&&!fl119Decide(cached,L0)){clearTimeout(tm);venceu=true;AB215.esp=false;ab215Guardada(cached)}}
+    let x=await fl119Obter(cached,abreNaCapa()&&(!cached||(esperar&&!venceu)),L0);  // feed-leve.json + detalhe, ou o feed.json (119-feed-leve.js)
+    clearTimeout(tm);AB215.esp=false;
     const eraOff=OFFLINE;OFFLINE=false;
-    if(x.leve){fl119Pintar(x);AVISO_FEED_OK=true;avisoAtrasoDepois();return}  // primeira visita pelo leve: o aviso de atraso também vale
+    if(x.leve&&venceu){let f;try{f=await fl119Juntar(x.leve)}catch(e){const r=await fetch("feed.json",{cache:"no-cache"});if(!r.ok)throw 0;f=await r.json()}x={f}}  // a guardada já está na tela
+    if(x.leve){fl119Pintar(x);AVISO_FEED_OK=true;avisoAtrasoDepois();return}  // a Capa pelo leve (1ª visita, ou edição nova)
     const f=x.f;
-    if(!cached||!fl119Igual(cached,x)){prepararFeed(f);fl119Guardar(f)}else{if(eraOff)renderPosts();else setTimeout(registrarConhecidas,4000);subEdicao();carregarRodadas()}}
-  catch(e){OFFLINE=true;if(!cached)$("#posts").innerHTML=`<div class="empty"><b>Não consegui carregar as notícias</b>Verifique a conexão. O Prumo tenta de novo sozinho quando você voltar ao app.<button type="button" class="btn" data-retry style="margin-top:12px">Tentar de novo</button></div>`;else{renderPosts();if(VIEW==="capa")renderCapa()}}
+    if(!cached||!fl119Igual(cached,x)){
+      if(venceu&&FEED){fl119Guardar(f);
+        if(ab215Quieto()&&typeof ab215Troca==="function")ab215Troca(()=>prepararFeed(f));
+        else if(typeof mostrarPilula==="function"){NOVO=f;mostrarPilula(Math.max(1,diffFeed(f)))}
+        else prepararFeed(f)}
+      else{prepararFeed(f);fl119Guardar(f)}}
+    else{if(esperar&&!venceu)ab215Guardada(cached);if(eraOff)renderPosts();else setTimeout(registrarConhecidas,4000);subEdicao();carregarRodadas()}}
+  catch(e){clearTimeout(tm);AB215.esp=false;OFFLINE=true;if(esperar&&!venceu)ab215Guardada(cached);
+    if(!cached)$("#posts").innerHTML=`<div class="empty"><b>Não consegui carregar as notícias</b>Verifique a conexão. O Prumo tenta de novo sozinho quando você voltar ao app.<button type="button" class="btn" data-retry style="margin-top:12px">Tentar de novo</button></div>`;else{try{renderPosts();if(VIEW==="capa")renderCapa()}catch(_){}}}
   AVISO_FEED_OK=true;avisoAtrasoDepois()
 }
 /* ---------- abertura leve: a Capa sai do feed-leve.json; o detalhe (texto, links, gráficos…) chega logo depois ---------- */
@@ -7795,8 +7984,8 @@ function fl119Montar(j,d){const meta=j&&j._leve;
 async function fl119Juntar(L){const r=await fetch(L.det);if(!r.ok)throw new Error("fl119 det "+r.status);const d=await r.json();
   const f=fl119Montar(JSON.parse(L.txt),d);FL119.v.set(f,L.v);return f}
 /* a edição que vale agora: {igual} (a mesma que já está na tela), {leve} (desenhar a Capa já) ou {f} (o feed inteiro) */
-async function fl119Obter(atual,podeLeve){
-  const L=await fl119LevePedido();
+async function fl119Obter(atual,podeLeve,L0){
+  const L=L0!==undefined?L0:await fl119LevePedido();  // 215: a abertura já leu o leve (para decidir se espera) e passa aqui
   if(L){const vAtual=atual&&FL119.v.get(atual);
     if(vAtual&&vAtual===L.v)return {igual:true};
     const velho=atual&&Date.parse(L.atualizado_em||"")<Date.parse(atual.atualizado_em||"");  // o robô ainda não refez o leve
@@ -7805,6 +7994,9 @@ async function fl119Obter(atual,podeLeve){
       try{return {f:await fl119Juntar(L)}}catch(e){}}}
   const r=await feedPedido();if(!r.ok)throw 0;return {f:await r.json()}}
 /* a mesma edição? (pela versão, sem comparar o texto inteiro, quando dá) */
+/* 215: o leve basta para decidir já? (a mesma edição da guardada, ou uma mais nova) — senão o app vai ao feed.json */
+function fl119Decide(atual,L){if(!L)return false;const vAtual=atual&&FL119.v.get(atual);if(vAtual&&vAtual===L.v)return true;
+  return !(atual&&Date.parse(L.atualizado_em||"")<Date.parse(atual.atualizado_em||""))}
 function fl119Igual(atual,x){if(x.igual)return true;if(!atual)return false;const ig=feedTxt(x.f)===JSON.stringify(atual);
   if(ig){const v=FL119.v.get(x.f);if(v)FL119.v.set(atual,v)}return ig}
 /* guarda a edição no aparelho com a versão dela ("prumo-fl-v" diz de que versão é o "radar-feed") */
@@ -8063,6 +8255,10 @@ function capaSeMudou(){const v=$("#v-capa");if(!v||!v.querySelector(".cpi")||cap
    107 (comentários de amigos), 116 (aviso da rodada); 141 troca no lugar só o que mudou (a Capa não pisca);
    depois 159 ("Para acompanhar", sino, balança), 168 (hora da última novidade, agenda que já passou) e 184 (card dos
    indicadores na coluna do lado, contagem do card visto). */
+/* 224 (04/12, Leitor: "Capa comprida e repetitiva: as mesmas notícias do topo voltam em Para acompanhar e Últimas").
+   Com CP224.on, "Para acompanhar" e "Últimas" só trazem o que ainda NÃO apareceu como cartão mais acima (5 no máximo cada)
+   e o fim da Capa deixa de cobrar ("Faltam 28 notícias…"). Ligado em 04/12 (Pedro viu a imagem: "De acordo. Pode seguir"). Para desfazer: on:false. */
+var CP224={on:true};
 function renderCapa(){nm186EmDia();
   const desenha=()=>{const v=$("#v-capa");if(!v)return;carregarCapaFixa();
   if(!FEED){if(v.querySelector(".cp.f4-pre"))return;  /* 121: o alto da Capa já desenhado com o feed-leve fica até a Capa de verdade */
@@ -8079,22 +8275,24 @@ function renderCapa(){nm186EmDia();
     if(rel.length){rel.forEach(p=>usados.add(p.id));h+=`<div class="cp-rel"><span>Relacionadas</span>${rel.map(p=>cpItem(p,{tam:"rel"})).join("")}</div>`}}
   /* 208: "Acabou de sair" logo depois da manchete */
   try{h+=ac208HTML("capa")}catch(e){}
-  if(dest.length)h+=`<div class="cp-dest">${dest.map((p,i)=>cpItem(p,{tam:i<2?"d1":"d2",sub:true,arte:i>=2})).join("")}</div>`;
+  if(dest.length)h+=`<div class="cp-dest">${dest.map((p,i)=>cpItem(p,{tam:i<2?"d1":"d2",sub:true,arte:true})  /* 02/12 (Pedro): toda notícia da Capa tem imagem */).join("")}</div>`;
   h+=dia1min(ps);h+=instHTML();
   h+=capaIndicadores();
-  const NSEC={politica:5,economia:5};
+  const NSEC={politica:5,economia:5};const naTela=new Set(usados);  /* 224: o que já apareceu como cartão */
   SECS().forEach(s=>{const l=ord.filter(p=>secOf(p)===s.id&&!usados.has(p.id)).slice(0,NSEC[s.id]||3);if(!l.length)return;
-    h+=`<div class="cp-h"><h3><i style="background:${secCor(s.id)}"></i>${esc(s.nome)}</h3><button type="button" data-capasec="${esc(s.id)}">Ver a seção ›</button></div><div class="cp-sl">${l.map((p,i)=>cpItem(p,{tam:i?"li":"um",sub:!i,arte:!i})).join("")}</div>`});
-  const acomp=ps.filter(p=>typeof cobTemPagina==="function"&&cobTemPagina(p)).sort((a,b)=>tms(ultimaAtualizacao(b)||b.hora)-tms(ultimaAtualizacao(a)||a.hora)).slice(0,8);
+    l.forEach(p=>naTela.add(p.id));
+    h+=`<div class="cp-h"><h3><i style="background:${secCor(s.id)}"></i>${esc(s.nome)}</h3><button type="button" data-capasec="${esc(s.id)}">Ver a seção ›</button></div><div class="cp-sl">${l.map((p,i)=>cpItem(p,{tam:i?"li":"um",sub:!i,arte:true})).join("")}</div>`});
+  const acomp=ps.filter(p=>typeof cobTemPagina==="function"&&cobTemPagina(p)&&!(CP224.on&&naTela.has(p.id))).sort((a,b)=>tms(ultimaAtualizacao(b)||b.hora)-tms(ultimaAtualizacao(a)||a.hora)).slice(0,CP224.on?5:8);
+  try{if(typeof ct222Capa==="function")h+=ct222Capa()}catch(e){}  /* 222/223 (03/12): "Mais notícias", as curtas por seção, logo depois das seções e antes de "Para acompanhar" (Pedro) */
   if(acomp.length)h+=`<div class="cp-h"><h3>Para acompanhar</h3></div><ul class="cp-l">${acomp.map(p=>{const et=cobEtapaAtual(p);return `<li><button type="button" data-cobpag="${esc(p.id)}"><span class="s">${esc(quando(ultimaAtualizacao(p)||p.hora))}</span><b>${esc(temaDe(p)||versao(p,L).titulo)}${et?" · "+esc(et):p.status==="ao_vivo"?" · ao vivo":p.status==="encerrada"?" · encerrada":""}</b></button></li>`}).join("")}</ul>`;
-  const ult=tickerItens(8);
+  const ult=CP224.on?tickerItens(14).filter(i=>!naTela.has(i.pid)).slice(0,5):tickerItens(8);
   if(ult.length)h+=`<div class="cp-h"><h3>Últimas</h3></div><ul class="cp-l">${ult.map(i=>{const p=pautaById(i.pid);return `<li><button type="button" data-capair="${esc(i.pid)}"><span class="s">${i.hora?esc(horaDia(i.hora))+" · ":""}${esc(p?temaDe(p)||secNome(i.sec):secNome(i.sec))}</span><b>${esc(i.txt)}</b></button></li>`}).join("")}</ul>`;
   const hj=hojeSP(),am=somaDias(hj,1),ag=(FEED.agenda||[]).map(a=>({...a,_d:agData(a,hj)})).filter(a=>a._d===hj||a._d===am||(fimDeSemana()&&a._d>am&&a._d<=somaDias(hj,7))).sort((x,y)=>x._d.localeCompare(y._d)||agMin(x)-agMin(y)).slice(0,fimDeSemana()?14:99);
   if(ag.length)h+=`<div class="cp-h"><h3>${fimDeSemana()?"Agenda da semana":"Agenda"}</h3></div><ul class="cp-l">${ag.map(a=>{const pid=agPid(a);return `<li><button type="button" ${pid?`data-capair="${esc(pid)}"`:"disabled"}><span class="s">${agDiaTxt(a._d,hj,am)}${agHoraTxt(a)?" · "+esc(agHoraTxt(a)):""}</span><b>${esc(a.texto)}</b></button></li>`}).join("")}</ul>`;
   const enq=ps.filter(p=>p.enquete&&(p.enquete.opcoes||[]).length);const pend=S.uid&&S.membro?enq.filter(p=>meuVoto(p.id)==null).length:0;const qz=(FEED.quiz||[]).length&&!(S.quiz||{})[S.uid||"eu"];
   if(qz||pend)h+=`<button type="button" class="cp-int" data-vgo="play"><span><b>${qz?"Quiz do dia":"Enquetes"}</b><span>${[qz?`${FEED.quiz.length} perguntas sobre esta edição`:"",pend?`${pend} ${pend===1?"enquete espera":"enquetes esperam"} o seu voto`:""].filter(Boolean).join(" · ")}</span></span><span class="chev" aria-hidden="true">›</span></button>`;
   const falta=ps.filter(p=>!lidaAtual(p)).length;
-  h+=`<div class="cp-fim">${falta?`<b>Faltam ${falta} ${falta===1?"notícia":"notícias"} para ficar em dia</b><button type="button" class="btn ghost" data-vgo="feed" style="margin-top:6px">Abrir o feed</button>`:`<b>Você está em dia</b><span>Leu tudo desta edição. A próxima atualização aparece aqui.</span>`}<span class="cp-fim-at">Atualizado ${esc(diaHora(horaEdicaoIso()))}.</span></div></div>`;
+  h+=`<div class="cp-fim">${falta?(CP224.on?`<b>Esse é o principal de hoje</b><span>${falta===1?"Há mais 1 notícia":`Há mais ${falta} notícias`} no Feed, se quiser seguir.</span>`:`<b>Faltam ${falta} ${falta===1?"notícia":"notícias"} para ficar em dia</b>`)+`<button type="button" class="btn ghost" data-vgo="feed" style="margin-top:6px">Abrir o feed</button>`:`<b>Você está em dia</b><span>Leu tudo desta edição. A próxima atualização aparece aqui.</span>`}<span class="cp-fim-at">Atualizado ${esc(diaHora(horaEdicaoIso()))}.</span></div></div>`;
   v.innerHTML=h;lenteBotao()};
   if(!CP200_PRONTA){desenha();return}  /* ainda carregando (edição guardada, 029): só o desenho, como antes dos complementos */
   const monta=()=>{desenha();
@@ -8211,7 +8409,7 @@ function mt202Monta(pid,manter){const p=pautaById(pid);if(!p)return;const L=lent
   const ups=(Array.isArray(p.atualizacoes)?p.atualizacoes:[]).filter(x=>x&&x.texto).slice().sort((a,b)=>tms(b.hora)-tms(a.hora));
   if(ups.length)h+=`<div class="cpx-bl"><b>Atualizações</b><ul class="cpx-up">${ups.map(x=>`<li data-dt185-ref="${esc(dataSP(x.hora))}"><time>${esc(horaDia(x.hora))}</time>${esc(x.texto)}</li>`).join("")}</ul></div>`;
   const nx=matProx(p.id);h+=matRel(p,nx);
-  h+=`<div class="mat-pe">${nx?`<button type="button" class="mat-prox" data-matprox="${esc(nx.id)}"><span>Próxima</span><b>${esc(versao(nx,L).titulo)}</b><i aria-hidden="true">›</i></button><small class="mat-dica">ou deslize para o lado</small>`:""}${typeof cobTemPagina==="function"&&cobTemPagina(p)?`<button type="button" class="btn ghost" data-cobpag="${id}">Acompanhar esta cobertura</button>`:""}<div class="mat-rod"><button type="button" class="cpx-fontes" data-cpfontes="${id}">Fontes e quem noticiou ›</button>${f&&f.credito?`<span class="cpx-fontes">${esc(creditoCurto(f.credito))}</span>`:""}<button type="button" class="cpx-fontes" data-capair="${id}">Ver no feed</button></div></div></div></article></div>`;
+  h+=`<div class="mat-pe">${nx?`<button type="button" class="mat-prox" data-matprox="${esc(nx.id)}"><span>Próxima</span><b>${esc(versao(nx,L).titulo)}</b><i aria-hidden="true">›</i></button><small class="mat-dica">ou deslize para o lado</small>`:""}${typeof cobTemPagina==="function"&&cobTemPagina(p)?`<button type="button" class="btn ghost" data-cobpag="${id}">Acompanhar esta cobertura</button>`:""}<div class="mat-rod"><button type="button" class="cpx-fontes" data-cpfontes="${id}">Fontes e quem noticiou ›</button><button type="button" class="cpx-fontes" data-capair="${id}">Ver no feed</button></div></div></div></article></div>`;
   Ly.innerHTML=h;const m=Ly.querySelector(".mat");if(!manter&&m)m.scrollTop=0;
   if(vazio&&pushH())HST++
   /* 19/11: a arte espera a foto (ver mt202Espera, no fim) */
@@ -8243,7 +8441,19 @@ function matTempo(p){
   try{p=mc1111Tempo(p)}catch(e){}
   const h0=(()=>{const vt=(Array.isArray(p.visuais)?p.visuais:[]).find(v=>v&&v.tipo==="linha_do_tempo"&&Array.isArray(v.itens)&&v.itens.length>=2);let its=[],tit="Como a história andou";
   if(vt){tit=vt.titulo||tit;its=vt.itens.filter(i=>i&&i.texto).map(i=>({q:String(i.quando||""),t:String(i.texto)}))}
-  else{const ts=(Array.isArray(p.titulos)?p.titulos:[]).filter(x=>x&&x.titulo&&x.hora);if(ts.length>=3&&tms(ts[ts.length-1].hora)-tms(ts[0].hora)>36*3600e3)its=ts.map(x=>({q:dataCurta(String(x.hora).slice(0,10)),t:x.titulo,r:dataSP(x.hora)}))}
+  /* 04/12 (Leitor): a linha feita dos títulos antigos (a) repetia quase a mesma linha a cada rodada e (b) punha a data em
+     que o Prumo escreveu, não a do fato (fechamento de quarta aparecia em "3 de dez"). Agora: só entra quando a notícia
+     não tem a lista "Atualizações" (que já conta a mesma história), títulos parecidos em sequência viram um só (fica o
+     mais novo) e, quando o título diz o dia ("quarta (2)", "(1/12)"), a data mostrada é a do fato. */
+  else if((p.atualizacoes||[]).filter(u=>u&&u.texto).length<2){let ts=(Array.isArray(p.titulos)?p.titulos:[]).filter(x=>x&&x.titulo&&x.hora);
+    const tk=t=>new Set((String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().match(/[a-z0-9]{4,}/g)||[])),
+      par=(a,b)=>{const A=tk(a),B=tk(b);let i=0;A.forEach(w=>{if(B.has(w))i++});return i>=3&&i/Math.max(1,Math.min(A.size,B.size))>=.6};
+    ts=ts.filter((x,k)=>!(ts[k+1]&&par(x.titulo,ts[k+1].titulo)));
+    const dia=x=>{const iso=String(x.hora).slice(0,10),m=String(x.titulo).match(/\((\d{1,2})(?:\/(\d{1,2}))?\)/);if(!m)return iso;
+      let y=+iso.slice(0,4),mo=+iso.slice(5,7);const d=+m[1],hd=+iso.slice(8,10);if(d<1||d>31)return iso;
+      if(m[2]){const mm=+m[2];if(mm<1||mm>12)return iso;if(mm>mo+1)y--;mo=mm}else if(d>hd+1){mo--;if(mo<1){mo=12;y--}}
+      return `${y}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}`};
+    if(ts.length>=3&&tms(ts[ts.length-1].hora)-tms(ts[0].hora)>36*3600e3)its=ts.map(x=>({q:dataCurta(dia(x)),t:x.titulo,r:dataSP(x.hora)}))}
   if(its.length<2)return "";return `<div class="mat-tl"><b>${esc(tit)}</b><ol>${its.slice(-7).map((i,k,a)=>`<li${k===a.length-1?' class="ult"':""}${i.r?` data-dt185-ref="${esc(i.r)}"`:""}><time>${esc(i.q)}</time><span>${esc(i.t)}</span></li>`).join("")}</ol></div>`})();
   /* 104: data que ainda vai acontecer aparece como próximo passo */
   const h1=(h=>{if(!h)return h;try{const tp=document.createElement("template");tp.innerHTML=h;
@@ -8499,7 +8709,7 @@ async function checarFeed(forcar){
     if(igual){if(forcar)toast("Nada novo desde as "+hhmm(FEED.atualizado_em));return}
     fl119Guardar(f);
     const quieto=(VIEW==="feed"||VIEW==="capa")&&scrollY<60&&!$("#layer").innerHTML;
-    if(forcar||quieto){aplicarNovo(f);if(forcar)toast("Atualizado: edição das "+hhmm(f.atualizado_em))}
+    if(forcar){aplicarNovo(f);toast("Atualizado: edição das "+hhmm(f.atualizado_em))}else if(quieto){ab215Troca(()=>aplicarNovo(f))}  /* 215: a troca sozinha entra suave, sem piscar */
     else{NOVO=f;mostrarPilula(Math.max(1,diffFeed(f)))}
   }catch(e){window.CHK_FALHOU=Date.now();if(forcar)toast("Sem conexão agora. Tente de novo.")}
 }
@@ -9556,13 +9766,16 @@ window.addEventListener("click",e=>{const el=e.target&&e.target.closest&&e.targe
 function corUltima(p){const c=(p&&p.correcoes||[]).filter(x=>x&&x.texto);if(!c.length)return null;return c.reduce((a,b)=>tms(b.hora)>tms(a.hora)?b:a)}
 function corRecente(p){const c=corUltima(p);return !!(c&&c.hora&&Date.now()-tms(c.hora)<48*3600e3)}
 function matCorSelo(p){const c=corUltima(p);if(!c)return "";
+  /* 04/12 (Leitor): correção de semanas atrás aparecia no topo como "Correção de quinta-feira" e parecia ser de ontem.
+     O selo do topo só vale nas primeiras 48 horas; depois a correção fica só no quadro "Correções", com dia e mês. */
+  if(!(c.hora&&Date.now()-tms(c.hora)<48*3600e3))return "";
   /* 20/11 (testador): o selo "Corrigida segunda-feira" ficava numa versão de dias depois, e a pessoa entendia que os números
      de hoje tinham sido corrigidos; correção de antes da última atualização vira "Correção de <dia>" (vale para a anterior) */
   try{const u=typeof ultimaAtualizacao==="function"&&ultimaAtualizacao(p),tc=Date.parse(c.hora||""),tu=Date.parse(u||"");
     if(tc&&tu&&tu-tc>6*3600e3)return `<button type="button" class="mat-corr mat-corr-ant" data-matcorr>Correção de ${esc(diaHora(c.hora))} (versão anterior)</button>`}catch(e){}
   return `<button type="button" class="mat-corr" data-matcorr>${c.hora?"Corrigida "+esc(diaHora(c.hora)):"Corrigida"}</button>`}
 function matCorBloco(p){const c=(p.correcoes||[]).filter(x=>x&&x.texto);if(!c.length)return "";
-  return `<div class="mat-fix" id="mat-fix"><b>${c.length>1?"Correções":"Correção"}</b>${c.map(x=>`<p>${x.hora?`<span>${esc(diaHora(x.hora))}</span> `:""}${esc(x.texto)}</p>`).join("")}</div>`}
+  return `<div class="mat-fix" id="mat-fix"><b>${c.length>1?"Correções":"Correção"}</b>${c.map(x=>`<p>${x.hora?`<span>${esc(Date.now()-tms(x.hora)>5*864e5?dataCurta(String(x.hora).slice(0,10)):diaHora(x.hora))}</span> `:""}${esc(x.texto)}</p>`).join("")}</div>`}
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-matcorr]");if(!b)return;e.stopPropagation();const el=document.getElementById("mat-fix");if(el)el.scrollIntoView({behavior:"smooth",block:"center"})});
 
 /* resumo com título próprio (fechamento da noite, semana no fim de semana) */
@@ -19068,6 +19281,8 @@ function ft157Cred(c){let t=String(c==null?"":c);if(!t)return t;
    .replace(/Brazilian Government/g,"Governo Federal").replace(/State Government Photographer/g,"Governo estadual")
    .replace(/\s+at\s+\w+\s+Wikipedia/g,"").replace(/\s+in contract with a local company/g,"").replace(/\s+edit by\s+/g," (edição de ")
    .replace(/\(Public domain\)/gi,"(domínio público)").replace(/\.\s*(?=\/)/,"");
+  /* escrita não latina (persa, árabe, hebraico, hindi…) no crédito fica ilegível para o leitor: sai, com o rótulo "عکاس:" */
+  t=t.replace(/[^\s\/()]*[\u0590-\u08FF\u0900-\u0DFF\u0E00-\u0EFF\u1000-\u109F\uFB1D-\uFDFF\uFE70-\uFEFF][^\/()]*?(?=\s*(?:\/|\(|$))/g,"").replace(/:\s*(?=\/|$)/,": autor desconhecido").replace(/^\//,"autor desconhecido/");
   t=t.replace(/(\(edição de [^()/]*)(?=\/)/,"$1)").replace(/:\s*\/\s*(Wikimedia|Commons)/,": autor desconhecido/$1").replace(/\s{2,}/g," ").replace(/\s+\//g,"/").replace(/\/\s+/g,"/").trim();
   return t}
 
@@ -19133,7 +19348,7 @@ function ft157PessoaDaFoto(f){const A=ft157Prep();const nm=faNome(f.url);
     if(x)return {nome,chaves:x.chaves||[]};if(FEED&&FEED.pessoas&&FEED.pessoas[nome])return {nome,chaves:[nome]}}
   return null}
 function ft157PropriaOk(p,f){if(!f||!faValida(f))return false;if(ft157Bloq(f))return false;
-  const pe=ft157PessoaDaFoto(f);if(!pe)return true;if(p.foto_arquivo==="tema")return false;
+  const pe=ft157PessoaDaFoto(f);if(!pe)return true;if(p.foto_arquivo==="tema"&&!(typeof FT187_OBITO!=="undefined"&&FT187_OBITO.test(ft157Frase(String((p.neutro||{}).titulo||"")))))return false;
   const tit=String((p.neutro||{}).titulo||"");return [pe.nome].concat(pe.chaves).some(k=>typeof k==="string"&&k&&posPalavra(tit,k)>=0)}
 
 /* sem repetir foto na edição; a de maior prioridade escolhe primeiro; sem foto que sirva, fica a ilustração */
@@ -21089,6 +21304,8 @@ function ft187FotosLugar(A,nome,ra){const ck=(A.gerado||"")+"|"+nome;if(A===FOTO
    principal do título ou o órgão da pessoa; (3) o estádio do mandante; (4) o assunto do título, da tag ou do subtítulo; (5) o tema
    da editoria/subtema e a foto padrão da editoria. Lugar ou assunto brasileiro continua fora de notícia de fora do
    Brasil, e as fotos bloqueadas (157) continuam bloqueadas. */
+/* 02/12 (Pedro): no obituário o retrato de quem morreu vale, mesmo com "foto_arquivo":"tema". Igual ao OBITO de tools/paginas.py */
+var FT187_OBITO=/^\s*(?:Morre[um]?|Faleceu?)\b|\bmorre aos \d|\bMorte de [A-ZÀ-Ý]/;
 var FT187_TRAGICO=/\b(mort[eoa]s?|morre|morreu|morrem|matou|mata|assassin|pres[oa]s?\b|prisão|prende|detid|acidente|ataque|atentado|tiroteio|velório|enterro|luto|desaparec|internad|interna[çc]|UTI\b|hospita|cirurgi|cassa|cassação|condena|réu\b|inelegív|denunciad)/i;
 /* corretor 19/11 (causa fotos-2): três brechas da regra aberta de 18/11 à noite.
    (a) "Governo Trump", "gestão Lula": o nome é adjetivo do governo, não a pessoa do fato; não dá retrato nem "Quem é".
@@ -21128,7 +21345,7 @@ faListas=function(p,A){const L=[];if(!A||!p)return L;if(A===FOTOS_ARQ)ft157Prep(
     sub=typeof p.subtitulo==="string"?p.subtitulo:"",extra=[p.tag,p.tema].filter(x=>typeof x==="string"&&x).join(" · "),sec=secOf(p),T=A.temas||{};
   let fo=null;const fora=()=>{if(fo===null)fo=!!ft157Fora(p);return fo};
   const ditos=new Set(),esp=sec==="esportes";const pega=(l,lugar)=>{if(!Array.isArray(l))return;const k=l.map(f=>f&&f.url).sort().join("|");const ok=l.filter(f=>faValida(f)&&!ft157Bloq(f)&&!(lugar&&fora()&&ft157Br(f))&&!(lugar&&ft187OutroLugar(f,ditos))&&!(esp&&ft187JogoAlheio(f,tit)));if(ok.length&&!L.some(x=>x.ft187o===k)){ok.ft187o=k;L.push(ok)}};
-  if(p.foto_arquivo!=="tema"||!FT187_TRAGICO.test(tit)){const pe=ft157Pessoa(ft187SemGoverno(fr),A);if(pe)pega(pe.fotos,false)}
+  if(p.foto_arquivo!=="tema"||!FT187_TRAGICO.test(tit)||FT187_OBITO.test(fr)){const pe=ft157Pessoa(ft187SemGoverno(fr),A);if(pe)pega(pe.fotos,false)}
   ft187Lugares(ft187SemGoverno(fr),A).forEach(([nome,ra,br])=>{if(br&&fora())return;ditos.add(nome);(FT187_DENTRO[nome]||[]).forEach(x=>ditos.add(x));const ok=ft187FotosLugar(A,nome,ra).filter(f=>!(esp&&ft187JogoAlheio(f,tit)));if(ok.length&&!L.some(x=>x.ft187n===nome)){ok.ft187n=nome;L.push(ok)}});
   const md=ft187Mandante(p,fr,A).filter(f=>!ft187JogoAlheio(f,tit));if(md.length)L.push(md);
   /* assunto: em Esportes, só assunto de esporte (Japão no jogo da Seleção não é Tóquio) e nunca o clube numa final (campo neutro) */
@@ -21345,7 +21562,7 @@ function rp204Base(manter){
   /* 20/11 (testador): da mais nova para a mais velha (notas de dois dias apareciam antes das de minutos) */
   const br=FILTRO[0]==="_"?[]:(FEED.breves||[]).filter(b=>(FILTRO==="tudo"&&!(PREF.ocultas||[]).includes(b.secao||"politica"))||(b.secao||"politica")===FILTRO).map((b,i)=>[b,i]).sort((x,y)=>(tms(y[0].hora)||0)-(tms(x[0].hora)||0)||x[1]-y[1]).map(z=>z[0]);
   const at=new Date(FEED.atualizado_em);
-  $("#extra").innerHTML=`<div class="done gut" id="emdia"></div>${br.length?`<div class="sec gut"><h4>Outras notícias</h4><ul class="brv">${(window.BREVES=br,br).map((b,bi)=>`<li><button type="button" class="brv-b" data-breve="${bi}">${b.urgente&&tms(b.hora)&&Date.now()-tms(b.hora)<3*3600e3?`<em class="ug">Urgente</em>`:""}${esc(b.titulo)}</button><span>${esc(secNome(b.secao||"politica"))} · ${esc(nomeFonte(b.fonte))}</span></li>`).join("")}</ul></div>`:""}
+  $("#extra").innerHTML=`<div class="done gut" id="emdia"></div>${br.length?`<div class="sec gut"><h4>Mais notícias</h4><ul class="brv">${(window.BREVES=br,br).map((b,bi)=>`<li><button type="button" class="brv-b" data-breve="${bi}">${b.urgente&&tms(b.hora)&&Date.now()-tms(b.hora)<3*3600e3?`<em class="ug">Urgente</em>`:""}${esc(b.titulo)}${b.texto?`<small class="ct222-x">${esc(b.texto)}</small>`:""}</button><span>${esc(secNome(b.secao||"politica"))} · ${esc(nomeFonte(b.fonte))}</span></li>`).join("")}</ul></div>`:""}
   <div class="foot gut"><p><b>Atualizado ${isNaN(at)?"":esc(diaHora(horaEdicaoIso()))}.</b> A edição completa sai às 6h52 e é atualizada de 2 em 2 horas, às 9h48, 11h48, 13h48, 15h48, 17h48, 19h48 e 21h48; manchetes e indicadores são conferidos de hora em hora.</p><p>Os resumos são escritos pelo Prumo a partir das matérias, sem copiar texto. As versões de direita e de esquerda são escritas pelo Prumo com os mesmos fatos. As fotos vêm de acervos de uso livre, sempre com crédito (Agência Brasil, Senado, Câmara e Wikimedia Commons); quando não há foto, o Prumo usa um desenho.</p></div>`;
   atualizarEmDia();
 }
@@ -23822,13 +24039,38 @@ function ft213Ok(f,txt){if(!f||typeof f.url!=="string")return true;const n=ft213
   const txt=ft213N(String((p.neutro||{}).titulo||"")+" "+(typeof p.subtitulo==="string"?p.subtitulo:""));
   return L.map(l=>{if(!Array.isArray(l))return l;const r=l.filter(f=>ft213Ok(f,txt));if(r.length===l.length)return l;r.ft157o=l.ft157o;return r}).filter(l=>!Array.isArray(l)||l.length)}catch(e){return L}}}
 
-/* 2. a escolha do robô das páginas */
-var FT213_ESC=null;
-function ft213Carrega(){try{fetch("m/fotos.json?t="+Math.floor(Date.now()/3e5),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
-  if(d&&typeof d==="object"&&d.mapa&&typeof d.mapa==="object"){FT213_ESC=d;try{for(const k in FA_CACHE)delete FA_CACHE[k]}catch(e){}}}).catch(()=>{})}catch(e){}}
-function ft213Vale(){const F=typeof FEED!=="undefined"&&FEED;return !!(FT213_ESC&&F&&FT213_ESC.feed&&F.atualizado_em&&FT213_ESC.feed===F.atualizado_em)}
+/* 2. a escolha do robô das páginas
+   02/12 (Pedro: a morte de Warren Buffett apareceu sem imagem; "melhor uma imagem que não represente 100% do que
+   nenhuma"). A escolha do robô só valia quando m/fotos.json era da MESMA edição que o app tinha aberto, era lida uma vez
+   na abertura (e de 10 em 10 min) e, quando chegava depois de a Capa estar desenhada, nada era redesenhado. Resultado:
+   quem abria rápido, ou voltava ao app depois de uma edição nova, via o desenho (ilustração) no lugar da foto. Agora:
+   - a escolha vale por notícia (o id é o mesmo de uma edição para a outra), mesmo que o arquivo seja da edição anterior;
+   - a última escolha fica guardada no aparelho e já vale na abertura seguinte, antes de a rede responder;
+   - o arquivo é lido de novo quando a edição muda e quando a pessoa volta ao app (e insiste enquanto o robô não alcança
+     a edição aberta);
+   - quando a escolha chega e muda a foto de alguma notícia da edição, a Capa (ou o Feed) é redesenhada. */
+var FT213_ESC=(function(){try{const d=JSON.parse(localStorage.getItem("prumo-fotos-esc")||"null");return d&&typeof d==="object"&&d.mapa&&typeof d.mapa==="object"?d:null}catch(e){return null}})();
+var FT213_T=0,FT213_N=0,FT213_PEND=false;
+function ft213Sig(){try{const E=FT213_ESC&&FT213_ESC.mapa;if(!E||!FEED||!Array.isArray(FEED.pautas))return "";return FEED.pautas.map(p=>p&&p.id&&E[p.id]&&E[p.id].url||"").join("|")}catch(e){return ""}}
+function ft213Livre(){try{return !$("#layer").innerHTML&&!(typeof temJanela==="function"&&temJanela())}catch(e){return false}}
+function ft213Redesenha(){try{if(!FEED)return;if(!ft213Livre()){FT213_PEND=true;return}FT213_PEND=false;
+  if(VIEW==="capa"&&typeof renderCapa==="function")renderCapa();else if(VIEW==="feed"&&typeof renderPosts==="function"&&scrollY<200)renderPosts(true)}catch(e){}}
+function ft213Atrasado(){try{return !!(FEED&&FEED.atualizado_em&&(!FT213_ESC||FT213_ESC.feed!==FEED.atualizado_em))}catch(e){return false}}
+function ft213Carrega(forca){try{if(!forca&&Date.now()-FT213_T<15000)return;FT213_T=Date.now();
+  fetch("m/fotos.json?t="+Math.floor(Date.now()/6e4),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
+  if(d&&typeof d==="object"&&d.mapa&&typeof d.mapa==="object"){const antes=ft213Sig();FT213_ESC=d;try{localStorage.setItem("prumo-fotos-esc",JSON.stringify(d))}catch(e){}
+    try{for(const k in FA_CACHE)delete FA_CACHE[k]}catch(e){}
+    if(ft213Sig()!==antes)ft213Redesenha()}
+  /* o robô ainda não alcançou a edição aberta (ele roda logo depois de cada edição): tenta de novo, até 8 vezes */
+  if(ft213Atrasado()&&FT213_N<8){FT213_N++;setTimeout(()=>ft213Carrega(true),45000)}else if(!ft213Atrasado())FT213_N=0}).catch(()=>{})}catch(e){}}
+function ft213Vale(){return !!(FT213_ESC&&typeof FEED!=="undefined"&&FEED)}
 {const _fm213=faMapa;faMapa=function(){const M=_fm213.apply(this,arguments);try{if(!ft213Vale())return M;
-  const E=FT213_ESC.mapa,R=Object.assign({},M||{});(FEED.pautas||[]).forEach(p=>{if(!p||!p.id)return;if(p.id in E)R[p.id]=E[p.id]?Object.assign({arquivo:true},E[p.id]):undefined});return R}catch(e){return M}}}
+  const mesma=!ft213Atrasado();if(!mesma)ft213Carrega();
+  const E=FT213_ESC.mapa,R=Object.assign({},M||{});(FEED.pautas||[]).forEach(p=>{if(!p||!p.id||!(p.id in E))return;
+    if(E[p.id])R[p.id]=Object.assign({arquivo:true},E[p.id]);else if(mesma)R[p.id]=undefined});return R}catch(e){return M}}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){FT213_N=0;ft213Carrega()}});
+/* a escolha chegou com uma matéria ou janela aberta: redesenha quando a tela ficar livre */
+setInterval(()=>{if(FT213_PEND&&ft213Livre())ft213Redesenha()},1500);
 /* 26/11: a foto escolhida pelo robô que tem cópia no site (banco por assunto, acervo/c/…) abre a cópia do site, leve, em vez de ir buscar na fonte */
 {const _al213=acvLocais;acvLocais=function(){const m=_al213.apply(this,arguments);try{const E=FT213_ESC&&FT213_ESC.mapa;if(E)for(const k in E){const f=E[k];
   if(f&&typeof f.url==="string"&&typeof f.local==="string"&&!m.has(f.url)&&/^acervo\/[\w\/.-]+\.(?:webp|jpe?g)$/i.test(f.local)&&!/\.\./.test(f.local)){try{m.set(f.url,new URL(f.local,location.href).href)}catch(e){}}}}catch(e){}return m}}
@@ -23856,7 +24098,7 @@ async function ip27Troca(id){const x=pubDe(id);if(!x||x.autor!==S.uid)return;con
   try{const r=await SB.from("publicacoes").update({estilo:es}).eq("id",id);if(r&&r.error)throw r.error}catch(e){toast("Não deu para salvar agora.");return}
   x.estilo.semIlu=tirar;toast(tirar?"Foto tirada do fundo.":"Foto de volta no fundo.");try{renderPosts(true)}catch(e){}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-uilu]");if(!b)return;e.stopPropagation();const id=b.dataset.uilu;closeLayer();ip27Troca(id)},true);
-ft213Carrega();setInterval(ft213Carrega,6e5);
+ft213Carrega(true);setInterval(()=>ft213Carrega(),6e5);
 
 /* 3. descrição em inglês */
 var FT213_EN=/\b(the|of|and|in|at|on|with|from|taking|off|view|building|airport|runway|airliner|street|square|house|tower|city|night|sunset|downtown|state|united|states|department|headquarters|kyiv|plaza|bridge|church|palace)\b/i;
@@ -24131,7 +24373,7 @@ function md214Cot(){try{const L=document.getElementById("layer"),meta=L&&L.query
   const p=MD214_PID&&pautaById(MD214_PID);if(!p)return;const tem=o=>!!(o&&typeof o==="object"&&o._m186&&Object.keys(o._m186).length);
   let viva=tem(p);if(!viva)for(const k in p){const v=p[k];if(v&&typeof v==="object"&&(tem(v)||(Array.isArray(v)&&v.some(tem)))){viva=true;break}}
   if(!viva)return;const lg=typeof ui184Legenda==="function"&&typeof ui184Itens==="function"?ui184Legenda(ui184Itens()):"";if(!lg)return;
-  meta.insertAdjacentHTML("beforeend",`<span class="md214-cot"> · cotação: ${esc(lg.replace(/^Atualizad[oa]\s+/i,""))}</span>`)}catch(e){}}
+  meta.insertAdjacentHTML("beforeend",`<span class="md214-cot">cotação: ${esc(lg.replace(/^Atualizad[oa]\s+/i,""))}</span>`)}catch(e){}}
 new MutationObserver(md214Cot).observe(document.getElementById("layer"),{childList:true});
 
 /* ---- Voltar para a matéria anterior: volta onde a pessoa parou, mesmo quando a matéria termina de montar depois
@@ -24175,6 +24417,370 @@ function fc214Mini(){try{const E=CP152&&CP152.ed;const P=E&&E.po;if(!P||!Array.i
    fundo; não passa pelo desenho para depois trocar pela foto (a imagem trocava duas vezes) ---- */
 (function(){try{if(typeof FOTOS_ARQ!=="undefined"&&FOTOS_ARQ)return;const de=document.documentElement;de.classList.add("fa214-esp");const t0=Date.now();
   const v=()=>{if((typeof FOTOS_ARQ!=="undefined"&&FOTOS_ARQ)||Date.now()-t0>9000){setTimeout(()=>de.classList.remove("fa214-esp"),FOTOS_ARQ?250:0);return}setTimeout(v,200)};v()}catch(e){}})();
+/* ---------- 215 (02/12): a Capa sem piscar — a troca de edição com o app aberto e a volta ao app ----------
+   (a abertura está no 028: espera o feed-leve antes de desenhar a edição guardada.)
+   1. ab215Troca: quando a edição nova entra sozinha (a pessoa está no alto da Capa ou do Feed, sem mexer), a troca é uma
+      transição suave de ~200 ms (View Transitions), em vez de a tela ser refeita de uma vez. Sem suporte, com "reduzir
+      movimento" ou nos testes: troca direta, como antes.
+   2. Volta ao app depois de 10 min ou mais fora, parado no alto da Capa: a Capa velha não fica na tela enquanto o app
+      confere se saiu edição nova. Ela some (véu, no máximo 1,5 s), o app confere, e a Capa volta já certa — a mesma, se nada
+      mudou, ou a nova. Voltas mais curtas não têm véu (a troca, se houver, é a suave do item 1). */
+function ab215Troca(fn){const r=document.documentElement;
+  if(r.classList.contains("ab215-volta")){fn();return}  // debaixo do véu: troca direta, a Capa reaparece já nova
+  let anim=!!document.startViewTransition&&!document.hidden;
+  try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)anim=false;if(navigator.webdriver&&localStorage.getItem("prumo-teste-anim")!=="1")anim=false}catch(e){anim=false}
+  if(!anim){fn();return}
+  try{r.classList.add("ab215-vt");const vt=document.startViewTransition(()=>{fn()});const fim=()=>r.classList.remove("ab215-vt");vt.finished.then(fim,fim)}
+  catch(e){r.classList.remove("ab215-vt");fn()}}
+(function(){let saiu=0;const r=document.documentElement;
+  const tira=()=>{clearTimeout(AB215.veu);AB215.veu=0;r.classList.remove("ab215-volta")};
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){saiu=Date.now();tira()}},true);
+  const _c=checarFeed;
+  checarFeed=async function(forcar){
+    let veu=false;
+    try{veu=!forcar&&!document.hidden&&saiu&&Date.now()-saiu>=10*60e3&&Date.now()-CHK_T>=60000&&!!FEED&&VIEW==="capa"&&scrollY<60&&!temJanela()&&navigator.onLine!==false&&!fl119Parcial()}catch(e){veu=false}
+    if(!forcar&&!document.hidden)saiu=0;
+    if(veu){r.classList.add("ab215-volta");AB215.veu=setTimeout(tira,1500)}
+    try{return await _c.apply(this,arguments)}finally{if(veu)tira()}};
+  ["pointerdown","keydown"].forEach(ev=>addEventListener(ev,()=>{if(AB215.veu)tira()},{capture:true,passive:true}));
+})();
+/* ===== 216 (02/12, Pedro): o que mudou desde que você leu =====
+   "Quando uma notícia é atualizada ou corrigida, tem de ficar claro o que mudou desde a última vez que o leitor leu.
+   Principalmente no texto interno: é muito texto para ficar procurando as mudanças ou relendo tudo."
+   1. Na matéria que a pessoa já tinha lido e que mudou depois: uma linha pequena antes do texto ("Trechos novos
+      sublinhados · o que mudou"), sem caixa; no texto, as frases que não estavam lá ganham um sublinhado discreto; na
+      lista "Atualizações", no fim, as novas levam um ponto, e a linha do alto leva até ela.
+      O app guarda no aparelho só uma marca (número) de cada frase lida, nunca o texto. Quem leu antes desta versão não tem
+      essas marcas: vê o quadro e a lista, sem o sublinhado.
+      Texto quase todo reescrito (mais de 70% de frases novas): não sublinha tudo; a linha diz que o texto foi reescrito.
+   2. No carrossel do Feed de uma cobertura que mudou depois que a pessoa leu: o quadro "O que mudou" vem logo depois da
+      capa (antes só existia nas notícias grandes, e em 3º ou 4º lugar). O carrossel é sempre montado com o título, os
+      pontos e o contexto de agora, então o antigo não aparece mais. */
+var MU216={},MU216_TX=(function(){try{const o=JSON.parse(localStorage.getItem("prumo-lidas-tx")||"{}");return o&&typeof o==="object"?o:{}}catch(e){return {}}})();
+function mu216H(s){s=String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g," ").trim();let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return s?h.toString(36):""}
+function mu216Frases(p){const out=[];["neutro","direita","esquerda"].forEach(l=>{const v=p&&p[l];if(v&&typeof v==="object")frases(v.texto).forEach(f=>{const h=mu216H(f);if(h)out.push(h)})});
+  [p&&p.contexto,p&&p.proximo].forEach(t=>frases(t).forEach(f=>{const h=mu216H(f);if(h)out.push(h)}));return [...new Set(out)].slice(0,60)}
+function mu216Guarda(p){try{if(!p||!p.id)return;MU216_TX[p.id]=mu216Frases(p);const ks=Object.keys(MU216_TX);if(ks.length>300)ks.slice(0,ks.length-300).forEach(k=>delete MU216_TX[k]);
+  localStorage.setItem("prumo-lidas-tx",JSON.stringify(MU216_TX))}catch(e){}}
+/* o que entrou depois de "desde": atualizações e correções, a mais nova primeiro */
+function mu216Novas(p,desde){try{const t0=tms(desde);if(!t0)return [];const cor=new Set((p.correcoes||[]).filter(x=>x&&x.texto).map(x=>mu216H(x.texto)));
+  let l=(Array.isArray(p.atualizacoes)?p.atualizacoes:[]).filter(x=>x&&x.texto&&tms(x.hora)>t0).map(x=>({hora:x.hora,texto:x.texto,cor:cor.has(mu216H(x.texto))}));
+  (p.correcoes||[]).forEach(x=>{if(x&&x.texto&&tms(x.hora)>t0&&!l.some(y=>mu216H(y.texto)===mu216H(x.texto)))l.push({hora:x.hora,texto:x.texto,cor:true})});
+  try{if(typeof mt158Ups==="function"){const d=mt158Ups(l);if(Array.isArray(d)&&d.length)l=d.map(x=>({...x,cor:!!x.cor||cor.has(mu216H(x.texto))}))}}catch(e){}
+  return l.sort((a,b)=>tms(b.hora)-tms(a.hora))}catch(e){return []}}
+/* antes de a leitura nova ser registrada: guarda de quando era a leitura anterior e as frases que ela viu */
+{const _ml216=marcarLida;marcarLida=function(pid){let p=null;
+  try{p=pautaById(pid);const t=p&&LIDAS.get(pid);
+    if(p&&t&&!lidaAtual(p)){const ant=MU216[pid];if(!ant||ant.u!==ultimaAtualizacao(p))MU216[pid]={desde:t,u:ultimaAtualizacao(p),fr:Array.isArray(MU216_TX[pid])?new Set(MU216_TX[pid]):null}}}catch(e){}
+  const era=!!(p&&lidaAtual(p));const r=_ml216.apply(this,arguments);
+  try{if(p&&(!era||!MU216_TX[pid]))mu216Guarda(p)}catch(e){}
+  return r}}
+/* sublinha, dentro de um bloco de texto, as frases que não estavam na leitura anterior */
+function mu216Marca(bloco,fr){try{const ps=[...bloco.querySelectorAll("p")];const alvos=[];let tot=0;
+  ps.forEach(pe=>{const nos=[];const w=document.createTreeWalker(pe,NodeFilter.SHOW_TEXT);let n;let txt="";while((n=w.nextNode())){nos.push([n,txt.length]);txt+=n.nodeValue}
+    let pos=0;frases(txt).forEach(f=>{const i=txt.indexOf(f,pos);if(i<0)return;pos=i+f.length;tot++;if(!fr.has(mu216H(f)))alvos.push([nos,i,i+f.length])})});
+  if(!alvos.length||tot<1)return {n:0,tot};
+  if(tot>=3&&alvos.length/tot>.7)return {n:alvos.length,tot,reescrito:true};
+  const acha=(nos,off,fim)=>{for(let k=nos.length-1;k>=0;k--){const [no,ini]=nos[k];if(off>ini||(off===ini&&!fim))return [no,off-ini]}return [nos[0][0],0]};
+  let feitas=0;alvos.reverse().forEach(([nos,a,b])=>{try{const r=document.createRange();const [n1,o1]=acha(nos,a,false),[n2,o2]=acha(nos,b,true);r.setStart(n1,o1);r.setEnd(n2,o2);
+    const m=document.createElement("mark");m.className="mu216-n";r.surroundContents(m);feitas++}catch(e){}});
+  return {n:feitas,tot}}catch(e){return {n:0,tot:0}}}
+function mu216NaMateria(pid){try{const m=$("#layer .mat"),p=pautaById(pid),st=MU216[pid];if(!m||!p||!st||MAT_PID!==pid||m.querySelector(".mu216"))return;
+  if(st.u!==ultimaAtualizacao(p))return;
+  const nov=mu216Novas(p,st.desde);const corpo=m.querySelector(".mat-p");let marc={n:0,tot:0};
+  if(corpo&&st.fr&&st.fr.size)marc=mu216Marca(corpo,st.fr);
+  if(!nov.length&&!marc.n)return;
+  /* 02/12 (Pedro: "o quadro logo no início ficou muito chamativo; queria algo mais clean"): no alto fica só uma linha
+     pequena, sem caixa; o que mudou está na lista "Atualizações", no fim (as novas com um ponto), e a linha leva até lá */
+  const temLista=!!m.querySelector(".cpx-up")&&nov.length>0;
+  const txt=marc.reescrito?"Texto reescrito desde a sua leitura":marc.n?"Trechos novos sublinhados":"Atualizada desde a sua leitura";
+  const h=`<p class="mu216" role="note">${esc(txt)}${temLista?` · <button type="button" data-mu216>o que mudou</button>`:""}</p>`;
+  const ref=corpo||m.querySelector(".mat-30");if(ref)ref.insertAdjacentHTML("beforebegin",h);
+  /* na lista do fim, um ponto nas atualizações novas */
+  const t0=tms(st.desde),chaves=new Set(nov.map(x=>mu216H(x.texto)));
+  m.querySelectorAll(".cpx-up li").forEach(li=>{const t=li.querySelector("time");const tx=(li.textContent||"").slice(t?(t.textContent||"").length:0);if(chaves.has(mu216H(tx)))li.classList.add("mu216-li")});
+}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mu216]");if(!b)return;const m=$("#layer .mat"),li=m&&(m.querySelector(".cpx-up li.mu216-li")||m.querySelector(".cpx-up"));
+  if(m&&li){const bl=li.closest(".cpx-bl")||li;m.scrollTo({top:m.scrollTop+bl.getBoundingClientRect().top-m.getBoundingClientRect().top-70,behavior:"smooth"})}});
+{const _mm216=mt202Monta;mt202Monta=function(pid,manter){const r=_mm216.apply(this,arguments);try{mu216NaMateria(pid)}catch(e){}return r}}
+
+/* 2. carrossel do Feed: cobertura que mudou depois da leitura abre com "O que mudou" logo depois da capa */
+function mu216DesdeFeed(p){try{if(!p||p.tipo==="pontual")return "";const st=MU216[p.id];if(st&&st.u===ultimaAtualizacao(p))return st.desde;
+  const t=LIDAS.get(p.id);return t&&!lidaAtual(p)?t:""}catch(e){return ""}}
+{const _ss216=slidesSociais;slidesSociais=function(p){const out=_ss216.apply(this,arguments);
+  try{const desde=mu216DesdeFeed(p);if(!desde||!Array.isArray(out)||out.length<2)return out;
+    const nov=mu216Novas(p,desde);if(!nov.length)return out;
+    const cor=secCor(secOf(p));
+    const sl=`<div class="sl ss ss-fato ss-atu mu216-sl" style="--c:${cor}"><span class="ss-k">O que mudou desde que você leu</span><ul class="ss-ul">${nov.slice(0,3).map(u=>{let q="";try{q=quando(u.hora)}catch(e){}return `<li>${q?`<em>${esc(q)}</em>`:""}${u.cor?"Correção: ":""}${marcarTermos(ssCorta(u.texto,170))}</li>`}).join("")}</ul></div>`;
+    const resto=out.filter((h,i)=>i===0||!/class="sl ss ss-fato ss-atu"/.test(h));   // o quadro "O que mudou" de antes sai: este o substitui
+    resto.splice(1,0,sl);return resto}catch(e){return out}}}
+/* ===== 217 (02/12, Pedro): comentários na matéria =====
+   Antes, o fim da matéria tinha "O que você acha?" com dois botões: "Publicar comentário" (que na verdade reposta a
+   notícia no perfil, com um texto) e "No giro" (o giro está fora do ar por enquanto: FT182_ESCONDE). Não mostrava nenhum
+   comentário já feito. Agora:
+   - mostra os principais comentários da notícia (até 3: os mais curtidos, depois os mais novos) e "Ver todos os N";
+   - "Escreva um comentário…" abre a mesma folha de comentários do Feed, já com o teclado;
+   - o repost continua, com o nome certo: "Repostar com comentário";
+   - "No giro" só aparece quando o giro está no ar. */
+var MC217_T=0;
+function mc217Topo(pid){try{const cm=socialOf(pid).cm.slice();const n=c=>{try{const s=CC8.m[cc8K(c.uid,c.id)];return s?s.size:0}catch(e){return 0}};
+  return {total:cm.length,l:cm.map(c=>({c,n:n(c)})).sort((a,b)=>b.n-a.n||b.c.at-a.c.at).slice(0,3)}}catch(e){return {total:0,l:[]}}}
+function mc217HTML(pid){const t=mc217Topo(pid),id=esc(pid);
+  let h=`<div class="mc217-h"><b>Comentários</b>${t.total?`<span>${t.total}</span>`:""}</div>`;
+  if(t.l.length)h+=`<ul class="mc217-l">${t.l.map(({c,n})=>`<li><button type="button" data-mc217ver="${id}">${avatar(c.uid)}<span class="mc217-c"><b>${esc(nomeDe(c.uid))}</b><span class="mc217-t">${esc(c.texto)}</span><i>${esc(quando(c.at))}${n?` · ${n} ${n===1?"curtida":"curtidas"}`:""}</i></span></button></li>`).join("")}</ul>`;
+  else h+=`<p class="mc217-vz">Ninguém comentou ainda.</p>`;
+  if(t.total>t.l.length)h+=`<button type="button" class="mc217-ver" data-mc217ver="${id}">Ver todos os ${t.total} comentários</button>`;
+  h+=`<button type="button" class="mc217-novo" data-mc217com="${id}">${S.uid?avatar(S.uid):""}<span>Escreva um comentário…</span></button>`;
+  const rep=S.membro&&PUB.on!==false,giro=rep&&!(typeof ft182Esc==="function"&&ft182Esc("giro"));
+  if(rep)h+=`<div class="fc105-mcb mc217-b"><button type="button" class="btn ghost" data-cn102envp="${id}">${fc105Svg(CN102_ICO.ana)}Repostar com comentário</button>${giro?`<button type="button" class="btn ghost" data-cn102envs="${id}">${fc105Svg(CN102_ICO.story)}No giro</button>`:""}</div>`;
+  return h}
+fc105Mat=function(pid){const m=$("#layer .mat");if(!m||!pautaById(pid))return;let box=m.querySelector(".fc105-mc");
+  if(!box){const ref=m.querySelector(".mat-pe,.mat-prox,.mat-rod");if(!ref)return;ref.insertAdjacentHTML("beforebegin",`<div class="fc105-mc mc217 gut" data-mc217="${esc(pid)}"></div>`);box=m.querySelector(".fc105-mc")}
+  box.innerHTML=mc217HTML(pid);
+  try{const b=box.querySelector("[data-cn102envp] .cn102-i");if(b&&typeof VN112_IC!=="undefined"&&VN112_IC.rp)b.innerHTML=VN112_IC.rp.replace(/^<svg[^>]*>|<\/svg>$/g,"")}catch(e){}
+  try{if(typeof V8!=="undefined"&&V8.on&&Date.now()-CC8.t>60000&&Date.now()-MC217_T>60000){MC217_T=Date.now();cc8Carregar().then(()=>mc217Refaz(pid)).catch(()=>{})}}catch(e){}};
+function mc217Refaz(pid){try{const q=$("#layer .mat .mc217");if(q&&q.dataset.mc217===pid)fc105Mat(pid)}catch(e){}}
+{const _us217=updateSocial;updateSocial=function(pid){const r=_us217.apply(this,arguments);mc217Refaz(pid);return r}}
+document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;let b;
+  if(b=t.closest("[data-mc217ver]")){e.preventDefault();e.stopPropagation();openComments(b.dataset.mc217ver);return}
+  if(b=t.closest("[data-mc217com]")){e.preventDefault();e.stopPropagation();if(typeof precisaConta==="function"&&precisaConta())return;openComments(b.dataset.mc217com);
+    /* 220: o foco tem de ser pedido dentro do próprio toque, senão o iPhone não abre o teclado */
+    const foca=()=>{try{const i=document.getElementById("ctext");if(i&&document.activeElement!==i)i.focus({preventScroll:true})}catch(_){}};foca();setTimeout(foca,80)}},true);
+/* ===== 218 (03/12, Pedro): o menu "Nesta matéria" refeito =====
+   "Basta deslizar a matéria algumas vezes para cima e para baixo e mexer no menu: o nome do item que não aparece, a
+   lentidão para perceber que o leitor andou (quando desliza rápido), e arrastar o dedo num botão muda o texto de lugar."
+   As causas, todas de remendos empilhados (113, 158, 168, 21/11):
+   - a aba cortada na borda esquerda era ESCONDIDA (f113-corta): no meio de um arrasto ou de uma rolagem, o nome sumia;
+   - a faixa tinha "ímã" (scroll-snap) e rolagem suave ao mesmo tempo: o dedo puxava para um lado e o ímã para o outro;
+   - a aba marcada ficava mais grossa (negrito 800) e empurrava as vizinhas;
+   - depois de um toque, a marcação ficava travada por tempo fixo (700 ms a 1,6 s), mesmo com o leitor já rolando.
+   Agora: nenhuma aba é escondida; a faixa não tem ímã; a aba marcada não muda de largura; a marcação é recalculada a cada
+   quadro da rolagem; depois de um toque, a aba tocada fica marcada só até a matéria chegar lá ou o leitor pôr o dedo na
+   tela; e a faixa só se move sozinha quando o leitor não está com o dedo nela. */
+var CP218={alvo:null,toque:0,ult:-1};
+f113CapCorta=function(){};
+function cp218Marca(nav,i){const bs=nav.querySelectorAll("[data-f113cap]");let b=null;
+  bs.forEach(x=>{const on=+x.dataset.f113cap===i;if(on)b=x;if(on!==(x.getAttribute("aria-current")==="true")){if(on)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current")}});
+  const l=nav.querySelector(".fs2-cap-l");if(!b||!l)return;
+  if(Date.now()-CP218.toque<1800)return;   // o leitor está mexendo na faixa: ela não sai do lugar sozinha
+  const lr=l.getBoundingClientRect(),br=b.getBoundingClientRect(),M=28;
+  if(br.left>=lr.left+M&&br.right<=lr.right-M&&CP218.ult===i)return;
+  CP218.ult=i;
+  const x=Math.max(0,Math.min(l.scrollWidth-l.clientWidth,Math.round(br.left-lr.left+l.scrollLeft-(l.clientWidth-br.width)/2)));
+  if(Math.abs(x-l.scrollLeft)<2)return;
+  try{l.scrollTo({left:x,behavior:f113Reduz()?"auto":"smooth"})}catch(e){l.scrollLeft=x}}
+f113CapMarca=cp218Marca;
+function cp218Linha(m){const off=f113Off(m),H=Math.max(1,m.clientHeight-off);let lim=off+Math.max(60,H*.3);
+  const resta=m.scrollHeight-m.clientHeight-m.scrollTop;if(resta<H){const f=1-Math.max(0,resta)/H;lim+=(m.clientHeight-24-lim)*f}return lim}
+f113CapAtual=function(){const m=$("#layer .mat");if(!m)return;const nav=m.querySelector(".fs2-cap");if(!nav)return;
+  const a=CP218.alvo;
+  if(a){if(a.m!==m||a.solto||!nav.querySelector(`[data-f113cap="${a.i}"]`))CP218.alvo=null;
+    else if(!a.chegou){if(Math.abs(m.scrollTop-a.y)<=3||Date.now()-a.t>1500){a.chegou=true;a.s=m.scrollTop}cp218Marca(nav,a.i);return}
+    else if(Math.abs(m.scrollTop-a.s)<8){cp218Marca(nav,a.i);return}
+    else CP218.alvo=null}
+  const top=m.getBoundingClientRect().top,lim=cp218Linha(m),els=m.querySelectorAll(".fs2-alvo[id^='fs2c-']");if(!els.length)return;
+  let i=0;els.forEach((e,k)=>{if(e.getBoundingClientRect().top-top<=lim)i=k});cp218Marca(nav,i)};
+f113CapVai=function(i){const m=$("#layer .mat"),el=m&&m.querySelector("#fs2c-"+i),nav=m&&m.querySelector(".fs2-cap");if(!el)return;try{uso("fase2_capitulo")}catch(e){}
+  F113_CAPFIXO=0;try{MT158_CAPTAP=null}catch(e){}
+  const y=Math.max(0,Math.min(Math.round(el.getBoundingClientRect().top-m.getBoundingClientRect().top+m.scrollTop-f113Off(m)),m.scrollHeight-m.clientHeight));
+  CP218.alvo={m,i:+i,y,t:Date.now(),chegou:false,solto:false,s:0};CP218.toque=0;CP218.ult=-1;if(nav)cp218Marca(nav,+i);
+  try{m.scrollTo({top:y,behavior:f113Reduz()?"auto":"smooth"})}catch(e){m.scrollTop=y}
+  try{el.focus({preventScroll:true})}catch(e){}};
+/* o dedo na matéria solta a aba tocada; o dedo na faixa segura a faixa */
+["touchstart","wheel","keydown","mousedown"].forEach(ev=>document.addEventListener(ev,e=>{try{const t=e.target;if(!t||!t.closest)return;
+  if(t.closest(".fs2-cap-l")){CP218.toque=Date.now();return}
+  if(CP218.alvo&&t.closest("#layer .mat")&&!t.closest(".fs2-cap"))CP218.alvo.solto=true}catch(_){}} ,{capture:true,passive:true}));
+["touchmove","touchend","touchcancel","scroll"].forEach(ev=>document.addEventListener(ev,e=>{try{const t=e.target;if(t&&t.closest&&t.closest(".fs2-cap-l")&&(ev!=="scroll"||Date.now()-CP218.toque<1800))CP218.toque=Date.now()}catch(_){}} ,{capture:true,passive:true}));
+/* ===== 219 (03/12, Pedro): crédito da foto sem cara de botão =====
+   O estilo está no css/97: texto pequeno dentro da foto, sem fundo e sem toque.
+   Pedro, 03/12 (2ª rodada): "manter apenas 1 vez, dentro da imagem". Saíram as duas menções do fim da matéria (a linha
+   "Foto de arquivo: …" que este arquivo punha, e o "Arquivo · Fulano" do rodapé, no 202). O crédito completo, com a
+   licença, continua no atributo title da foto e na página pública do banco de fotos (acervo-catalogo.html). */
+/* ===== 220 (03/12, Pedro): folha de comentários mais fácil e a volta do "Repostar com comentário" =====
+   1. Curtir comentário: a área de toque do ◇ passa a 44 px e dois toques seguidos no comentário também curtem.
+   2. Teclado: abre no mesmo toque em "Escreva um comentário…" (no 217); fecha ao tocar ou arrastar a lista de
+      comentários, sem fechar a folha. A folha fecha no ✕, tocando fora ou puxando o cabeçalho para baixo (já existia).
+   3. Menos coisa na tela: "Denunciar" e "Apagar" saem de cada linha e ficam atrás de um "⋯" por comentário.
+   4. "Repostar com comentário" aberto pela matéria: ao desistir (✕, voltar), a pessoa volta para a MESMA matéria, no
+      MESMO ponto da leitura, na mesma tela de antes. Antes caía na caixa "Nova publicação" do Perfil.
+      Se publicar, segue como era (vai ver o post). */
+function cm220Enfeita(){try{const box=document.getElementById("cbox");if(!box)return;
+  box.querySelectorAll(".clist > li").forEach(li=>{const i=li.querySelector(":scope > div > i");if(!i||i.querySelector(".cm220-m"))return;
+    if(i.querySelector("[data-denc],[data-apagar]"))i.insertAdjacentHTML("beforeend",`<button type="button" class="c-a cm220-m" data-cm220m aria-label="Mais opções" aria-expanded="false">⋯</button>`)})}catch(e){}}
+{const _oc220=openComments;openComments=function(){const r=_oc220.apply(this,arguments);
+  try{cm220Enfeita();const f=S._reCmt;if(f&&!f.__cm220){const g=function(){const x=f.apply(this,arguments);cm220Enfeita();return x};g.__cm220=1;S._reCmt=g}}catch(e){}return r}}
+document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;const b=t.closest("[data-cm220m]");if(!b)return;e.preventDefault();e.stopPropagation();
+  const li=b.closest("li"),on=!li.classList.contains("cm220-ab");document.querySelectorAll("#cbox li.cm220-ab").forEach(x=>{x.classList.remove("cm220-ab");x.querySelector("[data-cm220m]")?.setAttribute("aria-expanded","false")});
+  if(on){li.classList.add("cm220-ab");b.setAttribute("aria-expanded","true")}},true);
+/* dois toques no comentário curtem (só curte; para tirar, o ◇) */
+(function(){let ult=null,t0=0;document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;const li=t.closest("#cbox .clist > li");
+  if(!li||t.closest("button,a,textarea,input")){ult=null;return}
+  const agora=Date.now();if(ult===li&&agora-t0<350){ult=null;const b=li.querySelector(":scope > .cc8");if(b&&!b.classList.contains("on")&&typeof cc8Alterna==="function"){cc8Alterna(b);li.classList.add("cm220-pop");setTimeout(()=>li.classList.remove("cm220-pop"),450)}return}
+  ult=li;t0=agora},true)})();
+/* tocar ou arrastar a lista fecha o teclado, sem fechar a folha */
+["touchstart","mousedown"].forEach(ev=>document.addEventListener(ev,e=>{try{const t=e.target,a=document.activeElement;if(!a||a.id!=="ctext"||!t||!t.closest)return;
+  if(t.closest("#cbox")&&!t.closest("button,a"))a.blur()}catch(_){}} ,{capture:true,passive:true}));
+
+/* ----- a volta do "Repostar com comentário" ----- */
+var RP220=null;
+function rp220Limpa(){if(RP220&&RP220.obs){try{RP220.obs.disconnect()}catch(e){}}RP220=null}
+function rp220Volta(){const o=RP220;if(!o||o.indo)return;const L=document.getElementById("layer");if(!L)return;
+  if(typeof ED!=="undefined"&&ED)return;                         // o editor ainda está aberto
+  if(L.querySelector(":scope > .ce"))return;
+  if(o.pub||Date.now()-o.t>36e5||!pautaById(o.pid)){rp220Limpa();return}
+  const caixa=L.querySelector(":scope > .cp152");
+  if(!caixa&&L.innerHTML&&!L.querySelector(":scope > .mat"))return; // outra tela por cima (folha de confirmação etc.): espera
+  if(L.querySelector(":scope > .mat")&&typeof MAT_PID!=="undefined"&&MAT_PID===o.pid&&!caixa){const m=L.querySelector(".mat");if(Math.abs(m.scrollTop-o.st)>4)m.scrollTop=o.st;rp220Limpa();return}
+  o.indo=true;try{if(typeof MC106!=="undefined")MC106=null}catch(e){}
+  setTimeout(()=>{try{
+    if(document.querySelector("#layer > .cp152")){try{closeLayer._ok=true;closeLayer()}finally{closeLayer._ok=false}}
+    if(typeof ED!=="undefined"&&ED){o.indo=false;return}
+    if(VIEW!==o.view&&typeof go==="function"){try{go(o.view)}catch(e){}}
+    try{scrollTo(0,o.y)}catch(e){}
+    abrirMateria(o.pid);
+    const poe=()=>{const m=document.querySelector("#layer .mat");if(m&&MAT_PID===o.pid){m.style.scrollBehavior="auto";m.scrollTop=o.st;m.style.scrollBehavior=""}};
+    poe();requestAnimationFrame(poe);setTimeout(poe,120);setTimeout(()=>{poe();try{scrollTo(0,o.y)}catch(e){}rp220Limpa()},380)
+  }catch(e){rp220Limpa()}},60)}
+window.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
+  const b=t.closest("#layer .mat [data-cn102envp]");
+  if(b){const m=b.closest(".mat");rp220Limpa();RP220={pid:b.dataset.cn102envp,st:m?m.scrollTop:0,y:scrollY,view:VIEW,t:Date.now(),pub:false,indo:false,obs:null};
+    try{const L=document.getElementById("layer");let pend=0;RP220.obs=new MutationObserver(()=>{if(pend)return;pend=setTimeout(()=>{pend=0;rp220Volta()},90)});RP220.obs.observe(L,{childList:true})}catch(_){}
+    return}
+  if(RP220&&t.closest("[data-edpubpo],[data-edpubst],[data-cp152pub],#layer .ce-pub,#layer .cn102-pub,#layer .cfp-shb"))RP220.pub=true},true);
+/* ===== 221 (03/12, Pedro): revisão geral de simplicidade — 1ª passada =====
+   Quase tudo é estilo (css/99). Aqui, o que precisa mexer no conteúdo da matéria:
+   R8. as #hashtags saem do alto (entre a foto e o título) e vão para o fim do texto;
+   R9. a linha "Noticiado por 21 veículos · da esquerda à direita, 2 sem classificação" fica só "Noticiado por 21 veículos"
+       (o detalhe aparece ao tocar). */
+function rs221Materia(){try{const m=$("#layer .mat"),c=m&&m.querySelector(".mat-c");if(!c)return;
+  const ht=c.querySelector(".ht-mat:not(.rs221-fim)");
+  if(ht){const ref=c.querySelector(".fc105-mc")||c.querySelector(".mat-pe");if(ref){ht.classList.add("rs221-fim");ref.parentNode.insertBefore(ht,ref)}}
+  const qn=c.querySelector(".ft182-qn");
+  if(qn&&!qn.dataset.rs221){const t=[...qn.childNodes].find(n=>n.nodeType===3);if(t){const curto=String(t.nodeValue).split(" · ")[0].trim();if(curto&&curto!==t.nodeValue){qn.setAttribute("aria-label",String(t.nodeValue).trim());t.nodeValue=curto}}qn.dataset.rs221="1"}}catch(e){}}
+/* as hashtags e a linha "Noticiado por" entram na matéria depois da montagem (111 e 182): arruma na hora e logo em seguida */
+{const _am221=abrirMateria;abrirMateria=function(){const r=_am221.apply(this,arguments);rs221Materia();setTimeout(rs221Materia,0);setTimeout(rs221Materia,250);return r}}
+{const _mm221=mt202Monta;mt202Monta=function(pid){const r=_mm221.apply(this,arguments);rs221Materia();setTimeout(rs221Materia,0);return r}}
+{const _fc221=fc105Mat;fc105Mat=function(){const r=_fc221.apply(this,arguments);rs221Materia();return r}}
+/* ===== 222 (03/12, Pedro): curtas — mais notícias no Prumo =====
+   "Em qualquer site de notícia a gente encontra mais de 50 chamadas por dia. Por que não trazer todas?"
+   As notícias completas continuam como são. O volume vem das CURTAS: breves com "texto" (título + 2 ou 3 frases escritas
+   pelo Prumo; tools/curtas.py, tarefa "Versões e curtas"). O que não cabe nas seções fica em "Demais notícias".
+   - Capa: bloco "Mais notícias", por seção (as do leitor, na ordem dele; "Demais notícias" por último), 4 por seção e
+     "mais N" para abrir o resto. Sem foto, por decisão do Pedro para esta fase (só texto, bem compacto).
+   - Feed: a lista do fim ("Mais notícias") mostra o texto da curta embaixo do título.
+   - Toque: abre a folha com o texto inteiro, quantos veículos noticiaram e o link do veículo. */
+function ct222Lista(){try{const oc=PREF.ocultas||[];return (FEED&&FEED.breves||[]).filter(b=>b&&b.titulo&&b.url&&!oc.includes(b.secao||"politica"))}catch(e){return []}}
+function ct222Secoes(){const ids=SECS().map(s=>s.id);if(!ids.includes("demais"))ids.push("demais");return ids}
+function ct222Meta(b){const p=[];try{p.push(nomeFonte(b.fonte))}catch(e){p.push(String(b.fonte||""))}
+  if(+b.veiculos>1)p.push(`${+b.veiculos} veículos`);try{if(tms(b.hora))p.push(horaDia(b.hora))}catch(e){}return p.filter(Boolean).join(" · ")}
+function ct222Item(b){const urg=b.urgente&&tms(b.hora)&&Date.now()-tms(b.hora)<3*3600e3;
+  return `<li><button type="button" data-ct222="${esc(b.url)}">${urg?`<em class="ug">Urgente</em>`:""}<b>${esc(b.titulo)}</b>${b.texto?`<span class="ct222-x">${esc(b.texto)}</span>`:""}<i>${esc(ct222Meta(b))}</i></button></li>`}
+function ct222Capa(){const l=ct222Lista();if(!l.length)return "";const por={};l.forEach(b=>{const s=b.secao||"politica";(por[s]=por[s]||[]).push(b)});
+  let h="";ct222Secoes().forEach(s=>{const it=(por[s]||[]).sort((x,y)=>(tms(y.hora)||0)-(tms(x.hora)||0));if(!it.length)return;const N=4;
+    h+=`<section class="ct222-s" style="--c:${secCor(s)}"><h4>${esc(secNome(s))}</h4><ul>${it.slice(0,N).map(ct222Item).join("")}${it.length>N?`<li class="ct222-mais"><button type="button" data-ct222mais>mais ${it.length-N} de ${esc(secNome(s))}</button></li>${it.slice(N).map(ct222Item).join("").replace(/<li>/g,'<li class="ct222-ex">')}`:""}</ul></section>`});
+  return h?`<div class="cp-h ct222-h"><h3>Mais notícias</h3></div><div class="ct222">${h}</div>`:""}
+function ct222Abre(url){const b=(FEED&&FEED.breves||[]).find(x=>x&&x.url===url);if(!b)return;try{uso("curta")}catch(e){}
+  let rp=null;try{const rel=agPid({texto:b.titulo});rp=rel&&pautaById(rel)}catch(e){}
+  const nf=(()=>{try{return nomeFonte(b.fonte)}catch(e){return String(b.fonte||"")}})();
+  sheet(secNome(b.secao||"politica"),`<h3 style="margin:0;font-family:var(--f-display);font-size:21px;line-height:1.25">${esc(b.titulo)}</h3>
+    ${b.texto?`<p class="ct222-tx">${esc(b.texto)}</p>`:""}
+    <p class="hint" style="margin:0">${esc(ct222Meta(b))}</p>
+    ${rp?`<div class="card"><span class="hint">Relacionada no Prumo</span><button type="button" class="link" data-goto="${esc(rp.id)}">${esc(rp.neutro?.titulo||"")} ›</button></div>`:""}
+    <a class="btn ghost" href="${escU(b.url)}" target="_blank" rel="noopener">Ler em ${esc(nf)} ›</a>`)}
+/* a breve antiga (só título e link) e a curta abrem a mesma folha */
+abrirBreve=function(i){const b=(window.BREVES||[])[i];if(b)ct222Abre(b.url)};
+document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;let b;
+  if(b=t.closest("[data-ct222mais]")){e.preventDefault();e.stopPropagation();const s=b.closest(".ct222-s");if(s)s.classList.add("ct222-ab");return}
+  if(b=t.closest("[data-ct222]")){e.preventDefault();e.stopPropagation();ct222Abre(b.dataset.ct222)}},true);
+/* ===== 223 (03/12, Pedro): curtas com foto (quando houver), no Feed em carrosséis e num giro =====
+   "Pode ter miniatura, mas não é obrigatório." · "Faria mais sentido vir antes do Para acompanhar." · "Poderia incluir as
+   curtas no feed? Todas resumidas em 1 ou poucos carrosséis, 1 curta por página: 'Outras notícias de Esportes'." · "Mesma
+   coisa para o Giro."
+   1. FOTO: a curta usa o mesmo banco de fotos das notícias (fotoDe com uma notícia de faz de conta: título, texto e seção).
+      Sem foto que combine, fica sem foto. A mesma foto não se repete em duas curtas (pode repetir a de uma notícia completa).
+   2. CAPA: "Mais notícias" sobe para antes de "Para acompanhar" (a troca é no 200-capa.js) e ganha miniatura à direita.
+   3. FEED: um carrossel por seção ("Outras notícias de Esportes", "Demais notícias"), até 10 curtas, 1 por página, no meio
+      das notícias (depois da 3ª, da 7ª, da 11ª…; o que sobrar vai para o fim). A lista do fim fica só com as breves antigas.
+   4. GIRO: um quadro "Mais notícias" no fim da fila do topo, com até 15 curtas (as de mais veículos primeiro).
+   Cada bloco (CT223.capa, .feed, .giro) desliga sozinho. Nomes com o prefixo ct223. */
+var CT223={foto:true,feed:true,giro:true,fc:{},fk:""};
+function ct223Hash(s){let h=0;s=String(s||"");for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return (h>>>0).toString(36)}
+/* fotos de todas as curtas de uma vez (para não repetir a mesma foto); refaz quando a edição ou o banco de fotos muda */
+function ct223Fotos(){const l=ct222Lista().filter(b=>b.texto);const k=(FEED&&FEED.atualizado_em||"")+"|"+l.length+"|"+((typeof FOTOS_ARQ!=="undefined"&&FOTOS_ARQ&&FOTOS_ARQ.gerado)||"");
+  if(CT223.fk===k)return CT223.fc;const m={},usadas=new Set();
+  l.slice().sort((a,b)=>(+b.veiculos||0)-(+a.veiculos||0)).forEach(b=>{try{
+    /* 03/12 (Pedro: "nas curtas pode apertar; aqui a imagem não é tão relevante"): a foto só vale quando o assunto dela abre o
+       título. Procura só no começo do título (60%), sem o texto: "Incêndio atinge supermercado… e esvazia hospital" não
+       ganha foto de hospital, nem "Noruega troca o presidente do Nobel, e Trump critica" o retrato do Trump. */
+    const f=fotoDe({id:"ct-"+ct223Hash(b.url),secao:b.secao==="demais"?"brasil":(b.secao||"brasil"),tema:"",tipo:"pontual",neutro:{titulo:ct223Comeco(b.titulo),texto:"",pontos:[]}});
+    /* e o título inteiro com o texto também tem de dar foto: "Bolsa Família" cortado puxava a foto da Bolsa de Valores */
+    if(f&&!fotoDe({id:"ct-"+ct223Hash(b.url)+"i",secao:b.secao==="demais"?"brasil":(b.secao||"brasil"),tema:"",tipo:"pontual",neutro:{titulo:b.titulo,texto:b.texto,pontos:[]}}))return;
+    if(f&&f.url&&!usadas.has(f.url)){usadas.add(f.url);m[b.url]=f}}catch(e){}});
+  CT223.fk=k;CT223.fc=m;return m}
+function ct223Comeco(t){t=String(t||"");const n=Math.max(30,Math.round(t.length*.6));if(t.length<=n)return t;const c=t.slice(0,n+1);const k=c.lastIndexOf(" ");return (k>20?c.slice(0,k):c.slice(0,n)).replace(/[\s,;:—–-]+$/,"")}
+function ct223Foto(b){if(!CT223.foto||!b||!b.texto)return null;try{return ct223Fotos()[b.url]||null}catch(e){return null}}
+function ct223Img(f,cls){return `<img class="${cls}" src="${escU(fotoSrc(f.url))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="const p=this.parentElement;this.remove();if(p)p.classList.add('ct223-semf')">`}
+/* 2. Capa: miniatura à direita */
+{const _it223=ct222Item;ct222Item=function(b){const h=_it223.apply(this,arguments);const f=ct223Foto(b);if(!f)return h;
+  return h.replace(/^<li><button type="button" /,'<li class="ct223-cf"><button type="button" ').replace(/<\/button><\/li>$/,`<span class="ct223-th">${ct223Img(f,"")}</span></button></li>`)}}
+/* a folha da curta: foto no alto, com o crédito dentro */
+{const _ab223=ct222Abre;ct222Abre=function(url){const r=_ab223.apply(this,arguments);try{const b=(FEED.breves||[]).find(x=>x&&x.url===url),f=ct223Foto(b),tx=document.querySelector(".sheet .ct222-tx");
+  if(f&&tx&&!document.querySelector(".sheet .ct223-fo")){const h3=tx.previousElementSibling;(h3||tx).insertAdjacentHTML("beforebegin",`<div class="ct223-fo">${ct223Img(f,"")}${credHTML(f.credito||"Foto de arquivo","ct223-cr")}</div>`)}}catch(e){}return r}}
+
+/* 3. Feed: carrosséis */
+function ct223Grupos(){const por={};ct222Lista().filter(b=>b.texto).forEach(b=>{const s=b.secao||"politica";(por[s]=por[s]||[]).push(b)});
+  return ct222Secoes().filter(s=>(por[s]||[]).length).map(s=>({s,it:por[s].sort((x,y)=>(+y.veiculos||0)-(+x.veiculos||0)||(tms(y.hora)||0)-(tms(x.hora)||0)).slice(0,10)}))}
+function ct223Slide(b,i,n){const f=ct223Foto(b);
+  return `<button type="button" class="ct223-sl${f?" ct223-cfo":""}" data-ct222="${esc(b.url)}">${f?`<span class="ct223-im">${ct223Img(f,"")}${credHTML(f.credito||"Foto de arquivo","ct223-cr")}</span>`:""}<span class="ct223-tx"><b>${esc(b.titulo)}</b><span>${esc(b.texto)}</span><i>${esc(ct222Meta(b))}<em>${i+1} de ${n}</em></i></span></button>`}
+function ct223Post(g){const nome=g.s==="demais"?"Demais notícias":"Outras notícias de "+secNome(g.s);
+  return `<section class="ct223-p" data-ct223sec="${esc(g.s)}" style="--c:${secCor(g.s)}" aria-label="${esc(nome)}"><div class="ct223-ph gut"><span>${esc(g.s==="demais"?"Mais notícias":secNome(g.s))}</span><em>${g.it.length} ${g.it.length===1?"curta":"curtas"}</em></div><h3 class="gut">${esc(nome)}</h3><div class="ct223-tr">${g.it.map((b,i)=>ct223Slide(b,i,g.it.length)).join("")}</div></section>`}
+function ct223Feed(){try{if(!CT223.feed)return;const box=document.getElementById("posts");if(!box||!FEED)return;
+  if(typeof FILTRO==="undefined"||(FILTRO!=="tudo"&&String(FILTRO)[0]==="_")){box.querySelectorAll(".ct223-p").forEach(e=>e.remove());return}
+  let gs=ct223Grupos();if(FILTRO!=="tudo")gs=gs.filter(g=>g.s===FILTRO);
+  const tem=new Set([...box.querySelectorAll(".ct223-p")].map(e=>e.dataset.ct223sec));box.querySelectorAll(".ct223-p").forEach(e=>{if(!gs.some(g=>g.s===e.dataset.ct223sec))e.remove()});
+  const posts=[...box.querySelectorAll(":scope > article.post, :scope > .post")],fim=!document.getElementById("mais");
+  gs.forEach((g,k)=>{if(tem.has(g.s))return;const alvo=posts[2+4*k];
+    if(alvo)alvo.insertAdjacentHTML("afterend",ct223Post(g));else if(fim){const ult=[...box.children].filter(e=>e.matches(".post,.ct223-p")).pop();if(ult)ult.insertAdjacentHTML("afterend",ct223Post(g));else box.insertAdjacentHTML("beforeend",ct223Post(g))}})}catch(e){}}
+{const _rp223=renderPosts;renderPosts=function(){const r=_rp223.apply(this,arguments);ct223Feed();ct223Lista();return r}}
+{const _cm223=carregarMais;carregarMais=function(){const r=_cm223.apply(this,arguments);ct223Feed();setTimeout(ct223Feed,60);return r}}
+/* a lista do fim do Feed fica só com as breves sem texto (as curtas já estão nos carrosséis) */
+function ct223Lista(){try{if(!CT223.feed)return;const x=document.getElementById("extra");if(!x)return;x.querySelectorAll(".brv li").forEach(li=>{if(li.querySelector(".ct222-x"))li.hidden=true});
+  const sec=x.querySelector(".brv")&&x.querySelector(".brv").closest(".sec");if(sec)sec.hidden=!x.querySelector(".brv li:not([hidden])")}catch(e){}}
+
+/* 4. Giro "Mais notícias" */
+function ct223Quadros(){return ct222Lista().filter(b=>b.texto).sort((x,y)=>(+y.veiculos||0)-(+x.veiculos||0)||(tms(y.hora)||0)-(tms(x.hora)||0)).slice(0,15).map(b=>({id:"ct:"+ct223Hash(b.url),b}))}
+function ct223Vistos(){try{return new Set(JSON.parse(localStorage.getItem("prumo-curtas-vistas")||"[]"))}catch(e){return new Set()}}
+function ct223Viu(id){try{const v=ct223Vistos();v.add(id);localStorage.setItem("prumo-curtas-vistas",JSON.stringify([...v].slice(-120)))}catch(e){}}
+{const _il223=igLista;igLista=function(sec){if(sec==="_mais"){const fr=CT223.giro?ct223Quadros():[];return {ps:fr,itens:fr}}return _il223.apply(this,arguments)}}
+{const _sp223=stPs;stPs=function(){if(ST&&ST.sec==="_mais")return ST.itens||[];return _sp223.apply(this,arguments)}}
+{const _in223=igNomeSt;igNomeSt=function(sec){return sec==="_mais"?"Mais notícias":_in223.apply(this,arguments)}}
+{const _so223=storyOrdem;storyOrdem=function(){const L=_so223.apply(this,arguments);try{if(CT223.giro&&L.length>1&&!L.includes("_mais")&&ct223Quadros().length)return L.concat(["_mais"])}catch(e){}
+  if(ST&&ST.sec==="_mais"&&!L.includes("_mais"))return L.concat(["_mais"]);return L}}
+function ct223Desenha(){const fr=(ST.itens||[])[ST.i];if(!fr)return closeLayer();const b=fr.b,vazioS=!$("#layer").innerHTML,f=ct223Foto(b),sec=b.secao||"politica",cor=secCor(sec);
+  ct223Viu(fr.id);ST.palavras=(b.titulo+" "+b.texto).split(/\s+/).length;
+  const nf=(()=>{try{return nomeFonte(b.fonte)}catch(e){return String(b.fonte||"")}})();
+  $("#layer").innerHTML=`<div class="story sg ct223-st${f?" com-foto":""}" data-sec="${esc(sec==="demais"?"brasil":sec)}" style="--c:${cor}" role="dialog" aria-modal="true" aria-label="Mais notícias"><div class="story-in">
+    <div class="sg-bg paper" data-sec="${esc(sec==="demais"?"brasil":sec)}">${f?`<img src="${escU(fotoSrc(f.url))}" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.story').classList.remove('com-foto');this.remove()">`:""}</div>
+    <div class="sg-sh"></div>
+    <div class="bars">${ST.itens.map((_,k)=>`<i class="${k<ST.i||(k===ST.i&&!PREF.storyAuto)?"on":""}">${k===ST.i&&PREF.storyAuto?"<b></b>":""}</i>`).join("")}</div>
+    <div class="s-h"><span class="ph-av sg-av ct223-av"><i>+</i></span><span class="sg-who"><b>Mais notícias</b><span>${esc(secNome(sec))}</span></span><span class="s-hb"><button type="button" data-sauto aria-pressed="${!!PREF.storyAuto}" aria-label="${PREF.storyAuto?"Parar de passar sozinho":"Passar sozinho"}">${PREF.storyAuto?'<svg viewBox="0 0 24 24"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5.5l11 6.5-11 6.5z"/></svg>'}</button><button type="button" data-close aria-label="Fechar">${ICON.close}</button></span></div>
+    <button type="button" class="tap l" data-sgo="-1" aria-label="Anterior"></button><button type="button" class="tap r" data-sgo="1" aria-label="Próxima"></button>
+    <div class="sg-body"><span class="sg-k">${esc(secNome(sec))}</span><h2>${esc(b.titulo)}</h2><p class="ct223-sx">${esc(b.texto)}</p><span class="ct223-sm">${esc(ct222Meta(b))}</span>${f?credHTML(f.credito||"Foto de arquivo","sg-cr"):""}</div>
+    <div class="s-f sg-f ct223-sf" id="s-acts"><a class="ct223-ler" href="${escU(b.url)}" target="_blank" rel="noopener">Ler em ${esc(nf)} ›</a></div>
+  </div></div>`;
+  try{igWire($("#layer .story"))}catch(e){}if(vazioS&&pushH())HST++;try{storyAuto({neutro:{titulo:b.titulo,texto:b.texto}})}catch(e){}try{igEntra()}catch(e){}try{igCaber()}catch(e){}try{renderSecs()}catch(e){}}
+{const _ds223=drawStory;drawStory=function(){if(ST&&ST.sec==="_mais"){clearTimeout(ST.timer);return ct223Desenha()}return _ds223.apply(this,arguments)}}
+function ct223AbreGiro(){const fr=ct223Quadros();if(!fr.length)return;try{uso("giro_curtas")}catch(e){}if($("#layer").innerHTML&&!$("#layer .story"))closeLayer();const v=ct223Vistos();let i=fr.findIndex(x=>!v.has(x.id));
+  ST={sec:"_mais",ids:fr.map(x=>x.id),itens:fr,i:i<0?0:i,ordem:secsStory().map(s=>s.id)};drawStory()}
+function ct223Quadro(){try{const box=document.getElementById("secs");if(!box)return;const velho=box.querySelector("[data-ct223giro]");if(!CT223.giro){if(velho)velho.remove();return}
+  const fr=ct223Quadros();if(!fr.length){if(velho)velho.remove();return}const v=ct223Vistos(),nn=fr.filter(x=>!v.has(x.id)).length,pr=(fr.find(x=>!v.has(x.id))||fr[0]).b,f=ct223Foto(pr);
+  const tit=pr.titulo.length>62?pr.titulo.slice(0,60).replace(/\s+\S*$/,"")+"…":pr.titulo;
+  const h=`<button type="button" class="sb ig-s vn-tb" data-ct223giro aria-label="Mais notícias: ${fr.length} curtas${nn?", "+nn+" não vistas":""}"><span class="ig-r${nn?"":" visto"}"><span class="ig-f"></span><span class="vn-tl ct223-tl" aria-hidden="true"><span class="vn-tl-bg">${f?ct223Img(f,""):""}</span><span class="vn-tl-tx"><small>Curtas</small><b>${esc(tit)}</b></span></span></span><b>Mais notícias</b></button>`;
+  if(velho){if(velho.dataset.ct223k===pr.url+"|"+nn)return;velho.remove()}
+  const ag=box.querySelector("[data-igagenda]");if(ag)ag.insertAdjacentHTML("beforebegin",h);else box.insertAdjacentHTML("beforeend",h);const n=box.querySelector("[data-ct223giro]");if(n)n.dataset.ct223k=pr.url+"|"+nn}catch(e){}}
+{const _rs223=renderSecs;renderSecs=function(){const r=_rs223.apply(this,arguments);ct223Quadro();return r}}
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("#secs [data-ct223giro]");if(!b)return;e.preventDefault();e.stopPropagation();
+  (window.comTransicao||((o,f)=>f()))(b.querySelector(".vn-tl")||b,()=>ct223AbreGiro(),".story-in")},true);
 /* o carregamento com a edição em cache acontece antes destes complementos: redesenha uma vez com tudo pronto */
 nucPronto();  /* 201-nucleo.js: go passa a fazer tudo (na carga o 031 abriu a Capa só com a parte de então) */
 cp200Pronta();  /* 200-capa.js: a Capa passa a desenhar com todos os acabamentos */
