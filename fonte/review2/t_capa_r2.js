@@ -80,7 +80,7 @@ const ev = (p, fn, a) => p.evaluate(fn, a);
       await U.foto(P, 'capa_r2-dolar'); await ev(P, () => closeLayer()); await sleep(300);
 
       // 2. "Para acompanhar": a hora é a da última novidade (atualização), não a da troca de título
-      const pa = await ev(P, () => { const ps = FEED.pautas.filter(p => temaDe(p)); if (ps.length < 2) return null; const x = ps[0], y = ps[1];
+      const pa = await ev(P, () => { CP224.on = false; /* 04/12: testa a lista inteira, sem a Capa enxuta */ const ps = FEED.pautas.filter(p => temaDe(p)); if (ps.length < 2) return null; const x = ps[0], y = ps[1];
         const s0 = JSON.stringify([x.atualizacoes, x.titulos, x.hora, y.atualizacoes, y.hora, y.titulos]); const ag = Date.now();
         x.hora = new Date(ag - 6 * 864e5).toISOString(); x.atualizacoes = [{ hora: new Date(ag - 4 * 864e5).toISOString(), texto: 'Novidade antiga 168' }]; x.titulos = [{ hora: new Date(ag - 3 * 864e5).toISOString(), titulo: 'a' }, { hora: new Date(ag - 600e3).toISOString(), titulo: 'b' }];
         y.hora = new Date(ag - 7 * 864e5).toISOString(); y.atualizacoes = [{ hora: new Date(ag - 3600e3).toISOString(), texto: 'Novidade nova 168' }]; y.titulos = [{ hora: y.hora, titulo: 'c' }, { hora: new Date(ag - 7200e3).toISOString(), titulo: 'd' }];

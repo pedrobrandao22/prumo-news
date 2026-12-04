@@ -43,6 +43,13 @@ const PORTA = 9451, BASE = `http://localhost:${PORTA}/index.html`;
   ok(!lt.selo && /\d{1,2} de \w+|\d{1,2} \w{3}/.test(lt.fix) && lt.seloNovo, `correção de 20 dias atrás: sem selo no topo e com dia e mês no quadro; correção de hoje mantém o selo (${lt.fix})`);
   ok(lt.li.length === 3 && !lt.li.some(l => /muda de novo/.test(l)) && /^2 de dez|^2 dez/.test(lt.li[2]), `linha do tempo dos títulos: parecidos viram um só e o dia é o do fato (${lt.li.join(' · ')})`);
   ok(!lt.tlComAtu, 'notícia com a lista Atualizações não repete a história numa segunda linha do tempo');
+  // 224 (04/12): Capa enxuta — Para acompanhar e Últimas só com o que não apareceu como cartão; fim sem cobrança
+  const ce = await page.evaluate(async () => { go('capa'); renderCapa(); await new Promise(r => setTimeout(r, 400)); const v = document.querySelector('#v-capa'); const cart = new Set([...v.querySelectorAll('[data-cpx]')].map(e => e.dataset.cpx));
+    const bloco = t => { const h = [...v.querySelectorAll('.cp-h h3')].find(h => h.textContent.trim() === t); return h ? [...h.closest('.cp-h').nextElementSibling.querySelectorAll('button')].map(b => b.dataset.cobpag || b.dataset.capair) : [] };
+    const a = bloco('Para acompanhar'), u = bloco('Últimas'); const on = { on: CP224.on, rep: a.concat(u).filter(id => cart.has(id)).length, na: a.length, nu: u.length, fim: v.querySelector('.cp-fim').textContent };
+    CP224.on = false; renderCapa(); await new Promise(r => setTimeout(r, 300)); const off = bloco('Para acompanhar').length + bloco('Últimas').length; CP224.on = true; renderCapa(); return { ...on, off } });
+  ok(ce.on && ce.rep === 0 && ce.na <= 5 && ce.nu <= 5 && ce.off >= ce.na + ce.nu, `Capa: "Para acompanhar" e "Últimas" não repetem o que já apareceu como cartão (${ce.na} + ${ce.nu} itens; sem a regra seriam ${ce.off})`);
+  ok(!/Faltam \d+ not/.test(ce.fim), `Capa: o fim não cobra "Faltam N notícias" (${ce.fim.slice(0, 60)})`);
   ok(!page._erros.length, 'console limpo', page._erros);
   await b.close();
   const R = U.resumo(); console.log(`\nRESUMO t_simplicidade_0312: ${R.OKS} ok, ${R.FALHAS} falhas`); process.exit(R.FALHAS ? 1 : 0);
