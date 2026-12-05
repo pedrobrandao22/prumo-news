@@ -34,7 +34,11 @@ const textoDe = (p, sel) => p.evaluate(sel => { const e = document.querySelector
 
 (async () => {
   const t0 = Date.now(); const { chromium } = require('playwright');
-  const { b, p } = await abrir({ b: await chromium.launch(process.env.PRUMO_CHROMIUM ? { executablePath: process.env.PRUMO_CHROMIUM } : {}) }); M.tempos.abrir = Date.now() - t0;
+  const { b, p } = await abrir({ b: await chromium.launch(process.env.PRUMO_CHROMIUM ? { executablePath: process.env.PRUMO_CHROMIUM } : {}) }); /* 04/12: o tempo de "abrir" antigo contava o robô ligando o navegador (6,5 s que não eram do app). Agora mede o app:
+     primeira pintura e página pronta para usar (medidas do próprio navegador, numa rede rápida de servidor: no celular,
+     com 4G, espere 2 a 3 vezes mais). */
+  M.tempos.robo_ligar_navegador_e_abrir = Date.now() - t0;
+  try { M.tempos.abertura_do_app_ms = await p.evaluate(() => { const n = performance.getEntriesByType('navigation')[0] || {}; const fcp = (performance.getEntriesByType('paint').find(x => x.name === 'first-contentful-paint') || {}).startTime; return { primeira_pintura: Math.round(fcp || 0), pronto_para_usar: Math.round(n.domContentLoadedEventEnd || 0), tudo_carregado: Math.round(n.loadEventEnd || 0), observacao: 'rede rápida de servidor; no celular com 4G costuma ser 2 a 3 vezes mais' } }) } catch (e) { }
   /* quem rola a página no celular é o body (o html tem a altura da tela) */
   await p.evaluate(() => { window.__sc = () => [document.scrollingElement, document.body, document.documentElement].find(e => e && e.scrollHeight > e.clientHeight + 40) || document.scrollingElement; window.__ir = y => { const e = window.__sc(); e.scrollTop = y; window.scrollTo(0, y) }; window.__desce = d => { const e = window.__sc(); e.scrollTop += d } });
   const dados = await p.evaluate(() => ({ versao: (typeof VERSAO !== 'undefined' && VERSAO) || '', atualizado: FEED.atualizado_em, agora: new Date().toISOString(),
