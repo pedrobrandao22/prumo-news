@@ -27,6 +27,14 @@ const PORTA = 9452, BASE = `http://localhost:${PORTA}/index.html`;
   ok(!f.nota && /3 veículos/.test(f.meta), 'folha da curta: sem o aviso antigo de "só título e link"; diz quantos veículos noticiaram');
   await page.evaluate(() => closeLayer()); await sleep(300);
   ok(await page.evaluate(() => ct223Comeco('Incêndio atinge supermercado em Belo Horizonte e esvazia hospital') === 'Incêndio atinge supermercado em Belo' && ct223Comeco('Título curto') === 'Título curto'), 'foto da curta: procura só no começo do título (o assunto do fim não puxa foto)');
+  // 04/12: Capa em resumo (CT222.resumo) — lista única das mais noticiadas, sem texto, e botão que abre todas por seção
+  const rs = await page.evaluate(() => { const h = new Date().toISOString(); const guard = FEED.breves; FEED.breves = Array.from({ length: 12 }, (_, i) => ({ titulo: `Curta número ${i + 1} sobre o assunto ${i + 1}`, texto: 'Primeira frase da curta. Segunda frase, com o que aconteceu e o que vem depois.', fonte: 'g1', url: `https://g1.globo.com/r-${i}.ghtml`, secao: i % 2 ? 'mundo' : 'politica', hora: h, veiculos: i + 2 }));
+    CT222.resumo = true; CT222.aberto = false; CAPA_SIG = 'r1'; renderCapa(); const q = s => [...document.querySelectorAll('#v-capa ' + s)];
+    const a = { n: q('.ct222-res li:not(.ct222-mais)').length, t: q('.ct222-res li b').map(b => b.textContent), sec: q('.ct222-res .ct222-sec').length, txt: q('.ct222-res .ct222-x').filter(e => e.offsetHeight > 0).length, bt: (q('[data-ct222todas]')[0] || {}).textContent };
+    q('[data-ct222todas]')[0].click(); a.secs = q('.ct222-s h4').map(h => h.textContent); a.res = q('.ct222-res').length;
+    CT222.resumo = false; CT222.aberto = false; FEED.breves = guard; CAPA_SIG = 'r2'; renderCapa(); return a });
+  ok(rs.n === 8 && new Set(rs.t).size === 8 && /número 12/.test(rs.t[0]) && rs.sec === 8 && rs.txt === 0, `Capa em resumo: as 8 curtas mais noticiadas, sem repetir, com a seção em cima e sem o texto (${rs.t[0]})`);
+  ok(/Ver as 12 curtas/.test(rs.bt || '') && rs.res === 0 && rs.secs.includes('Política') && rs.secs.includes('Mundo'), `Capa em resumo: o botão abre todas, por seção, ali mesmo (${rs.bt})`);
   // seção oculta pelo leitor não aparece
   await page.evaluate(() => { PREF.ocultas = ['politica']; renderCapa() }); await sleep(300);
   ok(await page.evaluate(() => ![...document.querySelectorAll('#v-capa .ct222-s h4')].some(h => h.textContent === 'Política')), 'Capa: seção que o leitor escondeu não traz curtas');

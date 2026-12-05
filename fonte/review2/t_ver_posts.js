@@ -57,10 +57,10 @@ const tap = (p, x, y) => p.touchscreen.tap(x, y);
   const fl = await ev(B, () => { const sh = document.querySelector('.sheet.vp99-cm'), fx = sh && sh.querySelector('.sh-h [data-close]'); return sh && { h: sh.getBoundingClientRect().height, fx: fx && fx.getBoundingClientRect().width, emo: sh.querySelectorAll('[data-vp99emo]').length, grab: !!sh.querySelector('.grab') } });
   ok(fl && fl.h > 844 * .6 && fl.h < 844 * .8, 'folha de comentários abre em ~70% da tela', fl);
   ok(fl && fl.fx >= 30 && fl.grab, '× de fechar à vista no canto (18/11 noite: igual em toda folha), com alça', fl);
-  ok(fl && fl.emo === 6, 'barra de emojis rápidos em cima do campo (6 com o foco, 105)');
-  await ev(B, () => document.querySelector('#ctext').blur());
-  await tapSel(B, '[data-vp99emo="👏"]'); await sleep(200);
-  ok(await ev(B, () => document.querySelector('#ctext').value === '👏' && !document.querySelector('#cform .sendc').disabled), 'tocar no emoji põe no campo e libera o enviar');
+  // 03/12 (221, revisão de simplicidade, R6): a fila de emojis rápidos saiu da folha de comentários; o campo continua liberando o enviar
+  ok(await ev(B, () => ![...document.querySelectorAll('.sheet.vp99-cm .vp99-emo, .sheet.vp99-cm [data-vp99emo]')].some(e => e.offsetHeight > 0)), 'folha de comentários sem a fila de emojis (simplicidade, 03/12)');
+  await B.fill('#ctext', '👏'); await sleep(150);
+  ok(await ev(B, () => document.querySelector('#ctext').value === '👏' && !document.querySelector('#cform .sendc').disabled), 'escrever no campo libera o enviar');
   await shot(B, '06-comentarios-folha');
   await ev(B, () => { const i = document.querySelector('#ctext'); i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })) });
   await B.fill('#ctext', 'Que dia lindo! @Pedro'); await ev(B, () => document.querySelector('#cform .sendc').click()); await sleep(1200);
