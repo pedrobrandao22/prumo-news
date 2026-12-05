@@ -58,7 +58,7 @@ let srv = null;
   // 6. "Atualizações de hoje": horários certos e sem bastidor
   await v.evaluate(() => abrirRodadas()); await sleep(900);
   const rod = await v.evaluate(() => (document.querySelector('.sheet') || {}).innerText || '');
-  ok(/9h48, 11h48, 13h48, 15h48, 17h48, 19h48 e 21h48/.test(rod) && !/10h48/.test(rod), 'horários das atualizações corretos', rod.slice(0, 200));
+  ok(/8h48, 10h48, 14h48, 18h48 e 21h48/.test(rod) && !/de 2 em 2 horas|11h48, 13h48/.test(rod), 'horários das atualizações corretos (04/12: os das rodadas de verdade)', rod.slice(0, 200));
   ok(!/avisos|Acionada|ajuste-fiscal-lula-4|buscas|nova pauta/.test(rod) && /nova notícia sobre os voos/.test(rod) && /Nada mudou/.test(rod), 'registro sem bastidor para o leitor', rod.slice(0, 400));
   const prox = await v.evaluate(() => proximaRodadaTxt());
   ok(/(\d{1,2})h(48|52)/.test(prox) && !/(8|10|12|14|16|18|20|22|23)h48/.test(prox), 'próxima atualização numa hora real', prox);
