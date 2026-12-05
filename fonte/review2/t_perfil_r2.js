@@ -39,9 +39,10 @@ const fileira = p => ev(p, () => [...document.querySelectorAll('#v-me .vn-pf .pf
   // 4. Conta e ajustes
   const ct = await ev(A, () => { const c = document.querySelector('#v-me .pf-conta'), ab = document.querySelector('#v-me .vn-abas').getBoundingClientRect();
     const cards = [...c.querySelectorAll('.card')].filter(x => x.offsetParent);
-    return { h: (c.querySelector('.pf165-h') || {}).textContent, prim: cards[0] && !!cards[0].querySelector('.cm-h'), guard: !!c.querySelector('[data-vgo="saved"]'), sete: /Seu Prumo nos últimos 7 dias/.test(c.textContent),
+    return { h: (c.querySelector('.pf165-h') || {}).textContent, prim: cards[0] && (!!cards[0].querySelector('.cm-h') || /Minha conta/.test((cards[0].previousElementSibling || {}).textContent || '')), grupos: [...c.querySelectorAll('.pf205-gh')].map(x => x.textContent).join(' | '), guard: !!c.querySelector('[data-vgo="saved"]'), sete: /Seu Prumo nos últimos 7 dias/.test(c.textContent),
       curt: [...c.querySelectorAll('[data-minha="gostei"] span')].map(s => s.textContent).join(), topo: Math.round(ab.top), sair: !!c.querySelector('[data-sair]'), ativ: !!c.querySelector('[data-nt124ativ]') } });
   ok(ct.h === 'Conta e ajustes' && ct.prim && ct.sair, 'engrenagem: título "Conta e ajustes" e a parte Conta primeiro', ct);
+  ok(ct.grupos === 'Minha conta | Amigos e privacidade | Histórico e arquivos | Mais do Prumo', '04/12: Conta e ajustes em quatro grupos com título', ct.grupos);
   ok(!ct.guard && !ct.sete && ct.curt === 'curtidas', 'sem Guardados repetido, sem o quadro dos 7 dias; "curtidas" no lugar de "gostei"', ct);
   ok(ct.topo >= 0 && ct.topo <= 20, 'tocar na engrenagem leva a tela até as abas', ct);
   await U.foto(A, 'perfil-r2-conta');

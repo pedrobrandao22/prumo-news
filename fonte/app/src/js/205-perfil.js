@@ -223,7 +223,7 @@ function pf205VnPf(root,u,ab){if(!root||!u)return;const eu=u===S.uid,cab=root.qu
   const f=(S.membros[u]||{}).foto&&avb&&avb.querySelector("img");
   const h=document.createElement("div");h.className="vn-pf";h.style.setProperty("--vn-band",vn112Cor(u));
   h.innerHTML=`<div class="vn-pf-band" aria-hidden="true">${f?`<img src="${esc(f.getAttribute("src"))}" alt="">`:""}</div><div class="vn-pf-row"></div><h2 class="vn-pf-nome">${esc(nomeDe(u))}</h2>${ds?`<p class="vn-pf-desde"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>${esc(ds)}</p>`:""}
-    <p class="vn-pf-num">${eu&&!S.amigosOk?`<span class="pf205-sr" role="status">${navigator.onLine===false?"Sem conexão: seus amigos e publicações aparecem quando a internet voltar":"Carregando seu perfil…"}</span>`:eu?`<span role="button" tabindex="0" data-fd104am aria-label="${na} ${na===1?"amigo":"amigos"}: ver a lista"><b>${na}</b> ${na===1?"amigo":"amigos"}</span>`:cm!=null?`<span><b>${cm}</b> ${cm===1?"amigo em comum":"amigos em comum"}</span>`:""}${eu&&!S.amigosOk?"":`<span><b>${n}</b> ${n===1?"publicação":"publicações"}</span>`}</p>`;
+    <p class="vn-pf-num">${eu&&!S.amigosOk?`<span class="pf205-sr" role="status">${navigator.onLine===false?"Sem conexão: seus amigos e publicações aparecem quando a internet voltar":"Carregando seu perfil…"}</span>`:eu?`<span role="button" tabindex="0" data-fd104am aria-label="${na} ${na===1?"amigo":"amigos"}: ver a lista"><b>${na}</b> ${na===1?"amigo":"amigos"}</span>`:cm!=null?`<span><b>${cm}</b> ${cm===1?"amigo em comum":"amigos em comum"}</span>`:""}${(eu&&!S.amigosOk)||!n?"":`<span><b>${n}</b> ${n===1?"publicação":"publicações"}</span>`}</p>`;  /* 04/12 (simplicidade, 2ª passada): "0 publicações" não aparece */
   const row=h.querySelector(".vn-pf-row");if(avb)row.appendChild(avb);if(bts){if(bts.children.length>1)h.appendChild(bts);else row.appendChild(bts)}
   cab.before(h);cab.remove();root.querySelector(".pf-nome")?.remove();num?.remove();
   const meu=["posts","resp","midia"].includes(ab);
@@ -249,5 +249,29 @@ function pf205ContaFim(){try{const c=document.querySelector("#v-me .pf-conta");i
   const sai=c.querySelector(".card.menu [data-sair]"),ex=c.querySelector(".card.menu [data-excluir]");
   if(sai||ex){let fim=c.querySelector(".pf205-fim");if(!fim){fim=document.createElement("div");fim.className="card menu pf205-fim";c.appendChild(fim)}
     if(sai)fim.appendChild(sai);if(ex)fim.appendChild(ex);c.appendChild(fim)}
-  const st=c.querySelector(".stats");if(st&&!st.previousElementSibling?.classList?.contains("pf205-st"))st.insertAdjacentHTML("beforebegin",`<b class="pf205-st cm-h">Sua atividade</b>`)}catch(e){}}
+  const st=c.querySelector(".stats");if(st&&!st.previousElementSibling?.classList?.contains("pf205-st"))st.insertAdjacentHTML("beforebegin",`<b class="pf205-st cm-h">Sua atividade</b>`);
+  pf205Grupos(c)}catch(e){}}
+/* 04/12 (Pedro: "Pode sim"; 2ª passada da revisão de simplicidade). "Conta e ajustes" era uma lista de 20 linhas em seis
+   cartões sem nome. Agora são quatro grupos com título: Minha conta · Amigos e privacidade · Histórico e arquivos · Mais do
+   Prumo (Sair e Excluir seguem no fim). A linha "Atividade" só aparece quando há novidade não vista (sem isso, é o sino do topo) e o quadro "Sua atividade" some quando
+   os três números são zero. Nada perde o caminho: as linhas só mudam de cartão. PF205G.on=false desfaz. */
+var PF205G={on:true};
+function pf205Grupos(c){if(!PF205G.on)return;const box=c.querySelector(":scope > div:not(.pf205-fim)")||c;if(!box||box.dataset.pf205g)return;
+  const L=k=>box.querySelector(`.card.menu > [data-${k}]`),E=s=>box.querySelector(":scope > "+s),fim=c.querySelector(".pf205-fim");
+  const st=E(".stats"),stT=st&&st.previousElementSibling&&st.previousElementSibling.classList.contains("pf205-st")?st.previousElementSibling:null;
+  const zerado=st&&![...st.querySelectorAll("b")].some(b=>+b.textContent>0);
+  const G=[["Minha conta",[L("nt124ativ"),box.querySelector(".card.menu > .cm-email"),L("a"),L("nt124abrir"),L("ajustes")],[]],  /* a linha "Atividade" só aparece quando tem número (css/99, R10): sem novidade, é o sino do topo */
+    ["Amigos e privacidade",[L("ra114maa"),L("bloqueados")],[E(".card.amg"),E(".card.cs123-cfg")]],
+    ["Histórico e arquivos",[L("historico"),L("arquivo"),L("arq8")],zerado?[]:[stT,st]],
+    ["Mais do Prumo",[L("rodadas"),L("tourver"),L("vgo"),L("privacidade"),L("admin")],[...box.querySelectorAll(":scope > details.card")]]];
+  if(G[0][1].filter(Boolean).length<2)return;   /* a tela não é a que esta função conhece: não mexe */
+  if(zerado){st.hidden=true;if(stT)stT.hidden=true}
+  const velhos=[...box.querySelectorAll(":scope > .card.menu")],fr=document.createDocumentFragment();
+  G.forEach(([t,linhas,inteiros])=>{linhas=linhas.filter(Boolean);inteiros=inteiros.filter(Boolean);if(!linhas.length&&!inteiros.length)return;
+    const h=document.createElement("b");h.className="pf205-st cm-h pf205-gh";h.textContent=t;fr.appendChild(h);
+    if(linhas.length){const cd=document.createElement("div");cd.className="card menu pf205-g";linhas.forEach(e=>cd.appendChild(e));fr.appendChild(cd)}
+    inteiros.forEach(e=>fr.appendChild(e))});
+  box.insertBefore(fr,box.firstChild);
+  velhos.forEach(v=>{if(![...v.children].some(k=>!k.classList.contains("cm-h")))v.remove()});
+  box.dataset.pf205g="1"}
 {const _rm205=renderMe;renderMe=function(){const r=_rm205.apply(this,arguments);pf205ContaFim();return r}}

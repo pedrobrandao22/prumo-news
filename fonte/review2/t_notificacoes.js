@@ -135,7 +135,7 @@ const APARELHO = () => {
   await ev(A, () => { go('me'); PF_ABA = 'conta'; renderMe() }); await sleep(500);
   ok(await ev(A, () => !!document.querySelector('#v-me [data-vnpfaba="conta"] .nt124-dot')), 'Perfil: bolinha na aba Conta');
   ok(await ev(A, n => { const e = document.querySelector('#v-me [data-nt124ativ] em'); return e && e.classList.contains('nt124-n') && +e.textContent === n }, cont.ativ), 'Perfil › Conta: "Atividade" com o número');
-  ok(await ev(A, () => { const b = document.querySelector('#v-me [data-nt124abrir]'); return b && !!b.closest('.card.menu').querySelector('.cm-h') }), 'Perfil › Conta: "Notificações" no cartão Conta');
+  ok(await ev(A, () => { const b = document.querySelector('#v-me [data-nt124abrir]'); const c = b && b.closest('.card.menu'); return !!c && (!!c.querySelector('.cm-h') || /Minha conta/.test((c.previousElementSibling || {}).textContent || '')) }), 'Perfil › Conta: "Notificações" no grupo Minha conta');
 
   /* ---------- número no ícone ---------- */
   ok(await ev(A, n => window.__nt.badges[window.__nt.badges.length - 1] === n, cont.total), 'ícone: número com o total (Badging API)', await ev(A, () => window.__nt.badges));

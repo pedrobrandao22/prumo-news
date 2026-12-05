@@ -12,7 +12,7 @@ const U = require('../t_util'); const { ok, sleep, esperar } = U; const fs = req
   const p = U.erros(await ctx.newPage(), 'a'); await p.goto('http://localhost:8839/index.html'); await esperar(p, () => FEED && document.querySelector('#v-capa .cpi'), null, 10000); await sleep(600);
   await p.evaluate(() => document.querySelector('.nav [data-v="feed"]').click()); await sleep(1500);
   const n = esc ? '[escuro] ' : '';
-  ok(await p.evaluate(() => { const v = e => e && getComputedStyle(e).display !== 'none'; return !v(document.getElementById('b-audio')) && !v(document.getElementById('ed')) && v(document.getElementById('b-busca')) && !!document.querySelector('#secs .sb') }), n + 'topo enxuto: marca, filtro e busca');
+  ok(await p.evaluate(() => { const v = e => e && getComputedStyle(e).display !== 'none'; return !v(document.getElementById('b-audio')) && !v(document.getElementById('ed')) && !v(document.getElementById('b-busca')) /* 04/12: a lupa do topo saiu; a busca é a aba de baixo */ && !!document.querySelector('#secs .sb') }), n + 'topo enxuto: marca, filtro e busca');
   ok(await p.evaluate(() => { const po = document.querySelector('#posts .post'); return !!po.querySelector('.ph-av') && !!po.querySelector('.ph-nm b') && !!po.querySelector('.pt-cap') && !!po.querySelector('.pt-hora') }), n + 'post: avatar da seção, legenda e hora no pé');
   ok(await p.evaluate(() => { const c = document.querySelector('#posts .post .cover'); const r = c.getBoundingClientRect(); return r.height >= Math.min(r.width * .98, innerHeight * .6) - 2 && r.height <= r.width + 2 }), n + 'mídia do cartão A: quase quadrada (até 98% da largura, 60% da tela), a manchete fica em cima');
   if (!esc) {
