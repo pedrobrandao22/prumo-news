@@ -9,7 +9,7 @@
 /* 04/12 (Leitor: Capa comprida): quantas curtas por seção a Capa mostra antes do "mais N" (n) e se o texto fica em 2 linhas (curto).
    resumo:true = a Capa mostra só as 8 curtas mais noticiadas, numa lista única (seção em cima do título, sem o texto), e um
    botão abre todas, por seção, ali mesmo. O texto da curta continua na folha, nos carrosséis do Feed e no giro. */
-var CT222={n:4,curto:false,resumo:false,aberto:false};
+var CT222={n:4,curto:false,resumo:true,aberto:false};  /* resumo ligado em 04/12 23h (Pedro viu a imagem: "Pode sim"). Para desfazer: resumo:false */
 function ct222Lista(){try{const oc=PREF.ocultas||[],visto=new Set();  /* 04/12: a mesma curta gravada duas vezes aparece uma vez só (fica a mais nova) */
   return (FEED&&FEED.breves||[]).filter(b=>b&&b.titulo&&b.url&&!oc.includes(b.secao||"politica")).slice().reverse().filter(b=>{const k=String(b.titulo).toLowerCase().replace(/\s+/g," ").trim();if(visto.has(k))return false;visto.add(k);return true}).reverse()}catch(e){return []}}
 function ct222Secoes(){const ids=SECS().map(s=>s.id);if(!ids.includes("demais"))ids.push("demais");return ids}

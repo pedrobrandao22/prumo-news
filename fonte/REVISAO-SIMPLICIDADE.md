@@ -34,5 +34,15 @@ Tudo em `app/src/css/99-revisao-simplicidade.css` (um bloco por item, R1 a R8) e
 - Capa: sem "Atualizado hoje às…" no fim.
 Teste: review2/t_simplicidade_0312 (bateria curta).
 
-## Falta olhar (2ª passada)
-Perfil de quem tem conta, Conversas, Notificações, Buscar, criar publicação, página da cobertura, menu de ajustes.
+## 2ª passada (04/12): Perfil, Conversas, Buscar, criar publicação, Atividade, filtro do Feed
+Olhadas com duas contas no banco de teste. Conversas, criar publicação, Atividade e o filtro já estavam limpos. Mudou:
+- Topo do Feed sem a lupa (repetia a aba "Buscar" da barra de baixo). css/99, R10.
+- Aba Buscar: "Cancelar" só com o campo em uso. css/99, R10.
+- Perfil: "0 publicações" não aparece (205).
+- "Conta e ajustes": de seis cartões sem nome para quatro grupos com título (Minha conta · Amigos e privacidade ·
+  Histórico e arquivos · Mais do Prumo); a linha "Atividade" só aparece com novidade não vista; o quadro "Sua atividade"
+  some quando os três números são zero (205, pf205Grupos; PF205G.on=false desfaz).
+- Capa: curtas em resumo (as 8 mais noticiadas, sem o texto, e "Ver as N curtas, por seção"); CT222.resumo no 222.
+
+## Falta olhar (3ª passada)
+Página da cobertura, "Ajustes do app", perfil de outra pessoa, tela de entrar e criar conta, editor de coluna.
