@@ -1,26 +1,952 @@
 {
- "gerado": "2026-12-14T02:51-03:00",
- "desde": "2026-12-13T23:57-03:00",
- "feed_atualizado_em": "2026-12-14T00:07:00-03:00",
+ "gerado": "2026-12-15T03:58-03:00",
+ "desde": "2026-12-14T23:57-03:00",
+ "feed_atualizado_em": "2026-12-15T00:07:00-03:00",
  "resumo": {
-  "manchetes": 107,
-  "assuntos_novos_relevantes": 3,
-  "assuntos_novos": 96,
+  "manchetes": 105,
+  "assuntos_novos_relevantes": 2,
+  "assuntos_novos": 93,
   "pautas_com_novidade": 1,
   "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 4,
-  "acionar_itens": 1,
+  "pautas_com_relatos": 3,
+  "acionar_itens": 0,
   "ja_avaliados": 0
  },
- "acionar": true,
- "acionar_motivo": "assunto novo: 3 veículos em 90 min (politica)",
- "acionar_itens": [
+ "acionar": false,
+ "acionar_motivo": "nada novo que acione (93 assuntos fora do feed, 3 pautas com relatos)",
+ "acionar_itens": [],
+ "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
+ "novos": [
+  {
+   "assunto": "Colômbia rompe relações com Cuba e Nicarágua e anuncia novos cortes",
+   "secao": "mundo",
+   "n_fontes": 3,
+   "fontes": [
+    "cnn",
+    "folha",
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Colômbia rompe relações com Cuba e Nicarágua e anuncia novos cortes",
+     "url": "https://www.cnnbrasil.com.br/internacional/colombia-rompe-relacoes-com-cuba-e-nicaragua-e-anuncia-novos-cortes/",
+     "hora": "15/12 02h57"
+    },
+    {
+     "veiculo": "Folha Mundo",
+     "titulo": "Colômbia corta gastos em meio a déficit crescente e rompe relações com Cuba e Nicarágua",
+     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/colombia-corta-gastos-em-meio-a-deficit-crescente-e-rompe-relacoes-com-cuba-e-nicaragua.shtml",
+     "hora": "15/12 02h55"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Colômbia rompe relações diplomáticas com Cuba e Nicarágua",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/15/colombia-rompe-relacoes-diplomaticas-com-cuba-e-nicaragua.ghtml",
+     "hora": "15/12 00h02"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-15T02:57-03:00"
+  },
+  {
+   "assunto": "São Paulo confirma primeira morte por mpox em 2026. Vítima tinha 30 anos",
+   "secao": "brasil",
+   "n_fontes": 3,
+   "fontes": [
+    "cnn",
+    "g1",
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "São Paulo confirma primeira morte por mpox em 2026. Vítima tinha 30 anos",
+     "url": "https://www.metropoles.com/sao-paulo/sao-paulo-confirma-primeira-morte-por-mpox-em-2026-vitima-tinha-30-anos",
+     "hora": "15/12 03h33"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "São Paulo confirma primeira morte por Mpox em 2026; estado tem 897 casos",
+     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/15/sao-paulo-confirma-primeira-morte-por-mpox-em-2026-estado-tem-897-casos.ghtml",
+     "hora": "15/12 02h37"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "SP confirma 1ª morte por Mpox do ano; estado registra 897 casos",
+     "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/sp-confirma-1a-morte-de-por-mpox-do-ano-estado-registra-mais-de-897-casos/",
+     "hora": "15/12 01h45"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-15T03:33-03:00"
+  },
+  {
+   "assunto": "Coreia do Norte revisará planos nucleares e aponta Japão como alvo",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "cnn",
+    "estadao"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Coreia do Norte revisará planos nucleares e aponta Japão como alvo",
+     "url": "https://www.cnnbrasil.com.br/internacional/coreia-do-norte-revisara-planos-nucleares-e-aponta-japao-como-alvo/",
+     "hora": "15/12 03h26"
+    },
+    {
+     "veiculo": "Estadão Internacional",
+     "titulo": "Coreia do Norte diz que vai ampliar arsenal nuclear e coloca Japão na lista de alvos",
+     "url": "https://www.estadao.com.br/internacional/coreia-do-norte-diz-que-vai-ampliar-arsenal-nuclear-e-coloca-japao-na-lista-de-alvos-npr/",
+     "hora": "15/12 01h27"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-15T03:26-03:00"
+  },
+  {
+   "assunto": "Horóscopo do dia: previsão para os 12 signos em 15/12/2026",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "antag",
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Horóscopo do dia: previsão para os 12 signos em 15/12/2026",
+     "url": "https://oantagonista.com.br/ladooa/variedades/horoscopo-do-dia-previsao-para-os-12-signos-em-15-12-2026/",
+     "hora": "15/12 03h04"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Horóscopo 2026: confira a previsão de hoje (15/12) para seu signo",
+     "url": "https://www.metropoles.com/vida-e-estilo/horoscopo/horoscopo-2026-confira-a-previsao-de-hoje-15-12-para-seu-signo",
+     "hora": "15/12 02h00"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-15T03:04-03:00",
+   "lixo": true
+  },
+  {
+   "assunto": "Lula decreta luto oficial de 3 dias pela morte do cacique Raoni",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "met",
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Lula decreta luto oficial de 3 dias pela morte do cacique Raoni",
+     "url": "https://www.poder360.com.br/poder-brasil/lula-decreta-luto-oficial-de-3-dias-pela-morte-do-cacique-raoni/",
+     "hora": "15/12 03h13"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Posse de Lula, CNBB e embaixadas. As visitas do cacique Raoni a Brasília",
+     "url": "https://www.metropoles.com/distrito-federal/posse-de-lula-cnbb-e-embaixadas-as-visitas-do-cacique-raoni-a-brasilia",
+     "hora": "15/12 02h36"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-15T03:13-03:00"
+  },
+  {
+   "assunto": "SK hynix planeja primeira fábrica no Japão; Coreia do Sul lança três serviços gratuitos de IA",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "gp",
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Gazeta do Povo Economia",
+     "titulo": "SK hynix planeja primeira fábrica no Japão; Coreia do Sul lança três serviços gratuitos de IA",
+     "url": "https://www.gazetadopovo.com.br/economia/sk-hynix-planeja-primeira-fabrica-no-japao-coreia-do-sul-lanca-tres-servicos-gratuitos-de-ia/",
+     "hora": "15/12 02h01"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "SK Hynix construirá sua primeira fábrica de chips no Japão",
+     "url": "https://valor.globo.com/empresas/noticia/2026/12/15/sk-hynix-construira-sua-primeira-fabrica-de-chips-no-japao.ghtml",
+     "hora": "15/12 00h23"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-15T02:01-03:00"
+  },
+  {
+   "assunto": "\"Lista da vergonha\": reuniões em mandarim excluíam funcionários brasileiros",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "\"Lista da vergonha\": reuniões em mandarim excluíam funcionários brasileiros",
+     "url": "https://www.metropoles.com/sao-paulo/lista-da-vergonha-reunioes-em-mandarim-excluiam-funcionarios-brasileiros",
+     "hora": "15/12 02h15"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-15T02:15-03:00"
+  },
+  {
+   "assunto": "\"Péssimo\": lojistas da 25 de Março veem impacto no movimento após incêndio",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "\"Péssimo\": lojistas da 25 de Março veem impacto no movimento após incêndio",
+     "url": "https://www.metropoles.com/sao-paulo/pessimo-lojistas-da-25-de-marco-veem-impacto-no-movimento-apos-incendio",
+     "hora": "15/12 02h45"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-15T02:45-03:00"
+  },
+  {
+   "assunto": "\"Só gostam de samba\": empresa chinesa discriminava brasileiros, diz MPT",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "\"Só gostam de samba\": empresa chinesa discriminava brasileiros, diz MPT",
+     "url": "https://www.metropoles.com/sao-paulo/so-gostam-de-samba-empresa-chinesa-discriminava-brasileiros-diz-mpt",
+     "hora": "15/12 02h20"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-15T02:20-03:00"
+  },
+  {
+   "assunto": "'A gente quer que ele seja preso', diz irmã de jovem assassinada por irmão após denúncia de tentativa estupro",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "'A gente quer que ele seja preso', diz irmã de jovem assassinada por irmão após denúncia de tentativa estupro",
+     "url": "https://g1.globo.com/pe/pernambuco/noticia/2026/12/15/a-gente-quer-que-ele-seja-preso-diz-irma-de-jovem-assassinada-por-irmao-apos-denuncia-de-tentativa-estupro.ghtml",
+     "hora": "15/12 00h01"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-15T00:01-03:00"
+  },
+  {
+   "assunto": "'Você começou a guerra', 'não estão combatendo nazistas': a reação dos líderes europeus a Putin no G20",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "'Você começou a guerra', 'não estão combatendo nazistas': a reação dos líderes europeus a Putin no G20",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/15/voce-comecou-a-guerra-nao-estao-combatendo-nazistas-a-reacao-dos-lideres-europeus-a-putin-no-g20.ghtml",
+     "hora": "15/12 03h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-15T03:00-03:00"
+  },
+  {
+   "assunto": "AGU aciona Fachin para evitar novo afastamento da cúpula da PF",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "gp"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "AGU aciona Fachin para evitar novo afastamento da cúpula da PF",
+     "url": "https://www.gazetadopovo.com.br/republica/agu-aciona-fachin-para-evitar-novo-afastamento-da-cupula-da-pf/",
+     "hora": "15/12 00h21"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-15T00:21-03:00"
+  },
+  {
+   "assunto": "Acusado de matar companheira com golpes de picareta tem novo júri no DF",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Acusado de matar companheira com golpes de picareta tem novo júri no DF",
+     "url": "https://www.metropoles.com/distrito-federal/acusado-de-matar-companheira-com-golpes-de-picareta-tem-novo-juri-no-df",
+     "hora": "15/12 02h35"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-15T02:35-03:00"
+  },
+  {
+   "assunto": "Aluguel continua subindo acima da inflação e acumula alta de 8,64%, mostra FipeZap",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Aluguel continua subindo acima da inflação e acumula alta de 8,64%, mostra FipeZap",
+     "url": "https://revistaoeste.com/economia/aluguel-continua-subindo-inflacao-fipezap/",
+     "hora": "15/12 01h54"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-15T01:54-03:00"
+  },
+  {
+   "assunto": "Após casamento em jardim que ele mesmo criou, gari revela como transforma lixo em arte em Manaus: 'Tudo serve pra alguma coisa'",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Após casamento em jardim que ele mesmo criou, gari revela como transforma lixo em arte em Manaus: 'Tudo serve pra alguma coisa'",
+     "url": "https://g1.globo.com/am/amazonas/noticia/2026/12/15/apos-casamento-em-jardim-que-ele-mesmo-criou-gari-revela-como-transforma-lixo-em-arte-em-manaus-tudo-serve-pra-alguma-coisa.ghtml",
+     "hora": "15/12 00h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-15T00:00-03:00"
+  },
+  {
+   "assunto": "Atuação de Viviane Barci para Master dependia de aval de Moraes, indica diálogo",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "folha"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Poder",
+     "titulo": "Atuação de Viviane Barci para Master dependia de aval de Moraes, indica diálogo",
+     "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/atuacao-de-viviane-barci-para-master-dependia-de-aval-de-moraes-indica-dialogo.shtml",
+     "hora": "15/12 00h01"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-15T00:01-03:00"
+  },
+  {
+   "assunto": "Avó tenta trocar o presente de Natal que comprou para o neto na loja e descobre que a troca de produto sem defeito não é obrigatória por lei",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Avó tenta trocar o presente de Natal que comprou para o neto na loja e descobre que a troca de produto sem defeito não é obrigatória por lei",
+     "url": "https://oantagonista.com.br/ladooa/entretenimento/avo-tenta-trocar-o-presente-de-natal-que-comprou-para-o-neto-na-loja-do-shopping-e-descobre-que-a-troca-de-produto-sem-defeito-nao-e-obrigatoria-por-lei/",
+     "hora": "15/12 03h43"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-15T03:43-03:00"
+  },
+  {
+   "assunto": "Bebê engasgado com milho de pipoca: por que menino precisou cruzar o país para retirar grão do pulmão?",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Bebê engasgado com milho de pipoca: por que menino precisou cruzar o país para retirar grão do pulmão?",
+     "url": "https://g1.globo.com/sc/santa-catarina/noticia/2026/12/15/bebe-engasgado-milho-pipoca-por-que-cruzar-pais-retirar-grao-pulmao.ghtml",
+     "hora": "15/12 00h00"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Família tem expectativa que bebê engasgado com milho de pipoca acorde nesta terça após extubação",
+     "url": "https://g1.globo.com/ac/acre/noticia/2026/12/15/familia-tem-expectativa-que-bebe-engasgado-com-milho-de-pipoca-acorde-nesta-terca-apos-extubacao.ghtml",
+     "hora": "15/12 00h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-15T00:00-03:00"
+  },
+  {
+   "assunto": "Beneficiários do Bolsa Família devem buscar postos de saúde",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Beneficiários do Bolsa Família devem buscar postos de saúde",
+     "url": "https://g1.globo.com/rj/regiao-dos-lagos/especial-publicitario/prefeitura-municipal-de-rio-das-ostras-rio-das-ostras-trabalho-e-responsabilidade/noticia/2026/12/15/beneficiarios-do-bolsa-familia-devem-buscar-postos-de-saude.ghtml",
+     "hora": "15/12 00h06"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-15T00:06-03:00"
+  },
+  {
+   "assunto": "Bilionário Warren Buffett deixa R$ 578 mil de herança para cada um dos funcionários da empresa",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Bilionário Warren Buffett deixa R$ 578 mil de herança para cada um dos funcionários da empresa",
+     "url": "https://valor.globo.com/financas/noticia/2026/12/15/bilionario-warren-buffett-deixa-r-578-mil-de-heranca-para-cada-um-dos-funcionarios-da-empresa.ghtml",
+     "hora": "15/12 00h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-15T00:00-03:00"
+  },
+  {
+   "assunto": "Brasil, México e Canadá querem depender menos dos EUA, avalia especialista",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Brasil, México e Canadá querem depender menos dos EUA, avalia especialista",
+     "url": "https://www.cnnbrasil.com.br/internacional/brasil-mexico-e-canada-querem-depender-menos-dos-eua-avalia-especialista/",
+     "hora": "15/12 03h41"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-15T03:41-03:00"
+  },
+  {
+   "assunto": "Cacique Raoni deixa legado de luta e memórias registradas em livro biográfico lançado em vida",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Cacique Raoni deixa legado de luta e memórias registradas em livro biográfico lançado em vida",
+     "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/15/cacique-raoni-deixa-legado-de-luta-e-memorias-registradas-em-livro-biografico-lancado-em-vida.ghtml",
+     "hora": "15/12 01h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-15T01:00-03:00"
+  },
+  {
+   "assunto": "Casal transforma azeite de dendê usado em sabonetes e cria negócio de economia circular na Bahia",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Casal transforma azeite de dendê usado em sabonetes e cria negócio de economia circular na Bahia",
+     "url": "https://g1.globo.com/empreendedorismo/pegn/noticia/2026/12/15/casal-transforma-azeite-de-dende-usado-em-sabonetes-e-cria-negocio-de-economia-circular-na-bahia.ghtml",
+     "hora": "15/12 02h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-15T02:00-03:00"
+  },
+  {
+   "assunto": "Casal vai vender o apartamento e o cartório pede a certidão de casamento atualizada, mesmo com o documento original guardado em casa há 20 anos",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Casal vai vender o apartamento e o cartório pede a certidão de casamento atualizada, mesmo com o documento original guardado em casa há 20 anos",
+     "url": "https://oantagonista.com.br/ladooa/entretenimento/casal-vai-vender-o-apartamento-e-o-cartorio-pede-a-certidao-de-casamento-atualizada-mesmo-com-o-documento-original-guardado-em-casa-ha-20-anos/",
+     "hora": "15/12 02h33"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-15T02:33-03:00"
+  },
+  {
+   "assunto": "Chuva forte atinge São Paulo e deixa cidade em atenção; veja imagens",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Chuva forte atinge São Paulo e deixa cidade em atenção; veja imagens",
+     "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/chuva-forte-atinge-sao-paulo-e-deixa-cidade-em-atencao-veja-imagens/",
+     "hora": "15/12 00h09"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-15T00:09-03:00"
+  },
+  {
+   "assunto": "Com torres de 318 metros e um vão central de 2.023 metros, a ponte suspensa mais longa do mundo liga a Europa à Ásia sobre o Estreito de Dardanelos",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Com torres de 318 metros e um vão central de 2.023 metros, a ponte suspensa mais longa do mundo liga a Europa à Ásia sobre o Estreito de Dardanelos",
+     "url": "https://oantagonista.com.br/ladooa/entretenimento/com-torres-de-318-metros-e-um-vao-central-de-2-023-metros-a-ponte-suspensa-mais-longa-do-mundo-liga-a-europa-a-asia-sobre-o-estreito-de-dardanelos/",
+     "hora": "15/12 02h43"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-15T02:43-03:00"
+  },
+  {
+   "assunto": "Como a equipe identifica, por meio do ultrassom e da palpação, que égua escolhida para ter filhote com Cavalo Caramelo está no período fértil?",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Como a equipe identifica, por meio do ultrassom e da palpação, que égua escolhida para ter filhote com Cavalo Caramelo está no período fértil?",
+     "url": "https://g1.globo.com/rs/rio-grande-do-sul/noticia/2026/12/15/ultrassom-palpacao-egua-filhote-cavalo-caramelo-periodo-fertil.ghtml",
+     "hora": "15/12 02h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-15T02:00-03:00"
+  },
+  {
+   "assunto": "Companhia aérea gaúcha fundada em 1927 virou símbolo da aviação brasileira, chegou a voar para vários continentes e deixou de operar depois de uma crise financeira",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Companhia aérea gaúcha fundada em 1927 virou símbolo da aviação brasileira, chegou a voar para vários continentes e deixou de operar depois de uma crise financeira",
+     "url": "https://oantagonista.com.br/ladooa/entretenimento/companhia-aerea-gaucha-fundada-em-1927-virou-simbolo-da-aviacao-brasileira-chegou-a-voar-para-varios-continentes-e-deixou-de-operar-depois-de-uma-crise-financeira/",
+     "hora": "15/12 02h03"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-15T02:03-03:00"
+  },
+  {
+   "assunto": "Corpo de socorrista que desapareceu no mar de Copacabana é localizado",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Corpo de socorrista que desapareceu no mar de Copacabana é localizado",
+     "url": "https://www.cnnbrasil.com.br/nacional/sudeste/rj/corpo-de-socorrista-que-desapareceu-no-mar-de-copacabana-e-localizado/",
+     "hora": "15/12 02h13"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-15T02:13-03:00"
+  },
+  {
+   "assunto": "Crise do BRB: Durigan e Celina Leão se reúnem com Banco Central, Caixa e FGC nesta terça; possível solução é mantida em segredo",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Crise do BRB: Durigan e Celina Leão se reúnem com Banco Central, Caixa e FGC nesta terça; possível solução é mantida em segredo",
+     "url": "https://g1.globo.com/df/distrito-federal/noticia/2026/12/15/crise-do-brb-durigan-e-celina-leao-se-reunem-com-banco-central-caixa-e-fgc-nesta-terca-possivel-solucao-e-mantida-em-segredo.ghtml",
+     "hora": "15/12 00h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-15T00:00-03:00"
+  }
+ ],
+ "em_pautas": {
+  "enem-2026-reaplicacao-dezembro": {
+   "secao": "educacao",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Enem 2026: reaplicação da prova acontece nesta semana; saiba tudo",
+     "url": "https://www.cnnbrasil.com.br/educacao/enem-2026-reaplicacao-da-prova-acontece-nesta-semana-saiba-tudo/",
+     "hora": "15/12 03h33"
+    }
+   ]
+  }
+ },
+ "novos_relatos": {
+  "enem-2026-reaplicacao-dezembro": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "15/12 03h33",
+   "ultima_iso": "2026-12-15T03:33-03:00",
+   "pauta_atualizada_em": "2026-12-14T06:52-03:00",
+   "horas_sem_atualizar": 21.1,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Enem 2026: reaplicação da prova acontece nesta semana; saiba tudo",
+     "url": "https://www.cnnbrasil.com.br/educacao/enem-2026-reaplicacao-da-prova-acontece-nesta-semana-saiba-tudo/",
+     "hora": "15/12 03h33"
+    }
+   ]
+  },
+  "juscelino-filho-stf-julgamento-reu": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "jp"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "14/12 22h13",
+   "ultima_iso": "2026-12-14T22:13-03:00",
+   "pauta_atualizada_em": "2026-12-09T20:13-03:00",
+   "horas_sem_atualizar": 127.8,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "STF adia julgamento de ação contra ex-ministro Juscelino Filho por desvio de emendas",
+     "url": "https://jovempan.com.br/politica/stf-adia-julgamento-de-acao-contra-ex-ministro-juscelino-filho-por-desvio-de-emendas/",
+     "hora": "14/12 22h13"
+    }
+   ]
+  },
+  "israel-eisenkot-coalizao-netanyahu": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "14/12 21h54",
+   "ultima_iso": "2026-12-14T21:54-03:00",
+   "pauta_atualizada_em": "2026-12-13T14:48-03:00",
+   "horas_sem_atualizar": 37.2,
+   "principal": true,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Novo governo de Israel aprova instalação de inquérito sobre falhas de segurança nos atentados do Hamas em outubro de 2023",
+     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/14/novo-governo-de-israel-aprova-instalacao-de-inquerito-sobre-falhas-de-seguranca-nos-atentados-do-hamas-em-outubro-de-2023.ghtml",
+     "hora": "14/12 21h54"
+    }
+   ]
+  }
+ },
+ "fotos_livres": [
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Deputados lamentam morte de Raoni e exaltam legado de luta pelos povos indígenas",
+   "materia": "https://www.camara.leg.br/noticias/1329463-deputados-lamentam-morte-de-raoni-e-exaltam-legado-de-luta-pelos-povos-indigenas",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261214201956044-768x473.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "14/12 21h40",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Câmara aprova acordo entre Brasil e Mauritânia sobre troca e proteção mútua de informações",
+   "materia": "https://www.camara.leg.br/noticias/1329436-camara-aprova-acordo-entre-brasil-e-mauritania-sobre-troca-e-protecao-mutua-de-informacoes",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261214195930368-768x473.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "14/12 21h09",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Câmara aprova acordo entre Brasil e Finlândia sobre troca e proteção mútua de informações",
+   "materia": "https://www.camara.leg.br/noticias/1329439-camara-aprova-acordo-entre-brasil-e-finlandia-sobre-troca-e-protecao-mutua-de-informacoes",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261214195925618-768x473.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "14/12 20h48",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Câmara aprova acordo entre Brasil e França sobre segurança na troca de informações protegidas",
+   "materia": "https://www.camara.leg.br/noticias/1329428-camara-aprova-acordo-entre-brasil-e-franca-sobre-seguranca-na-troca-de-informacoes-protegidas",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261214195931157-768x473.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "14/12 20h36",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Deputados aprovam três acordos internacionais e encerram votações de hoje",
+   "materia": "https://www.camara.leg.br/noticias/1329422-deputados-aprovam-tres-acordos-internacionais-e-encerram-votacoes-de-hoje",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261214184135918-768x473.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "14/12 20h03",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Comissão aprova projeto que considera custo de produção na definição do preço mínimo do leite",
+   "materia": "https://www.camara.leg.br/noticias/1329187-comissao-aprova-projeto-que-considera-custo-de-producao-na-definicao-do-preco-minimo-do-leite",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261118111818328-768x473.jpeg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "14/12 18h51",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Comissão aprova projeto que cria monitoramento de estudantes com deficiência nas universidades",
+   "materia": "https://www.camara.leg.br/noticias/1329022-comissao-aprova-projeto-que-cria-monitoramento-de-estudantes-com-deficiencia-nas-universidades",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20251014201752238-768x473.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "14/12 17h29",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Motta lamenta morte do cacique Raoni e destaca legado na defesa da Amazônia",
+   "materia": "https://www.camara.leg.br/noticias/1329359-motta-lamenta-morte-do-cacique-raoni-e-destaca-legado-na-defesa-da-amazonia",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20250408125735151-768x473.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "14/12 16h46",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Comissão Mista de Orçamento aprova revisão da receita prevista no Orçamento de 2027",
+   "materia": "https://www.camara.leg.br/noticias/1329327-comissao-mista-de-orcamento-aprova-revisao-da-receita-prevista-no-orcamento-de-2027",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261214154947545-768x473.jpeg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "14/12 16h23",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Comissão debate violência vicária e formas de proteger mulheres e crianças",
+   "materia": "https://www.camara.leg.br/noticias/1328579-comissao-debate-violencia-vicaria-e-formas-de-proteger-mulheres-e-criancas",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/trbr9997-768x512.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "14/12 15h55",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Comissão aprova projeto que permite barrar condenados por violência contra mulheres em estádios",
+   "materia": "https://www.camara.leg.br/noticias/1329180-comissao-aprova-projeto-que-permite-barrar-condenados-por-violencia-contra-mulheres-em-estadios",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261202155413010-768x473.jpeg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "14/12 15h45",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Comissão debate transição da reforma tributária e impacto na base de cálculo do ICMS",
+   "materia": "https://www.camara.leg.br/noticias/1328250-comissao-debate-transicao-da-reforma-tributaria-e-impacto-na-base-de-calculo-do-icms",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261104163331800-768x474.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "14/12 15h41",
+   "pid_sugerido": "reforma-tributaria-adiamento-pedido"
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Comissão aprova regras para viagens de táxi entre municípios e estados",
+   "materia": "https://www.camara.leg.br/noticias/1329099-comissao-aprova-regras-para-viagens-de-taxi-entre-municipios-e-estados",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20250924161550624-768x473.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "14/12 15h21",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Comissão aprova projeto que proíbe substituir professores por inteligência artificial",
+   "materia": "https://www.camara.leg.br/noticias/1329038-comissao-aprova-projeto-que-proibe-substituir-professores-por-inteligencia-artificial",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261208151420796-768x474.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "14/12 15h02",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Comissão pode votar relatório sobre violência sexual contra crianças e adolescentes",
+   "materia": "https://www.camara.leg.br/noticias/1329196-comissao-pode-votar-relatorio-sobre-violencia-sexual-contra-criancas-e-adolescentes",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261203101106152-1-768x473.jpeg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "14/12 14h55",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Comissão aprova projeto que obriga hotéis a exigir documento de hóspedes",
+   "materia": "https://www.camara.leg.br/noticias/1329074-comissao-aprova-projeto-que-obriga-hoteis-a-exigir-documento-de-hospedes",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20240409141129762-768x473.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "14/12 14h33",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Comissão debate proposta que permite enquadrar auxiliares de enfermagem como técnicos",
+   "materia": "https://www.camara.leg.br/noticias/1328207-comissao-debate-proposta-que-permite-enquadrar-auxiliares-de-enfermagem-como-tecnicos",
+   "img": "https://www.camara.leg.br/midias/image/2026/05/img20210326110213309-768x512.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "14/12 13h53",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Comissão aprova proposta sobre atendimento telefônico prioritário para idosos em bancos",
+   "materia": "https://www.camara.leg.br/noticias/1329044-comissao-aprova-proposta-sobre-atendimento-telefonico-prioritario-para-idosos-em-bancos",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20251105150451362-768x473.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "14/12 13h38",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Comissão discute emissão fraudulenta de documentos brasileiros para estrangeiros",
+   "materia": "https://www.camara.leg.br/noticias/1328300-comissao-discute-emissao-fraudulenta-de-documentos-brasileiros-para-estrangeiros",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261125145538008-1-768x473.jpeg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "14/12 13h04",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Comissão externa pode votar relatório sobre medidas para recuperação de cidades atingidas por enchentes em Minas Gerais",
+   "materia": "https://www.camara.leg.br/noticias/1329019-comissao-externa-pode-votar-relatorio-sobre-medidas-para-recuperacao-de-cidades-atingidas-por-enchentes-em-minas-gerais",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20260526161249426-768x473.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "14/12 12h04",
+   "pid_sugerido": null
+  }
+ ],
+ "avaliados": [
   {
    "tipo": "novo",
-   "titulo": "STF retoma julgamento de ações que questionam regras da escala 5x2 nesta segunda",
-   "secao": "politica",
-   "n_fontes": 3,
-   "motivo": "assunto novo: 3 veículos em 90 min (politica)",
+   "pid": null,
+   "id": null,
    "chave": [
     "5x2",
     "6x1",
@@ -45,1227 +971,141 @@
     "vesperas",
     "vigor"
    ],
-   "pid_provavel": "dino-6x1-regras-transicao",
-   "acao": "atualiza: dino-6x1-regras-transicao (provável; confira que é o mesmo assunto)",
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "STF retoma julgamento de ações que questionam regras da escala 5x2 nesta segunda",
-     "url": "https://g1.globo.com/politica/noticia/2026/12/14/stf-retoma-julgamento-de-acoes-que-questionam-regras-da-escala-5x2-nesta-segunda.ghtml",
-     "hora": "14/12 00h00",
-     "lide": "Escala 5x2: STF analisa no plenário virtual a redução gradual da jornada para 40 horas semanais e as regras de transição que impactam trabalhadores e indústrias."
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "STF retoma nesta segunda julgamento sobre fim da escala 6x1, às vésperas do início da redução da jornada",
-     "url": "https://oglobo.globo.com/economia/noticia/2026/12/14/stf-retoma-nesta-segunda-julgamento-sobre-fim-da-escala-6x1-as-vesperas-do-inicio-da-reducao-da-jornada.ghtml",
-     "hora": "14/12 00h00",
-     "lide": "PGR defende adiamento das mudanças, enquanto governo federal atua pela manutenção do cronograma aprovado pelo Congresso"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Escala 5x2 pode entrar em vigor nesta semana se STF rejeitar pedido da PGR; veja o que muda",
-     "url": "https://valor.globo.com/legislacao/noticia/2026/12/14/escala-5x2-pode-entrar-em-vigor-nesta-semana-se-stf-rejeitar-pedido-da-pgr-veja-o-que-muda.ghtml",
-     "hora": "14/12 00h00",
-     "lide": "Primeira fase da transição abre a escala 5x2 com limite de 42 horas e dois descansos na semana"
-    }
-   ]
+   "n_fontes": 3,
+   "em": "2026-12-14T02:51-03:00"
   }
  ],
- "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
- "novos": [
+ "breves_no_feed": 7,
+ "breves_faltam": 8,
+ "breves_sugeridas": [
   {
-   "assunto": "Explosão em mina de carvão mata uma pessoa e deixa 50 desaparecidas na Índia",
+   "assunto": "Colômbia rompe relações com Cuba e Nicarágua e anuncia novos cortes",
    "secao": "mundo",
    "n_fontes": 3,
-   "fontes": [
-    "cnn",
-    "g1",
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
    "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Explosão em mina de carvão mata uma pessoa e deixa 50 desaparecidas na Índia",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/14/explosao-em-mina-de-carvao-na-india.ghtml",
-     "hora": "14/12 02h31"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Explosão em mina de carvão na Índia deixa 40 trabalhadores presos no subsolo",
-     "url": "https://valor.globo.com/mundo/noticia/2026/12/14/exploso-em-mina-de-carvo-na-ndia-deixa-40-trabalhadores-presos-no-subsolo.ghtml",
-     "hora": "14/12 01h39"
-    },
     {
      "veiculo": "CNN Brasil",
-     "titulo": "Índia mobiliza resgate após explosão em mina deixar 40 trabalhadores presos",
-     "url": "https://www.cnnbrasil.com.br/internacional/india-mobiliza-resgate-apos-explosao-em-mina-deixar-40-trabalhadores-presos/",
-     "hora": "14/12 01h07"
-    }
-   ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-14T02:31-03:00"
-  },
-  {
-   "assunto": "Irã diz ter atacado centro de comunicações para drones dos EUA no Kuwait",
-   "secao": "mundo",
-   "n_fontes": 3,
-   "fontes": [
-    "cnn",
-    "g1",
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Irã diz ter atacado centro de comunicações para drones dos EUA no Kuwait",
-     "url": "https://valor.globo.com/mundo/noticia/2026/12/14/ir-diz-ter-atacado-centro-de-comunicaes-para-drones-dos-eua-no-kuwait.ghtml",
-     "hora": "14/12 01h52"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Irã afirma ter atacado centro de comunicação de drones dos EUA no Kuwait",
-     "url": "https://www.cnnbrasil.com.br/internacional/ira-afirma-ter-atacado-centro-de-comunicacao-de-drones-dos-eua-no-kuwait/",
-     "hora": "14/12 01h19"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Guarda Revolucionária Islâmica do Irã afirma ter atacado o centro de comunicações de drones dos EUA no Kuwait",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/14/guarda-revolucionaria-islamica-do-ira-afirma-ter-atacado-o-centro-de-comunicacoes-de-drones-dos-eua-no-kuwait.ghtml",
-     "hora": "14/12 00h44"
-    }
-   ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-14T01:52-03:00"
-  },
-  {
-   "assunto": "STF retoma julgamento de ações que questionam regras da escala 5x2 nesta segunda",
-   "secao": "politica",
-   "n_fontes": 3,
-   "fontes": [
-    "g1",
-    "oglobo",
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "STF retoma julgamento de ações que questionam regras da escala 5x2 nesta segunda",
-     "url": "https://g1.globo.com/politica/noticia/2026/12/14/stf-retoma-julgamento-de-acoes-que-questionam-regras-da-escala-5x2-nesta-segunda.ghtml",
-     "hora": "14/12 00h00"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "STF retoma nesta segunda julgamento sobre fim da escala 6x1, às vésperas do início da redução da jornada",
-     "url": "https://oglobo.globo.com/economia/noticia/2026/12/14/stf-retoma-nesta-segunda-julgamento-sobre-fim-da-escala-6x1-as-vesperas-do-inicio-da-reducao-da-jornada.ghtml",
-     "hora": "14/12 00h00"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Escala 5x2 pode entrar em vigor nesta semana se STF rejeitar pedido da PGR; veja o que muda",
-     "url": "https://valor.globo.com/legislacao/noticia/2026/12/14/escala-5x2-pode-entrar-em-vigor-nesta-semana-se-stf-rejeitar-pedido-da-pgr-veja-o-que-muda.ghtml",
-     "hora": "14/12 00h00"
-    }
-   ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-14T00:00-03:00",
-   "pid_provavel": "dino-6x1-regras-transicao"
-  },
-  {
-   "assunto": "Horóscopo 2026: confira a previsão de hoje (14/12) para seu signo",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "met",
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Horóscopo 2026: confira a previsão de hoje (14/12) para seu signo",
-     "url": "https://www.metropoles.com/vida-e-estilo/horoscopo/horoscopo-2026-confira-a-previsao-de-hoje-14-12-para-seu-signo",
-     "hora": "14/12 02h00"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Horóscopo de hoje: veja previsão para seu signo no dia 14/12",
-     "url": "https://oglobo.globo.com/cultura/horoscopo/noticia/2026/12/14/horoscopo-de-hoje-veja-previsao-para-seu-signo-no-dia-1412.ghtml",
-     "hora": "14/12 00h01"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-14T02:00-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Morre Paul Martin, ex-primeiro-ministro do Canadá, aos 88 anos",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "fontes": [
-    "estadao",
-    "folha"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Estadão Internacional",
-     "titulo": "Morre Paul Martin, ex-primeiro-ministro do Canadá, aos 88 anos",
-     "url": "https://www.estadao.com.br/internacional/morre-paul-martin-ex-primeiro-ministro-do-canada-aos-88-anos-npr/",
-     "hora": "14/12 00h36"
+     "titulo": "Colômbia rompe relações com Cuba e Nicarágua e anuncia novos cortes",
+     "url": "https://www.cnnbrasil.com.br/internacional/colombia-rompe-relacoes-com-cuba-e-nicaragua-e-anuncia-novos-cortes/",
+     "hora": "15/12 02h57"
     },
     {
      "veiculo": "Folha Mundo",
-     "titulo": "Ex-primeiro-ministro canadense Paul Martin morre aos 88 anos",
-     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/ex-primeiro-ministro-canadense-paul-martin-morre-aos-88-anos.shtml",
-     "hora": "14/12 00h25"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-14T00:36-03:00"
-  },
-  {
-   "assunto": "Trump cogitou nomear a filha Ivanka como embaixadora na ONU, mas ela recusou: 'Focada em criar três filhos'",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "fontes": [
-    "g1",
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Trump cogitou nomear a filha Ivanka como embaixadora na ONU, mas ela recusou: 'Focada em criar três filhos'",
-     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/14/trump-cogitou-nomear-a-filha-ivanka-como-embaixadora-na-onu-mas-ela-recusou-focada-em-criar-tres-filhos.ghtml",
-     "hora": "14/12 01h27"
+     "titulo": "Colômbia corta gastos em meio a déficit crescente e rompe relações com Cuba e Nicarágua",
+     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/colombia-corta-gastos-em-meio-a-deficit-crescente-e-rompe-relacoes-com-cuba-e-nicaragua.shtml",
+     "hora": "15/12 02h55"
     },
     {
      "veiculo": "g1",
-     "titulo": "Trump sugere Ivanka como próxima embaixadora na ONU; filha recusa",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/14/trump-sugere-ivanka-como-proxima-embaixadora-na-onu.ghtml",
-     "hora": "14/12 01h06"
+     "titulo": "Colômbia rompe relações diplomáticas com Cuba e Nicarágua",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/15/colombia-rompe-relacoes-diplomaticas-com-cuba-e-nicaragua.ghtml",
+     "hora": "15/12 00h02"
     }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-14T01:27-03:00"
+   ]
   },
   {
-   "assunto": "'Quem ama cuida': Antonio Fagundes com data definida para gravar e atores convocados para cenas finais",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
+   "assunto": "São Paulo confirma primeira morte por mpox em 2026. Vítima tinha 30 anos",
+   "secao": "brasil",
+   "n_fontes": 3,
    "manchetes": [
     {
-     "veiculo": "O Globo",
-     "titulo": "'Quem ama cuida': Antonio Fagundes com data definida para gravar e atores convocados para cenas finais",
-     "url": "https://oglobo.globo.com/play/novelas/noticia/2026/12/14/quem-ama-cuida-antonio-fagundes-com-data-definida-para-gravar-e-atores-convocados-para-cenas-finais.ghtml",
-     "hora": "14/12 02h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-14T02:00-03:00"
-  },
-  {
-   "assunto": "'Racismo' contra brancos, Israel e sanções: por que Trump barrou a África do Sul do G20 deste ano",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
+     "veiculo": "Metrópoles",
+     "titulo": "São Paulo confirma primeira morte por mpox em 2026. Vítima tinha 30 anos",
+     "url": "https://www.metropoles.com/sao-paulo/sao-paulo-confirma-primeira-morte-por-mpox-em-2026-vitima-tinha-30-anos",
+     "hora": "15/12 03h33"
+    },
     {
      "veiculo": "g1",
-     "titulo": "'Racismo' contra brancos, Israel e sanções: por que Trump barrou a África do Sul do G20 deste ano",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/14/racismo-contra-brancos-israel-e-sancoes-por-que-trump-barrou-a-africa-do-sul-do-g20-deste-ano.ghtml",
-     "hora": "14/12 00h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-14T00:00-03:00"
-  },
-  {
-   "assunto": "'Tolerância Zero' nas praias do Rio tem 130 checagens de ficha criminal, apreensão de faca e 1 detido com drogas no 1º dia",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
+     "titulo": "São Paulo confirma primeira morte por Mpox em 2026; estado tem 897 casos",
+     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/15/sao-paulo-confirma-primeira-morte-por-mpox-em-2026-estado-tem-897-casos.ghtml",
+     "hora": "15/12 02h37"
+    },
     {
-     "veiculo": "g1",
-     "titulo": "'Tolerância Zero' nas praias do Rio tem 130 checagens de ficha criminal, apreensão de faca e 1 detido com drogas no 1º dia",
-     "url": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/14/tolerancia-zero-nas-praias-do-rio-balanco-primeiro-dia.ghtml",
-     "hora": "14/12 00h00"
+     "veiculo": "CNN Brasil",
+     "titulo": "SP confirma 1ª morte por Mpox do ano; estado registra 897 casos",
+     "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/sp-confirma-1a-morte-de-por-mpox-do-ano-estado-registra-mais-de-897-casos/",
+     "hora": "15/12 01h45"
     }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-14T00:00-03:00"
+   ]
   },
   {
-   "assunto": "Acesso dos EUA a terras raras da China melhora, mas licenças seguem como gargalo",
+   "assunto": "Coreia do Norte revisará planos nucleares e aponta Japão como alvo",
    "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
+   "n_fontes": 2,
    "manchetes": [
     {
-     "veiculo": "Valor Econômico",
-     "titulo": "Acesso dos EUA a terras raras da China melhora, mas licenças seguem como gargalo",
-     "url": "https://valor.globo.com/mundo/noticia/2026/12/14/acesso-dos-eua-a-terras-raras-da-china-melhora-mas-licenas-seguem-como-gargalo.ghtml",
-     "hora": "14/12 01h45"
+     "veiculo": "CNN Brasil",
+     "titulo": "Coreia do Norte revisará planos nucleares e aponta Japão como alvo",
+     "url": "https://www.cnnbrasil.com.br/internacional/coreia-do-norte-revisara-planos-nucleares-e-aponta-japao-como-alvo/",
+     "hora": "15/12 03h26"
+    },
+    {
+     "veiculo": "Estadão Internacional",
+     "titulo": "Coreia do Norte diz que vai ampliar arsenal nuclear e coloca Japão na lista de alvos",
+     "url": "https://www.estadao.com.br/internacional/coreia-do-norte-diz-que-vai-ampliar-arsenal-nuclear-e-coloca-japao-na-lista-de-alvos-npr/",
+     "hora": "15/12 01h27"
     }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-14T01:45-03:00"
+   ]
   },
   {
-   "assunto": "Albanese cobra de Anthropic, OpenAI e Google ação contra ciberataques com IA",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "gp"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
+   "assunto": "SK hynix planeja primeira fábrica no Japão; Coreia do Sul lança três serviços gratuitos de IA",
+   "secao": "mundo",
+   "n_fontes": 2,
    "manchetes": [
     {
      "veiculo": "Gazeta do Povo Economia",
-     "titulo": "Albanese cobra de Anthropic, OpenAI e Google ação contra ciberataques com IA",
-     "url": "https://www.gazetadopovo.com.br/economia/albanese-cobra-de-anthropic-openai-e-google-acao-contra-ciberataques-com-ia/",
-     "hora": "14/12 02h01"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-14T02:01-03:00"
-  },
-  {
-   "assunto": "Alerj vota essa semana reajuste salarial para governador, vice e secretários",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Alerj vota essa semana reajuste salarial para governador, vice e secretários",
-     "url": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/14/alerj-vota-essa-semana-reajuste-salarial-para-governador-vice-e-secretarios.ghtml",
-     "hora": "14/12 00h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-14T00:00-03:00"
-  },
-  {
-   "assunto": "Aliados de Nunes dizem que é \"natural\" que sucessor do prefeito seja do MDB",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Aliados de Nunes dizem que é \"natural\" que sucessor do prefeito seja do MDB",
-     "url": "https://www.metropoles.com/colunas/gustavo-zucchi/aliados-de-nunes-dizem-que-e-natural-que-sucessor-do-prefeito-seja-do-mdb",
-     "hora": "14/12 02h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-14T02:00-03:00"
-  },
-  {
-   "assunto": "Além do panetone: aprenda a preparar o tradicional bolo tronco de Natal",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Além do panetone: aprenda a preparar o tradicional bolo tronco de Natal",
-     "url": "https://oantagonista.com.br/ladooa/variedades/alem-do-panetone-aprenda-a-preparar-o-tradicional-bolo-tronco-de-natal/",
-     "hora": "14/12 00h04"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-14T00:04-03:00"
-  },
-  {
-   "assunto": "Amigo secreto na firma: sou obrigado a participar? Veja como recusar sem prejudicar sua carreira",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Amigo secreto na firma: sou obrigado a participar? Veja como recusar sem prejudicar sua carreira",
-     "url": "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/14/amigo-secreto-na-firma-veja-como-recusar.ghtml",
-     "hora": "14/12 02h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-14T02:00-03:00"
-  },
-  {
-   "assunto": "Animais vivem o luto? Cientistas buscam entender como espécies criam vínculos e o que acontece quando eles são rompidos",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Animais vivem o luto? Cientistas buscam entender como espécies criam vínculos e o que acontece quando eles são rompidos",
-     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/14/animais-vivem-o-luto-cientistas-buscam-entender-como-especies-criam-vinculos-e-o-que-acontece-quando-eles-sao-rompidos.ghtml",
-     "hora": "14/12 00h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-14T00:00-03:00"
-  },
-  {
-   "assunto": "Antes de ser assassinado, Vinícius Drumond acumulava dívidas com agiotas e se desfez de bens",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "estadao"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Estadão Brasil",
-     "titulo": "Antes de ser assassinado, Vinícius Drumond acumulava dívidas com agiotas e se desfez de bens",
-     "url": "https://www.estadao.com.br/brasil/antes-de-ser-assassinado-vinicius-drumond-acumulava-dividas-com-agiotas-e-se-desfez-de-bens/",
-     "hora": "14/12 00h03"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-14T00:03-03:00"
-  },
-  {
-   "assunto": "Apenas multar é ineficaz para coibir incêndios florestais",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Apenas multar é ineficaz para coibir incêndios florestais",
-     "url": "https://oglobo.globo.com/opiniao/editorial/coluna/2026/12/apenas-multar-e-ineficaz-para-coibir-incendios-florestais.ghtml",
-     "hora": "14/12 00h10"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-14T00:10-03:00"
-  },
-  {
-   "assunto": "Após ser morto à queima-roupa em shopping, bicheiro Vinicius Drumond foi atropelado por criminosos, que fugiram",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Após ser morto à queima-roupa em shopping, bicheiro Vinicius Drumond foi atropelado por criminosos, que fugiram",
-     "url": "https://oglobo.globo.com/rio/noticia/2026/12/14/apos-ser-morto-a-queima-roupa-em-shopping-bicheiro-vinicius-drumond-foi-atropelado-por-criminosos-que-fugiram.ghtml",
-     "hora": "14/12 01h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-14T01:00-03:00"
-  },
-  {
-   "assunto": "Bolinhas na roupa: por que elas aparecem e como tirar sem estragar a peça",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Bolinhas na roupa: por que elas aparecem e como tirar sem estragar a peça",
-     "url": "https://g1.globo.com/guia/guia-de-compras/moda-e-beleza/vestuario/bolinhas-na-roupa-por-que-elas-aparecem-e-como-tirar-sem-estragar-a-peca.ghtml",
-     "hora": "14/12 02h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-14T02:00-03:00"
-  },
-  {
-   "assunto": "Brincar com o pet ajuda a minimizar o estresse com fogos; veja 5 ideias",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Brincar com o pet ajuda a minimizar o estresse com fogos; veja 5 ideias",
-     "url": "https://www.metropoles.com/colunas/e-o-bicho/brincar-com-o-pet-ajuda-a-minimizar-o-estresse-com-fogos-veja-5-ideias",
-     "hora": "14/12 02h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-14T02:00-03:00"
-  },
-  {
-   "assunto": "Buscas por 15 desaparecidos em naufrágio no RS cobrem área maior que o DF",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oeste"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Buscas por 15 desaparecidos em naufrágio no RS cobrem área maior que o DF",
-     "url": "https://revistaoeste.com/brasil/buscas-por-15-desaparecidos-em-naufragio-no-rs-cobrem-area-maior-que-o-df/",
-     "hora": "14/12 00h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-14T00:00-03:00"
-  },
-  {
-   "assunto": "CEO da Anthropic afirma que nenhum de seus modelos é perigoso demais para ser lançado",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "CEO da Anthropic afirma que nenhum de seus modelos é perigoso demais para ser lançado",
-     "url": "https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/14/ceo-da-anthropic-afirma-que-nenhum-de-seus-modelos-e-perigoso-demais-para-ser-lancado.ghtml",
-     "hora": "14/12 00h04"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-14T00:04-03:00"
-  },
-  {
-   "assunto": "Cachorros do vizinho invadem o sítio à noite, matam 12 ovelhas e o criador descobre que o dono dos cães responde por todo o prejuízo",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Cachorros do vizinho invadem o sítio à noite, matam 12 ovelhas e o criador descobre que o dono dos cães responde por todo o prejuízo",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/cachorros-do-vizinho-invadem-o-sitio-a-noite-matam-12-ovelhas-e-o-criador-descobre-que-o-dono-dos-caes-responde-por-todo-o-prejuizo/",
-     "hora": "14/12 02h23"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-14T02:23-03:00"
-  },
-  {
-   "assunto": "Cena de filme: casal se casará em sala de cinema onde se conheceu há 9 anos",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Cena de filme: casal se casará em sala de cinema onde se conheceu há 9 anos",
-     "url": "https://www.metropoles.com/entretenimento/cena-de-filme-casal-se-casara-em-sala-de-cinema-onde-se-conheceu-ha-9-anos",
-     "hora": "14/12 02h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-14T02:00-03:00"
-  },
-  {
-   "assunto": "Chuva intensa de até 100 mm em 24h deve atingir o RS nesta semana",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Chuva intensa de até 100 mm em 24h deve atingir o RS nesta semana",
-     "url": "https://g1.globo.com/rs/rio-grande-do-sul/noticia/2026/12/14/chuva-intensa-de-ate-100m-em-24h-deve-atingir-o-rs-nesta-semana.ghtml",
-     "hora": "14/12 00h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-14T00:00-03:00"
-  },
-  {
-   "assunto": "Com ataques bilionários, 'exército hacker' da Coreia do Norte se tornou crucial para a sobrevivência do regime",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Com ataques bilionários, 'exército hacker' da Coreia do Norte se tornou crucial para a sobrevivência do regime",
-     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/14/com-ataques-bilionarios-exercito-hacker-da-coreia-do-norte-se-tornou-crucial-para-a-sobrevivencia-do-regime.ghtml",
-     "hora": "14/12 00h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-14T00:00-03:00"
-  },
-  {
-   "assunto": "Com final do Intercontinental de Clubes, confira agenda esportiva da semana",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Com final do Intercontinental de Clubes, confira agenda esportiva da semana",
-     "url": "https://www.metropoles.com/esportes/com-final-do-intercontinental-de-clubes-confira-agenda-esportiva-da-semana",
-     "hora": "14/12 02h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-14T02:00-03:00"
-  },
-  {
-   "assunto": "Como a água surge dentro do coco? Processo envolve solo e fotossíntese",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Como a água surge dentro do coco? Processo envolve solo e fotossíntese",
-     "url": "https://www.metropoles.com/ciencia/como-a-agua-surge-dentro-do-coco-processo-envolve-solo-e-fotossintese",
-     "hora": "14/12 02h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-14T02:00-03:00"
-  },
-  {
-   "assunto": "Como evitar infiltrações antes do período de chuvas",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Como evitar infiltrações antes do período de chuvas",
-     "url": "https://g1.globo.com/rj/regiao-dos-lagos/especial-publicitario/vilarejo/vilarejo-solucao-em-casa/noticia/2026/12/14/como-evitar-infiltracoes-antes-do-periodo-de-chuvas.ghtml",
-     "hora": "14/12 00h06"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-14T00:06-03:00"
-  }
- ],
- "em_pautas": {
-  "caso-master": {
-   "secao": "politica",
-   "n_fontes": 1,
-   "manchetes": [
-    {
-     "veiculo": "Gazeta do Povo República",
-     "titulo": "Ministros do STF organizam ofensiva para afastar Mendonça do caso Master",
-     "url": "https://www.gazetadopovo.com.br/republica/ministros-do-stf-organizam-ofensiva-para-afastar-mendonca-do-caso-master/",
-     "hora": "14/12 01h02"
-    }
-   ]
-  }
- },
- "novos_relatos": {
-  "caso-master": {
-   "n": 2,
-   "n_fontes": 1,
-   "fontes": [
-    "gp"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "14/12 01h02",
-   "ultima_iso": "2026-12-14T01:02-03:00",
-   "pauta_atualizada_em": "2026-12-13T06:52-03:00",
-   "horas_sem_atualizar": 20.0,
-   "principal": true,
-   "manchetes": [
-    {
-     "veiculo": "Gazeta do Povo República",
-     "titulo": "Ministros do STF organizam ofensiva para afastar Mendonça do caso Master",
-     "url": "https://www.gazetadopovo.com.br/republica/ministros-do-stf-organizam-ofensiva-para-afastar-mendonca-do-caso-master/",
-     "hora": "14/12 01h02"
-    },
-    {
-     "veiculo": "Gazeta do Povo República",
-     "titulo": "Ala de Moraes articula ofensiva no STF para tirar Mendonça do caso Master",
-     "url": "https://www.gazetadopovo.com.br/republica/ala-de-moraes-articula-ofensiva-no-stf-para-tirar-mendonca-do-caso-master/",
-     "hora": "13/12 21h01"
-    }
-   ]
-  },
-  "zelenski-pede-pressao-eua-trump-ajuda": {
-   "n": 1,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "13/12 23h06",
-   "ultima_iso": "2026-12-13T23:06-03:00",
-   "pauta_atualizada_em": "2026-12-10T14:48-03:00",
-   "horas_sem_atualizar": 84.1,
-   "principal": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Primeiro-ministro britânico promete confrontar Putin sobre guerra na Ucrânia caso ele participe do G20",
-     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/13/primeiro-ministro-britanico-promete-confrontar-putin-sobre-guerra-na-ucrania-caso-ele-participe-do-g20.ghtml",
-     "hora": "13/12 23h06"
-    }
-   ]
-  },
-  "maioridade-penal-pec-comissao-camara": {
-   "n": 1,
-   "n_fontes": 1,
-   "fontes": [
-    "gp"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "13/12 21h57",
-   "ultima_iso": "2026-12-13T21:57-03:00",
-   "pauta_atualizada_em": "2026-12-10T06:52-03:00",
-   "horas_sem_atualizar": 92.0,
-   "principal": false,
-   "manchetes": [
-    {
-     "veiculo": "Gazeta do Povo República",
-     "titulo": "Motta pode pautar redução da maioridade penal na última semana de votações da Câmara",
-     "url": "https://www.gazetadopovo.com.br/republica/motta-pode-pautar-reducao-da-maioridade-penal-na-ultima-semana-de-votacoes-da-camara/",
-     "hora": "13/12 21h57"
-    }
-   ]
-  },
-  "dino-6x1-regras-transicao": {
-   "n": 2,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "14/12 00h00",
-   "ultima_iso": "2026-12-14T00:00-03:00",
-   "pauta_atualizada_em": "2026-12-13T06:52-03:00",
-   "horas_sem_atualizar": 20.0,
-   "principal": true,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "STF retoma nesta segunda julgamento sobre fim da escala 6x1, às vésperas do início da redução da jornada",
-     "url": "https://oglobo.globo.com/economia/noticia/2026/12/14/stf-retoma-nesta-segunda-julgamento-sobre-fim-da-escala-6x1-as-vesperas-do-inicio-da-reducao-da-jornada.ghtml",
-     "hora": "14/12 00h00"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Fim da escala 6x1: secretário do Trabalho diz que voto de Dino respalda governo e afirma esperar unanimidade no STF",
-     "url": "https://oglobo.globo.com/economia/noticia/2026/12/13/fim-da-escala-6x1-secretario-do-trabalho-diz-que-voto-de-dino-respalda-governo-e-afirma-esperar-unanimidade-no-stf.ghtml",
-     "hora": "13/12 21h02"
-    }
-   ]
-  }
- },
- "fotos_livres": [
-  {
-   "veiculo": "Agência Brasil",
-   "titulo": "Título da Copinha coroa ano histórico da Ferroviária na base feminina",
-   "materia": "https://agenciabrasil.ebc.com.br/esportes/noticia/2026-12/titulo-da-copinha-coroa-ano-historico-da-ferroviaria-na-base-feminina",
-   "img": "https://agenciabrasil.ebc.com.br/ebc.png?id=1712227&o=rss",
-   "credito": "Foto: Agência Brasil",
-   "hora": "13/12 18h02",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Brasil",
-   "titulo": "Brasil terá CEP Digital para identificar endereços com mais precisão",
-   "materia": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/brasil-tera-cep-digital-para-identificar-enderecos-com-mais-precisao",
-   "img": "https://agenciabrasil.ebc.com.br/ebc.png?id=1712224&o=rss",
-   "credito": "Foto: Agência Brasil",
-   "hora": "13/12 16h51",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Brasil",
-   "titulo": "Naufrágio no RS: buscas por 15 pescadores continuam neste domingo",
-   "materia": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/naufragio-no-rs-buscas-por-15-pescadores-continuam-neste-domingo",
-   "img": "https://agenciabrasil.ebc.com.br/ebc.png?id=1712223&o=rss",
-   "credito": "Foto: Agência Brasil",
-   "hora": "13/12 16h37",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Brasil",
-   "titulo": "Rio: lenda do jornalismo policial, Luarlindo Ernesto morre aos 82 anos",
-   "materia": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/rio-lenda-do-jornalismo-policial-luarlindo-ernesto-morre-aos-82-anos",
-   "img": "https://agenciabrasil.ebc.com.br/ebc.png?id=1712214&o=rss",
-   "credito": "Foto: Agência Brasil",
-   "hora": "13/12 12h37",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Brasil",
-   "titulo": "Anatel abre inscrições para concurso de fotos e vídeos",
-   "materia": "https://agenciabrasil.ebc.com.br/cultura/noticia/2026-12/anatel-abre-inscricoes-para-concurso-de-fotos-e-videos",
-   "img": "https://agenciabrasil.ebc.com.br/ebc.png?id=1711970&o=rss",
-   "credito": "Foto: Agência Brasil",
-   "hora": "13/12 12h01",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Texto aprovado da PEC do ajuste fiscal permite doação de empresas a campanhas eleitorais",
-   "materia": "https://www.camara.leg.br/noticias/1328940-texto-aprovado-da-pec-do-ajuste-fiscal-permite-doacao-de-empresas-a-campanhas-eleitorais",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261211142134145-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "11/12 19h02",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Comissão debate abertura plena da Ponte Internacional da Integração Brasil-Paraguai; participe",
-   "materia": "https://www.camara.leg.br/noticias/1328247-comissao-debate-abertura-plena-da-ponte-internacional-da-integracao-brasil-paraguai-participe",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/ponte.png",
-   "credito": "Foto: Agência Câmara",
-   "hora": "11/12 18h21",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "PEC do ajuste fiscal cria regras mais rígidas para acesso ao BPC por idosos e pessoas com deficiência",
-   "materia": "https://www.camara.leg.br/noticias/1328897-pec-do-ajuste-fiscal-cria-regras-mais-rigidas-para-acesso-ao-bpc-por-idosos-e-pessoas-com-deficiencia",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261211111243642-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "11/12 16h45",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Comissão debate produção de ingredientes derivados de algas marinhas e oportunidades para a indústria",
-   "materia": "https://www.camara.leg.br/noticias/1328225-comissao-debate-producao-de-ingredientes-derivados-de-algas-marinhas-e-oportunidades-para-a-industria",
-   "img": "https://www.camara.leg.br/midias/image/2026/07/img20251028120629133-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "11/12 15h53",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Comissão aprova projeto que garante atendimento direto e gratuito ao consumidor",
-   "materia": "https://www.camara.leg.br/noticias/1328742-comissao-aprova-projeto-que-garante-atendimento-direto-e-gratuito-ao-consumidor",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20260819124124096-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "11/12 15h51",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "MP amplia repasses das loterias ao esporte e destina parte da arrecadação à Embratur",
-   "materia": "https://www.camara.leg.br/noticias/1328781-mp-amplia-repasses-das-loterias-ao-esporte-e-destina-parte-da-arrecadacao-a-embratur",
-   "img": "https://www.camara.leg.br/midias/image/2022/12/img20160630113513983114-768x457.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "11/12 15h49",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Câmara aprova tratado sobre propriedade intelectual de recursos genéticos e conhecimento tradicional",
-   "materia": "https://www.camara.leg.br/noticias/1328844-camara-aprova-tratado-sobre-propriedade-intelectual-de-recursos-geneticos-e-conhecimento-tradicional",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261211142139977-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "11/12 15h19",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Comissão aprova projeto que exige aviso em propagandas sobre limites regionais de promoções",
-   "materia": "https://www.camara.leg.br/noticias/1328683-comissao-aprova-projeto-que-exige-aviso-em-propagandas-sobre-limites-regionais-de-promocoes",
-   "img": "https://www.camara.leg.br/midias/image/2026/09/img20260610200000240-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "11/12 14h55",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Câmara aprova PEC do ajuste fiscal em dois turnos; texto foi promulgado nesta sexta-feira",
-   "materia": "https://www.camara.leg.br/noticias/1328732-camara-aprova-pec-do-ajuste-fiscal-em-dois-turnos-texto-foi-promulgado-nesta-sexta-feira",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261211182435577-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "11/12 13h48",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Câmara aprova urgência para proposta de política de tecnologia social e outros projetos",
-   "materia": "https://www.camara.leg.br/noticias/1328814-camara-aprova-urgencia-para-proposta-de-politica-de-tecnologia-social-e-outros-projetos",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261211111240638-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "11/12 13h40",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Comissão debate inclusão de doulas no Sistema Único de Saúde",
-   "materia": "https://www.camara.leg.br/noticias/1328198-comissao-debate-inclusao-de-doulas-no-sistema-unico-de-saude",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20230502103831833-768x512.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "11/12 13h14",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Deputados retiram da PEC do ajuste fiscal limite para repasses de fundos a estados e municípios; acompanhe",
-   "materia": "https://www.camara.leg.br/noticias/1328746-deputados-retiram-da-pec-do-ajuste-fiscal-limite-para-repasses-de-fundos-a-estados-e-municipios-acompanhe",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261210205144559-1-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "11/12 12h40",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Comissão aprova proposta de punição para desafios de consumo excessivo de alimentos",
-   "materia": "https://www.camara.leg.br/noticias/1328713-comissao-aprova-proposta-de-punicao-para-desafios-de-consumo-excessivo-de-alimentos",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261027184103808-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "11/12 12h23",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Comissão aprova regras para facilitar matrícula de irmãos na mesma escola pública",
-   "materia": "https://www.camara.leg.br/noticias/1328577-comissao-aprova-regras-para-facilitar-matricula-de-irmaos-na-mesma-escola-publica",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20260422224648419-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "11/12 12h10",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Medida provisória libera crédito de R$ 15 bilhões para subsidiar preços do diesel",
-   "materia": "https://www.camara.leg.br/noticias/1328588-medida-provisoria-libera-credito-de-r-15-bilhoes-para-subsidiar-precos-do-diesel",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img2016030314435064386-768x512.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "11/12 11h44",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Comissão aprova critérios de gratuidade da justiça para produtores rurais",
-   "materia": "https://www.camara.leg.br/noticias/1328570-comissao-aprova-criterios-de-gratuidade-da-justica-para-produtores-rurais",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20251202162423903-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "11/12 11h43",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Comissão aprova ampliação da isenção do IR para aposentados e pensionistas a partir dos 70 anos",
-   "materia": "https://www.camara.leg.br/noticias/1328563-comissao-aprova-ampliacao-da-isencao-do-ir-para-aposentados-e-pensionistas-a-partir-dos-70-anos",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20260527164246386-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "11/12 11h33",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Hugo Motta espera concluir votação da PEC do ajuste fiscal nesta sexta",
-   "materia": "https://www.camara.leg.br/noticias/1328622-hugo-motta-espera-concluir-votacao-da-pec-do-ajuste-fiscal-nesta-sexta",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261208153601696-768x473.jpeg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "11/12 10h13",
-   "pid_sugerido": null
-  }
- ],
- "avaliados": [
-  {
-   "tipo": "pauta",
-   "pid": "israel-eisenkot-coalizao-netanyahu",
-   "id": null,
-   "chave": null,
-   "n_fontes": 4,
-   "em": "2026-12-13T11:57-03:00"
-  },
-  {
-   "tipo": "novo",
-   "pid": null,
-   "id": null,
-   "chave": [
-    "alcanca",
-    "alpino",
-    "assume",
-    "braathen",
-    "campeao",
-    "carreira",
-    "conquista",
-    "copa",
-    "dobradinha",
-    "dois",
-    "duas",
-    "esqui",
-    "etapa",
-    "faz",
-    "feito",
-    "franca",
-    "inedito",
-    "lidera",
-    "lideranca",
-    "lucas",
-    "mundial",
-    "mundo",
-    "ouro",
-    "pinheiro",
-    "provas",
-    "ranking",
-    "slalom",
-    "vence"
-   ],
-   "n_fontes": 5,
-   "em": "2026-12-13T11:57-03:00"
-  },
-  {
-   "tipo": "novo",
-   "pid": null,
-   "id": null,
-   "chave": [
-    "cadeiras",
-    "camara",
-    "democratas",
-    "disputas",
-    "eleicoes",
-    "eua",
-    "ficam",
-    "ganham",
-    "louisiana",
-    "maioria",
-    "mandato",
-    "mantem",
-    "meio",
-    "republicanos",
-    "terao",
-    "ultimas",
-    "vagas",
-    "vencem"
-   ],
-   "n_fontes": 4,
-   "em": "2026-12-13T11:57-03:00"
-  }
- ],
- "breves_no_feed": 15,
- "breves_faltam": 0,
- "breves_sugeridas": [
-  {
-   "assunto": "Explosão em mina de carvão mata uma pessoa e deixa 50 desaparecidas na Índia",
-   "secao": "mundo",
-   "n_fontes": 3,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Explosão em mina de carvão mata uma pessoa e deixa 50 desaparecidas na Índia",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/14/explosao-em-mina-de-carvao-na-india.ghtml",
-     "hora": "14/12 02h31"
+     "titulo": "SK hynix planeja primeira fábrica no Japão; Coreia do Sul lança três serviços gratuitos de IA",
+     "url": "https://www.gazetadopovo.com.br/economia/sk-hynix-planeja-primeira-fabrica-no-japao-coreia-do-sul-lanca-tres-servicos-gratuitos-de-ia/",
+     "hora": "15/12 02h01"
     },
     {
      "veiculo": "Valor Econômico",
-     "titulo": "Explosão em mina de carvão na Índia deixa 40 trabalhadores presos no subsolo",
-     "url": "https://valor.globo.com/mundo/noticia/2026/12/14/exploso-em-mina-de-carvo-na-ndia-deixa-40-trabalhadores-presos-no-subsolo.ghtml",
-     "hora": "14/12 01h39"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Índia mobiliza resgate após explosão em mina deixar 40 trabalhadores presos",
-     "url": "https://www.cnnbrasil.com.br/internacional/india-mobiliza-resgate-apos-explosao-em-mina-deixar-40-trabalhadores-presos/",
-     "hora": "14/12 01h07"
-    }
-   ]
-  },
-  {
-   "assunto": "Irã diz ter atacado centro de comunicações para drones dos EUA no Kuwait",
-   "secao": "mundo",
-   "n_fontes": 3,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Irã diz ter atacado centro de comunicações para drones dos EUA no Kuwait",
-     "url": "https://valor.globo.com/mundo/noticia/2026/12/14/ir-diz-ter-atacado-centro-de-comunicaes-para-drones-dos-eua-no-kuwait.ghtml",
-     "hora": "14/12 01h52"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Irã afirma ter atacado centro de comunicação de drones dos EUA no Kuwait",
-     "url": "https://www.cnnbrasil.com.br/internacional/ira-afirma-ter-atacado-centro-de-comunicacao-de-drones-dos-eua-no-kuwait/",
-     "hora": "14/12 01h19"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Guarda Revolucionária Islâmica do Irã afirma ter atacado o centro de comunicações de drones dos EUA no Kuwait",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/14/guarda-revolucionaria-islamica-do-ira-afirma-ter-atacado-o-centro-de-comunicacoes-de-drones-dos-eua-no-kuwait.ghtml",
-     "hora": "14/12 00h44"
-    }
-   ]
-  },
-  {
-   "assunto": "Morre Paul Martin, ex-primeiro-ministro do Canadá, aos 88 anos",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "Estadão Internacional",
-     "titulo": "Morre Paul Martin, ex-primeiro-ministro do Canadá, aos 88 anos",
-     "url": "https://www.estadao.com.br/internacional/morre-paul-martin-ex-primeiro-ministro-do-canada-aos-88-anos-npr/",
-     "hora": "14/12 00h36"
-    },
-    {
-     "veiculo": "Folha Mundo",
-     "titulo": "Ex-primeiro-ministro canadense Paul Martin morre aos 88 anos",
-     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/ex-primeiro-ministro-canadense-paul-martin-morre-aos-88-anos.shtml",
-     "hora": "14/12 00h25"
-    }
-   ]
-  },
-  {
-   "assunto": "Trump cogitou nomear a filha Ivanka como embaixadora na ONU, mas ela recusou: 'Focada em criar três filhos'",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Trump cogitou nomear a filha Ivanka como embaixadora na ONU, mas ela recusou: 'Focada em criar três filhos'",
-     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/14/trump-cogitou-nomear-a-filha-ivanka-como-embaixadora-na-onu-mas-ela-recusou-focada-em-criar-tres-filhos.ghtml",
-     "hora": "14/12 01h27"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Trump sugere Ivanka como próxima embaixadora na ONU; filha recusa",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/14/trump-sugere-ivanka-como-proxima-embaixadora-na-onu.ghtml",
-     "hora": "14/12 01h06"
+     "titulo": "SK Hynix construirá sua primeira fábrica de chips no Japão",
+     "url": "https://valor.globo.com/empresas/noticia/2026/12/15/sk-hynix-construira-sua-primeira-fabrica-de-chips-no-japao.ghtml",
+     "hora": "15/12 00h23"
     }
    ]
   }
  ],
- "ultima_rodada": "2026-12-14T00:07-03:00",
+ "ultima_rodada": "2026-12-15T00:07-03:00",
  "fontes": {
-  "Poder360": "ok: 10 itens, 3 nas últimas 6 h",
-  "CNN Brasil": "ok: 60 itens, 14 nas últimas 6 h",
+  "Poder360": "ok: 10 itens, 10 nas últimas 6 h",
+  "CNN Brasil": "ok: 60 itens, 19 nas últimas 6 h",
   "Agência Brasil": "ok: 10 itens, 0 nas últimas 6 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 6 h",
-  "g1": "ok: 100 itens, 41 nas últimas 6 h",
+  "g1": "ok: 100 itens, 63 nas últimas 6 h",
   "g1 Política": "ok: 100 itens, 2 nas últimas 6 h",
-  "g1 Economia": "ok: 100 itens, 2 nas últimas 6 h",
-  "g1 Mundo": "ok: 100 itens, 8 nas últimas 6 h",
+  "g1 Economia": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
+  "g1 Mundo": "ok: 100 itens, 3 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 6 h",
   "ge": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
-  "Folha Poder": "ok: 100 itens, 4 nas últimas 6 h",
-  "Folha Mercado": "ok: 100 itens, 7 nas últimas 6 h",
-  "Folha Cotidiano": "ok: 100 itens, 1 nas últimas 6 h",
+  "Folha Poder": "ok: 100 itens, 2 nas últimas 6 h",
+  "Folha Mercado": "ok: 100 itens, 6 nas últimas 6 h",
+  "Folha Cotidiano": "ok: 100 itens, 2 nas últimas 6 h",
   "Folha Mundo": "ok: 100 itens, 5 nas últimas 6 h",
-  "Folha Educação": "ok: 100 itens, 0 nas últimas 6 h",
+  "Folha Educação": "ok: 100 itens, 1 nas últimas 6 h",
   "Folha Esporte": "ok: 100 itens, 0 nas últimas 6 h",
   "InfoMoney": "ok: 10 itens, 0 nas últimas 6 h",
-  "BBC News Brasil": "ok: 30 itens, 1 nas últimas 6 h",
-  "Agência Senado": "ok: 15 itens, 0 nas últimas 6 h",
+  "BBC News Brasil": "ok: 32 itens, 0 nas últimas 6 h",
+  "Agência Senado": "falhou: ParseError('not well-formed (invalid token): line 197, column 48')",
   "Agência Câmara": "ok: 20 itens, 0 nas últimas 6 h",
-  "Estadão Política": "ok: 20 itens, 0 nas últimas 6 h",
-  "Estadão Economia": "ok: 20 itens, 0 nas últimas 6 h",
-  "Estadão Brasil": "ok: 20 itens, 1 nas últimas 6 h",
-  "Estadão Internacional": "ok: 20 itens, 1 nas últimas 6 h",
-  "O Globo": "ok: 100 itens, 29 nas últimas 6 h",
-  "Valor Econômico": "ok: 100 itens, 13 nas últimas 6 h",
-  "Exame": "ok: 25 itens, 1 nas últimas 6 h",
+  "Estadão Política": "ok: 20 itens, 1 nas últimas 6 h",
+  "Estadão Economia": "ok: 20 itens, 5 nas últimas 6 h",
+  "Estadão Brasil": "ok: 20 itens, 2 nas últimas 6 h",
+  "Estadão Internacional": "ok: 20 itens, 2 nas últimas 6 h",
+  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
+  "Valor Econômico": "ok: 100 itens, 10 nas últimas 6 h",
+  "Exame": "ok: 25 itens, 0 nas últimas 6 h",
   "Veja": "ok: 20 itens, 1 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 0 nas últimas 6 h",
-  "DW Brasil": "ok: 61 itens, 0 nas últimas 6 h",
-  "Gazeta do Povo República": "ok: 31 itens, 4 nas últimas 6 h",
-  "Gazeta do Povo Economia": "ok: 24 itens, 1 nas últimas 6 h",
+  "DW Brasil": "ok: 62 itens, 0 nas últimas 6 h",
+  "Gazeta do Povo República": "ok: 39 itens, 5 nas últimas 6 h",
+  "Gazeta do Povo Economia": "ok: 35 itens, 4 nas últimas 6 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 6 h",
-  "Jovem Pan": "ok: 10 itens, 2 nas últimas 6 h",
+  "Jovem Pan": "ok: 10 itens, 6 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
-  "CartaCapital": "ok: 20 itens, 0 nas últimas 6 h",
-  "Brasil de Fato": "ok: 99 itens, 0 nas últimas 6 h",
-  "ICL Notícias": "ok: 10 itens, 0 nas últimas 6 h"
+  "CartaCapital": "ok: 20 itens, 4 nas últimas 6 h",
+  "Brasil de Fato": "ok: 99 itens, 1 nas últimas 6 h",
+  "ICL Notícias": "ok: 10 itens, 1 nas últimas 6 h"
  }
 }
