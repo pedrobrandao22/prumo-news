@@ -36,6 +36,15 @@ function abrirPessoa(k){const d=FEED.pessoas?.[k],A=pessoaArq(k),f=A&&Array.isAr
   ${ps.length?`<h4 class="pes-h">Nas notícias (${ps.length})</h4><ul class="mud-l">${ps.slice(0,12).map(p=>`<li><button type="button" data-cpnovir="${esc(p.id)}"><b class="mud-k" style="color:${secCor(secOf(p))};background:none;border:1px solid currentColor">${esc(capaChapeu(p))}</b><span class="mud-t">${esc(versao(p,L).titulo)}</span><span class="mud-x">${esc(quando(ultimaAtualizacao(p)||p.hora))}</span></button></li>`).join("")}</ul>`:""}`)}
 
 /* coberturas encerradas: como terminou, no topo da matéria */
-function matDesfecho(p){if(p.status!=="encerrada")return "";const ups=(p.atualizacoes||[]).filter(u=>u&&u.texto);const u=ups.length?ups.reduce((a,b)=>tms(b.hora)>tms(a.hora)?b:a):null;
+/* 225 (Etapa 3): "o que se sabe" na notícia em andamento, "onde estamos" na cobertura ampla e o resumo final da encerrada */
+function mt225Blocos(p){try{if(typeof ET225==="undefined"||!ET225.on||!ET225.materia||!p)return "";let h="";
+  const sb=Array.isArray(p.o_que_se_sabe)?p.o_que_se_sabe.filter(x=>typeof x==="string"&&x.trim()).slice(0,5):[];
+  if(p.status==="ao_vivo"&&sb.length)h+=`<div class="mat-fim mt225"><b>O que se sabe até agora</b><ul>${sb.map(x=>`<li>${esc(x.trim())}</li>`).join("")}</ul></div>`;
+  const oe=p.onde_estamos&&typeof p.onde_estamos==="object"?p.onde_estamos:null;
+  if(p.ampla===true&&p.status!=="encerrada"&&oe&&typeof oe.texto==="string"&&oe.texto.trim())h+=`<div class="mat-fim mt225"><b>Onde estamos</b><p>${esc(oe.texto.trim())}</p>${oe.em?`<span class="q">Resumo de ${esc(horaDia(oe.em).split(",")[0])}</span>`:""}</div>`;
+  if(p.status==="encerrada"&&typeof p.resumo_final==="string"&&p.resumo_final.trim())h+=`<div class="mat-fim mt225"><b>Resumo da cobertura</b><p>${esc(p.resumo_final.trim())}</p></div>`;
+  return h}catch(e){return ""}}
+function matDesfecho(p){return matDesfecho0(p)+mt225Blocos(p)}
+function matDesfecho0(p){if(p.status!=="encerrada")return "";const ups=(p.atualizacoes||[]).filter(u=>u&&u.texto);const u=ups.length?ups.reduce((a,b)=>tms(b.hora)>tms(a.hora)?b:a):null;
   const t=typeof p.desfecho==="string"&&p.desfecho.trim()?p.desfecho.trim():u?u.texto:"";if(!t)return "";return `<div class="mat-fim"><b>Como terminou</b><p>${esc(t)}</p></div>`}
 

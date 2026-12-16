@@ -18,10 +18,11 @@ function capaAdminHTML(){if(!FEED)return `<p class="hint">As notícias ainda nã
 
 /* ===== escolha do que entra (manchete, destaques e a ordem das seções) ===== */
 function capaEscolha(){const r=(()=>{const ps=(FEED?.pautas||[]).filter(p=>!(PREF.ocultas||[]).includes(secOf(p))&&!silenciado(p));const by=id=>ps.find(p=>p.id===id);
-  const pr=p=>typeof p.prioridade==="number"?p.prioridade:0;const ord=[...ps].sort((a,b)=>pr(b)-pr(a)||String(b.hora).localeCompare(String(a.hora)));
+  const pr=p=>(typeof p.prioridade==="number"?p.prioridade:0)-cp225Desconto(p);const ord=[...ps].sort((a,b)=>pr(b)-pr(a)||String(b.hora).localeCompare(String(a.hora)));
   const fx=CAPA_FIXA&&CAPA_FIXA.pid&&tms(CAPA_FIXA.ate)>Date.now()?by(CAPA_FIXA.pid):null;const c=FEED?.capa||{};
   const man=fx||by(c.manchete)||ord[0];if(!man)return {ps,ord,man:null,dest:[]};
   let dest=(Array.isArray(c.destaques)?c.destaques:[]).map(by).filter(p=>p&&p!==man);
+  if(ET225.on&&ET225.desconto){const fr=dest.filter(p=>!cp225Parada(p));if(fr.length!==dest.length&&ord.some(p=>p!==man&&!dest.includes(p)&&!cp225Parada(p)))dest=fr}  /* 225: destaque parado há mais de 30 h cede o lugar a notícia com fato recente */
   if(dest.length<3){const n={};[man,...dest].forEach(p=>n[secOf(p)]=(n[secOf(p)]||0)+1);for(const p of ord){if(dest.length>=4)break;if(p===man||dest.includes(p)||(n[secOf(p)]||0)>=2)continue;dest.push(p);n[secOf(p)]=(n[secOf(p)]||0)+1}}
   return {ps,ord,man,dest:dest.slice(0,5),fixa:!!fx,linha:!fx&&c.manchete===man.id?c.linha_fina:""}})();
   /* 159: chamada de evento que já passou (escrita antes dele) sai das seções e dos destaques (a manchete fica) */
@@ -149,7 +150,7 @@ function cm168Acomp(){const v=document.getElementById("v-capa");if(!v)return;
 var CM168_HORAS=[[/boletim focus/i,8*60+25],[/\b(ipca|pnad|pib|ibge)\b/i,9*60]];
 function cm168AgMin(a){const h=String(a&&a.hora||"");if(/\d/.test(h))return agMin(a);const t=String(a&&a.texto||"");for(const [re,m] of CM168_HORAS)if(re.test(t))return m;return -1}
 function cm168HM(m){return Math.floor(m/60)+"h"+(m%60?String(m%60).padStart(2,"0"):"")}
-function cm168Agenda(){const v=document.getElementById("v-capa");if(!v||!FEED)return;const hh=[...v.querySelectorAll(".cp-h")].find(x=>/^Agenda/.test((x.querySelector("h3")||{}).textContent||""));if(!hh)return;
+function cm168Agenda(){const v=document.getElementById("v-capa");if(!v||!FEED)return;const hh=[...v.querySelectorAll(".cp-h")].find(x=>/^(Agenda|Hoje e amanhã)/.test((x.querySelector("h3")||{}).textContent||""));if(!hh)return;
   const ul=hh.nextElementSibling;if(!ul||!ul.classList.contains("cp-l"))return;const hj=hojeSP(),agora=minAgoraSP();
   const hoje=(FEED.agenda||[]).filter(a=>a&&agData(a,hj)===hj);
   ul.querySelectorAll("li").forEach(li=>{const b=li.querySelector("button"),s=b&&b.querySelector(".s"),tx=((b&&b.querySelector("b"))||{}).textContent||"";if(!s)return;
@@ -198,6 +199,32 @@ function capaSeMudou(){const v=$("#v-capa");if(!v||!v.querySelector(".cpi")||cap
    Com CP224.on, "Para acompanhar" e "Últimas" só trazem o que ainda NÃO apareceu como cartão mais acima (5 no máximo cada)
    e o fim da Capa deixa de cobrar ("Faltam 28 notícias…"). Ligado em 04/12 (Pedro viu a imagem: "De acordo. Pode seguir"). Para desfazer: on:false. */
 var CP224={on:true};
+/* ===== 225 (16/12, Etapa 3 do plano de conteúdo combinado com o Pedro): a Capa segue a relevância do momento =====
+   1. ALERTA (nota de uma linha que acabou de sair) e a nota que a rodada pôs em destaque (capa.manchete_nota = url da
+      nota) aparecem no alto, antes da manchete, por algumas horas: "uma nota pode ser manchete enquanto for o mais
+      relevante do momento".
+   2. Notícia parada perde posição sozinha entre uma rodada e outra: depois de 12 h sem fato novo, 1,5 ponto de
+      prioridade por hora (até 40); "ao vivo" não perde. Destaque parado há mais de 30 h cede o lugar.
+   3. A agenda de hoje e amanhã sobe para antes das seções, com a prévia do evento quando houver.
+   Para desligar tudo: ET225.on=false (ou cada parte: alerta, desconto, agenda, materia). */
+var ET225={on:true,alerta:true,desconto:true,agenda:true,materia:true};
+function cp225Ult(p){let t=tms(p&&p.hora);(Array.isArray(p&&p.atualizacoes)?p.atualizacoes:[]).forEach(u=>{const x=tms(u&&u.hora);if(x>t)t=x});return t||0}
+function cp225Desconto(p){if(!ET225.on||!ET225.desconto||!p||p.status==="ao_vivo")return 0;const t=cp225Ult(p);if(!t)return 0;
+  const h=(Date.now()-t)/3600e3;return h<=12?0:Math.min(40,(h-12)*1.5)}
+function cp225Parada(p){if(!p||p.status==="ao_vivo")return false;const t=cp225Ult(p);return !!t&&Date.now()-t>30*3600e3}
+function cp225Alto(){if(!ET225.on||!ET225.alerta||!FEED)return "";const ag=Date.now(),brs=(FEED.breves||[]).map((b,i)=>({b,i})).filter(x=>x.b&&x.b.titulo);
+  const al=brs.filter(x=>x.b.alerta===true&&!x.b.texto&&tms(x.b.hora)&&ag-tms(x.b.hora)<3*3600e3);
+  const mn=(FEED.capa||{}).manchete_nota,nt=mn?brs.filter(x=>x.b.url===mn&&x.b.texto&&tms(x.b.hora)&&ag-tms(x.b.hora)<6*3600e3):[];
+  const l=[...al,...nt].sort((a,b)=>tms(b.b.hora)-tms(a.b.hora)).slice(0,2);if(!l.length)return "";
+  return l.map(x=>{const b=x.b,eh=!b.texto;return `<button type="button" class="cp225-a${eh?" al":""}" data-cp225="${x.i}"><span class="k"><i></i>${eh?"Acabou de sair":"Agora"} · ${esc(horaDia(b.hora))}</span><b>${esc(b.titulo)}</b><span class="t">${eh?"É o que se sabe até agora. A notícia completa entra na próxima atualização.":esc(b.texto)}</span></button>`}).join("")}
+function cp225Agenda(){const hj=hojeSP(),am=somaDias(hj,1),fds=fimDeSemana();
+  const ag=(FEED.agenda||[]).map(a=>({...a,_d:agData(a,hj)})).filter(a=>a._d===hj||a._d===am||(fds&&a._d>am&&a._d<=somaDias(hj,7))).sort((x,y)=>x._d.localeCompare(y._d)||agMin(x)-agMin(y)).slice(0,fds?10:6);
+  if(!ag.length)return "";
+  return `<div class="cp-h cp225-agh"><h3>${fds?"Agenda da semana":"Hoje e amanhã"}</h3></div><ul class="cp-l cp225-ag">${ag.map(a=>{const pid=agPid(a);const pv=typeof a.previa==="string"&&a.previa.trim()?a.previa.trim():"";
+    return `<li><button type="button" ${pid?`data-capair="${esc(pid)}"`:"disabled"}><span class="s">${agDiaTxt(a._d,hj,am)}${agHoraTxt(a)?" · "+esc(agHoraTxt(a)):""}</span><b>${esc(a.texto)}</b>${pv?`<span class="tl2">${esc(pv)}</span>`:""}</button></li>`}).join("")}</ul>`}
+document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-cp225]");if(!t)return;const b=(FEED&&FEED.breves||[])[+t.dataset.cp225];if(!b)return;
+  try{uso("cp225_alto")}catch(x){}
+  try{if(b.texto&&typeof ct222Abre==="function")ct222Abre(b.url);else abrirUrgente(+t.dataset.cp225)}catch(x){}});
 function renderCapa(){nm186EmDia();
   const desenha=()=>{const v=$("#v-capa");if(!v)return;carregarCapaFixa();
   if(!FEED){if(v.querySelector(".cp.f4-pre"))return;  /* 121: o alto da Capa já desenhado com o feed-leve fica até a Capa de verdade */
@@ -206,7 +233,7 @@ function renderCapa(){nm186EmDia();
   const usados=new Set([man,...dest].filter(Boolean).map(p=>p.id));
   const vivo=ps.filter(p=>p.status==="ao_vivo");
   let h=`<div class="gut cp"><header class="cp-top"><span class="word">prumo<small>NEWS</small></span><span class="cp-ed">${esc(capaEdicao())}${FEED.contagem?" · "+esc(FEED.contagem):""}</span></header>`;
-  h+=agoraHTML();h+=capaNovBar();h+=urgHTML();if(vivo.length)h+=`<div class="cp-vivo"><b><i></i>Ao vivo</b>${vivo.map(p=>`<button type="button" data-cobpag="${esc(p.id)}">${esc(capaChapeu(p))}: ${esc(versao(p,L).titulo)} ›</button>`).join("")}</div>`;
+  h+=agoraHTML();h+=capaNovBar();h+=urgHTML();try{h+=cp225Alto()}catch(e){}if(vivo.length)h+=`<div class="cp-vivo"><b><i></i>Ao vivo</b>${vivo.map(p=>`<button type="button" data-cobpag="${esc(p.id)}">${esc(capaChapeu(p))}: ${esc(versao(p,L).titulo)} ›</button>`).join("")}</div>`;
   if(man){const u=ultimaAtualizacao(man)||man.hora;
     const meta=`<span class="cp-meta">${cobStatus(man)}${u?`<span>${esc(atualizadoTxt(u))}</span>`:""}${fixa?`<span class="cp-fixa">Fixada</span>`:""}</span>`;
     h+=cpItem(man,{tam:"man",sub:true,arte:true,linha:L==="neutro"?linha:"",meta});
@@ -217,6 +244,7 @@ function renderCapa(){nm186EmDia();
   if(dest.length)h+=`<div class="cp-dest">${dest.map((p,i)=>cpItem(p,{tam:i<2?"d1":"d2",sub:true,arte:true})  /* 02/12 (Pedro): toda notícia da Capa tem imagem */).join("")}</div>`;
   h+=dia1min(ps);h+=instHTML();
   h+=capaIndicadores();
+  const agTopo=ET225.on&&ET225.agenda;if(agTopo){try{h+=cp225Agenda()}catch(e){}}
   const NSEC={politica:5,economia:5};const naTela=new Set(usados);  /* 224: o que já apareceu como cartão */
   SECS().forEach(s=>{const l=ord.filter(p=>secOf(p)===s.id&&!usados.has(p.id)).slice(0,NSEC[s.id]||3);if(!l.length)return;
     l.forEach(p=>naTela.add(p.id));
@@ -227,7 +255,7 @@ function renderCapa(){nm186EmDia();
   const ult=CP224.on?tickerItens(14).filter(i=>!naTela.has(i.pid)).slice(0,5):tickerItens(8);
   if(ult.length)h+=`<div class="cp-h"><h3>Últimas</h3></div><ul class="cp-l">${ult.map(i=>{const p=pautaById(i.pid);return `<li><button type="button" data-capair="${esc(i.pid)}"><span class="s">${i.hora?esc(horaDia(i.hora))+" · ":""}${esc(p?temaDe(p)||secNome(i.sec):secNome(i.sec))}</span><b>${esc(i.txt)}</b></button></li>`}).join("")}</ul>`;
   const hj=hojeSP(),am=somaDias(hj,1),ag=(FEED.agenda||[]).map(a=>({...a,_d:agData(a,hj)})).filter(a=>a._d===hj||a._d===am||(fimDeSemana()&&a._d>am&&a._d<=somaDias(hj,7))).sort((x,y)=>x._d.localeCompare(y._d)||agMin(x)-agMin(y)).slice(0,fimDeSemana()?14:99);
-  if(ag.length)h+=`<div class="cp-h"><h3>${fimDeSemana()?"Agenda da semana":"Agenda"}</h3></div><ul class="cp-l">${ag.map(a=>{const pid=agPid(a);return `<li><button type="button" ${pid?`data-capair="${esc(pid)}"`:"disabled"}><span class="s">${agDiaTxt(a._d,hj,am)}${agHoraTxt(a)?" · "+esc(agHoraTxt(a)):""}</span><b>${esc(a.texto)}</b></button></li>`}).join("")}</ul>`;
+  if(ag.length&&!agTopo)h+=`<div class="cp-h"><h3>${fimDeSemana()?"Agenda da semana":"Agenda"}</h3></div><ul class="cp-l">${ag.map(a=>{const pid=agPid(a);return `<li><button type="button" ${pid?`data-capair="${esc(pid)}"`:"disabled"}><span class="s">${agDiaTxt(a._d,hj,am)}${agHoraTxt(a)?" · "+esc(agHoraTxt(a)):""}</span><b>${esc(a.texto)}</b></button></li>`}).join("")}</ul>`;
   const enq=ps.filter(p=>p.enquete&&(p.enquete.opcoes||[]).length);const pend=S.uid&&S.membro?enq.filter(p=>meuVoto(p.id)==null).length:0;const qz=(FEED.quiz||[]).length&&!(S.quiz||{})[S.uid||"eu"];
   if(qz||pend)h+=`<button type="button" class="cp-int" data-vgo="play"><span><b>${qz?"Quiz do dia":"Enquetes"}</b><span>${[qz?`${FEED.quiz.length} perguntas sobre esta edição`:"",pend?`${pend} ${pend===1?"enquete espera":"enquetes esperam"} o seu voto`:""].filter(Boolean).join(" · ")}</span></span><span class="chev" aria-hidden="true">›</span></button>`;
   const falta=ps.filter(p=>!lidaAtual(p)).length;

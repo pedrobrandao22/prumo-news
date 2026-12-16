@@ -108,10 +108,30 @@ const ev = (p, fn, a) => p.evaluate(fn, a);
 
       // 4. Agenda: o Focus de hoje, à tarde, "saiu às 8h25"; "O que vem" escrito antes do dia citado avisa
       const ag = await ev(P, () => { const a0 = FEED.agenda, m0 = minAgoraSP; FEED.agenda = [{ data: hojeSP(), hora: '', texto: 'Banco Central divulga o Boletim Focus', secao: 'economia' }, { data: hojeSP(), hora: '', texto: 'Evento sem hora 168', secao: 'politica' }];
-        minAgoraSP = () => 14 * 60; renderCapa(); const h = [...document.querySelectorAll('#v-capa .cp-h')].find(h => /^Agenda/.test(h.textContent)); const t1 = h ? h.nextElementSibling.innerText : '';
-        minAgoraSP = () => 7 * 60; renderCapa(); const h2 = [...document.querySelectorAll('#v-capa .cp-h')].find(h => /^Agenda/.test(h.textContent)); const t2 = h2 ? h2.nextElementSibling.innerText : '';
+        minAgoraSP = () => 14 * 60; renderCapa(); const h = [...document.querySelectorAll('#v-capa .cp-h')].find(h => /^(Agenda|Hoje e amanhã)/.test(h.textContent)); const t1 = h ? h.nextElementSibling.innerText : '';
+        minAgoraSP = () => 7 * 60; renderCapa(); const h2 = [...document.querySelectorAll('#v-capa .cp-h')].find(h => /^(Agenda|Hoje e amanhã)/.test(h.textContent)); const t2 = h2 ? h2.nextElementSibling.innerText : '';
         minAgoraSP = m0; FEED.agenda = a0; renderCapa(); return { t1, t2 } });
       ok(/Hoje · saiu às 8h25\s*Banco Central divulga o Boletim Focus/.test(ag.t1) && /Hoje\s*Evento sem hora 168/.test(ag.t1) && !/saiu/.test(ag.t2), 'Agenda: Focus "saiu às 8h25" depois do horário; antes, "Hoje"', JSON.stringify(ag));
+
+      // 225 (16/12, Etapa 3): alerta no alto, notícia parada perde posição, agenda antes das seções
+      const e3 = await ev(P, () => { const b0 = FEED.breves, a0 = FEED.agenda, c0 = FEED.capa, t = Date.now(), iso = h => new Date(t - h * 3600e3).toISOString();
+        FEED.breves = [...(b0 || []), { titulo: 'Alerta de teste 225', fonte: 'g1', url: 'https://x.test/225', secao: 'brasil', hora: iso(0.2), alerta: true },
+          { titulo: 'Nota em destaque 225', texto: 'Texto da nota em destaque.', fonte: 'g1', url: 'https://x.test/225n', secao: 'brasil', hora: iso(1) }];
+        FEED.capa = { ...(c0 || {}), manchete_nota: 'https://x.test/225n' };
+        FEED.agenda = [{ data: hojeSP(), hora: '23h59', texto: 'Evento com prévia 225', secao: 'politica', previa: 'Prévia do evento 225.' }];
+        CAPA_SIG = 'x'; renderCapa();
+        const al = document.querySelector('#v-capa .cp225-a.al b'), nt = [...document.querySelectorAll('#v-capa .cp225-a:not(.al) b')].map(x => x.textContent), man = document.querySelector('#v-capa .cpi');
+        const hs = [...document.querySelectorAll('#v-capa .cp-h h3')].map(x => x.textContent), ia = hs.findIndex(x => /^(Hoje e amanhã|Agenda)/.test(x)), ip = hs.findIndex(x => /Política/.test(x));
+        const r = { al: al ? al.textContent : '', nt, antes: !!(al && man && (al.compareDocumentPosition(man) & 4)), ia, ip, previa: /Prévia do evento 225\./.test((document.querySelector('#v-capa .cp225-ag') || {}).textContent || ''),
+          d36: cp225Desconto({ hora: iso(36) }), d2: cp225Desconto({ hora: iso(2) }), dv: cp225Desconto({ hora: iso(36), status: 'ao_vivo' }), d99: cp225Desconto({ hora: iso(99) }), par: cp225Parada({ hora: iso(31) }) && !cp225Parada({ hora: iso(5) }) };
+        FEED.breves[FEED.breves.length - 2].hora = iso(4); CAPA_SIG = 'x'; renderCapa(); r.some = !document.querySelector('#v-capa .cp225-a.al');
+        ET225.on = false; CAPA_SIG = 'x'; renderCapa(); r.off = !document.querySelector('#v-capa .cp225-a') && !document.querySelector('#v-capa .cp225-ag') && cp225Desconto({ hora: iso(36) }) === 0; ET225.on = true;
+        FEED.breves = b0; FEED.agenda = a0; FEED.capa = c0; CAPA_SIG = 'x'; renderCapa(); return r });
+      ok(e3.al === 'Alerta de teste 225' && e3.antes && e3.nt.includes('Nota em destaque 225'), '225: alerta e nota em destaque aparecem no alto, antes da manchete', JSON.stringify(e3));
+      ok(e3.some, '225: alerta com mais de 3 h some do alto', JSON.stringify(e3));
+      ok(e3.ia >= 0 && e3.ip >= 0 && e3.ia < e3.ip && e3.previa, '225: agenda de hoje e amanhã vem antes das seções, com a prévia', JSON.stringify(e3));
+      ok(Math.abs(e3.d36 - 36) < 0.1 && e3.d2 === 0 && e3.dv === 0 && e3.d99 === 40 && e3.par, '225: notícia parada perde 1,5 ponto por hora depois de 12 h (até 40); ao vivo não perde', JSON.stringify(e3));
+      ok(e3.off, '225: ET225.on=false desliga tudo', JSON.stringify(e3));
       const vem = await ev(P, () => { const p = FEED.pautas.find(p => temaDe(p)); const s0 = JSON.stringify([p.proximo, p.hora, p.atualizacoes, p.titulos]); p.titulos = [{ hora: p.hora, titulo: 'a' }, { hora: p.hora, titulo: 'b' }];
         const ont = somaDias(hojeSP(), -1), w = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'][new Date(ont + 'T12:00:00Z').getUTCDay()];
         p.proximo = `O mercado reabre na ${w} (${+ont.slice(8, 10)}), com o Focus.`; p.hora = new Date(Date.now() - 2.2 * 864e5).toISOString(); p.atualizacoes = [];
