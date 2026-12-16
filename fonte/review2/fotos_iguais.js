@@ -100,7 +100,7 @@ const AREAS = {
     'para-acompanhar': async (P, foto) => { const ok = await P.evaluate(() => { const h = [...document.querySelectorAll('#v-capa .cp-h h3')].find(x => /Para acompanhar/.test(x.textContent)); if (!h) return false; window.scrollTo(0, h.getBoundingClientRect().top + scrollY - 60); return true });
       if (ok) await foto('para-acompanhar');
       if (await sel(P, '#v-capa [data-cobpag]')) { await P.evaluate(() => document.querySelector('#v-capa .cp-l [data-cobpag], #v-capa [data-cobpag]').click()); await foto('cobertura-aberta'); await fechar(P) } },
-    'agenda': async (P, foto) => { const ok = await P.evaluate(() => { const h = [...document.querySelectorAll('#v-capa .cp-h h3')].find(x => /Agenda/.test(x.textContent)); if (!h) return false; window.scrollTo(0, h.getBoundingClientRect().top + scrollY - 60); return true });
+    'agenda': async (P, foto) => { const ok = await P.evaluate(() => { const h = [...document.querySelectorAll('#v-capa .cp-h h3')].find(x => /Agenda|Hoje e amanhã/.test(x.textContent)); if (!h) return false; window.scrollTo(0, h.getBoundingClientRect().top + scrollY - 60); return true });
       if (ok) await foto('agenda') },
     'fim': async (P, foto) => { if (await rolarAte(P, '#v-capa .cp-fim', 300)) await foto('fim') },
   },

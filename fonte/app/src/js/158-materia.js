@@ -95,7 +95,7 @@ function mt158SegPinta(){document.querySelectorAll("[data-mt158seg]").forEach(b=
 /* matéria aberta por um evento da agenda */
 var MT158_AG=null;
 window.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;const b=t.closest("#v-capa .cp-l [data-capair]");if(!b)return;
-  const ul=b.closest(".cp-l"),h=ul&&ul.previousElementSibling;if(!h||!/^Agenda/.test(h.textContent||""))return;
+  const ul=b.closest(".cp-l"),h=ul&&ul.previousElementSibling;if(!h||!/^(Agenda|Hoje e amanhã)/.test(h.textContent||""))return;
   MT158_AG={pid:b.dataset.capair,texto:(b.querySelector("b")||{}).textContent||"",dia:((b.querySelector(".s")||{}).textContent||"").trim(),t:Date.now()}},true);
 document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;const b=t.closest("[data-mt158seg]");if(!b)return;e.stopPropagation();
   const p=pautaById(b.dataset.mt158seg);if(!p)return;const on=!seguido(p);cobSegue(temaDe(p),on);mt158SegPinta();toast(on?"Seguindo “"+temaDe(p)+"”: ela sobe no feed":"Deixou de seguir “"+temaDe(p)+"”");
