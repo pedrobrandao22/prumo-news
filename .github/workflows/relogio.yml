@@ -39,7 +39,10 @@ jobs:
           while [ "$(date +%s)" -lt "$fim" ]; do
             git fetch -q origin main && git reset -q --hard origin/main
             python3 -I tools/manchetes.py feed.json novidades.json || echo "manchetes falhou"
-            grava novidades.json "Manchetes"
+            # 16/12: desde 03/12 o manchetes.py grava também curtas-fila.json; com só novidades.json aqui, a fila ficava
+            # como mudança solta, o "git pull --rebase" recusava e NADA era gravado (de ~138 gravações por dia para 1 a 3:
+            # as rodadas liam um radar de horas atrás e saíam "sem novidade"). Os dois arquivos vão juntos
+            grava "novidades.json curtas-fila.json" "Manchetes"
             # indicadores: dia útil, depois das 18h35, e o dólar ainda sem a data de hoje
             if [ "$(date +%u)" -le 5 ] && [ "$(date +%H%M)" -ge 1835 ]; then
               hoje=$(date +%F)
