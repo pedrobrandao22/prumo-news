@@ -1,0 +1,37 @@
+name: Placar das metas
+# 16/12/2026: mede todo dia as metas de conteúdo combinadas com o Pedro (notícias novas, notas novas, notícias com fato
+# novo, trocas de manchete, leituras do radar, Capa das 7h) lendo só o histórico do git. Grava placar.json. Sem IA e
+# sem chave. Cada execução refaz os últimos 14 dias, então tanto faz se o GitHub pular algum horário.
+on:
+  schedule:
+    - cron: "55 2,10,15,21 * * *"   # 23h55, 7h55, 12h55 e 18h55 em Brasília
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/placar.py, tools/test_placar_1612.py, .github/workflows/placar.yml]
+permissions:
+  contents: write
+concurrency:
+  group: prumo-placar
+  cancel-in-progress: false
+jobs:
+  placar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testes
+        if: github.event_name == 'push'
+        run: python3 -I tools/test_placar_1612.py
+      - name: Buscar o histórico dos últimos 16 dias
+        run: git fetch -q --shallow-since="16 days ago" origin main
+      - name: Contar
+        run: python3 -I tools/placar.py --dias 14 -o placar.json
+      - name: Gravar
+        run: |
+          git config user.name "prumo-robo"
+          git config user.email "prumo-robo@users.noreply.github.com"
+          git add placar.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Placar $(TZ=America/Sao_Paulo date +'%d/%m %Hh%M')"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i * 10)); done; exit 1
