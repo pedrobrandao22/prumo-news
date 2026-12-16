@@ -306,6 +306,83 @@ def pendencias(f, agora, IND=None, OFI=None):
     out += pendencias_do_dia(f, agora, IND)
     out += desfechos_vencidos([p for p in f.get("pautas") or [] if isinstance(p, dict)], agora)
     out += oficiais_pendentes(f, agora, OFI)
+    try: out += pendencias_etapa2(f, agora, NOVIDADES)
+    except Exception: pass   # regra nova nunca derruba a conferência
+    return out
+
+
+# ---------- Etapa 2 (16/12, combinado com o Pedro): tipos de assunto e obrigações das rodadas ----------
+def _toks2(s):
+    return {w for w in re.findall(r"[a-z0-9]{4,}", norm(s))}
+
+
+def _mesmo_assunto(a, b):
+    ta, tb = _toks2(a), _toks2(b)
+    i = len(ta & tb)
+    return i >= 4 or (i >= 3 and i / max(1, min(len(ta), len(tb))) >= 0.5)
+
+
+def ordem_capa(f):
+    """As notícias na ordem em que a Capa mostra: manchete, destaques e depois a prioridade."""
+    ps = [p for p in f.get("pautas") or [] if isinstance(p, dict) and p.get("id")]
+    P = {p["id"]: p for p in ps}
+    capa = f.get("capa") if isinstance(f.get("capa"), dict) else {}
+    ids = [i for i in [capa.get("manchete")] + list(capa.get("destaques") or []) if i in P]
+    ids += [p["id"] for p in sorted(ps, key=lambda p: -(p.get("prioridade") or 0)) if p["id"] not in ids]
+    return [P[i] for i in ids]
+
+
+def pendencias_etapa2(f, agora, NOV=None):
+    """Cinco cobranças novas (a da agenda já existia: agenda_comecou). São PENDÊNCIA, nunca erro: não travam a edição."""
+    out = []
+    brs = [b for b in f.get("breves") or [] if isinstance(b, dict)]
+    ps = [p for p in f.get("pautas") or [] if isinstance(p, dict)]
+    # 1. NOTA VENCIDA: nota (breve com texto) no ar há mais de 30 h (o curtas.py tira com 24 h; aqui é a rede de segurança)
+    velhas = [b for b in brs if b.get("texto") and dt(b.get("hora")) and (agora - dt(b["hora"])).total_seconds() > 30 * 3600]
+    if velhas:
+        out.append({"pid": "", "tipo": "nota_vencida", "texto": f"{len(velhas)} nota(s) no ar há mais de 30 h (nota dura 24 h): tire com breve_remove — "
+                    + "; ".join(str(b.get("titulo"))[:50] for b in velhas[:4])})
+    # 2. ALERTA PARADO: alerta de uma linha que passou de 3 h sem virar nota ou notícia
+    for b in brs:
+        if b.get("alerta") is True and not b.get("texto") and dt(b.get("hora")) and (agora - dt(b["hora"])).total_seconds() > 3 * 3600:
+            out.append({"pid": "", "tipo": "alerta_parado", "texto": f"alerta há mais de 3 h sem virar nota ou notícia: escreva a notícia (add_pauta) ou a nota "
+                        f"(breve_add com texto, mesma url) ou tire — {str(b.get('titulo'))[:70]}"})
+    # 3. RADAR IGNORADO: assunto com 8+ veículos, há mais de 3 h nos veículos, que não entrou nem como nota
+    if isinstance(NOV, dict):
+        no_ar = [str((p.get("neutro") or {}).get("titulo") or "") + " " + str(p.get("tema") or "") for p in ps] + [str(b.get("titulo") or "") for b in brs]
+        for g in NOV.get("novos") or []:
+            if not isinstance(g, dict) or (g.get("n_fontes") or 0) < 8 or g.get("lixo") or g.get("ja_e_breve"): continue
+            hs = []
+            for m in g.get("manchetes") or []:
+                mm = re.match(r"(\d{1,2})/(\d{1,2}) (\d{1,2})h(\d{2})", str((m or {}).get("hora") or ""))
+                if mm:
+                    try: hs.append(datetime(agora.year, int(mm[2]), int(mm[1]), int(mm[3]), int(mm[4]), tzinfo=SP))
+                    except ValueError: pass
+            if not hs or (agora - min(hs)).total_seconds() < 3 * 3600: continue
+            ass = str(g.get("assunto") or "")
+            if any(_mesmo_assunto(ass, t) for t in no_ar): continue
+            out.append({"pid": "", "tipo": "radar_ignorado", "texto": f"{g.get('n_fontes')} veículos tratam do assunto há mais de 3 h e ele não está no Prumo: "
+                        f"entra nesta rodada, no mínimo como nota — {ass[:90]}"})
+    # 4. ALTO DA CAPA PARADO: em dia útil, das 7h às 23h, mais de 2 das 8 primeiras sem fato nas últimas 24 h
+    if agora.weekday() < 5 and 7 <= agora.hour < 23:
+        topo = ordem_capa(f)[:8]
+        par = [p for p in topo if p.get("status") != "encerrada" and ultimo_fato(p) and (agora - ultimo_fato(p)).total_seconds() > 24 * 3600]
+        if len(topo) >= 6 and len(par) > 2:
+            out.append({"pid": "", "tipo": "topo_parado", "texto": f"{len(par)} das 8 primeiras da Capa estão sem fato novo há mais de 24 h ({', '.join(p['id'] for p in par)}): "
+                        "atualize as que têm relato novo e baixe a prioridade das outras (ou tire dos destaques), para o alto da Capa mostrar o dia"})
+    # 5. COBERTURA AMPLA: decidir se é ampla depois de 14 dias; ampla com "onde estamos" de mais de 8 dias
+    for p in ps:
+        if p.get("tipo", "cobertura") != "cobertura" or p.get("status") == "encerrada": continue
+        ini = dt(p.get("inicio"))
+        if p.get("ampla") is True:
+            oe = p.get("onde_estamos") if isinstance(p.get("onde_estamos"), dict) else {}
+            em = dt(oe.get("em"))
+            if not oe.get("texto") or not em or (agora - em).total_seconds() > 8 * 86400:
+                out.append({"pid": p.get("id", ""), "tipo": "ampla_sem_onde_estamos", "texto": "cobertura ampla sem \"onde estamos\" desta semana: "
+                            "set onde_estamos com 1 parágrafo (o que já aconteceu, em que pé está, o que vem)"})
+        elif p.get("ampla") is None and ini and (agora - ini).total_seconds() > 14 * 86400 and agora.hour < 9:
+            out.append({"pid": p.get("id", ""), "tipo": "ampla_decidir", "texto": f"cobertura no ar há {(agora - ini).days} dias: decida se é COBERTURA AMPLA "
+                        "(caso longo com 3 ou mais frentes: set ampla true + onde_estamos) ou não (set ampla false)"})
     return out
 
 
@@ -1715,7 +1792,7 @@ def checar_breves_1811(f, ant, ref, nov=None):
            and (g.get("n_fontes") or 0) >= 3 and g.get("secao") in ("politica", "economia", "brasil", "mundo")]
     hoje = ref.date()
     for b in f.get("breves") or []:
-        if not isinstance(b, dict) or b.get("urgente") is True: continue
+        if not isinstance(b, dict) or b.get("urgente") is True or (b.get("alerta") is True and not b.get("texto")): continue   # 16/12: o alerta é a 1ª linha de um assunto grande; a cobrança dele é a pendência alerta_parado
         if b.get("texto"): continue   # 03/12: curta (título + texto do Prumo) pode cobrir assunto de 3+ veículos até a rodada fazer a notícia completa
         nova = novas is not None and b.get("url") not in novas
         if novas is not None and not nova: continue
