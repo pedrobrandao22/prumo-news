@@ -165,7 +165,17 @@ class Feed:
             if ks == ["subtema"] and op.get("value") not in V.TAXONOMIA.get(p.get("secao"), []): raise Recusa(f"subtema '{op.get('value')}' não existe em {p.get('secao')} ({', '.join(V.TAXONOMIA.get(p.get('secao'), []))})")
             if ks == ["status"] and op.get("value") not in V.STATUS: raise Recusa("status deve ser ativa, ao_vivo ou encerrada")
             if ks and ks[0] == "enquete" and p.get("enquete"): raise Recusa(f"[{p['id']}] enquete existente não pode ser editada (os votos são gravados pelo índice da opção); use remove_enquete")
-            set_path(p, op.get("path"), op.get("value"))
+            val = op.get("value")
+            if ks == ["ampla"] and not isinstance(val, bool): raise Recusa("ampla deve ser true ou false (manual 12, COBERTURA AMPLA)")
+            if ks == ["onde_estamos"]:
+                # 16/12 (Etapa 2): o "onde estamos" da cobertura ampla guarda sozinho o dia em que foi escrito
+                tx = val.get("texto") if isinstance(val, dict) else val
+                if not (isinstance(tx, str) and tx.strip()): raise Recusa("onde_estamos precisa de texto (1 parágrafo; manual 12)")
+                val = {"texto": tx.strip(), "em": iso(self.agora)}
+            if ks == ["o_que_se_sabe"] and not (isinstance(val, list) and all(isinstance(x, str) and x.strip() for x in val)):
+                raise Recusa("o_que_se_sabe é uma lista de 3 a 5 frases confirmadas (manual 12, EM ANDAMENTO)")
+            if ks == ["origem"] and val not in ("agenda", "alerta"): raise Recusa("origem deve ser agenda ou alerta (manual 12)")
+            set_path(p, op.get("path"), val)
         elif k == "update_add":
             if op.get("pid") in self.encerradas:
                 raise Recusa(f"[{op.get('pid')}] cobertura encerrada (atingiu o fim): não recebe atualização. Fato novo do tema abre cobertura nova (add_pauta com id e tema novos e o seu \"fim\"; ex.: \"Implementação da escala 6x1\")")
@@ -215,7 +225,7 @@ class Feed:
         elif k == "agenda_set":
             F["agenda"] = list(op.get("itens") or [])
         elif k == "agenda_add":
-            it = dict(op.get("item") or {kk: op[kk] for kk in ("data", "hora", "texto", "secao", "pid") if kk in op})
+            it = dict(op.get("item") or {kk: op[kk] for kk in ("data", "hora", "texto", "secao", "pid", "previa") if kk in op})
             if not re.match(r"^\d{4}-\d{2}-\d{2}$", str(it.get("data", ""))) or not it.get("texto"): raise Recusa("agenda_add precisa de data AAAA-MM-DD e texto")
             it.setdefault("hora", ""); it.setdefault("pid", ""); it.setdefault("secao", "")
             ag = [a for a in F.get("agenda") or [] if not (a.get("data") == it["data"] and V.norm(a.get("texto")) == V.norm(it["texto"]))]
@@ -229,7 +239,10 @@ class Feed:
             if len(fica) == len(ag): raise Recusa(f"agenda_remove não achou nada: {op}")
             F["agenda"] = fica
         elif k == "breve_add":
-            b = dict(op.get("breve") or {kk: op[kk] for kk in ("titulo", "fonte", "url", "secao", "urgente") if kk in op})
+            b = dict(op.get("breve") or {kk: op[kk] for kk in ("titulo", "fonte", "url", "secao", "urgente", "alerta", "texto") if kk in op})
+            # 16/12 (Etapa 2): ALERTA = nota de uma linha, ainda sem texto; com texto já é nota e perde a marca
+            if b.get("alerta") is not True or b.get("texto"): b.pop("alerta", None)
+            if not b.get("texto"): b.pop("texto", None)
             if b.get("urgente") is True:
                 ja = next((x for x in F.get("breves") or [] if x.get("url") == b.get("url") and x.get("urgente") is True and x.get("hora")), None)
                 b["hora"] = ja["hora"] if ja and not b.get("hora") else para_iso(b.get("hora"), self.agora)
@@ -455,6 +468,25 @@ def reserva_indicadores(F, IND):
     return n
 
 
+def classe_pauta(p):
+    """Tipo interno do assunto (Etapa 2, 16/12): calculado, nunca escrito à mão."""
+    if p.get("ampla") is True and p.get("tipo", "cobertura") == "cobertura": return "cobertura_ampla"
+    if p.get("status") == "ao_vivo": return "em_andamento"
+    return "noticia" if p.get("tipo") == "pontual" else "cobertura"
+
+
+def classe_breve(b):
+    if b.get("alerta") is True and not b.get("texto"): return "alerta"
+    return "nota" if b.get("texto") else "breve"
+
+
+def classes(F):
+    for p in F.get("pautas") or []:
+        if isinstance(p, dict): p["classe"] = classe_pauta(p)
+    for b in F.get("breves") or []:
+        if isinstance(b, dict): b["classe"] = classe_breve(b)
+
+
 def mecanicos(F, agora, podar, virada, dia_anterior):
     hoje = agora.date()
     reserva_indicadores(F, IND_APL)
@@ -541,6 +573,7 @@ def mecanicos(F, agora, podar, virada, dia_anterior):
     # estatísticas
     ps = F.get("pautas") or []
     c = Counter(x for p in ps for x in set(p.get("fontes") or []))
+    classes(F)
     F["estatisticas"] = {"divergencias": sum(1 for p in ps if (p.get("checagem") or {}).get("status") == "divergencia"),
                          "veiculos": [{"fonte": k, "n": n} for k, n in c.most_common(5)]}
     return rel
