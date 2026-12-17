@@ -1,20 +1,63 @@
 {
- "gerado": "2026-12-17T07:52-03:00",
+ "gerado": "2026-12-17T08:03-03:00",
  "desde": "2026-12-17T07:02-03:00",
  "feed_atualizado_em": "2026-12-17T07:12:00-03:00",
  "resumo": {
-  "manchetes": 108,
-  "assuntos_novos_relevantes": 1,
-  "assuntos_novos": 92,
-  "pautas_com_novidade": 2,
+  "manchetes": 148,
+  "assuntos_novos_relevantes": 2,
+  "assuntos_novos": 125,
+  "pautas_com_novidade": 3,
   "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 5,
-  "acionar_itens": 1,
+  "pautas_com_relatos": 6,
+  "acionar_itens": 2,
   "ja_avaliados": 1
  },
  "acionar": true,
- "acionar_motivo": "assunto novo: 3 veículos em 90 min (politica)",
+ "acionar_motivo": "assunto novo: 3 veículos em 90 min (politica); assunto novo: 3 veículos em 90 min (politica)",
  "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Congresso pode votar Orçamento de 2027 e vetos presidenciais nesta quinta-feira",
+   "secao": "politica",
+   "n_fontes": 3,
+   "motivo": "assunto novo: 3 veículos em 90 min (politica)",
+   "chave": [
+    "analisar",
+    "congresso",
+    "deve",
+    "lula",
+    "nesta",
+    "orcamento",
+    "pauta",
+    "presidenciais",
+    "saideira",
+    "vetos",
+    "votar"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "Agência Câmara",
+     "titulo": "Congresso pode votar Orçamento de 2027 e vetos presidenciais nesta quinta-feira",
+     "url": "https://www.camara.leg.br/noticias/1330191-congresso-pode-votar-orcamento-de-2027-e-vetos-presidenciais-nesta-quinta-feira",
+     "hora": "17/12 07h54",
+     "lide": "Sessão do Congresso Nacional - Foto: Kayo Magalhães / Câmara dos Deputados"
+    },
+    {
+     "veiculo": "Veja",
+     "titulo": "Em saideira do ano, Congresso deve analisar Orçamento de 2027 nesta quinta",
+     "url": "https://veja.abril.com.br/politica/em-saideira-do-ano-congresso-deve-analisar-orcamento-de-2027-nesta-quinta/",
+     "hora": "17/12 07h30",
+     "lide": "Antes da votação em plenário, a iniciativa ainda será apreciada pela CMO, o que deve impor um dia cheio em torno da peça orçamentária"
+    },
+    {
+     "veiculo": "Exame",
+     "titulo": "Congresso pode votar Orçamento de 2027 e vetos de Lula nesta quinta-feira; veja a pauta",
+     "url": "https://exame.com/brasil/congresso-pode-votar-orcamento-de-2027-e-vetos-de-lula-nesta-quinta-feira-veja-a-pauta/",
+     "hora": "17/12 07h06"
+    }
+   ]
+  },
   {
    "tipo": "novo",
    "titulo": "Por que o TSE decidiu multar Nikolas e Flávio Bolsonaro em 25 mil reais",
@@ -64,6 +107,40 @@
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
+   "assunto": "Congresso pode votar Orçamento de 2027 e vetos presidenciais nesta quinta-feira",
+   "secao": "politica",
+   "n_fontes": 3,
+   "fontes": [
+    "agcamara",
+    "ex",
+    "veja"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Agência Câmara",
+     "titulo": "Congresso pode votar Orçamento de 2027 e vetos presidenciais nesta quinta-feira",
+     "url": "https://www.camara.leg.br/noticias/1330191-congresso-pode-votar-orcamento-de-2027-e-vetos-presidenciais-nesta-quinta-feira",
+     "hora": "17/12 07h54"
+    },
+    {
+     "veiculo": "Veja",
+     "titulo": "Em saideira do ano, Congresso deve analisar Orçamento de 2027 nesta quinta",
+     "url": "https://veja.abril.com.br/politica/em-saideira-do-ano-congresso-deve-analisar-orcamento-de-2027-nesta-quinta/",
+     "hora": "17/12 07h30"
+    },
+    {
+     "veiculo": "Exame",
+     "titulo": "Congresso pode votar Orçamento de 2027 e vetos de Lula nesta quinta-feira; veja a pauta",
+     "url": "https://exame.com/brasil/congresso-pode-votar-orcamento-de-2027-e-vetos-de-lula-nesta-quinta-feira-veja-a-pauta/",
+     "hora": "17/12 07h06"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-17T07:54-03:00"
+  },
+  {
    "assunto": "Por que o TSE decidiu multar Nikolas e Flávio Bolsonaro em 25 mil reais",
    "secao": "politica",
    "n_fontes": 3,
@@ -95,33 +172,6 @@
     }
    ],
    "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-17T07:30-03:00"
-  },
-  {
-   "assunto": "Em saideira do ano, Congresso deve analisar Orçamento de 2027 nesta quinta",
-   "secao": "politica",
-   "n_fontes": 2,
-   "fontes": [
-    "ex",
-    "veja"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Veja",
-     "titulo": "Em saideira do ano, Congresso deve analisar Orçamento de 2027 nesta quinta",
-     "url": "https://veja.abril.com.br/politica/em-saideira-do-ano-congresso-deve-analisar-orcamento-de-2027-nesta-quinta/",
-     "hora": "17/12 07h30"
-    },
-    {
-     "veiculo": "Exame",
-     "titulo": "Congresso pode votar Orçamento de 2027 e vetos de Lula nesta quinta-feira; veja a pauta",
-     "url": "https://exame.com/brasil/congresso-pode-votar-orcamento-de-2027-e-vetos-de-lula-nesta-quinta-feira-veja-a-pauta/",
-     "hora": "17/12 07h06"
-    }
-   ],
-   "n_fontes_90min": 2,
    "ultima_iso": "2026-12-17T07:30-03:00"
   },
   {
@@ -179,6 +229,60 @@
    "ultima_iso": "2026-12-17T07:42-03:00"
   },
   {
+   "assunto": "Marina Ruy Barbosa e Janones: como começou a história que virou rumor de romance?",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "met",
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Marina Ruy Barbosa e Janones: como começou a história que virou rumor de romance?",
+     "url": "https://oglobo.globo.com/ela/noticia/2026/12/17/marina-ruy-barbosa-e-janones-como-comecou-a-historia-que-virou-rumor-de-romance.ghtml",
+     "hora": "17/12 07h33"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Theo Becker detona Janones após polêmica com Marina Ruy Barbosa: \"Agressor\"",
+     "url": "https://www.metropoles.com/celebridades/theo-becker-detona-janones-apos-polemica-com-marina-ruy-barbosa-agressor",
+     "hora": "17/12 07h22"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-17T07:33-03:00"
+  },
+  {
+   "assunto": "OMC autoriza painel para analisar tarifas dos EUA contra o Brasil",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "g1",
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "OMC autoriza painel para analisar tarifas dos EUA contra o Brasil",
+     "url": "https://g1.globo.com/economia/noticia/2026/12/17/omc-tarifas-eua-brasil.ghtml",
+     "hora": "17/12 07h53"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Painel do Brasil contra os EUA atrai outros 46 países na OMC",
+     "url": "https://valor.globo.com/brasil/noticia/2026/12/17/painel-do-brasil-contra-os-eua-atrai-outros-46-paises-na-omc.ghtml",
+     "hora": "17/12 07h22"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-17T07:53-03:00"
+  },
+  {
    "assunto": "Polícia de SP mira grupo suspeito de desviar R$ 8 milhões em 3 horas",
    "secao": "brasil",
    "n_fontes": 2,
@@ -206,6 +310,33 @@
    "ultima_iso": "2026-12-17T07:24-03:00"
   },
   {
+   "assunto": "Senado pode votar PEC fim da reeleição nesta quinta-feira; entenda a proposta",
+   "secao": "politica",
+   "n_fontes": 2,
+   "fontes": [
+    "ex",
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Senado pode votar PEC fim da reeleição nesta quinta-feira; entenda a proposta",
+     "url": "https://exame.com/brasil/senado-pode-votar-pec-fim-da-reeleicao-nesta-quinta-feira-entenda-a-proposta/",
+     "hora": "17/12 07h52"
+    },
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Senado pode votar PEC do fim da reeleição nesta quinta-feira",
+     "url": "https://revistaoeste.com/politica/senado-pode-votar-pec-do-fim-da-reeleicao-nesta-quinta-feira/",
+     "hora": "17/12 07h20"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-17T07:52-03:00"
+  },
+  {
    "assunto": "A filha de Kim Jong-un será a próxima líder da Coreia do Norte?",
    "secao": "mundo",
    "n_fontes": 1,
@@ -226,8 +357,8 @@
    "ultima_iso": "2026-12-17T07:18-03:00"
   },
   {
-   "assunto": "Acidente entre dois caminhões e van deixa quatro vítimas e interdita Rodovia Anhanguera na Grande SP",
-   "secao": "brasil",
+   "assunto": "AO VIVO: assista à programação da NSC TV",
+   "secao": null,
    "n_fontes": 1,
    "fontes": [
     "g1"
@@ -237,13 +368,14 @@
    "manchetes": [
     {
      "veiculo": "g1",
-     "titulo": "Acidente entre dois caminhões e van deixa quatro vítimas e interdita Rodovia Anhanguera na Grande SP",
-     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/17/acidente-entre-dois-caminhoes-e-van-deixa-quatro-vitimas-e-interdita-rodovia-anhanguera-na-grande-sp.ghtml",
-     "hora": "17/12 07h28"
+     "titulo": "AO VIVO: assista à programação da NSC TV",
+     "url": "https://g1.globo.com/sc/santa-catarina/ao-vivo/assista-ao-vivo-aos-telejornais-da-nsc.ghtml",
+     "hora": "17/12 07h53"
     }
    ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T07:28-03:00"
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-17T07:53-03:00",
+   "lixo": true
   },
   {
    "assunto": "Advogado de 32 anos desaparece após sair a cavalo e é encontrado morto",
@@ -286,24 +418,24 @@
    "ultima_iso": "2026-12-17T07:38-03:00"
   },
   {
-   "assunto": "Após demissão, ex-diretor do SBT desabafa e conta bastidor de Silvio Santos",
-   "secao": "esportes",
+   "assunto": "Após 40 anos de carreira corporativa, executivo inicia nova jornada como franqueado da QÓculos em Belo Horizonte",
+   "secao": null,
    "n_fontes": 1,
    "fontes": [
-    "met"
+    "valor"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Metrópoles",
-     "titulo": "Após demissão, ex-diretor do SBT desabafa e conta bastidor de Silvio Santos",
-     "url": "https://www.metropoles.com/entretenimento/apos-demissao-ex-diretor-do-sbt-desabafa-e-conta-bastidor-de-silvio-santos",
-     "hora": "17/12 07h02"
+     "veiculo": "Valor Econômico",
+     "titulo": "Após 40 anos de carreira corporativa, executivo inicia nova jornada como franqueado da QÓculos em Belo Horizonte",
+     "url": "https://valor.globo.com/patrocinado/pressworks/noticia/2026/12/17/apos-40-anos-de-carreira-corporativa-executivo-inicia-nova-jornada-como-franqueado-da-qoculos-em-belo-horizonte-1.ghtml",
+     "hora": "17/12 07h51"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T07:02-03:00"
+   "ultima_iso": "2026-12-17T07:51-03:00"
   },
   {
    "assunto": "Assista ao Bom Dia Amapá desta quinta (17)",
@@ -366,6 +498,27 @@
    "lixo": true
   },
   {
+   "assunto": "Assista ao Bom Dia Vanguarda ao vivo no g1",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Assista ao Bom Dia Vanguarda ao vivo no g1",
+     "url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/ao-vivo/assista-ao-bom-dia-vanguarda-ao-vivo-no-g1.ghtml",
+     "hora": "17/12 07h54"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-17T07:54-03:00",
+   "lixo": true
+  },
+  {
    "assunto": "Atlético Santa Rita é o único clube sem treinador definido para o Campeonato Paraibano 2027",
    "secao": "esportes",
    "n_fontes": 1,
@@ -404,6 +557,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-17T07:13-03:00"
+  },
+  {
+   "assunto": "BH amanhece com estragos e 9 mil clientes sem luz após temporal",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "BH amanhece com estragos e 9 mil clientes sem luz após temporal",
+     "url": "https://www.metropoles.com/minas-gerais/bh-amanhece-com-estragos-e-9-mil-clientes-sem-luz-apos-temporal",
+     "hora": "17/12 08h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T08:00-03:00"
   },
   {
    "assunto": "Bastidores na TV Globo: atriz Lucinha Lins descreve gravação da novela ‘A Viagem’ marcada por evento sobrenatural no set",
@@ -447,7 +620,7 @@
    "ultima_iso": "2026-12-17T07:07-03:00"
   },
   {
-   "assunto": "Calcinha é retirada de rede de esgoto após entupimento em Vila Velha; veja outros objetos encontrados",
+   "assunto": "Calcinha é retirada de rede de esgoto após entupimento em Vila Velha",
    "secao": null,
    "n_fontes": 1,
    "fontes": [
@@ -458,7 +631,7 @@
    "manchetes": [
     {
      "veiculo": "g1",
-     "titulo": "Calcinha é retirada de rede de esgoto após entupimento em Vila Velha; veja outros objetos encontrados",
+     "titulo": "Calcinha é retirada de rede de esgoto após entupimento em Vila Velha",
      "url": "https://g1.globo.com/es/espirito-santo/noticia/2026/12/17/calcinha-e-retirada-de-rede-de-esgoto-apos-entupimento-em-vila-velha-ate-geladeiras-sao-jogadas-nas-tubulacoes.ghtml",
      "hora": "17/12 07h42"
     }
@@ -507,26 +680,6 @@
    "ultima_iso": "2026-12-17T07:21-03:00"
   },
   {
-   "assunto": "Cartel de remédios: Deic mira servidores públicos em nova fase de operação",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Cartel de remédios: Deic mira servidores públicos em nova fase de operação",
-     "url": "https://www.metropoles.com/colunas/rogerio-pagnan/cartel-de-remedios-deic-mira-servidores-publicos-em-nova-fase-de-operacao",
-     "hora": "17/12 07h02"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T07:02-03:00"
-  },
-  {
    "assunto": "Cleitinho anuncia nova secretária de Agricultura de Minas",
    "secao": null,
    "n_fontes": 1,
@@ -565,6 +718,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-17T07:33-03:00"
+  },
+  {
+   "assunto": "Comissão debate perseguição a ativistas pró-Palestina; participe",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "agcamara"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Agência Câmara",
+     "titulo": "Comissão debate perseguição a ativistas pró-Palestina; participe",
+     "url": "https://www.camara.leg.br/noticias/1323179-comissao-debate-perseguicao-a-ativistas-pro-palestina-participe",
+     "hora": "17/12 07h53"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T07:53-03:00"
   },
   {
    "assunto": "Condenado por matar a mulher após 52 anos de casamento, homem morre cinco meses depois da sentença",
@@ -625,106 +798,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-17T07:12-03:00"
-  },
-  {
-   "assunto": "Day Trade hoje (17): Ibovespa ensaia recuperação e Bitcoin acumula cinco quedas",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "im"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Day Trade hoje (17): Ibovespa ensaia recuperação e Bitcoin acumula cinco quedas",
-     "url": "https://www.infomoney.com.br/mercados/mercados-day-trade-hoje-analistas-17122026/",
-     "hora": "17/12 07h03"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T07:03-03:00"
-  },
-  {
-   "assunto": "De “árvore de Natal” a duas médias: como André Moraes simplificou trade em 25 anos",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "im"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "De “árvore de Natal” a duas médias: como André Moraes simplificou trade em 25 anos",
-     "url": "https://www.infomoney.com.br/mercados/analise-tecnica-como-andre-moraes-simplificou-seus-graficos/",
-     "hora": "17/12 07h15"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T07:15-03:00"
-  },
-  {
-   "assunto": "Defesa de Bolsonaro pede redução da pena para 22 anos",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Defesa de Bolsonaro pede redução da pena para 22 anos",
-     "url": "https://oantagonista.com.br/brasil/defesa-de-bolsonaro-pede-reducao-da-pena-para-22-anos/",
-     "hora": "17/12 07h27"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T07:27-03:00"
-  },
-  {
-   "assunto": "Disfarçado de Papai Noel, Haaland surpreende torcedor do United e brinca sobre jogar no rival",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Disfarçado de Papai Noel, Haaland surpreende torcedor do United e brinca sobre jogar no rival",
-     "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/17/disfarcado-de-papai-noel-haaland-surpreende-torcedor-do-manchester-united.ghtml",
-     "hora": "17/12 07h20"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T07:20-03:00"
-  },
-  {
-   "assunto": "Doncic faz 42 pontos, bate recorde de Kobe e Lakers vencem Timberwolves",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "cnn"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Doncic faz 42 pontos, bate recorde de Kobe e Lakers vencem Timberwolves",
-     "url": "https://www.cnnbrasil.com.br/esportes/basquete/doncic-faz-42-pontos-bate-recorde-de-kobe-e-lakers-vencem-timberwolves/",
-     "hora": "17/12 07h29"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T07:29-03:00"
   }
  ],
  "em_pautas": {
@@ -742,8 +815,14 @@
   },
   "caso-master": {
    "secao": "politica",
-   "n_fontes": 1,
+   "n_fontes": 2,
    "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Dino devolve a Fachin processo sobre Moraes no caso Master",
+     "url": "https://www.poder360.com.br/poder-justica/dino-devolve-a-fachin-processo-sobre-moraes-no-caso-master/",
+     "hora": "17/12 07h53"
+    },
     {
      "veiculo": "O Antagonista",
      "titulo": "Dino devolve vista sobre caso Master",
@@ -751,27 +830,67 @@
      "hora": "17/12 07h50"
     }
    ]
+  },
+  "dolar-volta-acima-5": {
+   "secao": "economia",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Ibovespa Hoje Ao Vivo: Confira o que movimenta Bolsa, Dólar e Juros nesta quinta",
+     "url": "https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-17122026/",
+     "hora": "17/12 07h57"
+    }
+   ]
   }
  },
  "novos_relatos": {
   "caso-master": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
-    "antag"
+    "antag",
+    "p360"
    ],
-   "n_fontes_90min": 1,
-   "ultima": "17/12 07h50",
-   "ultima_iso": "2026-12-17T07:50-03:00",
+   "n_fontes_90min": 2,
+   "ultima": "17/12 07h53",
+   "ultima_iso": "2026-12-17T07:53-03:00",
    "pauta_atualizada_em": "2026-12-16T06:52-03:00",
-   "horas_sem_atualizar": 25.0,
+   "horas_sem_atualizar": 25.2,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Dino devolve a Fachin processo sobre Moraes no caso Master",
+     "url": "https://www.poder360.com.br/poder-justica/dino-devolve-a-fachin-processo-sobre-moraes-no-caso-master/",
+     "hora": "17/12 07h53"
+    },
     {
      "veiculo": "O Antagonista",
      "titulo": "Dino devolve vista sobre caso Master",
      "url": "https://oantagonista.com.br/brasil/dino-devolve-vista-sobre-caso-master/",
      "hora": "17/12 07h50"
+    }
+   ]
+  },
+  "dolar-volta-acima-5": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "im"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "17/12 07h57",
+   "ultima_iso": "2026-12-17T07:57-03:00",
+   "pauta_atualizada_em": "2026-12-16T18:48-03:00",
+   "horas_sem_atualizar": 13.3,
+   "principal": true,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Ibovespa Hoje Ao Vivo: Confira o que movimenta Bolsa, Dólar e Juros nesta quinta",
+     "url": "https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-17122026/",
+     "hora": "17/12 07h57"
     }
    ]
   },
@@ -786,7 +905,7 @@
    "ultima": "17/12 06h23",
    "ultima_iso": "2026-12-17T06:23-03:00",
    "pauta_atualizada_em": "2026-12-16T21:48-03:00",
-   "horas_sem_atualizar": 10.1,
+   "horas_sem_atualizar": 10.3,
    "principal": true,
    "manchetes": [
     {
@@ -819,7 +938,7 @@
    "ultima": "17/12 05h11",
    "ultima_iso": "2026-12-17T05:11-03:00",
    "pauta_atualizada_em": "2026-12-16T21:48-03:00",
-   "horas_sem_atualizar": 10.1,
+   "horas_sem_atualizar": 10.3,
    "principal": true,
    "manchetes": [
     {
@@ -840,7 +959,7 @@
    "ultima": "17/12 05h00",
    "ultima_iso": "2026-12-17T05:00-03:00",
    "pauta_atualizada_em": "2026-12-16T21:48-03:00",
-   "horas_sem_atualizar": 10.1,
+   "horas_sem_atualizar": 10.3,
    "principal": true,
    "manchetes": [
     {
@@ -861,7 +980,7 @@
    "ultima": "17/12 07h22",
    "ultima_iso": "2026-12-17T07:22-03:00",
    "pauta_atualizada_em": "2026-12-16T20:30-03:00",
-   "horas_sem_atualizar": 11.4,
+   "horas_sem_atualizar": 11.6,
    "principal": false,
    "manchetes": [
     {
@@ -890,6 +1009,24 @@
    "img": "https://agenciabrasil.ebc.com.br/ebc.png?id=1712617&o=rss",
    "credito": "Foto: Agência Brasil",
    "hora": "16/12 19h52",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Congresso pode votar Orçamento de 2027 e vetos presidenciais nesta quinta-feira",
+   "materia": "https://www.camara.leg.br/noticias/1330191-congresso-pode-votar-orcamento-de-2027-e-vetos-presidenciais-nesta-quinta-feira",
+   "img": "https://www.camara.leg.br/midias/image/2025/11/img20251127110419599-768x473.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "17/12 07h54",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Comissão debate perseguição a ativistas pró-Palestina; participe",
+   "materia": "https://www.camara.leg.br/noticias/1323179-comissao-debate-perseguicao-a-ativistas-pro-palestina-participe",
+   "img": "https://www.camara.leg.br/midias/image/2026/11/palestina-768x514.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "17/12 07h53",
    "pid_sugerido": null
   },
   {
@@ -1044,24 +1181,6 @@
    "credito": "Foto: Agência Câmara",
    "hora": "16/12 20h05",
    "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Comissão aprova projeto que proíbe afretamento de embarcação estrangeira em hidrovia nacional",
-   "materia": "https://www.camara.leg.br/noticias/1330421-comissao-aprova-projeto-que-proibe-afretamento-de-embarcacao-estrangeira-em-hidrovia-nacional",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261123195948689-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "16/12 19h19",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Câmara aprova projeto que proíbe banco de negar abertura de conta a pessoa politicamente exposta",
-   "materia": "https://www.camara.leg.br/noticias/1330641-camara-aprova-projeto-que-proibe-banco-de-negar-abertura-de-conta-a-pessoa-politicamente-exposta",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261216184118476-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "16/12 19h12",
-   "pid_sugerido": "congresso-aprova-pune-bancos-negar-conta-politicos"
   }
  ],
  "avaliados": [
@@ -1280,25 +1399,6 @@
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
-   "assunto": "Em saideira do ano, Congresso deve analisar Orçamento de 2027 nesta quinta",
-   "secao": "politica",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "Veja",
-     "titulo": "Em saideira do ano, Congresso deve analisar Orçamento de 2027 nesta quinta",
-     "url": "https://veja.abril.com.br/politica/em-saideira-do-ano-congresso-deve-analisar-orcamento-de-2027-nesta-quinta/",
-     "hora": "17/12 07h30"
-    },
-    {
-     "veiculo": "Exame",
-     "titulo": "Congresso pode votar Orçamento de 2027 e vetos de Lula nesta quinta-feira; veja a pauta",
-     "url": "https://exame.com/brasil/congresso-pode-votar-orcamento-de-2027-e-vetos-de-lula-nesta-quinta-feira-veja-a-pauta/",
-     "hora": "17/12 07h06"
-    }
-   ]
-  },
-  {
    "assunto": "Fuzis, dinheiro e até venda on-line de drogas: operação policial em Goiás mira 45 suspeitos de tráfico e assassinatos",
    "secao": "brasil",
    "n_fontes": 2,
@@ -1337,6 +1437,25 @@
    ]
   },
   {
+   "assunto": "OMC autoriza painel para analisar tarifas dos EUA contra o Brasil",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "OMC autoriza painel para analisar tarifas dos EUA contra o Brasil",
+     "url": "https://g1.globo.com/economia/noticia/2026/12/17/omc-tarifas-eua-brasil.ghtml",
+     "hora": "17/12 07h53"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Painel do Brasil contra os EUA atrai outros 46 países na OMC",
+     "url": "https://valor.globo.com/brasil/noticia/2026/12/17/painel-do-brasil-contra-os-eua-atrai-outros-46-paises-na-omc.ghtml",
+     "hora": "17/12 07h22"
+    }
+   ]
+  },
+  {
    "assunto": "Polícia de SP mira grupo suspeito de desviar R$ 8 milhões em 3 horas",
    "secao": "brasil",
    "n_fontes": 2,
@@ -1354,6 +1473,25 @@
      "hora": "17/12 07h13"
     }
    ]
+  },
+  {
+   "assunto": "Senado pode votar PEC fim da reeleição nesta quinta-feira; entenda a proposta",
+   "secao": "politica",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Senado pode votar PEC fim da reeleição nesta quinta-feira; entenda a proposta",
+     "url": "https://exame.com/brasil/senado-pode-votar-pec-fim-da-reeleicao-nesta-quinta-feira-entenda-a-proposta/",
+     "hora": "17/12 07h52"
+    },
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Senado pode votar PEC do fim da reeleição nesta quinta-feira",
+     "url": "https://revistaoeste.com/politica/senado-pode-votar-pec-do-fim-da-reeleicao-nesta-quinta-feira/",
+     "hora": "17/12 07h20"
+    }
+   ]
   }
  ],
  "ultima_rodada": "2026-12-17T07:12-03:00",
@@ -1364,10 +1502,10 @@
   "Metrópoles": "ok: 20 itens, 20 nas últimas 6 h",
   "g1": "ok: 100 itens, 100 nas últimas 6 h",
   "g1 Política": "ok: 100 itens, 3 nas últimas 6 h",
-  "g1 Economia": "ok: 100 itens, 2 nas últimas 6 h",
-  "g1 Mundo": "ok: 100 itens, 5 nas últimas 6 h",
+  "g1 Economia": "ok: 100 itens, 3 nas últimas 6 h",
+  "g1 Mundo": "ok: 100 itens, 6 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 2 nas últimas 6 h",
-  "ge": "ok: 100 itens, 34 nas últimas 6 h",
+  "ge": "ok: 100 itens, 41 nas últimas 6 h",
   "Folha Poder": "ok: 100 itens, 5 nas últimas 6 h",
   "Folha Mercado": "ok: 100 itens, 8 nas últimas 6 h",
   "Folha Cotidiano": "ok: 100 itens, 7 nas últimas 6 h",
@@ -1382,18 +1520,18 @@
   "Estadão Economia": "ok: 20 itens, 2 nas últimas 6 h",
   "Estadão Brasil": "ok: 20 itens, 1 nas últimas 6 h",
   "Estadão Internacional": "ok: 20 itens, 4 nas últimas 6 h",
-  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
-  "Valor Econômico": "ok: 100 itens, 97 nas últimas 6 h",
-  "Exame": "ok: 25 itens, 20 nas últimas 6 h",
-  "Veja": "ok: 20 itens, 16 nas últimas 6 h",
+  "O Globo": "ok: 100 itens, 100 nas últimas 6 h",
+  "Valor Econômico": "ok: 100 itens, 99 nas últimas 6 h",
+  "Exame": "ok: 25 itens, 21 nas últimas 6 h",
+  "Veja": "ok: 20 itens, 17 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 0 nas últimas 6 h",
-  "DW Brasil": "ok: 68 itens, 1 nas últimas 6 h",
+  "DW Brasil": "ok: 69 itens, 2 nas últimas 6 h",
   "Gazeta do Povo República": "ok: 90 itens, 1 nas últimas 6 h",
   "Gazeta do Povo Economia": "ok: 37 itens, 1 nas últimas 6 h",
-  "Revista Oeste": "ok: 10 itens, 6 nas últimas 6 h",
+  "Revista Oeste": "ok: 10 itens, 7 nas últimas 6 h",
   "Jovem Pan": "ok: 10 itens, 5 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
-  "CartaCapital": "ok: 20 itens, 7 nas últimas 6 h",
+  "CartaCapital": "ok: 20 itens, 9 nas últimas 6 h",
   "Brasil de Fato": "ok: 99 itens, 1 nas últimas 6 h",
   "ICL Notícias": "ok: 10 itens, 7 nas últimas 6 h"
  }
