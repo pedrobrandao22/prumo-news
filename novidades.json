@@ -1,19 +1,19 @@
 {
- "gerado": "2026-12-16T22:33-03:00",
+ "gerado": "2026-12-16T23:58-03:00",
  "desde": "2026-12-16T22:03-03:00",
  "feed_atualizado_em": "2026-12-16T22:13:00-03:00",
  "resumo": {
-  "manchetes": 44,
-  "assuntos_novos_relevantes": 1,
-  "assuntos_novos": 38,
-  "pautas_com_novidade": 1,
-  "pautas_com_novidade_3_fontes": 0,
+  "manchetes": 106,
+  "assuntos_novos_relevantes": 3,
+  "assuntos_novos": 78,
+  "pautas_com_novidade": 6,
+  "pautas_com_novidade_3_fontes": 1,
   "pautas_com_relatos": 7,
-  "acionar_itens": 2,
-  "ja_avaliados": 2
+  "acionar_itens": 3,
+  "ja_avaliados": 4
  },
  "acionar": true,
- "acionar_motivo": "dado oficial (Senado Federal): O Senado aprovou o PLP 45/2026 por 54 votos a 12.; dado oficial (Senado Federal): O Senado aprovou o PLP 321/2026.",
+ "acionar_motivo": "dado oficial (Senado Federal): O Senado aprovou o PLP 45/2026 por 54 votos a 12.; dado oficial (Senado Federal): O Senado aprovou o PLP 321/2026.; pauta principal congresso-aprova-pune-bancos-negar-conta-politicos sem atualização há 3 h e 3 veículos com relatos novos",
  "acionar_itens": [
   {
    "tipo": "oficial",
@@ -30,16 +30,91 @@
    "titulo": "O Senado aprovou o PLP 321/2026.",
    "motivo": "dado oficial (Senado Federal): O Senado aprovou o PLP 321/2026.",
    "acao": "nova"
+  },
+  {
+   "tipo": "pauta",
+   "pid": "congresso-aprova-pune-bancos-negar-conta-politicos",
+   "titulo": "Como votou cada deputado no projeto que pune bancos por negar serviços a políticos",
+   "n_fontes": 3,
+   "motivo": "pauta principal congresso-aprova-pune-bancos-negar-conta-politicos sem atualização há 3 h e 3 veículos com relatos novos",
+   "acao": "atualiza: congresso-aprova-pune-bancos-negar-conta-politicos",
+   "manchetes": [
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Como votou cada deputado no projeto que pune bancos por negar serviços a políticos",
+     "url": "https://www.gazetadopovo.com.br/republica/como-votou-cada-deputado-no-projeto-que-pune-bancos-por-negar-servicos-a-politicos/",
+     "hora": "16/12 22h55",
+     "lide": "Projeto pune \"discriminação financeira\" contra políticos e investigados; texto segue para sanção presidencial. Veja como votou cada deputado."
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Câmara aprova punição a bancos que negarem conta a políticos; texto vai à sanção",
+     "url": "https://www.infomoney.com.br/politica/camara-aprova-punicao-a-bancos-que-negarem-conta-a-politicos-texto-vai-a-sancao/",
+     "hora": "16/12 22h55",
+     "lide": "Relator retomou trecho retirado pelo Senado que estende a proteção a pessoas sob investigação; Febraban diz que medida dificulta o combate a fraudes e à lavagem de dinheiro"
+    },
+    {
+     "veiculo": "Exame",
+     "titulo": "Câmara aprova multa a bancos que negarem serviços a políticos investigados; texto vai à sanção",
+     "url": "https://exame.com/brasil/camara-aprova-multa-a-bancos-que-negarem-servicos-a-politicos-investigados-texto-vai-a-sancao/",
+     "hora": "16/12 20h59"
+    }
+   ]
   }
  ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Senado aprova MP do programa Desenrola 3.0 com jabutis",
+   "assunto": "Câmara aprova divisão de custo de baterias na conta de luz, mas exclui compensação maior por cortes na geração",
    "secao": "politica",
-   "n_fontes": 3,
+   "n_fontes": 5,
    "fontes": [
+    "cnn",
+    "estadao",
     "folha",
+    "p360",
+    "valor"
+   ],
+   "ja_e_breve": true,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "Câmara aprova divisão de custo de baterias na conta de luz, mas exclui compensação maior por cortes na geração",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/economia-sustentavel/2026/12/camara-aprova-divisao-de-custo-de-baterias-na-conta-de-luz-mas-exclui-compensacao-maior-por-cortes-na-geracao.shtml",
+     "hora": "16/12 23h21"
+    },
+    {
+     "veiculo": "Poder360",
+     "titulo": "Câmara aprova projeto que muda regras de custeio das baterias",
+     "url": "https://www.poder360.com.br/poder-congresso/camara-aprova-projeto-que-muda-regras-de-custeio-das-baterias/",
+     "hora": "16/12 22h53"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Câmara aprova inclusão de consumidores em rateio de custos de sistemas de energia em baterias",
+     "url": "https://valor.globo.com/politica/noticia/2026/12/16/cmara-aprova-incluso-de-consumidores-em-rateio-de-custos-de-sistemas-de-energia-em-baterias.ghtml",
+     "hora": "16/12 22h42"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Câmara aprova projeto que muda divisão de custos de baterias elétricas",
+     "url": "https://www.cnnbrasil.com.br/politica/camara-aprova-projeto-que-muda-divisao-de-custos-de-baterias-eletricas/",
+     "hora": "16/12 22h31"
+    }
+   ],
+   "n_fontes_90min": 5,
+   "ultima_iso": "2026-12-16T23:21-03:00",
+   "pid_provavel": "congresso-aprova-pune-bancos-negar-conta-politicos"
+  },
+  {
+   "assunto": "Senado aprova política nacional de economia circular; texto vai à sanção",
+   "secao": "politica",
+   "n_fontes": 5,
+   "fontes": [
+    "estadao",
+    "folha",
+    "im",
     "jp",
     "valor"
    ],
@@ -47,71 +122,147 @@
    "relevante": true,
    "manchetes": [
     {
+     "veiculo": "InfoMoney",
+     "titulo": "Senado aprova política nacional de economia circular; texto vai à sanção",
+     "url": "https://www.infomoney.com.br/politica/senado-aprova-politica-nacional-de-economia-circular-texto-vai-a-sancao/",
+     "hora": "16/12 23h55"
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Senado aprova Desenrola 3 com compra de dívidas pela União; texto volta à Câmara",
+     "url": "https://www.infomoney.com.br/politica/senado-aprova-desenrola-3-com-compra-de-dividas-pela-uniao-texto-volta-a-camara/",
+     "hora": "16/12 23h48"
+    },
+    {
+     "veiculo": "Estadão Economia",
+     "titulo": "Senado aprova MP do Desenrola 3 com trecho para prorrogar Gás do Povo até 2031; texto volta à Câmara",
+     "url": "https://www.estadao.com.br/economia/senado-aprova-mp-do-desenrola-3-com-trecho-para-prorrogar-gas-do-povo-ate-2031-texto-volta-a-camara/",
+     "hora": "16/12 22h55"
+    },
+    {
      "veiculo": "Valor Econômico",
      "titulo": "Senado aprova MP do programa Desenrola 3.0 com jabutis",
      "url": "https://valor.globo.com/politica/noticia/2026/12/16/senado-aprova-mp-do-programa-desenrola-30-com-jabutis.ghtml",
      "hora": "16/12 22h25"
+    }
+   ],
+   "n_fontes_90min": 4,
+   "ultima_iso": "2026-12-16T23:55-03:00"
+  },
+  {
+   "assunto": "Governo prorroga imposto de 12% sobre exportação de petróleo",
+   "secao": null,
+   "n_fontes": 3,
+   "fontes": [
+    "cc",
+    "met",
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Governo prorroga imposto de 12% sobre exportação de petróleo",
+     "url": "https://revistaoeste.com/economia/governo-prorroga-imposto-de-12-sobre-exportacao-de-petroleo-2/",
+     "hora": "16/12 23h53"
     },
     {
-     "veiculo": "Jovem Pan",
-     "titulo": "Senado aprova MP do Desenrola 3; medida tem trecho que prorroga Gás do Povo até 2031",
-     "url": "https://jovempan.com.br/politica/senado-aprova-mp-do-desenrola-3-medida-tem-trecho-que-prorroga-gas-do-povo-ate-2031/",
-     "hora": "16/12 22h20"
+     "veiculo": "CartaCapital",
+     "titulo": "Imposto de 12% sobre exportação de petróleo é estendido por 60 dias",
+     "url": "https://www.cartacapital.com.br/economia/imposto-de-12-sobre-exportacao-de-petroleo-e-estendido-por-60-dias-2/",
+     "hora": "16/12 23h08"
     },
     {
-     "veiculo": "Folha Mercado",
-     "titulo": "Senado aprova Desenrola 3.0 com versão para MEIs; texto volta à Câmara",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/senado-aprova-desenrola-30-com-versao-para-meis-texto-volta-a-camara.shtml",
-     "hora": "16/12 22h13"
+     "veiculo": "Metrópoles",
+     "titulo": "Governo mantém imposto de 12% sobre exportação de petróleo por mais 60 dias",
+     "url": "https://www.metropoles.com/mundo/governo-mantem-imposto-de-12-sobre-exportacao-de-petroleo-por-mais-60-dias",
+     "hora": "16/12 22h47"
     }
    ],
    "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-16T22:25-03:00"
+   "ultima_iso": "2026-12-16T23:53-03:00"
   },
   {
-   "assunto": "Senado aprova política de diagnóstico e novas regras de compras no SUS",
-   "secao": "politica",
-   "n_fontes": 4,
+   "assunto": "Colômbia anuncia acordo comercial com EUA para acabar com algumas tarifas",
+   "secao": "mundo",
+   "n_fontes": 2,
    "fontes": [
-    "agsenado",
-    "folha"
+    "cc",
+    "cnn"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Agência Senado",
-     "titulo": "Senado aprova política de diagnóstico e novas regras de compras no SUS",
-     "url": "https://www12.senado.leg.br/noticias/materias/2026/12/16/senado-aprova-politica-de-diagnostico-e-novas-regras-de-compras-no-sus",
-     "hora": "16/12 22h29"
+     "veiculo": "CartaCapital",
+     "titulo": "Colômbia anuncia acordo comercial com EUA para acabar com algumas tarifas",
+     "url": "https://www.cartacapital.com.br/mundo/colombia-anuncia-acordo-comercial-com-eua-para-acabar-com-algumas-tarifas/",
+     "hora": "16/12 22h41"
     },
     {
-     "veiculo": "Folha Mercado",
-     "titulo": "Senado aprova política nacional para estimular economia circular no país",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/economia-sustentavel/2026/12/senado-aprova-politica-nacional-para-estimular-economia-circular-no-pais.shtml",
-     "hora": "16/12 22h16"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Senado aprova projeto de lei que cria regras econômicas para aumentar a concorrência do mercado digital",
-     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/16/senado-aprova-projeto-de-lei-que-cria-regras-economicas-para-aumentar-a-concorrencia-do-mercado-digital.ghtml",
-     "hora": "16/12 22h28"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Resumão diário do JN: temporal provoca caos em SP, deixa carros submersos e causa mais de mil quilômetros de congestionamento; Senado aprova projeto que cria regras econômicas para",
-     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/16/resumao-diario-do-jn-temporal-provoca-caos-em-sp-deixa-carros-submersos-e-causa-mais-de-mil-quilometros-de-congestionamento-senado-aprova-projeto-que-cria-regras-economicas-para-aumentar-a-concorrencia-do-mercado-digital.ghtml",
-     "hora": "16/12 22h20"
-    },
-    {
-     "veiculo": "Agência Câmara",
-     "titulo": "Câmara aprova projeto que cria o Dia Nacional do Ceará, do Cearense e da Cearense",
-     "url": "https://www.camara.leg.br/noticias/1330715-camara-aprova-projeto-que-cria-o-dia-nacional-do-ceara-do-cearense-e-da-cearense",
-     "hora": "16/12 22h20"
+     "veiculo": "CNN Brasil",
+     "titulo": "EUA e Colômbia fecham acordo para reduzir tarifas comerciais",
+     "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/eua-e-colombia-fecham-acordo-para-reduzir-tarifas-comerciais/",
+     "hora": "16/12 22h19"
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-16T22:29-03:00"
+   "ultima_iso": "2026-12-16T22:41-03:00"
+  },
+  {
+   "assunto": "Câmara aprova reajuste de 21,5% para os próprios servidores",
+   "secao": "politica",
+   "n_fontes": 2,
+   "fontes": [
+    "estadao",
+    "oeste"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Câmara aprova reajuste de 21,5% para os próprios servidores",
+     "url": "https://revistaoeste.com/politica/camara-aprova-reajuste-de-215-para-os-proprios-servidores/",
+     "hora": "16/12 23h55"
+    },
+    {
+     "veiculo": "Estadão Política",
+     "titulo": "Câmara aprova reajustes salariais para servidores da Casa e da Defensoria Pública da União",
+     "url": "https://www.estadao.com.br/politica/camara-aprova-reajustes-salariais-servidores-e-defensoria-publica-da-uniao-nprp/",
+     "hora": "16/12 23h19"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-16T23:55-03:00"
+  },
+  {
+   "assunto": "Ferroviária sai na frente, mas Palmeiras busca empate no jogo de ida da final do Paulista",
+   "secao": "esportes",
+   "n_fontes": 2,
+   "fontes": [
+    "ge",
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Ferroviária sai na frente, mas Palmeiras busca empate no jogo de ida da final do Paulista",
+     "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/futebol-feminino/paulista-feminino/jogo/16-12-2026/palmeiras-ferroviaria.ghtml",
+     "hora": "16/12 23h13"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Paulistão Feminino: Palmeiras e Ferroviária empatam no jogo de ida da final",
+     "url": "https://www.metropoles.com/esportes/paulistao-feminino-palmeiras-e-ferroviaria-empatam-no-jogo-de-ida-da-final",
+     "hora": "16/12 22h37"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-16T23:13-03:00"
   },
   {
    "assunto": "A Fazenda 18: Sérgio ou Ariela? Veja quem leva a melhor na enquete da final",
@@ -135,6 +286,26 @@
    "lixo": true
   },
   {
+   "assunto": "A próxima líder da Coreia do Norte?",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "bbc"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "BBC News Brasil",
+     "titulo": "A próxima líder da Coreia do Norte?",
+     "url": "https://www.bbc.com/portuguese/watch/cv62pp4prj40o?at_medium=RSS&at_campaign=rss",
+     "hora": "16/12 22h24"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-16T22:24-03:00"
+  },
+  {
    "assunto": "Anvisa proíbe importação de insumos para canetas emagrecedoras",
    "secao": null,
    "n_fontes": 1,
@@ -153,6 +324,46 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-16T22:04-03:00"
+  },
+  {
+   "assunto": "Após alfinetadas de Donald Trump, líderes europeus defendem Zelensky",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Após alfinetadas de Donald Trump, líderes europeus defendem Zelensky",
+     "url": "https://www.metropoles.com/mundo/apos-alfinetadas-de-donald-trump-lideres-europeus-defendem-zelensky",
+     "hora": "16/12 23h48"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-16T23:48-03:00"
+  },
+  {
+   "assunto": "Após transtornos em série, chuva deve continuar em SP nesta quinta (17), mas em menor intensidade",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "folha"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Após transtornos em série, chuva deve continuar em SP nesta quinta (17), mas em menor intensidade",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/apos-transtornos-em-serie-chuva-deve-continuar-em-sp-nesta-quinta-17-mas-em-menor-intensidade.shtml",
+     "hora": "16/12 23h07"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-16T23:07-03:00"
   },
   {
    "assunto": "Argentina muda regras de eleições a menos de um ano do pleito, em vitória para Milei",
@@ -175,24 +386,64 @@
    "ultima_iso": "2026-12-16T22:19-03:00"
   },
   {
-   "assunto": "Assembleia aprova orçamento de R$ 21,3 bilhões para o Tocantins em 2027",
-   "secao": "economia",
+   "assunto": "Ato de filiação de Boulos ao PT terá Lula e Dilma em São Bernardo do Campo",
+   "secao": "politica",
    "n_fontes": 1,
    "fontes": [
-    "g1"
+    "estadao"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "g1",
-     "titulo": "Assembleia aprova orçamento de R$ 21,3 bilhões para o Tocantins em 2027",
-     "url": "https://g1.globo.com/to/tocantins/noticia/2026/12/16/assembleia-aprova-orcamento-de-r-213-bilhoes-para-o-tocantins-em-2027.ghtml",
-     "hora": "16/12 22h17"
+     "veiculo": "Estadão Política",
+     "titulo": "Ato de filiação de Boulos ao PT terá Lula e Dilma em São Bernardo do Campo",
+     "url": "https://www.estadao.com.br/politica/ato-filiacao-boulos-pt-tera-lula-dilma-sao-bernardo-do-campo-nprp/",
+     "hora": "16/12 22h08"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T22:17-03:00"
+   "ultima_iso": "2026-12-16T22:08-03:00"
+  },
+  {
+   "assunto": "Bove trava votação de projeto que propõe tornozeleira a agressor de mulher",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Bove trava votação de projeto que propõe tornozeleira a agressor de mulher",
+     "url": "https://www.metropoles.com/sao-paulo/bove-trava-votacao-de-projeto-que-propoe-tornozeleira-a-agressor-de-mulher",
+     "hora": "16/12 23h47"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-16T23:47-03:00"
+  },
+  {
+   "assunto": "Brasil e Paraguai avançam em negociação sobre tarifa de Itaipu",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Brasil e Paraguai avançam em negociação sobre tarifa de Itaipu",
+     "url": "https://www.metropoles.com/mundo/brasil-e-paraguai-avancam-em-negociacao-sobre-tarifa-de-itaipu",
+     "hora": "16/12 23h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-16T23:00-03:00"
   },
   {
    "assunto": "Brasília Basquete vence Osasco e alcança segunda vitória consecutiva no NBB",
@@ -215,6 +466,66 @@
    "ultima_iso": "2026-12-16T22:20-03:00"
   },
   {
+   "assunto": "Bronze no Mundial, Osasco volta à Superliga com vitória em quatro sets sobre Brusque",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Bronze no Mundial, Osasco volta à Superliga com vitória em quatro sets sobre Brusque",
+     "url": "https://ge.globo.com/volei/noticia/2026/12/16/bronze-no-mundial-osasco-volta-a-superliga-com-vitoria-em-quatro-sets-sobre-o-brusque.ghtml",
+     "hora": "16/12 23h16"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-16T23:16-03:00"
+  },
+  {
+   "assunto": "Carol Nakamura faz xixi em carro de amiga após perrengue no trânsito",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Carol Nakamura faz xixi em carro de amiga após perrengue no trânsito",
+     "url": "https://www.metropoles.com/colunas/deixa-baixo/carol-nakamura-faz-xixi-em-carro-de-amiga-apos-perrengue-no-transito",
+     "hora": "16/12 23h34"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-16T23:34-03:00"
+  },
+  {
+   "assunto": "Chevrolet S10 foi a primeira picape média fabricada no Brasil, virou referência no campo e nas cidades e segue entre as mais conhecidas do país",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Chevrolet S10 foi a primeira picape média fabricada no Brasil, virou referência no campo e nas cidades e segue entre as mais conhecidas do país",
+     "url": "https://oantagonista.com.br/ladooa/entretenimento/chevrolet-s10-foi-a-primeira-picape-media-fabricada-no-brasil-virou-referencia-no-campo-e-nas-cidades-e-segue-entre-as-mais-conhecidas-do-pais/",
+     "hora": "16/12 23h13"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-16T23:13-03:00"
+  },
+  {
    "assunto": "Chuvas: CET não tem previsão para liberar carros ilhados na Marginal Tietê",
    "secao": "brasil",
    "n_fontes": 1,
@@ -235,24 +546,44 @@
    "ultima_iso": "2026-12-16T22:14-03:00"
   },
   {
-   "assunto": "Congresso trabalha até 6ª. PLs da misoginia e maioridade devem ir para 2027",
-   "secao": "politica",
+   "assunto": "Congresso da Argentina suspende eleições primárias de 2027",
+   "secao": "mundo",
    "n_fontes": 1,
    "fontes": [
-    "met"
+    "jp"
    ],
-   "ja_e_breve": false,
+   "ja_e_breve": true,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Metrópoles",
-     "titulo": "Congresso trabalha até 6ª. PLs da misoginia e maioridade devem ir para 2027",
-     "url": "https://www.metropoles.com/brasil/congresso-trabalha-ate-6a-pls-da-misoginia-e-maioridade-devem-ir-para-2027",
-     "hora": "16/12 22h09"
+     "veiculo": "Jovem Pan",
+     "titulo": "Congresso da Argentina suspende eleições primárias de 2027",
+     "url": "https://jovempan.com.br/mundo/congresso-da-argentina-suspende-eleicoes-primarias-de-2027/",
+     "hora": "16/12 22h44"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T22:09-03:00"
+   "ultima_iso": "2026-12-16T22:44-03:00"
+  },
+  {
+   "assunto": "Conselho Deliberativo do Vitória aprova orçamento para 2027 com valor recorde na história do clube",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Conselho Deliberativo do Vitória aprova orçamento para 2027 com valor recorde na história do clube",
+     "url": "https://ge.globo.com/ba/futebol/times/vitoria/noticia/2026/12/16/conselho-deliberativo-do-vitoria-aprova-orcamento-para-2027-com-valor-recorde-na-historia-do-clube.ghtml",
+     "hora": "16/12 23h25"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-16T23:25-03:00"
   },
   {
    "assunto": "Corpo de homem é abandonado em rua da zona sul de São Paulo; polícia investiga",
@@ -275,24 +606,24 @@
    "ultima_iso": "2026-12-16T22:15-03:00"
   },
   {
-   "assunto": "Câmara aprova regras sobre cobrança por custos de armazenamento de energia em baterias",
-   "secao": "politica",
+   "assunto": "Cotado para o MEC, Fonteles é diplomado governador reeleito do Piauí",
+   "secao": null,
    "n_fontes": 1,
    "fontes": [
-    "agcamara"
+    "cnn"
    ],
-   "ja_e_breve": true,
+   "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Agência Câmara",
-     "titulo": "Câmara aprova regras sobre cobrança por custos de armazenamento de energia em baterias",
-     "url": "https://www.camara.leg.br/noticias/1330737-camara-aprova-regras-sobre-cobranca-por-custos-de-armazenamento-de-energia-em-baterias",
-     "hora": "16/12 22h28"
+     "veiculo": "CNN Brasil",
+     "titulo": "Cotado para o MEC, Fonteles é diplomado governador reeleito do Piauí",
+     "url": "https://www.cnnbrasil.com.br/politica/cotado-para-o-mec-fonteles-e-diplomado-governador-reeleito-do-piaui/",
+     "hora": "16/12 23h02"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T22:28-03:00"
+   "ultima_iso": "2026-12-16T23:02-03:00"
   },
   {
    "assunto": "Câmara de SP aprova lei para evitar novas explosões em obras como a da Sabesp no Jaguaré",
@@ -335,6 +666,26 @@
    "ultima_iso": "2026-12-16T22:11-03:00"
   },
   {
+   "assunto": "Céline Dion ganha segundo documentário no Prime Video; produção acompanha retorno da cantora aos palcos",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "jp"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Céline Dion ganha segundo documentário no Prime Video; produção acompanha retorno da cantora aos palcos",
+     "url": "https://jovempan.com.br/entretenimento/tv-e-cinema/celine-dion-ganha-segundo-documentario-no-prime-video-producao-acompanha-retorno-da-cantora-aos-palcos/",
+     "hora": "16/12 22h35"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-16T22:35-03:00"
+  },
+  {
    "assunto": "Defesa Civil de SP registra 22 mortes em decorrência das chuvas",
    "secao": "brasil",
    "n_fontes": 1,
@@ -355,27 +706,27 @@
    "ultima_iso": "2026-12-16T22:07-03:00"
   },
   {
-   "assunto": "Desenrola 3.0 é aprovado com inclusão de MEIs na renegociação de dívidas",
+   "assunto": "Deputados da Alesp aprovam contas de Tarcísio de 2025",
    "secao": "politica",
    "n_fontes": 1,
    "fontes": [
-    "agsenado"
+    "met"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Agência Senado",
-     "titulo": "Desenrola 3.0 é aprovado com inclusão de MEIs na renegociação de dívidas",
-     "url": "https://www12.senado.leg.br/noticias/materias/2026/12/16/desenrola-3-0-e-aprovado-com-inclusao-de-meis-na-renegociacao-de-dividas",
-     "hora": "16/12 22h04"
+     "veiculo": "Metrópoles",
+     "titulo": "Deputados da Alesp aprovam contas de Tarcísio de 2025",
+     "url": "https://www.metropoles.com/sao-paulo/deputados-da-alesp-aprovam-contas-de-tarcisio-de-2025",
+     "hora": "16/12 23h11"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T22:04-03:00"
+   "ultima_iso": "2026-12-16T23:11-03:00"
   },
   {
-   "assunto": "EUA e Colômbia fecham acordo para reduzir tarifas comerciais",
+   "assunto": "EUA mais que dobraram ações militares na América Latina em 2026, diz estudo",
    "secao": "mundo",
    "n_fontes": 1,
    "fontes": [
@@ -386,306 +737,148 @@
    "manchetes": [
     {
      "veiculo": "CNN Brasil",
-     "titulo": "EUA e Colômbia fecham acordo para reduzir tarifas comerciais",
-     "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/eua-e-colombia-fecham-acordo-para-reduzir-tarifas-comerciais/",
-     "hora": "16/12 22h19"
+     "titulo": "EUA mais que dobraram ações militares na América Latina em 2026, diz estudo",
+     "url": "https://www.cnnbrasil.com.br/internacional/eua-mais-que-dobraram-acoes-militares-na-america-latina-em-2026-diz-estudo/",
+     "hora": "16/12 22h59"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T22:19-03:00",
-   "pid_provavel": "apple-micron-chips-memoria-eua"
-  },
-  {
-   "assunto": "Fachin e Moraes não devem dividir plantão judiciário no recesso do STF",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Fachin e Moraes não devem dividir plantão judiciário no recesso do STF",
-     "url": "https://valor.globo.com/politica/noticia/2026/12/16/fachin-e-moraes-no-devem-dividir-planto-judicirio-no-recesso-do-stf.ghtml",
-     "hora": "16/12 22h27"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T22:27-03:00"
-  },
-  {
-   "assunto": "Família sente cheiro de gás na cozinha à noite e descobre o que fazer e o que nunca fazer para evitar explosões e intoxicação dentro de casa",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Família sente cheiro de gás na cozinha à noite e descobre o que fazer e o que nunca fazer para evitar explosões e intoxicação dentro de casa",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/familia-sente-cheiro-de-gas-na-cozinha-a-noite-e-descobre-o-que-fazer-e-o-que-nunca-fazer-para-evitar-explosoes-e-intoxicacao-dentro-de-casa/",
-     "hora": "16/12 22h23"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T22:23-03:00"
-  },
-  {
-   "assunto": "Fuzil e mais 7 armas, além de 1,6 mil projéteis, são apreendidos em casa de CAC após medida protetiva em SC",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Fuzil e mais 7 armas, além de 1,6 mil projéteis, são apreendidos em casa de CAC após medida protetiva em SC",
-     "url": "https://g1.globo.com/sc/santa-catarina/noticia/2026/12/16/fuzil-armas-projeteis-apreendidos-casa-cac-medida-protetiva-joinville.ghtml",
-     "hora": "16/12 22h28"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T22:28-03:00"
-  },
-  {
-   "assunto": "Google critica ‘pressa’ do Brasil em regular IA e tributar plataformas e mercados digitais",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "estadao"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Estadão Economia",
-     "titulo": "Google critica ‘pressa’ do Brasil em regular IA e tributar plataformas e mercados digitais",
-     "url": "https://www.estadao.com.br/economia/negocios/google-critica-pressa-do-brasil-em-regular-ia-e-tributar-plataformas-e-mercados-digitais/",
-     "hora": "16/12 22h10"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T22:10-03:00"
-  },
-  {
-   "assunto": "Jornada de trabalho de jornalistas fica igual com 5 X 2, diz Marinho",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "p360"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Poder360",
-     "titulo": "Jornada de trabalho de jornalistas fica igual com 5 X 2, diz Marinho",
-     "url": "https://www.poder360.com.br/poder-midia/jornada-de-trabalho-de-jornalistas-fica-igual-com-5-x-2-diz-marinho/",
-     "hora": "16/12 22h08"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T22:08-03:00"
-  },
-  {
-   "assunto": "MDB declara apoio à reeleição de Alcolumbre",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "p360"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Poder360",
-     "titulo": "MDB declara apoio à reeleição de Alcolumbre",
-     "url": "https://www.poder360.com.br/poder-congresso/mdb-declara-apoio-a-reeleicao-de-alcolumbre/",
-     "hora": "16/12 22h05"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T22:05-03:00"
-  },
-  {
-   "assunto": "Mano Brown referencia depoimento de Lula na Lava Jato em clipe; assista",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "p360"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Poder360",
-     "titulo": "Mano Brown referencia depoimento de Lula na Lava Jato em clipe; assista",
-     "url": "https://www.poder360.com.br/poder-cultura/mano-brown-referencia-depoimento-de-lula-na-lava-jato-em-clipe-assista/",
-     "hora": "16/12 22h24"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T22:24-03:00"
-  },
-  {
-   "assunto": "Mega da Virada abre apostas com prêmio de R$ 1 bilhão",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oeste"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Mega da Virada abre apostas com prêmio de R$ 1 bilhão",
-     "url": "https://revistaoeste.com/economia/mega-da-virada-abre-apostas-com-premio-de-r-1-bilhao/",
-     "hora": "16/12 22h23"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-16T22:23-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Minas vence Vôlei São José pela Superliga Masculina em noite de jovem levantador de 16 anos",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Minas vence Vôlei São José pela Superliga Masculina em noite de jovem levantador de 16 anos",
-     "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/volei/noticia/2026/12/16/no-tie-break-minas-vence-volei-sao-jose-pela-superliga-masculina.ghtml",
-     "hora": "16/12 22h03"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T22:03-03:00"
-  },
-  {
-   "assunto": "Mulheres dedicam quase o dobro do tempo dos homens às tarefas domésticas, aponta IBGE",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Mulheres dedicam quase o dobro do tempo dos homens às tarefas domésticas, aponta IBGE",
-     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/16/mulheres-dedicam-quase-o-dobro-do-tempo-dos-homens-as-tarefas-domesticas-aponta-ibge.ghtml",
-     "hora": "16/12 22h11"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T22:11-03:00"
-  },
-  {
-   "assunto": "Palmeiras x Ferroviária - Campeonato Paulista Feminino 2026 - Ao vivo - globoesporte.com",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Palmeiras x Ferroviária - Campeonato Paulista Feminino 2026 - Ao vivo - globoesporte.com",
-     "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/futebol-feminino/paulista-feminino/jogo/16-12-2026/palmeiras-ferroviaria.ghtml",
-     "hora": "16/12 22h27"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-16T22:27-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Podemos negocia espaço no governo Lula e busca indicação para ministério",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "gp"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Gazeta do Povo República",
-     "titulo": "Podemos negocia espaço no governo Lula e busca indicação para ministério",
-     "url": "https://www.gazetadopovo.com.br/republica/podemos-negocia-espaco-no-governo-lula-e-busca-indicacao-para-ministerio/",
-     "hora": "16/12 22h21"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T22:21-03:00"
-  },
-  {
-   "assunto": "Primeiro preço que aparece numa negociação influencia todas as decisões seguintes, e a psicologia explica o fenômeno com o nome de viés de ancoragem",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Primeiro preço que aparece numa negociação influencia todas as decisões seguintes, e a psicologia explica o fenômeno com o nome de viés de ancoragem",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/primeiro-preco-que-aparece-numa-negociacao-influencia-todas-as-decisoes-seguintes-e-a-psicologia-explica-o-fenomeno-com-o-nome-de-vies-de-ancoragem/",
-     "hora": "16/12 22h03"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T22:03-03:00"
+   "ultima_iso": "2026-12-16T22:59-03:00"
   }
  ],
  "em_pautas": {
+  "caso-master": {
+   "secao": "politica",
+   "n_fontes": 8,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Dino devolve para a pauta processo sobre mensagens entre Moraes e Vorcaro",
+     "url": "https://valor.globo.com/politica/noticia/2026/12/16/dino-devolve-para-a-pauta-processo-sobre-mensagens-entre-moraes-e-vorcaro.ghtml",
+     "hora": "16/12 23h35"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Dino devolve processo sobre Moraes no caso Master ao plenário do STF",
+     "url": "https://www.metropoles.com/brasil/dino-devolve-processo-sobre-moraes-no-caso-master-ao-plenario-do-stf",
+     "hora": "16/12 23h30"
+    },
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Processo sobre abertura de investigação contra Moraes é liberado para julgamento",
+     "url": "https://www.gazetadopovo.com.br/republica/dino-devolve-para-julgamento-processo-sobre-abertura-de-investigacao-contra-moraes/",
+     "hora": "16/12 23h21"
+    },
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Dino libera julgamento sobre investigação contra Moraes",
+     "url": "https://revistaoeste.com/politica/dino-libera-julgamento-sobre-investigacao-contra-moraes/",
+     "hora": "16/12 23h18"
+    }
+   ]
+  },
+  "defesa-civil-alerta-extremo-chuva-sp": {
+   "secao": "brasil",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "São Paulo tem dia de caos com chuva, alagamentos e trânsito paralisado",
+     "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/sao-paulo-tem-dia-de-caos-com-chuva-alagamentos-e-transito-paralisado/",
+     "hora": "16/12 22h31"
+    }
+   ]
+  },
+  "fux-dino-diplomacao-deltan": {
+   "secao": "politica",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "TSE julga caso Deltan nesta quinta, horas antes da diplomação, a pedido de Fachin",
+     "url": "https://www.infomoney.com.br/politica/kassio-pauta-caso-de-deltan-no-tse-em-meio-a-impasse-entre-fux-e-dino/",
+     "hora": "16/12 22h51"
+    }
+   ]
+  },
+  "congresso-aprova-pune-bancos-negar-conta-politicos": {
+   "secao": "politica",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Câmara aprova punição a bancos que negarem conta a políticos; texto vai à sanção",
+     "url": "https://www.infomoney.com.br/politica/camara-aprova-punicao-a-bancos-que-negarem-conta-a-politicos-texto-vai-a-sancao/",
+     "hora": "16/12 22h55"
+    },
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Como votou cada deputado no projeto que pune bancos por negar serviços a políticos",
+     "url": "https://www.gazetadopovo.com.br/republica/como-votou-cada-deputado-no-projeto-que-pune-bancos-por-negar-servicos-a-politicos/",
+     "hora": "16/12 22h55"
+    }
+   ]
+  },
   "senado-aprova-regulacao-big-techs-cade": {
    "secao": "politica",
    "n_fontes": 1,
    "manchetes": [
     {
-     "veiculo": "Agência Senado",
-     "titulo": "Áudio: Vai à sanção projeto que dá ao Cade poderes para fiscalizar big techs",
-     "url": "https://www12.senado.leg.br/noticias/audios/2026/12/vai-a-sancao-projeto-que-da-ao-cade-poderes-para-fiscalizar-big-techs",
-     "hora": "16/12 22h14"
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Senado aprova regulamentação econômica das big techs",
+     "url": "https://www.gazetadopovo.com.br/republica/senado-aprova-regulamentacao-economica-das-big-techs/",
+     "hora": "16/12 23h14"
+    }
+   ]
+  },
+  "naufragio-rs-marinha-suspende-buscas": {
+   "secao": "brasil",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Brasil",
+     "titulo": "Marinha do Brasil suspende buscas por 15 desaparecidos após naufrágio",
+     "url": "https://www.estadao.com.br/brasil/marinha-do-brasil-suspende-busca-por-15-desaparecidos-apos-naufragio-npr/",
+     "hora": "16/12 23h14"
     }
    ]
   }
  },
  "novos_relatos": {
   "caso-master": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 4,
+   "n_fontes": 4,
    "fontes": [
-    "folha"
+    "cnn",
+    "folha",
+    "met",
+    "veja"
    ],
-   "n_fontes_90min": 1,
-   "ultima": "16/12 19h55",
-   "ultima_iso": "2026-12-16T19:55-03:00",
+   "n_fontes_90min": 3,
+   "ultima": "16/12 23h30",
+   "ultima_iso": "2026-12-16T23:30-03:00",
    "pauta_atualizada_em": "2026-12-16T06:52-03:00",
-   "horas_sem_atualizar": 15.7,
+   "horas_sem_atualizar": 17.1,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Dino devolve processo sobre Moraes no caso Master ao plenário do STF",
+     "url": "https://www.metropoles.com/brasil/dino-devolve-processo-sobre-moraes-no-caso-master-ao-plenario-do-stf",
+     "hora": "16/12 23h30"
+    },
+    {
+     "veiculo": "Veja",
+     "titulo": "Flávio Dino devolve processo sobre envolvimento de Alexandre de Moraes no caso Master",
+     "url": "https://veja.abril.com.br/politica/flavio-dino-devolve-processo-sobre-envolvimento-de-alexandre-de-moraes-no-caso-master/",
+     "hora": "16/12 22h58"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Dino devolve vista sobre caso Master e processo pode avançar no STF",
+     "url": "https://www.cnnbrasil.com.br/politica/dino-devolve-vista-sobre-caso-master-e-processo-pode-avancar-no-stf/",
+     "hora": "16/12 22h34"
+    },
     {
      "veiculo": "Folha Mercado",
      "titulo": "Demora de ação contra Ibaneis no caso Master-BRB exige explicações",
@@ -694,45 +887,45 @@
     }
    ]
   },
-  "reforma-tributaria-adiamento-pedido": {
+  "fux-dino-diplomacao-deltan": {
    "n": 1,
    "n_fontes": 1,
    "fontes": [
-    "agcamara"
+    "im"
    ],
    "n_fontes_90min": 1,
-   "ultima": "16/12 16h48",
-   "ultima_iso": "2026-12-16T16:48-03:00",
-   "pauta_atualizada_em": "2026-12-16T14:50-03:00",
-   "horas_sem_atualizar": 7.7,
-   "principal": false,
+   "ultima": "16/12 22h51",
+   "ultima_iso": "2026-12-16T22:51-03:00",
+   "pauta_atualizada_em": "2026-12-16T21:48-03:00",
+   "horas_sem_atualizar": 2.2,
+   "principal": true,
    "manchetes": [
     {
-     "veiculo": "Agência Câmara",
-     "titulo": "Secretário da Receita Federal diz que o governo vai ajudar quem não estiver preparado para reforma tributária",
-     "url": "https://www.camara.leg.br/noticias/1330418-secretario-da-receita-federal-diz-que-o-governo-vai-ajudar-quem-nao-estiver-preparado-para-reforma-tributaria",
-     "hora": "16/12 16h48"
+     "veiculo": "InfoMoney",
+     "titulo": "TSE julga caso Deltan nesta quinta, horas antes da diplomação, a pedido de Fachin",
+     "url": "https://www.infomoney.com.br/politica/kassio-pauta-caso-de-deltan-no-tse-em-meio-a-impasse-entre-fux-e-dino/",
+     "hora": "16/12 22h51"
     }
    ]
   },
-  "sp-primeira-morte-mpox-2026": {
+  "defesa-civil-alerta-extremo-chuva-sp": {
    "n": 1,
    "n_fontes": 1,
    "fontes": [
-    "ex"
+    "cnn"
    ],
    "n_fontes_90min": 1,
-   "ultima": "16/12 17h13",
-   "ultima_iso": "2026-12-16T17:13-03:00",
-   "pauta_atualizada_em": "2026-12-15T03:33-03:00",
-   "horas_sem_atualizar": 43.0,
+   "ultima": "16/12 22h31",
+   "ultima_iso": "2026-12-16T22:31-03:00",
+   "pauta_atualizada_em": "2026-12-16T21:48-03:00",
+   "horas_sem_atualizar": 2.2,
    "principal": false,
    "manchetes": [
     {
-     "veiculo": "Exame",
-     "titulo": "São Paulo confirma segunda morte por mpox em 2026",
-     "url": "https://exame.com/brasil/sao-paulo-confirma-segunda-morte-por-mpox-em-2026/",
-     "hora": "16/12 17h13"
+     "veiculo": "CNN Brasil",
+     "titulo": "São Paulo tem dia de caos com chuva, alagamentos e trânsito paralisado",
+     "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/sao-paulo-tem-dia-de-caos-com-chuva-alagamentos-e-transito-paralisado/",
+     "hora": "16/12 22h31"
     }
    ]
   },
@@ -740,20 +933,20 @@
    "n": 1,
    "n_fontes": 1,
    "fontes": [
-    "agsenado"
+    "gp"
    ],
    "n_fontes_90min": 1,
-   "ultima": "16/12 22h14",
-   "ultima_iso": "2026-12-16T22:14-03:00",
+   "ultima": "16/12 23h14",
+   "ultima_iso": "2026-12-16T23:14-03:00",
    "pauta_atualizada_em": "2026-12-16T21:48-03:00",
-   "horas_sem_atualizar": 0.8,
+   "horas_sem_atualizar": 2.2,
    "principal": true,
    "manchetes": [
     {
-     "veiculo": "Agência Senado",
-     "titulo": "Áudio: Vai à sanção projeto que dá ao Cade poderes para fiscalizar big techs",
-     "url": "https://www12.senado.leg.br/noticias/audios/2026/12/vai-a-sancao-projeto-que-da-ao-cade-poderes-para-fiscalizar-big-techs",
-     "hora": "16/12 22h14"
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Senado aprova regulamentação econômica das big techs",
+     "url": "https://www.gazetadopovo.com.br/republica/senado-aprova-regulamentacao-economica-das-big-techs/",
+     "hora": "16/12 23h14"
     }
    ]
   },
@@ -768,7 +961,7 @@
    "ultima": "16/12 20h06",
    "ultima_iso": "2026-12-16T20:06-03:00",
    "pauta_atualizada_em": "2026-12-16T18:20-03:00",
-   "horas_sem_atualizar": 4.2,
+   "horas_sem_atualizar": 5.6,
    "principal": false,
    "manchetes": [
     {
@@ -786,19 +979,32 @@
    ]
   },
   "congresso-aprova-pune-bancos-negar-conta-politicos": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 4,
+   "n_fontes": 3,
    "fontes": [
     "ex",
-    "gp"
+    "gp",
+    "im"
    ],
    "n_fontes_90min": 2,
-   "ultima": "16/12 21h50",
-   "ultima_iso": "2026-12-16T21:50-03:00",
+   "ultima": "16/12 22h55",
+   "ultima_iso": "2026-12-16T22:55-03:00",
    "pauta_atualizada_em": "2026-12-16T20:59-03:00",
-   "horas_sem_atualizar": 1.6,
+   "horas_sem_atualizar": 3.0,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Como votou cada deputado no projeto que pune bancos por negar serviços a políticos",
+     "url": "https://www.gazetadopovo.com.br/republica/como-votou-cada-deputado-no-projeto-que-pune-bancos-por-negar-servicos-a-politicos/",
+     "hora": "16/12 22h55"
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Câmara aprova punição a bancos que negarem conta a políticos; texto vai à sanção",
+     "url": "https://www.infomoney.com.br/politica/camara-aprova-punicao-a-bancos-que-negarem-conta-a-politicos-texto-vai-a-sancao/",
+     "hora": "16/12 22h55"
+    },
     {
      "veiculo": "Gazeta do Povo República",
      "titulo": "Câmara aprova projeto que pune bancos por recusar serviços a políticos e investigados",
@@ -814,18 +1020,25 @@
    ]
   },
   "naufragio-rs-marinha-suspende-buscas": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
+    "estadao",
     "folha"
    ],
-   "n_fontes_90min": 1,
-   "ultima": "16/12 21h55",
-   "ultima_iso": "2026-12-16T21:55-03:00",
+   "n_fontes_90min": 2,
+   "ultima": "16/12 23h14",
+   "ultima_iso": "2026-12-16T23:14-03:00",
    "pauta_atualizada_em": "2026-12-16T20:30-03:00",
-   "horas_sem_atualizar": 2.1,
+   "horas_sem_atualizar": 3.5,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "Estadão Brasil",
+     "titulo": "Marinha do Brasil suspende buscas por 15 desaparecidos após naufrágio",
+     "url": "https://www.estadao.com.br/brasil/marinha-do-brasil-suspende-busca-por-15-desaparecidos-apos-naufragio-npr/",
+     "hora": "16/12 23h14"
+    },
     {
      "veiculo": "Folha Cotidiano",
      "titulo": "Marinha suspende buscas por 15 desaparecidos após naufrágio no litoral do Rio Grande do Sul",
@@ -852,177 +1065,6 @@
    "img": "https://agenciabrasil.ebc.com.br/ebc.png?id=1712617&o=rss",
    "credito": "Foto: Agência Brasil",
    "hora": "16/12 19h52",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Câmara aprova regras sobre cobrança por custos de armazenamento de energia em baterias",
-   "materia": "https://www.camara.leg.br/noticias/1330737-camara-aprova-regras-sobre-cobranca-por-custos-de-armazenamento-de-energia-em-baterias",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261216175139206-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "16/12 22h28",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Câmara aprova multa para quem discriminar profissionais de limpeza pública",
-   "materia": "https://www.camara.leg.br/noticias/1330711-camara-aprova-multa-para-quem-discriminar-profissionais-de-limpeza-publica",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261216205134830-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "16/12 21h35",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Câmara aprova projeto que anula o tempo diminuído de pena em caso de falta grave do preso",
-   "materia": "https://www.camara.leg.br/noticias/1330700-camara-aprova-projeto-que-anula-o-tempo-diminuido-de-pena-em-caso-de-falta-grave-do-preso",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261216205136537-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "16/12 21h17",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Câmara aprova regras sobre cobrança de tarifa para recompor equilíbrio financeiro de concessionárias de saneamento",
-   "materia": "https://www.camara.leg.br/noticias/1330649-camara-aprova-regras-sobre-cobranca-de-tarifa-para-recompor-equilibrio-financeiro-de-concessionarias-de-saneamento",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261216201041448-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "16/12 21h08",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Comissão aprova projeto que cria regras para patrocínio de eventos com recursos públicos",
-   "materia": "https://www.camara.leg.br/noticias/1330390-comissao-aprova-projeto-que-cria-regras-para-patrocinio-de-eventos-com-recursos-publicos",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261110195227526-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "16/12 20h24",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Comissão aprova proposta de inclusão de bloqueio a telemarketing entre direitos do consumidor",
-   "materia": "https://www.camara.leg.br/noticias/1330376-comissao-aprova-proposta-de-inclusao-de-bloqueio-a-telemarketing-entre-direitos-do-consumidor",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20250923165743507-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "16/12 20h05",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Comissão aprova projeto que proíbe afretamento de embarcação estrangeira em hidrovia nacional",
-   "materia": "https://www.camara.leg.br/noticias/1330421-comissao-aprova-projeto-que-proibe-afretamento-de-embarcacao-estrangeira-em-hidrovia-nacional",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261123195948689-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "16/12 19h19",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Câmara aprova projeto que proíbe banco de negar abertura de conta a pessoa politicamente exposta",
-   "materia": "https://www.camara.leg.br/noticias/1330641-camara-aprova-projeto-que-proibe-banco-de-negar-abertura-de-conta-a-pessoa-politicamente-exposta",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261216184118476-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "16/12 19h12",
-   "pid_sugerido": "congresso-aprova-pune-bancos-negar-conta-politicos"
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Estatuto do Aprendiz define regras sobre jornada dos contratos para preservar caráter de aprendizagem",
-   "materia": "https://www.camara.leg.br/noticias/1330574-estatuto-do-aprendiz-define-regras-sobre-jornada-dos-contratos-para-preservar-carater-de-aprendizagem",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261216160914719-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "16/12 18h57",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Comissão aprova uso de verbas do Fundo Nacional de Segurança na saúde mental dos policiais",
-   "materia": "https://www.camara.leg.br/noticias/1330314-comissao-aprova-uso-de-verbas-do-fundo-nacional-de-seguranca-na-saude-mental-dos-policiais",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20250924161550624-1-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "16/12 18h38",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Texto aprovado do Estatuto do Aprendiz prevê duração máxima de dois anos para maioria dos contratos",
-   "materia": "https://www.camara.leg.br/noticias/1330538-texto-aprovado-do-estatuto-do-aprendiz-preve-duracao-maxima-de-dois-anos-para-maioria-dos-contratos",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261216155424037-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "16/12 18h38",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Câmara aprova projeto que regulamenta produção e venda de suplementos alimentares",
-   "materia": "https://www.camara.leg.br/noticias/1330490-camara-aprova-projeto-que-regulamenta-producao-e-venda-de-suplementos-alimentares",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261216170657248-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "16/12 18h17",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Governo pede mudanças no Orçamento de 2027 após aprovação de medidas de ajuste fiscal",
-   "materia": "https://www.camara.leg.br/noticias/1330486-governo-pede-mudancas-no-orcamento-de-2027-apos-aprovacao-de-medidas-de-ajuste-fiscal",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/55708941960-f405e8e01f-b-768x512.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "16/12 17h13",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Comissão aprova projeto com regras sobre local de ações envolvendo crianças e adolescentes",
-   "materia": "https://www.camara.leg.br/noticias/1330446-comissao-aprova-projeto-com-regras-sobre-local-de-acoes-envolvendo-criancas-e-adolescentes",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261216133205726-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "16/12 17h12",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Comissão aprova inclusão do princípio da insignificância no Código Penal",
-   "materia": "https://www.camara.leg.br/noticias/1330417-comissao-aprova-inclusao-do-principio-da-insignificancia-no-codigo-penal",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20251014145020314-1-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "16/12 16h56",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Câmara aprova projeto que cria o Estatuto do Aprendiz",
-   "materia": "https://www.camara.leg.br/noticias/1330505-camara-aprova-projeto-que-cria-o-estatuto-do-aprendiz",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261216155400261-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "16/12 16h52",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Secretário da Receita Federal diz que o governo vai ajudar quem não estiver preparado para reforma tributária",
-   "materia": "https://www.camara.leg.br/noticias/1330418-secretario-da-receita-federal-diz-que-o-governo-vai-ajudar-quem-nao-estiver-preparado-para-reforma-tributaria",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261216101050760-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "16/12 16h48",
-   "pid_sugerido": "reforma-tributaria-adiamento-pedido"
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Câmara aprova projeto que reestrutura carreiras da Defensoria Pública da União",
-   "materia": "https://www.camara.leg.br/noticias/1330406-camara-aprova-projeto-que-reestrutura-carreiras-da-defensoria-publica-da-uniao",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261216155533044-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "16/12 16h29",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Câmara aprova regulamentação de negociação trabalhista e representação sindical no setor público",
-   "materia": "https://www.camara.leg.br/noticias/1330499-camara-aprova-regulamentacao-de-negociacao-trabalhista-e-representacao-sindical-no-setor-publico",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261216155514446-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "16/12 16h15",
    "pid_sugerido": null
   }
  ],
@@ -1583,21 +1625,40 @@
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
-   "assunto": "Senado aprova política de diagnóstico e novas regras de compras no SUS",
-   "secao": "politica",
+   "assunto": "Colômbia anuncia acordo comercial com EUA para acabar com algumas tarifas",
+   "secao": "mundo",
    "n_fontes": 2,
    "manchetes": [
     {
-     "veiculo": "Agência Senado",
-     "titulo": "Senado aprova política de diagnóstico e novas regras de compras no SUS",
-     "url": "https://www12.senado.leg.br/noticias/materias/2026/12/16/senado-aprova-politica-de-diagnostico-e-novas-regras-de-compras-no-sus",
-     "hora": "16/12 22h29"
+     "veiculo": "CartaCapital",
+     "titulo": "Colômbia anuncia acordo comercial com EUA para acabar com algumas tarifas",
+     "url": "https://www.cartacapital.com.br/mundo/colombia-anuncia-acordo-comercial-com-eua-para-acabar-com-algumas-tarifas/",
+     "hora": "16/12 22h41"
     },
     {
-     "veiculo": "Folha Mercado",
-     "titulo": "Senado aprova política nacional para estimular economia circular no país",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/economia-sustentavel/2026/12/senado-aprova-politica-nacional-para-estimular-economia-circular-no-pais.shtml",
-     "hora": "16/12 22h16"
+     "veiculo": "CNN Brasil",
+     "titulo": "EUA e Colômbia fecham acordo para reduzir tarifas comerciais",
+     "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/eua-e-colombia-fecham-acordo-para-reduzir-tarifas-comerciais/",
+     "hora": "16/12 22h19"
+    }
+   ]
+  },
+  {
+   "assunto": "Ferroviária sai na frente, mas Palmeiras busca empate no jogo de ida da final do Paulista",
+   "secao": "esportes",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Ferroviária sai na frente, mas Palmeiras busca empate no jogo de ida da final do Paulista",
+     "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/futebol-feminino/paulista-feminino/jogo/16-12-2026/palmeiras-ferroviaria.ghtml",
+     "hora": "16/12 23h13"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Paulistão Feminino: Palmeiras e Ferroviária empatam no jogo de ida da final",
+     "url": "https://www.metropoles.com/esportes/paulistao-feminino-palmeiras-e-ferroviaria-empatam-no-jogo-de-ida-da-final",
+     "hora": "16/12 22h37"
     }
    ]
   }
@@ -1605,42 +1666,42 @@
  "ultima_rodada": "2026-12-16T22:13-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 6 h",
-  "CNN Brasil": "ok: 60 itens, 60 nas últimas 6 h",
+  "CNN Brasil": "ok: 60 itens, 57 nas últimas 6 h",
   "Agência Brasil": "ok: 10 itens, 10 nas últimas 6 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 6 h",
-  "g1": "ok: 100 itens, 100 nas últimas 6 h",
-  "g1 Política": "ok: 100 itens, 5 nas últimas 6 h",
-  "g1 Economia": "ok: 100 itens, 5 nas últimas 6 h",
-  "g1 Mundo": "ok: 100 itens, 5 nas últimas 6 h",
+  "g1": "falhou: TimeoutError('The read operation timed out')",
+  "g1 Política": "falhou: TimeoutError('The read operation timed out')",
+  "g1 Economia": "ok: 100 itens, 4 nas últimas 6 h",
+  "g1 Mundo": "ok: 100 itens, 2 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 6 h",
-  "ge": "ok: 100 itens, 74 nas últimas 6 h",
-  "Folha Poder": "ok: 100 itens, 8 nas últimas 6 h",
+  "ge": "ok: 100 itens, 54 nas últimas 6 h",
+  "Folha Poder": "ok: 100 itens, 7 nas últimas 6 h",
   "Folha Mercado": "ok: 100 itens, 22 nas últimas 6 h",
   "Folha Cotidiano": "ok: 100 itens, 14 nas últimas 6 h",
   "Folha Mundo": "ok: 100 itens, 6 nas últimas 6 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 6 h",
   "Folha Esporte": "ok: 100 itens, 3 nas últimas 6 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 6 h",
-  "BBC News Brasil": "ok: 31 itens, 3 nas últimas 6 h",
-  "Agência Senado": "ok: 15 itens, 15 nas últimas 6 h",
-  "Agência Câmara": "ok: 20 itens, 19 nas últimas 6 h",
-  "Estadão Política": "ok: 20 itens, 13 nas últimas 6 h",
-  "Estadão Economia": "ok: 20 itens, 20 nas últimas 6 h",
-  "Estadão Brasil": "ok: 20 itens, 4 nas últimas 6 h",
-  "Estadão Internacional": "ok: 20 itens, 7 nas últimas 6 h",
+  "BBC News Brasil": "ok: 31 itens, 2 nas últimas 6 h",
+  "Agência Senado": "falhou: URLError(TimeoutError('timed out'))",
+  "Agência Câmara": "falhou: URLError(TimeoutError('timed out'))",
+  "Estadão Política": "ok: 20 itens, 11 nas últimas 6 h",
+  "Estadão Economia": "ok: 20 itens, 18 nas últimas 6 h",
+  "Estadão Brasil": "ok: 20 itens, 2 nas últimas 6 h",
+  "Estadão Internacional": "ok: 20 itens, 6 nas últimas 6 h",
   "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
-  "Valor Econômico": "ok: 100 itens, 56 nas últimas 6 h",
-  "Exame": "ok: 25 itens, 25 nas últimas 6 h",
+  "Valor Econômico": "ok: 100 itens, 45 nas últimas 6 h",
+  "Exame": "ok: 25 itens, 11 nas últimas 6 h",
   "Veja": "ok: 20 itens, 20 nas últimas 6 h",
-  "Nexo": "ok: 20 itens, 4 nas últimas 6 h",
-  "DW Brasil": "ok: 70 itens, 5 nas últimas 6 h",
-  "Gazeta do Povo República": "ok: 87 itens, 19 nas últimas 6 h",
-  "Gazeta do Povo Economia": "ok: 40 itens, 6 nas últimas 6 h",
+  "Nexo": "ok: 20 itens, 3 nas últimas 6 h",
+  "DW Brasil": "ok: 70 itens, 3 nas últimas 6 h",
+  "Gazeta do Povo República": "ok: 89 itens, 18 nas últimas 6 h",
+  "Gazeta do Povo Economia": "ok: 40 itens, 5 nas últimas 6 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 6 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
   "CartaCapital": "ok: 20 itens, 20 nas últimas 6 h",
-  "Brasil de Fato": "ok: 99 itens, 21 nas últimas 6 h",
+  "Brasil de Fato": "ok: 99 itens, 17 nas últimas 6 h",
   "ICL Notícias": "ok: 10 itens, 10 nas últimas 6 h"
  }
 }
