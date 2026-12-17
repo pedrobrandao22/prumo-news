@@ -1,22 +1,100 @@
 {
- "gerado": "2026-12-17T00:24-03:00",
+ "gerado": "2026-12-17T00:36-03:00",
  "desde": "2026-12-17T00:04-03:00",
  "feed_atualizado_em": "2026-12-17T00:14:00-03:00",
  "resumo": {
-  "manchetes": 16,
-  "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 16,
+  "manchetes": 21,
+  "assuntos_novos_relevantes": 1,
+  "assuntos_novos": 18,
   "pautas_com_novidade": 0,
   "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 11,
-  "acionar_itens": 0,
-  "ja_avaliados": 5
+  "pautas_com_relatos": 9,
+  "acionar_itens": 2,
+  "ja_avaliados": 6
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (16 assuntos fora do feed, 11 pautas com relatos, 5 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "dado oficial (Senado Federal): O Senado aprovou o PLP 150/2022 por 53 votos a 0.; dado oficial (Senado Federal): O Senado aprovou o PLP 342/2026.",
+ "acionar_itens": [
+  {
+   "tipo": "oficial",
+   "id": "senado-vot-7135",
+   "pid": null,
+   "titulo": "O Senado aprovou o PLP 150/2022 por 53 votos a 0.",
+   "motivo": "dado oficial (Senado Federal): O Senado aprovou o PLP 150/2022 por 53 votos a 0.",
+   "acao": "nova"
+  },
+  {
+   "tipo": "oficial",
+   "id": "senado-vot-7136",
+   "pid": "reforma-tributaria-adiamento-pedido",
+   "titulo": "O Senado aprovou o PLP 342/2026.",
+   "motivo": "dado oficial (Senado Federal): O Senado aprovou o PLP 342/2026.",
+   "acao": "atualiza: reforma-tributaria-adiamento-pedido"
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
+  {
+   "assunto": "Câmara aprova CNH a partir de 16 anos e exame psicológico para todos os motoristas; texto vai ao Senado",
+   "secao": "politica",
+   "n_fontes": 3,
+   "fontes": [
+    "g1",
+    "met",
+    "valor"
+   ],
+   "ja_e_breve": true,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Câmara aprova CNH a partir de 16 anos e exame psicológico para todos os motoristas; texto vai ao Senado",
+     "url": "https://valor.globo.com/politica/noticia/2026/12/17/cmara-aprova-cnh-a-partir-de-16-anos-e-exame-psicolgico-para-todos-os-motoristas-texto-vai-ao-senado.ghtml",
+     "hora": "17/12 00h25"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Câmara aprova projeto que autoriza adolescente a partir de 16 anos dirigir",
+     "url": "https://www.metropoles.com/brasil/camara-aprova-projeto-que-autoriza-adolescente-a-partir-de-16-anos-dirigir",
+     "hora": "17/12 00h21"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Câmara aprova projeto que reduz para 16 anos idade mínima para dirigir, mas exige acompanhamento",
+     "url": "https://g1.globo.com/politica/noticia/2026/12/17/camara-aprova-projeto-que-reduz-para-16-anos-idade-minima-para-dirigir-mas-exige-acompanhamento.ghtml",
+     "hora": "17/12 00h10"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-17T00:25-03:00"
+  },
+  {
+   "assunto": "Dosimetria: defesa de Bolsonaro pede redução da pena ao STF",
+   "secao": "politica",
+   "n_fontes": 2,
+   "fontes": [
+    "g1",
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Dosimetria: defesa de Bolsonaro pede redução da pena ao STF",
+     "url": "https://revistaoeste.com/politica/dosimetria-defesa-de-bolsonaro-pede-reducao-da-pena-ao-stf/",
+     "hora": "17/12 00h29"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Defesa pede ao STF redução de pena do ex-presidente Jair Bolsonaro",
+     "url": "https://g1.globo.com/politica/noticia/2026/12/17/defesa-pede-ao-stf-reducao-de-pena-do-ex-presidente-jair-bolsonaro.ghtml",
+     "hora": "17/12 00h23"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-17T00:29-03:00"
+  },
   {
    "assunto": "Aneel reduz tarifa de Itaipu em 27,7% para 2027, e conta de luz pode cair",
    "secao": "economia",
@@ -36,47 +114,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-17T00:04-03:00"
-  },
-  {
-   "assunto": "Atitude quixotesca de Lula no G20 pareceu birra",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Atitude quixotesca de Lula no G20 pareceu birra",
-     "url": "https://oglobo.globo.com/opiniao/editorial/coluna/2026/12/atitude-quixotesca-de-lula-no-g20-pareceu-birra.ghtml",
-     "hora": "17/12 00h10"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T00:10-03:00"
-  },
-  {
-   "assunto": "Bolsonaro pede redução da pena após STF confirmar dosimetria",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Bolsonaro pede redução da pena após STF confirmar dosimetria",
-     "url": "https://oglobo.globo.com/blogs/malu-gaspar/post/2026/12/bolsonaro-pede-reducao-da-pena-apos-stf-confirmar-dosimetria.ghtml",
-     "hora": "17/12 00h10"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T00:10-03:00",
-   "pid_provavel": "torres-pede-reducao-pena-dosimetria"
   },
   {
    "assunto": "Chevrolet Blazer chegou em 1995 como o utilitário nacional feito sobre a S10, teve motor V6 a gasolina e versões a diesel e saiu de linha depois de mais de 15 anos",
@@ -159,26 +196,6 @@
    "ultima_iso": "2026-12-17T00:09-03:00"
   },
   {
-   "assunto": "Câmara aprova projeto que reduz para 16 anos idade mínima para dirigir, mas exige acompanhamento",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Câmara aprova projeto que reduz para 16 anos idade mínima para dirigir, mas exige acompanhamento",
-     "url": "https://g1.globo.com/politica/noticia/2026/12/17/camara-aprova-projeto-que-reduz-para-16-anos-idade-minima-para-dirigir-mas-exige-acompanhamento.ghtml",
-     "hora": "17/12 00h10"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T00:10-03:00"
-  },
-  {
    "assunto": "Descubra onde encontrar serviços de saúde para idosos na rede pública de SP",
    "secao": null,
    "n_fontes": 1,
@@ -197,6 +214,27 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-17T00:13-03:00"
+  },
+  {
+   "assunto": "EUA e Colômbia fecham acordo para reduzir tarifas comerciais",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "EUA e Colômbia fecham acordo para reduzir tarifas comerciais",
+     "url": "https://www.metropoles.com/mundo/eua-e-colombia-fecham-acordo-para-reduzir-tarifas-comerciais",
+     "hora": "17/12 00h34"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T00:34-03:00",
+   "pid_provavel": "apple-micron-chips-memoria-eua"
   },
   {
    "assunto": "Funcionário passa mais de um ano sem tirar férias, a empresa marca o descanso só depois do prazo da lei e ele descobre que esse período deve ser pago em dobro",
@@ -279,44 +317,25 @@
    "ultima_iso": "2026-12-17T00:11-03:00"
   },
   {
-   "assunto": "Nas praias do Rio, nem todos são iguais perante a lei",
+   "assunto": "O sobe e desce da escolha de cursos universitários e o futuro das carreiras - O Assunto #1868",
    "secao": null,
    "n_fontes": 1,
    "fontes": [
-    "oglobo"
+    "g1"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "O Globo",
-     "titulo": "Nas praias do Rio, nem todos são iguais perante a lei",
-     "url": "https://oglobo.globo.com/opiniao/artigos/coluna/2026/12/nas-praias-do-rio-nem-todos-sao-iguais-perante-a-lei.ghtml",
-     "hora": "17/12 00h04"
+     "veiculo": "g1",
+     "titulo": "O sobe e desce da escolha de cursos universitários e o futuro das carreiras - O Assunto #1868",
+     "url": "https://g1.globo.com/podcast/o-assunto/noticia/2026/12/17/o-sobe-e-desce-da-escolha-de-cursos-universitarios-e-o-futuro-das-carreiras-o-assunto-1868.ghtml",
+     "hora": "17/12 00h30"
     }
    ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T00:04-03:00"
-  },
-  {
-   "assunto": "PF deixa clara responsabilidade de Ibaneis em negociata com Vorcaro",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "PF deixa clara responsabilidade de Ibaneis em negociata com Vorcaro",
-     "url": "https://oglobo.globo.com/opiniao/editorial/coluna/2026/12/pf-deixa-clara-responsabilidade-de-ibaneis-em-negociata-com-vorcaro.ghtml",
-     "hora": "17/12 00h09"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T00:09-03:00"
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-17T00:30-03:00",
+   "lixo": true
   },
   {
    "assunto": "Processo sobre abertura de investigação contra Moraes é liberado para julgamento",
@@ -337,6 +356,66 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-17T00:23-03:00"
+  },
+  {
+   "assunto": "Projeto de mercados digitais é maior avanço na lei de defesa da concorrência, diz presidente do Cade",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "estadao"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Economia",
+     "titulo": "Projeto de mercados digitais é maior avanço na lei de defesa da concorrência, diz presidente do Cade",
+     "url": "https://www.estadao.com.br/economia/projeto-de-mercados-digitais-e-maior-avanco-na-lei-de-defesa-da-concorrencia-diz-presidente-do-cade/",
+     "hora": "17/12 00h21"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T00:21-03:00"
+  },
+  {
+   "assunto": "Senado aprova projeto que adia cobrança de IBS e CBS sobre produtos agropecuários; governo é contra",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "estadao"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Economia",
+     "titulo": "Senado aprova projeto que adia cobrança de IBS e CBS sobre produtos agropecuários; governo é contra",
+     "url": "https://www.estadao.com.br/economia/agronegocios/senado-aprova-projeto-que-adia-cobranca-de-ibs-e-cbs-sobre-produtos-agropecuarios-governo-e-contra/",
+     "hora": "17/12 00h10"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T00:10-03:00"
+  },
+  {
+   "assunto": "Ônibus perde o controle e arrasta pilha de carros no centro de São Paulo",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Ônibus perde o controle e arrasta pilha de carros no centro de São Paulo",
+     "url": "https://www.cnnbrasil.com.br/nacional/sudeste/rj/onibus-perde-o-controle-e-arrasta-pilha-de-carros-no-centro-de-sao-paulo/",
+     "hora": "17/12 00h07"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T00:07-03:00"
   }
  ],
  "em_pautas": {},
@@ -354,7 +433,7 @@
    "ultima": "16/12 23h30",
    "ultima_iso": "2026-12-16T23:30-03:00",
    "pauta_atualizada_em": "2026-12-16T06:52-03:00",
-   "horas_sem_atualizar": 17.5,
+   "horas_sem_atualizar": 17.7,
    "principal": true,
    "manchetes": [
     {
@@ -393,7 +472,7 @@
    "ultima": "17/12 00h00",
    "ultima_iso": "2026-12-17T00:00-03:00",
    "pauta_atualizada_em": "2026-12-16T18:48-03:00",
-   "horas_sem_atualizar": 5.6,
+   "horas_sem_atualizar": 5.8,
    "principal": true,
    "manchetes": [
     {
@@ -401,27 +480,6 @@
      "titulo": "Vale-refeição, alimentação e transporte vão diminuir com a escala 5x2? Veja o que muda",
      "url": "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/17/vale-refeicao-alimentacao-e-transporte-5x2.ghtml",
      "hora": "17/12 00h00"
-    }
-   ]
-  },
-  "reforma-tributaria-adiamento-pedido": {
-   "n": 1,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "16/12 23h28",
-   "ultima_iso": "2026-12-16T23:28-03:00",
-   "pauta_atualizada_em": "2026-12-16T14:50-03:00",
-   "horas_sem_atualizar": 9.6,
-   "principal": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Senado aprova projeto que permite a produtores rurais adiar pagamento de impostos da reforma tributária",
-     "url": "https://oglobo.globo.com/economia/noticia/2026/12/16/senado-aprova-projeto-que-permite-a-produtores-rurais-adiar-pagamento-de-impostos-da-reforma-tributaria.ghtml",
-     "hora": "16/12 23h28"
     }
    ]
   },
@@ -435,34 +493,13 @@
    "ultima": "17/12 00h00",
    "ultima_iso": "2026-12-17T00:00-03:00",
    "pauta_atualizada_em": "2026-12-14T06:52-03:00",
-   "horas_sem_atualizar": 65.5,
+   "horas_sem_atualizar": 65.7,
    "principal": false,
    "manchetes": [
     {
      "veiculo": "g1",
      "titulo": "Chuvas intensas persistem no Sudeste, e ventos podem chegar a 100 km/h; veja previsão para quinta",
      "url": "https://g1.globo.com/meio-ambiente/noticia/2026/12/17/chuvas-intensas-persistem-no-sudeste-e-ventos-podem-chegar-a-100-kmh-veja-previsao-para-quinta.ghtml",
-     "hora": "17/12 00h00"
-    }
-   ]
-  },
-  "g20-miami-cupula-putin-lula": {
-   "n": 1,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "17/12 00h00",
-   "ultima_iso": "2026-12-17T00:00-03:00",
-   "pauta_atualizada_em": "2026-12-16T06:52-03:00",
-   "horas_sem_atualizar": 17.5,
-   "principal": true,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "De Miami a Genebra: Após Lula contrapor Trump na cúpula do G20, disputa do Brasil contra os EUA na OMC vai escalar",
-     "url": "https://oglobo.globo.com/economia/noticia/2026/12/17/de-miami-a-genebra-apos-lula-contrapor-trump-na-cupula-do-g20-disputa-do-brasil-contra-os-eua-na-omc-vai-escalar.ghtml",
      "hora": "17/12 00h00"
     }
    ]
@@ -478,7 +515,7 @@
    "ultima": "17/12 00h00",
    "ultima_iso": "2026-12-17T00:00-03:00",
    "pauta_atualizada_em": "2026-12-16T21:48-03:00",
-   "horas_sem_atualizar": 2.6,
+   "horas_sem_atualizar": 2.8,
    "principal": true,
    "manchetes": [
     {
@@ -505,7 +542,7 @@
    "ultima": "16/12 22h31",
    "ultima_iso": "2026-12-16T22:31-03:00",
    "pauta_atualizada_em": "2026-12-16T21:48-03:00",
-   "horas_sem_atualizar": 2.6,
+   "horas_sem_atualizar": 2.8,
    "principal": false,
    "manchetes": [
     {
@@ -526,7 +563,7 @@
    "ultima": "16/12 23h14",
    "ultima_iso": "2026-12-16T23:14-03:00",
    "pauta_atualizada_em": "2026-12-16T21:48-03:00",
-   "horas_sem_atualizar": 2.6,
+   "horas_sem_atualizar": 2.8,
    "principal": true,
    "manchetes": [
     {
@@ -548,7 +585,7 @@
    "ultima": "16/12 20h06",
    "ultima_iso": "2026-12-16T20:06-03:00",
    "pauta_atualizada_em": "2026-12-16T18:20-03:00",
-   "horas_sem_atualizar": 6.1,
+   "horas_sem_atualizar": 6.3,
    "principal": false,
    "manchetes": [
     {
@@ -577,7 +614,7 @@
    "ultima": "16/12 22h55",
    "ultima_iso": "2026-12-16T22:55-03:00",
    "pauta_atualizada_em": "2026-12-16T20:59-03:00",
-   "horas_sem_atualizar": 3.4,
+   "horas_sem_atualizar": 3.6,
    "principal": true,
    "manchetes": [
     {
@@ -607,18 +644,17 @@
    ]
   },
   "naufragio-rs-marinha-suspende-buscas": {
-   "n": 3,
-   "n_fontes": 3,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
     "estadao",
-    "folha",
-    "oglobo"
+    "folha"
    ],
    "n_fontes_90min": 2,
    "ultima": "16/12 23h14",
    "ultima_iso": "2026-12-16T23:14-03:00",
    "pauta_atualizada_em": "2026-12-16T20:30-03:00",
-   "horas_sem_atualizar": 3.9,
+   "horas_sem_atualizar": 4.1,
    "principal": false,
    "manchetes": [
     {
@@ -632,12 +668,6 @@
      "titulo": "Marinha suspende buscas por 15 desaparecidos após naufrágio no litoral do Rio Grande do Sul",
      "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/marinha-suspende-buscas-por-15-desaparecidos-apos-naufragio-no-litoral-do-rio-grande-do-sul.shtml",
      "hora": "16/12 21h55"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Naufrágio no RS: Marinha suspende buscas por 15 desaparecidos após sete dias de operações",
-     "url": "https://oglobo.globo.com/brasil/noticia/2026/12/16/naufragio-no-rs-marinha-suspende-buscas-por-15-desaparecidos-apos-sete-dias-de-operacoes.ghtml",
-     "hora": "16/12 20h40"
     }
    ]
   }
@@ -1264,22 +1294,42 @@
  ],
  "breves_no_feed": 42,
  "breves_faltam": 0,
- "breves_sugeridas": [],
+ "breves_sugeridas": [
+  {
+   "assunto": "Dosimetria: defesa de Bolsonaro pede redução da pena ao STF",
+   "secao": "politica",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Dosimetria: defesa de Bolsonaro pede redução da pena ao STF",
+     "url": "https://revistaoeste.com/politica/dosimetria-defesa-de-bolsonaro-pede-reducao-da-pena-ao-stf/",
+     "hora": "17/12 00h29"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Defesa pede ao STF redução de pena do ex-presidente Jair Bolsonaro",
+     "url": "https://g1.globo.com/politica/noticia/2026/12/17/defesa-pede-ao-stf-reducao-de-pena-do-ex-presidente-jair-bolsonaro.ghtml",
+     "hora": "17/12 00h23"
+    }
+   ]
+  }
+ ],
  "ultima_rodada": "2026-12-17T00:14-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 6 h",
-  "CNN Brasil": "ok: 60 itens, 51 nas últimas 6 h",
+  "CNN Brasil": "ok: 60 itens, 50 nas últimas 6 h",
   "Agência Brasil": "ok: 10 itens, 10 nas últimas 6 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 6 h",
   "g1": "ok: 100 itens, 100 nas últimas 6 h",
-  "g1 Política": "ok: 100 itens, 8 nas últimas 6 h",
+  "g1 Política": "ok: 100 itens, 9 nas últimas 6 h",
   "g1 Economia": "ok: 100 itens, 6 nas últimas 6 h",
   "g1 Mundo": "ok: 100 itens, 1 nas últimas 6 h",
-  "g1 Educação": "ok: 100 itens, 0 nas últimas 6 h",
+  "g1 Educação": "ok: 100 itens, 1 nas últimas 6 h",
   "ge": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
-  "Folha Poder": "ok: 100 itens, 7 nas últimas 6 h",
-  "Folha Mercado": "ok: 100 itens, 23 nas últimas 6 h",
-  "Folha Cotidiano": "ok: 100 itens, 12 nas últimas 6 h",
+  "Folha Poder": "ok: 100 itens, 6 nas últimas 6 h",
+  "Folha Mercado": "ok: 100 itens, 21 nas últimas 6 h",
+  "Folha Cotidiano": "ok: 100 itens, 10 nas últimas 6 h",
   "Folha Mundo": "ok: 100 itens, 5 nas últimas 6 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 6 h",
   "Folha Esporte": "ok: 100 itens, 3 nas últimas 6 h",
@@ -1288,22 +1338,22 @@
   "Agência Senado": "falhou: URLError(TimeoutError('timed out'))",
   "Agência Câmara": "falhou: URLError(TimeoutError('timed out'))",
   "Estadão Política": "ok: 20 itens, 9 nas últimas 6 h",
-  "Estadão Economia": "ok: 20 itens, 18 nas últimas 6 h",
+  "Estadão Economia": "ok: 20 itens, 17 nas últimas 6 h",
   "Estadão Brasil": "ok: 20 itens, 2 nas últimas 6 h",
-  "Estadão Internacional": "ok: 20 itens, 5 nas últimas 6 h",
-  "O Globo": "ok: 100 itens, 60 nas últimas 6 h",
-  "Valor Econômico": "ok: 100 itens, 39 nas últimas 6 h",
-  "Exame": "ok: 25 itens, 10 nas últimas 6 h",
-  "Veja": "ok: 20 itens, 18 nas últimas 6 h",
+  "Estadão Internacional": "ok: 20 itens, 4 nas últimas 6 h",
+  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
+  "Valor Econômico": "ok: 100 itens, 38 nas últimas 6 h",
+  "Exame": "ok: 25 itens, 7 nas últimas 6 h",
+  "Veja": "ok: 20 itens, 16 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 3 nas últimas 6 h",
-  "DW Brasil": "ok: 70 itens, 3 nas últimas 6 h",
-  "Gazeta do Povo República": "ok: 88 itens, 18 nas últimas 6 h",
+  "DW Brasil": "ok: 70 itens, 1 nas últimas 6 h",
+  "Gazeta do Povo República": "ok: 88 itens, 17 nas últimas 6 h",
   "Gazeta do Povo Economia": "ok: 40 itens, 4 nas últimas 6 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 6 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
   "CartaCapital": "ok: 20 itens, 20 nas últimas 6 h",
-  "Brasil de Fato": "ok: 99 itens, 16 nas últimas 6 h",
+  "Brasil de Fato": "ok: 99 itens, 14 nas últimas 6 h",
   "ICL Notícias": "ok: 10 itens, 10 nas últimas 6 h"
  }
 }
