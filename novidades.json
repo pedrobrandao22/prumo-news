@@ -1,22 +1,115 @@
 {
- "gerado": "2026-12-17T15:10-03:00",
- "desde": "2026-12-17T14:41-03:00",
- "feed_atualizado_em": "2026-12-17T14:51:00-03:00",
+ "gerado": "2026-12-17T15:21-03:00",
+ "desde": "2026-12-17T15:03-03:00",
+ "feed_atualizado_em": "2026-12-17T15:13:00-03:00",
  "resumo": {
-  "manchetes": 104,
-  "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 98,
+  "manchetes": 68,
+  "assuntos_novos_relevantes": 1,
+  "assuntos_novos": 62,
   "pautas_com_novidade": 1,
   "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 8,
-  "acionar_itens": 0,
+  "pautas_com_relatos": 9,
+  "acionar_itens": 1,
   "ja_avaliados": 4
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (98 assuntos fora do feed, 8 pautas com relatos, 4 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 4 veículos em 90 min (economia)",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Em meio a contenção de gastos, comissão aprova quase R$ 69 bilhões em emendas parlamentares",
+   "secao": "economia",
+   "n_fontes": 4,
+   "motivo": "assunto novo: 4 veículos em 90 min (economia)",
+   "chave": [
+    "aprova",
+    "base",
+    "bilhoes",
+    "bolsa",
+    "comissao",
+    "congresso",
+    "contencao",
+    "cortes",
+    "emendas",
+    "familia",
+    "fiscais",
+    "gastos",
+    "meio",
+    "orcamento",
+    "parlamentares",
+    "quase",
+    "reforco",
+    "texto",
+    "tri"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Em meio a contenção de gastos, comissão aprova quase R$ 69 bilhões em emendas parlamentares",
+     "url": "https://revistaoeste.com/politica/emendas-parlamentares-orcamento-2027/",
+     "hora": "17/12 15h13",
+     "lide": "Valor recorde supera em R$ 24 bilhões a previsão inicial do governo para o Orçamento de 2027"
+    },
+    {
+     "veiculo": "Poder360",
+     "titulo": "Comissão aprova Orçamento de R$ 7,5 tri com cortes fiscais em 2027",
+     "url": "https://www.poder360.com.br/poder-congresso/comissao-aprova-orcamento-de-r-75-tri-com-cortes-fiscais-em-2027/",
+     "hora": "17/12 15h12",
+     "lide": "Braga mantém gastos acima do novo limite fiscal de 1,8% e R$ 57,4 bi em emendas, mas estabelece bloqueio ao longo do próximo ano. Leia no Poder360."
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Orçamento 2027: comissão aprova texto-base com R$ 68,7 bilhões em emendas",
+     "url": "https://www.metropoles.com/brasil/orcamento-2027-comissao-aprova-687-bilhoes-em-emendas",
+     "hora": "17/12 15h11"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
+  {
+   "assunto": "Em meio a contenção de gastos, comissão aprova quase R$ 69 bilhões em emendas parlamentares",
+   "secao": "economia",
+   "n_fontes": 4,
+   "fontes": [
+    "g1",
+    "met",
+    "oeste",
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Em meio a contenção de gastos, comissão aprova quase R$ 69 bilhões em emendas parlamentares",
+     "url": "https://revistaoeste.com/politica/emendas-parlamentares-orcamento-2027/",
+     "hora": "17/12 15h13"
+    },
+    {
+     "veiculo": "Poder360",
+     "titulo": "Comissão aprova Orçamento de R$ 7,5 tri com cortes fiscais em 2027",
+     "url": "https://www.poder360.com.br/poder-congresso/comissao-aprova-orcamento-de-r-75-tri-com-cortes-fiscais-em-2027/",
+     "hora": "17/12 15h12"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Orçamento 2027: comissão aprova texto-base com R$ 68,7 bilhões em emendas",
+     "url": "https://www.metropoles.com/brasil/orcamento-2027-comissao-aprova-687-bilhoes-em-emendas",
+     "hora": "17/12 15h11"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Comissão do Congresso aprova Orçamento com R$ 68,7 bilhões para emendas e reforço no Bolsa Família",
+     "url": "https://g1.globo.com/politica/noticia/2026/12/17/comissao-do-congresso-aprova-orcamento-com-r-687-bi-para-emendas-e-reforco-no-bolsa-familia.ghtml",
+     "hora": "17/12 15h10"
+    }
+   ],
+   "n_fontes_90min": 4,
+   "ultima_iso": "2026-12-17T15:13-03:00"
+  },
   {
    "assunto": "Crusoé: O que Deltan prevê sobre seu julgamento no TSE",
    "secao": "politica",
@@ -45,58 +138,31 @@
    "ultima_iso": "2026-12-17T15:06-03:00"
   },
   {
-   "assunto": "Spoilers: Thor morre em 'Vingadores: Doutor Destino'? Veja o que acontece com o herói",
-   "secao": null,
+   "assunto": "Moraes concede prisão domiciliar a Rodrigo Bacellar, ex-presidente da Alerj",
+   "secao": "politica",
    "n_fontes": 2,
    "fontes": [
-    "ex",
-    "g1"
+    "cc",
+    "met"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Exame",
-     "titulo": "Spoilers: Thor morre em 'Vingadores: Doutor Destino'? Veja o que acontece com o herói",
-     "url": "https://exame.com/pop/spoilers-thor-morre-em-vingadores-doutor-destino-veja-o-que-acontece-com-o-heroi/",
-     "hora": "17/12 15h01"
+     "veiculo": "CartaCapital",
+     "titulo": "Moraes concede prisão domiciliar a Rodrigo Bacellar, ex-presidente da Alerj",
+     "url": "https://www.cartacapital.com.br/politica/moraes-concede-prisao-domiciliar-a-rodrigo-bacellar-ex-presidente-da-alerj/",
+     "hora": "17/12 15h20"
     },
     {
-     "veiculo": "g1",
-     "titulo": "'Vingadores: Doutor Destino' e 'Duna 3' levam fãs ao cinema de Rio Branco; CONFIRA programação",
-     "url": "https://g1.globo.com/ac/acre/noticia/2026/12/17/vingadores-doutor-destino-e-duna-3-levam-fas-ao-cinema-de-rio-branco-confira-programacao.ghtml",
-     "hora": "17/12 14h49"
+     "veiculo": "Metrópoles",
+     "titulo": "Moraes autoriza prisão domiciliar de Rodrigo Bacellar por motivo de saúde",
+     "url": "https://www.metropoles.com/brasil/moraes-autoriza-prisao-domiciliar-de-rodrigo-bacellar-por-motivo-de-saude",
+     "hora": "17/12 15h05"
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-17T15:01-03:00"
-  },
-  {
-   "assunto": "Subir juros não vai sensibilizar Trump a abrir estreito de Hormuz e não vai resolver El Niño, diz Galípolo",
-   "secao": "economia",
-   "n_fontes": 2,
-   "fontes": [
-    "folha",
-    "p360"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Mercado",
-     "titulo": "Subir juros não vai sensibilizar Trump a abrir estreito de Hormuz e não vai resolver El Niño, diz Galípolo",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/subir-juros-nao-vai-sensibilizar-trump-a-abrir-estreito-de-hormuz-e-nao-vai-resolver-el-nino-diz-galipolo.shtml",
-     "hora": "17/12 15h03"
-    },
-    {
-     "veiculo": "Poder360",
-     "titulo": "Subir juros não resolve o El Niño, diz Galípolo sobre combater inflação",
-     "url": "https://www.poder360.com.br/poder-economia/subir-juros-nao-resolve-o-el-nino-diz-galipolo-sobre-combater-inflacao/",
-     "hora": "17/12 14h46"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-17T15:03-03:00"
+   "ultima_iso": "2026-12-17T15:20-03:00"
   },
   {
    "assunto": "\"Desvarios\": A resposta de Gilmar Mendes à saudade declarada de Fux",
@@ -119,7 +185,7 @@
    "ultima_iso": "2026-12-17T15:08-03:00"
   },
   {
-   "assunto": "\"Legado eternizado\": Complexo Esportivo da Zona Leste vai se chamar Lourival Becão em Porto Velho",
+   "assunto": "\"Ninguém está vindo para o Avaí para fazer favor ao clube\", diz Bernardo Franco",
    "secao": "esportes",
    "n_fontes": 1,
    "fontes": [
@@ -130,37 +196,17 @@
    "manchetes": [
     {
      "veiculo": "ge",
-     "titulo": "\"Legado eternizado\": Complexo Esportivo da Zona Leste vai se chamar Lourival Becão em Porto Velho",
-     "url": "https://ge.globo.com/ro/noticia/2026/12/17/legado-eternizado-complexo-esportivo-da-zona-leste-vai-se-chamar-lourival-becao-em-porto-velho.ghtml",
-     "hora": "17/12 14h43"
+     "titulo": "\"Ninguém está vindo para o Avaí para fazer favor ao clube\", diz Bernardo Franco",
+     "url": "https://ge.globo.com/sc/futebol/times/avai/noticia/2026/12/17/ninguem-esta-vindo-para-o-avai-para-fazer-favor-ao-clube-diz-bernardo-franco.ghtml",
+     "hora": "17/12 15h12"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T14:43-03:00"
+   "ultima_iso": "2026-12-17T15:12-03:00"
   },
   {
-   "assunto": "\"Não sou DJ\": Zeca Camargo entrega bastidores de viral ao som de Madonna",
+   "assunto": "'Capitu': filhote de lobo-guará que vive em zoológico no interior de SP é batizada após votação popular",
    "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "\"Não sou DJ\": Zeca Camargo entrega bastidores de viral ao som de Madonna",
-     "url": "https://www.metropoles.com/colunas/lucas-pasin/nao-sou-dj-zeca-camargo-entrega-bastidores-de-viral-ao-som-de-madonna",
-     "hora": "17/12 14h43"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T14:43-03:00"
-  },
-  {
-   "assunto": "'A presidência continua no horizonte', afirma Eduardo Leite, que deixa governo do RS",
-   "secao": "politica",
    "n_fontes": 1,
    "fontes": [
     "g1"
@@ -170,53 +216,13 @@
    "manchetes": [
     {
      "veiculo": "g1",
-     "titulo": "'A presidência continua no horizonte', afirma Eduardo Leite, que deixa governo do RS",
-     "url": "https://g1.globo.com/rs/rio-grande-do-sul/noticia/2026/12/17/eduardo-leite-governo-do-rs-presidencia.ghtml",
-     "hora": "17/12 14h55"
+     "titulo": "'Capitu': filhote de lobo-guará que vive em zoológico no interior de SP é batizada após votação popular",
+     "url": "https://g1.globo.com/sp/sao-jose-do-rio-preto-aracatuba/noticia/2026/12/17/capitu-filhote-de-lobo-guara-que-vive-em-zoologico-no-interior-de-sp-e-batizada-apos-votacao-popular.ghtml",
+     "hora": "17/12 15h15"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T14:55-03:00"
-  },
-  {
-   "assunto": "A corrida contra o tempo dos bancos para evitar mais uma mordida do Leão",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "veja"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Veja",
-     "titulo": "A corrida contra o tempo dos bancos para evitar mais uma mordida do Leão",
-     "url": "https://veja.abril.com.br/economia/a-corrida-contra-o-tempo-dos-bancos-para-evitar-mais-uma-mordida-do-leao/",
-     "hora": "17/12 15h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T15:00-03:00"
-  },
-  {
-   "assunto": "A corrida por vacina de mpox em meio a surto de casos e novas mortes: 'Não é desespero, mas preocupação'",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "bbc"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "BBC News Brasil",
-     "titulo": "A corrida por vacina de mpox em meio a surto de casos e novas mortes: 'Não é desespero, mas preocupação'",
-     "url": "https://www.bbc.com/portuguese/articles/cqz0kk472dylo?at_medium=RSS&at_campaign=rss",
-     "hora": "17/12 14h52"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T14:52-03:00"
+   "ultima_iso": "2026-12-17T15:15-03:00"
   },
   {
    "assunto": "A história do casamento pouco convencional de Warren Buffett e Susie",
@@ -239,7 +245,7 @@
    "ultima_iso": "2026-12-17T15:07-03:00"
   },
   {
-   "assunto": "Al Ahly x Cruzeiro - Mundial de Clubes de Vôlei Masculino 2026 - globoesporte.com",
+   "assunto": "Al Ahly surpreende, vence e elimina Cruzeiro do Mundial de Clube",
    "secao": "esportes",
    "n_fontes": 1,
    "fontes": [
@@ -250,124 +256,57 @@
    "manchetes": [
     {
      "veiculo": "ge",
-     "titulo": "Al Ahly x Cruzeiro - Mundial de Clubes de Vôlei Masculino 2026 - globoesporte.com",
+     "titulo": "Al Ahly surpreende, vence e elimina Cruzeiro do Mundial de Clube",
      "url": "https://ge.globo.com/mg/triangulo-mineiro/volei/jogo/17-12-2026/al-ahly-cruzeiro.ghtml",
-     "hora": "17/12 15h08"
-    },
-    {
-     "veiculo": "ge",
-     "titulo": "Warta Zawiercie x Campinas - Mundial de Clubes de Vôlei Masculino 2026 - globoesporte.com",
-     "url": "https://ge.globo.com/sp/campinas-e-regiao/volei/jogo/17-12-2026/warta-zawiercie-campinas.ghtml",
-     "hora": "17/12 14h58"
+     "hora": "17/12 15h10"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T15:08-03:00"
+   "ultima_iso": "2026-12-17T15:10-03:00"
   },
   {
-   "assunto": "Alvo da Operação Carbono Oculto por ligações com o PCC, fintech BK Bank é liquidada pelo BC",
-   "secao": "brasil",
+   "assunto": "Aluguéis de galpões ainda podem subir, mas localização é decisivo, diz gestor",
+   "secao": "economia",
    "n_fontes": 1,
    "fontes": [
-    "estadao"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Estadão Economia",
-     "titulo": "Alvo da Operação Carbono Oculto por ligações com o PCC, fintech BK Bank é liquidada pelo BC",
-     "url": "https://www.estadao.com.br/economia/alvo-da-operacao-carbono-oculto-por-ligacoes-com-o-pcc-fintech-bk-bank-e-liquidada-pelo-bc/",
-     "hora": "17/12 14h57"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T14:57-03:00"
-  },
-  {
-   "assunto": "Animal marinho em que o macho fica grávido, nada em pé e não tem estômago de verdade também vive no litoral brasileiro: o cavalo-marinho",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
+    "im"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "O Antagonista",
-     "titulo": "Animal marinho em que o macho fica grávido, nada em pé e não tem estômago de verdade também vive no litoral brasileiro: o cavalo-marinho",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/animal-marinho-em-que-o-macho-fica-gravido-nada-em-pe-e-nao-tem-estomago-de-verdade-tambem-vive-no-litoral-brasileiro-o-cavalo-marinho/",
-     "hora": "17/12 14h53"
+     "veiculo": "InfoMoney",
+     "titulo": "Aluguéis de galpões ainda podem subir, mas localização é decisivo, diz gestor",
+     "url": "https://www.infomoney.com.br/onde-investir/alugueis-de-galpoes-ainda-podem-subir-mas-localizacao-e-decisivo-diz-gestor/",
+     "hora": "17/12 15h20"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T14:53-03:00"
+   "ultima_iso": "2026-12-17T15:20-03:00"
   },
   {
-   "assunto": "Anthropic oferece até US$ 100 milhões para testar hipóteses do Claude em biologia",
-   "secao": null,
+   "assunto": "Aquecimento do Atlântico reduz impacto do El Niño no agro, mas há regiões em alerta",
+   "secao": "economia",
    "n_fontes": 1,
    "fontes": [
-    "ex"
+    "im"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Exame",
-     "titulo": "Anthropic oferece até US$ 100 milhões para testar hipóteses do Claude em biologia",
-     "url": "https://exame.com/inteligencia-artificial/anthropic-claude-hipoteses-biologia/",
-     "hora": "17/12 14h49"
+     "veiculo": "InfoMoney",
+     "titulo": "Aquecimento do Atlântico reduz impacto do El Niño no agro, mas há regiões em alerta",
+     "url": "https://www.infomoney.com.br/economia/el-nino-safra-2026-27-riscos-sul-matopiba/",
+     "hora": "17/12 15h15"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T14:49-03:00"
+   "ultima_iso": "2026-12-17T15:15-03:00"
   },
   {
-   "assunto": "Antropóloga, ela começou como estagiária na Ipsos e hoje é diretora: 'Não basta apresentar números'",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "ex"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "Antropóloga, ela começou como estagiária na Ipsos e hoje é diretora: 'Não basta apresentar números'",
-     "url": "https://exame.com/carreira/antropologa-ela-comecou-como-estagiaria-na-ipsos-e-hoje-e-diretora-nao-basta-apresentar-numeros/",
-     "hora": "17/12 14h55"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T14:55-03:00"
-  },
-  {
-   "assunto": "BRB 'continuará 100% público', diz Celina Leão; acordo com governo federal será analisado por Fux",
+   "assunto": "BRB: “Banco continua público\", diz Celina após acordo com União",
    "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "BRB 'continuará 100% público', diz Celina Leão; acordo com governo federal será analisado por Fux",
-     "url": "https://g1.globo.com/df/distrito-federal/noticia/2026/12/17/brb-continuara-100percent-publico-diz-celina-leao-acordo-com-governo-federal-sera-analisado-por-fux.ghtml",
-     "hora": "17/12 14h57"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T14:57-03:00",
-   "pid_provavel": "brb-reuniao-durigan-celina-bc-caixa-fgc"
-  },
-  {
-   "assunto": "Banco Central não descarta chance de recessão na economia brasileira",
-   "secao": null,
    "n_fontes": 1,
    "fontes": [
     "met"
@@ -377,154 +316,33 @@
    "manchetes": [
     {
      "veiculo": "Metrópoles",
-     "titulo": "Banco Central não descarta chance de recessão na economia brasileira",
-     "url": "https://www.metropoles.com/brasil/banco-central-nao-descarta-chance-de-recessao-na-economia-brasileira",
-     "hora": "17/12 14h56"
+     "titulo": "BRB: “Banco continua público\", diz Celina após acordo com União",
+     "url": "https://www.metropoles.com/distrito-federal/brb-banco-continua-publico-diz-celina-apos-acordo-com-uniao",
+     "hora": "17/12 15h11"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T14:56-03:00"
+   "ultima_iso": "2026-12-17T15:11-03:00"
   },
   {
-   "assunto": "Bolsas da Europa fecham em alta com recuperação de tecnologia",
-   "secao": "mundo",
+   "assunto": "Brasileirão 2027: CBF muda regulamento e impacta inscrição e transferências; veja",
+   "secao": "esportes",
    "n_fontes": 1,
    "fontes": [
-    "cnn"
+    "im"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "CNN Brasil",
-     "titulo": "Bolsas da Europa fecham em alta com recuperação de tecnologia",
-     "url": "https://www.cnnbrasil.com.br/economia/money/mercado/bolsas-da-europa-fecham-em-alta-com-recuperacao-de-tecnologia/",
-     "hora": "17/12 14h51"
+     "veiculo": "InfoMoney",
+     "titulo": "Brasileirão 2027: CBF muda regulamento e impacta inscrição e transferências; veja",
+     "url": "https://www.infomoney.com.br/esportes/cbf-transferencias-jogadores-alteracoes-regulamento-brasileirao/",
+     "hora": "17/12 15h15"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T14:51-03:00"
-  },
-  {
-   "assunto": "Brasil deve emitir títulos da dívida nos EUA, na Europa e na China",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "p360"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Poder360",
-     "titulo": "Brasil deve emitir títulos da dívida nos EUA, na Europa e na China",
-     "url": "https://www.poder360.com.br/poder-economia/brasil-deve-emitir-titulos-da-divida-nos-eua-na-europa-e-na-china/",
-     "hora": "17/12 14h55"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T14:55-03:00"
-  },
-  {
-   "assunto": "CNJ manda 102 juízes do Amazonas devolverem R$ 1,9 mi acima do teto e expõe diárias internacionais",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "estadao"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Estadão Política",
-     "titulo": "CNJ manda 102 juízes do Amazonas devolverem R$ 1,9 mi acima do teto e expõe diárias internacionais",
-     "url": "https://www.estadao.com.br/politica/blog-do-fausto-macedo/cnj-manda-102-juizes-do-amazonas-devolverem-r-19-mi-acima-do-teto-e-expoe-diarias-internacionais/",
-     "hora": "17/12 14h51"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T14:51-03:00"
-  },
-  {
-   "assunto": "Cadeirante que atuava como palhaço de rua morre após ser atropelado no RS",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Cadeirante que atuava como palhaço de rua morre após ser atropelado no RS",
-     "url": "https://g1.globo.com/rs/rio-grande-do-sul/noticia/2026/12/17/cadeirante-palhaco-de-rua-morte-atropelamento-rs.ghtml",
-     "hora": "17/12 14h46"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T14:46-03:00"
-  },
-  {
-   "assunto": "Cadu Xavier anuncia presidente da Fundase e define diretoria da Agência Desenvolve RN",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Cadu Xavier anuncia presidente da Fundase e define diretoria da Agência Desenvolve RN",
-     "url": "https://g1.globo.com/rn/rio-grande-do-norte/noticia/2026/12/17/cadu-xavier-anuncia-presidente-da-fundase-e-define-diretoria-da-agencia-desenvolve-rn.ghtml",
-     "hora": "17/12 14h52"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T14:52-03:00"
-  },
-  {
-   "assunto": "Campeão pelo Nacional-AM, equatoriano Kevin Mercado vai disputar o Goianão pelo CRAC",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Campeão pelo Nacional-AM, equatoriano Kevin Mercado vai disputar o Goianão pelo CRAC",
-     "url": "https://ge.globo.com/am/futebol/times/nacional-am/noticia/2026/12/17/campeao-pelo-nacional-am-equatoriano-kevin-mercado-vai-disputar-o-goianao-pelo-crac.ghtml",
-     "hora": "17/12 14h41"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T14:41-03:00"
-  },
-  {
-   "assunto": "Caso de influenciadora que sofreu queimaduras reacende alerta sobre riscos do bronzeamento artificial",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "veja"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Veja",
-     "titulo": "Caso de influenciadora que sofreu queimaduras reacende alerta sobre riscos do bronzeamento artificial",
-     "url": "https://veja.abril.com.br/saude/caso-de-influenciadora-que-sofreu-queimaduras-reacende-alerta-sobre-riscos-do-bronzeamento-artificial/",
-     "hora": "17/12 14h43"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-17T14:43-03:00",
-   "lixo": true
+   "ultima_iso": "2026-12-17T15:15-03:00"
   },
   {
    "assunto": "Ceará terá 170 voos extras na alta temporada entre dezembro e janeiro",
@@ -547,24 +365,64 @@
    "ultima_iso": "2026-12-17T15:06-03:00"
   },
   {
-   "assunto": "Coligação de Calheiros usa decisão de Dino contra Deltan para tentar barrar diplomação de rival",
-   "secao": "politica",
+   "assunto": "Centro Histórico de Cuiabá terá festa gratuita com bolo de 34 metros para celebrar aniversário de tombamento",
+   "secao": null,
    "n_fontes": 1,
    "fontes": [
-    "gp"
+    "g1"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Gazeta do Povo República",
-     "titulo": "Coligação de Calheiros usa decisão de Dino contra Deltan para tentar barrar diplomação de rival",
-     "url": "https://www.gazetadopovo.com.br/republica/coligacao-de-calheiros-usa-decisao-de-dino-contra-deltan-para-tentar-barrar-diplomacao-de-rival/",
-     "hora": "17/12 14h52"
+     "veiculo": "g1",
+     "titulo": "Centro Histórico de Cuiabá terá festa gratuita com bolo de 34 metros para celebrar aniversário de tombamento",
+     "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/17/centro-historico-de-cuiaba-tera-festa-gratuita-com-bolo-de-34-metros-para-celebrar-aniversario-de-tombamento.ghtml",
+     "hora": "17/12 15h18"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T14:52-03:00"
+   "ultima_iso": "2026-12-17T15:18-03:00"
+  },
+  {
+   "assunto": "Com 3 sócios e 12 agentes de IA, empresa chega a US$ 300 mil em receita anual em 12 semanas",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "ex"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Com 3 sócios e 12 agentes de IA, empresa chega a US$ 300 mil em receita anual em 12 semanas",
+     "url": "https://exame.com/inteligencia-artificial/com-3-socios-e-12-agentes-de-ia-empresa-chega-a-us-300-mil-em-receita-anual-em-12-semanas/",
+     "hora": "17/12 15h10"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T15:10-03:00"
+  },
+  {
+   "assunto": "Com presença de torcida, ASA confirma local do segundo amistoso da pré-temporada",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Com presença de torcida, ASA confirma local do segundo amistoso da pré-temporada",
+     "url": "https://ge.globo.com/al/futebol/times/asa/noticia/2026/12/17/com-presenca-de-torcida-asa-confirma-local-do-segundo-amistoso-da-pre-temporada.ghtml",
+     "hora": "17/12 15h12"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T15:12-03:00"
   },
   {
    "assunto": "Como evitar o ganho de peso nas festas de fim de ano? Veja 10 dicas",
@@ -587,46 +445,6 @@
    "ultima_iso": "2026-12-17T15:04-03:00"
   },
   {
-   "assunto": "Copinha 2027: veja a tabela da primeira fase nas cidades do Alto Tietê",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Copinha 2027: veja a tabela da primeira fase nas cidades do Alto Tietê",
-     "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/futebol/copa-sp-de-futebol-junior/noticia/2026/12/17/copinha-2027-veja-a-tabela-da-primeira-fase-nas-cidades-do-alto-tiete.ghtml",
-     "hora": "17/12 14h50"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T14:50-03:00"
-  },
-  {
-   "assunto": "Coritiba define Vila Capanema como palco da estreia no Paranaense; veja detalhes",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Coritiba define Vila Capanema como palco da estreia no Paranaense; veja detalhes",
-     "url": "https://ge.globo.com/pr/futebol/times/coritiba/noticia/2026/12/17/coritiba-define-vila-capanema-como-palco-da-estreia-no-paranaense-veja-detalhes.ghtml",
-     "hora": "17/12 15h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T15:00-03:00"
-  },
-  {
    "assunto": "Creme dental que liderava o mercado brasileiro sumiu das prateleiras depois de uma decisão do Cade nos anos 1990 e deu lugar a outra marca: a história da Kolynos",
    "secao": "economia",
    "n_fontes": 1,
@@ -645,18 +463,258 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-17T15:03-03:00"
+  },
+  {
+   "assunto": "Crusoé: Soraya diz ter sido ameaçada no governo Bolsonaro por ter filho trans",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Crusoé: Soraya diz ter sido ameaçada no governo Bolsonaro por ter filho trans",
+     "url": "https://oantagonista.com.br/brasil/crusoe-soraya-diz-ter-sido-ameacada-no-governo-bolsonaro-por-ter-filho-trans/",
+     "hora": "17/12 15h09"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T15:09-03:00"
+  },
+  {
+   "assunto": "Câmara de Votorantim vota aumento de taxa na conta de luz e cobrança de lixo para terrenos vazios",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Câmara de Votorantim vota aumento de taxa na conta de luz e cobrança de lixo para terrenos vazios",
+     "url": "https://g1.globo.com/sp/sorocaba-jundiai/noticia/2026/12/17/camara-de-votorantim-vota-aumento-de-taxa-na-conta-de-luz-e-cobranca-de-lixo-para-terrenos-vazios.ghtml",
+     "hora": "17/12 15h09"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T15:09-03:00"
+  },
+  {
+   "assunto": "Durigan estima impacto de R$ 100 bi de aumento do teto do Simples",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "icl"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Durigan estima impacto de R$ 100 bi de aumento do teto do Simples",
+     "url": "https://iclnoticias.com.br/economia/durigan-impacto-100-bi-teto-do-simples/",
+     "hora": "17/12 15h15"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T15:15-03:00"
+  },
+  {
+   "assunto": "Ela ajudou a criar o Claude — e agora tem uma fortuna de R$ 184,5 bilhões",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "ex"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Ela ajudou a criar o Claude — e agora tem uma fortuna de R$ 184,5 bilhões",
+     "url": "https://exame.com/inteligencia-artificial/daniela-amodei-fortuna-claude-anthropic/",
+     "hora": "17/12 15h08"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T15:08-03:00"
+  },
+  {
+   "assunto": "Estádio de futebol americano nos EUA sediará final da Copa Ouro de 2027",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "veja"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Estádio de futebol americano nos EUA sediará final da Copa Ouro de 2027",
+     "url": "https://veja.abril.com.br/esporte/estadio-de-futebol-americano-nos-eua-sediara-final-da-copa-ouro-de-2027/",
+     "hora": "17/12 15h09"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T15:09-03:00"
+  },
+  {
+   "assunto": "Exercício em excesso pode acelerar envelhecimento de órgãos, sugere estudo",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Exercício em excesso pode acelerar envelhecimento de órgãos, sugere estudo",
+     "url": "https://www.metropoles.com/saude/exercicio-em-excesso-pode-acelerar-envelhecimento-de-orgaos-sugere-estudo",
+     "hora": "17/12 15h05"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T15:05-03:00"
+  },
+  {
+   "assunto": "Fernando de Noronha divulga programação de Natal a uma semana da festa",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Fernando de Noronha divulga programação de Natal a uma semana da festa",
+     "url": "https://g1.globo.com/pe/pernambuco/blog/viver-noronha/post/2026/12/17/fernando-de-noronha-divulga-programacao-de-natal-a-uma-semana-da-festa.ghtml",
+     "hora": "17/12 15h14"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T15:14-03:00"
+  },
+  {
+   "assunto": "Fim de Ano: veja onde encomendar ceias para o Natal e Réveillon no litoral de SP",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Fim de Ano: veja onde encomendar ceias para o Natal e Réveillon no litoral de SP",
+     "url": "https://g1.globo.com/sp/santos-regiao/culinaria-013/noticia/2026/12/17/fim-de-ano-veja-onde-encomendar-ceias-para-o-natal-e-reveillon-no-litoral-de-sp.ghtml",
+     "hora": "17/12 15h12"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T15:12-03:00"
+  },
+  {
+   "assunto": "Flamengo anuncia que fará filme de ficção, dirigido por José Padilha, sobre história do mascote urubu",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Flamengo anuncia que fará filme de ficção, dirigido por José Padilha, sobre história do mascote urubu",
+     "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/17/flamengo-anuncia-que-fara-filme-de-ficcao-dirigido-por-jose-padilha-sobre-historia-do-mascote-urubu.ghtml",
+     "hora": "17/12 15h09"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T15:09-03:00"
+  },
+  {
+   "assunto": "Governo Eisenkot aprova 3.000 novas moradias em assentamentos na Cisjordânia",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "veja"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Governo Eisenkot aprova 3.000 novas moradias em assentamentos na Cisjordânia",
+     "url": "https://veja.abril.com.br/mundo/governo-eisenkot-aprova-3-000-novas-moradias-em-assentamentos-na-cisjordania/",
+     "hora": "17/12 15h04"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T15:04-03:00"
+  },
+  {
+   "assunto": "Guarda municipal é preso suspeito de trocar mensagens de cunho sexual com adolescente de 13 anos no Paraná",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Guarda municipal é preso suspeito de trocar mensagens de cunho sexual com adolescente de 13 anos no Paraná",
+     "url": "https://g1.globo.com/pr/oeste-sudoeste/noticia/2026/12/17/guarda-municipal-e-preso-suspeito-de-trocar-mensagens-com-adolescente.ghtml",
+     "hora": "17/12 15h18"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T15:18-03:00"
+  },
+  {
+   "assunto": "Incêndios no Amapá: Corpo de Bombeiros registra redução nos atendimentos em dezembro",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Incêndios no Amapá: Corpo de Bombeiros registra redução nos atendimentos em dezembro",
+     "url": "https://g1.globo.com/ap/amapa/noticia/2026/12/17/incendios-no-amapa-corpo-de-bombeiros-registra-reducao-nos-atendimentos-em-dezembro.ghtml",
+     "hora": "17/12 15h14"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T15:14-03:00"
   }
  ],
  "em_pautas": {
-  "lula-elias-rosa-ministro-defesa": {
+  "torres-pede-reducao-pena-dosimetria": {
    "secao": "politica",
    "n_fontes": 1,
    "manchetes": [
     {
-     "veiculo": "Revista Oeste",
-     "titulo": "Quem é Márcio Elias Rosa, o novo ministro da Defesa",
-     "url": "https://revistaoeste.com/politica/quem-e-marcio-elias-rosa-o-novo-ministro-da-defesa/",
-     "hora": "17/12 14h52"
+     "veiculo": "O Antagonista",
+     "titulo": "STF inicia revisão das penas após validação da Lei da Dosimetria",
+     "url": "https://oantagonista.com.br/brasil/stf-inicia-revisao-das-penas-apos-validacao-da-lei-da-dosimetria/",
+     "hora": "17/12 15h15"
     }
    ]
   }
@@ -672,7 +730,7 @@
    "ultima": "17/12 11h14",
    "ultima_iso": "2026-12-17T11:14-03:00",
    "pauta_atualizada_em": "2026-12-17T10:48-03:00",
-   "horas_sem_atualizar": 4.4,
+   "horas_sem_atualizar": 4.6,
    "principal": true,
    "manchetes": [
     {
@@ -694,7 +752,7 @@
    "ultima": "17/12 10h39",
    "ultima_iso": "2026-12-17T10:39-03:00",
    "pauta_atualizada_em": "2026-12-16T18:48-03:00",
-   "horas_sem_atualizar": 20.4,
+   "horas_sem_atualizar": 20.6,
    "principal": true,
    "manchetes": [
     {
@@ -723,7 +781,7 @@
    "ultima": "17/12 14h25",
    "ultima_iso": "2026-12-17T14:25-03:00",
    "pauta_atualizada_em": "2026-12-16T18:48-03:00",
-   "horas_sem_atualizar": 20.4,
+   "horas_sem_atualizar": 20.6,
    "principal": true,
    "manchetes": [
     {
@@ -757,7 +815,7 @@
    "ultima": "17/12 11h12",
    "ultima_iso": "2026-12-17T11:12-03:00",
    "pauta_atualizada_em": "2026-12-17T06:56-03:00",
-   "horas_sem_atualizar": 8.2,
+   "horas_sem_atualizar": 8.4,
    "principal": false,
    "manchetes": [
     {
@@ -784,7 +842,7 @@
    "ultima": "17/12 10h55",
    "ultima_iso": "2026-12-17T10:55-03:00",
    "pauta_atualizada_em": "2026-12-15T00:00-03:00",
-   "horas_sem_atualizar": 63.2,
+   "horas_sem_atualizar": 63.4,
    "principal": false,
    "manchetes": [
     {
@@ -792,6 +850,27 @@
      "titulo": "Galípolo diz que solução para crise do BRB deve priorizar clientes e credores",
      "url": "https://g1.globo.com/df/distrito-federal/noticia/2026/12/17/encontrar-solucao-para-o-brb-visa-preservar-clientes-e-credores-diz-presidente-do-banco-central.ghtml",
      "hora": "17/12 10h55"
+    }
+   ]
+  },
+  "torres-pede-reducao-pena-dosimetria": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "17/12 15h15",
+   "ultima_iso": "2026-12-17T15:15-03:00",
+   "pauta_atualizada_em": "2026-12-17T14:48-03:00",
+   "horas_sem_atualizar": 0.6,
+   "principal": true,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "STF inicia revisão das penas após validação da Lei da Dosimetria",
+     "url": "https://oantagonista.com.br/brasil/stf-inicia-revisao-das-penas-apos-validacao-da-lei-da-dosimetria/",
+     "hora": "17/12 15h15"
     }
    ]
   },
@@ -805,7 +884,7 @@
    "ultima": "17/12 09h55",
    "ultima_iso": "2026-12-17T09:55-03:00",
    "pauta_atualizada_em": "2026-12-16T21:48-03:00",
-   "horas_sem_atualizar": 17.4,
+   "horas_sem_atualizar": 17.6,
    "principal": true,
    "manchetes": [
     {
@@ -817,18 +896,17 @@
    ]
   },
   "bc-rpm-pib-2026-2027-revisao": {
-   "n": 3,
-   "n_fontes": 3,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
     "cc",
-    "icl",
-    "jp"
+    "icl"
    ],
-   "n_fontes_90min": 2,
+   "n_fontes_90min": 1,
    "ultima": "17/12 14h02",
    "ultima_iso": "2026-12-17T14:02-03:00",
    "pauta_atualizada_em": "2026-12-17T08:39-03:00",
-   "horas_sem_atualizar": 6.5,
+   "horas_sem_atualizar": 6.7,
    "principal": true,
    "manchetes": [
     {
@@ -842,12 +920,6 @@
      "titulo": "BC reduz pela metade projeção de crescimento do PIB em 2027, de 1,4% para 0,7%",
      "url": "https://iclnoticias.com.br/economia/bc-reduz-pela-metade-projecao-de/",
      "hora": "17/12 12h12"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "BC corta de 1,4% para 0,7% estimativa de crescimento do PIB em 2027",
-     "url": "https://jovempan.com.br/economia/bc-corta-de-14-para-07-estimativa-de-crescimento-do-pib-em-2027/",
-     "hora": "17/12 11h38"
     }
    ]
   },
@@ -867,7 +939,7 @@
    "ultima": "17/12 14h52",
    "ultima_iso": "2026-12-17T14:52-03:00",
    "pauta_atualizada_em": "2026-12-17T10:32-03:00",
-   "horas_sem_atualizar": 4.6,
+   "horas_sem_atualizar": 4.8,
    "principal": true,
    "manchetes": [
     {
@@ -1524,7 +1596,7 @@
    "em": "2026-12-17T14:27-03:00"
   }
  ],
- "breves_no_feed": 42,
+ "breves_no_feed": 37,
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
@@ -1547,38 +1619,38 @@
    ]
   },
   {
-   "assunto": "Subir juros não vai sensibilizar Trump a abrir estreito de Hormuz e não vai resolver El Niño, diz Galípolo",
-   "secao": "economia",
+   "assunto": "Moraes concede prisão domiciliar a Rodrigo Bacellar, ex-presidente da Alerj",
+   "secao": "politica",
    "n_fontes": 2,
    "manchetes": [
     {
-     "veiculo": "Folha Mercado",
-     "titulo": "Subir juros não vai sensibilizar Trump a abrir estreito de Hormuz e não vai resolver El Niño, diz Galípolo",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/subir-juros-nao-vai-sensibilizar-trump-a-abrir-estreito-de-hormuz-e-nao-vai-resolver-el-nino-diz-galipolo.shtml",
-     "hora": "17/12 15h03"
+     "veiculo": "CartaCapital",
+     "titulo": "Moraes concede prisão domiciliar a Rodrigo Bacellar, ex-presidente da Alerj",
+     "url": "https://www.cartacapital.com.br/politica/moraes-concede-prisao-domiciliar-a-rodrigo-bacellar-ex-presidente-da-alerj/",
+     "hora": "17/12 15h20"
     },
     {
-     "veiculo": "Poder360",
-     "titulo": "Subir juros não resolve o El Niño, diz Galípolo sobre combater inflação",
-     "url": "https://www.poder360.com.br/poder-economia/subir-juros-nao-resolve-o-el-nino-diz-galipolo-sobre-combater-inflacao/",
-     "hora": "17/12 14h46"
+     "veiculo": "Metrópoles",
+     "titulo": "Moraes autoriza prisão domiciliar de Rodrigo Bacellar por motivo de saúde",
+     "url": "https://www.metropoles.com/brasil/moraes-autoriza-prisao-domiciliar-de-rodrigo-bacellar-por-motivo-de-saude",
+     "hora": "17/12 15h05"
     }
    ]
   }
  ],
- "ultima_rodada": "2026-12-17T14:51-03:00",
+ "ultima_rodada": "2026-12-17T15:13-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 6 h",
   "CNN Brasil": "ok: 60 itens, 60 nas últimas 6 h",
   "Agência Brasil": "ok: 10 itens, 10 nas últimas 6 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 6 h",
   "g1": "ok: 100 itens, 100 nas últimas 6 h",
-  "g1 Política": "ok: 100 itens, 20 nas últimas 6 h",
+  "g1 Política": "ok: 100 itens, 21 nas últimas 6 h",
   "g1 Economia": "ok: 100 itens, 7 nas últimas 6 h",
   "g1 Mundo": "ok: 100 itens, 11 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 6 h",
   "ge": "ok: 100 itens, 100 nas últimas 6 h",
-  "Folha Poder": "ok: 100 itens, 19 nas últimas 6 h",
+  "Folha Poder": "ok: 100 itens, 18 nas últimas 6 h",
   "Folha Mercado": "ok: 100 itens, 34 nas últimas 6 h",
   "Folha Cotidiano": "ok: 100 itens, 10 nas últimas 6 h",
   "Folha Mundo": "ok: 100 itens, 5 nas últimas 6 h",
@@ -1586,20 +1658,20 @@
   "Folha Esporte": "ok: 100 itens, 7 nas últimas 6 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 6 h",
   "BBC News Brasil": "ok: 31 itens, 3 nas últimas 6 h",
-  "Agência Senado": "ok: 15 itens, 15 nas últimas 6 h",
+  "Agência Senado": "ok: 15 itens, 14 nas últimas 6 h",
   "Agência Câmara": "ok: 20 itens, 12 nas últimas 6 h",
   "Estadão Política": "ok: 20 itens, 20 nas últimas 6 h",
   "Estadão Economia": "ok: 20 itens, 18 nas últimas 6 h",
   "Estadão Brasil": "ok: 20 itens, 1 nas últimas 6 h",
   "Estadão Internacional": "ok: 20 itens, 4 nas últimas 6 h",
-  "O Globo": "ok: 100 itens, 71 nas últimas 6 h",
-  "Valor Econômico": "ok: 100 itens, 65 nas últimas 6 h",
+  "O Globo": "ok: 100 itens, 68 nas últimas 6 h",
+  "Valor Econômico": "ok: 100 itens, 61 nas últimas 6 h",
   "Exame": "ok: 25 itens, 25 nas últimas 6 h",
   "Veja": "ok: 20 itens, 20 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 4 nas últimas 6 h",
   "DW Brasil": "ok: 68 itens, 5 nas últimas 6 h",
-  "Gazeta do Povo República": "ok: 91 itens, 15 nas últimas 6 h",
-  "Gazeta do Povo Economia": "ok: 44 itens, 12 nas últimas 6 h",
+  "Gazeta do Povo República": "ok: 91 itens, 13 nas últimas 6 h",
+  "Gazeta do Povo Economia": "ok: 44 itens, 11 nas últimas 6 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 6 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
