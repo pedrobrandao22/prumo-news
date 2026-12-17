@@ -1,126 +1,138 @@
 {
- "gerado": "2026-12-16T22:06-03:00",
- "desde": "2026-12-16T21:41-03:00",
- "feed_atualizado_em": "2026-12-16T21:51:00-03:00",
+ "gerado": "2026-12-16T22:33-03:00",
+ "desde": "2026-12-16T22:03-03:00",
+ "feed_atualizado_em": "2026-12-16T22:13:00-03:00",
  "resumo": {
-  "manchetes": 58,
-  "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 44,
-  "pautas_com_novidade": 2,
+  "manchetes": 44,
+  "assuntos_novos_relevantes": 1,
+  "assuntos_novos": 38,
+  "pautas_com_novidade": 1,
   "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 6,
-  "acionar_itens": 0,
-  "ja_avaliados": 1
+  "pautas_com_relatos": 7,
+  "acionar_itens": 2,
+  "ja_avaliados": 2
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (44 assuntos fora do feed, 6 pautas com relatos, 1 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "dado oficial (Senado Federal): O Senado aprovou o PLP 45/2026 por 54 votos a 12.; dado oficial (Senado Federal): O Senado aprovou o PLP 321/2026.",
+ "acionar_itens": [
+  {
+   "tipo": "oficial",
+   "id": "senado-vot-7133",
+   "pid": null,
+   "titulo": "O Senado aprovou o PLP 45/2026 por 54 votos a 12.",
+   "motivo": "dado oficial (Senado Federal): O Senado aprovou o PLP 45/2026 por 54 votos a 12.",
+   "acao": "nova"
+  },
+  {
+   "tipo": "oficial",
+   "id": "senado-vot-7134",
+   "pid": null,
+   "titulo": "O Senado aprovou o PLP 321/2026.",
+   "motivo": "dado oficial (Senado Federal): O Senado aprovou o PLP 321/2026.",
+   "acao": "nova"
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Senado aprova nova rodada do Desenrola e prorrogação do Gás do Povo",
+   "assunto": "Senado aprova MP do programa Desenrola 3.0 com jabutis",
    "secao": "politica",
-   "n_fontes": 2,
+   "n_fontes": 3,
    "fontes": [
-    "met",
-    "oglobo"
+    "folha",
+    "jp",
+    "valor"
    ],
    "ja_e_breve": true,
-   "relevante": false,
+   "relevante": true,
    "manchetes": [
     {
-     "veiculo": "Metrópoles",
-     "titulo": "Senado aprova nova rodada do Desenrola e prorrogação do Gás do Povo",
-     "url": "https://www.metropoles.com/brasil/senado-aprova-nova-rodada-do-desenrola-e-prorrogacao-do-gas-do-povo",
-     "hora": "16/12 21h56"
+     "veiculo": "Valor Econômico",
+     "titulo": "Senado aprova MP do programa Desenrola 3.0 com jabutis",
+     "url": "https://valor.globo.com/politica/noticia/2026/12/16/senado-aprova-mp-do-programa-desenrola-30-com-jabutis.ghtml",
+     "hora": "16/12 22h25"
     },
     {
-     "veiculo": "O Globo",
-     "titulo": "Senado aprova MP do novo Desenrola com mudanças e texto volta à Câmara",
-     "url": "https://oglobo.globo.com/economia/noticia/2026/12/16/senado-aprova-mp-do-novo-desenrola-com-mudancas-e-texto-volta-a-camara.ghtml",
-     "hora": "16/12 21h49"
+     "veiculo": "Jovem Pan",
+     "titulo": "Senado aprova MP do Desenrola 3; medida tem trecho que prorroga Gás do Povo até 2031",
+     "url": "https://jovempan.com.br/politica/senado-aprova-mp-do-desenrola-3-medida-tem-trecho-que-prorroga-gas-do-povo-ate-2031/",
+     "hora": "16/12 22h20"
+    },
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "Senado aprova Desenrola 3.0 com versão para MEIs; texto volta à Câmara",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/senado-aprova-desenrola-30-com-versao-para-meis-texto-volta-a-camara.shtml",
+     "hora": "16/12 22h13"
     }
    ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-16T21:56-03:00"
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-16T22:25-03:00"
   },
   {
-   "assunto": "+Milionária hoje: resultado do concurso 416 e números sorteados",
-   "secao": null,
-   "n_fontes": 1,
+   "assunto": "Senado aprova política de diagnóstico e novas regras de compras no SUS",
+   "secao": "politica",
+   "n_fontes": 4,
    "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "+Milionária hoje: resultado do concurso 416 e números sorteados",
-     "url": "https://g1.globo.com/loterias/milionaria/noticia/2026/12/16/milionaria-hoje-resultado-do-concurso-416-e-numeros-sorteados.ghtml",
-     "hora": "16/12 21h46"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Dia de Sorte hoje: resultado do concurso 1374 e números sorteados",
-     "url": "https://g1.globo.com/loterias/dia-de-sorte/noticia/2026/12/16/dia-de-sorte-hoje-resultado-do-concurso-1374-e-numeros-sorteados.ghtml",
-     "hora": "16/12 21h46"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Super Sete hoje: resultado do concurso 935 e números sorteados",
-     "url": "https://g1.globo.com/loterias/super-sete/noticia/2026/12/16/super-sete-hoje-resultado-do-concurso-935-e-numeros-sorteados.ghtml",
-     "hora": "16/12 21h46"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Lotomania hoje: resultado do concurso 3012 e números sorteados",
-     "url": "https://g1.globo.com/loterias/lotomania/noticia/2026/12/16/lotomania-hoje-resultado-do-concurso-3012-e-numeros-sorteados.ghtml",
-     "hora": "16/12 21h46"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T21:46-03:00"
-  },
-  {
-   "assunto": "A bolha de IA agora preocupa os chefes dos juros e do dinheiro do mundo",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
+    "agsenado",
     "folha"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
+     "veiculo": "Agência Senado",
+     "titulo": "Senado aprova política de diagnóstico e novas regras de compras no SUS",
+     "url": "https://www12.senado.leg.br/noticias/materias/2026/12/16/senado-aprova-politica-de-diagnostico-e-novas-regras-de-compras-no-sus",
+     "hora": "16/12 22h29"
+    },
+    {
      "veiculo": "Folha Mercado",
-     "titulo": "A bolha de IA agora preocupa os chefes dos juros e do dinheiro do mundo",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/viniciustorres/2026/12/a-bolha-de-ia-agora-preocupa-os-chefes-dos-juros-e-do-dinheiro-do-mundo.shtml",
-     "hora": "16/12 21h50"
+     "titulo": "Senado aprova política nacional para estimular economia circular no país",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/economia-sustentavel/2026/12/senado-aprova-politica-nacional-para-estimular-economia-circular-no-pais.shtml",
+     "hora": "16/12 22h16"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Senado aprova projeto de lei que cria regras econômicas para aumentar a concorrência do mercado digital",
+     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/16/senado-aprova-projeto-de-lei-que-cria-regras-economicas-para-aumentar-a-concorrencia-do-mercado-digital.ghtml",
+     "hora": "16/12 22h28"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Resumão diário do JN: temporal provoca caos em SP, deixa carros submersos e causa mais de mil quilômetros de congestionamento; Senado aprova projeto que cria regras econômicas para",
+     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/16/resumao-diario-do-jn-temporal-provoca-caos-em-sp-deixa-carros-submersos-e-causa-mais-de-mil-quilometros-de-congestionamento-senado-aprova-projeto-que-cria-regras-economicas-para-aumentar-a-concorrencia-do-mercado-digital.ghtml",
+     "hora": "16/12 22h20"
+    },
+    {
+     "veiculo": "Agência Câmara",
+     "titulo": "Câmara aprova projeto que cria o Dia Nacional do Ceará, do Cearense e da Cearense",
+     "url": "https://www.camara.leg.br/noticias/1330715-camara-aprova-projeto-que-cria-o-dia-nacional-do-ceara-do-cearense-e-da-cearense",
+     "hora": "16/12 22h20"
     }
    ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T21:50-03:00"
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-16T22:29-03:00"
   },
   {
-   "assunto": "Alesp aprova orçamento de R$ 411,2 bilhões para SP em 2027, aumento de 7,5% em relação a 2026",
+   "assunto": "A Fazenda 18: Sérgio ou Ariela? Veja quem leva a melhor na enquete da final",
    "secao": "economia",
    "n_fontes": 1,
    "fontes": [
-    "g1"
+    "met"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "g1",
-     "titulo": "Alesp aprova orçamento de R$ 411,2 bilhões para SP em 2027, aumento de 7,5% em relação a 2026",
-     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/16/alesp-aprova-orcamento-de-r-4112-bilhoes-para-sp-em-2027-aumento-de-75percent-em-relacao-a-2026.ghtml",
-     "hora": "16/12 21h58"
+     "veiculo": "Metrópoles",
+     "titulo": "A Fazenda 18: Sérgio ou Ariela? Veja quem leva a melhor na enquete da final",
+     "url": "https://www.metropoles.com/entretenimento/a-fazenda-18-sergio-ou-ariela-veja-quem-leva-a-melhor-na-enquete-da-final",
+     "hora": "16/12 22h16"
     }
    ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T21:58-03:00"
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-16T22:16-03:00",
+   "lixo": true
   },
   {
    "assunto": "Anvisa proíbe importação de insumos para canetas emagrecedoras",
@@ -143,68 +155,28 @@
    "ultima_iso": "2026-12-16T22:04-03:00"
   },
   {
-   "assunto": "Aqui não!",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Aqui não!",
-     "url": "https://ge.globo.com/blogs/blog-do-mario-alberto/post/2026/12/16/aqui-nao.ghtml",
-     "hora": "16/12 21h47"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T21:47-03:00"
-  },
-  {
-   "assunto": "Carro elétrico dá choque ao passar por alagamento? Saiba o que pode acontecer",
-   "secao": "brasil",
+   "assunto": "Argentina muda regras de eleições a menos de um ano do pleito, em vitória para Milei",
+   "secao": "mundo",
    "n_fontes": 1,
    "fontes": [
     "folha"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Mercado",
-     "titulo": "Carro elétrico dá choque ao passar por alagamento? Saiba o que pode acontecer",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/carro-eletrico-da-choque-ao-passar-por-alagamento-saiba-o-que-pode-acontecer.shtml",
-     "hora": "16/12 21h45"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T21:45-03:00"
-  },
-  {
-   "assunto": "Começa a valer, em todo o país, a nova escala de trabalho 5x2",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
    ],
    "ja_e_breve": true,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "g1",
-     "titulo": "Começa a valer, em todo o país, a nova escala de trabalho 5x2",
-     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/16/comeca-a-valer-em-todo-o-pais-a-nova-escala-de-trabalho-5x2.ghtml",
-     "hora": "16/12 21h49"
+     "veiculo": "Folha Mundo",
+     "titulo": "Argentina muda regras de eleições a menos de um ano do pleito, em vitória para Milei",
+     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/argentina-muda-regras-de-eleicoes-a-menos-de-um-ano-do-pleito-em-vitoria-para-milei.shtml",
+     "hora": "16/12 22h19"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T21:49-03:00"
+   "ultima_iso": "2026-12-16T22:19-03:00"
   },
   {
-   "assunto": "Dark Lab amplia atuação para além das academias e aposta na cultura pop",
-   "secao": null,
+   "assunto": "Assembleia aprova orçamento de R$ 21,3 bilhões para o Tocantins em 2027",
+   "secao": "economia",
    "n_fontes": 1,
    "fontes": [
     "g1"
@@ -214,76 +186,56 @@
    "manchetes": [
     {
      "veiculo": "g1",
-     "titulo": "Dark Lab amplia atuação para além das academias e aposta na cultura pop",
-     "url": "https://g1.globo.com/especial-publicitario/dark-lab/noticia/2026/12/16/dark-lab-amplia-atuacao-para-alem-das-academias-e-aposta-na-cultura-pop.ghtml",
-     "hora": "16/12 21h44"
+     "titulo": "Assembleia aprova orçamento de R$ 21,3 bilhões para o Tocantins em 2027",
+     "url": "https://g1.globo.com/to/tocantins/noticia/2026/12/16/assembleia-aprova-orcamento-de-r-213-bilhoes-para-o-tocantins-em-2027.ghtml",
+     "hora": "16/12 22h17"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T21:44-03:00"
+   "ultima_iso": "2026-12-16T22:17-03:00"
   },
   {
-   "assunto": "Dono de casa na Asa Sul amplia o imóvel sobre área pública sem autorização e descobre que o DF Legal pode notificar, embargar e demolir o puxadinho em Brasília",
-   "secao": null,
+   "assunto": "Brasília Basquete vence Osasco e alcança segunda vitória consecutiva no NBB",
+   "secao": "esportes",
    "n_fontes": 1,
    "fontes": [
-    "antag"
+    "met"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "O Antagonista",
-     "titulo": "Dono de casa na Asa Sul amplia o imóvel sobre área pública sem autorização e descobre que o DF Legal pode notificar, embargar e demolir o puxadinho em Brasília",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/dono-de-casa-na-asa-sul-amplia-o-imovel-sobre-area-publica-sem-autorizacao-e-descobre-que-o-df-legal-pode-notificar-embargar-e-demolir-o-puxadinho-em-brasilia/",
-     "hora": "16/12 21h43"
+     "veiculo": "Metrópoles",
+     "titulo": "Brasília Basquete vence Osasco e alcança segunda vitória consecutiva no NBB",
+     "url": "https://www.metropoles.com/esportes/brasilia-basquete-vence-osasco-e-alcanca-segunda-vitoria-consecutiva-no-nbb",
+     "hora": "16/12 22h20"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T21:43-03:00"
+   "ultima_iso": "2026-12-16T22:20-03:00"
   },
   {
-   "assunto": "Emprego, renda e produtividade: o que a economia ganha com o fim da escala 6×1",
-   "secao": null,
+   "assunto": "Chuvas: CET não tem previsão para liberar carros ilhados na Marginal Tietê",
+   "secao": "brasil",
    "n_fontes": 1,
    "fontes": [
-    "icl"
+    "met"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "ICL Notícias",
-     "titulo": "Emprego, renda e produtividade: o que a economia ganha com o fim da escala 6×1",
-     "url": "https://iclnoticias.com.br/economia/emprego-economia-ganha-fim-escala-6x1/",
-     "hora": "16/12 22h02"
+     "veiculo": "Metrópoles",
+     "titulo": "Chuvas: CET não tem previsão para liberar carros ilhados na Marginal Tietê",
+     "url": "https://www.metropoles.com/sao-paulo/chuvas-cet-nao-tem-previsao-para-liberar-carros-ilhados-na-marginal-tiete",
+     "hora": "16/12 22h14"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T22:02-03:00"
+   "ultima_iso": "2026-12-16T22:14-03:00"
   },
   {
-   "assunto": "Fábricas de iates em SC mudam rota na maré baixa e gigante fatura R$ 670 mi",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "ex"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "Fábricas de iates em SC mudam rota na maré baixa e gigante fatura R$ 670 mi",
-     "url": "https://exame.com/negocios/fabricas-de-iates-em-sc-mudam-rota-na-mare-baixa-e-gigante-fatura-r-670-mi/",
-     "hora": "16/12 21h59"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T21:59-03:00"
-  },
-  {
-   "assunto": "GDF pede a Fux suspensão de processo contra União no caso do BRB",
+   "assunto": "Congresso trabalha até 6ª. PLs da misoginia e maioridade devem ir para 2027",
    "secao": "politica",
    "n_fontes": 1,
    "fontes": [
@@ -294,76 +246,197 @@
    "manchetes": [
     {
      "veiculo": "Metrópoles",
-     "titulo": "GDF pede a Fux suspensão de processo contra União no caso do BRB",
-     "url": "https://www.metropoles.com/colunas/grande-angular/gdf-pede-a-fux-suspensao-de-processo-contra-uniao-no-caso-do-brb",
-     "hora": "16/12 21h56"
+     "titulo": "Congresso trabalha até 6ª. PLs da misoginia e maioridade devem ir para 2027",
+     "url": "https://www.metropoles.com/brasil/congresso-trabalha-ate-6a-pls-da-misoginia-e-maioridade-devem-ir-para-2027",
+     "hora": "16/12 22h09"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T21:56-03:00"
+   "ultima_iso": "2026-12-16T22:09-03:00"
   },
   {
-   "assunto": "Governo mantém imposto de 12% sobre exportação de petróleo por até 60 dias",
-   "secao": null,
+   "assunto": "Corpo de homem é abandonado em rua da zona sul de São Paulo; polícia investiga",
+   "secao": "brasil",
    "n_fontes": 1,
    "fontes": [
-    "oglobo"
+    "folha"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "O Globo",
-     "titulo": "Governo mantém imposto de 12% sobre exportação de petróleo por até 60 dias",
-     "url": "https://oglobo.globo.com/economia/noticia/2026/12/16/governo-mantem-imposto-de-12percent-sobre-exportacao-de-petroleo-por-ate-60-dias.ghtml",
-     "hora": "16/12 21h55"
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Corpo de homem é abandonado em rua da zona sul de São Paulo; polícia investiga",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/corpo-de-homem-e-abandonado-em-rua-da-zona-sul-de-sao-paulo-policia-investiga.shtml",
+     "hora": "16/12 22h15"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T21:55-03:00"
+   "ultima_iso": "2026-12-16T22:15-03:00"
   },
   {
-   "assunto": "Intercâmbio teatral entre Brasil e Rússia pode inspirar novos projetos culturais no Brics",
+   "assunto": "Câmara aprova regras sobre cobrança por custos de armazenamento de energia em baterias",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "agcamara"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Agência Câmara",
+     "titulo": "Câmara aprova regras sobre cobrança por custos de armazenamento de energia em baterias",
+     "url": "https://www.camara.leg.br/noticias/1330737-camara-aprova-regras-sobre-cobranca-por-custos-de-armazenamento-de-energia-em-baterias",
+     "hora": "16/12 22h28"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-16T22:28-03:00"
+  },
+  {
+   "assunto": "Câmara de SP aprova lei para evitar novas explosões em obras como a da Sabesp no Jaguaré",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "folha"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Câmara de SP aprova lei para evitar novas explosões em obras como a da Sabesp no Jaguaré",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/camara-de-sp-aprova-lei-para-evitar-novas-explosoes-em-obras-como-a-da-sabesp-no-jaguare.shtml",
+     "hora": "16/12 22h22"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-16T22:22-03:00"
+  },
+  {
+   "assunto": "Câmara de São Paulo aprova troca de nome da Guarda Civil para Polícia Municipal",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "folha"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Câmara de São Paulo aprova troca de nome da Guarda Civil para Polícia Municipal",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/camara-de-sao-paulo-aprova-troca-de-nome-da-guarda-civil-para-policia-municipal.shtml",
+     "hora": "16/12 22h11"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-16T22:11-03:00"
+  },
+  {
+   "assunto": "Defesa Civil de SP registra 22 mortes em decorrência das chuvas",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Defesa Civil de SP registra 22 mortes em decorrência das chuvas",
+     "url": "https://revistaoeste.com/brasil/defesa-civil-de-sp-registra-22-mortes-em-decorrencia-das-chuvas/",
+     "hora": "16/12 22h07"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-16T22:07-03:00"
+  },
+  {
+   "assunto": "Desenrola 3.0 é aprovado com inclusão de MEIs na renegociação de dívidas",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "agsenado"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Agência Senado",
+     "titulo": "Desenrola 3.0 é aprovado com inclusão de MEIs na renegociação de dívidas",
+     "url": "https://www12.senado.leg.br/noticias/materias/2026/12/16/desenrola-3-0-e-aprovado-com-inclusao-de-meis-na-renegociacao-de-dividas",
+     "hora": "16/12 22h04"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-16T22:04-03:00"
+  },
+  {
+   "assunto": "EUA e Colômbia fecham acordo para reduzir tarifas comerciais",
    "secao": "mundo",
    "n_fontes": 1,
    "fontes": [
-    "bdf"
+    "cnn"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Brasil de Fato",
-     "titulo": "Intercâmbio teatral entre Brasil e Rússia pode inspirar novos projetos culturais no Brics",
-     "url": "https://www.brasildefato.com.br/2026/12/16/intercambio-teatral-entre-brasil-e-russia-pode-inspirar-novos-projetos-culturais-no-brics/",
-     "hora": "16/12 21h47"
+     "veiculo": "CNN Brasil",
+     "titulo": "EUA e Colômbia fecham acordo para reduzir tarifas comerciais",
+     "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/eua-e-colombia-fecham-acordo-para-reduzir-tarifas-comerciais/",
+     "hora": "16/12 22h19"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T21:47-03:00"
+   "ultima_iso": "2026-12-16T22:19-03:00",
+   "pid_provavel": "apple-micron-chips-memoria-eua"
   },
   {
-   "assunto": "Juventude lança camisas para 2027 com inspiração em neblina; veja fotos",
-   "secao": "esportes",
+   "assunto": "Fachin e Moraes não devem dividir plantão judiciário no recesso do STF",
+   "secao": "politica",
    "n_fontes": 1,
    "fontes": [
-    "ge"
+    "valor"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "ge",
-     "titulo": "Juventude lança camisas para 2027 com inspiração em neblina; veja fotos",
-     "url": "https://ge.globo.com/rs/futebol/times/juventude/noticia/2026/12/16/juventude-lanca-camisas-para-2027-com-inspiracao-em-neblina-veja-fotos.ghtml",
-     "hora": "16/12 21h55"
+     "veiculo": "Valor Econômico",
+     "titulo": "Fachin e Moraes não devem dividir plantão judiciário no recesso do STF",
+     "url": "https://valor.globo.com/politica/noticia/2026/12/16/fachin-e-moraes-no-devem-dividir-planto-judicirio-no-recesso-do-stf.ghtml",
+     "hora": "16/12 22h27"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T21:55-03:00"
+   "ultima_iso": "2026-12-16T22:27-03:00"
   },
   {
-   "assunto": "Lei das big techs torna possível trocar de plataforma levando as informações acumuladas",
+   "assunto": "Família sente cheiro de gás na cozinha à noite e descobre o que fazer e o que nunca fazer para evitar explosões e intoxicação dentro de casa",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Família sente cheiro de gás na cozinha à noite e descobre o que fazer e o que nunca fazer para evitar explosões e intoxicação dentro de casa",
+     "url": "https://oantagonista.com.br/ladooa/entretenimento/familia-sente-cheiro-de-gas-na-cozinha-a-noite-e-descobre-o-que-fazer-e-o-que-nunca-fazer-para-evitar-explosoes-e-intoxicacao-dentro-de-casa/",
+     "hora": "16/12 22h23"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-16T22:23-03:00"
+  },
+  {
+   "assunto": "Fuzil e mais 7 armas, além de 1,6 mil projéteis, são apreendidos em casa de CAC após medida protetiva em SC",
    "secao": null,
    "n_fontes": 1,
    "fontes": [
@@ -374,37 +447,37 @@
    "manchetes": [
     {
      "veiculo": "g1",
-     "titulo": "Lei das big techs torna possível trocar de plataforma levando as informações acumuladas",
-     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/16/lei-das-big-techs-torna-possivel-trocar-de-plataforma-levando-as-informacoes-acumuladas.ghtml",
-     "hora": "16/12 22h02"
+     "titulo": "Fuzil e mais 7 armas, além de 1,6 mil projéteis, são apreendidos em casa de CAC após medida protetiva em SC",
+     "url": "https://g1.globo.com/sc/santa-catarina/noticia/2026/12/16/fuzil-armas-projeteis-apreendidos-casa-cac-medida-protetiva-joinville.ghtml",
+     "hora": "16/12 22h28"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T22:02-03:00"
+   "ultima_iso": "2026-12-16T22:28-03:00"
   },
   {
-   "assunto": "Lotáfacil 3856: cinco apostas de MT acertam 14 números e ganham até R$ 2,8 mil",
-   "secao": null,
+   "assunto": "Google critica ‘pressa’ do Brasil em regular IA e tributar plataformas e mercados digitais",
+   "secao": "economia",
    "n_fontes": 1,
    "fontes": [
-    "g1"
+    "estadao"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "g1",
-     "titulo": "Lotáfacil 3856: cinco apostas de MT acertam 14 números e ganham até R$ 2,8 mil",
-     "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/16/lotafacil-3856-cinco-apostas-de-mt-acertam-14-numeros-e-ganham-ate-r-28-mil.ghtml",
-     "hora": "16/12 22h00"
+     "veiculo": "Estadão Economia",
+     "titulo": "Google critica ‘pressa’ do Brasil em regular IA e tributar plataformas e mercados digitais",
+     "url": "https://www.estadao.com.br/economia/negocios/google-critica-pressa-do-brasil-em-regular-ia-e-tributar-plataformas-e-mercados-digitais/",
+     "hora": "16/12 22h10"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T22:00-03:00"
+   "ultima_iso": "2026-12-16T22:10-03:00"
   },
   {
-   "assunto": "Lula sugere Quaest para definir territórios ucranianos; Kiev rebate",
-   "secao": "mundo",
+   "assunto": "Jornada de trabalho de jornalistas fica igual com 5 X 2, diz Marinho",
+   "secao": null,
    "n_fontes": 1,
    "fontes": [
     "p360"
@@ -414,33 +487,13 @@
    "manchetes": [
     {
      "veiculo": "Poder360",
-     "titulo": "Lula sugere Quaest para definir territórios ucranianos; Kiev rebate",
-     "url": "https://www.poder360.com.br/poder-governo/lula-sugere-quaest-para-definir-territorios-ucranianos-kiev-rebate/",
-     "hora": "16/12 21h42"
+     "titulo": "Jornada de trabalho de jornalistas fica igual com 5 X 2, diz Marinho",
+     "url": "https://www.poder360.com.br/poder-midia/jornada-de-trabalho-de-jornalistas-fica-igual-com-5-x-2-diz-marinho/",
+     "hora": "16/12 22h08"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T21:42-03:00"
-  },
-  {
-   "assunto": "Lula sugeriu pesquisa sobre territórios ocupados da Ucrânia; veja o que dizem os levantamentos já feitos",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "gp"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Gazeta do Povo República",
-     "titulo": "Lula sugeriu pesquisa sobre territórios ocupados da Ucrânia; veja o que dizem os levantamentos já feitos",
-     "url": "https://www.gazetadopovo.com.br/mundo/lula-sugeriu-pesquisa-sobre-territorios-ocupados-da-ucrania-veja-o-que-dizem-os-levantamentos-ja-feitos/",
-     "hora": "16/12 21h43"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T21:43-03:00"
+   "ultima_iso": "2026-12-16T22:08-03:00"
   },
   {
    "assunto": "MDB declara apoio à reeleição de Alcolumbre",
@@ -463,7 +516,27 @@
    "ultima_iso": "2026-12-16T22:05-03:00"
   },
   {
-   "assunto": "Manejo e gestão transformam produção de ovos em negócio rentável",
+   "assunto": "Mano Brown referencia depoimento de Lula na Lava Jato em clipe; assista",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Mano Brown referencia depoimento de Lula na Lava Jato em clipe; assista",
+     "url": "https://www.poder360.com.br/poder-cultura/mano-brown-referencia-depoimento-de-lula-na-lava-jato-em-clipe-assista/",
+     "hora": "16/12 22h24"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-16T22:24-03:00"
+  },
+  {
+   "assunto": "Mega da Virada abre apostas com prêmio de R$ 1 bilhão",
    "secao": null,
    "n_fontes": 1,
    "fontes": [
@@ -474,56 +547,17 @@
    "manchetes": [
     {
      "veiculo": "Revista Oeste",
-     "titulo": "Manejo e gestão transformam produção de ovos em negócio rentável",
-     "url": "https://revistaoeste.com/agronegocio/manejo-e-gestao-transformam-producao-de-ovos-em-negocio-rentavel/",
-     "hora": "16/12 22h00"
+     "titulo": "Mega da Virada abre apostas com prêmio de R$ 1 bilhão",
+     "url": "https://revistaoeste.com/economia/mega-da-virada-abre-apostas-com-premio-de-r-1-bilhao/",
+     "hora": "16/12 22h23"
     }
    ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T22:00-03:00"
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-16T22:23-03:00",
+   "lixo": true
   },
   {
-   "assunto": "Marginal Tietê transborda e vira \"mar\" em horário de pico em São Paulo",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Marginal Tietê transborda e vira \"mar\" em horário de pico em São Paulo",
-     "url": "https://www.metropoles.com/sao-paulo/marginal-tiete-transborda-e-vira-mar-em-horario-de-pico-em-sao-paulo",
-     "hora": "16/12 21h56"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T21:56-03:00"
-  },
-  {
-   "assunto": "Ministro Gilmar Mendes trava julgamento sobre comando da Polícia Federal",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "gp"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Gazeta do Povo República",
-     "titulo": "Ministro Gilmar Mendes trava julgamento sobre comando da Polícia Federal",
-     "url": "https://www.gazetadopovo.com.br/republica/ministro-gilmar-mendes-trava-julgamento-sobre-comando-da-policia-federal/",
-     "hora": "16/12 21h46"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T21:46-03:00"
-  },
-  {
-   "assunto": "Mogi vence Cruzeiro e sobe para a terceira posição do NBB",
+   "assunto": "Minas vence Vôlei São José pela Superliga Masculina em noite de jovem levantador de 16 anos",
    "secao": "esportes",
    "n_fontes": 1,
    "fontes": [
@@ -534,33 +568,33 @@
    "manchetes": [
     {
      "veiculo": "ge",
-     "titulo": "Mogi vence Cruzeiro e sobe para a terceira posição do NBB",
-     "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/basquete/nbb/noticia/2026/12/16/mogi-vence-cruzeiro-e-sobe-para-a-terceira-posicao-do-nbb.ghtml",
-     "hora": "16/12 21h46"
+     "titulo": "Minas vence Vôlei São José pela Superliga Masculina em noite de jovem levantador de 16 anos",
+     "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/volei/noticia/2026/12/16/no-tie-break-minas-vence-volei-sao-jose-pela-superliga-masculina.ghtml",
+     "hora": "16/12 22h03"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T21:46-03:00"
+   "ultima_iso": "2026-12-16T22:03-03:00"
   },
   {
-   "assunto": "Novo acusa Flávio Dino de perseguição política contra senadores eleitos",
-   "secao": "politica",
+   "assunto": "Mulheres dedicam quase o dobro do tempo dos homens às tarefas domésticas, aponta IBGE",
+   "secao": null,
    "n_fontes": 1,
    "fontes": [
-    "oeste"
+    "g1"
    ],
-   "ja_e_breve": false,
+   "ja_e_breve": true,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Revista Oeste",
-     "titulo": "Novo acusa Flávio Dino de perseguição política contra senadores eleitos",
-     "url": "https://revistaoeste.com/politica/flavio-dino-novo-perseguicao-politica/",
-     "hora": "16/12 21h54"
+     "veiculo": "g1",
+     "titulo": "Mulheres dedicam quase o dobro do tempo dos homens às tarefas domésticas, aponta IBGE",
+     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/16/mulheres-dedicam-quase-o-dobro-do-tempo-dos-homens-as-tarefas-domesticas-aponta-ibge.ghtml",
+     "hora": "16/12 22h11"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T21:54-03:00"
+   "ultima_iso": "2026-12-16T22:11-03:00"
   },
   {
    "assunto": "Palmeiras x Ferroviária - Campeonato Paulista Feminino 2026 - Ao vivo - globoesporte.com",
@@ -576,102 +610,64 @@
      "veiculo": "ge",
      "titulo": "Palmeiras x Ferroviária - Campeonato Paulista Feminino 2026 - Ao vivo - globoesporte.com",
      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/futebol-feminino/paulista-feminino/jogo/16-12-2026/palmeiras-ferroviaria.ghtml",
-     "hora": "16/12 21h59"
+     "hora": "16/12 22h27"
     }
    ],
    "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-16T21:59-03:00",
+   "ultima_iso": "2026-12-16T22:27-03:00",
    "lixo": true
   },
   {
-   "assunto": "Papa Leão discute violência em Gaza e Cisjordânia com presidente de Israel",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Papa Leão discute violência em Gaza e Cisjordânia com presidente de Israel",
-     "url": "https://www.metropoles.com/mundo/papa-leao-discute-violencia-em-gaza-e-cisjordania-com-presidente-de-israel",
-     "hora": "16/12 21h44"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T21:44-03:00"
-  },
-  {
-   "assunto": "Peixes morrem após vazamento de produto tóxico em afluente do Rio Doce em MG",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "icl"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ICL Notícias",
-     "titulo": "Peixes morrem após vazamento de produto tóxico em afluente do Rio Doce em MG",
-     "url": "https://iclnoticias.com.br/peixes-morrem-produto-toxico-corrego-mg/",
-     "hora": "16/12 22h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T22:00-03:00"
-  },
-  {
-   "assunto": "Polícia flagra furto de energia onde câmara de bronzeamento queimou influencer e prende proprietária no RJ",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Polícia flagra furto de energia onde câmara de bronzeamento queimou influencer e prende proprietária no RJ",
-     "url": "https://g1.globo.com/rj/regiao-dos-lagos/noticia/2026/12/16/policia-flagra-furto-de-energia-onde-camara-de-bronzeamento-queimou-influencer-e-prende-proprietaria-no-rj.ghtml",
-     "hora": "16/12 21h41"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-16T21:41-03:00"
-  }
- ],
- "em_pautas": {
-  "congresso-aprova-pune-bancos-negar-conta-politicos": {
+   "assunto": "Podemos negocia espaço no governo Lula e busca indicação para ministério",
    "secao": "politica",
-   "n_fontes": 2,
+   "n_fontes": 1,
+   "fontes": [
+    "gp"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
    "manchetes": [
     {
      "veiculo": "Gazeta do Povo República",
-     "titulo": "Câmara aprova projeto que pune bancos por recusar serviços a políticos e investigados",
-     "url": "https://www.gazetadopovo.com.br/economia/camara-aprova-projeto-que-pune-bancos-por-recusar-servicos-a-politicos-e-investigados/",
-     "hora": "16/12 21h50"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Câmara de SP aprova projeto que cria 64 cargos e amplia 'vale-peru' de R$ 2 mil para todos os servidores da Casa",
-     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/16/camara-de-sp-aprova-projeto-que-cria-64-cargos-e-amplia-vale-peru-de-r-2-mil-para-todos-os-servidores-da-casa.ghtml",
-     "hora": "16/12 21h42"
+     "titulo": "Podemos negocia espaço no governo Lula e busca indicação para ministério",
+     "url": "https://www.gazetadopovo.com.br/republica/podemos-negocia-espaco-no-governo-lula-e-busca-indicacao-para-ministerio/",
+     "hora": "16/12 22h21"
     }
-   ]
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-16T22:21-03:00"
   },
-  "naufragio-rs-marinha-suspende-buscas": {
-   "secao": "brasil",
+  {
+   "assunto": "Primeiro preço que aparece numa negociação influencia todas as decisões seguintes, e a psicologia explica o fenômeno com o nome de viés de ancoragem",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Primeiro preço que aparece numa negociação influencia todas as decisões seguintes, e a psicologia explica o fenômeno com o nome de viés de ancoragem",
+     "url": "https://oantagonista.com.br/ladooa/entretenimento/primeiro-preco-que-aparece-numa-negociacao-influencia-todas-as-decisoes-seguintes-e-a-psicologia-explica-o-fenomeno-com-o-nome-de-vies-de-ancoragem/",
+     "hora": "16/12 22h03"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-16T22:03-03:00"
+  }
+ ],
+ "em_pautas": {
+  "senado-aprova-regulacao-big-techs-cade": {
+   "secao": "politica",
    "n_fontes": 1,
    "manchetes": [
     {
-     "veiculo": "Folha Cotidiano",
-     "titulo": "Marinha suspende buscas por 15 desaparecidos após naufrágio no litoral do Rio Grande do Sul",
-     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/marinha-suspende-buscas-por-15-desaparecidos-apos-naufragio-no-litoral-do-rio-grande-do-sul.shtml",
-     "hora": "16/12 21h55"
+     "veiculo": "Agência Senado",
+     "titulo": "Áudio: Vai à sanção projeto que dá ao Cade poderes para fiscalizar big techs",
+     "url": "https://www12.senado.leg.br/noticias/audios/2026/12/vai-a-sancao-projeto-que-da-ao-cade-poderes-para-fiscalizar-big-techs",
+     "hora": "16/12 22h14"
     }
    ]
   }
@@ -687,7 +683,7 @@
    "ultima": "16/12 19h55",
    "ultima_iso": "2026-12-16T19:55-03:00",
    "pauta_atualizada_em": "2026-12-16T06:52-03:00",
-   "horas_sem_atualizar": 15.2,
+   "horas_sem_atualizar": 15.7,
    "principal": true,
    "manchetes": [
     {
@@ -708,7 +704,7 @@
    "ultima": "16/12 16h48",
    "ultima_iso": "2026-12-16T16:48-03:00",
    "pauta_atualizada_em": "2026-12-16T14:50-03:00",
-   "horas_sem_atualizar": 7.3,
+   "horas_sem_atualizar": 7.7,
    "principal": false,
    "manchetes": [
     {
@@ -729,7 +725,7 @@
    "ultima": "16/12 17h13",
    "ultima_iso": "2026-12-16T17:13-03:00",
    "pauta_atualizada_em": "2026-12-15T03:33-03:00",
-   "horas_sem_atualizar": 42.6,
+   "horas_sem_atualizar": 43.0,
    "principal": false,
    "manchetes": [
     {
@@ -737,6 +733,27 @@
      "titulo": "São Paulo confirma segunda morte por mpox em 2026",
      "url": "https://exame.com/brasil/sao-paulo-confirma-segunda-morte-por-mpox-em-2026/",
      "hora": "16/12 17h13"
+    }
+   ]
+  },
+  "senado-aprova-regulacao-big-techs-cade": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "agsenado"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "16/12 22h14",
+   "ultima_iso": "2026-12-16T22:14-03:00",
+   "pauta_atualizada_em": "2026-12-16T21:48-03:00",
+   "horas_sem_atualizar": 0.8,
+   "principal": true,
+   "manchetes": [
+    {
+     "veiculo": "Agência Senado",
+     "titulo": "Áudio: Vai à sanção projeto que dá ao Cade poderes para fiscalizar big techs",
+     "url": "https://www12.senado.leg.br/noticias/audios/2026/12/vai-a-sancao-projeto-que-da-ao-cade-poderes-para-fiscalizar-big-techs",
+     "hora": "16/12 22h14"
     }
    ]
   },
@@ -751,7 +768,7 @@
    "ultima": "16/12 20h06",
    "ultima_iso": "2026-12-16T20:06-03:00",
    "pauta_atualizada_em": "2026-12-16T18:20-03:00",
-   "horas_sem_atualizar": 3.8,
+   "horas_sem_atualizar": 4.2,
    "principal": false,
    "manchetes": [
     {
@@ -779,7 +796,7 @@
    "ultima": "16/12 21h50",
    "ultima_iso": "2026-12-16T21:50-03:00",
    "pauta_atualizada_em": "2026-12-16T20:59-03:00",
-   "horas_sem_atualizar": 1.1,
+   "horas_sem_atualizar": 1.6,
    "principal": true,
    "manchetes": [
     {
@@ -797,17 +814,16 @@
    ]
   },
   "naufragio-rs-marinha-suspende-buscas": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 1,
+   "n_fontes": 1,
    "fontes": [
-    "folha",
-    "oglobo"
+    "folha"
    ],
-   "n_fontes_90min": 2,
+   "n_fontes_90min": 1,
    "ultima": "16/12 21h55",
    "ultima_iso": "2026-12-16T21:55-03:00",
    "pauta_atualizada_em": "2026-12-16T20:30-03:00",
-   "horas_sem_atualizar": 1.6,
+   "horas_sem_atualizar": 2.1,
    "principal": false,
    "manchetes": [
     {
@@ -815,12 +831,6 @@
      "titulo": "Marinha suspende buscas por 15 desaparecidos após naufrágio no litoral do Rio Grande do Sul",
      "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/marinha-suspende-buscas-por-15-desaparecidos-apos-naufragio-no-litoral-do-rio-grande-do-sul.shtml",
      "hora": "16/12 21h55"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Naufrágio no RS: Marinha suspende buscas por 15 desaparecidos após sete dias de operações",
-     "url": "https://oglobo.globo.com/brasil/noticia/2026/12/16/naufragio-no-rs-marinha-suspende-buscas-por-15-desaparecidos-apos-sete-dias-de-operacoes.ghtml",
-     "hora": "16/12 20h40"
     }
    ]
   }
@@ -842,6 +852,15 @@
    "img": "https://agenciabrasil.ebc.com.br/ebc.png?id=1712617&o=rss",
    "credito": "Foto: Agência Brasil",
    "hora": "16/12 19h52",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Câmara aprova regras sobre cobrança por custos de armazenamento de energia em baterias",
+   "materia": "https://www.camara.leg.br/noticias/1330737-camara-aprova-regras-sobre-cobranca-por-custos-de-armazenamento-de-energia-em-baterias",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261216175139206-768x473.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "16/12 22h28",
    "pid_sugerido": null
   },
   {
@@ -1004,24 +1023,6 @@
    "img": "https://www.camara.leg.br/midias/image/2026/12/img20261216155514446-768x473.jpg",
    "credito": "Foto: Agência Câmara",
    "hora": "16/12 16h15",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Câmara inaugura nova maquete do Congresso, para substituir a que foi quebrada no 8 de janeiro",
-   "materia": "https://www.camara.leg.br/noticias/1330430-camara-inaugura-nova-maquete-do-congresso-para-substituir-a-que-foi-quebrada-no-8-de-janeiro",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/maquete-768x437.png",
-   "credito": "Foto: Agência Câmara",
-   "hora": "16/12 15h45",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Comissão aprova proposta que amplia transparência dos gastos públicos com esporte",
-   "materia": "https://www.camara.leg.br/noticias/1330370-comissao-aprova-proposta-que-amplia-transparencia-dos-gastos-publicos-com-esporte",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261118170252688-768x474.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "16/12 15h35",
    "pid_sugerido": null
   }
  ],
@@ -1578,48 +1579,68 @@
    "em": "2026-12-16T21:20-03:00"
   }
  ],
- "breves_no_feed": 37,
+ "breves_no_feed": 42,
  "breves_faltam": 0,
- "breves_sugeridas": [],
- "ultima_rodada": "2026-12-16T21:51-03:00",
+ "breves_sugeridas": [
+  {
+   "assunto": "Senado aprova política de diagnóstico e novas regras de compras no SUS",
+   "secao": "politica",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Agência Senado",
+     "titulo": "Senado aprova política de diagnóstico e novas regras de compras no SUS",
+     "url": "https://www12.senado.leg.br/noticias/materias/2026/12/16/senado-aprova-politica-de-diagnostico-e-novas-regras-de-compras-no-sus",
+     "hora": "16/12 22h29"
+    },
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "Senado aprova política nacional para estimular economia circular no país",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/economia-sustentavel/2026/12/senado-aprova-politica-nacional-para-estimular-economia-circular-no-pais.shtml",
+     "hora": "16/12 22h16"
+    }
+   ]
+  }
+ ],
+ "ultima_rodada": "2026-12-16T22:13-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 6 h",
   "CNN Brasil": "ok: 60 itens, 60 nas últimas 6 h",
   "Agência Brasil": "ok: 10 itens, 10 nas últimas 6 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 6 h",
   "g1": "ok: 100 itens, 100 nas últimas 6 h",
-  "g1 Política": "ok: 100 itens, 6 nas últimas 6 h",
-  "g1 Economia": "ok: 100 itens, 7 nas últimas 6 h",
+  "g1 Política": "ok: 100 itens, 5 nas últimas 6 h",
+  "g1 Economia": "ok: 100 itens, 5 nas últimas 6 h",
   "g1 Mundo": "ok: 100 itens, 5 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 6 h",
-  "ge": "ok: 100 itens, 87 nas últimas 6 h",
+  "ge": "ok: 100 itens, 74 nas últimas 6 h",
   "Folha Poder": "ok: 100 itens, 8 nas últimas 6 h",
-  "Folha Mercado": "ok: 100 itens, 21 nas últimas 6 h",
-  "Folha Cotidiano": "ok: 100 itens, 12 nas últimas 6 h",
+  "Folha Mercado": "ok: 100 itens, 22 nas últimas 6 h",
+  "Folha Cotidiano": "ok: 100 itens, 14 nas últimas 6 h",
   "Folha Mundo": "ok: 100 itens, 6 nas últimas 6 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 6 h",
   "Folha Esporte": "ok: 100 itens, 3 nas últimas 6 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 6 h",
-  "BBC News Brasil": "ok: 31 itens, 4 nas últimas 6 h",
+  "BBC News Brasil": "ok: 31 itens, 3 nas últimas 6 h",
   "Agência Senado": "ok: 15 itens, 15 nas últimas 6 h",
-  "Agência Câmara": "ok: 20 itens, 18 nas últimas 6 h",
+  "Agência Câmara": "ok: 20 itens, 19 nas últimas 6 h",
   "Estadão Política": "ok: 20 itens, 13 nas últimas 6 h",
   "Estadão Economia": "ok: 20 itens, 20 nas últimas 6 h",
-  "Estadão Brasil": "ok: 20 itens, 5 nas últimas 6 h",
-  "Estadão Internacional": "ok: 20 itens, 8 nas últimas 6 h",
-  "O Globo": "ok: 100 itens, 74 nas últimas 6 h",
-  "Valor Econômico": "ok: 100 itens, 65 nas últimas 6 h",
+  "Estadão Brasil": "ok: 20 itens, 4 nas últimas 6 h",
+  "Estadão Internacional": "ok: 20 itens, 7 nas últimas 6 h",
+  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
+  "Valor Econômico": "ok: 100 itens, 56 nas últimas 6 h",
   "Exame": "ok: 25 itens, 25 nas últimas 6 h",
   "Veja": "ok: 20 itens, 20 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 4 nas últimas 6 h",
   "DW Brasil": "ok: 70 itens, 5 nas últimas 6 h",
-  "Gazeta do Povo República": "ok: 87 itens, 20 nas últimas 6 h",
-  "Gazeta do Povo Economia": "ok: 40 itens, 7 nas últimas 6 h",
+  "Gazeta do Povo República": "ok: 87 itens, 19 nas últimas 6 h",
+  "Gazeta do Povo Economia": "ok: 40 itens, 6 nas últimas 6 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 6 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
   "CartaCapital": "ok: 20 itens, 20 nas últimas 6 h",
-  "Brasil de Fato": "ok: 99 itens, 25 nas últimas 6 h",
+  "Brasil de Fato": "ok: 99 itens, 21 nas últimas 6 h",
   "ICL Notícias": "ok: 10 itens, 10 nas últimas 6 h"
  }
 }
