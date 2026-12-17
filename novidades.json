@@ -1,28 +1,35 @@
 {
- "gerado": "2026-12-17T19:23-03:00",
+ "gerado": "2026-12-17T19:34-03:00",
  "desde": "2026-12-17T19:03-03:00",
  "feed_atualizado_em": "2026-12-17T19:13:00-03:00",
  "resumo": {
-  "manchetes": 56,
-  "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 50,
-  "pautas_com_novidade": 2,
+  "manchetes": 90,
+  "assuntos_novos_relevantes": 2,
+  "assuntos_novos": 78,
+  "pautas_com_novidade": 3,
   "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 6,
+  "pautas_com_relatos": 7,
   "acionar_itens": 1,
-  "ja_avaliados": 0
+  "ja_avaliados": 1
  },
  "acionar": true,
- "acionar_motivo": "pauta fux-dino-diplomacao-deltan: 4 veículos em 90 min depois da última atualização",
+ "acionar_motivo": "pauta fux-dino-diplomacao-deltan: 6 veículos em 90 min depois da última atualização",
  "acionar_itens": [
   {
    "tipo": "pauta",
    "pid": "fux-dino-diplomacao-deltan",
-   "titulo": "Ministro do TSE suspende diplomação de Deltan Dallagnol",
-   "n_fontes": 4,
-   "motivo": "pauta fux-dino-diplomacao-deltan: 4 veículos em 90 min depois da última atualização",
+   "titulo": "Dino dá 24 horas para TRE-PR explicar diplomação de Deltan Dallagnol",
+   "n_fontes": 6,
+   "motivo": "pauta fux-dino-diplomacao-deltan: 6 veículos em 90 min depois da última atualização",
    "acao": "atualiza: fux-dino-diplomacao-deltan",
    "manchetes": [
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "Dino dá 24 horas para TRE-PR explicar diplomação de Deltan Dallagnol",
+     "url": "https://www.cartacapital.com.br/politica/dino-da-24-horas-para-tre-pr-explicar-diplomacao-de-deltan-dallagnol/",
+     "hora": "17/12 19h24",
+     "lide": "O STF é palco de uma disputa em torno do futuro político do ex-procurador da Lava Jato"
+    },
     {
      "veiculo": "Gazeta do Povo República",
      "titulo": "Ministro do TSE suspende diplomação de Deltan Dallagnol",
@@ -36,13 +43,6 @@
      "url": "https://revistaoeste.com/politica/tse-suspende-diplomacao-de-dallagnol/",
      "hora": "17/12 19h00",
      "lide": "No Supremo, Flávio Dino deu 24 horas para o Tribunal Regional Eleitoral do Paraná explicar 'documento' entregue ao político do Novo"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Deltan Dallagnol reage à suspensão da diplomação: ‘Fui cassado pelo amigo de Moraes’",
-     "url": "https://jovempan.com.br/politica/deltan-dallagnol-reage-a-suspensao-da-diplomacao-fui-cassado-pelo-amigo-de-moraes/",
-     "hora": "17/12 18h57",
-     "lide": "Senador eleito pelo Paraná foi diplomado nesta quinta-feita (17), mas teve diplomação suspensa"
     }
    ]
   }
@@ -50,16 +50,23 @@
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "CMN proíbe bancos de manter sede em escritórios virtuais",
+   "assunto": "BC proíbe escritório virtual e endurece regras para autorizar instituições financeiras",
    "secao": null,
-   "n_fontes": 2,
+   "n_fontes": 3,
    "fontes": [
     "cnn",
+    "oglobo",
     "valor"
    ],
    "ja_e_breve": false,
-   "relevante": false,
+   "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "BC proíbe escritório virtual e endurece regras para autorizar instituições financeiras",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/17/bc-proibe-escritorio-virtual-e-endurece-regras-para-autorizar-instituicoes-financeiras.ghtml",
+     "hora": "17/12 19h07"
+    },
     {
      "veiculo": "CNN Brasil",
      "titulo": "CMN proíbe bancos de manter sede em escritórios virtuais",
@@ -73,8 +80,69 @@
      "hora": "17/12 19h05"
     }
    ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-17T19:07-03:00"
+  },
+  {
+   "assunto": "Congresso derruba 17 vetos de Lula incluindo reajustes para o Poder Judiciário e regras de portes de armas para policiais",
+   "secao": "politica",
+   "n_fontes": 3,
+   "fontes": [
+    "g1",
+    "met",
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Congresso derruba 17 vetos de Lula incluindo reajustes para o Poder Judiciário e regras de portes de armas para policiais",
+     "url": "https://g1.globo.com/politica/noticia/2026/12/17/congresso-derrubou-12-vetos-de-lula-incluindo-reajustes-para-o-poder-judiciario-e-regras-de-portes-de-armas-para-policiais.ghtml",
+     "hora": "17/12 19h25"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Congresso derruba vetos e libera reajustes no Judiciário, MPU, Senado e TCU",
+     "url": "https://www.metropoles.com/brasil/congresso-derruba-vetos-e-libera-reajustes-no-judiciario-mpu-senado-e-tcu",
+     "hora": "17/12 19h25"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Com aval do governo, Congresso derruba vetos de Lula a reajustes de servidores seis dias após aprovar ajuste fiscal",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/17/congresso-derruba-vetos-de-lula-a-reajustes-de-servidores-seis-dias-apos-aprovar-ajuste-fiscal.ghtml",
+     "hora": "17/12 19h22"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-17T19:25-03:00"
+  },
+  {
+   "assunto": "Erika Hilton deixa o PSol e anuncia filiação ao PT após reunião com Lula",
+   "secao": "politica",
+   "n_fontes": 2,
+   "fontes": [
+    "g1",
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Erika Hilton deixa o PSol e anuncia filiação ao PT após reunião com Lula",
+     "url": "https://www.metropoles.com/brasil/erika-hilton-deixa-o-psol-e-anuncia-filiacao-ao-pt-apos-reuniao-com-lula",
+     "hora": "17/12 19h24"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Erika Hilton confirma filiação ao PT após encontro com Lula: 'O futuro é nosso'",
+     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/17/erika-hilton-confirma-filiacao-ao-pt-apos-encontro-com-lula-o-futuro-e-nosso.ghtml",
+     "hora": "17/12 19h07"
+    }
+   ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-17T19:06-03:00"
+   "ultima_iso": "2026-12-17T19:24-03:00"
   },
   {
    "assunto": "Mark Zuckerberg e Priscilla Chan têm quarto filho; bebê se chama Leo",
@@ -131,6 +199,46 @@
    "ultima_iso": "2026-12-17T19:14-03:00"
   },
   {
+   "assunto": "A Força do Agro #893: assista ao programa de 17/12/2026",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "A Força do Agro #893: assista ao programa de 17/12/2026",
+     "url": "https://revistaoeste.com/videos/a-forca-do-agro/a-forca-do-agro-893-assista-ao-programa-de-17-12-2026/",
+     "hora": "17/12 19h30"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T19:30-03:00"
+  },
+  {
+   "assunto": "A capital onde Rondon marcou o ponto à mesma distância do Atlântico e do Pacífico tem qualidade de vida melhor que a de 17 capitais",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "A capital onde Rondon marcou o ponto à mesma distância do Atlântico e do Pacífico tem qualidade de vida melhor que a de 17 capitais",
+     "url": "https://oantagonista.com.br/ladooa/turismo/a-capital-onde-rondon-marcou-o-ponto-a-mesma-distancia-do-atlantico-e-do-pacifico-tem-qualidade-de-vida-melhor-que-a-de-17-capitais/",
+     "hora": "17/12 19h23"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T19:23-03:00"
+  },
+  {
    "assunto": "AO VIVO: Assista ao GR2",
    "secao": null,
    "n_fontes": 1,
@@ -170,6 +278,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-17T19:14-03:00"
+  },
+  {
+   "assunto": "Após quase um ano, prefeitura do Ceará devolve R$ 410 mil em impostos pagos por engano por contribuintes do Paraná",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Após quase um ano, prefeitura do Ceará devolve R$ 410 mil em impostos pagos por engano por contribuintes do Paraná",
+     "url": "https://g1.globo.com/pr/oeste-sudoeste/noticia/2026/12/17/prefeitura-do-ceara-impostos-pagos-por-engano.ghtml",
+     "hora": "17/12 19h21"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T19:21-03:00"
   },
   {
    "assunto": "Após queda de Orbán, Hungria é escolhida país do ano pela The Economist",
@@ -280,6 +408,46 @@
    "ultima_iso": "2026-12-17T19:18-03:00"
   },
   {
+   "assunto": "Brasil apoia Síria em apelo na ONU contra ocupação militar de Israel",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Brasil apoia Síria em apelo na ONU contra ocupação militar de Israel",
+     "url": "https://www.metropoles.com/mundo/brasil-apoia-siria-em-apelo-na-onu-contra-ocupacao-militar-de-israel",
+     "hora": "17/12 19h29"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T19:29-03:00"
+  },
+  {
+   "assunto": "Carro dá ré, atinge moto e arremessa motociclista sobre capô em Itaperuna; VÍDEO",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Carro dá ré, atinge moto e arremessa motociclista sobre capô em Itaperuna; VÍDEO",
+     "url": "https://g1.globo.com/rj/norte-fluminense/noticia/2026/12/17/carro-da-re-atinge-moto-e-arremessa-motociclista-sobre-capo-em-itaperuna-video.ghtml",
+     "hora": "17/12 19h28"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T19:28-03:00"
+  },
+  {
    "assunto": "Cavalo de Troia: MP aponta ex-chefe de gabinete de Bauru como entregador de propina em fraude na licitação do lixo",
    "secao": null,
    "n_fontes": 1,
@@ -340,6 +508,26 @@
    "ultima_iso": "2026-12-17T19:05-03:00"
   },
   {
+   "assunto": "Congresso derruba veto que permite a 91% dos municípios receberem emendas mesmo sem prestar contas",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Congresso derruba veto que permite a 91% dos municípios receberem emendas mesmo sem prestar contas",
+     "url": "https://g1.globo.com/politica/noticia/2026/12/17/congresso-derruba-veto-que-permite-a-91percent-dos-municipios-receberem-emendas-mesmo-sem-prestar-contas.ghtml",
+     "hora": "17/12 19h24"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T19:24-03:00"
+  },
+  {
    "assunto": "Câmara aprova nova Lei de Parcelamento, Uso e Ocupação do Solo em Fortaleza",
    "secao": null,
    "n_fontes": 1,
@@ -358,6 +546,86 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-17T19:07-03:00"
+  },
+  {
+   "assunto": "Câmara de SP aprova orçamento de R$ 147,2 bilhões para 2027 com mais dinheiro para a gestão Nunes",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "folha"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Câmara de SP aprova orçamento de R$ 147,2 bilhões para 2027 com mais dinheiro para a gestão Nunes",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/camara-de-sp-aprova-orcamento-de-r-1472-bilhoes-para-2027-com-mais-dinheiro-para-a-gestao-nunes.shtml",
+     "hora": "17/12 19h24"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T19:24-03:00"
+  },
+  {
+   "assunto": "DF terá que definir estrutura que receberá passivo do BRB para viabilizar acordo com governo federal",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "DF terá que definir estrutura que receberá passivo do BRB para viabilizar acordo com governo federal",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/17/df-tera-que-definir-estrutura-que-recebera-passivo-do-brb-para-viabilizar-acordo-com-governo-federal.ghtml",
+     "hora": "17/12 19h16"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T19:16-03:00"
+  },
+  {
+   "assunto": "Deltan promete lutar pelo mandato de senador: ‘Não vou desistir’",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Deltan promete lutar pelo mandato de senador: ‘Não vou desistir’",
+     "url": "https://revistaoeste.com/politica/deltan-dallagnol-promete-lutar-mandato-senador/",
+     "hora": "17/12 19h25"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T19:25-03:00"
+  },
+  {
+   "assunto": "Deltan: “Ministro amigo de Moraes sequestra os votos do Paraná”",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Deltan: “Ministro amigo de Moraes sequestra os votos do Paraná”",
+     "url": "https://oantagonista.com.br/brasil/deltan-ministro-amigo-de-moraes-sequestra-os-votos-do-parana/",
+     "hora": "17/12 19h31"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T19:31-03:00"
   },
   {
    "assunto": "Deputados dos EUA investigam doação milionária de subsidiária da JBS à posse de Trump",
@@ -380,6 +648,46 @@
    "ultima_iso": "2026-12-17T19:03-03:00"
   },
   {
+   "assunto": "Durigan diz que deixa Fazenda “sem dever nada a nenhum setor” e defende novo ajuste fiscal",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "gp"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Durigan diz que deixa Fazenda “sem dever nada a nenhum setor” e defende novo ajuste fiscal",
+     "url": "https://www.gazetadopovo.com.br/republica/durigan-diz-que-deixa-fazenda-sem-dever-nada-a-nenhum-setor-e-defende-novo-ajuste-fiscal/",
+     "hora": "17/12 19h21"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T19:21-03:00"
+  },
+  {
+   "assunto": "Empresário vira réu por enviar bomba em videogame para loja concorrente",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Empresário vira réu por enviar bomba em videogame para loja concorrente",
+     "url": "https://www.metropoles.com/sao-paulo/empresario-vira-reu-por-enviar-bomba-em-videogame-para-loja-concorrente",
+     "hora": "17/12 19h20"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T19:20-03:00"
+  },
+  {
    "assunto": "Empresário é morto a tiros dentro de sapataria no interior do Ceará",
    "secao": "brasil",
    "n_fontes": 1,
@@ -398,294 +706,19 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-17T19:11-03:00"
-  },
-  {
-   "assunto": "Enquete A Fazenda 18: disputa aperta horas antes da final. Veja parcial",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Enquete A Fazenda 18: disputa aperta horas antes da final. Veja parcial",
-     "url": "https://www.metropoles.com/entretenimento/enquete-a-fazenda-18-disputa-aperta-horas-antes-da-final-veja-parcial",
-     "hora": "17/12 19h08"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-17T19:08-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Erika Hilton confirma filiação ao PT após encontro com Lula: 'O futuro é nosso'",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Erika Hilton confirma filiação ao PT após encontro com Lula: 'O futuro é nosso'",
-     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/17/erika-hilton-confirma-filiacao-ao-pt-apos-encontro-com-lula-o-futuro-e-nosso.ghtml",
-     "hora": "17/12 19h07"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T19:07-03:00"
-  },
-  {
-   "assunto": "Flamengo-PI anuncia dupla de laterais, ex-Pantanal-MS e ex-Costa Rica-MS para 2027",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Flamengo-PI anuncia dupla de laterais, ex-Pantanal-MS e ex-Costa Rica-MS para 2027",
-     "url": "https://ge.globo.com/pi/futebol/noticia/2026/12/17/flamengo-pi-anuncia-dupla-de-laterais-ex-pantanal-ms-e-ex-costa-rica-ms-para-2027.ghtml",
-     "hora": "17/12 19h08"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T19:08-03:00"
-  },
-  {
-   "assunto": "Gaveta emperrada pode voltar a deslizar com sabão em barra, vela ou um ajuste simples nos trilhos, sem precisar chamar o marceneiro nem trocar o móvel",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Gaveta emperrada pode voltar a deslizar com sabão em barra, vela ou um ajuste simples nos trilhos, sem precisar chamar o marceneiro nem trocar o móvel",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/gaveta-emperrada-pode-voltar-a-deslizar-com-sabao-em-barra-vela-ou-um-ajuste-simples-nos-trilhos-sem-precisar-chamar-o-marceneiro-nem-trocar-o-movel/",
-     "hora": "17/12 19h03"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T19:03-03:00"
-  },
-  {
-   "assunto": "Governo de MT muda comando de quatro órgãos e nomeia novos gestores",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Governo de MT muda comando de quatro órgãos e nomeia novos gestores",
-     "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/17/governo-de-mt-muda-comando-de-quatro-orgaos-e-nomeia-novos-gestores.ghtml",
-     "hora": "17/12 19h18"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T19:18-03:00"
-  },
-  {
-   "assunto": "Homem em prisão domiciliar é preso após furtar lavanderia na Asa Norte",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Homem em prisão domiciliar é preso após furtar lavanderia na Asa Norte",
-     "url": "https://www.metropoles.com/distrito-federal/na-mira/homem-em-prisao-domiciliar-e-preso-apos-furtar-lavanderia-na-asa-norte",
-     "hora": "17/12 19h14"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T19:14-03:00"
-  },
-  {
-   "assunto": "IPTU 2027 em Belém: prazo para pedir isenção de imóveis tombados acaba em 31 de dezembro",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "IPTU 2027 em Belém: prazo para pedir isenção de imóveis tombados acaba em 31 de dezembro",
-     "url": "https://g1.globo.com/pa/para/noticia/2026/12/17/iptu-2027-em-belem-prazo-para-pedir-isencao-ou-desconto-de-imoveis-tombados-acaba-em-31-de-dezembro.ghtml",
-     "hora": "17/12 19h18"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T19:18-03:00"
-  },
-  {
-   "assunto": "Idealizador do capacete Elmo, médico cearense Marcelo Alcântara recebe Medalha Oswaldo Cruz",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Idealizador do capacete Elmo, médico cearense Marcelo Alcântara recebe Medalha Oswaldo Cruz",
-     "url": "https://g1.globo.com/ce/ceara/noticia/2026/12/17/idealizador-do-capacete-elmo-medico-cearense-marcelo-alcantara-recebe-medalha-oswaldo-cruz.ghtml",
-     "hora": "17/12 19h18"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T19:18-03:00"
-  },
-  {
-   "assunto": "Jovens do interior do Acre recebem homenagens após conquistas históricas no esporte de base",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Jovens do interior do Acre recebem homenagens após conquistas históricas no esporte de base",
-     "url": "https://ge.globo.com/ac/atletismo/noticia/2026/12/17/jovens-do-interior-do-acre-recebem-homenagens-apos-conquistas-historicas-no-esporte-de-base.ghtml",
-     "hora": "17/12 19h05"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T19:05-03:00"
-  },
-  {
-   "assunto": "Justiça manda Prefeitura de SP desligar enfeites de Natal na Paulista e no centro por risco de choque",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "folha"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Cotidiano",
-     "titulo": "Justiça manda Prefeitura de SP desligar enfeites de Natal na Paulista e no centro por risco de choque",
-     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/justica-manda-prefeitura-de-sp-desligar-enfeites-de-natal-na-paulista-e-no-centro-por-risco-de-choque.shtml",
-     "hora": "17/12 19h09"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T19:09-03:00"
-  },
-  {
-   "assunto": "Maduro alega imunidade soberana e pede que juíza dos EUA arquive processo",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "cnn"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Maduro alega imunidade soberana e pede que juíza dos EUA arquive processo",
-     "url": "https://www.cnnbrasil.com.br/internacional/maduro-alega-imunidade-soberana-e-pede-que-juiza-dos-eua-arquive-processo/",
-     "hora": "17/12 19h11"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T19:11-03:00"
-  },
-  {
-   "assunto": "Micron tem receita e lucro recordes, mas ações caem fote no after hours de NY",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "im"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Micron tem receita e lucro recordes, mas ações caem fote no after hours de NY",
-     "url": "https://www.infomoney.com.br/mercados/micron-tem-receita-e-lucro-recordes-mas-acoes-caem-fote-no-after-hours-de-ny/",
-     "hora": "17/12 19h09"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T19:09-03:00"
-  },
-  {
-   "assunto": "Musk e SpaceX são processados sob acusação de que conselhos do Grok levaram homem a cometer suicídio",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Musk e SpaceX são processados sob acusação de que conselhos do Grok levaram homem a cometer suicídio",
-     "url": "https://valor.globo.com/empresas/noticia/2026/12/17/musk-e-spacex-so-processados-sob-acusao-de-que-conselhos-do-grok-levaram-homem-a-cometer-suicdio.ghtml",
-     "hora": "17/12 19h03"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T19:03-03:00"
-  },
-  {
-   "assunto": "Nike frustra com queda de 31% no lucro no segundo tri fiscal de 2027 e ação cai",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "im"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Nike frustra com queda de 31% no lucro no segundo tri fiscal de 2027 e ação cai",
-     "url": "https://www.infomoney.com.br/mercados/nike-frustra-com-queda-de-31-no-lucro-no-segundo-tri-fiscal-de-2027-e-acao-cai/",
-     "hora": "17/12 19h11"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T19:11-03:00"
   }
  ],
  "em_pautas": {
   "fux-dino-diplomacao-deltan": {
    "secao": "politica",
-   "n_fontes": 1,
+   "n_fontes": 2,
    "manchetes": [
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "Dino dá 24 horas para TRE-PR explicar diplomação de Deltan Dallagnol",
+     "url": "https://www.cartacapital.com.br/politica/dino-da-24-horas-para-tre-pr-explicar-diplomacao-de-deltan-dallagnol/",
+     "hora": "17/12 19h24"
+    },
     {
      "veiculo": "Gazeta do Povo República",
      "titulo": "Ministro do TSE suspende diplomação de Deltan Dallagnol",
@@ -705,20 +738,33 @@
      "hora": "17/12 19h16"
     }
    ]
+  },
+  "congresso-aprova-pune-bancos-negar-conta-politicos": {
+   "secao": "politica",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Folha Poder",
+     "titulo": "Galípolo cita preocupação com regras para punir bancos que restringirem serviços a políticos",
+     "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/galipolo-cita-preocupacao-com-regras-para-punir-bancos-que-restringirem-servicos-a-politicos.shtml",
+     "hora": "17/12 19h25"
+    }
+   ]
   }
  },
  "novos_relatos": {
   "reforma-tributaria-adiamento-pedido": {
-   "n": 2,
-   "n_fontes": 1,
+   "n": 4,
+   "n_fontes": 2,
    "fontes": [
-    "ex"
+    "ex",
+    "oglobo"
    ],
-   "n_fontes_90min": 1,
+   "n_fontes_90min": 2,
    "ultima": "17/12 17h09",
    "ultima_iso": "2026-12-17T17:09-03:00",
    "pauta_atualizada_em": "2026-12-17T06:56-03:00",
-   "horas_sem_atualizar": 12.5,
+   "horas_sem_atualizar": 12.6,
    "principal": false,
    "manchetes": [
     {
@@ -732,6 +778,18 @@
      "titulo": "Reforma tributária: benefícios aprovados pelo Senado podem elevar a CBS, diz Durigan",
      "url": "https://exame.com/economia/reforma-tributaria-beneficios-aprovados-pelo-senado-podem-elevar-a-cbs-diz-durigan/",
      "hora": "17/12 16h31"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Demanda defendida pela CNC é incorporada à regulamentação da Reforma Tributária",
+     "url": "https://oglobo.globo.com/conteudo-de-marca/cnc-noticias/noticia/2026/12/17/demanda-defendida-pela-cnc-e-incorporada-a-regulamentacao-da-reforma-tributaria.ghtml",
+     "hora": "17/12 15h54"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Benefícios aprovados pelo Senado podem elevar alíquota da Reforma Tributária em até 0,5 ponto percentual, diz ministro",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/17/beneficios-aprovados-pelo-senado-podem-elevar-aliquota-da-reforma-tributaria-em-ate-05-ponto-percentual-diz-ministro.ghtml",
+     "hora": "17/12 13h33"
     }
    ]
   },
@@ -747,7 +805,7 @@
    "ultima": "17/12 18h25",
    "ultima_iso": "2026-12-17T18:25-03:00",
    "pauta_atualizada_em": "2026-12-17T14:48-03:00",
-   "horas_sem_atualizar": 4.6,
+   "horas_sem_atualizar": 4.8,
    "principal": false,
    "manchetes": [
     {
@@ -781,7 +839,7 @@
    "ultima": "17/12 17h18",
    "ultima_iso": "2026-12-17T17:18-03:00",
    "pauta_atualizada_em": "2026-12-15T00:00-03:00",
-   "horas_sem_atualizar": 67.4,
+   "horas_sem_atualizar": 67.6,
    "principal": false,
    "manchetes": [
     {
@@ -799,21 +857,29 @@
    ]
   },
   "fux-dino-diplomacao-deltan": {
-   "n": 4,
-   "n_fontes": 4,
+   "n": 6,
+   "n_fontes": 6,
    "fontes": [
+    "ab",
+    "cc",
     "gp",
     "im",
     "jp",
     "oeste"
    ],
-   "n_fontes_90min": 4,
-   "ultima": "17/12 19h07",
-   "ultima_iso": "2026-12-17T19:07-03:00",
+   "n_fontes_90min": 6,
+   "ultima": "17/12 19h24",
+   "ultima_iso": "2026-12-17T19:24-03:00",
    "pauta_atualizada_em": "2026-12-17T18:48-03:00",
-   "horas_sem_atualizar": 0.6,
+   "horas_sem_atualizar": 0.8,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "Dino dá 24 horas para TRE-PR explicar diplomação de Deltan Dallagnol",
+     "url": "https://www.cartacapital.com.br/politica/dino-da-24-horas-para-tre-pr-explicar-diplomacao-de-deltan-dallagnol/",
+     "hora": "17/12 19h24"
+    },
     {
      "veiculo": "Gazeta do Povo República",
      "titulo": "Ministro do TSE suspende diplomação de Deltan Dallagnol",
@@ -837,6 +903,12 @@
      "titulo": "Ministro do TSE suspende diplomação de Deltan após conflito entre decisões",
      "url": "https://www.infomoney.com.br/politica/ministro-do-tse-suspende-diplomacao-de-deltan-apos-conflito-entre-decisoes/",
      "hora": "17/12 18h56"
+    },
+    {
+     "veiculo": "Agência Brasil",
+     "titulo": "TSE suspende diplomação de Deltan Dallagnol",
+     "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/tse-suspende-diplomacao-de-deltan-dallagnol",
+     "hora": "17/12 18h54"
     }
    ]
   },
@@ -850,7 +922,7 @@
    "ultima": "17/12 16h30",
    "ultima_iso": "2026-12-17T16:30-03:00",
    "pauta_atualizada_em": "2026-12-16T13:30-03:00",
-   "horas_sem_atualizar": 29.9,
+   "horas_sem_atualizar": 30.1,
    "principal": false,
    "manchetes": [
     {
@@ -858,6 +930,27 @@
      "titulo": "Micron investirá US$ 1 bi para expansão na Virgínia em acordo com a Apple",
      "url": "https://www.cnnbrasil.com.br/economia/money/inteligencia-artificial/micron-investira-us-1-bi-para-expansao-na-virginia-em-acordo-com-a-apple/",
      "hora": "17/12 16h30"
+    }
+   ]
+  },
+  "congresso-aprova-pune-bancos-negar-conta-politicos": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "folha"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "17/12 19h25",
+   "ultima_iso": "2026-12-17T19:25-03:00",
+   "pauta_atualizada_em": "2026-12-16T20:59-03:00",
+   "horas_sem_atualizar": 22.6,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Poder",
+     "titulo": "Galípolo cita preocupação com regras para punir bancos que restringirem serviços a políticos",
+     "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/galipolo-cita-preocupacao-com-regras-para-punir-bancos-que-restringirem-servicos-a-politicos.shtml",
+     "hora": "17/12 19h25"
     }
    ]
   },
@@ -871,7 +964,7 @@
    "ultima": "17/12 19h16",
    "ultima_iso": "2026-12-17T19:16-03:00",
    "pauta_atualizada_em": "2026-12-16T20:30-03:00",
-   "horas_sem_atualizar": 22.9,
+   "horas_sem_atualizar": 23.1,
    "principal": false,
    "manchetes": [
     {
@@ -1778,7 +1871,52 @@
  ],
  "breves_no_feed": 31,
  "breves_faltam": 0,
- "breves_sugeridas": [],
+ "breves_sugeridas": [
+  {
+   "assunto": "Congresso derruba 17 vetos de Lula incluindo reajustes para o Poder Judiciário e regras de portes de armas para policiais",
+   "secao": "politica",
+   "n_fontes": 3,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Congresso derruba 17 vetos de Lula incluindo reajustes para o Poder Judiciário e regras de portes de armas para policiais",
+     "url": "https://g1.globo.com/politica/noticia/2026/12/17/congresso-derrubou-12-vetos-de-lula-incluindo-reajustes-para-o-poder-judiciario-e-regras-de-portes-de-armas-para-policiais.ghtml",
+     "hora": "17/12 19h25"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Congresso derruba vetos e libera reajustes no Judiciário, MPU, Senado e TCU",
+     "url": "https://www.metropoles.com/brasil/congresso-derruba-vetos-e-libera-reajustes-no-judiciario-mpu-senado-e-tcu",
+     "hora": "17/12 19h25"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Com aval do governo, Congresso derruba vetos de Lula a reajustes de servidores seis dias após aprovar ajuste fiscal",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/17/congresso-derruba-vetos-de-lula-a-reajustes-de-servidores-seis-dias-apos-aprovar-ajuste-fiscal.ghtml",
+     "hora": "17/12 19h22"
+    }
+   ]
+  },
+  {
+   "assunto": "Erika Hilton deixa o PSol e anuncia filiação ao PT após reunião com Lula",
+   "secao": "politica",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Erika Hilton deixa o PSol e anuncia filiação ao PT após reunião com Lula",
+     "url": "https://www.metropoles.com/brasil/erika-hilton-deixa-o-psol-e-anuncia-filiacao-ao-pt-apos-reuniao-com-lula",
+     "hora": "17/12 19h24"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Erika Hilton confirma filiação ao PT após encontro com Lula: 'O futuro é nosso'",
+     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/17/erika-hilton-confirma-filiacao-ao-pt-apos-encontro-com-lula-o-futuro-e-nosso.ghtml",
+     "hora": "17/12 19h07"
+    }
+   ]
+  }
+ ],
  "ultima_rodada": "2026-12-17T19:13-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 6 h",
@@ -1786,14 +1924,14 @@
   "Agência Brasil": "ok: 10 itens, 10 nas últimas 6 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 6 h",
   "g1": "ok: 100 itens, 100 nas últimas 6 h",
-  "g1 Política": "ok: 100 itens, 7 nas últimas 6 h",
+  "g1 Política": "ok: 100 itens, 9 nas últimas 6 h",
   "g1 Economia": "ok: 100 itens, 4 nas últimas 6 h",
   "g1 Mundo": "ok: 100 itens, 9 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 1 nas últimas 6 h",
   "ge": "ok: 100 itens, 100 nas últimas 6 h",
   "Folha Poder": "ok: 100 itens, 17 nas últimas 6 h",
   "Folha Mercado": "ok: 100 itens, 20 nas últimas 6 h",
-  "Folha Cotidiano": "ok: 100 itens, 13 nas últimas 6 h",
+  "Folha Cotidiano": "ok: 100 itens, 14 nas últimas 6 h",
   "Folha Mundo": "ok: 100 itens, 6 nas últimas 6 h",
   "Folha Educação": "ok: 100 itens, 2 nas últimas 6 h",
   "Folha Esporte": "ok: 100 itens, 2 nas últimas 6 h",
@@ -1802,22 +1940,22 @@
   "Agência Senado": "ok: 15 itens, 15 nas últimas 6 h",
   "Agência Câmara": "ok: 20 itens, 8 nas últimas 6 h",
   "Estadão Política": "ok: 20 itens, 18 nas últimas 6 h",
-  "Estadão Economia": "ok: 20 itens, 17 nas últimas 6 h",
+  "Estadão Economia": "ok: 20 itens, 16 nas últimas 6 h",
   "Estadão Brasil": "ok: 20 itens, 3 nas últimas 6 h",
   "Estadão Internacional": "ok: 20 itens, 5 nas últimas 6 h",
-  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
-  "Valor Econômico": "ok: 100 itens, 79 nas últimas 6 h",
+  "O Globo": "ok: 100 itens, 79 nas últimas 6 h",
+  "Valor Econômico": "ok: 100 itens, 80 nas últimas 6 h",
   "Exame": "ok: 25 itens, 25 nas últimas 6 h",
   "Veja": "ok: 20 itens, 20 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 2 nas últimas 6 h",
   "DW Brasil": "ok: 67 itens, 8 nas últimas 6 h",
-  "Gazeta do Povo República": "ok: 92 itens, 18 nas últimas 6 h",
-  "Gazeta do Povo Economia": "ok: 44 itens, 13 nas últimas 6 h",
+  "Gazeta do Povo República": "ok: 92 itens, 19 nas últimas 6 h",
+  "Gazeta do Povo Economia": "ok: 44 itens, 12 nas últimas 6 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 6 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
   "CartaCapital": "ok: 20 itens, 20 nas últimas 6 h",
-  "Brasil de Fato": "ok: 99 itens, 27 nas últimas 6 h",
+  "Brasil de Fato": "ok: 99 itens, 26 nas últimas 6 h",
   "ICL Notícias": "ok: 10 itens, 10 nas últimas 6 h"
  }
 }
