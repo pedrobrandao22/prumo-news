@@ -1,33 +1,72 @@
 {
- "gerado": "2026-12-17T18:52-03:00",
+ "gerado": "2026-12-17T19:02-03:00",
  "desde": "2026-12-17T18:42-03:00",
  "feed_atualizado_em": "2026-12-17T18:52:00-03:00",
  "resumo": {
-  "manchetes": 20,
-  "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 14,
-  "pautas_com_novidade": 0,
-  "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 4,
-  "acionar_itens": 0,
-  "ja_avaliados": 0
+  "manchetes": 71,
+  "assuntos_novos_relevantes": 1,
+  "assuntos_novos": 57,
+  "pautas_com_novidade": 1,
+  "pautas_com_novidade_3_fontes": 1,
+  "pautas_com_relatos": 5,
+  "acionar_itens": 1,
+  "ja_avaliados": 1
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (14 assuntos fora do feed, 4 pautas com relatos)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "pauta fux-dino-diplomacao-deltan: 4 veículos em 90 min depois da última atualização",
+ "acionar_itens": [
+  {
+   "tipo": "pauta",
+   "pid": "fux-dino-diplomacao-deltan",
+   "titulo": "TSE suspende diplomação de Dallagnol",
+   "n_fontes": 4,
+   "motivo": "pauta fux-dino-diplomacao-deltan: 4 veículos em 90 min depois da última atualização",
+   "acao": "atualiza: fux-dino-diplomacao-deltan",
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "TSE suspende diplomação de Dallagnol",
+     "url": "https://revistaoeste.com/politica/tse-suspende-diplomacao-de-dallagnol/",
+     "hora": "17/12 19h00",
+     "lide": "No Supremo, Flávio Dino deu 24 horas para o Tribunal Regional Eleitoral do Paraná explicar 'documento' entregue ao político do Novo"
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Deltan Dallagnol reage à suspensão da diplomação: ‘Fui cassado pelo amigo de Moraes’",
+     "url": "https://jovempan.com.br/politica/deltan-dallagnol-reage-a-suspensao-da-diplomacao-fui-cassado-pelo-amigo-de-moraes/",
+     "hora": "17/12 18h57",
+     "lide": "Senador eleito pelo Paraná foi diplomado nesta quinta-feita (17), mas teve diplomação suspensa"
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Ministro do TSE suspende diplomação de Deltan após conflito entre decisões",
+     "url": "https://www.infomoney.com.br/politica/ministro-do-tse-suspende-diplomacao-de-deltan-apos-conflito-entre-decisoes/",
+     "hora": "17/12 18h56",
+     "lide": "Senador eleito chegou a participar de cerimônia no TRE do Paraná"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Dino cobra TRE sobre diplomação de Deltan e diz que decisão de Fux não vale mais que da 1ª Turma",
+   "assunto": "Dino dá 24 horas para presidente do TRE-PR explicar diplomação de Deltan",
    "secao": "politica",
-   "n_fontes": 2,
+   "n_fontes": 3,
    "fontes": [
     "folha",
+    "gp",
     "icl"
    ],
    "ja_e_breve": false,
-   "relevante": false,
+   "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Dino dá 24 horas para presidente do TRE-PR explicar diplomação de Deltan",
+     "url": "https://www.gazetadopovo.com.br/republica/dino-da-24-horas-para-presidente-do-tre-pr-explicar-diplomacao-de-deltan/",
+     "hora": "17/12 18h48"
+    },
     {
      "veiculo": "Folha Poder",
      "titulo": "Dino cobra TRE sobre diplomação de Deltan e diz que decisão de Fux não vale mais que da 1ª Turma",
@@ -41,8 +80,35 @@
      "hora": "17/12 18h44"
     }
    ],
-   "n_fontes_90min": 2,
+   "n_fontes_90min": 3,
    "ultima_iso": "2026-12-17T18:48-03:00"
+  },
+  {
+   "assunto": "Mpox: governo distribui novas doses da vacina e pede mais 127 mil unidades",
+   "secao": "politica",
+   "n_fontes": 2,
+   "fontes": [
+    "g1",
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Mpox: governo distribui novas doses da vacina e pede mais 127 mil unidades",
+     "url": "https://www.metropoles.com/brasil/mpox-governo-distribui-novas-doses-da-vacina-e-pede-mais-127-mil-unidades",
+     "hora": "17/12 18h54"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Mpox: após uma semana, Ministério da Saúde anuncia distribuição de vacinas aos estados e pede mais 127 mil doses",
+     "url": "https://g1.globo.com/saude/noticia/2026/12/17/mpox-apos-uma-semana-ministerio-da-saude-anuncia-distribuicao-de-vacinas-aos-estados-e-pede-mais-127-mil-doses.ghtml",
+     "hora": "17/12 18h42"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-17T18:54-03:00"
   },
   {
    "assunto": "70% de mortes durante chuvas em SP foram de pessoas arrastadas pela enxurrada",
@@ -65,6 +131,88 @@
    "ultima_iso": "2026-12-17T18:45-03:00"
   },
   {
+   "assunto": "Alerj aprova deputado não reeleito para agência de saneamento e ignora, há 6 meses, indicações para 4 vagas abertas na de transportes",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Alerj aprova deputado não reeleito para agência de saneamento e ignora, há 6 meses, indicações para 4 vagas abertas na de transportes",
+     "url": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/17/alerj-agencia-de-saneamento-e-vagas-abertas-transportes.ghtml",
+     "hora": "17/12 18h47"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T18:47-03:00"
+  },
+  {
+   "assunto": "Assista ao BATV",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Assista ao BATV",
+     "url": "https://g1.globo.com/ba/bahia/ao-vivo/assista-aos-telejornais-da-tv-bahia.ghtml",
+     "hora": "17/12 18h54"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-17T18:54-03:00",
+   "lixo": true
+  },
+  {
+   "assunto": "Assista ao Jornal Vanguarda ao vivo no g1",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Assista ao Jornal Vanguarda ao vivo no g1",
+     "url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/ao-vivo/assista-ao-jornal-vanguarda-ao-vivo-no-g1.ghtml",
+     "hora": "17/12 18h57"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-17T18:57-03:00",
+   "lixo": true
+  },
+  {
+   "assunto": "Atlético-MG se reapresenta com jogadores da base visando ao Estadual; veja lista",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Atlético-MG se reapresenta com jogadores da base visando ao Estadual; veja lista",
+     "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/17/atletico-mg-se-reapresenta-com-jogadores-da-base-visando-o-estadual-veja-lista.ghtml",
+     "hora": "17/12 18h47"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T18:47-03:00"
+  },
+  {
    "assunto": "Bastidores da saída de Ana Escalada da Globo: substituta bem avaliada e desmaio na redação",
    "secao": null,
    "n_fontes": 1,
@@ -83,6 +231,126 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-17T18:47-03:00"
+  },
+  {
+   "assunto": "Batida entre carreta e carro deixa um morto e um ferido na PA-160",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Batida entre carreta e carro deixa um morto e um ferido na PA-160",
+     "url": "https://g1.globo.com/pa/para/noticia/2026/12/17/batida-entre-carreta-e-carro-deixa-um-morto-e-um-ferido-na-pa-160.ghtml",
+     "hora": "17/12 18h55"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T18:55-03:00"
+  },
+  {
+   "assunto": "Binance mira investidor conservador brasileiro com renda fixa 120% do CDI",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "ex"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Binance mira investidor conservador brasileiro com renda fixa 120% do CDI",
+     "url": "https://exame.com/future-of-money/binance-mira-investidor-conservador-brasileiro-com-renda-fixa-120-do-cdi/",
+     "hora": "17/12 18h55"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T18:55-03:00"
+  },
+  {
+   "assunto": "Bolsonaro pede ceia com família de Michelle e deixa Carlos fora da lista",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Bolsonaro pede ceia com família de Michelle e deixa Carlos fora da lista",
+     "url": "https://www.metropoles.com/colunas/manoela-alcantara/bolsonaro-pede-ceia-com-familia-de-michelle-e-deixa-carlos-fora-da-lista",
+     "hora": "17/12 18h56"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T18:56-03:00"
+  },
+  {
+   "assunto": "Brandão marca três vezes e América-RN vence Riachuelo em jogo-treino",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Brandão marca três vezes e América-RN vence Riachuelo em jogo-treino",
+     "url": "https://ge.globo.com/rn/futebol/times/america-rn/noticia/2026/12/17/brandao-marca-tres-vezes-e-america-rn-vence-riachuelo-em-jogo-treino.ghtml",
+     "hora": "17/12 18h49"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T18:49-03:00"
+  },
+  {
+   "assunto": "CSN negocia com bancos empréstimo de até R$ 6 bilhões, diz agência",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "CSN negocia com bancos empréstimo de até R$ 6 bilhões, diz agência",
+     "url": "https://valor.globo.com/empresas/noticia/2026/12/17/csn-negocia-com-bancos-emprstimo-de-at-r-6-bilhes-diz-agncia.ghtml",
+     "hora": "17/12 18h49"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T18:49-03:00"
+  },
+  {
+   "assunto": "CVM acusa Ambipar e ex-diretor de impedir fiscalização na sede da companhia",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "CVM acusa Ambipar e ex-diretor de impedir fiscalização na sede da companhia",
+     "url": "https://valor.globo.com/financas/noticia/2026/12/17/cvm-acusa-ambipar-e-ex-diretor-de-impedir-fiscalizao-na-sede-da-companhia.ghtml",
+     "hora": "17/12 18h53"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T18:53-03:00"
   },
   {
    "assunto": "Caetano Veloso receberá título de Doutor Honoris Causa pela UFRJ",
@@ -119,10 +387,56 @@
      "titulo": "Candidato que apresentou cartas de ministros do STF em concurso anulado da USP consegue barrar nova seleção na Justiça",
      "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/educacao/2026/12/candidato-que-apresentou-cartas-de-ministros-do-stf-em-concurso-anulado-da-usp-consegue-barrar-nova-selecao-na-justica.shtml",
      "hora": "17/12 18h49"
+    },
+    {
+     "veiculo": "Folha Educação",
+     "titulo": "Candidato que apresentou cartas de ministros do STF em concurso anulado da USP consegue barrar nova seleção na Justiça",
+     "url": "https://redir.folha.com.br/redir/online/educacao/rss091/*https://www1.folha.uol.com.br/educacao/2026/12/candidato-que-apresentou-cartas-de-ministros-do-stf-em-concurso-anulado-da-usp-consegue-barrar-nova-selecao-na-justica.shtml",
+     "hora": "17/12 18h49"
     }
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-17T18:49-03:00"
+  },
+  {
+   "assunto": "Carro com família sofre acidente envolvendo carreta e pai e filha morrem na BR-282 em SC",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Carro com família sofre acidente envolvendo carreta e pai e filha morrem na BR-282 em SC",
+     "url": "https://g1.globo.com/sc/santa-catarina/noticia/2026/12/17/carro-familia-acidente-carreta-morrem-na-br-282-maravilha.ghtml",
+     "hora": "17/12 18h46"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T18:46-03:00"
+  },
+  {
+   "assunto": "Chefs ensinam técnicas e dão dicas para fazer uma calda de bolo bem cremosa",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Chefs ensinam técnicas e dão dicas para fazer uma calda de bolo bem cremosa",
+     "url": "https://www.metropoles.com/colunas/claudia-meireles/chefs-ensinam-tecnicas-e-dao-dicas-para-fazer-uma-calda-de-bolo-bem-cremosa",
+     "hora": "17/12 18h54"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T18:54-03:00"
   },
   {
    "assunto": "Cleitinho explica porque Gabriel Azevedo não comandará Educação em MG",
@@ -145,127 +459,7 @@
    "ultima_iso": "2026-12-17T18:46-03:00"
   },
   {
-   "assunto": "Grupo chega a um bar, ouve que cada um tem de gastar um valor mínimo e descobre que o Código de Defesa do Consumidor proíbe a consumação mínima",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Grupo chega a um bar, ouve que cada um tem de gastar um valor mínimo e descobre que o Código de Defesa do Consumidor proíbe a consumação mínima",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/grupo-chega-a-um-bar-ouve-que-cada-um-tem-de-gastar-um-valor-minimo-e-descobre-que-o-codigo-de-defesa-do-consumidor-proibe-a-consumacao-minima/",
-     "hora": "17/12 18h43"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T18:43-03:00"
-  },
-  {
-   "assunto": "Ibovespa fecha acima de 165 mil: por que índice subiu mesmo com as projeções do BC?",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "im"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Ibovespa fecha acima de 165 mil: por que índice subiu mesmo com as projeções do BC?",
-     "url": "https://www.infomoney.com.br/mercados/por-que-o-ibovespa-avanca-mesmo-com-as-perspectivas-desanimadoras-economia-do-banco-central/",
-     "hora": "17/12 18h45"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T18:45-03:00"
-  },
-  {
-   "assunto": "Justiça da Argentina libera Cristina Kirchner de tornozeleira eletrônica e flexibiliza visitas",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "folha"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Mundo",
-     "titulo": "Justiça da Argentina libera Cristina Kirchner de tornozeleira eletrônica e flexibiliza visitas",
-     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/justica-da-argentina-libera-cristina-kirchner-de-tornozeleira-eletronica-e-flexibiliza-visitas.shtml",
-     "hora": "17/12 18h42"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T18:42-03:00"
-  },
-  {
-   "assunto": "Mpox: após uma semana, Ministério da Saúde anuncia distribuição de vacinas aos estados e pede mais 127 mil doses",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Mpox: após uma semana, Ministério da Saúde anuncia distribuição de vacinas aos estados e pede mais 127 mil doses",
-     "url": "https://g1.globo.com/saude/noticia/2026/12/17/mpox-apos-uma-semana-ministerio-da-saude-anuncia-distribuicao-de-vacinas-aos-estados-e-pede-mais-127-mil-doses.ghtml",
-     "hora": "17/12 18h42"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T18:42-03:00"
-  },
-  {
-   "assunto": "Penélope Cruz diz evitar atuar com o marido para proteger o casamento",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Penélope Cruz diz evitar atuar com o marido para proteger o casamento",
-     "url": "https://www.metropoles.com/vida-e-estilo/penelope-cruz-diz-evitar-atuar-com-o-marido-para-proteger-seu-casamento",
-     "hora": "17/12 18h42"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T18:42-03:00"
-  },
-  {
-   "assunto": "Petróleo dispara e arrasta Petrobras; em Buenos Aires, Merval salta 3,79%",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "gp"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Gazeta do Povo Economia",
-     "titulo": "Petróleo dispara e arrasta Petrobras; em Buenos Aires, Merval salta 3,79%",
-     "url": "https://www.gazetadopovo.com.br/economia/petroleo-dispara-e-arrasta-petrobras-em-buenos-aires-merval-salta-379/",
-     "hora": "17/12 18h45"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T18:45-03:00"
-  },
-  {
-   "assunto": "Real Ávila x Real Madrid - Copa do Rei 2026-2027 - Ao vivo - globoesporte.com",
+   "assunto": "Comercial e Nacional-SP decidem título da Paulista Cup na próxima terça, em São Paulo",
    "secao": "esportes",
    "n_fontes": 1,
    "fontes": [
@@ -276,17 +470,157 @@
    "manchetes": [
     {
      "veiculo": "ge",
-     "titulo": "Real Ávila x Real Madrid - Copa do Rei 2026-2027 - Ao vivo - globoesporte.com",
-     "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/copa-do-rei-da-espanha/jogo/17-12-2026/real-avila-realmadrid.ghtml",
+     "titulo": "Comercial e Nacional-SP decidem título da Paulista Cup na próxima terça, em São Paulo",
+     "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/comercial-sp/noticia/2026/12/17/comercial-e-nacional-sp-decidem-titulo-da-paulista-cup-na-proxima-terca-em-sao-paulo.ghtml",
+     "hora": "17/12 18h53"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T18:53-03:00"
+  },
+  {
+   "assunto": "Comissão aprova Orçamento de 2027 com R$ 68,7 bilhões em emendas parlamentares",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "jp"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Comissão aprova Orçamento de 2027 com R$ 68,7 bilhões em emendas parlamentares",
+     "url": "https://jovempan.com.br/economia/macroeconomia/comissao-aprova-orcamento-de-2027-com-r-687-bilhoes-em-emendas-parlamentares/",
+     "hora": "17/12 19h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T19:00-03:00"
+  },
+  {
+   "assunto": "Criança escala geladeira, pega isqueiro e provoca incêndio em casa em Uberlândia",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Criança escala geladeira, pega isqueiro e provoca incêndio em casa em Uberlândia",
+     "url": "https://g1.globo.com/mg/triangulo-mineiro/noticia/2026/12/17/crianca-escala-geladeira-pega-isqueiro-e-provoca-incendio-em-casa-em-uberlandia.ghtml",
+     "hora": "17/12 18h48"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T18:48-03:00"
+  },
+  {
+   "assunto": "Câmara de SP aprova em 1ª votação volta da venda de bebidas alcóolicas em estádios",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Câmara de SP aprova em 1ª votação volta da venda de bebidas alcóolicas em estádios",
+     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/17/camara-de-sp-aprova-em-1a-votacao-volta-da-venda-de-bebidas-alcoolicas-em-estadios.ghtml",
      "hora": "17/12 18h46"
     }
    ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T18:46-03:00"
+  },
+  {
+   "assunto": "Câmara decide interromper leitura integral do relatório no segundo dia de julgamento da prefeita de Bauru",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Câmara decide interromper leitura integral do relatório no segundo dia de julgamento da prefeita de Bauru",
+     "url": "https://g1.globo.com/sp/bauru-marilia/noticia/2026/12/17/camara-decide-interromper-leitura-integral-do-relatorio-no-segundo-dia-de-julgamento-da-prefeita-de-bauru.ghtml",
+     "hora": "17/12 18h45"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T18:45-03:00"
+  },
+  {
+   "assunto": "DMDL desiste de show de Shakira em BC; cidade não prevê outra atração na virada",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "im"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "DMDL desiste de show de Shakira em BC; cidade não prevê outra atração na virada",
+     "url": "https://www.infomoney.com.br/minhas-financas/dmdl-desiste-de-show-de-shakira-em-bc-cidade-nao-preve-outra-atracao-na-virada/",
+     "hora": "17/12 18h58"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T18:58-03:00"
+  },
+  {
+   "assunto": "Dino relata ação contra senador eleito que já classificou como “inimigo político”",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Dino relata ação contra senador eleito que já classificou como “inimigo político”",
+     "url": "https://oantagonista.com.br/brasil/dino-relata-acao-contra-senador-eleito-que-ja-classificou-como-inimigo-politico/",
+     "hora": "17/12 19h02"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T19:02-03:00"
+  },
+  {
+   "assunto": "EPTV 2 Piracicaba ao vivo",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "EPTV 2 Piracicaba ao vivo",
+     "url": "https://g1.globo.com/sp/piracicaba-regiao/ao-vivo/eptv-2-piracicaba-ao-vivo.ghtml",
+     "hora": "17/12 18h51"
+    }
+   ],
    "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-17T18:46-03:00",
+   "ultima_iso": "2026-12-17T18:51-03:00",
    "lixo": true
   },
   {
-   "assunto": "Simone Mendes promete repertório e figurino exclusivos para Réveillon de Copa",
+   "assunto": "Em meio à crise, SBT anuncia desligamento de altos executivos",
    "secao": null,
    "n_fontes": 1,
    "fontes": [
@@ -297,16 +631,87 @@
    "manchetes": [
     {
      "veiculo": "Veja",
-     "titulo": "Simone Mendes promete repertório e figurino exclusivos para Réveillon de Copa",
-     "url": "https://veja.abril.com.br/cultura/simone-mendes-promete-repertorio-e-figurinos-exclusivo-para-reveillon-de-copa/",
-     "hora": "17/12 18h45"
+     "titulo": "Em meio à crise, SBT anuncia desligamento de altos executivos",
+     "url": "https://veja.abril.com.br/cultura/em-meio-a-crise-sbt-anuncia-desligamento-de-altos-executivos/",
+     "hora": "17/12 18h55"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-17T18:45-03:00"
+   "ultima_iso": "2026-12-17T18:55-03:00"
+  },
+  {
+   "assunto": "Ex-jogador da Inglaterra e do Manchester United é detido acusado de agredir policial",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Ex-jogador da Inglaterra e do Manchester United é detido acusado de agredir policial",
+     "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-ingles/noticia/2026/12/17/ex-jogador-da-inglaterra-e-do-manchester-united-e-preso-acusado-de-agredir-policial.ghtml",
+     "hora": "17/12 18h51"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T18:51-03:00"
+  },
+  {
+   "assunto": "Funcionário morre após ser arrastado por 100 metros pelo carro do patrão durante discussão por pagamento no Paraná",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Funcionário morre após ser arrastado por 100 metros pelo carro do patrão durante discussão por pagamento no Paraná",
+     "url": "https://g1.globo.com/pr/campos-gerais-sul/noticia/2026/12/17/funcionario-morre-apos-ser-arrastado-por-patrao.ghtml",
+     "hora": "17/12 18h46"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-17T18:46-03:00"
   }
  ],
- "em_pautas": {},
+ "em_pautas": {
+  "fux-dino-diplomacao-deltan": {
+   "secao": "politica",
+   "n_fontes": 4,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "TSE suspende diplomação de Dallagnol",
+     "url": "https://revistaoeste.com/politica/tse-suspende-diplomacao-de-dallagnol/",
+     "hora": "17/12 19h00"
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Deltan Dallagnol reage à suspensão da diplomação: ‘Fui cassado pelo amigo de Moraes’",
+     "url": "https://jovempan.com.br/politica/deltan-dallagnol-reage-a-suspensao-da-diplomacao-fui-cassado-pelo-amigo-de-moraes/",
+     "hora": "17/12 18h57"
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Ministro do TSE suspende diplomação de Deltan após conflito entre decisões",
+     "url": "https://www.infomoney.com.br/politica/ministro-do-tse-suspende-diplomacao-de-deltan-apos-conflito-entre-decisoes/",
+     "hora": "17/12 18h56"
+    },
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Ministro do TSE suspende diplomação de Deltan Dallagnol",
+     "url": "https://www.gazetadopovo.com.br/republica/ministro-do-tse-suspende-diplomacao-de-deltan-dallagnol/",
+     "hora": "17/12 18h52"
+    }
+   ]
+  }
+ },
  "novos_relatos": {
   "reforma-tributaria-adiamento-pedido": {
    "n": 4,
@@ -319,7 +724,7 @@
    "ultima": "17/12 17h09",
    "ultima_iso": "2026-12-17T17:09-03:00",
    "pauta_atualizada_em": "2026-12-17T06:56-03:00",
-   "horas_sem_atualizar": 11.9,
+   "horas_sem_atualizar": 12.1,
    "principal": false,
    "manchetes": [
     {
@@ -360,7 +765,7 @@
    "ultima": "17/12 18h25",
    "ultima_iso": "2026-12-17T18:25-03:00",
    "pauta_atualizada_em": "2026-12-17T14:48-03:00",
-   "horas_sem_atualizar": 4.1,
+   "horas_sem_atualizar": 4.2,
    "principal": false,
    "manchetes": [
     {
@@ -394,7 +799,7 @@
    "ultima": "17/12 17h18",
    "ultima_iso": "2026-12-17T17:18-03:00",
    "pauta_atualizada_em": "2026-12-15T00:00-03:00",
-   "horas_sem_atualizar": 66.9,
+   "horas_sem_atualizar": 67.0,
    "principal": false,
    "manchetes": [
     {
@@ -411,6 +816,48 @@
     }
    ]
   },
+  "fux-dino-diplomacao-deltan": {
+   "n": 4,
+   "n_fontes": 4,
+   "fontes": [
+    "gp",
+    "im",
+    "jp",
+    "oeste"
+   ],
+   "n_fontes_90min": 4,
+   "ultima": "17/12 19h00",
+   "ultima_iso": "2026-12-17T19:00-03:00",
+   "pauta_atualizada_em": "2026-12-17T18:48-03:00",
+   "horas_sem_atualizar": 0.2,
+   "principal": true,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "TSE suspende diplomação de Dallagnol",
+     "url": "https://revistaoeste.com/politica/tse-suspende-diplomacao-de-dallagnol/",
+     "hora": "17/12 19h00"
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Deltan Dallagnol reage à suspensão da diplomação: ‘Fui cassado pelo amigo de Moraes’",
+     "url": "https://jovempan.com.br/politica/deltan-dallagnol-reage-a-suspensao-da-diplomacao-fui-cassado-pelo-amigo-de-moraes/",
+     "hora": "17/12 18h57"
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Ministro do TSE suspende diplomação de Deltan após conflito entre decisões",
+     "url": "https://www.infomoney.com.br/politica/ministro-do-tse-suspende-diplomacao-de-deltan-apos-conflito-entre-decisoes/",
+     "hora": "17/12 18h56"
+    },
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Ministro do TSE suspende diplomação de Deltan Dallagnol",
+     "url": "https://www.gazetadopovo.com.br/republica/ministro-do-tse-suspende-diplomacao-de-deltan-dallagnol/",
+     "hora": "17/12 18h52"
+    }
+   ]
+  },
   "apple-micron-chips-memoria-eua": {
    "n": 1,
    "n_fontes": 1,
@@ -421,7 +868,7 @@
    "ultima": "17/12 16h30",
    "ultima_iso": "2026-12-17T16:30-03:00",
    "pauta_atualizada_em": "2026-12-16T13:30-03:00",
-   "horas_sem_atualizar": 29.4,
+   "horas_sem_atualizar": 29.5,
    "principal": false,
    "manchetes": [
     {
@@ -1330,10 +1777,16 @@
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
-   "assunto": "Dino cobra TRE sobre diplomação de Deltan e diz que decisão de Fux não vale mais que da 1ª Turma",
+   "assunto": "Dino dá 24 horas para presidente do TRE-PR explicar diplomação de Deltan",
    "secao": "politica",
-   "n_fontes": 2,
+   "n_fontes": 3,
    "manchetes": [
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Dino dá 24 horas para presidente do TRE-PR explicar diplomação de Deltan",
+     "url": "https://www.gazetadopovo.com.br/republica/dino-da-24-horas-para-presidente-do-tre-pr-explicar-diplomacao-de-deltan/",
+     "hora": "17/12 18h48"
+    },
     {
      "veiculo": "Folha Poder",
      "titulo": "Dino cobra TRE sobre diplomação de Deltan e diz que decisão de Fux não vale mais que da 1ª Turma",
@@ -1345,6 +1798,25 @@
      "titulo": "Dino cobra explicações sobre diplomação de Deltan e chama decisão de Fux de nula",
      "url": "https://iclnoticias.com.br/dino-cobra-explicacoes-diplomacao-deltan-fux/",
      "hora": "17/12 18h44"
+    }
+   ]
+  },
+  {
+   "assunto": "Mpox: governo distribui novas doses da vacina e pede mais 127 mil unidades",
+   "secao": "politica",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Mpox: governo distribui novas doses da vacina e pede mais 127 mil unidades",
+     "url": "https://www.metropoles.com/brasil/mpox-governo-distribui-novas-doses-da-vacina-e-pede-mais-127-mil-unidades",
+     "hora": "17/12 18h54"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Mpox: após uma semana, Ministério da Saúde anuncia distribuição de vacinas aos estados e pede mais 127 mil doses",
+     "url": "https://g1.globo.com/saude/noticia/2026/12/17/mpox-apos-uma-semana-ministerio-da-saude-anuncia-distribuicao-de-vacinas-aos-estados-e-pede-mais-127-mil-doses.ghtml",
+     "hora": "17/12 18h42"
     }
    ]
   }
@@ -1362,27 +1834,27 @@
   "g1 Educação": "ok: 100 itens, 1 nas últimas 6 h",
   "ge": "ok: 100 itens, 100 nas últimas 6 h",
   "Folha Poder": "ok: 100 itens, 20 nas últimas 6 h",
-  "Folha Mercado": "ok: 100 itens, 25 nas últimas 6 h",
+  "Folha Mercado": "ok: 100 itens, 23 nas últimas 6 h",
   "Folha Cotidiano": "ok: 100 itens, 12 nas últimas 6 h",
-  "Folha Mundo": "ok: 100 itens, 7 nas últimas 6 h",
-  "Folha Educação": "ok: 100 itens, 1 nas últimas 6 h",
+  "Folha Mundo": "ok: 100 itens, 6 nas últimas 6 h",
+  "Folha Educação": "ok: 100 itens, 2 nas últimas 6 h",
   "Folha Esporte": "ok: 100 itens, 3 nas últimas 6 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 6 h",
   "BBC News Brasil": "ok: 31 itens, 6 nas últimas 6 h",
-  "Agência Senado": "ok: 15 itens, 15 nas últimas 6 h",
-  "Agência Câmara": "ok: 20 itens, 11 nas últimas 6 h",
+  "Agência Senado": "ok: 15 itens, 14 nas últimas 6 h",
+  "Agência Câmara": "ok: 20 itens, 9 nas últimas 6 h",
   "Estadão Política": "ok: 20 itens, 19 nas últimas 6 h",
-  "Estadão Economia": "ok: 20 itens, 19 nas últimas 6 h",
+  "Estadão Economia": "ok: 20 itens, 17 nas últimas 6 h",
   "Estadão Brasil": "ok: 20 itens, 3 nas últimas 6 h",
-  "Estadão Internacional": "ok: 20 itens, 5 nas últimas 6 h",
-  "O Globo": "ok: 100 itens, 82 nas últimas 6 h",
+  "Estadão Internacional": "ok: 20 itens, 4 nas últimas 6 h",
+  "O Globo": "ok: 100 itens, 79 nas últimas 6 h",
   "Valor Econômico": "ok: 100 itens, 80 nas últimas 6 h",
   "Exame": "ok: 25 itens, 25 nas últimas 6 h",
   "Veja": "ok: 20 itens, 20 nas últimas 6 h",
-  "Nexo": "ok: 20 itens, 3 nas últimas 6 h",
+  "Nexo": "ok: 20 itens, 2 nas últimas 6 h",
   "DW Brasil": "ok: 67 itens, 8 nas últimas 6 h",
-  "Gazeta do Povo República": "ok: 91 itens, 17 nas últimas 6 h",
-  "Gazeta do Povo Economia": "ok: 43 itens, 13 nas últimas 6 h",
+  "Gazeta do Povo República": "ok: 92 itens, 18 nas últimas 6 h",
+  "Gazeta do Povo Economia": "ok: 44 itens, 13 nas últimas 6 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 6 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
