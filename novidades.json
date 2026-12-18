@@ -1,33 +1,85 @@
 {
- "gerado": "2026-12-18T01:24-03:00",
+ "gerado": "2026-12-18T01:35-03:00",
  "desde": "2026-12-18T00:00-03:00",
  "feed_atualizado_em": "2026-12-18T00:10:00-03:00",
  "resumo": {
-  "manchetes": 161,
-  "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 55,
+  "manchetes": 140,
+  "assuntos_novos_relevantes": 1,
+  "assuntos_novos": 36,
   "pautas_com_novidade": 2,
   "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 8,
-  "acionar_itens": 0,
+  "pautas_com_relatos": 7,
+  "acionar_itens": 1,
   "ja_avaliados": 4
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (55 assuntos fora do feed, 8 pautas com relatos, 4 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 3 veículos em 90 min (economia)",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "13º salário: prazo para pagamento da 2ª parcela termina nesta sexta (18/12)",
+   "secao": "economia",
+   "n_fontes": 3,
+   "motivo": "assunto novo: 3 veículos em 90 min (economia)",
+   "chave": [
+    "calculadora",
+    "deve",
+    "mostra",
+    "nesta",
+    "paga",
+    "pagamento",
+    "parcela",
+    "prazo",
+    "receber",
+    "salario",
+    "termina",
+    "valor"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "13º salário: prazo para pagamento da 2ª parcela termina nesta sexta (18/12)",
+     "url": "https://www.metropoles.com/brasil/13o-salario-prazo-para-pagamento-da-2a-parcela-termina-nesta-sexta-18-12",
+     "hora": "18/12 01h23"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "13º salário: 2º parcela deve ser paga até esta sexta (18)",
+     "url": "https://www.cnnbrasil.com.br/economia/seu-bolso/meu-dinheiro/13o-salario-2o-parcela-deve-ser-paga-ate-esta-sexta-18/",
+     "hora": "18/12 00h01",
+     "lide": "Valor do benefício varia de acordo om tempo de serviço e remuneração"
+    },
+    {
+     "veiculo": "g1 Economia",
+     "titulo": "13º salário: prazo para pagamento da 2ª parcela termina hoje; calculadora mostra o valor a receber",
+     "url": "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/18/13o-salario-pagamento-2a-parcela-calculadora.ghtml",
+     "hora": "18/12 00h00",
+     "lide": "Última parcela do benefício deve ser depositada até esta sexta-feira (18). Trabalhadores podem usar calculadora do g1 para estimar o valor líquido e conferir se o pagamento está co"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "13º salário: 2º parcela deve ser paga até esta sexta (18)",
+   "assunto": "13º salário: prazo para pagamento da 2ª parcela termina nesta sexta (18/12)",
    "secao": "economia",
-   "n_fontes": 2,
+   "n_fontes": 3,
    "fontes": [
     "cnn",
-    "g1"
+    "g1",
+    "met"
    ],
    "ja_e_breve": false,
-   "relevante": false,
+   "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "13º salário: prazo para pagamento da 2ª parcela termina nesta sexta (18/12)",
+     "url": "https://www.metropoles.com/brasil/13o-salario-prazo-para-pagamento-da-2a-parcela-termina-nesta-sexta-18-12",
+     "hora": "18/12 01h23"
+    },
     {
      "veiculo": "CNN Brasil",
      "titulo": "13º salário: 2º parcela deve ser paga até esta sexta (18)",
@@ -41,62 +93,8 @@
      "hora": "18/12 00h00"
     }
    ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-18T00:01-03:00"
-  },
-  {
-   "assunto": "O que fazer com a segunda parcela do décimo terceiro? Ferramenta do GLOBO ajuda a organizar suas contas pessoais",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "oglobo",
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "O que fazer com a segunda parcela do décimo terceiro? Ferramenta do GLOBO ajuda a organizar suas contas pessoais",
-     "url": "https://oglobo.globo.com/economia/financas/noticia/2026/12/18/o-que-fazer-com-a-segunda-parcela-do-decimo-terceiro-ferramenta-do-globo-ajuda-a-organizar-suas-contas-pessoais.ghtml",
-     "hora": "18/12 00h00"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Segunda parcela do décimo terceiro é paga hoje; entenda descontos",
-     "url": "https://valor.globo.com/legislacao/noticia/2026/12/18/segunda-parcela-do-decimo-terceiro-e-paga-hoje-entenda-descontos.ghtml",
-     "hora": "18/12 00h00"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-18T00:00-03:00"
-  },
-  {
-   "assunto": "PF prende empresário apontado como intermediário de propina de Vorcaro para Ibaneis",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "folha",
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Mercado",
-     "titulo": "PF prende empresário apontado como intermediário de propina de Vorcaro para Ibaneis",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/pf-prende-empresario-apontado-como-intermediario-de-propina-de-vorcaro-para-ibaneis.shtml",
-     "hora": "18/12 00h21"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "PF prende empresário apontado como intermediário de Ibaneis em negócios com Vorcaro",
-     "url": "https://oglobo.globo.com/politica/noticia/2026/12/18/pf-prende-empresario-leonardo-valverde-ibaneis.ghtml",
-     "hora": "18/12 00h13"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-18T00:21-03:00"
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-18T01:23-03:00"
   },
   {
    "assunto": "\"O que me fez voltar foi o projeto e a cidade\", destaca Bruno Raimres após renovar com o Amazonas",
@@ -117,26 +115,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-18T00:49-03:00"
-  },
-  {
-   "assunto": "'Romance em SP': Fernanda Vasconcellos terá um dos principais papéis e fará par com vilão. Saiba tudo",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "'Romance em SP': Fernanda Vasconcellos terá um dos principais papéis e fará par com vilão. Saiba tudo",
-     "url": "https://oglobo.globo.com/play/novelas/noticia/2026/12/18/romance-em-sp-fernanda-vasconcellos-tera-um-dos-principais-papeis-e-fara-par-com-vilao-saiba-tudo.ghtml",
-     "hora": "18/12 01h06"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-18T01:06-03:00"
   },
   {
    "assunto": "A volta das empresas ao financiamento de campanhas eleitorais - O Assunto #1869",
@@ -241,26 +219,6 @@
    "lixo": true
   },
   {
-   "assunto": "Autocuidado na era da IA: quando a busca pelo bem-estar vira cobrança?",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Autocuidado na era da IA: quando a busca pelo bem-estar vira cobrança?",
-     "url": "https://oglobo.globo.com/ela/noticia/2026/12/18/autocuidado-na-era-da-ia-quando-a-busca-pelo-bem-estar-vira-cobranca.ghtml",
-     "hora": "18/12 00h05"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-18T00:05-03:00"
-  },
-  {
    "assunto": "Bilionária lança aplicativo para que ricos doem dinheiro a estranhos",
    "secao": null,
    "n_fontes": 1,
@@ -279,26 +237,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-18T00:00-03:00"
-  },
-  {
-   "assunto": "Breve ensaio sobre a inveja",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Breve ensaio sobre a inveja",
-     "url": "https://oglobo.globo.com/cultura/nelson-motta/coluna/2026/12/breve-ensaio-sobre-a-inveja.ghtml",
-     "hora": "18/12 00h30"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-18T00:30-03:00"
   },
   {
    "assunto": "Chef brutalmente espancado e morto por jovens no metrô de NY será enterrado nesta sexta",
@@ -381,27 +319,6 @@
    "ultima_iso": "2026-12-18T01:13-03:00"
   },
   {
-   "assunto": "Dosimetria: Primeiras decisões de Moraes indicam redução mínima de penas",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Dosimetria: Primeiras decisões de Moraes indicam redução mínima de penas",
-     "url": "https://oglobo.globo.com/blogs/malu-gaspar/post/2026/12/dosimetria-primeiras-decisoes-de-moraes-indicam-reducao-minima-de-penas.ghtml",
-     "hora": "18/12 00h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-18T00:00-03:00",
-   "pid_provavel": "torres-pede-reducao-pena-dosimetria"
-  },
-  {
    "assunto": "EUA preveem novas regras para rastreamento de chips nas próximas semanas, diz Lutnick",
    "secao": "mundo",
    "n_fontes": 1,
@@ -420,66 +337,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-18T00:33-03:00"
-  },
-  {
-   "assunto": "Em vídeo, Wagner Moura, Angélica e Porchat pressionam Lula a reconduzir Marina Silva ao Ministério do Meio Ambiente",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Em vídeo, Wagner Moura, Angélica e Porchat pressionam Lula a reconduzir Marina Silva ao Ministério do Meio Ambiente",
-     "url": "https://oglobo.globo.com/politica/noticia/2026/12/18/em-video-wagner-moura-angelica-e-porchat-pressionam-lula-a-reconduzir-marina-silva-ao-ministerio-do-meio-ambiente.ghtml",
-     "hora": "18/12 00h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-18T00:00-03:00"
-  },
-  {
-   "assunto": "Esqueça Dior e Armani: os homens estão correndo para comprar esta marca brasileira de colônias",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Esqueça Dior e Armani: os homens estão correndo para comprar esta marca brasileira de colônias",
-     "url": "https://oglobo.globo.com/economia/negocios/noticia/2026/12/18/esqueca-dior-e-armani-os-homens-estao-correndo-para-comprar-esta-marca-brasileira-de-colonias.ghtml",
-     "hora": "18/12 00h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-18T00:00-03:00"
-  },
-  {
-   "assunto": "Fux, Kassio e Mendonça garantiram diploma de senador a Deltan",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Fux, Kassio e Mendonça garantiram diploma de senador a Deltan",
-     "url": "https://oglobo.globo.com/blogs/bernardo-mello-franco/coluna/2026/12/fux-kassio-e-mendonca-garantiram-diploma-de-senador-a-deltan.ghtml",
-     "hora": "18/12 00h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-18T00:00-03:00"
   },
   {
    "assunto": "Honda Pop 110i virou a moto mais barata da marca no Brasil, conquistou quem queria trocar o ônibus por duas rodas e ganhou fama de econômica",
@@ -521,26 +378,6 @@
    "n_fontes_90min": 0,
    "ultima_iso": "2026-12-18T01:04-03:00",
    "lixo": true
-  },
-  {
-   "assunto": "Irã diz que quatro navios explodiram após colisão com minas no estreito de Ormuz",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Irã diz que quatro navios explodiram após colisão com minas no estreito de Ormuz",
-     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/18/ira-afirma-que-quatro-navios-explodiram-apos-colisao-com-minas-no-estreito-de-ormuz.ghtml",
-     "hora": "18/12 00h57"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-18T00:57-03:00"
   },
   {
    "assunto": "Japão eleva juros para 1,50%, patamar mais alto desde 1995",
@@ -603,25 +440,239 @@
    "ultima_iso": "2026-12-18T01:19-03:00"
   },
   {
-   "assunto": "Lula pode anunciar Boulos como ministro em evento de filiação enquanto posterga anúncio de nomes do PT",
-   "secao": "politica",
+   "assunto": "MPRJ denuncia 11 pessoas pela morte de policial no Rio; três são do CV",
+   "secao": "brasil",
    "n_fontes": 1,
    "fontes": [
-    "oglobo"
+    "cnn"
    ],
    "ja_e_breve": true,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "O Globo",
-     "titulo": "Lula pode anunciar Boulos como ministro em evento de filiação enquanto posterga anúncio de nomes do PT",
-     "url": "https://oglobo.globo.com/politica/noticia/2026/12/18/lula-pode-anunciar-boulos-como-ministro-em-evento-de-filiacao-enquanto-posterga-anuncio-de-nomes-do-pt.ghtml",
-     "hora": "18/12 00h00"
+     "veiculo": "CNN Brasil",
+     "titulo": "MPRJ denuncia 11 pessoas pela morte de policial no Rio; três são do CV",
+     "url": "https://www.cnnbrasil.com.br/nacional/sudeste/rj/mprj-denuncia-11-pessoas-pela-morte-de-policial-no-rio-tres-sao-do-cv/",
+     "hora": "18/12 00h01"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-18T00:01-03:00"
+  },
+  {
+   "assunto": "Megaobra levou água do Rio São Francisco por centenas de quilômetros de canais até o Semiárido e mudou a rotina de cidades do Nordeste",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Megaobra levou água do Rio São Francisco por centenas de quilômetros de canais até o Semiárido e mudou a rotina de cidades do Nordeste",
+     "url": "https://oantagonista.com.br/ladooa/entretenimento/megaobra-levou-agua-do-rio-sao-francisco-por-centenas-de-quilometros-de-canais-ate-o-semiarido-e-mudou-a-rotina-de-cidades-do-nordeste/",
+     "hora": "18/12 00h43"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-18T00:43-03:00"
+  },
+  {
+   "assunto": "Ministros do STF articulam apoio para reeleger Davi Alcolumbre no Senado",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "gp"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Ministros do STF articulam apoio para reeleger Davi Alcolumbre no Senado",
+     "url": "https://www.gazetadopovo.com.br/republica/ministros-do-stf-articulam-apoio-para-reeleger-davi-alcolumbre-no-senado/",
+     "hora": "18/12 01h22"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-18T01:22-03:00"
+  },
+  {
+   "assunto": "Multidão, emoção e sósia: na casa dos pais, Diego Lopes recebe o carinho após título no UFC; vídeo",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Multidão, emoção e sósia: na casa dos pais, Diego Lopes recebe o carinho após título no UFC; vídeo",
+     "url": "https://ge.globo.com/am/noticia/2026/12/18/multidao-emocao-e-sosia-na-casa-dos-pais-diego-lopes-recebe-o-carinho-apos-titulo-no-ufc-video.ghtml",
+     "hora": "18/12 00h06"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-18T00:06-03:00"
+  },
+  {
+   "assunto": "NFL - San Francisco 49ers x Los Angeles Chargers - Ao vivo",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "NFL - San Francisco 49ers x Los Angeles Chargers - Ao vivo",
+     "url": "https://ge.globo.com/futebol-americano/nfl/ao-vivo/nfl-san-francisco-49ers-x-los-angeles-chargers-ao-vivo.ghtml",
+     "hora": "18/12 01h26"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-18T01:26-03:00",
+   "lixo": true
+  },
+  {
+   "assunto": "O apagamento de pessoas LGBTI+ nas memórias de família",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "nexo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Nexo",
+     "titulo": "O apagamento de pessoas LGBTI+ nas memórias de família",
+     "url": "https://www.nexojornal.com.br/academico/2026/12/18/lgbt-comunidade-apagamento-memoria-foto-de-familia",
+     "hora": "18/12 00h01"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-18T00:01-03:00"
+  },
+  {
+   "assunto": "Olympus deixará Irã por instabilidade gerada pela guerra contra EUA e Israel",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Olympus deixará Irã por instabilidade gerada pela guerra contra EUA e Israel",
+     "url": "https://valor.globo.com/empresas/noticia/2026/12/18/olympus-deixar-ir-por-instabilidade-gerada-pela-guerra-contra-eua-e-israel.ghtml",
+     "hora": "18/12 00h46"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-18T00:46-03:00"
+  },
+  {
+   "assunto": "PF prende empresário apontado como intermediário de propina de Vorcaro para Ibaneis",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "folha"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "PF prende empresário apontado como intermediário de propina de Vorcaro para Ibaneis",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/pf-prende-empresario-apontado-como-intermediario-de-propina-de-vorcaro-para-ibaneis.shtml",
+     "hora": "18/12 00h21"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-18T00:21-03:00"
+  },
+  {
+   "assunto": "Pessoas dão mais valor a móveis e objetos que montaram com as próprias mãos, e a psicologia explica o fenômeno com o nome de efeito Ikea",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Pessoas dão mais valor a móveis e objetos que montaram com as próprias mãos, e a psicologia explica o fenômeno com o nome de efeito Ikea",
+     "url": "https://oantagonista.com.br/ladooa/entretenimento/pessoas-dao-mais-valor-a-moveis-e-objetos-que-montaram-com-as-proprias-maos-e-a-psicologia-explica-o-fenomeno-com-o-nome-de-efeito-ikea/",
+     "hora": "18/12 01h23"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-18T01:23-03:00"
+  },
+  {
+   "assunto": "Previsão do tempo hoje para Elísio Medrado (BA): Sol com muitas nuvens durante o dia e períodos de céu nublado; noite com poucas nuvens",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Previsão do tempo hoje para Elísio Medrado (BA): Sol com muitas nuvens durante o dia e períodos de céu nublado; noite com poucas nuvens",
+     "url": "https://g1.globo.com/ba/bahia/previsao-do-tempo/noticia/2026/12/18/previsao-do-tempo-hoje-para-elisio-medrado-ba-sol-com-muitas-nuvens-durante-o-dia-e-periodos-de-ceu-nublado-noite-com-poucas-nuvens.ghtml",
+     "hora": "18/12 01h32"
     },
     {
-     "veiculo": "O Globo",
-     "titulo": "Boulos, Erika Hilton e mais 13 parlamentares do PSOL se filiam ao PT em evento com Lula",
-     "url": "https://oglobo.globo.com/politica/noticia/2026/12/18/boulos-erika-hilton-e-mais-13-parlamentares-do-psol-se-filiam-ao-pt-em-evento-com-lula.ghtml",
+     "veiculo": "g1",
+     "titulo": "Previsão do tempo hoje para Conceição do Almeida (BA): Sol com muitas nuvens durante o dia e períodos de céu nublado; noite com poucas nuvens",
+     "url": "https://g1.globo.com/ba/bahia/previsao-do-tempo/noticia/2026/12/18/previsao-do-tempo-hoje-para-conceicao-do-almeida-ba-sol-com-muitas-nuvens-durante-o-dia-e-periodos-de-ceu-nublado-noite-com-poucas-nuvens.ghtml",
+     "hora": "18/12 01h32"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Previsão do tempo hoje para Conceição do Jacuípe (BA): Sol com muitas nuvens durante o dia e períodos de céu nublado; noite com poucas nuvens",
+     "url": "https://g1.globo.com/ba/bahia/previsao-do-tempo/noticia/2026/12/18/previsao-do-tempo-hoje-para-conceicao-do-jacuipe-ba-sol-com-muitas-nuvens-durante-o-dia-e-periodos-de-ceu-nublado-noite-com-poucas-nuvens.ghtml",
+     "hora": "18/12 01h32"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Previsão do tempo hoje para Firmino Alves (BA): Sol com muitas nuvens durante o dia e períodos de céu nublado; noite com muitas nuvens",
+     "url": "https://g1.globo.com/ba/bahia/previsao-do-tempo/noticia/2026/12/18/previsao-do-tempo-hoje-para-firmino-alves-ba-sol-com-muitas-nuvens-durante-o-dia-e-periodos-de-ceu-nublado-noite-com-muitas-nuvens.ghtml",
+     "hora": "18/12 01h32"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-18T01:32-03:00",
+   "lixo": true
+  },
+  {
+   "assunto": "Rali tem passe \"sem querer\" e termina com \"ataque\" de líbero no rosto de Maurício Borges; assista",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Rali tem passe \"sem querer\" e termina com \"ataque\" de líbero no rosto de Maurício Borges; assista",
+     "url": "https://ge.globo.com/volei/noticia/2026/12/18/rali-tem-passe-sem-querer-e-termina-com-ataque-de-libero-no-rosto-de-mauricio-borges-assista.ghtml",
      "hora": "18/12 00h00"
     }
    ],
@@ -629,24 +680,24 @@
    "ultima_iso": "2026-12-18T00:00-03:00"
   },
   {
-   "assunto": "Lula tem de vetar PL sobre contas de políticos",
-   "secao": "politica",
+   "assunto": "Recebeu o 13º salário? Veja como organizar as dívidas e as despesas de início de ano",
+   "secao": "economia",
    "n_fontes": 1,
    "fontes": [
-    "oglobo"
+    "g1"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "O Globo",
-     "titulo": "Lula tem de vetar PL sobre contas de políticos",
-     "url": "https://oglobo.globo.com/opiniao/editorial/coluna/2026/12/lula-tem-de-vetar-pl-sobre-contas-de-politicos.ghtml",
-     "hora": "18/12 00h10"
+     "veiculo": "g1 Economia",
+     "titulo": "Recebeu o 13º salário? Veja como organizar as dívidas e as despesas de início de ano",
+     "url": "https://g1.globo.com/economia/noticia/2026/12/18/recebeu-o-13o-salario-veja-como-organizar-as-dividas-e-as-despesas-de-inicio-de-ano.ghtml",
+     "hora": "18/12 00h00"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-18T00:10-03:00"
+   "ultima_iso": "2026-12-18T00:00-03:00"
   }
  ],
  "em_pautas": {
@@ -692,7 +743,7 @@
    "ultima": "17/12 23h57",
    "ultima_iso": "2026-12-17T23:57-03:00",
    "pauta_atualizada_em": "2026-12-17T10:48-03:00",
-   "horas_sem_atualizar": 14.6,
+   "horas_sem_atualizar": 14.8,
    "principal": true,
    "manchetes": [
     {
@@ -713,7 +764,7 @@
    "ultima": "17/12 20h09",
    "ultima_iso": "2026-12-17T20:09-03:00",
    "pauta_atualizada_em": "2026-12-17T18:48-03:00",
-   "horas_sem_atualizar": 6.6,
+   "horas_sem_atualizar": 6.8,
    "principal": true,
    "manchetes": [
     {
@@ -735,7 +786,7 @@
    "ultima": "18/12 00h20",
    "ultima_iso": "2026-12-18T00:20-03:00",
    "pauta_atualizada_em": "2026-12-17T21:48-03:00",
-   "horas_sem_atualizar": 3.6,
+   "horas_sem_atualizar": 3.8,
    "principal": true,
    "manchetes": [
     {
@@ -753,9 +804,10 @@
    ]
   },
   "congresso-reta-final-orcamento-2027": {
-   "n": 8,
-   "n_fontes": 8,
+   "n": 9,
+   "n_fontes": 9,
    "fontes": [
+    "ab",
     "agcamara",
     "agsenado",
     "cc",
@@ -765,11 +817,11 @@
     "met",
     "p360"
    ],
-   "n_fontes_90min": 7,
+   "n_fontes_90min": 8,
    "ultima": "18/12 00h32",
    "ultima_iso": "2026-12-18T00:32-03:00",
    "pauta_atualizada_em": "2026-12-17T14:48-03:00",
-   "horas_sem_atualizar": 10.6,
+   "horas_sem_atualizar": 10.8,
    "principal": false,
    "manchetes": [
     {
@@ -821,7 +873,7 @@
    "ultima": "17/12 22h40",
    "ultima_iso": "2026-12-17T22:40-03:00",
    "pauta_atualizada_em": "2026-12-17T21:48-03:00",
-   "horas_sem_atualizar": 3.6,
+   "horas_sem_atualizar": 3.8,
    "principal": true,
    "manchetes": [
     {
@@ -849,7 +901,7 @@
    "ultima": "17/12 21h27",
    "ultima_iso": "2026-12-17T21:27-03:00",
    "pauta_atualizada_em": "2026-12-17T18:48-03:00",
-   "horas_sem_atualizar": 6.6,
+   "horas_sem_atualizar": 6.8,
    "principal": true,
    "manchetes": [
     {
@@ -866,27 +918,6 @@
     }
    ]
   },
-  "congresso-aprova-pune-bancos-negar-conta-politicos": {
-   "n": 1,
-   "n_fontes": 1,
-   "fontes": [
-    "folha"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "17/12 19h25",
-   "ultima_iso": "2026-12-17T19:25-03:00",
-   "pauta_atualizada_em": "2026-12-16T20:59-03:00",
-   "horas_sem_atualizar": 28.4,
-   "principal": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Poder",
-     "titulo": "Galípolo cita preocupação com regras para punir bancos que restringirem serviços a políticos",
-     "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/galipolo-cita-preocupacao-com-regras-para-punir-bancos-que-restringirem-servicos-a-politicos.shtml",
-     "hora": "17/12 19h25"
-    }
-   ]
-  },
   "michelle-apoio-marinho-presidencia-senado": {
    "n": 3,
    "n_fontes": 3,
@@ -899,7 +930,7 @@
    "ultima": "17/12 22h03",
    "ultima_iso": "2026-12-17T22:03-03:00",
    "pauta_atualizada_em": "2026-12-17T18:48-03:00",
-   "horas_sem_atualizar": 6.6,
+   "horas_sem_atualizar": 6.8,
    "principal": false,
    "manchetes": [
     {
@@ -1710,42 +1741,22 @@
  ],
  "breves_no_feed": 32,
  "breves_faltam": 0,
- "breves_sugeridas": [
-  {
-   "assunto": "13º salário: 2º parcela deve ser paga até esta sexta (18)",
-   "secao": "economia",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "13º salário: 2º parcela deve ser paga até esta sexta (18)",
-     "url": "https://www.cnnbrasil.com.br/economia/seu-bolso/meu-dinheiro/13o-salario-2o-parcela-deve-ser-paga-ate-esta-sexta-18/",
-     "hora": "18/12 00h01"
-    },
-    {
-     "veiculo": "g1 Economia",
-     "titulo": "13º salário: prazo para pagamento da 2ª parcela termina hoje; calculadora mostra o valor a receber",
-     "url": "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/18/13o-salario-pagamento-2a-parcela-calculadora.ghtml",
-     "hora": "18/12 00h00"
-    }
-   ]
-  }
- ],
+ "breves_sugeridas": [],
  "ultima_rodada": "2026-12-18T00:10-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 6 h",
-  "CNN Brasil": "ok: 60 itens, 44 nas últimas 6 h",
-  "Agência Brasil": "ok: 10 itens, 10 nas últimas 6 h",
+  "CNN Brasil": "ok: 60 itens, 40 nas últimas 6 h",
+  "Agência Brasil": "ok: 10 itens, 9 nas últimas 6 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 6 h",
   "g1": "ok: 100 itens, 100 nas últimas 6 h",
-  "g1 Política": "ok: 100 itens, 9 nas últimas 6 h",
+  "g1 Política": "ok: 100 itens, 8 nas últimas 6 h",
   "g1 Economia": "ok: 100 itens, 3 nas últimas 6 h",
-  "g1 Mundo": "ok: 100 itens, 5 nas últimas 6 h",
+  "g1 Mundo": "ok: 100 itens, 3 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 6 h",
-  "ge": "ok: 100 itens, 40 nas últimas 6 h",
-  "Folha Poder": "ok: 100 itens, 8 nas últimas 6 h",
+  "ge": "ok: 100 itens, 37 nas últimas 6 h",
+  "Folha Poder": "ok: 100 itens, 7 nas últimas 6 h",
   "Folha Mercado": "ok: 100 itens, 24 nas últimas 6 h",
-  "Folha Cotidiano": "ok: 100 itens, 5 nas últimas 6 h",
+  "Folha Cotidiano": "ok: 100 itens, 4 nas últimas 6 h",
   "Folha Mundo": "ok: 100 itens, 4 nas últimas 6 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 6 h",
   "Folha Esporte": "ok: 100 itens, 1 nas últimas 6 h",
@@ -1753,23 +1764,23 @@
   "BBC News Brasil": "ok: 31 itens, 2 nas últimas 6 h",
   "Agência Senado": "ok: 15 itens, 15 nas últimas 6 h",
   "Agência Câmara": "ok: 20 itens, 3 nas últimas 6 h",
-  "Estadão Política": "ok: 20 itens, 10 nas últimas 6 h",
+  "Estadão Política": "ok: 20 itens, 9 nas últimas 6 h",
   "Estadão Economia": "ok: 20 itens, 8 nas últimas 6 h",
   "Estadão Brasil": "ok: 20 itens, 2 nas últimas 6 h",
   "Estadão Internacional": "ok: 20 itens, 3 nas últimas 6 h",
-  "O Globo": "ok: 100 itens, 44 nas últimas 6 h",
-  "Valor Econômico": "ok: 100 itens, 30 nas últimas 6 h",
+  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
+  "Valor Econômico": "ok: 100 itens, 29 nas últimas 6 h",
   "Exame": "ok: 25 itens, 4 nas últimas 6 h",
   "Veja": "ok: 20 itens, 12 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 2 nas últimas 6 h",
   "DW Brasil": "ok: 66 itens, 0 nas últimas 6 h",
-  "Gazeta do Povo República": "ok: 90 itens, 12 nas últimas 6 h",
+  "Gazeta do Povo República": "ok: 90 itens, 11 nas últimas 6 h",
   "Gazeta do Povo Economia": "ok: 43 itens, 5 nas últimas 6 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 6 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
-  "CartaCapital": "ok: 20 itens, 14 nas últimas 6 h",
-  "Brasil de Fato": "ok: 99 itens, 9 nas últimas 6 h",
+  "CartaCapital": "ok: 20 itens, 13 nas últimas 6 h",
+  "Brasil de Fato": "ok: 99 itens, 8 nas últimas 6 h",
   "ICL Notícias": "ok: 10 itens, 6 nas últimas 6 h"
  }
 }
