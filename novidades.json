@@ -1,26 +1,26 @@
 {
- "gerado": "2026-12-18T12:57-03:00",
+ "gerado": "2026-12-18T13:08-03:00",
  "desde": "2026-12-18T10:38-03:00",
  "feed_atualizado_em": "2026-12-18T11:13:00-03:00",
  "resumo": {
-  "manchetes": 478,
-  "assuntos_novos_relevantes": 14,
-  "assuntos_novos": 383,
+  "manchetes": 513,
+  "assuntos_novos_relevantes": 15,
+  "assuntos_novos": 412,
   "pautas_com_novidade": 10,
   "pautas_com_novidade_3_fontes": 3,
-  "pautas_com_relatos": 11,
-  "acionar_itens": 6,
-  "ja_avaliados": 6
+  "pautas_com_relatos": 10,
+  "acionar_itens": 5,
+  "ja_avaliados": 7
  },
  "acionar": true,
- "acionar_motivo": "assunto novo: 8 veículos em 90 min (politica) — hoje só breve; assunto novo: 6 veículos em 90 min (economia) — hoje só breve; assunto novo: 3 veículos em 90 min (economia) (+3)",
+ "acionar_motivo": "assunto novo: 7 veículos em 90 min (politica) — hoje só breve; assunto novo: 6 veículos em 90 min (economia) — hoje só breve; assunto novo: 3 veículos em 90 min (economia) (+2)",
  "acionar_itens": [
   {
    "tipo": "novo",
    "titulo": "Fachin dá 90 dias para ministros do STF analisarem proposta de código de ética",
    "secao": "politica",
-   "n_fontes": 9,
-   "motivo": "assunto novo: 8 veículos em 90 min (politica) — hoje só breve",
+   "n_fontes": 8,
+   "motivo": "assunto novo: 7 veículos em 90 min (politica) — hoje só breve",
    "chave": [
     "adiam",
     "analisarem",
@@ -177,16 +177,19 @@
   },
   {
    "tipo": "novo",
-   "titulo": "Tarcísio, Derrite, André do Prado e deputados eleitos por SP são diplomados pelo TRE",
+   "titulo": "Tarcísio é diplomado governador eleito de SP; Derrite e André do Prado, senadores eleitos",
    "secao": "politica",
-   "n_fontes": 3,
+   "n_fontes": 4,
    "motivo": "assunto novo: 3 veículos em 90 min (politica)",
    "chave": [
     "andre",
     "deputados",
     "derrite",
+    "diplomado",
     "diplomados",
+    "eleito",
     "eleitos",
+    "governador",
     "nesta",
     "paulo",
     "prado",
@@ -196,6 +199,13 @@
    ],
    "acao": "nova",
    "manchetes": [
+    {
+     "veiculo": "Folha Poder",
+     "titulo": "Tarcísio é diplomado governador eleito de SP; Derrite e André do Prado, senadores eleitos",
+     "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/tarcisio-e-diplomado-governador-eleito-de-sp-derrite-e-andre-do-prado-senadores-eleitos.shtml",
+     "hora": "18/12 13h01",
+     "lide": "Certificação eleitoral é etapa final e libera os eleitos para tomar posse"
+    },
     {
      "veiculo": "g1",
      "titulo": "Tarcísio, Derrite, André do Prado e deputados eleitos por SP são diplomados pelo TRE",
@@ -209,13 +219,6 @@
      "url": "https://www.infomoney.com.br/politica/tarcisio-senadores-e-deputados-eleitos-por-sao-paulo-sao-diplomados-nesta-sexta/",
      "hora": "18/12 11h57",
      "lide": "Ao todo, 172 eleitos e suplentes serão diplomados na solenidade"
-    },
-    {
-     "veiculo": "Estadão Política",
-     "titulo": "Tarcísio, senadores e deputados eleitos por São Paulo são diplomados nesta sexta",
-     "url": "https://www.estadao.com.br/politica/tarcisio-senadores-e-deputados-eleitos-por-sao-paulo-sao-diplomados-nesta-sexta/",
-     "hora": "18/12 11h09",
-     "lide": "Cerimônia marca o encerramento do processo eleitoral de 2026 e habilita os eleitos a tomar posse em seus respectivos cargos"
     }
    ]
   },
@@ -263,35 +266,6 @@
      "hora": "18/12 11h49"
     }
    ]
-  },
-  {
-   "tipo": "novo",
-   "titulo": "PGR se manifesta a favor do acordo entre União e GDF para salvar o BRB",
-   "secao": "politica",
-   "n_fontes": 3,
-   "motivo": "assunto novo: 3 veículos em 90 min (politica)",
-   "chave": [
-    "13h",
-    "acordo",
-    "brb",
-    "determina",
-    "favor",
-    "fux",
-    "gdf",
-    "manifesta",
-    "manifestacoes",
-    "manifestem",
-    "pede",
-    "pgr",
-    "proposta",
-    "protocolam",
-    "salvar",
-    "socorrer",
-    "tjs",
-    "uniao",
-    "urgencia"
-   ],
-   "acao": "nova"
   }
  ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
@@ -299,14 +273,13 @@
   {
    "assunto": "Fachin dá 90 dias para ministros do STF analisarem proposta de código de ética",
    "secao": "politica",
-   "n_fontes": 9,
+   "n_fontes": 8,
    "fontes": [
     "cnn",
     "estadao",
     "folha",
     "gp",
     "im",
-    "jp",
     "oeste",
     "oglobo",
     "valor"
@@ -339,7 +312,7 @@
      "hora": "18/12 11h05"
     }
    ],
-   "n_fontes_90min": 8,
+   "n_fontes_90min": 7,
    "ultima_iso": "2026-12-18T12:40-03:00"
   },
   {
@@ -472,38 +445,126 @@
    "pid_provavel": "fux-dino-diplomacao-deltan"
   },
   {
-   "assunto": "Elizabeth Holmes, de Tudo Pode Ser Visto, pede que condenação seja anulada",
-   "secao": "economia",
-   "n_fontes": 3,
+   "assunto": "PGR diz ao STF que não se opõe a acordo entre União e DF para socorrer o BRB",
+   "secao": "politica",
+   "n_fontes": 4,
    "fontes": [
-    "folha",
-    "im",
-    "met"
+    "estadao",
+    "jp",
+    "met",
+    "valor"
    ],
-   "ja_e_breve": true,
+   "ja_e_breve": false,
    "relevante": true,
    "manchetes": [
     {
+     "veiculo": "Jovem Pan",
+     "titulo": "PGR diz ao STF que não se opõe a acordo entre União e DF para socorrer o BRB",
+     "url": "https://jovempan.com.br/politica/pgr-diz-ao-stf-que-nao-se-opoe-a-acordo-entre-uniao-e-df-para-socorrer-o-brb/",
+     "hora": "18/12 13h01"
+    },
+    {
      "veiculo": "Metrópoles",
-     "titulo": "Elizabeth Holmes, de Tudo Pode Ser Visto, pede que condenação seja anulada",
-     "url": "https://www.metropoles.com/entretenimento/elizabeth-holmes-de-tudo-pode-ser-visto-pede-que-condenacao-seja-anulada",
-     "hora": "18/12 12h31"
+     "titulo": "PGR se manifesta a favor do acordo entre União e GDF para salvar o BRB",
+     "url": "https://www.metropoles.com/colunas/grande-angular/pgr-se-manifesta-a-favor-do-acordo-entre-uniao-e-gdf-para-salvar-o-brb",
+     "hora": "18/12 12h51"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Fux determina que PGR e TJs se manifestem com urgência sobre proposta de acordo para socorrer BRB",
+     "url": "https://valor.globo.com/financas/noticia/2026/12/18/fux-determina-que-pgr-e-tjs-se-manifestem-com-urgncia-sobre-proposta-de-acordo-para-socorrer-brb.ghtml",
+     "hora": "18/12 12h48"
+    },
+    {
+     "veiculo": "Estadão Economia",
+     "titulo": "União e DF protocolam acordo sobre BRB e Fux pede manifestações até 13h de hoje",
+     "url": "https://www.estadao.com.br/economia/negocios/uniao-df-protocolo-acordo-brb/",
+     "hora": "18/12 12h25"
+    }
+   ],
+   "n_fontes_90min": 4,
+   "ultima_iso": "2026-12-18T13:01-03:00"
+  },
+  {
+   "assunto": "Tarcísio é diplomado governador eleito de SP; Derrite e André do Prado, senadores eleitos",
+   "secao": "politica",
+   "n_fontes": 5,
+   "fontes": [
+    "estadao",
+    "folha",
+    "g1",
+    "im"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Folha Poder",
+     "titulo": "Tarcísio é diplomado governador eleito de SP; Derrite e André do Prado, senadores eleitos",
+     "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/tarcisio-e-diplomado-governador-eleito-de-sp-derrite-e-andre-do-prado-senadores-eleitos.shtml",
+     "hora": "18/12 13h01"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Tarcísio, Derrite, André do Prado e deputados eleitos por SP são diplomados pelo TRE",
+     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/18/tarcisio-derrite-andre-do-prado-e-deputados-eleitos-por-sp-sao-diplomados-nesta-sexta-feira-pelo-tre.ghtml",
+     "hora": "18/12 12h16"
     },
     {
      "veiculo": "InfoMoney",
-     "titulo": "Fundadora da Theranos, Elizabeth Holmes tenta anular condenação por fraude",
-     "url": "https://www.infomoney.com.br/business/global/fundadora-da-theranos-elizabeth-holmes-tenta-anular-condenacao-por-fraude/",
-     "hora": "18/12 11h52"
+     "titulo": "Tarcísio, senadores e deputados eleitos por São Paulo são diplomados nesta sexta",
+     "url": "https://www.infomoney.com.br/politica/tarcisio-senadores-e-deputados-eleitos-por-sao-paulo-sao-diplomados-nesta-sexta/",
+     "hora": "18/12 11h57"
     },
     {
-     "veiculo": "Folha Mercado",
-     "titulo": "Elizabeth Holmes, de documentário 'Tudo Pode Ser Visto', contesta condenação por fraude",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/elizabeth-holmes-de-documentario-tudo-pode-ser-visto-contesta-condenacao-por-fraude.shtml",
-     "hora": "18/12 11h01"
+     "veiculo": "Estadão Política",
+     "titulo": "Tarcísio, senadores e deputados eleitos por São Paulo são diplomados nesta sexta",
+     "url": "https://www.estadao.com.br/politica/tarcisio-senadores-e-deputados-eleitos-por-sao-paulo-sao-diplomados-nesta-sexta/",
+     "hora": "18/12 11h09"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Douglas Ruas é diplomado como governador eleito no Rio em meio a impasse sobre 2º turno",
+     "url": "https://valor.globo.com/politica/noticia/2026/12/18/douglas-ruas-e-diplomado-como-governador-eleito-no-rio-em-meio-a-impasse-sobre-2o-turno.ghtml",
+     "hora": "18/12 12h51"
     }
    ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-18T12:31-03:00"
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-18T13:01-03:00"
+  },
+  {
+   "assunto": "Acidente entre moto e carreta deixa duas pessoas feridas na Dutra, em Taubaté",
+   "secao": "brasil",
+   "n_fontes": 3,
+   "fontes": [
+    "g1",
+    "oeste",
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Acidente entre moto e carreta deixa duas pessoas feridas na Dutra, em Taubaté",
+     "url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2026/12/18/acidente-entre-moto-e-carreta-deixa-duas-pessoas-feridas-na-dutra-em-taubate.ghtml",
+     "hora": "18/12 12h53"
+    },
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Carreta bate em caminhão e pega fogo na Via Dutra, no RJ",
+     "url": "https://revistaoeste.com/brasil/carreta-bate-em-caminhao-e-pega-fogo-na-via-dutra-no-rj/",
+     "hora": "18/12 12h43"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Acidente entre carreta e caminhão deixa um morto e um ferido e interdita pista marginal da Via Dutra",
+     "url": "https://oglobo.globo.com/rio/noticia/2026/12/18/caminhao-bate-em-poste-deixa-uma-pessoa-ferida-e-interdita-totalmente-a-via-dutra.ghtml",
+     "hora": "18/12 11h42"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-18T12:53-03:00"
   },
   {
    "assunto": "Fundo do BTG arremata 650 km de estradas na Bahia",
@@ -572,6 +633,74 @@
    ],
    "n_fontes_90min": 3,
    "ultima_iso": "2026-12-18T11:55-03:00"
+  },
+  {
+   "assunto": "IFI vê efeito limitado de medidas fiscais e projeta dívida pública em 109% do PIB em 2037",
+   "secao": "economia",
+   "n_fontes": 3,
+   "fontes": [
+    "g1",
+    "met",
+    "veja"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "IFI vê efeito limitado de medidas fiscais e projeta dívida pública em 109% do PIB em 2037",
+     "url": "https://veja.abril.com.br/economia/ifi-ve-efeito-limitado-de-medidas-fiscais-e-projeta-divida-publica-em-109-do-pib-em-2037/",
+     "hora": "18/12 13h00"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Órgão ligado ao Senado prevê dívida de 109,7% do PIB em 2037 e cobra ajuste",
+     "url": "https://www.metropoles.com/brasil/orgao-ligado-ao-senado-preve-divida-de-1097-do-pib-em-2037-e-cobra-ajuste",
+     "hora": "18/12 12h38"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Ajuste gradual das contas públicas não seria suficiente para conter alta na dívida, estima órgão do Senado",
+     "url": "https://g1.globo.com/economia/noticia/2026/12/18/ajuste-gradual-das-contas-publicas-nao-seria-suficiente-para-conter-alta-na-divida-estima-orgao-do-senado-federal.ghtml",
+     "hora": "18/12 11h30"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-18T13:00-03:00"
+  },
+  {
+   "assunto": "Ibama investiga manchas de óleo no litoral de três estados do Nordeste",
+   "secao": null,
+   "n_fontes": 3,
+   "fontes": [
+    "cnn",
+    "met",
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Ibama investiga manchas de óleo no litoral de três estados do Nordeste",
+     "url": "https://www.cnnbrasil.com.br/nacional/nordeste/ibama-investiga-manchas-de-oleo-no-litoral-de-tres-estados-do-nordeste/",
+     "hora": "18/12 12h44"
+    },
+    {
+     "veiculo": "Poder360",
+     "titulo": "Satélites indicam mais duas manchas de óleo no litoral do Nordeste",
+     "url": "https://www.poder360.com.br/poder-sustentavel/satelites-indicam-mais-duas-manchas-de-oleo-no-litoral-do-nordeste/",
+     "hora": "18/12 12h29"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Satélites detectam novas manchas de óleo em praias do litoral do Nordeste",
+     "url": "https://www.metropoles.com/brasil/satelites-detectam-novas-manchas-de-oleo-em-praias-do-litoral-do-nordeste",
+     "hora": "18/12 12h20"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-18T12:44-03:00"
   },
   {
    "assunto": "Japão acelera maior expansão militar desde pós-guerra para fazer frente à China",
@@ -676,40 +805,6 @@
    "ultima_iso": "2026-12-18T12:42-03:00"
   },
   {
-   "assunto": "PGR se manifesta a favor do acordo entre União e GDF para salvar o BRB",
-   "secao": "politica",
-   "n_fontes": 3,
-   "fontes": [
-    "estadao",
-    "met",
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "PGR se manifesta a favor do acordo entre União e GDF para salvar o BRB",
-     "url": "https://www.metropoles.com/colunas/grande-angular/pgr-se-manifesta-a-favor-do-acordo-entre-uniao-e-gdf-para-salvar-o-brb",
-     "hora": "18/12 12h51"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Fux determina que PGR e TJs se manifestem com urgência sobre proposta de acordo para socorrer BRB",
-     "url": "https://valor.globo.com/financas/noticia/2026/12/18/fux-determina-que-pgr-e-tjs-se-manifestem-com-urgncia-sobre-proposta-de-acordo-para-socorrer-brb.ghtml",
-     "hora": "18/12 12h48"
-    },
-    {
-     "veiculo": "Estadão Economia",
-     "titulo": "União e DF protocolam acordo sobre BRB e Fux pede manifestações até 13h de hoje",
-     "url": "https://www.estadao.com.br/economia/negocios/uniao-df-protocolo-acordo-brb/",
-     "hora": "18/12 12h25"
-    }
-   ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-18T12:51-03:00"
-  },
-  {
    "assunto": "Raízen conclui recuperação extrajudicial de R$ 61,4 bilhões e prepara divisão de negócios",
    "secao": "economia",
    "n_fontes": 3,
@@ -744,74 +839,6 @@
    "ultima_iso": "2026-12-18T12:28-03:00"
   },
   {
-   "assunto": "Satélites indicam mais duas manchas de óleo no litoral do Nordeste",
-   "secao": null,
-   "n_fontes": 3,
-   "fontes": [
-    "g1",
-    "met",
-    "p360"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "Poder360",
-     "titulo": "Satélites indicam mais duas manchas de óleo no litoral do Nordeste",
-     "url": "https://www.poder360.com.br/poder-sustentavel/satelites-indicam-mais-duas-manchas-de-oleo-no-litoral-do-nordeste/",
-     "hora": "18/12 12h29"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Satélites detectam novas manchas de óleo em praias do litoral do Nordeste",
-     "url": "https://www.metropoles.com/brasil/satelites-detectam-novas-manchas-de-oleo-em-praias-do-litoral-do-nordeste",
-     "hora": "18/12 12h20"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Marinha investiga origem de manchas de óleo em praias da Paraíba e mais dois estados",
-     "url": "https://g1.globo.com/pb/paraiba/noticia/2026/12/18/marinha-investiga-origem-de-manchas-de-oleo-em-praias-da-paraiba.ghtml",
-     "hora": "18/12 11h15"
-    }
-   ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-18T12:29-03:00"
-  },
-  {
-   "assunto": "Tarcísio, Derrite, André do Prado e deputados eleitos por SP são diplomados pelo TRE",
-   "secao": "politica",
-   "n_fontes": 3,
-   "fontes": [
-    "estadao",
-    "g1",
-    "im"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Tarcísio, Derrite, André do Prado e deputados eleitos por SP são diplomados pelo TRE",
-     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/18/tarcisio-derrite-andre-do-prado-e-deputados-eleitos-por-sp-sao-diplomados-nesta-sexta-feira-pelo-tre.ghtml",
-     "hora": "18/12 12h16"
-    },
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Tarcísio, senadores e deputados eleitos por São Paulo são diplomados nesta sexta",
-     "url": "https://www.infomoney.com.br/politica/tarcisio-senadores-e-deputados-eleitos-por-sao-paulo-sao-diplomados-nesta-sexta/",
-     "hora": "18/12 11h57"
-    },
-    {
-     "veiculo": "Estadão Política",
-     "titulo": "Tarcísio, senadores e deputados eleitos por São Paulo são diplomados nesta sexta",
-     "url": "https://www.estadao.com.br/politica/tarcisio-senadores-e-deputados-eleitos-por-sao-paulo-sao-diplomados-nesta-sexta/",
-     "hora": "18/12 11h09"
-    }
-   ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-18T12:16-03:00"
-  },
-  {
    "assunto": "Alcolumbre adia para 2027 votação do fim da reeleição e indicações para agências reguladoras",
    "secao": "politica",
    "n_fontes": 2,
@@ -837,6 +864,33 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-18T11:39-03:00"
+  },
+  {
+   "assunto": "Além do bacalhau: 5 receitas com peixe para surpreender nas festas de fim de ano",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "antag",
+    "cc"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "Além do bacalhau: 5 receitas com peixe para surpreender nas festas de fim de ano",
+     "url": "https://www.cartacapital.com.br/receitas/alem-do-bacalhau-5-receitas-com-peixe-para-surpreender-nas-festas-de-fim-de-ano/",
+     "hora": "18/12 13h03"
+    },
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Além do bacalhau: 5 receitas com peixe para surpreender nas festas de fim de ano",
+     "url": "https://oantagonista.com.br/ladooa/variedades/alem-do-bacalhau-5-receitas-com-peixe-para-surpreender-nas-festas-de-fim-de-ano/",
+     "hora": "18/12 12h04"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-18T13:03-03:00"
   },
   {
    "assunto": "Apex Partners, o 'Master capixaba', entra em recuperação judicial de quase R$ 1 bilhão",
@@ -893,58 +947,31 @@
    "ultima_iso": "2026-12-18T12:12-03:00"
   },
   {
-   "assunto": "Carreta bate em caminhão e pega fogo na Via Dutra, no RJ",
-   "secao": "brasil",
+   "assunto": "Elizabeth Holmes, de Tudo Pode Ser Visto, pede que condenação seja anulada",
+   "secao": null,
    "n_fontes": 2,
    "fontes": [
-    "oeste",
-    "oglobo"
+    "folha",
+    "met"
    ],
-   "ja_e_breve": false,
+   "ja_e_breve": true,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Revista Oeste",
-     "titulo": "Carreta bate em caminhão e pega fogo na Via Dutra, no RJ",
-     "url": "https://revistaoeste.com/brasil/carreta-bate-em-caminhao-e-pega-fogo-na-via-dutra-no-rj/",
-     "hora": "18/12 12h43"
+     "veiculo": "Metrópoles",
+     "titulo": "Elizabeth Holmes, de Tudo Pode Ser Visto, pede que condenação seja anulada",
+     "url": "https://www.metropoles.com/entretenimento/elizabeth-holmes-de-tudo-pode-ser-visto-pede-que-condenacao-seja-anulada",
+     "hora": "18/12 12h31"
     },
     {
-     "veiculo": "O Globo",
-     "titulo": "Acidente entre carreta e caminhão deixa um morto e um ferido e interdita pista marginal da Via Dutra",
-     "url": "https://oglobo.globo.com/rio/noticia/2026/12/18/caminhao-bate-em-poste-deixa-uma-pessoa-ferida-e-interdita-totalmente-a-via-dutra.ghtml",
-     "hora": "18/12 11h42"
+     "veiculo": "Folha Mercado",
+     "titulo": "Elizabeth Holmes, de documentário 'Tudo Pode Ser Visto', contesta condenação por fraude",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/elizabeth-holmes-de-documentario-tudo-pode-ser-visto-contesta-condenacao-por-fraude.shtml",
+     "hora": "18/12 11h01"
     }
    ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-18T12:43-03:00"
-  },
-  {
-   "assunto": "Cautela com fiscal no Brasil e também exterior: o que faz Ibovespa registrar queda",
-   "secao": "economia",
-   "n_fontes": 2,
-   "fontes": [
-    "im",
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Cautela com fiscal no Brasil e também exterior: o que faz Ibovespa registrar queda",
-     "url": "https://www.infomoney.com.br/mercados/cautela-com-fiscal-no-brasil-e-tambem-no-exterior-o-que-faz-ibovespa-registrar-queda/",
-     "hora": "18/12 11h48"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Ibovespa recua em meio à liquidez reduzida e cautela no Brasil e no exterior",
-     "url": "https://valor.globo.com/financas/noticia/2026/12/18/ibovespa-recua-em-meio-a-liquidez-reduzida-e-cautela-no-brasil-e-no-exterior.ghtml",
-     "hora": "18/12 10h39"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-18T11:48-03:00"
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-18T12:31-03:00"
   },
   {
    "assunto": "Empresas usam educação ilimitada contra escassez de talentos",
@@ -1163,85 +1190,31 @@
    "ultima_iso": "2026-12-18T12:29-03:00"
   },
   {
-   "assunto": "Medidas de ajuste aprovadas em 2026 são insuficientes para estabilizar dívida pública, diz IFI",
-   "secao": "economia",
-   "n_fontes": 2,
-   "fontes": [
-    "p360",
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Medidas de ajuste aprovadas em 2026 são insuficientes para estabilizar dívida pública, diz IFI",
-     "url": "https://valor.globo.com/brasil/noticia/2026/12/18/medidas-de-ajuste-aprovadas-em-2026-sao-insuficientes-para-estabilizar-divida-publica-diz-ifi.ghtml",
-     "hora": "18/12 11h57"
-    },
-    {
-     "veiculo": "Poder360",
-     "titulo": "Dívida pública pode chegar a 109,7% do PIB em 2037, diz IFI",
-     "url": "https://www.poder360.com.br/poder-economia/divida-publica-pode-chegar-a-1097-do-pib-em-2037-diz-ifi/",
-     "hora": "18/12 11h30"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-18T11:57-03:00"
-  },
-  {
-   "assunto": "Mensagens entre Leonardo Valverde e Vorcaro citam encontro com ex-presidente do BRB",
+   "assunto": "Nem tudo pode esperar janeiro: 7 sintomas digestivos que merecem atenção",
    "secao": null,
    "n_fontes": 2,
    "fontes": [
-    "ab",
-    "g1"
+    "antag",
+    "cc"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "g1",
-     "titulo": "Mensagens entre Leonardo Valverde e Vorcaro citam encontro com ex-presidente do BRB",
-     "url": "https://g1.globo.com/df/distrito-federal/noticia/2026/12/18/mensagens-leonardo-valverde-e-vorcaro.ghtml",
-     "hora": "18/12 11h14"
+     "veiculo": "O Antagonista",
+     "titulo": "Nem tudo pode esperar janeiro: 7 sintomas digestivos que merecem atenção",
+     "url": "https://oantagonista.com.br/ladooa/variedades/nem-tudo-pode-esperar-janeiro-7-sintomas-digestivos-que-merecem-atencao/",
+     "hora": "18/12 13h04"
     },
-    {
-     "veiculo": "Agência Brasil",
-     "titulo": "PF prende Leonardo Valverde, apontado como elo entre Ibaneis e Vorcaro",
-     "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/caso-master-pf-prende-empresario-ligado-ibaneis-e-vorcaro",
-     "hora": "18/12 10h41"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-18T11:14-03:00"
-  },
-  {
-   "assunto": "O fim da escala 6×1 e o custo da exaustão",
-   "secao": "economia",
-   "n_fontes": 2,
-   "fontes": [
-    "cc",
-    "folha"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
     {
      "veiculo": "CartaCapital",
-     "titulo": "O fim da escala 6×1 e o custo da exaustão",
-     "url": "https://www.cartacapital.com.br/opiniao/o-fim-da-escala-6x1-e-o-custo-da-exaustao/",
-     "hora": "18/12 11h12"
-    },
-    {
-     "veiculo": "Folha Cotidiano",
-     "titulo": "Tarifa de ônibus em SP iria a R$ 6,34 com repasse integral do custo da escala 5x2, diz SPTrans",
-     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/tarifa-de-onibus-em-sp-iria-a-r-634-com-repasse-integral-do-custo-da-escala-5x2-diz-sptrans.shtml",
-     "hora": "18/12 10h47"
+     "titulo": "Nem tudo pode esperar janeiro: 7 sintomas digestivos que merecem atenção",
+     "url": "https://www.cartacapital.com.br/bem-estar/nem-tudo-pode-esperar-janeiro-7-sintomas-digestivos-que-merecem-atencao/",
+     "hora": "18/12 13h02"
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-18T11:12-03:00"
+   "ultima_iso": "2026-12-18T13:04-03:00"
   }
  ],
  "em_pautas": {
@@ -1308,6 +1281,12 @@
      "titulo": "Ao menos 6,7 milhões de brasileiras sofreram abuso sexual antes dos 14 anos, diz IBGE",
      "url": "https://jovempan.com.br/brasil/ao-menos-67-milhoes-de-brasileiras-sofreram-abuso-sexual-antes-dos-14-anos-diz-ibge/",
      "hora": "18/12 10h59"
+    },
+    {
+     "veiculo": "Brasil de Fato",
+     "titulo": "Violência psicológica e recorrente: o que revela a pesquisa do IBGE sobre as agressões contra mulheres",
+     "url": "https://www.brasildefato.com.br/2026/12/18/violencia-psicologica-e-recorrente-o-que-revela-a-pesquisa-do-ibge-sobre-as-agressoes-contra-mulheres/",
+     "hora": "18/12 12h50"
     }
    ]
   },
@@ -1361,8 +1340,14 @@
   },
   "mcmv-conselho-fgts-juros-teto": {
    "secao": "economia",
-   "n_fontes": 1,
+   "n_fontes": 2,
    "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Minha Casa, Minha Vida reduz juro e sobe teto de financiamento; veja ações que ganham",
+     "url": "https://www.infomoney.com.br/mercados/minha-casa-minha-vida-reduz-juro-e-sobe-teto-de-financiamento-veja-acoes-que-ganham/",
+     "hora": "18/12 13h00"
+    },
     {
      "veiculo": "g1",
      "titulo": "Minha Casa, Minha Vida: 176 apartamentos serão entregues nesta sexta-feira (18) em Teresina",
@@ -1397,8 +1382,14 @@
   },
   "eua-camara-proibe-carros-chineses": {
    "secao": "mundo",
-   "n_fontes": 1,
+   "n_fontes": 2,
    "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "EUA: Congresso aprova projeto para banir veículos chineses ao menos 15 anos",
+     "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/eua-congresso-aprova-projeto-para-banir-veiculos-chineses-ao-menos-15-anos/",
+     "hora": "18/12 12h39"
+    },
     {
      "veiculo": "Poder360",
      "titulo": "Entenda por que o Congresso dos EUA aprovou proibição de carros chineses",
@@ -1452,7 +1443,7 @@
    "ultima": "18/12 11h51",
    "ultima_iso": "2026-12-18T11:51-03:00",
    "pauta_atualizada_em": "2026-12-18T10:48-03:00",
-   "horas_sem_atualizar": 2.2,
+   "horas_sem_atualizar": 2.3,
    "principal": true,
    "manchetes": [
     {
@@ -1493,7 +1484,7 @@
    "ultima": "18/12 12h55",
    "ultima_iso": "2026-12-18T12:55-03:00",
    "pauta_atualizada_em": "2026-12-17T21:48-03:00",
-   "horas_sem_atualizar": 15.2,
+   "horas_sem_atualizar": 15.3,
    "principal": true,
    "manchetes": [
     {
@@ -1526,7 +1517,7 @@
    "ultima": "18/12 12h24",
    "ultima_iso": "2026-12-18T12:24-03:00",
    "pauta_atualizada_em": "2026-12-18T06:52-03:00",
-   "horas_sem_atualizar": 6.1,
+   "horas_sem_atualizar": 6.3,
    "principal": false,
    "manchetes": [
     {
@@ -1554,7 +1545,7 @@
    "ultima": "18/12 12h52",
    "ultima_iso": "2026-12-18T12:52-03:00",
    "pauta_atualizada_em": "2026-12-18T08:48-03:00",
-   "horas_sem_atualizar": 4.2,
+   "horas_sem_atualizar": 4.3,
    "principal": true,
    "manchetes": [
     {
@@ -1605,7 +1596,7 @@
    "ultima": "18/12 11h41",
    "ultima_iso": "2026-12-18T11:41-03:00",
    "pauta_atualizada_em": "2026-12-17T18:48-03:00",
-   "horas_sem_atualizar": 18.2,
+   "horas_sem_atualizar": 18.3,
    "principal": true,
    "manchetes": [
     {
@@ -1616,40 +1607,26 @@
     }
    ]
   },
-  "bc-rpm-pib-2026-2027-revisao": {
-   "n": 1,
-   "n_fontes": 1,
+  "mcmv-conselho-fgts-juros-teto": {
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
-    "cnn"
+    "g1",
+    "im"
    ],
-   "n_fontes_90min": 1,
-   "ultima": "18/12 09h04",
-   "ultima_iso": "2026-12-18T09:04-03:00",
-   "pauta_atualizada_em": "2026-12-17T08:39-03:00",
-   "horas_sem_atualizar": 28.3,
+   "n_fontes_90min": 2,
+   "ultima": "18/12 13h00",
+   "ultima_iso": "2026-12-18T13:00-03:00",
+   "pauta_atualizada_em": "2026-12-17T18:48-03:00",
+   "horas_sem_atualizar": 18.3,
    "principal": false,
    "manchetes": [
     {
-     "veiculo": "CNN Brasil",
-     "titulo": "Santander corta projeção para o PIB e vê crescimento de 0,3% em 2027",
-     "url": "https://www.cnnbrasil.com.br/economia/santander-corta-projecao-para-o-pib-e-ve-crescimento-de-03-em-2027/",
-     "hora": "18/12 09h04"
-    }
-   ]
-  },
-  "mcmv-conselho-fgts-juros-teto": {
-   "n": 1,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "18/12 11h43",
-   "ultima_iso": "2026-12-18T11:43-03:00",
-   "pauta_atualizada_em": "2026-12-17T18:48-03:00",
-   "horas_sem_atualizar": 18.2,
-   "principal": false,
-   "manchetes": [
+     "veiculo": "InfoMoney",
+     "titulo": "Minha Casa, Minha Vida reduz juro e sobe teto de financiamento; veja ações que ganham",
+     "url": "https://www.infomoney.com.br/mercados/minha-casa-minha-vida-reduz-juro-e-sobe-teto-de-financiamento-veja-acoes-que-ganham/",
+     "hora": "18/12 13h00"
+    },
     {
      "veiculo": "g1",
      "titulo": "Minha Casa, Minha Vida: 176 apartamentos serão entregues nesta sexta-feira (18) em Teresina",
@@ -1659,19 +1636,26 @@
    ]
   },
   "eua-camara-proibe-carros-chineses": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 3,
+   "n_fontes": 3,
    "fontes": [
+    "cnn",
     "dw",
     "p360"
    ],
-   "n_fontes_90min": 1,
-   "ultima": "18/12 12h12",
-   "ultima_iso": "2026-12-18T12:12-03:00",
+   "n_fontes_90min": 2,
+   "ultima": "18/12 12h39",
+   "ultima_iso": "2026-12-18T12:39-03:00",
    "pauta_atualizada_em": "2026-12-18T06:40-03:00",
-   "horas_sem_atualizar": 6.3,
+   "horas_sem_atualizar": 6.5,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "EUA: Congresso aprova projeto para banir veículos chineses ao menos 15 anos",
+     "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/eua-congresso-aprova-projeto-para-banir-veiculos-chineses-ao-menos-15-anos/",
+     "hora": "18/12 12h39"
+    },
     {
      "veiculo": "Poder360",
      "titulo": "Entenda por que o Congresso dos EUA aprovou proibição de carros chineses",
@@ -1698,7 +1682,7 @@
    "ultima": "18/12 10h54",
    "ultima_iso": "2026-12-18T10:54-03:00",
    "pauta_atualizada_em": "2026-12-18T08:22-03:00",
-   "horas_sem_atualizar": 4.6,
+   "horas_sem_atualizar": 4.8,
    "principal": false,
    "manchetes": [
     {
@@ -1728,7 +1712,7 @@
    ]
   },
   "salario-minimo-2027-r-1743": {
-   "n": 6,
+   "n": 5,
    "n_fontes": 5,
    "fontes": [
     "bdf",
@@ -1741,7 +1725,7 @@
    "ultima": "18/12 12h41",
    "ultima_iso": "2026-12-18T12:41-03:00",
    "pauta_atualizada_em": "2026-12-18T09:54-03:00",
-   "horas_sem_atualizar": 3.1,
+   "horas_sem_atualizar": 3.2,
    "principal": false,
    "manchetes": [
     {
@@ -1773,30 +1757,31 @@
      "titulo": "Com INPC de novembro, salário mínimo iria a R$ 1.743, mas definição depende de decreto, diz governo",
      "url": "https://www.estadao.com.br/economia/mpo-com-inpc-de-novembro-salario-minimo-iria-a-r-1743-mas-definicao-depende-de-decreto-npr/",
      "hora": "18/12 11h00"
-    },
-    {
-     "veiculo": "Exame",
-     "titulo": "Salário mínimo de 2027: governo confirma valor; confira",
-     "url": "https://exame.com/brasil/salario-minimo-de-2027-mpo-confirma-valor-confira/",
-     "hora": "18/12 10h25"
     }
    ]
   },
   "ibge-pesquisa-violencia-sexual-mulheres": {
-   "n": 3,
-   "n_fontes": 3,
+   "n": 4,
+   "n_fontes": 4,
    "fontes": [
+    "bdf",
     "cc",
     "jp",
     "veja"
    ],
-   "n_fontes_90min": 2,
-   "ultima": "18/12 12h44",
-   "ultima_iso": "2026-12-18T12:44-03:00",
+   "n_fontes_90min": 3,
+   "ultima": "18/12 12h50",
+   "ultima_iso": "2026-12-18T12:50-03:00",
    "pauta_atualizada_em": "2026-12-18T10:01-03:00",
-   "horas_sem_atualizar": 2.9,
+   "horas_sem_atualizar": 3.1,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "Brasil de Fato",
+     "titulo": "Violência psicológica e recorrente: o que revela a pesquisa do IBGE sobre as agressões contra mulheres",
+     "url": "https://www.brasildefato.com.br/2026/12/18/violencia-psicologica-e-recorrente-o-que-revela-a-pesquisa-do-ibge-sobre-as-agressoes-contra-mulheres/",
+     "hora": "18/12 12h50"
+    },
     {
      "veiculo": "Veja",
      "titulo": "Quatro milhões de brasileiras sofreram violência sexual antes dos 9 anos, aponta IBGE",
@@ -2280,6 +2265,87 @@
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
+   "assunto": "PGR diz ao STF que não se opõe a acordo entre União e DF para socorrer o BRB",
+   "secao": "politica",
+   "n_fontes": 4,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "PGR diz ao STF que não se opõe a acordo entre União e DF para socorrer o BRB",
+     "url": "https://jovempan.com.br/politica/pgr-diz-ao-stf-que-nao-se-opoe-a-acordo-entre-uniao-e-df-para-socorrer-o-brb/",
+     "hora": "18/12 13h01"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "PGR se manifesta a favor do acordo entre União e GDF para salvar o BRB",
+     "url": "https://www.metropoles.com/colunas/grande-angular/pgr-se-manifesta-a-favor-do-acordo-entre-uniao-e-gdf-para-salvar-o-brb",
+     "hora": "18/12 12h51"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Fux determina que PGR e TJs se manifestem com urgência sobre proposta de acordo para socorrer BRB",
+     "url": "https://valor.globo.com/financas/noticia/2026/12/18/fux-determina-que-pgr-e-tjs-se-manifestem-com-urgncia-sobre-proposta-de-acordo-para-socorrer-brb.ghtml",
+     "hora": "18/12 12h48"
+    },
+    {
+     "veiculo": "Estadão Economia",
+     "titulo": "União e DF protocolam acordo sobre BRB e Fux pede manifestações até 13h de hoje",
+     "url": "https://www.estadao.com.br/economia/negocios/uniao-df-protocolo-acordo-brb/",
+     "hora": "18/12 12h25"
+    }
+   ]
+  },
+  {
+   "assunto": "Acidente entre moto e carreta deixa duas pessoas feridas na Dutra, em Taubaté",
+   "secao": "brasil",
+   "n_fontes": 3,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Acidente entre moto e carreta deixa duas pessoas feridas na Dutra, em Taubaté",
+     "url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2026/12/18/acidente-entre-moto-e-carreta-deixa-duas-pessoas-feridas-na-dutra-em-taubate.ghtml",
+     "hora": "18/12 12h53"
+    },
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Carreta bate em caminhão e pega fogo na Via Dutra, no RJ",
+     "url": "https://revistaoeste.com/brasil/carreta-bate-em-caminhao-e-pega-fogo-na-via-dutra-no-rj/",
+     "hora": "18/12 12h43"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Acidente entre carreta e caminhão deixa um morto e um ferido e interdita pista marginal da Via Dutra",
+     "url": "https://oglobo.globo.com/rio/noticia/2026/12/18/caminhao-bate-em-poste-deixa-uma-pessoa-ferida-e-interdita-totalmente-a-via-dutra.ghtml",
+     "hora": "18/12 11h42"
+    }
+   ]
+  },
+  {
+   "assunto": "IFI vê efeito limitado de medidas fiscais e projeta dívida pública em 109% do PIB em 2037",
+   "secao": "economia",
+   "n_fontes": 3,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "IFI vê efeito limitado de medidas fiscais e projeta dívida pública em 109% do PIB em 2037",
+     "url": "https://veja.abril.com.br/economia/ifi-ve-efeito-limitado-de-medidas-fiscais-e-projeta-divida-publica-em-109-do-pib-em-2037/",
+     "hora": "18/12 13h00"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Órgão ligado ao Senado prevê dívida de 109,7% do PIB em 2037 e cobra ajuste",
+     "url": "https://www.metropoles.com/brasil/orgao-ligado-ao-senado-preve-divida-de-1097-do-pib-em-2037-e-cobra-ajuste",
+     "hora": "18/12 12h38"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Ajuste gradual das contas públicas não seria suficiente para conter alta na dívida, estima órgão do Senado",
+     "url": "https://g1.globo.com/economia/noticia/2026/12/18/ajuste-gradual-das-contas-publicas-nao-seria-suficiente-para-conter-alta-na-divida-estima-orgao-do-senado-federal.ghtml",
+     "hora": "18/12 11h30"
+    }
+   ]
+  },
+  {
    "assunto": "Japão acelera maior expansão militar desde pós-guerra para fazer frente à China",
    "secao": "mundo",
    "n_fontes": 3,
@@ -2374,40 +2440,21 @@
    ]
   },
   {
-   "assunto": "Carreta bate em caminhão e pega fogo na Via Dutra, no RJ",
-   "secao": "brasil",
+   "assunto": "Douglas Ruas é diplomado como governador eleito no Rio em meio a impasse sobre 2º turno",
+   "secao": "politica",
    "n_fontes": 2,
    "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Carreta bate em caminhão e pega fogo na Via Dutra, no RJ",
-     "url": "https://revistaoeste.com/brasil/carreta-bate-em-caminhao-e-pega-fogo-na-via-dutra-no-rj/",
-     "hora": "18/12 12h43"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Acidente entre carreta e caminhão deixa um morto e um ferido e interdita pista marginal da Via Dutra",
-     "url": "https://oglobo.globo.com/rio/noticia/2026/12/18/caminhao-bate-em-poste-deixa-uma-pessoa-ferida-e-interdita-totalmente-a-via-dutra.ghtml",
-     "hora": "18/12 11h42"
-    }
-   ]
-  },
-  {
-   "assunto": "Cautela com fiscal no Brasil e também exterior: o que faz Ibovespa registrar queda",
-   "secao": "economia",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Cautela com fiscal no Brasil e também exterior: o que faz Ibovespa registrar queda",
-     "url": "https://www.infomoney.com.br/mercados/cautela-com-fiscal-no-brasil-e-tambem-no-exterior-o-que-faz-ibovespa-registrar-queda/",
-     "hora": "18/12 11h48"
-    },
     {
      "veiculo": "Valor Econômico",
-     "titulo": "Ibovespa recua em meio à liquidez reduzida e cautela no Brasil e no exterior",
-     "url": "https://valor.globo.com/financas/noticia/2026/12/18/ibovespa-recua-em-meio-a-liquidez-reduzida-e-cautela-no-brasil-e-no-exterior.ghtml",
-     "hora": "18/12 10h39"
+     "titulo": "Douglas Ruas é diplomado como governador eleito no Rio em meio a impasse sobre 2º turno",
+     "url": "https://valor.globo.com/politica/noticia/2026/12/18/douglas-ruas-e-diplomado-como-governador-eleito-no-rio-em-meio-a-impasse-sobre-2o-turno.ghtml",
+     "hora": "18/12 12h51"
+    },
+    {
+     "veiculo": "Folha Poder",
+     "titulo": "Douglas Ruas é diplomado governador eleito do RJ após STF rejeitar ação sobre 2ª turno",
+     "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/douglas-ruas-e-diplomado-governador-eleito-do-rj-apos-stf-rejeitar-acao-sobre-2a-turno.shtml",
+     "hora": "18/12 12h16"
     }
    ]
   },
@@ -2486,44 +2533,6 @@
      "hora": "18/12 12h08"
     }
    ]
-  },
-  {
-   "assunto": "Medidas de ajuste aprovadas em 2026 são insuficientes para estabilizar dívida pública, diz IFI",
-   "secao": "economia",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Medidas de ajuste aprovadas em 2026 são insuficientes para estabilizar dívida pública, diz IFI",
-     "url": "https://valor.globo.com/brasil/noticia/2026/12/18/medidas-de-ajuste-aprovadas-em-2026-sao-insuficientes-para-estabilizar-divida-publica-diz-ifi.ghtml",
-     "hora": "18/12 11h57"
-    },
-    {
-     "veiculo": "Poder360",
-     "titulo": "Dívida pública pode chegar a 109,7% do PIB em 2037, diz IFI",
-     "url": "https://www.poder360.com.br/poder-economia/divida-publica-pode-chegar-a-1097-do-pib-em-2037-diz-ifi/",
-     "hora": "18/12 11h30"
-    }
-   ]
-  },
-  {
-   "assunto": "O fim da escala 6×1 e o custo da exaustão",
-   "secao": "economia",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "CartaCapital",
-     "titulo": "O fim da escala 6×1 e o custo da exaustão",
-     "url": "https://www.cartacapital.com.br/opiniao/o-fim-da-escala-6x1-e-o-custo-da-exaustao/",
-     "hora": "18/12 11h12"
-    },
-    {
-     "veiculo": "Folha Cotidiano",
-     "titulo": "Tarifa de ônibus em SP iria a R$ 6,34 com repasse integral do custo da escala 5x2, diz SPTrans",
-     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/tarifa-de-onibus-em-sp-iria-a-r-634-com-repasse-integral-do-custo-da-escala-5x2-diz-sptrans.shtml",
-     "hora": "18/12 10h47"
-    }
-   ]
   }
  ],
  "ultima_rodada": "2026-12-18T11:13-03:00",
@@ -2538,8 +2547,8 @@
   "g1 Mundo": "ok: 100 itens, 10 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 1 nas últimas 10 h",
   "ge": "ok: 100 itens, 100 nas últimas 10 h",
-  "Folha Poder": "ok: 100 itens, 12 nas últimas 10 h",
-  "Folha Mercado": "ok: 100 itens, 27 nas últimas 10 h",
+  "Folha Poder": "ok: 100 itens, 13 nas últimas 10 h",
+  "Folha Mercado": "ok: 100 itens, 28 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 17 nas últimas 10 h",
   "Folha Mundo": "ok: 100 itens, 7 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
@@ -2564,7 +2573,7 @@
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 10 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
   "CartaCapital": "ok: 20 itens, 20 nas últimas 10 h",
-  "Brasil de Fato": "ok: 99 itens, 17 nas últimas 10 h",
+  "Brasil de Fato": "ok: 99 itens, 21 nas últimas 10 h",
   "ICL Notícias": "ok: 10 itens, 10 nas últimas 10 h"
  }
 }
