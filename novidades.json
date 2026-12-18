@@ -1,32 +1,81 @@
 {
- "gerado": "2026-12-18T03:43-03:00",
+ "gerado": "2026-12-18T03:54-03:00",
  "desde": "2026-12-18T00:00-03:00",
  "feed_atualizado_em": "2026-12-18T00:10:00-03:00",
  "resumo": {
-  "manchetes": 213,
-  "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 109,
-  "pautas_com_novidade": 3,
+  "manchetes": 222,
+  "assuntos_novos_relevantes": 1,
+  "assuntos_novos": 117,
+  "pautas_com_novidade": 4,
   "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 5,
-  "acionar_itens": 0,
+  "pautas_com_relatos": 6,
+  "acionar_itens": 1,
   "ja_avaliados": 3
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (109 assuntos fora do feed, 5 pautas com relatos, 3 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 3 veículos em 90 min (economia)",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "13º salário: 2º parcela deve ser paga até esta sexta (18)",
+   "secao": "economia",
+   "n_fontes": 3,
+   "motivo": "assunto novo: 3 veículos em 90 min (economia)",
+   "chave": [
+    "ajuda",
+    "contas",
+    "decimo",
+    "descontos",
+    "deve",
+    "entenda",
+    "fazer",
+    "ferramenta",
+    "globo",
+    "organizar",
+    "paga",
+    "parcela",
+    "pessoais",
+    "salario",
+    "terceiro"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "13º salário: 2º parcela deve ser paga até esta sexta (18)",
+     "url": "https://www.cnnbrasil.com.br/economia/seu-bolso/meu-dinheiro/13o-salario-2o-parcela-deve-ser-paga-ate-esta-sexta-18/",
+     "hora": "18/12 00h01",
+     "lide": "Valor do benefício varia de acordo om tempo de serviço e remuneração"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "O que fazer com a segunda parcela do décimo terceiro? Ferramenta do GLOBO ajuda a organizar suas contas pessoais",
+     "url": "https://oglobo.globo.com/economia/financas/noticia/2026/12/18/o-que-fazer-com-a-segunda-parcela-do-decimo-terceiro-ferramenta-do-globo-ajuda-a-organizar-suas-contas-pessoais.ghtml",
+     "hora": "18/12 00h00"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Segunda parcela do décimo terceiro é paga hoje; entenda descontos",
+     "url": "https://valor.globo.com/legislacao/noticia/2026/12/18/segunda-parcela-do-decimo-terceiro-e-paga-hoje-entenda-descontos.ghtml",
+     "hora": "18/12 00h00",
+     "lide": "Nos casos em que trabalhador recebeu o valor parcelado, descontos só recaem no último pagamento"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
    "assunto": "13º salário: 2º parcela deve ser paga até esta sexta (18)",
    "secao": "economia",
-   "n_fontes": 2,
+   "n_fontes": 3,
    "fontes": [
     "cnn",
-    "g1"
+    "oglobo",
+    "valor"
    ],
    "ja_e_breve": false,
-   "relevante": false,
+   "relevante": true,
    "manchetes": [
     {
      "veiculo": "CNN Brasil",
@@ -35,14 +84,47 @@
      "hora": "18/12 00h01"
     },
     {
-     "veiculo": "g1 Economia",
-     "titulo": "13º salário: prazo para pagamento da 2ª parcela termina hoje; calculadora mostra o valor a receber",
-     "url": "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/18/13o-salario-pagamento-2a-parcela-calculadora.ghtml",
+     "veiculo": "O Globo",
+     "titulo": "O que fazer com a segunda parcela do décimo terceiro? Ferramenta do GLOBO ajuda a organizar suas contas pessoais",
+     "url": "https://oglobo.globo.com/economia/financas/noticia/2026/12/18/o-que-fazer-com-a-segunda-parcela-do-decimo-terceiro-ferramenta-do-globo-ajuda-a-organizar-suas-contas-pessoais.ghtml",
+     "hora": "18/12 00h00"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Segunda parcela do décimo terceiro é paga hoje; entenda descontos",
+     "url": "https://valor.globo.com/legislacao/noticia/2026/12/18/segunda-parcela-do-decimo-terceiro-e-paga-hoje-entenda-descontos.ghtml",
      "hora": "18/12 00h00"
     }
    ],
-   "n_fontes_90min": 2,
+   "n_fontes_90min": 3,
    "ultima_iso": "2026-12-18T00:01-03:00"
+  },
+  {
+   "assunto": "Banco do Japão eleva juros a 1,5%, maior taxa em 31 anos",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "p360",
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Banco do Japão eleva juros a 1,5%, maior taxa em 31 anos",
+     "url": "https://www.poder360.com.br/poder-economia/banco-do-japao-eleva-juros-a-15-maior-taxa-em-31-anos/",
+     "hora": "18/12 03h43"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Japão eleva juros para 1,50%, patamar mais alto desde 1995",
+     "url": "https://valor.globo.com/financas/noticia/2026/12/18/japao-eleva-juros-para-150percent-patamar-mais-alto-desde-1995.ghtml",
+     "hora": "18/12 00h43"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-18T03:43-03:00"
   },
   {
    "assunto": "Lula avalia anunciar Boulos em ministério durante ato de filiação ao PT",
@@ -76,33 +158,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-18T02:00-03:00"
-  },
-  {
-   "assunto": "O que fazer com a segunda parcela do décimo terceiro? Ferramenta do GLOBO ajuda a organizar suas contas pessoais",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "oglobo",
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "O que fazer com a segunda parcela do décimo terceiro? Ferramenta do GLOBO ajuda a organizar suas contas pessoais",
-     "url": "https://oglobo.globo.com/economia/financas/noticia/2026/12/18/o-que-fazer-com-a-segunda-parcela-do-decimo-terceiro-ferramenta-do-globo-ajuda-a-organizar-suas-contas-pessoais.ghtml",
-     "hora": "18/12 00h00"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Segunda parcela do décimo terceiro é paga hoje; entenda descontos",
-     "url": "https://valor.globo.com/legislacao/noticia/2026/12/18/segunda-parcela-do-decimo-terceiro-e-paga-hoje-entenda-descontos.ghtml",
-     "hora": "18/12 00h00"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-18T00:00-03:00"
   },
   {
    "assunto": "PF prende empresário apontado como intermediário de propina de Vorcaro para Ibaneis",
@@ -160,26 +215,6 @@
    "lixo": true
   },
   {
-   "assunto": "\"O que me fez voltar foi o projeto e a cidade\", destaca Bruno Raimres após renovar com o Amazonas",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "\"O que me fez voltar foi o projeto e a cidade\", destaca Bruno Raimres após renovar com o Amazonas",
-     "url": "https://ge.globo.com/am/futebol/times/amazonas-fc/noticia/2026/12/18/o-que-me-fez-voltar-foi-o-projeto-e-a-cidade-destaca-bruno-raimres-apos-renovar-com-o-amazonas.ghtml",
-     "hora": "18/12 00h49"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-18T00:49-03:00"
-  },
-  {
    "assunto": "'Feito com carinho': tender de Natal tem preparo diferente dos presuntos cru e cozido; entenda",
    "secao": null,
    "n_fontes": 1,
@@ -218,33 +253,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-18T01:06-03:00"
-  },
-  {
-   "assunto": "49ers vencem Chargers e chegam à sétima vitória consecutiva na NFL",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "49ers vencem Chargers e chegam à sétima vitória consecutiva na NFL",
-     "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2026/12/18/49ers-vencem-chargers-e-chegam-a-setima-vitoria-consecutiva-na-nfl.ghtml",
-     "hora": "18/12 03h20"
-    },
-    {
-     "veiculo": "ge",
-     "titulo": "NFL - San Francisco 49ers x Los Angeles Chargers - Ao vivo",
-     "url": "https://ge.globo.com/futebol-americano/nfl/ao-vivo/nfl-san-francisco-49ers-x-los-angeles-chargers-ao-vivo.ghtml",
-     "hora": "18/12 01h26"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-18T03:20-03:00",
-   "lixo": true
   },
   {
    "assunto": "A nova cara da política do DF: TRE diploma 32 deputados e 2 senadoras",
@@ -428,6 +436,26 @@
    "ultima_iso": "2026-12-18T02:33-03:00"
   },
   {
+   "assunto": "Após emplacar aliado, Geraldo Alckmin articula atuação conjunta de Defesa e Segurança em fronteiras",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Após emplacar aliado, Geraldo Alckmin articula atuação conjunta de Defesa e Segurança em fronteiras",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/12/18/apos-emplacar-aliado-geraldo-alckmin-articula-atuacao-conjunta-de-defesa-e-seguranca-em-fronteiras.ghtml",
+     "hora": "18/12 03h39"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-18T03:39-03:00"
+  },
+  {
    "assunto": "Autocuidado na era da IA: quando a busca pelo bem-estar vira cobrança?",
    "secao": null,
    "n_fontes": 1,
@@ -548,6 +576,26 @@
    "ultima_iso": "2026-12-18T03:00-03:00"
   },
   {
+   "assunto": "CNH para adolescentes: veja ponto a ponto o que muda",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "CNH para adolescentes: veja ponto a ponto o que muda",
+     "url": "https://oglobo.globo.com/brasil/noticia/2026/12/18/cnh-para-adolescentes-veja-ponto-a-ponto-o-que-muda.ghtml",
+     "hora": "18/12 03h38"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-18T03:38-03:00"
+  },
+  {
    "assunto": "Cartel de remédios: polícia rastreia quase R$ 900 mil em repasses a fintech",
    "secao": "brasil",
    "n_fontes": 1,
@@ -586,6 +634,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-18T02:53-03:00"
+  },
+  {
+   "assunto": "Celibato: por que cada vez mais mulheres escolhem ficar sem sexo?",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Celibato: por que cada vez mais mulheres escolhem ficar sem sexo?",
+     "url": "https://oglobo.globo.com/ela/noticia/2026/12/18/celibato-por-que-cada-vez-mais-mulheres-escolhem-ficar-sem-sexo.ghtml",
+     "hora": "18/12 03h42"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-18T03:42-03:00"
   },
   {
    "assunto": "Celina Leão será diplomada como a primeira mulher eleita governadora do DF",
@@ -628,44 +696,24 @@
    "ultima_iso": "2026-12-18T00:00-03:00"
   },
   {
-   "assunto": "Comida farta e sentimentos podem aumentar compulsão alimentar no fim de ano",
+   "assunto": "Com trégua prevista só para março, previsão de extremos climáticos testa limites da cidade de São Paulo",
    "secao": null,
    "n_fontes": 1,
    "fontes": [
-    "met"
+    "oglobo"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Metrópoles",
-     "titulo": "Comida farta e sentimentos podem aumentar compulsão alimentar no fim de ano",
-     "url": "https://www.metropoles.com/saude/comida-farta-e-sentimentos-podem-aumentar-compulsao-alimentar-no-fim-de-ano",
-     "hora": "18/12 02h00"
+     "veiculo": "O Globo",
+     "titulo": "Com trégua prevista só para março, previsão de extremos climáticos testa limites da cidade de São Paulo",
+     "url": "https://oglobo.globo.com/brasil/noticia/2026/12/18/com-tregua-prevista-so-para-marco-previsao-de-extremos-climaticos-testa-limites-da-cidade-de-sao-paulo.ghtml",
+     "hora": "18/12 03h40"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-18T02:00-03:00"
-  },
-  {
-   "assunto": "Comida humana pode causar pancreatite, vômitos e até anemia em cães e gatos",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Comida humana pode causar pancreatite, vômitos e até anemia em cães e gatos",
-     "url": "https://www.metropoles.com/colunas/e-o-bicho/comida-humana-pode-causar-pancreatite-vomitos-e-ate-anemia-em-caes-e-gatos",
-     "hora": "18/12 02h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-18T02:00-03:00"
+   "ultima_iso": "2026-12-18T03:40-03:00"
   }
  ],
  "em_pautas": {
@@ -716,6 +764,18 @@
      "hora": "18/12 01h51"
     }
    ]
+  },
+  "india-explosao-mina-carvao": {
+   "secao": "mundo",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Mortos em explosão de mina na Índia chegam a 42; famílias de desaparecidos perdem esperança",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/18/mortos-em-explosao-de-mina-na-india-familias-de-desaparecidos-perdem-esperanca.ghtml",
+     "hora": "18/12 03h39"
+    }
+   ]
   }
  },
  "novos_relatos": {
@@ -729,7 +789,7 @@
    "ultima": "17/12 23h57",
    "ultima_iso": "2026-12-17T23:57-03:00",
    "pauta_atualizada_em": "2026-12-17T10:48-03:00",
-   "horas_sem_atualizar": 16.9,
+   "horas_sem_atualizar": 17.1,
    "principal": true,
    "manchetes": [
     {
@@ -751,7 +811,7 @@
    "ultima": "18/12 00h20",
    "ultima_iso": "2026-12-18T00:20-03:00",
    "pauta_atualizada_em": "2026-12-17T21:48-03:00",
-   "horas_sem_atualizar": 5.9,
+   "horas_sem_atualizar": 6.1,
    "principal": true,
    "manchetes": [
     {
@@ -765,6 +825,27 @@
      "titulo": "STF forma maioria para manter início da reforma tributária em 1º de janeiro",
      "url": "https://www.infomoney.com.br/politica/stf-forma-maioria-para-manter-inicio-da-reforma-tributaria-em-1o-de-janeiro/",
      "hora": "17/12 22h01"
+    }
+   ]
+  },
+  "india-explosao-mina-carvao": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "18/12 03h39",
+   "ultima_iso": "2026-12-18T03:39-03:00",
+   "pauta_atualizada_em": "2026-12-17T06:56-03:00",
+   "horas_sem_atualizar": 21.0,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Mortos em explosão de mina na Índia chegam a 42; famílias de desaparecidos perdem esperança",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/18/mortos-em-explosao-de-mina-na-india-familias-de-desaparecidos-perdem-esperanca.ghtml",
+     "hora": "18/12 03h39"
     }
    ]
   },
@@ -785,7 +866,7 @@
    "ultima": "18/12 00h32",
    "ultima_iso": "2026-12-18T00:32-03:00",
    "pauta_atualizada_em": "2026-12-17T14:48-03:00",
-   "horas_sem_atualizar": 12.9,
+   "horas_sem_atualizar": 13.1,
    "principal": false,
    "manchetes": [
     {
@@ -839,7 +920,7 @@
    "ultima": "18/12 03h00",
    "ultima_iso": "2026-12-18T03:00-03:00",
    "pauta_atualizada_em": "2026-12-17T21:48-03:00",
-   "horas_sem_atualizar": 5.9,
+   "horas_sem_atualizar": 6.1,
    "principal": true,
    "manchetes": [
     {
@@ -879,7 +960,7 @@
    "ultima": "17/12 22h03",
    "ultima_iso": "2026-12-17T22:03-03:00",
    "pauta_atualizada_em": "2026-12-17T18:48-03:00",
-   "horas_sem_atualizar": 8.9,
+   "horas_sem_atualizar": 9.1,
    "principal": false,
    "manchetes": [
     {
@@ -1524,21 +1605,21 @@
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
-   "assunto": "13º salário: 2º parcela deve ser paga até esta sexta (18)",
-   "secao": "economia",
+   "assunto": "Banco do Japão eleva juros a 1,5%, maior taxa em 31 anos",
+   "secao": "mundo",
    "n_fontes": 2,
    "manchetes": [
     {
-     "veiculo": "CNN Brasil",
-     "titulo": "13º salário: 2º parcela deve ser paga até esta sexta (18)",
-     "url": "https://www.cnnbrasil.com.br/economia/seu-bolso/meu-dinheiro/13o-salario-2o-parcela-deve-ser-paga-ate-esta-sexta-18/",
-     "hora": "18/12 00h01"
+     "veiculo": "Poder360",
+     "titulo": "Banco do Japão eleva juros a 1,5%, maior taxa em 31 anos",
+     "url": "https://www.poder360.com.br/poder-economia/banco-do-japao-eleva-juros-a-15-maior-taxa-em-31-anos/",
+     "hora": "18/12 03h43"
     },
     {
-     "veiculo": "g1 Economia",
-     "titulo": "13º salário: prazo para pagamento da 2ª parcela termina hoje; calculadora mostra o valor a receber",
-     "url": "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/18/13o-salario-pagamento-2a-parcela-calculadora.ghtml",
-     "hora": "18/12 00h00"
+     "veiculo": "Valor Econômico",
+     "titulo": "Japão eleva juros para 1,50%, patamar mais alto desde 1995",
+     "url": "https://valor.globo.com/financas/noticia/2026/12/18/japao-eleva-juros-para-150percent-patamar-mais-alto-desde-1995.ghtml",
+     "hora": "18/12 00h43"
     }
    ]
   }
@@ -1546,36 +1627,36 @@
  "ultima_rodada": "2026-12-18T00:10-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 9 nas últimas 6 h",
-  "CNN Brasil": "ok: 60 itens, 16 nas últimas 6 h",
-  "Agência Brasil": "ok: 10 itens, 2 nas últimas 6 h",
+  "CNN Brasil": "ok: 60 itens, 14 nas últimas 6 h",
+  "Agência Brasil": "ok: 10 itens, 1 nas últimas 6 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 6 h",
   "g1": "ok: 100 itens, 100 nas últimas 6 h",
   "g1 Política": "ok: 100 itens, 7 nas últimas 6 h",
-  "g1 Economia": "ok: 100 itens, 4 nas últimas 6 h",
-  "g1 Mundo": "ok: 100 itens, 3 nas últimas 6 h",
+  "g1 Economia": "ok: 0 itens, 0 nas últimas 6 h",
+  "g1 Mundo": "ok: 100 itens, 4 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 6 h",
-  "ge": "ok: 100 itens, 24 nas últimas 6 h",
+  "ge": "ok: 0 itens, 0 nas últimas 6 h",
   "Folha Poder": "ok: 100 itens, 4 nas últimas 6 h",
   "Folha Mercado": "ok: 100 itens, 17 nas últimas 6 h",
   "Folha Cotidiano": "ok: 100 itens, 4 nas últimas 6 h",
   "Folha Mundo": "ok: 100 itens, 2 nas últimas 6 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 6 h",
   "Folha Esporte": "ok: 100 itens, 1 nas últimas 6 h",
-  "InfoMoney": "ok: 10 itens, 4 nas últimas 6 h",
+  "InfoMoney": "ok: 10 itens, 3 nas últimas 6 h",
   "BBC News Brasil": "ok: 31 itens, 1 nas últimas 6 h",
-  "Agência Senado": "ok: 15 itens, 12 nas últimas 6 h",
+  "Agência Senado": "ok: 15 itens, 9 nas últimas 6 h",
   "Agência Câmara": "ok: 20 itens, 2 nas últimas 6 h",
   "Estadão Política": "ok: 20 itens, 4 nas últimas 6 h",
   "Estadão Economia": "ok: 20 itens, 4 nas últimas 6 h",
   "Estadão Brasil": "ok: 20 itens, 1 nas últimas 6 h",
   "Estadão Internacional": "ok: 20 itens, 6 nas últimas 6 h",
-  "O Globo": "ok: 100 itens, 40 nas últimas 6 h",
+  "O Globo": "ok: 100 itens, 55 nas últimas 6 h",
   "Valor Econômico": "ok: 100 itens, 14 nas últimas 6 h",
   "Exame": "ok: 25 itens, 1 nas últimas 6 h",
   "Veja": "ok: 20 itens, 2 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 2 nas últimas 6 h",
   "DW Brasil": "ok: 66 itens, 0 nas últimas 6 h",
-  "Gazeta do Povo República": "ok: 91 itens, 8 nas últimas 6 h",
+  "Gazeta do Povo República": "ok: 91 itens, 7 nas últimas 6 h",
   "Gazeta do Povo Economia": "ok: 43 itens, 3 nas últimas 6 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 6 h",
   "Jovem Pan": "ok: 10 itens, 4 nas últimas 6 h",
