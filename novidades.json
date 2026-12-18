@@ -1,34 +1,89 @@
 {
- "gerado": "2026-12-18T08:09-03:00",
+ "gerado": "2026-12-18T08:20-03:00",
  "desde": "2026-12-18T07:03-03:00",
  "feed_atualizado_em": "2026-12-18T07:13:00-03:00",
  "resumo": {
-  "manchetes": 192,
-  "assuntos_novos_relevantes": 1,
-  "assuntos_novos": 122,
-  "pautas_com_novidade": 3,
+  "manchetes": 197,
+  "assuntos_novos_relevantes": 2,
+  "assuntos_novos": 123,
+  "pautas_com_novidade": 1,
   "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 10,
-  "acionar_itens": 0,
-  "ja_avaliados": 1
+  "pautas_com_relatos": 9,
+  "acionar_itens": 1,
+  "ja_avaliados": 0
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (122 assuntos fora do feed, 10 pautas com relatos, 1 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 4 veículos em 90 min (mundo)",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Banco Central do Japão eleva taxa de juros ao maior nível em 31 anos",
+   "secao": "mundo",
+   "n_fontes": 4,
+   "motivo": "assunto novo: 4 veículos em 90 min (mundo)",
+   "chave": [
+    "119",
+    "altas",
+    "banco",
+    "central",
+    "divida",
+    "eleva",
+    "franca",
+    "japao",
+    "juros",
+    "maior",
+    "nivel",
+    "pib",
+    "sinaliza",
+    "taxa"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Banco Central do Japão eleva taxa de juros ao maior nível em 31 anos",
+     "url": "https://veja.abril.com.br/economia/banco-central-do-japao-eleva-taxa-de-juros-ao-maior-nivel-em-31-anos/",
+     "hora": "18/12 08h13",
+     "lide": "Este foi o terceiro aumento dos juros neste ano e 2027 deve registrar medidas similares"
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "BC do Japão eleva juros ao maior nível em 31 anos e sinaliza novas altas",
+     "url": "https://www.infomoney.com.br/economia/bc-do-japao-eleva-juros-ao-maior-nivel-em-31-anos-e-sinaliza-novas-altas/",
+     "hora": "18/12 07h54",
+     "lide": "A medida alinha o Banco do Japão a outros grandes bancos centrais que estão endurecendo a política monetária"
+    },
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "BC do Japão eleva taxa de juros a 1,5%, maior nível em 31 anos",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/bc-do-japao-eleva-taxa-de-juros-a-15-maior-nivel-em-31-anos.shtml",
+     "hora": "18/12 07h42",
+     "lide": "Medida ocorre ao mesmo tempo em que a inflação acelera a 2,6% no país"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "BC do Japão eleva juros ao maior nível em 31 anos e sinaliza novas altas",
+   "assunto": "Banco Central do Japão eleva taxa de juros ao maior nível em 31 anos",
    "secao": "mundo",
-   "n_fontes": 3,
+   "n_fontes": 4,
    "fontes": [
     "folha",
     "gp",
-    "im"
+    "im",
+    "veja"
    ],
    "ja_e_breve": false,
    "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Banco Central do Japão eleva taxa de juros ao maior nível em 31 anos",
+     "url": "https://veja.abril.com.br/economia/banco-central-do-japao-eleva-taxa-de-juros-ao-maior-nivel-em-31-anos/",
+     "hora": "18/12 08h13"
+    },
     {
      "veiculo": "InfoMoney",
      "titulo": "BC do Japão eleva juros ao maior nível em 31 anos e sinaliza novas altas",
@@ -48,8 +103,42 @@
      "hora": "18/12 07h26"
     }
    ],
+   "n_fontes_90min": 4,
+   "ultima_iso": "2026-12-18T08:13-03:00"
+  },
+  {
+   "assunto": "Desabamento de casa deixa três mortos, incluindo duas crianças, em São Paulo",
+   "secao": "brasil",
+   "n_fontes": 3,
+   "fontes": [
+    "antag",
+    "g1",
+    "jp"
+   ],
+   "ja_e_breve": true,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Desabamento de casa deixa três mortos, incluindo duas crianças, em São Paulo",
+     "url": "https://jovempan.com.br/brasil/desabamento-de-casa-deixa-tres-mortos-incluindo-duas-criancas-em-sao-paulo/",
+     "hora": "18/12 08h13"
+    },
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Desabamento deixa pelo menos 3 mortos em SP",
+     "url": "https://oantagonista.com.br/brasil/desabamento-deixa-pelo-menos-3-mortos-em-sp/",
+     "hora": "18/12 08h06"
+    },
+    {
+     "veiculo": "g1 Mundo",
+     "titulo": "Deslizamento de terra nos Andes peruanos deixa 19 mortos",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/18/deslizamento-andes-peru-deixa-mortos.ghtml",
+     "hora": "18/12 07h03"
+    }
+   ],
    "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-18T07:54-03:00"
+   "ultima_iso": "2026-12-18T08:13-03:00"
   },
   {
    "assunto": "Congresso aprova Orçamento de 2027 com recorde de R$ 68,7 bilhões em emendas parlamentares",
@@ -78,6 +167,33 @@
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-18T07:35-03:00",
    "pid_provavel": "congresso-reta-final-orcamento-2027"
+  },
+  {
+   "assunto": "Elizabeth Holmes, da Theranos, pede anulação da condenação por fraude em novo recurso",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "cnn",
+    "ex"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Elizabeth Holmes, da Theranos, pede anulação da condenação por fraude em novo recurso",
+     "url": "https://exame.com/mundo/elizabeth-holmes-da-theranos-pede-anulacao-da-condenacao-por-fraude-em-novo-recurso/",
+     "hora": "18/12 08h09"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Elizabeth Holmes pede anulação de condenação nos EUA",
+     "url": "https://www.cnnbrasil.com.br/internacional/elizabeth-holmes-pede-anulacao-de-condenacao-nos-eua/",
+     "hora": "18/12 07h35"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-18T08:09-03:00"
   },
   {
    "assunto": "Horóscopo semanal: previsões para os signos de 21 a 27 de dezembro de 2026",
@@ -133,6 +249,46 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-18T07:51-03:00"
+  },
+  {
+   "assunto": "Previsão do tempo: chuva avança por SP e Sudeste; calor predomina no Brasil",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "g1",
+    "jp"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Previsão do tempo: chuva avança por SP e Sudeste; calor predomina no Brasil",
+     "url": "https://jovempan.com.br/brasil/previsao-do-tempo-chuva-avanca-por-sp-e-sudeste-calor-predomina-no-brasil-18-12-2026/",
+     "hora": "18/12 08h17"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Previsão do tempo hoje para Botuverá (SC): Sol com muitas nuvens durante o dia e períodos de céu nublado; noite com muitas nuvens",
+     "url": "https://g1.globo.com/sc/santa-catarina/previsao-do-tempo/noticia/2026/12/18/previsao-do-tempo-hoje-para-botuvera-sc-sol-com-muitas-nuvens-durante-o-dia-e-periodos-de-ceu-nublado-noite-com-muitas-nuvens.ghtml",
+     "hora": "18/12 08h13"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Previsão do tempo hoje para Bombinhas (SC): Dia de sol com algumas nuvens e névoa ao amanhecer; noite com poucas nuvens",
+     "url": "https://g1.globo.com/sc/santa-catarina/previsao-do-tempo/noticia/2026/12/18/previsao-do-tempo-hoje-para-bombinhas-sc-dia-de-sol-com-algumas-nuvens-e-nevoa-ao-amanhecer-noite-com-poucas-nuvens.ghtml",
+     "hora": "18/12 08h13"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Previsão do tempo hoje para Anita Garibaldi (SC): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
+     "url": "https://g1.globo.com/sc/santa-catarina/previsao-do-tempo/noticia/2026/12/18/previsao-do-tempo-hoje-para-anita-garibaldi-sc-sol-com-muitas-nuvens-e-periodos-de-ceu-nublado-noite-com-pancadas-de-chuva.ghtml",
+     "hora": "18/12 08h13"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-18T08:17-03:00",
+   "lixo": true
   },
   {
    "assunto": "Advogado de Trump ironiza Lula após jornal apontar oferta de exílio a líderes de Cuba: “Fará se sentirem em casa”",
@@ -194,46 +350,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-18T08:01-03:00"
-  },
-  {
-   "assunto": "Antas que visitam pomares e aves raras atraem turistas para reservas na Mata Atlântica no interior de São Paulo",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Antas que visitam pomares e aves raras atraem turistas para reservas na Mata Atlântica no interior de São Paulo",
-     "url": "https://g1.globo.com/sp/itapetininga-regiao/noticia/2026/12/18/antas-que-visitam-pomares-e-aves-raras-atraem-turistas-para-reservas-na-mata-atlantica-no-interior-de-sao-paulo.ghtml",
-     "hora": "18/12 07h11"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-18T07:11-03:00"
-  },
-  {
-   "assunto": "Aperto na cidadania de Portugal inicia em janeiro com provas de subsistência e língua",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Aperto na cidadania de Portugal inicia em janeiro com provas de subsistência e língua",
-     "url": "https://oglobo.globo.com/blogs/portugal-giro/post/2026/12/aperto-na-cidadania-de-portugal-inicia-em-janeiro-com-provas-de-subsistencia-e-lingua.ghtml",
-     "hora": "18/12 07h58"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-18T07:58-03:00"
   },
   {
    "assunto": "Após 94 horas, Bombeiros finalizam ocorrência de incêndio na 25 de Março",
@@ -410,6 +526,26 @@
    "ultima_iso": "2026-12-18T07:57-03:00"
   },
   {
+   "assunto": "Biochar e pó de rocha podem aumentar produtividade no campo",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Biochar e pó de rocha podem aumentar produtividade no campo",
+     "url": "https://www.cnnbrasil.com.br/agro/biochar-e-po-de-rocha-podem-aumentar-produtividade-no-campo/",
+     "hora": "18/12 08h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-18T08:00-03:00"
+  },
+  {
    "assunto": "Biolab compra MedQuímica e reforça estratégia de expansão industrial",
    "secao": "economia",
    "n_fontes": 1,
@@ -470,6 +606,26 @@
    "ultima_iso": "2026-12-18T08:00-03:00"
   },
   {
+   "assunto": "CPFL aprova assinatura de termo para compensação por cortes de geração",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "im"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "CPFL aprova assinatura de termo para compensação por cortes de geração",
+     "url": "https://www.infomoney.com.br/mercados/cpfl-aprova-assinatura-de-termo-para-compensacao-por-cortes-de-geracao/",
+     "hora": "18/12 08h11"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-18T08:11-03:00"
+  },
+  {
    "assunto": "CPM 22, Nona na Praia, Oh Polêmico, programação natalina e mais: veja o que fazer em SE neste fim de semana",
    "secao": null,
    "n_fontes": 1,
@@ -488,6 +644,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-18T07:18-03:00"
+  },
+  {
+   "assunto": "CagriSema: FDA aprova nova caneta semanal que reduz em 20% o peso",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "CagriSema: FDA aprova nova caneta semanal que reduz em 20% o peso",
+     "url": "https://www.metropoles.com/saude/cagrisema-fda-aprova-nova-caneta-semanal-que-reduz-em-20-o-peso",
+     "hora": "18/12 08h08"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-18T08:08-03:00"
   },
   {
    "assunto": "Capital teve a 3ª maior chuva já registrada em 24h de dezembro desde 1961",
@@ -588,119 +764,9 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-18T07:33-03:00"
-  },
-  {
-   "assunto": "Coca-Cola Brasil: uma história feita pelos brasileiros",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "estadao"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Estadão Economia",
-     "titulo": "Coca-Cola Brasil: uma história feita pelos brasileiros",
-     "url": "https://www.estadao.com.br/economia/negocios/coca-cola-brasil-uma-historia-feita-pelos-brasileiros/",
-     "hora": "18/12 08h01"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-18T08:01-03:00"
-  },
-  {
-   "assunto": "Com 10 fábricas em SP, fornecedora da Leroy Merlin investe R$ 35 milhões em energia a madeira",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "ex"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "Com 10 fábricas em SP, fornecedora da Leroy Merlin investe R$ 35 milhões em energia a madeira",
-     "url": "https://exame.com/negocios/com-10-fabricas-em-sp-fornecedora-da-leroy-merlin-investe-r-35-milhoes-em-energia-a-madeira/",
-     "hora": "18/12 08h02"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-18T08:02-03:00"
-  },
-  {
-   "assunto": "Como a tecnologia pode ajudar o RH a identificar riscos antes que eles se agravem",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "estadao"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Estadão Economia",
-     "titulo": "Como a tecnologia pode ajudar o RH a identificar riscos antes que eles se agravem",
-     "url": "https://www.estadao.com.br/economia/negocios/como-a-tecnologia-pode-ajudar-o-rh-a-identificar-riscos-antes-que-eles-se-agravem/",
-     "hora": "18/12 08h01"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-18T08:01-03:00"
-  },
-  {
-   "assunto": "Como foi a vida amorosa de Virginia Fonseca em 2026 e o que a exposição revela sobre os relacionamentos",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Como foi a vida amorosa de Virginia Fonseca em 2026 e o que a exposição revela sobre os relacionamentos",
-     "url": "https://oglobo.globo.com/ela/noticia/2026/12/18/o-ano-amoroso-de-virginia-fonseca-entre-terminos-e-reconciliacoes-ate-que-ponto-a-vida-amorosa-se-torna-publica.ghtml",
-     "hora": "18/12 07h21"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-18T07:21-03:00"
   }
  ],
  "em_pautas": {
-  "india-explosao-mina-carvao": {
-   "secao": "mundo",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Desabamento deixa pelo menos 3 mortos em SP",
-     "url": "https://oantagonista.com.br/brasil/desabamento-deixa-pelo-menos-3-mortos-em-sp/",
-     "hora": "18/12 08h06"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Deslizamento de terra nos Andes peruanos deixa 19 mortos",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/18/deslizamento-andes-peru-deixa-mortos.ghtml",
-     "hora": "18/12 07h03"
-    }
-   ]
-  },
-  "policial-civil-rj-preso-vazar-dados-milicia": {
-   "secao": "brasil",
-   "n_fontes": 1,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Policial civil é preso suspeito de integrar narcomilícia em Santa Cruz, na Zona Oeste do Rio",
-     "url": "https://oglobo.globo.com/rio/noticia/2026/12/18/policial-civil-e-preso-suspeito-de-integrar-narcomilicia-em-santa-cruz-na-zona-oeste-do-rio.ghtml",
-     "hora": "18/12 07h14"
-    }
-   ]
-  },
   "dolar-volta-acima-5": {
    "secao": "economia",
    "n_fontes": 1,
@@ -725,7 +791,7 @@
    "ultima": "18/12 07h58",
    "ultima_iso": "2026-12-18T07:58-03:00",
    "pauta_atualizada_em": "2026-12-17T18:48-03:00",
-   "horas_sem_atualizar": 13.4,
+   "horas_sem_atualizar": 13.5,
    "principal": true,
    "manchetes": [
     {
@@ -737,17 +803,16 @@
    ]
   },
   "dino-6x1-regras-transicao": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 1,
+   "n_fontes": 1,
    "fontes": [
-    "ex",
-    "oglobo"
+    "ex"
    ],
-   "n_fontes_90min": 2,
+   "n_fontes_90min": 1,
    "ultima": "18/12 06h00",
    "ultima_iso": "2026-12-18T06:00-03:00",
    "pauta_atualizada_em": "2026-12-16T18:48-03:00",
-   "horas_sem_atualizar": 37.4,
+   "horas_sem_atualizar": 37.5,
    "principal": false,
    "manchetes": [
     {
@@ -755,27 +820,20 @@
      "titulo": "De restaurantes a farmácias: os setores mais expostos ao fim da escala 6x1",
      "url": "https://exame.com/brasil/de-restaurantes-a-farmacias-os-setores-mais-expostos-ao-fim-da-escala-6x1/",
      "hora": "18/12 06h00"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Artigo: Fim de semana garantido: STF confirma o fim da escala 6x1 e dita as regras da transição",
-     "url": "https://oglobo.globo.com/blogs/fumus-boni-iuris/post/2026/12/artigo-fim-de-semana-garantido-stf-confirma-o-fim-da-escala-6x1-e-dita-as-regras-da-transicao.ghtml",
-     "hora": "18/12 05h00"
     }
    ]
   },
   "reforma-tributaria-adiamento-pedido": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 1,
+   "n_fontes": 1,
    "fontes": [
-    "cnn",
-    "oglobo"
+    "cnn"
    ],
    "n_fontes_90min": 1,
    "ultima": "18/12 06h50",
    "ultima_iso": "2026-12-18T06:50-03:00",
    "pauta_atualizada_em": "2026-12-17T21:48-03:00",
-   "horas_sem_atualizar": 10.4,
+   "horas_sem_atualizar": 10.5,
    "principal": true,
    "manchetes": [
     {
@@ -783,12 +841,6 @@
      "titulo": "STF forma maioria para manter início da reforma tributária em 1° de janeiro",
      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/stf-forma-maioria-para-manter-inicio-da-reforma-tributaria-em-1-de-janeiro/",
      "hora": "18/12 06h50"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Reforma Tributária: transição desafia empresas brasileiras",
-     "url": "https://oglobo.globo.com/conteudo-de-marca/cnc/noticia/2026/12/18/reforma-tributaria-transicao-desafia-empresas-brasileiras.ghtml",
-     "hora": "18/12 05h00"
     }
    ]
   },
@@ -802,7 +854,7 @@
    "ultima": "18/12 08h06",
    "ultima_iso": "2026-12-18T08:06-03:00",
    "pauta_atualizada_em": "2026-12-18T06:52-03:00",
-   "horas_sem_atualizar": 1.3,
+   "horas_sem_atualizar": 1.5,
    "principal": false,
    "manchetes": [
     {
@@ -823,7 +875,7 @@
    "ultima": "18/12 06h55",
    "ultima_iso": "2026-12-18T06:55-03:00",
    "pauta_atualizada_em": "2026-12-17T14:48-03:00",
-   "horas_sem_atualizar": 17.4,
+   "horas_sem_atualizar": 17.5,
    "principal": false,
    "manchetes": [
     {
@@ -844,7 +896,7 @@
    "ultima": "18/12 03h00",
    "ultima_iso": "2026-12-18T03:00-03:00",
    "pauta_atualizada_em": "2026-12-17T21:48-03:00",
-   "horas_sem_atualizar": 10.4,
+   "horas_sem_atualizar": 10.5,
    "principal": true,
    "manchetes": [
     {
@@ -865,7 +917,7 @@
    "ultima": "18/12 05h00",
    "ultima_iso": "2026-12-18T05:00-03:00",
    "pauta_atualizada_em": "2026-12-17T08:39-03:00",
-   "horas_sem_atualizar": 23.5,
+   "horas_sem_atualizar": 23.7,
    "principal": true,
    "manchetes": [
     {
@@ -886,7 +938,7 @@
    "ultima": "18/12 05h00",
    "ultima_iso": "2026-12-18T05:00-03:00",
    "pauta_atualizada_em": "2026-12-17T10:32-03:00",
-   "horas_sem_atualizar": 21.6,
+   "horas_sem_atualizar": 21.8,
    "principal": true,
    "manchetes": [
     {
@@ -894,34 +946,6 @@
      "titulo": "Lula escolhe Rosa, do Mdic, para a Defesa",
      "url": "https://valor.globo.com/impresso/noticia/2026/12/18/lula-escolhe-rosa-do-mdic-para-a-defesa.ghtml",
      "hora": "18/12 05h00"
-    }
-   ]
-  },
-  "policial-civil-rj-preso-vazar-dados-milicia": {
-   "n": 2,
-   "n_fontes": 2,
-   "fontes": [
-    "met",
-    "oglobo"
-   ],
-   "n_fontes_90min": 2,
-   "ultima": "18/12 07h14",
-   "ultima_iso": "2026-12-18T07:14-03:00",
-   "pauta_atualizada_em": "2026-12-18T06:27-03:00",
-   "horas_sem_atualizar": 1.7,
-   "principal": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Policial civil é preso suspeito de integrar narcomilícia em Santa Cruz, na Zona Oeste do Rio",
-     "url": "https://oglobo.globo.com/rio/noticia/2026/12/18/policial-civil-e-preso-suspeito-de-integrar-narcomilicia-em-santa-cruz-na-zona-oeste-do-rio.ghtml",
-     "hora": "18/12 07h14"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Milicianos apelidaram policial preso por vazar informações de “Passa Tudo”",
-     "url": "https://www.metropoles.com/colunas/mirelle-pinheiro/milicianos-apelidaram-policial-preso-por-vazar-informacoes-de-passa-tudo",
-     "hora": "18/12 06h54"
     }
    ]
   },
@@ -935,7 +959,7 @@
    "ultima": "18/12 06h40",
    "ultima_iso": "2026-12-18T06:40-03:00",
    "pauta_atualizada_em": "2026-12-18T06:40-03:00",
-   "horas_sem_atualizar": 1.5,
+   "horas_sem_atualizar": 1.7,
    "principal": false,
    "manchetes": [
     {
@@ -1263,27 +1287,21 @@
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
-   "assunto": "BC do Japão eleva juros ao maior nível em 31 anos e sinaliza novas altas",
+   "assunto": "Elizabeth Holmes, da Theranos, pede anulação da condenação por fraude em novo recurso",
    "secao": "mundo",
-   "n_fontes": 3,
+   "n_fontes": 2,
    "manchetes": [
     {
-     "veiculo": "InfoMoney",
-     "titulo": "BC do Japão eleva juros ao maior nível em 31 anos e sinaliza novas altas",
-     "url": "https://www.infomoney.com.br/economia/bc-do-japao-eleva-juros-ao-maior-nivel-em-31-anos-e-sinaliza-novas-altas/",
-     "hora": "18/12 07h54"
+     "veiculo": "Exame",
+     "titulo": "Elizabeth Holmes, da Theranos, pede anulação da condenação por fraude em novo recurso",
+     "url": "https://exame.com/mundo/elizabeth-holmes-da-theranos-pede-anulacao-da-condenacao-por-fraude-em-novo-recurso/",
+     "hora": "18/12 08h09"
     },
     {
-     "veiculo": "Folha Mercado",
-     "titulo": "BC do Japão eleva taxa de juros a 1,5%, maior nível em 31 anos",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/bc-do-japao-eleva-taxa-de-juros-a-15-maior-nivel-em-31-anos.shtml",
-     "hora": "18/12 07h42"
-    },
-    {
-     "veiculo": "Gazeta do Povo Economia",
-     "titulo": "Juros no maior nível em 31 anos no Japão e dívida a 119,6% do PIB na França",
-     "url": "https://www.gazetadopovo.com.br/economia/juros-no-maior-nivel-em-31-anos-no-japao-e-divida-a-1196-do-pib-na-franca/",
-     "hora": "18/12 07h26"
+     "veiculo": "CNN Brasil",
+     "titulo": "Elizabeth Holmes pede anulação de condenação nos EUA",
+     "url": "https://www.cnnbrasil.com.br/internacional/elizabeth-holmes-pede-anulacao-de-condenacao-nos-eua/",
+     "hora": "18/12 07h35"
     }
    ]
   }
@@ -1291,12 +1309,12 @@
  "ultima_rodada": "2026-12-18T07:13-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 6 h",
-  "CNN Brasil": "ok: 60 itens, 26 nas últimas 6 h",
+  "CNN Brasil": "ok: 60 itens, 29 nas últimas 6 h",
   "Agência Brasil": "ok: 10 itens, 1 nas últimas 6 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 6 h",
   "g1": "ok: 100 itens, 100 nas últimas 6 h",
-  "g1 Política": "ok: 100 itens, 1 nas últimas 6 h",
-  "g1 Economia": "ok: 100 itens, 3 nas últimas 6 h",
+  "g1 Política": "ok: 100 itens, 0 nas últimas 6 h",
+  "g1 Economia": "ok: 100 itens, 4 nas últimas 6 h",
   "g1 Mundo": "ok: 100 itens, 6 nas últimas 6 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 6 h",
   "ge": "ok: 100 itens, 35 nas últimas 6 h",
@@ -1310,20 +1328,20 @@
   "BBC News Brasil": "ok: 31 itens, 4 nas últimas 6 h",
   "Agência Senado": "ok: 15 itens, 0 nas últimas 6 h",
   "Agência Câmara": "ok: 20 itens, 0 nas últimas 6 h",
-  "Estadão Política": "ok: 20 itens, 2 nas últimas 6 h",
+  "Estadão Política": "ok: 20 itens, 3 nas últimas 6 h",
   "Estadão Economia": "ok: 20 itens, 4 nas últimas 6 h",
   "Estadão Brasil": "ok: 20 itens, 1 nas últimas 6 h",
   "Estadão Internacional": "ok: 20 itens, 2 nas últimas 6 h",
-  "O Globo": "ok: 100 itens, 97 nas últimas 6 h",
+  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
   "Valor Econômico": "ok: 100 itens, 76 nas últimas 6 h",
-  "Exame": "ok: 25 itens, 21 nas últimas 6 h",
+  "Exame": "ok: 25 itens, 22 nas últimas 6 h",
   "Veja": "ok: 20 itens, 20 nas últimas 6 h",
   "Nexo": "ok: 20 itens, 0 nas últimas 6 h",
   "DW Brasil": "ok: 63 itens, 3 nas últimas 6 h",
-  "Gazeta do Povo República": "ok: 91 itens, 2 nas últimas 6 h",
+  "Gazeta do Povo República": "ok: 92 itens, 3 nas últimas 6 h",
   "Gazeta do Povo Economia": "ok: 45 itens, 3 nas últimas 6 h",
-  "Revista Oeste": "ok: 10 itens, 7 nas últimas 6 h",
-  "Jovem Pan": "ok: 10 itens, 8 nas últimas 6 h",
+  "Revista Oeste": "ok: 10 itens, 8 nas últimas 6 h",
+  "Jovem Pan": "ok: 10 itens, 10 nas últimas 6 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 6 h",
   "CartaCapital": "ok: 20 itens, 11 nas últimas 6 h",
   "Brasil de Fato": "ok: 99 itens, 3 nas últimas 6 h",
