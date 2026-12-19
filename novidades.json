@@ -1,91 +1,20 @@
 {
- "gerado": "2026-12-19T08:48-03:00",
+ "gerado": "2026-12-19T09:00-03:00",
  "desde": "2026-12-19T06:42-03:00",
  "feed_atualizado_em": "2026-12-19T07:13:00-03:00",
  "resumo": {
-  "manchetes": 145,
-  "assuntos_novos_relevantes": 1,
-  "assuntos_novos": 128,
-  "pautas_com_novidade": 5,
+  "manchetes": 184,
+  "assuntos_novos_relevantes": 2,
+  "assuntos_novos": 162,
+  "pautas_com_novidade": 6,
   "pautas_com_novidade_3_fontes": 0,
   "pautas_com_relatos": 8,
-  "acionar_itens": 2,
-  "ja_avaliados": 1
+  "acionar_itens": 0,
+  "ja_avaliados": 3
  },
- "acionar": true,
- "acionar_motivo": "assunto novo: 4 veículos em 90 min (brasil); pauta principal lula-emendas-orcamento-2027-briga sem atualização há 5.6 h e 2 veículos com relatos novos",
- "acionar_itens": [
-  {
-   "tipo": "novo",
-   "titulo": "Inmet emite alerta de tempestades para cinco estados; ventos podem chegar a 100 km/h",
-   "secao": "brasil",
-   "n_fontes": 4,
-   "motivo": "assunto novo: 4 veículos em 90 min (brasil)",
-   "chave": [
-    "100",
-    "alerta",
-    "chegar",
-    "cinco",
-    "emite",
-    "estados",
-    "inmet",
-    "neste",
-    "perigo",
-    "previsao",
-    "tempestade",
-    "tempestades",
-    "ventos"
-   ],
-   "acao": "nova",
-   "manchetes": [
-    {
-     "veiculo": "ICL Notícias",
-     "titulo": "Inmet emite alerta de tempestades para cinco estados; ventos podem chegar a 100 km/h",
-     "url": "https://iclnoticias.com.br/inmet-alerta-tempestades-cinco-estados/",
-     "hora": "19/12 08h42",
-     "lide": "Aviso de perigo do Inmet abrange áreas do Paraná, Rio Grande do Sul, Santa Catarina, Mato Grosso do Sul e São Paulo"
-    },
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Inmet emite alerta de perigo para tempestades em 5 estados neste sábado; veja onde",
-     "url": "https://www.infomoney.com.br/brasil/inmet-emite-alerta-de-perigo-para-tempestades-em-5-estados-neste-sabado-veja-onde/",
-     "hora": "19/12 08h32",
-     "lide": "Áreas de PR, RS, SC, MS e SP podem ter até 100 mm de chuva no dia, rajadas de até 100 km/h e granizo; aviso vale até as 23h59"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Inmet emite alerta de perigo de tempestade para 5 estados; veja previsão",
-     "url": "https://jovempan.com.br/brasil/inmet-emite-alerta-de-perigo-de-tempestade-para-5-estados-veja-previsao/",
-     "hora": "19/12 08h14",
-     "lide": "Nessas áreas, a previsão aponta chuva de 50 a 100 milímetros no dia, rajadas de vento de 60 a 100 km/h e possibilidade de granizo"
-    }
-   ]
-  },
-  {
-   "tipo": "pauta",
-   "pid": "lula-emendas-orcamento-2027-briga",
-   "titulo": "‘Quase um assalto’, diz Lula sobre valor recorde de emendas no Orçamento 2027",
-   "n_fontes": 2,
-   "motivo": "pauta principal lula-emendas-orcamento-2027-briga sem atualização há 5.6 h e 2 veículos com relatos novos",
-   "acao": "atualiza: lula-emendas-orcamento-2027-briga",
-   "manchetes": [
-    {
-     "veiculo": "ICL Notícias",
-     "titulo": "‘Quase um assalto’, diz Lula sobre valor recorde de emendas no Orçamento 2027",
-     "url": "https://iclnoticias.com.br/quase-um-assalto-diz-lula-sobre-emendas-2027/",
-     "hora": "19/12 07h52",
-     "lide": "O presidente Luiz Inácio Lula da Silva (PT) criticou, nesta sexta-feira (18), o volume de recursos reservados às emendas parlamentares no Orçamento da União"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Emendas parlamentares crescem quase 500% em 12 anos e atingem recorde",
-     "url": "https://www.cnnbrasil.com.br/politica/emendas-parlamentares-crescem-quase-500-em-12-anos-e-atingem-recorde/",
-     "hora": "19/12 03h15",
-     "lide": "Congresso reservou R$ 57,4 bilhões no Orçamento de 2027, ou R$ 68,7 bilhões com a parcela sob gestão do Executivo; em 2015, eram R$ 9,66 bilhões"
-    }
-   ]
-  }
- ],
+ "acionar": false,
+ "acionar_motivo": "nada novo que acione (162 assuntos fora do feed, 8 pautas com relatos, 3 já vistos por uma rodada)",
+ "acionar_itens": [],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
@@ -130,16 +59,23 @@
    "ultima_iso": "2026-12-19T08:42-03:00"
   },
   {
-   "assunto": "Mourinho critica o Milan e avisa sobre Endrick: ‘Se a porta estava fechada, agora mais ainda’",
+   "assunto": "Mourinho nega possível saída de Endrick do Real Madrid: 'Se a porta já estava fechada antes, agora está ainda mais'",
    "secao": null,
-   "n_fontes": 2,
+   "n_fontes": 3,
    "fontes": [
     "ge",
-    "jp"
+    "jp",
+    "oglobo"
    ],
-   "ja_e_breve": false,
-   "relevante": false,
+   "ja_e_breve": true,
+   "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Mourinho nega possível saída de Endrick do Real Madrid: 'Se a porta já estava fechada antes, agora está ainda mais'",
+     "url": "https://oglobo.globo.com/esportes/futebol-internacional/noticia/2026/12/19/mourinho-nega-possivel-saida-de-endrick-do-real-madrid-se-a-porta-ja-estava-fechada-antes-agora-esta-ainda-mais.ghtml",
+     "hora": "19/12 08h52"
+    },
     {
      "veiculo": "Jovem Pan",
      "titulo": "Mourinho critica o Milan e avisa sobre Endrick: ‘Se a porta estava fechada, agora mais ainda’",
@@ -148,13 +84,13 @@
     },
     {
      "veiculo": "ge",
-     "titulo": "Mourinho manda indireta ao Milan e declara as portas estão \"ainda mais fechadas\" para Endrick",
+     "titulo": "Mourinho manda indireta ao Milan e diz que as portas estão \"ainda mais fechadas\" para Endrick",
      "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/19/mourinho-manda-indireta-ao-milan-e-declara-portas-mais-fechadas-no-caso-de-endrick.ghtml",
      "hora": "19/12 08h14"
     }
    ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-19T08:37-03:00"
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-19T08:52-03:00"
   },
   {
    "assunto": "Produtora confirma cancelamento de show de Shakira em Balneário Camboriú no Réveillon e mantém demais datas",
@@ -390,6 +326,26 @@
    "ultima_iso": "2026-12-19T07:00-03:00"
   },
   {
+   "assunto": "Alex Pipkin: ‘O mundo não precisa de um dono’",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Alex Pipkin: ‘O mundo não precisa de um dono’",
+     "url": "https://revistaoeste.com/mundo/alex-pipkin-o-mundo-nao-precisa-de-um-dono/",
+     "hora": "19/12 09h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-19T09:00-03:00"
+  },
+  {
    "assunto": "Análise: Arrecadação e contas externas sinalizam PIB desacelerando",
    "secao": "economia",
    "n_fontes": 1,
@@ -448,6 +404,46 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-19T07:53-03:00"
+  },
+  {
+   "assunto": "Após anunciar término e expor xingamentos de Matheus Lamaga, Petra Mattar volta atrás: 'Não é justo'",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Após anunciar término e expor xingamentos de Matheus Lamaga, Petra Mattar volta atrás: 'Não é justo'",
+     "url": "https://oglobo.globo.com/ela/gente/noticia/2026/12/19/apos-anunciar-termino-e-expor-xingamentos-do-ex-petra-mattar-volta-atras-me-colocando-num-lugar-de-correta.ghtml",
+     "hora": "19/12 08h25"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-19T08:25-03:00"
+  },
+  {
+   "assunto": "Após confusão envolvendo cachorros, ex-ministro do TCU é preso por stalking e ameaça e solto após pagar fiança de R$ 10 mil",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Após confusão envolvendo cachorros, ex-ministro do TCU é preso por stalking e ameaça e solto após pagar fiança de R$ 10 mil",
+     "url": "https://g1.globo.com/df/noticia/2026/12/19/ex-ministro-do-tcu-andre-luis-de-carvalho-e-preso-por-stalking-e-ameaca-e-solto-apos-pagar-fianca-de-r-10-mil.ghtml",
+     "hora": "19/12 08h49"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-19T08:49-03:00"
   },
   {
    "assunto": "Aquecimento global coloca todos os recifes de coral do Brasil sob risco de branqueamento severo",
@@ -531,6 +527,86 @@
    "ultima_iso": "2026-12-19T08:00-03:00"
   },
   {
+   "assunto": "Attack on Titan ganhará live-action com diretor indicado ao Oscar",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Attack on Titan ganhará live-action com diretor indicado ao Oscar",
+     "url": "https://www.metropoles.com/colunas/metropoles-games/attack-on-titan-ganhara-live-action-com-diretor-indicado-ao-oscar",
+     "hora": "19/12 08h53"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-19T08:53-03:00"
+  },
+  {
+   "assunto": "Autismo: diagnóstico exige avaliação multidisciplinar e acompanhamento especializado",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Autismo: diagnóstico exige avaliação multidisciplinar e acompanhamento especializado",
+     "url": "https://revistaoeste.com/agronegocio/autismo-diagnostico-exige-avaliacao-multidisciplinar-e-acompanhamento-especializado/",
+     "hora": "19/12 09h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-19T09:00-03:00"
+  },
+  {
+   "assunto": "Bares, restaurantes e lojas divulgam mudanças com fim da 6 X 1",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Bares, restaurantes e lojas divulgam mudanças com fim da 6 X 1",
+     "url": "https://www.poder360.com.br/poder-economia/bares-restaurantes-e-lojas-divulgam-mudancas-com-fim-da-6-x-1/",
+     "hora": "19/12 08h53"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-19T08:53-03:00"
+  },
+  {
+   "assunto": "Beatriz Reis fala da carreira de apresentadora e da vida amorosa",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Beatriz Reis fala da carreira de apresentadora e da vida amorosa",
+     "url": "https://oglobo.globo.com/play/entrevistas/noticia/2026/12/19/beatriz-reis-fala-da-carreira-de-apresentadora-e-da-vida-amorosa.ghtml",
+     "hora": "19/12 06h55"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-19T06:55-03:00"
+  },
+  {
    "assunto": "Bolsonaro pede a Moraes que libere visita de 9 familiares na noite de Natal",
    "secao": "politica",
    "n_fontes": 1,
@@ -589,146 +665,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-19T07:15-03:00"
-  },
-  {
-   "assunto": "Caixa de som, pets e churrasco: o que pode nas praias da Baixada Santista?",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Caixa de som, pets e churrasco: o que pode nas praias da Baixada Santista?",
-     "url": "https://g1.globo.com/sp/santos-regiao/noticia/2026/12/19/caixa-de-som-pets-e-churrasco-o-que-pode-nas-praias-da-baixada-santista.ghtml",
-     "hora": "19/12 08h41"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-19T08:41-03:00"
-  },
-  {
-   "assunto": "Campanha Natal Sem Fome já recebeu 23 toneladas de alimentos e entregas começam neste sábado (19); veja onde doar na Paraíba",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Campanha Natal Sem Fome já recebeu 23 toneladas de alimentos e entregas começam neste sábado (19); veja onde doar na Paraíba",
-     "url": "https://g1.globo.com/pb/paraiba/noticia/2026/12/19/campanha-natal-sem-fome-ja-recebeu-23-toneladas-de-alimentos-e-entregas-comecam-neste-sabado-19-veja-onde-doar-na-paraiba.ghtml",
-     "hora": "19/12 08h18"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-19T08:18-03:00"
-  },
-  {
-   "assunto": "Cantora Fabi Oliveira morre após complicações de cirurgia, em Goiânia",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Cantora Fabi Oliveira morre após complicações de cirurgia, em Goiânia",
-     "url": "https://g1.globo.com/go/goias/noticia/2026/12/19/cantora-fabi-oliveira-morre-em-goiania.ghtml",
-     "hora": "19/12 08h01"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-19T08:01-03:00"
-  },
-  {
-   "assunto": "Carro pega fogo em Salvador e bombeiros resgatam pessoa acamada e animais de residência atingida por fumaça",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Carro pega fogo em Salvador e bombeiros resgatam pessoa acamada e animais de residência atingida por fumaça",
-     "url": "https://g1.globo.com/ba/bahia/noticia/2026/12/19/carro-pega-fogo-em-salvador-e-bombeiros-resgatam-pessoa-acamada-e-animais-de-residencia-atingida-por-fumaca.ghtml",
-     "hora": "19/12 07h17"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-19T07:17-03:00"
-  },
-  {
-   "assunto": "Casal descobre gravidez inesperada enquanto aguardava endoscopia após quase 14 anos de tentativas no interior de SP",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Casal descobre gravidez inesperada enquanto aguardava endoscopia após quase 14 anos de tentativas no interior de SP",
-     "url": "https://g1.globo.com/sp/presidente-prudente-e-regiao/noticia/2026/12/19/casal-descobre-gravidez-inesperada-enquanto-aguardava-endoscopia-apos-quase-14-anos-de-tentativas-no-interior-de-sp.ghtml",
-     "hora": "19/12 08h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-19T08:00-03:00"
-  },
-  {
-   "assunto": "Chefe de facção e outras cinco pessoas são presas por tráfico de drogas no Sertão da PB, diz polícia",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Chefe de facção e outras cinco pessoas são presas por tráfico de drogas no Sertão da PB, diz polícia",
-     "url": "https://g1.globo.com/pb/paraiba/noticia/2026/12/19/chefe-de-faccao-e-outras-cinco-pessoas-sao-presas-por-trafico-de-drogas-no-sertao-da-pb-diz-policia.ghtml",
-     "hora": "19/12 08h30"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-19T08:30-03:00"
-  },
-  {
-   "assunto": "Chevrolet Agile, o hatch argentino da GM que chegou em 2009 com visual ousado e saiu de linha cinco anos depois",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Chevrolet Agile, o hatch argentino da GM que chegou em 2009 com visual ousado e saiu de linha cinco anos depois",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/chevrolet-agile-o-hatch-argentino-da-gm-que-chegou-em-2009-com-visual-ousado-e-saiu-de-linha-cinco-anos-depois/",
-     "hora": "19/12 07h53"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-19T07:53-03:00"
   }
  ],
  "em_pautas": {
@@ -747,18 +683,6 @@
      "titulo": "Pix será taxado? Entenda o boato e o que muda com a reforma tributária",
      "url": "https://www.metropoles.com/brasil/pix-sera-taxado-entenda-o-boato-e-o-que-muda-com-a-reforma-tributaria",
      "hora": "19/12 08h12"
-    }
-   ]
-  },
-  "boulos-erika-hilton-filiacao-pt": {
-   "secao": "politica",
-   "n_fontes": 1,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "“Petistas de primeira classe”, diz Lula sobre Boulos e Erika Hilton",
-     "url": "https://oantagonista.com.br/brasil/petistas-de-primeira-classe-diz-lula-sobre-boulos-e-erika-hilton/",
-     "hora": "19/12 07h24"
     }
    ]
   },
@@ -794,13 +718,49 @@
   },
   "lula-emendas-orcamento-2027-briga": {
    "secao": "politica",
-   "n_fontes": 1,
+   "n_fontes": 2,
    "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Lula chama R$ 68 bi em emendas de ‘quase um assalto’ e fala em briga com Congresso",
+     "url": "https://www.infomoney.com.br/politica/lula-chama-r-68-bi-em-emendas-de-quase-um-assalto-e-fala-em-briga-com-congresso/",
+     "hora": "19/12 08h55"
+    },
     {
      "veiculo": "ICL Notícias",
      "titulo": "‘Quase um assalto’, diz Lula sobre valor recorde de emendas no Orçamento 2027",
      "url": "https://iclnoticias.com.br/quase-um-assalto-diz-lula-sobre-emendas-2027/",
      "hora": "19/12 07h52"
+    }
+   ]
+  },
+  "trump-kim-jong-un-encontro-2027": {
+   "secao": "mundo",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Trump ameaça retirar tropas da Coreia do Sul e indica reunião com Kim Jong Un em 2027",
+     "url": "https://www.infomoney.com.br/mundo/trump-ameaca-retirar-tropas-da-coreia-do-sul-e-indica-reuniao-com-kim-jong-un-em-2027/",
+     "hora": "19/12 08h52"
+    }
+   ]
+  },
+  "agu-processa-meta-tiktok-anuncios-bets": {
+   "secao": "economia",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "AGU processa Meta e TikTok por anúncios de bets e cobra ao menos R$ 3,14 milhões",
+     "url": "https://www.infomoney.com.br/politica/agu-processa-meta-e-tiktok-por-anuncios-de-bets-e-cobra-ao-menos-r-314-milhoes/",
+     "hora": "19/12 08h58"
+    },
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "AGU processa Meta e TikTok por lucros com anúncios de bets",
+     "url": "https://iclnoticias.com.br/agu-processa-meta-e-tiktok-lucros-bets/",
+     "hora": "19/12 08h52"
     }
    ]
   }
@@ -816,7 +776,7 @@
    "ultima": "19/12 05h30",
    "ultima_iso": "2026-12-19T05:30-03:00",
    "pauta_atualizada_em": "2026-12-18T18:48-03:00",
-   "horas_sem_atualizar": 14.0,
+   "horas_sem_atualizar": 14.2,
    "principal": true,
    "manchetes": [
     {
@@ -838,7 +798,7 @@
    "ultima": "19/12 08h12",
    "ultima_iso": "2026-12-19T08:12-03:00",
    "pauta_atualizada_em": "2026-12-18T18:48-03:00",
-   "horas_sem_atualizar": 14.0,
+   "horas_sem_atualizar": 14.2,
    "principal": true,
    "manchetes": [
     {
@@ -871,7 +831,7 @@
    "ultima": "19/12 07h50",
    "ultima_iso": "2026-12-19T07:50-03:00",
    "pauta_atualizada_em": "2026-12-18T14:36-03:00",
-   "horas_sem_atualizar": 18.2,
+   "horas_sem_atualizar": 18.4,
    "principal": true,
    "manchetes": [
     {
@@ -882,41 +842,27 @@
     }
    ]
   },
-  "boulos-erika-hilton-filiacao-pt": {
-   "n": 1,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "19/12 07h24",
-   "ultima_iso": "2026-12-19T07:24-03:00",
-   "pauta_atualizada_em": "2026-12-19T06:52-03:00",
-   "horas_sem_atualizar": 1.9,
-   "principal": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "“Petistas de primeira classe”, diz Lula sobre Boulos e Erika Hilton",
-     "url": "https://oantagonista.com.br/brasil/petistas-de-primeira-classe-diz-lula-sobre-boulos-e-erika-hilton/",
-     "hora": "19/12 07h24"
-    }
-   ]
-  },
   "lula-emendas-orcamento-2027-briga": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 3,
+   "n_fontes": 3,
    "fontes": [
     "cnn",
-    "icl"
+    "icl",
+    "im"
    ],
-   "n_fontes_90min": 1,
-   "ultima": "19/12 07h52",
-   "ultima_iso": "2026-12-19T07:52-03:00",
+   "n_fontes_90min": 2,
+   "ultima": "19/12 08h55",
+   "ultima_iso": "2026-12-19T08:55-03:00",
    "pauta_atualizada_em": "2026-12-19T03:15-03:00",
-   "horas_sem_atualizar": 5.6,
+   "horas_sem_atualizar": 5.8,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Lula chama R$ 68 bi em emendas de ‘quase um assalto’ e fala em briga com Congresso",
+     "url": "https://www.infomoney.com.br/politica/lula-chama-r-68-bi-em-emendas-de-quase-um-assalto-e-fala-em-briga-com-congresso/",
+     "hora": "19/12 08h55"
+    },
     {
      "veiculo": "ICL Notícias",
      "titulo": "‘Quase um assalto’, diz Lula sobre valor recorde de emendas no Orçamento 2027",
@@ -941,7 +887,7 @@
    "ultima": "19/12 04h00",
    "ultima_iso": "2026-12-19T04:00-03:00",
    "pauta_atualizada_em": "2026-12-18T22:45-03:00",
-   "horas_sem_atualizar": 10.1,
+   "horas_sem_atualizar": 10.3,
    "principal": true,
    "manchetes": [
     {
@@ -963,7 +909,7 @@
    "ultima": "19/12 08h18",
    "ultima_iso": "2026-12-19T08:18-03:00",
    "pauta_atualizada_em": "2026-12-19T00:00-03:00",
-   "horas_sem_atualizar": 8.8,
+   "horas_sem_atualizar": 9.0,
    "principal": false,
    "manchetes": [
     {
@@ -980,24 +926,59 @@
     }
    ]
   },
-  "lula-mantem-messias-agu-cgu": {
-   "n": 1,
-   "n_fontes": 1,
+  "agu-processa-meta-tiktok-anuncios-bets": {
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
-    "valor"
+    "icl",
+    "im"
    ],
-   "n_fontes_90min": 1,
-   "ultima": "19/12 02h50",
-   "ultima_iso": "2026-12-19T02:50-03:00",
-   "pauta_atualizada_em": "2026-12-19T02:50-03:00",
-   "horas_sem_atualizar": 6.0,
+   "n_fontes_90min": 2,
+   "ultima": "19/12 08h58",
+   "ultima_iso": "2026-12-19T08:58-03:00",
+   "pauta_atualizada_em": "2026-12-18T22:35-03:00",
+   "horas_sem_atualizar": 10.4,
    "principal": false,
    "manchetes": [
     {
-     "veiculo": "Valor Econômico",
-     "titulo": "Lula deve manter Messias na AGU e avalia advogados para Controladoria-Geral da União",
-     "url": "https://valor.globo.com/politica/noticia/2026/12/19/lula-deve-manter-messias-na-agu-e-avalia-advogados-para-controladoria-geral-da-unio.ghtml",
-     "hora": "19/12 02h50"
+     "veiculo": "InfoMoney",
+     "titulo": "AGU processa Meta e TikTok por anúncios de bets e cobra ao menos R$ 3,14 milhões",
+     "url": "https://www.infomoney.com.br/politica/agu-processa-meta-e-tiktok-por-anuncios-de-bets-e-cobra-ao-menos-r-314-milhoes/",
+     "hora": "19/12 08h58"
+    },
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "AGU processa Meta e TikTok por lucros com anúncios de bets",
+     "url": "https://iclnoticias.com.br/agu-processa-meta-e-tiktok-lucros-bets/",
+     "hora": "19/12 08h52"
+    }
+   ]
+  },
+  "trump-kim-jong-un-encontro-2027": {
+   "n": 2,
+   "n_fontes": 2,
+   "fontes": [
+    "im",
+    "oglobo"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "19/12 08h52",
+   "ultima_iso": "2026-12-19T08:52-03:00",
+   "pauta_atualizada_em": "2026-12-18T21:54-03:00",
+   "horas_sem_atualizar": 11.1,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Trump ameaça retirar tropas da Coreia do Sul e indica reunião com Kim Jong Un em 2027",
+     "url": "https://www.infomoney.com.br/mundo/trump-ameaca-retirar-tropas-da-coreia-do-sul-e-indica-reuniao-com-kim-jong-un-em-2027/",
+     "hora": "19/12 08h52"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Trump diz que espera encontrar líder norte-coreano, Kim Jong-un, ano que vem: 'Relação muito boa'",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/19/trump-diz-que-espera-encontrar-lider-norte-coreano-kim-jong-un-ano-que-vem-relacao-muito-boa.ghtml",
+     "hora": "19/12 06h18"
     }
    ]
   }
@@ -1174,11 +1155,72 @@
    "chave": null,
    "n_fontes": 3,
    "em": "2026-12-19T06:50-03:00"
+  },
+  {
+   "tipo": "novo",
+   "pid": null,
+   "id": null,
+   "chave": [
+    "100",
+    "alerta",
+    "chegar",
+    "cinco",
+    "emite",
+    "estados",
+    "inmet",
+    "neste",
+    "perigo",
+    "previsao",
+    "tempestade",
+    "tempestades",
+    "ventos"
+   ],
+   "n_fontes": 4,
+   "em": "2026-12-19T08:48-03:00"
+  },
+  {
+   "tipo": "pauta",
+   "pid": "lula-emendas-orcamento-2027-briga",
+   "id": null,
+   "chave": null,
+   "n_fontes": 2,
+   "em": "2026-12-19T08:48-03:00"
   }
  ],
  "breves_no_feed": 30,
  "breves_faltam": 0,
  "breves_sugeridas": [
+  {
+   "assunto": "Inmet emite alerta de tempestades para cinco estados; ventos podem chegar a 100 km/h",
+   "secao": "brasil",
+   "n_fontes": 4,
+   "manchetes": [
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Inmet emite alerta de tempestades para cinco estados; ventos podem chegar a 100 km/h",
+     "url": "https://iclnoticias.com.br/inmet-alerta-tempestades-cinco-estados/",
+     "hora": "19/12 08h42"
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Inmet emite alerta de perigo para tempestades em 5 estados neste sábado; veja onde",
+     "url": "https://www.infomoney.com.br/brasil/inmet-emite-alerta-de-perigo-para-tempestades-em-5-estados-neste-sabado-veja-onde/",
+     "hora": "19/12 08h32"
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Inmet emite alerta de perigo de tempestade para 5 estados; veja previsão",
+     "url": "https://jovempan.com.br/brasil/inmet-emite-alerta-de-perigo-de-tempestade-para-5-estados-veja-previsao/",
+     "hora": "19/12 08h14"
+    },
+    {
+     "veiculo": "Estadão Brasil",
+     "titulo": "Inmet emite alerta de perigo de tempestade para cinco Estados neste sábado; veja previsão",
+     "url": "https://www.estadao.com.br/brasil/inmet-emite-alerta-de-perigo-de-tempestade-para-cinco-estados-neste-sabado-veja-previsao-npr/",
+     "hora": "19/12 07h24"
+    }
+   ]
+  },
   {
    "assunto": "Produtora confirma cancelamento de show de Shakira em Balneário Camboriú no Réveillon e mantém demais datas",
    "secao": "esportes",
@@ -1205,10 +1247,10 @@
    ]
   }
  ],
- "ultima_rodada": "2026-12-19T07:13-03:00",
+ "ultima_rodada": "2026-12-19T08:48-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
-  "CNN Brasil": "ok: 60 itens, 27 nas últimas 10 h",
+  "CNN Brasil": "ok: 60 itens, 29 nas últimas 10 h",
   "Agência Brasil": "ok: 10 itens, 3 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
@@ -1216,34 +1258,34 @@
   "g1 Economia": "ok: 100 itens, 6 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 2 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
-  "ge": "ok: 100 itens, 37 nas últimas 10 h",
+  "ge": "ok: 100 itens, 36 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 3 nas últimas 10 h",
-  "Folha Mercado": "ok: 100 itens, 7 nas últimas 10 h",
-  "Folha Cotidiano": "ok: 100 itens, 7 nas últimas 10 h",
+  "Folha Mercado": "ok: 100 itens, 6 nas últimas 10 h",
+  "Folha Cotidiano": "ok: 100 itens, 6 nas últimas 10 h",
   "Folha Mundo": "ok: 100 itens, 2 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 1 nas últimas 10 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 10 h",
-  "BBC News Brasil": "ok: 31 itens, 1 nas últimas 10 h",
+  "BBC News Brasil": "ok: 31 itens, 2 nas últimas 10 h",
   "Agência Senado": "falhou: URLError(TimeoutError('timed out'))",
   "Agência Câmara": "falhou: URLError(TimeoutError('timed out'))",
   "Estadão Política": "ok: 20 itens, 3 nas últimas 10 h",
-  "Estadão Economia": "ok: 20 itens, 1 nas últimas 10 h",
+  "Estadão Economia": "ok: 20 itens, 2 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 2 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 4 nas últimas 10 h",
-  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
+  "O Globo": "ok: 100 itens, 100 nas últimas 10 h",
   "Valor Econômico": "ok: 100 itens, 10 nas últimas 10 h",
   "Exame": "ok: 25 itens, 17 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 0 nas últimas 10 h",
   "DW Brasil": "ok: 68 itens, 2 nas últimas 10 h",
-  "Gazeta do Povo República": "ok: 81 itens, 5 nas últimas 10 h",
+  "Gazeta do Povo República": "ok: 81 itens, 4 nas últimas 10 h",
   "Gazeta do Povo Economia": "ok: 40 itens, 0 nas últimas 10 h",
-  "Revista Oeste": "ok: 10 itens, 8 nas últimas 10 h",
+  "Revista Oeste": "ok: 10 itens, 10 nas últimas 10 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 10 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
   "CartaCapital": "ok: 20 itens, 7 nas últimas 10 h",
   "Brasil de Fato": "ok: 99 itens, 2 nas últimas 10 h",
-  "ICL Notícias": "ok: 10 itens, 6 nas últimas 10 h"
+  "ICL Notícias": "ok: 10 itens, 8 nas últimas 10 h"
  }
 }
