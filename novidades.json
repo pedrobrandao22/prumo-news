@@ -1,22 +1,97 @@
 {
- "gerado": "2026-12-18T22:14-03:00",
+ "gerado": "2026-12-18T22:25-03:00",
  "desde": "2026-12-18T21:38-03:00",
  "feed_atualizado_em": "2026-12-18T22:13:00-03:00",
  "resumo": {
-  "manchetes": 55,
-  "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 42,
+  "manchetes": 61,
+  "assuntos_novos_relevantes": 1,
+  "assuntos_novos": 47,
   "pautas_com_novidade": 1,
   "pautas_com_novidade_3_fontes": 0,
   "pautas_com_relatos": 10,
-  "acionar_itens": 0,
+  "acionar_itens": 1,
   "ja_avaliados": 2
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (42 assuntos fora do feed, 10 pautas com relatos, 2 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 3 veículos em 90 min (politica)",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Lula anuncia Alencar Santana (PT-SP) como líder do governo da Câmara",
+   "secao": "politica",
+   "n_fontes": 3,
+   "motivo": "assunto novo: 3 veículos em 90 min (politica)",
+   "chave": [
+    "alencar",
+    "anuncia",
+    "camara",
+    "governo",
+    "lider",
+    "lula",
+    "proximo",
+    "santana"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Lula anuncia Alencar Santana (PT-SP) como líder do governo da Câmara",
+     "url": "https://valor.globo.com/politica/noticia/2026/12/18/lula-anuncia-alencar-santana-pt-sp-como-lder-do-governo-da-cmara.ghtml",
+     "hora": "18/12 22h15",
+     "lide": "Ao discursar, Lula voltou a criticar os fundos partidário e eleitoral e defendeu a redução do valor destinado às emendas parlamentares"
+    },
+    {
+     "veiculo": "Veja",
+     "titulo": "Lula anuncia Alencar Santana como novo líder do governo na Câmara",
+     "url": "https://veja.abril.com.br/politica/lula-anuncia-alencar-santana-como-novo-lider-do-governo-na-camara/",
+     "hora": "18/12 22h02",
+     "lide": "Alencar Santana substituirá Paulo Pimenta na liderança do governo na Câmara"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Lula anuncia Alencar Santana como próximo líder do PT na Câmara",
+     "url": "https://www.metropoles.com/brasil/lula-anuncia-alencar-santana-como-proximo-lider-do-pt-na-camara",
+     "hora": "18/12 22h01"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
+  {
+   "assunto": "Lula anuncia Alencar Santana (PT-SP) como líder do governo da Câmara",
+   "secao": "politica",
+   "n_fontes": 3,
+   "fontes": [
+    "met",
+    "valor",
+    "veja"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Lula anuncia Alencar Santana (PT-SP) como líder do governo da Câmara",
+     "url": "https://valor.globo.com/politica/noticia/2026/12/18/lula-anuncia-alencar-santana-pt-sp-como-lder-do-governo-da-cmara.ghtml",
+     "hora": "18/12 22h15"
+    },
+    {
+     "veiculo": "Veja",
+     "titulo": "Lula anuncia Alencar Santana como novo líder do governo na Câmara",
+     "url": "https://veja.abril.com.br/politica/lula-anuncia-alencar-santana-como-novo-lider-do-governo-na-camara/",
+     "hora": "18/12 22h02"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Lula anuncia Alencar Santana como próximo líder do PT na Câmara",
+     "url": "https://www.metropoles.com/brasil/lula-anuncia-alencar-santana-como-proximo-lider-do-pt-na-camara",
+     "hora": "18/12 22h01"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-18T22:15-03:00"
+  },
   {
    "assunto": "+Milionária hoje: resultado do concurso 417 e números sorteados",
    "secao": null,
@@ -55,33 +130,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-18T21:51-03:00"
-  },
-  {
-   "assunto": "Lula anuncia Alencar Santana como novo líder do governo na Câmara",
-   "secao": "politica",
-   "n_fontes": 2,
-   "fontes": [
-    "met",
-    "veja"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Veja",
-     "titulo": "Lula anuncia Alencar Santana como novo líder do governo na Câmara",
-     "url": "https://veja.abril.com.br/politica/lula-anuncia-alencar-santana-como-novo-lider-do-governo-na-camara/",
-     "hora": "18/12 22h02"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Lula anuncia Alencar Santana como próximo líder do PT na Câmara",
-     "url": "https://www.metropoles.com/brasil/lula-anuncia-alencar-santana-como-proximo-lider-do-pt-na-camara",
-     "hora": "18/12 22h01"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-18T22:02-03:00"
   },
   {
    "assunto": "Lula diz que aumento de emendas é ‘quase um assalto’ e que essa será a ‘primeira briga’ do governo",
@@ -129,6 +177,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-18T21:58-03:00"
+  },
+  {
+   "assunto": "A reação de Lula ao valor recorde para emendas parlamentares em 2027",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "veja"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "A reação de Lula ao valor recorde para emendas parlamentares em 2027",
+     "url": "https://veja.abril.com.br/politica/a-reacao-de-lula-ao-valor-recorde-para-emendas-parlamentares-em-2027/",
+     "hora": "18/12 22h18"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-18T22:18-03:00"
   },
   {
    "assunto": "A surpresa de 2026 não foi a ausência de crises, mas a capacidade do mundo de conviver com elas",
@@ -251,6 +319,46 @@
    "ultima_iso": "2026-12-18T21:55-03:00"
   },
   {
+   "assunto": "Após crítica de Lula, governo de SP diz que pagou 32% de moradias entregues",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Após crítica de Lula, governo de SP diz que pagou 32% de moradias entregues",
+     "url": "https://www.metropoles.com/sao-paulo/apos-critica-de-lula-governo-de-sp-diz-que-pagou-32-de-moradias-entregues",
+     "hora": "18/12 22h17"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-18T22:17-03:00"
+  },
+  {
+   "assunto": "Azulejo soltando da parede ou com som oco indica problema no assentamento ou umidade, e o reparo rápido evita que o revestimento caia",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Azulejo soltando da parede ou com som oco indica problema no assentamento ou umidade, e o reparo rápido evita que o revestimento caia",
+     "url": "https://oantagonista.com.br/ladooa/entretenimento/azulejo-soltando-da-parede-ou-com-som-oco-indica-problema-no-assentamento-ou-umidade-e-o-reparo-rapido-evita-que-o-revestimento-caia/",
+     "hora": "18/12 22h23"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-18T22:23-03:00"
+  },
+  {
    "assunto": "Bebê nasce em quartel do Corpo de Bombeiros após pais pedirem ajuda com parto na BA",
    "secao": null,
    "n_fontes": 1,
@@ -371,6 +479,26 @@
    "ultima_iso": "2026-12-18T21:54-03:00"
   },
   {
+   "assunto": "Estudo inédito mostra que Brasil tem 500 data centers, a maior parte na Região Sudeste",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Estudo inédito mostra que Brasil tem 500 data centers, a maior parte na Região Sudeste",
+     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/18/estudo-inedito-mostra-que-brasil-tem-500-data-centers-a-maior-parte-na-regiao-sudeste.ghtml",
+     "hora": "18/12 22h16"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-18T22:16-03:00"
+  },
+  {
    "assunto": "Greve: Prefeitura de BH desconta R$ 2 milhões de empresas de ônibus",
    "secao": null,
    "n_fontes": 1,
@@ -469,26 +597,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-18T21:39-03:00"
-  },
-  {
-   "assunto": "Justiça põe fim ao estado de recuperação judicial do Vasco; entenda o que muda",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Justiça põe fim ao estado de recuperação judicial do Vasco; entenda o que muda",
-     "url": "https://oglobo.globo.com/esportes/futebol/vasco/noticia/2026/12/18/justica-poe-fim-ao-estado-de-recuperacao-judicial-do-vasco-entenda-o-que-muda.ghtml",
-     "hora": "18/12 21h52"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-18T21:52-03:00"
   },
   {
    "assunto": "Latam e Gol cancelam mais de 30 voos em Congonhas nesta sexta (18) devido a chuva e manutenções",
@@ -590,66 +698,6 @@
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-18T21:50-03:00",
    "pid_provavel": "fux-dino-diplomacao-deltan"
-  },
-  {
-   "assunto": "PIB fraco não basta para cortar juros: o ritmo da economia sem pressionar a inflação está diminuindo",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "estadao"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Estadão Economia",
-     "titulo": "PIB fraco não basta para cortar juros: o ritmo da economia sem pressionar a inflação está diminuindo",
-     "url": "https://www.estadao.com.br/economia/pib-fraco-nao-basta-para-cortar-juros-o-ritmo-da-economia-sem-pressionar-a-inflacao-esta-diminuindo/",
-     "hora": "18/12 22h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-18T22:00-03:00"
-  },
-  {
-   "assunto": "Pelo quarto ano seguido, Brasil bate recorde de exportações de frutas",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Pelo quarto ano seguido, Brasil bate recorde de exportações de frutas",
-     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/18/pelo-quarto-ano-seguido-brasil-bate-recorde-de-exportacoes-de-frutas.ghtml",
-     "hora": "18/12 21h39"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-18T21:39-03:00"
-  },
-  {
-   "assunto": "Policial militar é condenado por usar viatura para cobrar dívida de comerciante no Acre",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Policial militar é condenado por usar viatura para cobrar dívida de comerciante no Acre",
-     "url": "https://g1.globo.com/ac/acre/noticia/2026/12/18/policial-militar-e-condenado-por-usar-viatura-para-cobrar-divida-de-comerciante-no-acre.ghtml",
-     "hora": "18/12 21h59"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-18T21:59-03:00"
   }
  ],
  "em_pautas": {
@@ -677,7 +725,7 @@
    "ultima": "18/12 16h49",
    "ultima_iso": "2026-12-18T16:49-03:00",
    "pauta_atualizada_em": "2026-12-16T18:48-03:00",
-   "horas_sem_atualizar": 51.4,
+   "horas_sem_atualizar": 51.6,
    "principal": false,
    "manchetes": [
     {
@@ -698,7 +746,7 @@
    "ultima": "18/12 21h22",
    "ultima_iso": "2026-12-18T21:22-03:00",
    "pauta_atualizada_em": "2026-12-18T08:48-03:00",
-   "horas_sem_atualizar": 13.4,
+   "horas_sem_atualizar": 13.6,
    "principal": true,
    "manchetes": [
     {
@@ -720,7 +768,7 @@
    "ultima": "18/12 20h06",
    "ultima_iso": "2026-12-18T20:06-03:00",
    "pauta_atualizada_em": "2026-12-18T14:36-03:00",
-   "horas_sem_atualizar": 7.6,
+   "horas_sem_atualizar": 7.8,
    "principal": true,
    "manchetes": [
     {
@@ -747,7 +795,7 @@
    "ultima": "18/12 20h38",
    "ultima_iso": "2026-12-18T20:38-03:00",
    "pauta_atualizada_em": "2026-12-16T20:30-03:00",
-   "horas_sem_atualizar": 49.7,
+   "horas_sem_atualizar": 49.9,
    "principal": false,
    "manchetes": [
     {
@@ -769,7 +817,7 @@
    "ultima": "18/12 21h05",
    "ultima_iso": "2026-12-18T21:05-03:00",
    "pauta_atualizada_em": "2026-12-18T09:54-03:00",
-   "horas_sem_atualizar": 12.3,
+   "horas_sem_atualizar": 12.5,
    "principal": false,
    "manchetes": [
     {
@@ -796,7 +844,7 @@
    "ultima": "18/12 16h20",
    "ultima_iso": "2026-12-18T16:20-03:00",
    "pauta_atualizada_em": "2026-12-18T14:01-03:00",
-   "horas_sem_atualizar": 8.2,
+   "horas_sem_atualizar": 8.4,
    "principal": false,
    "manchetes": [
     {
@@ -818,7 +866,7 @@
    "ultima": "18/12 20h45",
    "ultima_iso": "2026-12-18T20:45-03:00",
    "pauta_atualizada_em": "2026-12-18T18:09-03:00",
-   "horas_sem_atualizar": 4.1,
+   "horas_sem_atualizar": 4.3,
    "principal": false,
    "manchetes": [
     {
@@ -847,7 +895,7 @@
    "ultima": "18/12 20h45",
    "ultima_iso": "2026-12-18T20:45-03:00",
    "pauta_atualizada_em": "2026-12-18T14:49-03:00",
-   "horas_sem_atualizar": 7.4,
+   "horas_sem_atualizar": 7.6,
    "principal": false,
    "manchetes": [
     {
@@ -880,7 +928,7 @@
    "ultima": "18/12 20h55",
    "ultima_iso": "2026-12-18T20:55-03:00",
    "pauta_atualizada_em": "2026-12-18T20:55-03:00",
-   "horas_sem_atualizar": 1.3,
+   "horas_sem_atualizar": 1.5,
    "principal": true,
    "manchetes": [
     {
@@ -892,20 +940,19 @@
    ]
   },
   "boulos-erika-hilton-filiacao-pt": {
-   "n": 5,
-   "n_fontes": 5,
+   "n": 4,
+   "n_fontes": 4,
    "fontes": [
     "bdf",
     "cnn",
     "estadao",
-    "oglobo",
     "veja"
    ],
-   "n_fontes_90min": 5,
+   "n_fontes_90min": 4,
    "ultima": "18/12 21h43",
    "ultima_iso": "2026-12-18T21:43-03:00",
    "pauta_atualizada_em": "2026-12-18T21:05-03:00",
-   "horas_sem_atualizar": 1.2,
+   "horas_sem_atualizar": 1.3,
    "principal": true,
    "manchetes": [
     {
@@ -931,12 +978,6 @@
      "titulo": "Boulos, Erika Hilton e outras lideranças deixam o PSOL e se filiam ao PT em ato com Lula",
      "url": "https://www.cnnbrasil.com.br/politica/boulos-erika-hilton-e-outras-liderancas-deixam-o-psol-e-se-filiam-ao-pt-em-ato-com-lula/",
      "hora": "18/12 21h27"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Lula participa de cerimônia de filiação de Boulos ao PT, mas não oficializa permanência dele no governo",
-     "url": "https://oglobo.globo.com/politica/noticia/2026/12/18/apos-filiacao-ao-pt-lula-confirma-que-boulos-seguira-na-secretaria-geral-no-proximo-governo.ghtml",
-     "hora": "18/12 21h05"
     }
    ]
   }
@@ -1938,25 +1979,6 @@
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
-   "assunto": "Lula anuncia Alencar Santana como novo líder do governo na Câmara",
-   "secao": "politica",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "Veja",
-     "titulo": "Lula anuncia Alencar Santana como novo líder do governo na Câmara",
-     "url": "https://veja.abril.com.br/politica/lula-anuncia-alencar-santana-como-novo-lider-do-governo-na-camara/",
-     "hora": "18/12 22h02"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Lula anuncia Alencar Santana como próximo líder do PT na Câmara",
-     "url": "https://www.metropoles.com/brasil/lula-anuncia-alencar-santana-como-proximo-lider-do-pt-na-camara",
-     "hora": "18/12 22h01"
-    }
-   ]
-  },
-  {
    "assunto": "Lula diz que aumento de emendas é ‘quase um assalto’ e que essa será a ‘primeira briga’ do governo",
    "secao": "politica",
    "n_fontes": 2,
@@ -1988,7 +2010,7 @@
   "g1 Mundo": "ok: 100 itens, 8 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "ge": "ok: 100 itens, 100 nas últimas 10 h",
-  "Folha Poder": "ok: 100 itens, 19 nas últimas 10 h",
+  "Folha Poder": "ok: 100 itens, 20 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 29 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 13 nas últimas 10 h",
   "Folha Mundo": "ok: 100 itens, 11 nas últimas 10 h",
@@ -1997,12 +2019,12 @@
   "InfoMoney": "ok: 10 itens, 10 nas últimas 10 h",
   "BBC News Brasil": "ok: 31 itens, 7 nas últimas 10 h",
   "Agência Senado": "ok: 15 itens, 14 nas últimas 10 h",
-  "Agência Câmara": "ok: 20 itens, 8 nas últimas 10 h",
+  "Agência Câmara": "ok: 20 itens, 7 nas últimas 10 h",
   "Estadão Política": "ok: 20 itens, 16 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 16 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 6 nas últimas 10 h",
-  "Estadão Internacional": "ok: 20 itens, 11 nas últimas 10 h",
-  "O Globo": "ok: 100 itens, 100 nas últimas 10 h",
+  "Estadão Internacional": "ok: 20 itens, 12 nas últimas 10 h",
+  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
   "Valor Econômico": "ok: 100 itens, 100 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
