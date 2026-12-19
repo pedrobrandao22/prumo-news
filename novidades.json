@@ -1,102 +1,80 @@
 {
- "gerado": "2026-12-19T11:56-03:00",
+ "gerado": "2026-12-19T12:06-03:00",
  "desde": "2026-12-19T06:42-03:00",
  "feed_atualizado_em": "2026-12-19T11:12:00-03:00",
  "resumo": {
-  "manchetes": 368,
+  "manchetes": 380,
   "assuntos_novos_relevantes": 4,
-  "assuntos_novos": 301,
-  "pautas_com_novidade": 8,
+  "assuntos_novos": 314,
+  "pautas_com_novidade": 10,
   "pautas_com_novidade_3_fontes": 1,
-  "pautas_com_relatos": 8,
-  "acionar_itens": 0,
+  "pautas_com_relatos": 10,
+  "acionar_itens": 1,
   "ja_avaliados": 1
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (301 assuntos fora do feed, 8 pautas com relatos, 1 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "pauta principal stf-regra-contra-pautas-bomba sem atualização há 13.4 h e 2 veículos com relatos novos",
+ "acionar_itens": [
+  {
+   "tipo": "pauta",
+   "pid": "stf-regra-contra-pautas-bomba",
+   "titulo": "STF aprova proposta que barra ‘pautas-bomba’ do Congresso",
+   "n_fontes": 2,
+   "motivo": "pauta principal stf-regra-contra-pautas-bomba sem atualização há 13.4 h e 2 veículos com relatos novos",
+   "acao": "atualiza: stf-regra-contra-pautas-bomba",
+   "manchetes": [
+    {
+     "veiculo": "Estadão Economia",
+     "titulo": "STF aprova proposta que barra ‘pautas-bomba’ do Congresso",
+     "url": "https://www.estadao.com.br/economia/stf-aprova-proposta-que-barra-pautas-bomba-do-congresso-npr/",
+     "hora": "19/12 11h50",
+     "lide": "Projeto de Gilmar Mendes estabelece que leis que criam despesas sem apresentar origem do custeio são inconstitucionais"
+    },
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "STF aprova, por unanimidade, proposta contra ‘pautas-bomba’",
+     "url": "https://revistaoeste.com/politica/stf-aprova-por-unanimidade-proposta-contra-pautas-bomba/",
+     "hora": "19/12 09h45",
+     "lide": "Decisão obriga União, Estados e municípios a calcular impacto fiscal de novas despesas e benefícios tributários antes da aprovação de leis"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Nvidia falou com governo Trump antes de reconduzir Huang ao cargo, diz carta",
-   "secao": "mundo",
-   "n_fontes": 4,
-   "fontes": [
-    "estadao",
-    "im",
-    "jp",
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Nvidia falou com governo Trump antes de reconduzir Huang ao cargo, diz carta",
-     "url": "https://www.infomoney.com.br/business/nvidia-falou-com-governo-trump-antes-de-reconduzir-huang-ao-cargo-diz-carta/",
-     "hora": "19/12 11h03"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Nvidia manteve CEO Huang por falta de sucessor, diz carta a senador dos EUA",
-     "url": "https://www.metropoles.com/mundo/nvidia-manteve-ceo-huang-por-falta-de-sucessor-diz-carta-a-senador-dos-eua",
-     "hora": "19/12 10h34"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Nvidia detalha bastidores da recondução de Jensen Huang a CEO sob pressão do Congresso",
-     "url": "https://jovempan.com.br/mundo/nvidia-detalha-bastidores-da-reconducao-de-jensen-huang-a-ceo-sob-pressao-do-congresso/",
-     "hora": "19/12 09h51"
-    },
-    {
-     "veiculo": "Estadão Economia",
-     "titulo": "Bastidores: Conselho da Nvidia conversou com governo Trump antes de trazer Jensen Huang de volta",
-     "url": "https://www.estadao.com.br/economia/conselho-nvidia-governo-trump-jensen-huang-ceo/",
-     "hora": "19/12 09h15"
-    }
-   ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-19T11:03-03:00"
-  },
-  {
-   "assunto": "Fim de semana terá chuva forte no Sul e calor de até 37°C no resto do país",
+   "assunto": "Inmet emite alerta laranja para tempestades em quatro estados",
    "secao": "brasil",
    "n_fontes": 3,
    "fontes": [
-    "ex",
-    "g1",
-    "jp"
+    "ab",
+    "estadao",
+    "icl"
    ],
-   "ja_e_breve": false,
+   "ja_e_breve": true,
    "relevante": true,
    "manchetes": [
     {
-     "veiculo": "Exame",
-     "titulo": "Fim de semana terá chuva forte no Sul e calor de até 37°C no resto do país",
-     "url": "https://exame.com/brasil/fim-de-semana-tera-chuva-forte-no-sul-e-calor-de-ate-37c-no-resto-do-pais/",
-     "hora": "19/12 11h29"
+     "veiculo": "Agência Brasil",
+     "titulo": "Inmet emite alerta laranja para tempestades em quatro estados",
+     "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/inmet-emite-alerta-laranja-para-tempestades-em-quatro-estados",
+     "hora": "19/12 11h15"
     },
     {
-     "veiculo": "g1",
-     "titulo": "BR-070 terá interdição total e Pare e Siga neste fim de semana (19 e 20) em MT",
-     "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/19/br-070-tera-interdicao-total-e-pare-e-siga-neste-fim-de-semana-19-e-20-em-mt.ghtml",
-     "hora": "19/12 11h23"
+     "veiculo": "ICL Notícias",
+     "titulo": "Inmet emite alerta de tempestades para cinco estados; ventos podem chegar a 100 km/h",
+     "url": "https://iclnoticias.com.br/inmet-alerta-tempestades-cinco-estados/",
+     "hora": "19/12 08h42"
     },
     {
-     "veiculo": "g1",
-     "titulo": "Show da Xuxa no Maracanã terá interdições no trânsito neste domingo; veja mudanças e rotas alternativas",
-     "url": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/19/show-da-xuxa-no-maracana.ghtml",
-     "hora": "19/12 10h35"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Trânsito em Aracaju terá bloqueios temporários neste fim de semana; veja ruas afetadas e rotas alternativas",
-     "url": "https://g1.globo.com/se/sergipe/noticia/2026/12/19/transito-em-aracaju-tera-bloqueios-temporarios-neste-fim-de-semana.ghtml",
-     "hora": "19/12 10h24"
+     "veiculo": "Estadão Brasil",
+     "titulo": "Inmet emite alerta de perigo de tempestade para cinco Estados neste sábado; veja previsão",
+     "url": "https://www.estadao.com.br/brasil/inmet-emite-alerta-de-perigo-de-tempestade-para-cinco-estados-neste-sabado-veja-previsao-npr/",
+     "hora": "19/12 07h24"
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-19T11:29-03:00"
+   "ultima_iso": "2026-12-19T11:15-03:00"
   },
   {
    "assunto": "Mourinho reforça desejo por permanência de Endrick no Real Madrid",
@@ -167,6 +145,40 @@
    "ultima_iso": "2026-12-19T10:49-03:00"
   },
   {
+   "assunto": "Nvidia falou com governo Trump antes de reconduzir Huang ao cargo, diz carta",
+   "secao": "politica",
+   "n_fontes": 3,
+   "fontes": [
+    "estadao",
+    "im",
+    "jp"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Nvidia falou com governo Trump antes de reconduzir Huang ao cargo, diz carta",
+     "url": "https://www.infomoney.com.br/business/nvidia-falou-com-governo-trump-antes-de-reconduzir-huang-ao-cargo-diz-carta/",
+     "hora": "19/12 11h03"
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Nvidia detalha bastidores da recondução de Jensen Huang a CEO sob pressão do Congresso",
+     "url": "https://jovempan.com.br/mundo/nvidia-detalha-bastidores-da-reconducao-de-jensen-huang-a-ceo-sob-pressao-do-congresso/",
+     "hora": "19/12 09h51"
+    },
+    {
+     "veiculo": "Estadão Economia",
+     "titulo": "Bastidores: Conselho da Nvidia conversou com governo Trump antes de trazer Jensen Huang de volta",
+     "url": "https://www.estadao.com.br/economia/conselho-nvidia-governo-trump-jensen-huang-ceo/",
+     "hora": "19/12 09h15"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-19T11:03-03:00"
+  },
+  {
    "assunto": "Além da AfD na Alemanha, direita avança em oito países europeus",
    "secao": "mundo",
    "n_fontes": 2,
@@ -184,7 +196,7 @@
      "hora": "19/12 10h17"
     },
     {
-     "veiculo": "g1",
+     "veiculo": "g1 Mundo",
      "titulo": "Muito além da AfD na Alemanha: onde a ultradireita avança na Europa",
      "url": "https://g1.globo.com/mundo/noticia/2026/12/19/muito-alem-da-afd-na-alemanha-onde-a-ultradireita-avanca-na-europa.ghtml",
      "hora": "19/12 09h53"
@@ -308,6 +320,45 @@
    "ultima_iso": "2026-12-19T11:05-03:00"
   },
   {
+   "assunto": "Fim de semana terá chuva forte no Sul e calor de até 37°C no resto do país",
+   "secao": "brasil",
+   "n_fontes": 2,
+   "fontes": [
+    "ex",
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Fim de semana terá chuva forte no Sul e calor de até 37°C no resto do país",
+     "url": "https://exame.com/brasil/fim-de-semana-tera-chuva-forte-no-sul-e-calor-de-ate-37c-no-resto-do-pais/",
+     "hora": "19/12 11h29"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "BR-070 terá interdição total e Pare e Siga neste fim de semana (19 e 20) em MT",
+     "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/19/br-070-tera-interdicao-total-e-pare-e-siga-neste-fim-de-semana-19-e-20-em-mt.ghtml",
+     "hora": "19/12 11h23"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Show da Xuxa no Maracanã terá interdições no trânsito neste domingo; veja mudanças e rotas alternativas",
+     "url": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/19/show-da-xuxa-no-maracana.ghtml",
+     "hora": "19/12 10h35"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Trânsito em Aracaju terá bloqueios temporários neste fim de semana; veja ruas afetadas e rotas alternativas",
+     "url": "https://g1.globo.com/se/sergipe/noticia/2026/12/19/transito-em-aracaju-tera-bloqueios-temporarios-neste-fim-de-semana.ghtml",
+     "hora": "19/12 10h24"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-19T11:29-03:00"
+  },
+  {
    "assunto": "Fortes chuvas associadas ao El Niño deixam mortos e desaparecidos no Equador",
    "secao": "mundo",
    "n_fontes": 2,
@@ -387,33 +438,6 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-19T11:11-03:00"
-  },
-  {
-   "assunto": "Inmet emite alerta de tempestades para cinco estados; ventos podem chegar a 100 km/h",
-   "secao": "brasil",
-   "n_fontes": 2,
-   "fontes": [
-    "estadao",
-    "icl"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ICL Notícias",
-     "titulo": "Inmet emite alerta de tempestades para cinco estados; ventos podem chegar a 100 km/h",
-     "url": "https://iclnoticias.com.br/inmet-alerta-tempestades-cinco-estados/",
-     "hora": "19/12 08h42"
-    },
-    {
-     "veiculo": "Estadão Brasil",
-     "titulo": "Inmet emite alerta de perigo de tempestade para cinco Estados neste sábado; veja previsão",
-     "url": "https://www.estadao.com.br/brasil/inmet-emite-alerta-de-perigo-de-tempestade-para-cinco-estados-neste-sabado-veja-previsao-npr/",
-     "hora": "19/12 07h24"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-19T08:42-03:00"
   },
   {
    "assunto": "Japoneses decidem não lutar na final, e pódio fica sem ouro no World Masters de Judô",
@@ -503,33 +527,6 @@
    "ultima_iso": "2026-12-19T10:48-03:00"
   },
   {
-   "assunto": "Ministério da Saúde entrega 3 mil doses de vacina contra mpox a São Paulo",
-   "secao": "politica",
-   "n_fontes": 2,
-   "fontes": [
-    "met",
-    "veja"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Ministério da Saúde entrega 3 mil doses de vacina contra mpox a São Paulo",
-     "url": "https://www.metropoles.com/saude/ministerio-da-saude-entrega-3-mil-doses-de-vacina-contra-mpox-a-sao-paulo",
-     "hora": "19/12 10h38"
-    },
-    {
-     "veiculo": "Veja",
-     "titulo": "Mpox em São Paulo: saiba quem tem direito às novas doses da vacina e onde tomar hoje",
-     "url": "https://veja.abril.com.br/saude/mpox-em-sao-paulo-saiba-quem-tem-direito-as-novas-doses-da-vacina-e-onde-tomar-hoje/",
-     "hora": "19/12 09h22"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-19T10:38-03:00"
-  },
-  {
    "assunto": "PM e filhos mortos em desabamento na zona leste são velados neste sábado",
    "secao": "brasil",
    "n_fontes": 2,
@@ -555,33 +552,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-19T11:35-03:00"
-  },
-  {
-   "assunto": "Produtora cancela show de Shakira em SC e diz que outros três estão mantidos",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "g1",
-    "im"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Produtora cancela show de Shakira em SC e diz que outros três estão mantidos",
-     "url": "https://www.infomoney.com.br/consumo/produtora-cancela-show-de-shakira-em-sc-e-diz-que-outros-tres-estao-mantidos/",
-     "hora": "19/12 10h43"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Produtora de Shakira confirma show em Salvador após cancelamento de apresentação em Santa Catarina",
-     "url": "https://g1.globo.com/ba/bahia/o-que-fazer-em-salvador/noticia/2026/12/19/produtora-de-shakira-confirma-show-em-salvador-apos-cancelamento-de-apresentacao-em-santa-catarina.ghtml",
-     "hora": "19/12 09h49"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-19T10:43-03:00"
   },
   {
    "assunto": "Prédio da 25 de Março volta a ter focos de incêndio, menos de 48h após rescaldo",
@@ -665,31 +635,31 @@
    "ultima_iso": "2026-12-19T11:38-03:00"
   },
   {
-   "assunto": "Shoppings ampliam funcionamento até o Natal e fecham mais cedo no dia 24; veja horários",
+   "assunto": "Vacina contra mpox: DF recebe 500 frascos que podem render 2 mil doses",
    "secao": null,
    "n_fontes": 2,
    "fontes": [
-    "g1",
+    "met",
     "veja"
    ],
-   "ja_e_breve": false,
+   "ja_e_breve": true,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Veja",
-     "titulo": "Shoppings ampliam funcionamento até o Natal e fecham mais cedo no dia 24; veja horários",
-     "url": "https://veja.abril.com.br/economia/shoppings-ampliam-funcionamento-ate-o-natal-e-fecham-mais-cedo-no-dia-24-veja-horarios/",
-     "hora": "19/12 11h32"
+     "veiculo": "Metrópoles",
+     "titulo": "Vacina contra mpox: DF recebe 500 frascos que podem render 2 mil doses",
+     "url": "https://www.metropoles.com/distrito-federal/vacina-contra-mpox-df-recebe-500-frascos-que-podem-render-2-mil-doses",
+     "hora": "19/12 11h57"
     },
     {
-     "veiculo": "g1",
-     "titulo": "A menos de uma semana do Natal, comércios e shoppings de São José e Taubaté têm horários de funcionamento ampliados",
-     "url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2026/12/19/a-menos-de-uma-semana-do-natal-comercios-e-shoppings-de-sao-jose-e-taubate-tem-horarios-de-funcionamento-ampliados.ghtml",
-     "hora": "19/12 09h41"
+     "veiculo": "Veja",
+     "titulo": "Mpox em São Paulo: saiba quem tem direito às novas doses da vacina e onde tomar hoje",
+     "url": "https://veja.abril.com.br/saude/mpox-em-sao-paulo-saiba-quem-tem-direito-as-novas-doses-da-vacina-e-onde-tomar-hoje/",
+     "hora": "19/12 09h22"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-19T11:32-03:00"
+   "ultima_iso": "2026-12-19T11:57-03:00"
   },
   {
    "assunto": "Vazamento de resíduos da produção de tequila provoca crise ambiental no México, revela portal",
@@ -719,31 +689,51 @@
    "ultima_iso": "2026-12-19T11:03-03:00"
   },
   {
-   "assunto": "Véspera de Natal é feriado ou ponto facultativo?",
-   "secao": "politica",
+   "assunto": "Veja quem era cantora Fabi Oliveira, ex-The Voice que morreu após cirurgia, em Goiás",
+   "secao": null,
    "n_fontes": 2,
    "fontes": [
-    "ex",
-    "g1"
+    "g1",
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Veja quem era cantora Fabi Oliveira, ex-The Voice que morreu após cirurgia, em Goiás",
+     "url": "https://g1.globo.com/go/goias/noticia/2026/12/19/veja-quem-era-cantora-fabi-oliveira-ex-the-voice-que-morreu-apos-cirurgia-em-goias.ghtml",
+     "hora": "19/12 12h00"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Morre a cantora Fabiana Oliveira, ex-The Voice, aos 48 anos",
+     "url": "https://www.metropoles.com/celebridades/morre-a-cantora-fabiana-oliveira-ex-the-voice-aos-48-anos",
+     "hora": "19/12 11h28"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-19T12:00-03:00"
+  },
+  {
+   "assunto": "'Nosso café da manhã': como a cocaína se espalhou pela Inglaterra e passou a matar cada vez mais",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "ex"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
      "veiculo": "Exame",
-     "titulo": "Véspera de Natal é feriado ou ponto facultativo?",
-     "url": "https://exame.com/brasil/vespera-de-natal-e-feriado-ou-ponto-facultativo-2/",
-     "hora": "19/12 09h45"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Governo decreta ponto facultativo na véspera de Natal e de Réveillon em repartições públicas estaduais da PB",
-     "url": "https://g1.globo.com/pb/paraiba/noticia/2026/12/19/governo-decreta-ponto-facultativo-na-vespera-de-natal-e-reveillon-em-reparticoes-publicas-estaduais-da-pb.ghtml",
-     "hora": "19/12 09h39"
+     "titulo": "'Nosso café da manhã': como a cocaína se espalhou pela Inglaterra e passou a matar cada vez mais",
+     "url": "https://exame.com/ciencia/nosso-cafe-da-manha-como-a-cocaina-se-espalhou-pela-inglaterra-e-passou-a-matar-cada-vez-mais/",
+     "hora": "19/12 12h00"
     }
    ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-19T09:45-03:00"
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-19T12:00-03:00"
   },
   {
    "assunto": "'Pior dia da minha vida': chef Lorena Dayse relata angústia após cirurgia de emergência da filha com leucemia",
@@ -826,24 +816,44 @@
    "ultima_iso": "2026-12-19T11:23-03:00"
   },
   {
-   "assunto": "A base secreta dos EUA sob o gelo da Groenlândia que pode nos levar à lua permanentemente",
-   "secao": "mundo",
+   "assunto": "A cineasta brasileira que documentou ascensão de prefeito de Nova York",
+   "secao": null,
    "n_fontes": 1,
    "fontes": [
-    "ex"
+    "veja"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Exame",
-     "titulo": "A base secreta dos EUA sob o gelo da Groenlândia que pode nos levar à lua permanentemente",
-     "url": "https://exame.com/mundo/a-base-secreta-dos-eua-sob-o-gelo-da-groenlandia-que-pode-nos-levar-a-lua-permanentemente/",
-     "hora": "19/12 08h00"
+     "veiculo": "Veja",
+     "titulo": "A cineasta brasileira que documentou ascensão de prefeito de Nova York",
+     "url": "https://veja.abril.com.br/coluna/veja-gente/a-cineasta-brasileira-que-documentou-ascensao-de-prefeito-de-nova-york/",
+     "hora": "19/12 11h00"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-19T08:00-03:00"
+   "ultima_iso": "2026-12-19T11:00-03:00"
+  },
+  {
+   "assunto": "A estratégia de Lula para manter sucessor indecifrável por muito tempo",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "veja"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "A estratégia de Lula para manter sucessor indecifrável por muito tempo",
+     "url": "https://veja.abril.com.br/politica/a-estrategia-de-lula-para-manter-sucessor-indecifravel-por-muito-tempo/",
+     "hora": "19/12 12h01"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-19T12:01-03:00"
   }
  ],
  "em_pautas": {
@@ -885,8 +895,14 @@
   },
   "stf-regra-contra-pautas-bomba": {
    "secao": "politica",
-   "n_fontes": 1,
+   "n_fontes": 2,
    "manchetes": [
+    {
+     "veiculo": "Estadão Economia",
+     "titulo": "STF aprova proposta que barra ‘pautas-bomba’ do Congresso",
+     "url": "https://www.estadao.com.br/economia/stf-aprova-proposta-que-barra-pautas-bomba-do-congresso-npr/",
+     "hora": "19/12 11h50"
+    },
     {
      "veiculo": "Revista Oeste",
      "titulo": "STF aprova, por unanimidade, proposta contra ‘pautas-bomba’",
@@ -966,6 +982,30 @@
      "hora": "19/12 11h26"
     }
    ]
+  },
+  "arrecadacao-federal-novembro-recorde": {
+   "secao": "economia",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Gastos de turistas estrangeiros no Brasil chegam a US$ 10,1 bilhões entre janeiro e novembro e bate recorde do período",
+     "url": "https://g1.globo.com/economia/noticia/2026/12/19/gastos-de-turistas-estrangeiros-no-brasil-chegam-a-us-101-bilhoes-entre-janeiro-e-novembro-e-bate-recorde-do-periodo.ghtml",
+     "hora": "19/12 11h55"
+    }
+   ]
+  },
+  "torres-pede-reducao-pena-dosimetria": {
+   "secao": "politica",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Moraes reduz penas de mais 40 condenados pelo 8 de Janeiro",
+     "url": "https://jovempan.com.br/politica/moraes-reduz-penas-de-mais-40-condenados-pelo-8-de-janeiro/",
+     "hora": "19/12 12h01"
+    }
+   ]
   }
  },
  "novos_relatos": {
@@ -979,7 +1019,7 @@
    "ultima": "19/12 11h51",
    "ultima_iso": "2026-12-19T11:51-03:00",
    "pauta_atualizada_em": "2026-12-19T06:52-03:00",
-   "horas_sem_atualizar": 5.1,
+   "horas_sem_atualizar": 5.2,
    "principal": true,
    "manchetes": [
     {
@@ -987,6 +1027,48 @@
      "titulo": "TRE-PR diz só ter sido notificado sobre Dallagnol após início da diplomação",
      "url": "https://jovempan.com.br/politica/tre-pr-diz-so-ter-sido-notificado-sobre-dallagnol-apos-inicio-da-diplomacao/",
      "hora": "19/12 11h51"
+    }
+   ]
+  },
+  "torres-pede-reducao-pena-dosimetria": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "jp"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "19/12 12h01",
+   "ultima_iso": "2026-12-19T12:01-03:00",
+   "pauta_atualizada_em": "2026-12-18T14:36-03:00",
+   "horas_sem_atualizar": 21.5,
+   "principal": true,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Moraes reduz penas de mais 40 condenados pelo 8 de Janeiro",
+     "url": "https://jovempan.com.br/politica/moraes-reduz-penas-de-mais-40-condenados-pelo-8-de-janeiro/",
+     "hora": "19/12 12h01"
+    }
+   ]
+  },
+  "arrecadacao-federal-novembro-recorde": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "19/12 11h55",
+   "ultima_iso": "2026-12-19T11:55-03:00",
+   "pauta_atualizada_em": "2026-12-18T14:01-03:00",
+   "horas_sem_atualizar": 22.1,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Gastos de turistas estrangeiros no Brasil chegam a US$ 10,1 bilhões entre janeiro e novembro e bate recorde do período",
+     "url": "https://g1.globo.com/economia/noticia/2026/12/19/gastos-de-turistas-estrangeiros-no-brasil-chegam-a-us-101-bilhoes-entre-janeiro-e-novembro-e-bate-recorde-do-periodo.ghtml",
+     "hora": "19/12 11h55"
     }
    ]
   },
@@ -1000,7 +1082,7 @@
    "ultima": "19/12 10h20",
    "ultima_iso": "2026-12-19T10:20-03:00",
    "pauta_atualizada_em": "2026-12-19T06:52-03:00",
-   "horas_sem_atualizar": 5.1,
+   "horas_sem_atualizar": 5.2,
    "principal": false,
    "manchetes": [
     {
@@ -1023,7 +1105,7 @@
    "ultima": "19/12 10h58",
    "ultima_iso": "2026-12-19T10:58-03:00",
    "pauta_atualizada_em": "2026-12-19T03:15-03:00",
-   "horas_sem_atualizar": 8.7,
+   "horas_sem_atualizar": 8.9,
    "principal": true,
    "manchetes": [
     {
@@ -1047,18 +1129,25 @@
    ]
   },
   "stf-regra-contra-pautas-bomba": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
+    "estadao",
     "oeste"
    ],
    "n_fontes_90min": 1,
-   "ultima": "19/12 09h45",
-   "ultima_iso": "2026-12-19T09:45-03:00",
+   "ultima": "19/12 11h50",
+   "ultima_iso": "2026-12-19T11:50-03:00",
    "pauta_atualizada_em": "2026-12-18T22:45-03:00",
-   "horas_sem_atualizar": 13.2,
+   "horas_sem_atualizar": 13.4,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "Estadão Economia",
+     "titulo": "STF aprova proposta que barra ‘pautas-bomba’ do Congresso",
+     "url": "https://www.estadao.com.br/economia/stf-aprova-proposta-que-barra-pautas-bomba-do-congresso-npr/",
+     "hora": "19/12 11h50"
+    },
     {
      "veiculo": "Revista Oeste",
      "titulo": "STF aprova, por unanimidade, proposta contra ‘pautas-bomba’",
@@ -1077,7 +1166,7 @@
    "ultima": "19/12 11h26",
    "ultima_iso": "2026-12-19T11:26-03:00",
    "pauta_atualizada_em": "2026-12-18T23:29-03:00",
-   "horas_sem_atualizar": 12.5,
+   "horas_sem_atualizar": 12.6,
    "principal": false,
    "manchetes": [
     {
@@ -1098,7 +1187,7 @@
    "ultima": "19/12 10h40",
    "ultima_iso": "2026-12-19T10:40-03:00",
    "pauta_atualizada_em": "2026-12-19T00:00-03:00",
-   "horas_sem_atualizar": 11.9,
+   "horas_sem_atualizar": 12.1,
    "principal": false,
    "manchetes": [
     {
@@ -1119,7 +1208,7 @@
    "ultima": "19/12 08h52",
    "ultima_iso": "2026-12-19T08:52-03:00",
    "pauta_atualizada_em": "2026-12-18T22:35-03:00",
-   "horas_sem_atualizar": 13.4,
+   "horas_sem_atualizar": 13.5,
    "principal": false,
    "manchetes": [
     {
@@ -1140,7 +1229,7 @@
    "ultima": "19/12 10h32",
    "ultima_iso": "2026-12-19T10:32-03:00",
    "pauta_atualizada_em": "2026-12-18T21:54-03:00",
-   "horas_sem_atualizar": 14.0,
+   "horas_sem_atualizar": 14.2,
    "principal": false,
    "manchetes": [
     {
@@ -1466,68 +1555,6 @@
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
-   "assunto": "Nvidia falou com governo Trump antes de reconduzir Huang ao cargo, diz carta",
-   "secao": "mundo",
-   "n_fontes": 4,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Nvidia falou com governo Trump antes de reconduzir Huang ao cargo, diz carta",
-     "url": "https://www.infomoney.com.br/business/nvidia-falou-com-governo-trump-antes-de-reconduzir-huang-ao-cargo-diz-carta/",
-     "hora": "19/12 11h03"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Nvidia manteve CEO Huang por falta de sucessor, diz carta a senador dos EUA",
-     "url": "https://www.metropoles.com/mundo/nvidia-manteve-ceo-huang-por-falta-de-sucessor-diz-carta-a-senador-dos-eua",
-     "hora": "19/12 10h34"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Nvidia detalha bastidores da recondução de Jensen Huang a CEO sob pressão do Congresso",
-     "url": "https://jovempan.com.br/mundo/nvidia-detalha-bastidores-da-reconducao-de-jensen-huang-a-ceo-sob-pressao-do-congresso/",
-     "hora": "19/12 09h51"
-    },
-    {
-     "veiculo": "Estadão Economia",
-     "titulo": "Bastidores: Conselho da Nvidia conversou com governo Trump antes de trazer Jensen Huang de volta",
-     "url": "https://www.estadao.com.br/economia/conselho-nvidia-governo-trump-jensen-huang-ceo/",
-     "hora": "19/12 09h15"
-    }
-   ]
-  },
-  {
-   "assunto": "Fim de semana terá chuva forte no Sul e calor de até 37°C no resto do país",
-   "secao": "brasil",
-   "n_fontes": 3,
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "Fim de semana terá chuva forte no Sul e calor de até 37°C no resto do país",
-     "url": "https://exame.com/brasil/fim-de-semana-tera-chuva-forte-no-sul-e-calor-de-ate-37c-no-resto-do-pais/",
-     "hora": "19/12 11h29"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "BR-070 terá interdição total e Pare e Siga neste fim de semana (19 e 20) em MT",
-     "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/19/br-070-tera-interdicao-total-e-pare-e-siga-neste-fim-de-semana-19-e-20-em-mt.ghtml",
-     "hora": "19/12 11h23"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Show da Xuxa no Maracanã terá interdições no trânsito neste domingo; veja mudanças e rotas alternativas",
-     "url": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/19/show-da-xuxa-no-maracana.ghtml",
-     "hora": "19/12 10h35"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Trânsito em Aracaju terá bloqueios temporários neste fim de semana; veja ruas afetadas e rotas alternativas",
-     "url": "https://g1.globo.com/se/sergipe/noticia/2026/12/19/transito-em-aracaju-tera-bloqueios-temporarios-neste-fim-de-semana.ghtml",
-     "hora": "19/12 10h24"
-    }
-   ]
-  },
-  {
    "assunto": "Mãe e filha são assassinadas em Camaragibe",
    "secao": "mundo",
    "n_fontes": 3,
@@ -1553,6 +1580,31 @@
    ]
   },
   {
+   "assunto": "Nvidia falou com governo Trump antes de reconduzir Huang ao cargo, diz carta",
+   "secao": "politica",
+   "n_fontes": 3,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Nvidia falou com governo Trump antes de reconduzir Huang ao cargo, diz carta",
+     "url": "https://www.infomoney.com.br/business/nvidia-falou-com-governo-trump-antes-de-reconduzir-huang-ao-cargo-diz-carta/",
+     "hora": "19/12 11h03"
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Nvidia detalha bastidores da recondução de Jensen Huang a CEO sob pressão do Congresso",
+     "url": "https://jovempan.com.br/mundo/nvidia-detalha-bastidores-da-reconducao-de-jensen-huang-a-ceo-sob-pressao-do-congresso/",
+     "hora": "19/12 09h51"
+    },
+    {
+     "veiculo": "Estadão Economia",
+     "titulo": "Bastidores: Conselho da Nvidia conversou com governo Trump antes de trazer Jensen Huang de volta",
+     "url": "https://www.estadao.com.br/economia/conselho-nvidia-governo-trump-jensen-huang-ceo/",
+     "hora": "19/12 09h15"
+    }
+   ]
+  },
+  {
    "assunto": "Congresso piora expectativas sobre contas públicas com aprovação de pacote de benesses",
    "secao": "politica",
    "n_fontes": 2,
@@ -1568,6 +1620,37 @@
      "titulo": "Congresso piora expectativas sobre contas públicas com aprovação de pacote de benesses",
      "url": "https://valor.globo.com/politica/noticia/2026/12/19/congresso-piora-expectativas-sobre-contas-pblicas-com-aprovao-de-pacote-de-benesses.ghtml",
      "hora": "19/12 08h16"
+    }
+   ]
+  },
+  {
+   "assunto": "Fim de semana terá chuva forte no Sul e calor de até 37°C no resto do país",
+   "secao": "brasil",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Fim de semana terá chuva forte no Sul e calor de até 37°C no resto do país",
+     "url": "https://exame.com/brasil/fim-de-semana-tera-chuva-forte-no-sul-e-calor-de-ate-37c-no-resto-do-pais/",
+     "hora": "19/12 11h29"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "BR-070 terá interdição total e Pare e Siga neste fim de semana (19 e 20) em MT",
+     "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/19/br-070-tera-interdicao-total-e-pare-e-siga-neste-fim-de-semana-19-e-20-em-mt.ghtml",
+     "hora": "19/12 11h23"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Show da Xuxa no Maracanã terá interdições no trânsito neste domingo; veja mudanças e rotas alternativas",
+     "url": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/19/show-da-xuxa-no-maracana.ghtml",
+     "hora": "19/12 10h35"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Trânsito em Aracaju terá bloqueios temporários neste fim de semana; veja ruas afetadas e rotas alternativas",
+     "url": "https://g1.globo.com/se/sergipe/noticia/2026/12/19/transito-em-aracaju-tera-bloqueios-temporarios-neste-fim-de-semana.ghtml",
+     "hora": "19/12 10h24"
     }
    ]
   },
@@ -1709,43 +1792,24 @@
      "hora": "19/12 09h21"
     }
    ]
-  },
-  {
-   "assunto": "Véspera de Natal é feriado ou ponto facultativo?",
-   "secao": "politica",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "Véspera de Natal é feriado ou ponto facultativo?",
-     "url": "https://exame.com/brasil/vespera-de-natal-e-feriado-ou-ponto-facultativo-2/",
-     "hora": "19/12 09h45"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Governo decreta ponto facultativo na véspera de Natal e de Réveillon em repartições públicas estaduais da PB",
-     "url": "https://g1.globo.com/pb/paraiba/noticia/2026/12/19/governo-decreta-ponto-facultativo-na-vespera-de-natal-e-reveillon-em-reparticoes-publicas-estaduais-da-pb.ghtml",
-     "hora": "19/12 09h39"
-    }
-   ]
   }
  ],
  "ultima_rodada": "2026-12-19T11:12-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
-  "CNN Brasil": "ok: 60 itens, 46 nas últimas 10 h",
+  "CNN Brasil": "ok: 60 itens, 48 nas últimas 10 h",
   "Agência Brasil": "ok: 10 itens, 10 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
   "g1 Política": "ok: 100 itens, 0 nas últimas 10 h",
-  "g1 Economia": "ok: 100 itens, 7 nas últimas 10 h",
+  "g1 Economia": "ok: 100 itens, 8 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 4 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
-  "ge": "ok: 100 itens, 66 nas últimas 10 h",
-  "Folha Poder": "ok: 100 itens, 2 nas últimas 10 h",
-  "Folha Mercado": "ok: 100 itens, 8 nas últimas 10 h",
+  "ge": "ok: 100 itens, 67 nas últimas 10 h",
+  "Folha Poder": "ok: 100 itens, 4 nas últimas 10 h",
+  "Folha Mercado": "ok: 100 itens, 9 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 6 nas últimas 10 h",
-  "Folha Mundo": "ok: 100 itens, 3 nas últimas 10 h",
+  "Folha Mundo": "ok: 100 itens, 4 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 2 nas últimas 10 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 10 h",
@@ -1753,7 +1817,7 @@
   "Agência Senado": "ok: 15 itens, 0 nas últimas 10 h",
   "Agência Câmara": "ok: 20 itens, 0 nas últimas 10 h",
   "Estadão Política": "ok: 20 itens, 6 nas últimas 10 h",
-  "Estadão Economia": "ok: 20 itens, 4 nas últimas 10 h",
+  "Estadão Economia": "ok: 20 itens, 6 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 2 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 3 nas últimas 10 h",
   "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
@@ -1767,8 +1831,8 @@
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 10 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 10 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
-  "CartaCapital": "ok: 20 itens, 9 nas últimas 10 h",
-  "Brasil de Fato": "ok: 99 itens, 4 nas últimas 10 h",
+  "CartaCapital": "ok: 20 itens, 10 nas últimas 10 h",
+  "Brasil de Fato": "ok: 99 itens, 5 nas últimas 10 h",
   "ICL Notícias": "ok: 10 itens, 10 nas últimas 10 h"
  }
 }
