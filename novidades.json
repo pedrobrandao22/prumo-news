@@ -1,19 +1,19 @@
 {
- "gerado": "2026-12-18T22:57-03:00",
+ "gerado": "2026-12-18T23:07-03:00",
  "desde": "2026-12-18T21:38-03:00",
  "feed_atualizado_em": "2026-12-18T22:13:00-03:00",
  "resumo": {
-  "manchetes": 91,
-  "assuntos_novos_relevantes": 2,
-  "assuntos_novos": 69,
-  "pautas_com_novidade": 3,
+  "manchetes": 103,
+  "assuntos_novos_relevantes": 3,
+  "assuntos_novos": 76,
+  "pautas_com_novidade": 5,
   "pautas_com_novidade_3_fontes": 0,
   "pautas_com_relatos": 11,
-  "acionar_itens": 2,
+  "acionar_itens": 4,
   "ja_avaliados": 2
  },
  "acionar": true,
- "acionar_motivo": "assunto novo: 3 veículos em 90 min (politica); assunto novo: 3 veículos em 90 min (politica)",
+ "acionar_motivo": "assunto novo: 3 veículos em 90 min (politica); assunto novo: 3 veículos em 90 min (economia) — hoje só breve; assunto novo: 3 veículos em 90 min (politica) (+1)",
  "acionar_itens": [
   {
    "tipo": "novo",
@@ -65,6 +65,49 @@
   },
   {
    "tipo": "novo",
+   "titulo": "AGU processa Meta e TikTok por anúncios de bets e cobra R$ 3,1 milhões",
+   "secao": "economia",
+   "n_fontes": 3,
+   "motivo": "assunto novo: 3 veículos em 90 min (economia) — hoje só breve",
+   "chave": [
+    "agu",
+    "anuncios",
+    "bets",
+    "cobra",
+    "justica",
+    "lucros",
+    "meta",
+    "milhoes",
+    "processa",
+    "tiktok"
+   ],
+   "ja_e_breve": true,
+   "acao": "nova (e tire a breve do mesmo assunto)",
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "AGU processa Meta e TikTok por anúncios de bets e cobra R$ 3,1 milhões",
+     "url": "https://www.metropoles.com/brasil/agu-processa-meta-e-tiktok-por-anuncios-de-bets-e-cobra-r-31-milhoes",
+     "hora": "18/12 22h59"
+    },
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "AGU processa Meta e TikTok por anúncios de bets",
+     "url": "https://revistaoeste.com/economia/agu-processa-meta-e-tiktok-por-anuncios-de-bets/",
+     "hora": "18/12 22h35",
+     "lide": "União cobra R$ 3,14 milhões das big techs e pede bloqueio automatizado de novas propagandas de apostas"
+    },
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "AGU vai à Justiça contra Meta e TikTok por lucros com anúncios de bets",
+     "url": "https://www.cartacapital.com.br/justica/agu-vai-a-justica-contra-meta-e-tiktok-por-lucros-com-anuncios-de-bets/",
+     "hora": "18/12 21h43",
+     "lide": "A ação argumenta que as empresas não poderiam lucrar com a propaganda de um setor banido por lei"
+    }
+   ]
+  },
+  {
+   "tipo": "novo",
    "titulo": "Lula anuncia Alencar Santana (PT-SP) como líder do governo na Câmara",
    "secao": "politica",
    "n_fontes": 3,
@@ -102,10 +145,68 @@
      "hora": "18/12 22h01"
     }
    ]
+  },
+  {
+   "tipo": "pauta",
+   "pid": "fux-dino-diplomacao-deltan",
+   "titulo": "TRE responde Dino e justifica diplomação de Deltan Dallagnol",
+   "n_fontes": 2,
+   "motivo": "pauta principal fux-dino-diplomacao-deltan sem atualização há 14.3 h e 2 veículos com relatos novos",
+   "acao": "atualiza: fux-dino-diplomacao-deltan",
+   "manchetes": [
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "TRE responde Dino e justifica diplomação de Deltan Dallagnol",
+     "url": "https://www.cartacapital.com.br/politica/tre-responde-dino-e-justifica-diplomacao-de-deltan-dallagnol/",
+     "hora": "18/12 23h02",
+     "lide": "Na véspera, o ministro do STF cobrou o órgão explicações para a realização da cerimônia"
+    },
+    {
+     "veiculo": "Veja",
+     "titulo": "Deltan Dallagnol será senador ou não? Qual decisão está valendo entre STF e TSE",
+     "url": "https://veja.abril.com.br/politica/deltan-dallagnol-sera-senador-ou-nao-qual-decisao-esta-valendo-entre-stf-e-tse/",
+     "hora": "18/12 21h22",
+     "lide": "Guerra de decisões entre ministros dos tribunais superiores coloca em dúvida o futuro político do senador eleito pelo Paraná"
+    }
+   ]
   }
  ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
+  {
+   "assunto": "AGU processa Meta e TikTok por anúncios de bets e cobra R$ 3,1 milhões",
+   "secao": "economia",
+   "n_fontes": 3,
+   "fontes": [
+    "cc",
+    "met",
+    "oeste"
+   ],
+   "ja_e_breve": true,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "AGU processa Meta e TikTok por anúncios de bets e cobra R$ 3,1 milhões",
+     "url": "https://www.metropoles.com/brasil/agu-processa-meta-e-tiktok-por-anuncios-de-bets-e-cobra-r-31-milhoes",
+     "hora": "18/12 22h59"
+    },
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "AGU processa Meta e TikTok por anúncios de bets",
+     "url": "https://revistaoeste.com/economia/agu-processa-meta-e-tiktok-por-anuncios-de-bets/",
+     "hora": "18/12 22h35"
+    },
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "AGU vai à Justiça contra Meta e TikTok por lucros com anúncios de bets",
+     "url": "https://www.cartacapital.com.br/justica/agu-vai-a-justica-contra-meta-e-tiktok-por-lucros-com-anuncios-de-bets/",
+     "hora": "18/12 21h43"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-18T22:59-03:00"
+  },
   {
    "assunto": "Lula anuncia Alencar Santana (PT-SP) como líder do governo na Câmara",
    "secao": "politica",
@@ -220,31 +321,31 @@
    "ultima_iso": "2026-12-18T21:51-03:00"
   },
   {
-   "assunto": "AGU processa Meta e TikTok por anúncios de bets",
-   "secao": "economia",
+   "assunto": "Ex-CEO da GE preso na Lava Jato e solto pelo STF diz que pensou em se matar: 'não acredito na Justiça'",
+   "secao": null,
    "n_fontes": 2,
    "fontes": [
-    "cc",
-    "oeste"
+    "folha",
+    "gp"
    ],
-   "ja_e_breve": true,
+   "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Revista Oeste",
-     "titulo": "AGU processa Meta e TikTok por anúncios de bets",
-     "url": "https://revistaoeste.com/economia/agu-processa-meta-e-tiktok-por-anuncios-de-bets/",
-     "hora": "18/12 22h35"
+     "veiculo": "Folha Mercado",
+     "titulo": "Ex-CEO da GE preso na Lava Jato e solto pelo STF diz que pensou em se matar: 'não acredito na Justiça'",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/ex-ceo-da-ge-preso-na-lava-jato-e-solto-pelo-stf-diz-que-pensou-em-se-matar-nao-acredito-na-justica.shtml",
+     "hora": "18/12 23h00"
     },
     {
-     "veiculo": "CartaCapital",
-     "titulo": "AGU vai à Justiça contra Meta e TikTok por lucros com anúncios de bets",
-     "url": "https://www.cartacapital.com.br/justica/agu-vai-a-justica-contra-meta-e-tiktok-por-lucros-com-anuncios-de-bets/",
-     "hora": "18/12 21h43"
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "PGR aciona STF para cobrar multa milionária de Collor em condenação na Lava Jato",
+     "url": "https://www.gazetadopovo.com.br/republica/pgr-aciona-stf-para-cobrar-multa-milionaria-de-collor-em-condenacao-na-lava-jato/",
+     "hora": "18/12 22h31"
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-18T22:35-03:00"
+   "ultima_iso": "2026-12-18T23:00-03:00"
   },
   {
    "assunto": "Ex-cunhada de Richarlison acusa jogador de fazer investidas e diz receber mensagens até por e-mail",
@@ -414,7 +515,7 @@
    "ultima_iso": "2026-12-18T21:55-03:00"
   },
   {
-   "assunto": "Após crítica de Lula, governo de SP diz que pagou 32% de moradias entregues",
+   "assunto": "Após crítica de Lula, SP diz que pagou 32% das moradias entregues por ele",
    "secao": "politica",
    "n_fontes": 1,
    "fontes": [
@@ -425,7 +526,7 @@
    "manchetes": [
     {
      "veiculo": "Metrópoles",
-     "titulo": "Após crítica de Lula, governo de SP diz que pagou 32% de moradias entregues",
+     "titulo": "Após crítica de Lula, SP diz que pagou 32% das moradias entregues por ele",
      "url": "https://www.metropoles.com/sao-paulo/apos-critica-de-lula-governo-de-sp-diz-que-pagou-32-de-moradias-entregues",
      "hora": "18/12 22h17"
     }
@@ -574,6 +675,26 @@
    "ultima_iso": "2026-12-18T21:42-03:00"
   },
   {
+   "assunto": "Congresso piora expectativas sobre contas públicas com aprovação de pacote de benesses",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "folha"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "Congresso piora expectativas sobre contas públicas com aprovação de pacote de benesses",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/congresso-piora-expectativas-sobre-contas-publicas-com-aprovacao-de-pacote-de-benesses.shtml",
+     "hora": "18/12 23h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-18T23:00-03:00"
+  },
+  {
    "assunto": "Câmara de BH cancela folgas de fim de ano de vereadores e servidores",
    "secao": "politica",
    "n_fontes": 1,
@@ -712,46 +833,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-18T22:48-03:00"
-  },
-  {
-   "assunto": "Homem é preso por tentativa de feminicídio após agredir e perseguir ex-companheira em Americana",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Homem é preso por tentativa de feminicídio após agredir e perseguir ex-companheira em Americana",
-     "url": "https://g1.globo.com/sp/campinas-regiao/noticia/2026/12/18/homem-e-preso-por-tentativa-de-feminicidio-apos-agredir-e-perseguir-ex-companheira-em-americana.ghtml",
-     "hora": "18/12 21h43"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-18T21:43-03:00"
-  },
-  {
-   "assunto": "Homicídio e feminicídio registram queda em 2026, aponta ministério",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "bdf"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Brasil de Fato",
-     "titulo": "Homicídio e feminicídio registram queda em 2026, aponta ministério",
-     "url": "https://www.brasildefato.com.br/2026/12/18/homicidio-e-feminicidio-registram-queda-em-2026-aponta-ministerio/",
-     "hora": "18/12 21h55"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-18T21:55-03:00"
   }
  ],
  "em_pautas": {
@@ -782,6 +863,36 @@
      "titulo": "PT é a representação da esquerda popular, diz Boulos durante filiação",
      "url": "https://www.cnnbrasil.com.br/politica/pt-e-a-representacao-da-esquerda-popular-diz-boulos-durante-filiacao/",
      "hora": "18/12 22h04"
+    }
+   ]
+  },
+  "reforma-tributaria-adiamento-pedido": {
+   "secao": "politica",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Brasil de Fato",
+     "titulo": "STF mantém início da reforma tributária em janeiro de 2027",
+     "url": "https://www.brasildefato.com.br/2026/12/18/stf-mantem-inicio-da-reforma-tributaria-em-janeiro-de-2027/",
+     "hora": "18/12 22h13"
+    }
+   ]
+  },
+  "fux-dino-diplomacao-deltan": {
+   "secao": "politica",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "TRE responde Dino e justifica diplomação de Deltan Dallagnol",
+     "url": "https://www.cartacapital.com.br/politica/tre-responde-dino-e-justifica-diplomacao-de-deltan-dallagnol/",
+     "hora": "18/12 23h02"
+    },
+    {
+     "veiculo": "Folha Poder",
+     "titulo": "TRE-PR diz a Dino que só foi comunicado de decisão da 1ª Turma após início da diplomação de Deltan",
+     "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/blogs/brasilia-hoje/2026/12/tre-pr-diz-a-dino-que-so-foi-comunicado-de-decisao-da-1a-turma-apos-inicio-da-diplomacao-de-deltan.shtml",
+     "hora": "18/12 22h15"
     }
    ]
   },
@@ -821,7 +932,7 @@
    "ultima": "18/12 22h42",
    "ultima_iso": "2026-12-18T22:42-03:00",
    "pauta_atualizada_em": "2026-12-18T18:48-03:00",
-   "horas_sem_atualizar": 4.2,
+   "horas_sem_atualizar": 4.3,
    "principal": true,
    "manchetes": [
     {
@@ -832,40 +943,47 @@
     }
    ]
   },
-  "dino-6x1-regras-transicao": {
+  "reforma-tributaria-adiamento-pedido": {
    "n": 1,
    "n_fontes": 1,
    "fontes": [
-    "folha"
+    "bdf"
    ],
    "n_fontes_90min": 1,
-   "ultima": "18/12 16h49",
-   "ultima_iso": "2026-12-18T16:49-03:00",
-   "pauta_atualizada_em": "2026-12-16T18:48-03:00",
-   "horas_sem_atualizar": 52.2,
-   "principal": false,
+   "ultima": "18/12 22h13",
+   "ultima_iso": "2026-12-18T22:13-03:00",
+   "pauta_atualizada_em": "2026-12-18T18:48-03:00",
+   "horas_sem_atualizar": 4.3,
+   "principal": true,
    "manchetes": [
     {
-     "veiculo": "Folha Mercado",
-     "titulo": "Portos estimam déficit de 20 mil trabalhadores com fim da escala 6x1",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/monicabergamo/2026/12/portos-estimam-deficit-de-20-mil-trabalhadores-com-fim-da-escala-6x1.shtml",
-     "hora": "18/12 16h49"
+     "veiculo": "Brasil de Fato",
+     "titulo": "STF mantém início da reforma tributária em janeiro de 2027",
+     "url": "https://www.brasildefato.com.br/2026/12/18/stf-mantem-inicio-da-reforma-tributaria-em-janeiro-de-2027/",
+     "hora": "18/12 22h13"
     }
    ]
   },
   "fux-dino-diplomacao-deltan": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
+    "cc",
     "veja"
    ],
    "n_fontes_90min": 1,
-   "ultima": "18/12 21h22",
-   "ultima_iso": "2026-12-18T21:22-03:00",
+   "ultima": "18/12 23h02",
+   "ultima_iso": "2026-12-18T23:02-03:00",
    "pauta_atualizada_em": "2026-12-18T08:48-03:00",
-   "horas_sem_atualizar": 14.2,
+   "horas_sem_atualizar": 14.3,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "TRE responde Dino e justifica diplomação de Deltan Dallagnol",
+     "url": "https://www.cartacapital.com.br/politica/tre-responde-dino-e-justifica-diplomacao-de-deltan-dallagnol/",
+     "hora": "18/12 23h02"
+    },
     {
      "veiculo": "Veja",
      "titulo": "Deltan Dallagnol será senador ou não? Qual decisão está valendo entre STF e TSE",
@@ -885,7 +1003,7 @@
    "ultima": "18/12 20h06",
    "ultima_iso": "2026-12-18T20:06-03:00",
    "pauta_atualizada_em": "2026-12-18T14:36-03:00",
-   "horas_sem_atualizar": 8.4,
+   "horas_sem_atualizar": 8.5,
    "principal": true,
    "manchetes": [
     {
@@ -912,7 +1030,7 @@
    "ultima": "18/12 20h38",
    "ultima_iso": "2026-12-18T20:38-03:00",
    "pauta_atualizada_em": "2026-12-16T20:30-03:00",
-   "horas_sem_atualizar": 50.5,
+   "horas_sem_atualizar": 50.6,
    "principal": false,
    "manchetes": [
     {
@@ -924,17 +1042,16 @@
    ]
   },
   "salario-minimo-2027-r-1743": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 1,
+   "n_fontes": 1,
    "fontes": [
-    "folha",
     "valor"
    ],
    "n_fontes_90min": 1,
    "ultima": "18/12 21h05",
    "ultima_iso": "2026-12-18T21:05-03:00",
    "pauta_atualizada_em": "2026-12-18T09:54-03:00",
-   "horas_sem_atualizar": 13.1,
+   "horas_sem_atualizar": 13.2,
    "principal": false,
    "manchetes": [
     {
@@ -942,12 +1059,6 @@
      "titulo": "Salário mínimo será de R$ 1.743 em 2027, com aumento de R$ 122",
      "url": "https://valor.globo.com/brasil/noticia/2026/12/18/salrio-mnimo-ser-de-r-1743-em-2027-com-aumento-de-r-122.ghtml",
      "hora": "18/12 21h05"
-    },
-    {
-     "veiculo": "Folha Mercado",
-     "titulo": "Salário mínimo será de R$ 1.743 em 2027, com aumento de R$ 122",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/salario-minimo-deve-ser-de-r-1743-em-2027-com-aumento-de-r-122.shtml",
-     "hora": "18/12 16h52"
     }
    ]
   },
@@ -961,7 +1072,7 @@
    "ultima": "18/12 22h16",
    "ultima_iso": "2026-12-18T22:16-03:00",
    "pauta_atualizada_em": "2026-12-18T10:01-03:00",
-   "horas_sem_atualizar": 12.9,
+   "horas_sem_atualizar": 13.1,
    "principal": false,
    "manchetes": [
     {
@@ -983,7 +1094,7 @@
    "ultima": "18/12 20h45",
    "ultima_iso": "2026-12-18T20:45-03:00",
    "pauta_atualizada_em": "2026-12-18T18:09-03:00",
-   "horas_sem_atualizar": 4.8,
+   "horas_sem_atualizar": 5.0,
    "principal": false,
    "manchetes": [
     {
@@ -1001,18 +1112,17 @@
    ]
   },
   "divida-publica-federal-2027-previsao": {
-   "n": 3,
-   "n_fontes": 3,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
     "folha",
-    "oeste",
-    "valor"
+    "oeste"
    ],
    "n_fontes_90min": 1,
    "ultima": "18/12 20h45",
    "ultima_iso": "2026-12-18T20:45-03:00",
    "pauta_atualizada_em": "2026-12-18T14:49-03:00",
-   "horas_sem_atualizar": 8.1,
+   "horas_sem_atualizar": 8.3,
    "principal": false,
    "manchetes": [
     {
@@ -1026,12 +1136,6 @@
      "titulo": "Dívida pública maior faz os juros subirem? Veja vídeo",
      "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/econometria-facil/2026/12/divida-publica-maior-faz-os-juros-subirem-veja-video.shtml",
      "hora": "18/12 18h30"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Tesouro Nacional projeta necessidade líquida de financiamento de cerca de R$ 2,171 trilhões em 2027",
-     "url": "https://valor.globo.com/financas/noticia/2026/12/18/tesouro-nacional-projeta-necessidade-lquida-de-financiamento-de-cerca-de-r-2171-trilhes-em-2027.ghtml",
-     "hora": "18/12 16h54"
     }
    ]
   },
@@ -1045,7 +1149,7 @@
    "ultima": "18/12 20h55",
    "ultima_iso": "2026-12-18T20:55-03:00",
    "pauta_atualizada_em": "2026-12-18T20:55-03:00",
-   "horas_sem_atualizar": 2.0,
+   "horas_sem_atualizar": 2.2,
    "principal": true,
    "manchetes": [
     {
@@ -1070,7 +1174,7 @@
    "ultima": "18/12 22h04",
    "ultima_iso": "2026-12-18T22:04-03:00",
    "pauta_atualizada_em": "2026-12-18T21:05-03:00",
-   "horas_sem_atualizar": 1.9,
+   "horas_sem_atualizar": 2.0,
    "principal": true,
    "manchetes": [
     {
@@ -1968,20 +2072,20 @@
   "g1 Mundo": "ok: 100 itens, 8 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "ge": "ok: 100 itens, 100 nas últimas 10 h",
-  "Folha Poder": "ok: 100 itens, 17 nas últimas 10 h",
-  "Folha Mercado": "ok: 100 itens, 29 nas últimas 10 h",
-  "Folha Cotidiano": "ok: 100 itens, 14 nas últimas 10 h",
-  "Folha Mundo": "ok: 100 itens, 11 nas últimas 10 h",
+  "Folha Poder": "ok: 100 itens, 19 nas últimas 10 h",
+  "Folha Mercado": "ok: 100 itens, 31 nas últimas 10 h",
+  "Folha Cotidiano": "ok: 100 itens, 15 nas últimas 10 h",
+  "Folha Mundo": "ok: 100 itens, 12 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 2 nas últimas 10 h",
-  "Folha Esporte": "ok: 100 itens, 5 nas últimas 10 h",
+  "Folha Esporte": "ok: 100 itens, 6 nas últimas 10 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 10 h",
   "BBC News Brasil": "ok: 31 itens, 7 nas últimas 10 h",
   "Agência Senado": "ok: 15 itens, 12 nas últimas 10 h",
   "Agência Câmara": "ok: 20 itens, 7 nas últimas 10 h",
-  "Estadão Política": "ok: 20 itens, 16 nas últimas 10 h",
+  "Estadão Política": "ok: 20 itens, 15 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 16 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 5 nas últimas 10 h",
-  "Estadão Internacional": "ok: 20 itens, 12 nas últimas 10 h",
+  "Estadão Internacional": "ok: 20 itens, 11 nas últimas 10 h",
   "O Globo": "ok: 100 itens, 100 nas últimas 10 h",
   "Valor Econômico": "ok: 100 itens, 100 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
@@ -1994,7 +2098,7 @@
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 10 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
   "CartaCapital": "ok: 20 itens, 20 nas últimas 10 h",
-  "Brasil de Fato": "ok: 99 itens, 45 nas últimas 10 h",
+  "Brasil de Fato": "ok: 99 itens, 44 nas últimas 10 h",
   "ICL Notícias": "ok: 10 itens, 10 nas últimas 10 h"
  }
 }
