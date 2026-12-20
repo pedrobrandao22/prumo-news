@@ -1,22 +1,110 @@
 {
- "gerado": "2026-12-20T18:54-03:00",
+ "gerado": "2026-12-20T19:06-03:00",
  "desde": "2026-12-20T18:38-03:00",
  "feed_atualizado_em": "2026-12-20T18:52:00-03:00",
  "resumo": {
-  "manchetes": 16,
+  "manchetes": 34,
   "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 14,
-  "pautas_com_novidade": 1,
+  "assuntos_novos": 28,
+  "pautas_com_novidade": 3,
   "pautas_com_novidade_3_fontes": 0,
   "pautas_com_relatos": 10,
-  "acionar_itens": 0,
-  "ja_avaliados": 1
+  "acionar_itens": 2,
+  "ja_avaliados": 0
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (14 assuntos fora do feed, 10 pautas com relatos, 1 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "pauta reforma-tributaria-adiamento-pedido: 4 veículos em 90 min depois da última atualização; pauta posse-lula-shows-esplanada-janja: 3 veículos em 90 min depois da última atualização",
+ "acionar_itens": [
+  {
+   "tipo": "pauta",
+   "pid": "reforma-tributaria-adiamento-pedido",
+   "titulo": "‘Vai ser um desastre’, diz Sachsida sobre escala 5×2 e reforma tributária",
+   "n_fontes": 6,
+   "motivo": "pauta reforma-tributaria-adiamento-pedido: 4 veículos em 90 min depois da última atualização",
+   "acao": "atualiza: reforma-tributaria-adiamento-pedido",
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "‘Vai ser um desastre’, diz Sachsida sobre escala 5×2 e reforma tributária",
+     "url": "https://revistaoeste.com/economia/vai-ser-um-desastre-diz-sachsida-sobre-escala-5x2-e-reforma-tributaria/",
+     "hora": "20/12 19h06",
+     "lide": "Segundo o ex-ministro de Minas e Energia, ‘Brasil é o primeiro país do mundo que quer crescer mais trabalhando menos’"
+    },
+    {
+     "veiculo": "Gazeta do Povo Economia",
+     "titulo": "Governo pede a Toffoli homologação de acordo para adiar reforma tributária",
+     "url": "https://www.gazetadopovo.com.br/economia/governo-pede-a-toffoli-homologacao-de-acordo-para-adiar-reforma-tributaria/",
+     "hora": "20/12 18h43",
+     "lide": "Acompanhe as últimas notícias do Brasil e do mundo sobre política, economia e esportes. Leia também análises, opinião, estilo de vida e mais."
+    },
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Governo Lula propõe ao STF adiar início da reforma tributária para março",
+     "url": "https://www.gazetadopovo.com.br/republica/governo-lula-propoe-ao-stf-adiar-inicio-da-reforma-tributaria-para-marco/",
+     "hora": "20/12 17h17",
+     "lide": "Governo Lula recua e propõe ao STF o adiamento da reforma tributária para março de 2027. Entenda o que muda na cobrança da CBS e IBS para as empresas."
+    }
+   ]
+  },
+  {
+   "tipo": "pauta",
+   "pid": "posse-lula-shows-esplanada-janja",
+   "titulo": "Nando Reis, Pabllo Vittar e Alceu Valença: Janja divulga atrações da posse de Lula",
+   "n_fontes": 3,
+   "motivo": "pauta posse-lula-shows-esplanada-janja: 3 veículos em 90 min depois da última atualização",
+   "acao": "atualiza: posse-lula-shows-esplanada-janja",
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Nando Reis, Pabllo Vittar e Alceu Valença: Janja divulga atrações da posse de Lula",
+     "url": "https://revistaoeste.com/politica/nando-reis-pabllo-vittar-e-alceu-valenca-janja-divulga-atracoes-da-posse-de-lula/",
+     "hora": "20/12 18h59",
+     "lide": "Evento vai ocorrer em 5 de janeiro, em Brasília"
+    },
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "PT quer lucrar com venda de produtos na posse de Lula",
+     "url": "https://oantagonista.com.br/brasil/pt-quer-lucrar-com-venda-de-produtos-na-posse-de-lula/",
+     "hora": "20/12 18h29"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Confira os 80 artistas musicais confirmados na posse presidencial de Lula",
+     "url": "https://www.metropoles.com/brasil/artistas-confirmados-posse-de-lula",
+     "hora": "20/12 18h10"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
+  {
+   "assunto": "Com gols de Mbappé e Bellingham, Real Madrid bate o La Coruña pelo Espanhol",
+   "secao": "esportes",
+   "n_fontes": 2,
+   "fontes": [
+    "ge",
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Com gols de Mbappé e Bellingham, Real Madrid bate o La Coruña pelo Espanhol",
+     "url": "https://www.metropoles.com/esportes/com-gols-de-mbappe-e-bellingham-real-madrid-bate-o-la-coruna-pelo-espanhol",
+     "hora": "20/12 19h00"
+    },
+    {
+     "veiculo": "ge",
+     "titulo": "Real Madrid vence La Coruña com dois de Mbappé e mantém perseguição ao Barcelona",
+     "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/jogo/20-12-2026/Deportivolacoruna-realmadrid.ghtml",
+     "hora": "20/12 18h57"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-20T19:00-03:00"
+  },
   {
    "assunto": "Após acordo para salvar BRB, Celina promete corte de gastos e mudanças na gestão do banco",
    "secao": null,
@@ -38,6 +126,26 @@
    "ultima_iso": "2026-12-20T18:49-03:00"
   },
   {
+   "assunto": "Após críticas de Tabata, Pimenta pede votação do PL da Misoginia",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Após críticas de Tabata, Pimenta pede votação do PL da Misoginia",
+     "url": "https://www.metropoles.com/brasil/apos-criticas-de-tabata-pimenta-pede-votacao-do-pl-da-misoginia",
+     "hora": "20/12 18h53"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-20T18:53-03:00"
+  },
+  {
    "assunto": "Avó leva o neto de 10 anos para passar o Réveillon em outro estado e descobre que, com um documento que prove o parentesco, não precisa de autorização da Justiça",
    "secao": null,
    "n_fontes": 1,
@@ -56,6 +164,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-20T18:43-03:00"
+  },
+  {
+   "assunto": "Bernardo Amaral, do Qualistage, mira novos negócios e quer distância da política",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "veja"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Bernardo Amaral, do Qualistage, mira novos negócios e quer distância da política",
+     "url": "https://veja.abril.com.br/cultura/bernardo-amaral-do-qualistage-mira-novos-negocios-e-quer-distancia-da-politica/",
+     "hora": "20/12 19h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-20T19:00-03:00"
   },
   {
    "assunto": "CEO da Kering atribui crise da Gucci a funcionários “deprimidos”, diz jornal",
@@ -98,6 +226,26 @@
    "ultima_iso": "2026-12-20T18:43-03:00"
   },
   {
+   "assunto": "Centro de Emergências Multiagências de Presidente Prudente atende quase 9 mil pacientes em 2026",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Centro de Emergências Multiagências de Presidente Prudente atende quase 9 mil pacientes em 2026",
+     "url": "https://g1.globo.com/sp/presidente-prudente-e-regiao/noticia/2026/12/20/centro-de-emergencias-multiagencias-de-presidente-prudente-atende-quase-9-mil-pacientes-em-2026.ghtml",
+     "hora": "20/12 18h53"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-20T18:53-03:00"
+  },
+  {
    "assunto": "Cleitinho propõe consulta popular para aumento salarial de governador",
    "secao": null,
    "n_fontes": 1,
@@ -116,6 +264,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-20T18:52-03:00"
+  },
+  {
+   "assunto": "Coordenadoras do MLB são soltas após protesto em supermercado da rede Zona Sul no Rio",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Coordenadoras do MLB são soltas após protesto em supermercado da rede Zona Sul no Rio",
+     "url": "https://oglobo.globo.com/rio/noticia/2026/12/20/coordenadoras-do-mlb-sao-soltas-apos-protesto-em-supermercado-da-rede-zona-sul-no-rio.ghtml",
+     "hora": "20/12 18h51"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-20T18:51-03:00"
   },
   {
    "assunto": "Corinthians chega a acordo com Yuri Alberto e evita prejuízo milionário",
@@ -138,7 +306,27 @@
    "ultima_iso": "2026-12-20T18:40-03:00"
   },
   {
-   "assunto": "Deportivo La Coruña x Real Madrid - Campeonato Espanhol 2026/27 - Ao vivo - globoesporte.com",
+   "assunto": "Daniel Santos anuncia Katiane Cunha para secretaria de Articulação da Cidadania",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Daniel Santos anuncia Katiane Cunha para secretaria de Articulação da Cidadania",
+     "url": "https://g1.globo.com/pa/para/noticia/2026/12/20/daniel-santos-anuncia-katiane-cunha-para-secretaria-de-articulacao-da-cidadania.ghtml",
+     "hora": "20/12 18h56"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-20T18:56-03:00"
+  },
+  {
+   "assunto": "De saída do Paysandu, Hinkel agradece ao clube e aos “paizões” Edilson e Marcinho",
    "secao": "esportes",
    "n_fontes": 1,
    "fontes": [
@@ -149,14 +337,13 @@
    "manchetes": [
     {
      "veiculo": "ge",
-     "titulo": "Deportivo La Coruña x Real Madrid - Campeonato Espanhol 2026/27 - Ao vivo - globoesporte.com",
-     "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/jogo/20-12-2026/Deportivolacoruna-realmadrid.ghtml",
-     "hora": "20/12 18h51"
+     "titulo": "De saída do Paysandu, Hinkel agradece ao clube e aos “paizões” Edilson e Marcinho",
+     "url": "https://ge.globo.com/pa/futebol/times/paysandu/noticia/2026/12/20/de-saida-do-paysandu-hinkel-agradece-ao-clube-e-aos-paizoes-edilson-e-marcinho.ghtml",
+     "hora": "20/12 18h59"
     }
    ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-20T18:51-03:00",
-   "lixo": true
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-20T18:59-03:00"
   },
   {
    "assunto": "Governo de SP abre comportas da Barragem da Penha, na zona leste",
@@ -177,6 +364,46 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-20T18:41-03:00"
+  },
+  {
+   "assunto": "Herança maldita do Lula para o Lula",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Herança maldita do Lula para o Lula",
+     "url": "https://revistaoeste.com/economia/heranca-maldita-do-lula-para-o-lula/",
+     "hora": "20/12 19h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-20T19:00-03:00"
+  },
+  {
+   "assunto": "Inquilino precisa sair do apartamento com oito meses de contrato, o dono cobra a multa cheia e ele descobre que a lei manda calcular o valor proporcional",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Inquilino precisa sair do apartamento com oito meses de contrato, o dono cobra a multa cheia e ele descobre que a lei manda calcular o valor proporcional",
+     "url": "https://oantagonista.com.br/ladooa/entretenimento/inquilino-precisa-sair-do-apartamento-com-oito-meses-de-contrato-o-dono-cobra-a-multa-cheia-e-ele-descobre-que-a-lei-manda-calcular-o-valor-proporcional/",
+     "hora": "20/12 19h03"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-20T19:03-03:00"
   },
   {
    "assunto": "Jaguars vencem Texans com quarterback reserva e conquistam bicampeonato da AFC Sul",
@@ -219,6 +446,26 @@
    "ultima_iso": "2026-12-20T18:44-03:00"
   },
   {
+   "assunto": "Lula chega a oito ministros anunciados; veja o que esperar da montagem do governo nos próximos dias",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "jp"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Lula chega a oito ministros anunciados; veja o que esperar da montagem do governo nos próximos dias",
+     "url": "https://jovempan.com.br/politica/lula-chega-a-oito-ministros-anunciados-veja-o-que-esperar-da-montagem-do-governo-nos-proximos-dias/",
+     "hora": "20/12 19h04"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-20T19:04-03:00"
+  },
+  {
    "assunto": "Palmeiras vira sobre a Ferroviária e conquista o penta do Paulistão Feminino",
    "secao": "esportes",
    "n_fontes": 1,
@@ -237,6 +484,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-20T18:40-03:00"
+  },
+  {
+   "assunto": "Para-raios em casa: quando a instalação é exigida, por que a manutenção periódica é importante e o dispositivo que protege eletrodomésticos de surtos na rede elétrica",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Para-raios em casa: quando a instalação é exigida, por que a manutenção periódica é importante e o dispositivo que protege eletrodomésticos de surtos na rede elétrica",
+     "url": "https://oantagonista.com.br/ladooa/entretenimento/para-raios-em-casa-quando-a-instalacao-e-exigida-por-que-a-manutencao-periodica-e-importante-e-o-dispositivo-que-protege-eletrodomesticos-de-surtos-na-rede-eletrica/",
+     "hora": "20/12 19h03"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-20T19:03-03:00"
   },
   {
    "assunto": "Projeto de gastos com defesa dos EUA trava no Senado e fica para Congresso democrata",
@@ -279,6 +546,46 @@
    "ultima_iso": "2026-12-20T18:43-03:00"
   },
   {
+   "assunto": "RJ: montanhista é encontrado morto após queda durante rapel no Dedo de Deus",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "RJ: montanhista é encontrado morto após queda durante rapel no Dedo de Deus",
+     "url": "https://www.metropoles.com/brasil/montanhista-e-encontrado-morto-apos-queda-durante-rapel-em-parque-do-rio",
+     "hora": "20/12 19h02"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-20T19:02-03:00"
+  },
+  {
+   "assunto": "STF prepara julgamento que coloca em discussão o poder do Congresso sobre o Orçamento",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "jp"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "STF prepara julgamento que coloca em discussão o poder do Congresso sobre o Orçamento",
+     "url": "https://jovempan.com.br/politica/stf-prepara-julgamento-que-coloca-em-discussao-o-poder-do-congresso-sobre-o-orcamento/",
+     "hora": "20/12 18h56"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-20T18:56-03:00"
+  },
+  {
    "assunto": "TSE aciona Flávio e prefeito de Salvador por falta de ônibus no 2º turno",
    "secao": "politica",
    "n_fontes": 1,
@@ -297,6 +604,47 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-20T18:44-03:00"
+  },
+  {
+   "assunto": "Trabalhador rural descobre que pode se aposentar mais cedo como segurado especial do INSS comprovando 15 anos no campo",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Trabalhador rural descobre que pode se aposentar mais cedo como segurado especial do INSS comprovando 15 anos no campo",
+     "url": "https://oantagonista.com.br/ladooa/entretenimento/trabalhador-rural-descobre-que-pode-se-aposentar-mais-cedo-como-segurado-especial-do-inss-comprovando-15-anos-no-campo/",
+     "hora": "20/12 18h53"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-20T18:53-03:00"
+  },
+  {
+   "assunto": "VÍDEO: Bombeiros quebram chão para resgatar filhotes de gato presos em tubulação no RS; operação durou três horas",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "VÍDEO: Bombeiros quebram chão para resgatar filhotes de gato presos em tubulação no RS; operação durou três horas",
+     "url": "https://g1.globo.com/rs/rio-grande-do-sul/noticia/2026/12/20/video-bombeiros-resgatar-filhotes-gato-presos-tubulacao-caxias-do-sul-rs.ghtml",
+     "hora": "20/12 18h50"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-20T18:50-03:00",
+   "lixo": true
   }
  ],
  "em_pautas": {
@@ -314,29 +662,66 @@
      "veiculo": "Gazeta do Povo República",
      "titulo": "O que se sabe sobre o possível adiamento da reforma tributária",
      "url": "https://www.gazetadopovo.com.br/republica/o-que-se-sabe-sobre-o-possivel-adiamento-da-reforma-tributaria/",
-     "hora": "20/12 18h54"
+     "hora": "20/12 18h56"
+    },
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "‘Vai ser um desastre’, diz Sachsida sobre escala 5×2 e reforma tributária",
+     "url": "https://revistaoeste.com/economia/vai-ser-um-desastre-diz-sachsida-sobre-escala-5x2-e-reforma-tributaria/",
+     "hora": "20/12 19h06"
+    }
+   ]
+  },
+  "posse-lula-shows-esplanada-janja": {
+   "secao": "politica",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Nando Reis, Pabllo Vittar e Alceu Valença: Janja divulga atrações da posse de Lula",
+     "url": "https://revistaoeste.com/politica/nando-reis-pabllo-vittar-e-alceu-valenca-janja-divulga-atracoes-da-posse-de-lula/",
+     "hora": "20/12 18h59"
+    }
+   ]
+  },
+  "tarcisio-adnet-verba-enchentes-sp": {
+   "secao": "politica",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "“Tem horas que a gente não consegue evitar”, diz Tarcísio sobre enchentes",
+     "url": "https://www.poder360.com.br/poder-brasil/tem-horas-que-a-gente-nao-consegue-evitar-diz-tarcisio-sobre-enchentes/",
+     "hora": "20/12 19h04"
     }
    ]
   }
  },
  "novos_relatos": {
   "reforma-tributaria-adiamento-pedido": {
-   "n": 10,
-   "n_fontes": 5,
+   "n": 11,
+   "n_fontes": 6,
    "fontes": [
     "estadao",
     "gp",
     "im",
+    "oeste",
     "p360",
     "valor"
    ],
    "n_fontes_90min": 4,
-   "ultima": "20/12 18h43",
-   "ultima_iso": "2026-12-20T18:43-03:00",
+   "ultima": "20/12 19h06",
+   "ultima_iso": "2026-12-20T19:06-03:00",
    "pauta_atualizada_em": "2026-12-20T06:52-03:00",
-   "horas_sem_atualizar": 12.0,
+   "horas_sem_atualizar": 12.2,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "‘Vai ser um desastre’, diz Sachsida sobre escala 5×2 e reforma tributária",
+     "url": "https://revistaoeste.com/economia/vai-ser-um-desastre-diz-sachsida-sobre-escala-5x2-e-reforma-tributaria/",
+     "hora": "20/12 19h06"
+    },
     {
      "veiculo": "Gazeta do Povo Economia",
      "titulo": "Governo pede a Toffoli homologação de acordo para adiar reforma tributária",
@@ -366,12 +751,6 @@
      "titulo": "ABBD, de bebidas destiladas, saúda proposta de adiar reforma tributária e diz que foco agora é regulamentar Imposto Seletivo",
      "url": "https://valor.globo.com/empresas/noticia/2026/12/20/abbd-de-bebidas-destiladas-sada-proposta-de-adiar-reforma-tributria-e-diz-que-foco-agora-regulamentar-imposto-seletivo.ghtml",
      "hora": "20/12 16h38"
-    },
-    {
-     "veiculo": "Poder360",
-     "titulo": "Com 5 X 2 e reforma tributária, 2027 será um desastre, diz Sachsida",
-     "url": "https://www.poder360.com.br/poder-economia/com-5-x-2-e-reforma-tributaria-2027-sera-um-desastre-diz-sachsida/",
-     "hora": "20/12 16h36"
     }
    ]
   },
@@ -385,7 +764,7 @@
    "ultima": "20/12 18h15",
    "ultima_iso": "2026-12-20T18:15-03:00",
    "pauta_atualizada_em": "2026-12-20T18:15-03:00",
-   "horas_sem_atualizar": 0.7,
+   "horas_sem_atualizar": 0.9,
    "principal": true,
    "manchetes": [
     {
@@ -408,7 +787,7 @@
    "ultima": "20/12 16h20",
    "ultima_iso": "2026-12-20T16:20-03:00",
    "pauta_atualizada_em": "2026-12-19T18:26-03:00",
-   "horas_sem_atualizar": 24.5,
+   "horas_sem_atualizar": 24.7,
    "principal": false,
    "manchetes": [
     {
@@ -448,7 +827,7 @@
    "ultima": "20/12 14h36",
    "ultima_iso": "2026-12-20T14:36-03:00",
    "pauta_atualizada_em": "2026-12-19T21:01-03:00",
-   "horas_sem_atualizar": 21.9,
+   "horas_sem_atualizar": 22.1,
    "principal": false,
    "manchetes": [
     {
@@ -475,7 +854,7 @@
    "ultima": "20/12 16h26",
    "ultima_iso": "2026-12-20T16:26-03:00",
    "pauta_atualizada_em": "2026-12-19T22:00-03:00",
-   "horas_sem_atualizar": 20.9,
+   "horas_sem_atualizar": 21.1,
    "principal": false,
    "manchetes": [
     {
@@ -496,7 +875,7 @@
    "ultima": "20/12 18h04",
    "ultima_iso": "2026-12-20T18:04-03:00",
    "pauta_atualizada_em": "2026-12-20T09:57-03:00",
-   "horas_sem_atualizar": 9.0,
+   "horas_sem_atualizar": 9.2,
    "principal": false,
    "manchetes": [
     {
@@ -509,20 +888,25 @@
   },
   "posse-lula-shows-esplanada-janja": {
    "n": 4,
-   "n_fontes": 4,
+   "n_fontes": 3,
    "fontes": [
     "antag",
     "met",
-    "oeste",
-    "veja"
+    "oeste"
    ],
-   "n_fontes_90min": 2,
-   "ultima": "20/12 18h29",
-   "ultima_iso": "2026-12-20T18:29-03:00",
+   "n_fontes_90min": 3,
+   "ultima": "20/12 18h59",
+   "ultima_iso": "2026-12-20T18:59-03:00",
    "pauta_atualizada_em": "2026-12-20T14:33-03:00",
-   "horas_sem_atualizar": 4.4,
+   "horas_sem_atualizar": 4.6,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Nando Reis, Pabllo Vittar e Alceu Valença: Janja divulga atrações da posse de Lula",
+     "url": "https://revistaoeste.com/politica/nando-reis-pabllo-vittar-e-alceu-valenca-janja-divulga-atracoes-da-posse-de-lula/",
+     "hora": "20/12 18h59"
+    },
     {
      "veiculo": "O Antagonista",
      "titulo": "PT quer lucrar com venda de produtos na posse de Lula",
@@ -540,35 +924,22 @@
      "titulo": "PT vai vender souvenirs ‘inflacionados’ para financiar posse de Lula",
      "url": "https://revistaoeste.com/politica/pt-vai-vender-souvenirs-inflacionados-para-financiar-posse-de-lula/",
      "hora": "20/12 16h55"
-    },
-    {
-     "veiculo": "Veja",
-     "titulo": "As novas atrações musicais confirmadas por Janja na posse de Lula",
-     "url": "https://veja.abril.com.br/brasil/as-novas-atracoes-musicais-confirmadas-por-janja-na-posse-de-lula/",
-     "hora": "20/12 14h33"
     }
    ]
   },
   "lula-comemora-escala-5x2-live": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 1,
+   "n_fontes": 1,
    "fontes": [
-    "cc",
-    "oeste"
+    "cc"
    ],
    "n_fontes_90min": 1,
-   "ultima": "20/12 15h00",
-   "ultima_iso": "2026-12-20T15:00-03:00",
+   "ultima": "20/12 13h07",
+   "ultima_iso": "2026-12-20T13:07-03:00",
    "pauta_atualizada_em": "2026-12-20T13:07-03:00",
-   "horas_sem_atualizar": 5.8,
+   "horas_sem_atualizar": 6.0,
    "principal": false,
    "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Lula ataca empresários por tentarem adiar escala 5×2 no STF",
-     "url": "https://revistaoeste.com/politica/lula-ataca-empresarios-por-tentarem-adiar-escala-5x2-no-stf/",
-     "hora": "20/12 15h00"
-    },
     {
      "veiculo": "CartaCapital",
      "titulo": "Lula comemora escala 5×2 e lamenta tentativa de empresários de retardar a mudança",
@@ -578,18 +949,25 @@
    ]
   },
   "tarcisio-adnet-verba-enchentes-sp": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
-    "antag"
+    "antag",
+    "p360"
    ],
-   "n_fontes_90min": 1,
-   "ultima": "20/12 17h47",
-   "ultima_iso": "2026-12-20T17:47-03:00",
+   "n_fontes_90min": 2,
+   "ultima": "20/12 19h04",
+   "ultima_iso": "2026-12-20T19:04-03:00",
    "pauta_atualizada_em": "2026-12-20T17:47-03:00",
-   "horas_sem_atualizar": 1.1,
+   "horas_sem_atualizar": 1.3,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "“Tem horas que a gente não consegue evitar”, diz Tarcísio sobre enchentes",
+     "url": "https://www.poder360.com.br/poder-brasil/tem-horas-que-a-gente-nao-consegue-evitar-diz-tarcisio-sobre-enchentes/",
+     "hora": "20/12 19h04"
+    },
     {
      "veiculo": "O Antagonista",
      "titulo": "Tarcísio rebate Adnet após cobrança sobre verba contra enchentes",
@@ -608,7 +986,7 @@
    "ultima": "20/12 17h12",
    "ultima_iso": "2026-12-20T17:12-03:00",
    "pauta_atualizada_em": "2026-12-20T17:12-03:00",
-   "horas_sem_atualizar": 1.7,
+   "horas_sem_atualizar": 1.9,
    "principal": false,
    "manchetes": [
     {
@@ -622,44 +1000,6 @@
  },
  "fotos_livres": [],
  "avaliados": [
-  {
-   "tipo": "pauta",
-   "pid": "reforma-tributaria-adiamento-pedido",
-   "id": null,
-   "chave": null,
-   "n_fontes": 4,
-   "em": "2026-12-20T06:55-03:00"
-  },
-  {
-   "tipo": "novo",
-   "pid": null,
-   "id": null,
-   "chave": [
-    "acordo",
-    "bilhoes",
-    "brb",
-    "caixa",
-    "emprestimo",
-    "flexibiliza",
-    "fux",
-    "governo",
-    "lula",
-    "publica",
-    "regras",
-    "socorro",
-    "viabilizar"
-   ],
-   "n_fontes": 3,
-   "em": "2026-12-20T06:55-03:00"
-  },
-  {
-   "tipo": "pauta",
-   "pid": "cuba-diaz-canel-inferno-invasao-eua",
-   "id": null,
-   "chave": null,
-   "n_fontes": 2,
-   "em": "2026-12-20T07:06-03:00"
-  },
   {
    "tipo": "novo",
    "pid": null,
@@ -921,7 +1261,27 @@
  ],
  "breves_no_feed": 31,
  "breves_faltam": 0,
- "breves_sugeridas": [],
+ "breves_sugeridas": [
+  {
+   "assunto": "Com gols de Mbappé e Bellingham, Real Madrid bate o La Coruña pelo Espanhol",
+   "secao": "esportes",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Com gols de Mbappé e Bellingham, Real Madrid bate o La Coruña pelo Espanhol",
+     "url": "https://www.metropoles.com/esportes/com-gols-de-mbappe-e-bellingham-real-madrid-bate-o-la-coruna-pelo-espanhol",
+     "hora": "20/12 19h00"
+    },
+    {
+     "veiculo": "ge",
+     "titulo": "Real Madrid vence La Coruña com dois de Mbappé e mantém perseguição ao Barcelona",
+     "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/jogo/20-12-2026/Deportivolacoruna-realmadrid.ghtml",
+     "hora": "20/12 18h57"
+    }
+   ]
+  }
+ ],
  "ultima_rodada": "2026-12-20T18:52-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
