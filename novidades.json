@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-20T10:35-03:00",
+ "gerado": "2026-12-20T10:47-03:00",
  "desde": "2026-12-20T06:42-03:00",
  "feed_atualizado_em": "2026-12-20T09:13:00-03:00",
  "resumo": {
-  "manchetes": 306,
+  "manchetes": 316,
   "assuntos_novos_relevantes": 6,
-  "assuntos_novos": 262,
+  "assuntos_novos": 269,
   "pautas_com_novidade": 5,
   "pautas_com_novidade_3_fontes": 0,
   "pautas_com_relatos": 5,
@@ -17,9 +17,9 @@
  "acionar_itens": [
   {
    "tipo": "novo",
-   "titulo": "Tereza Cristina aposta em votos da esquerda para superar “direita raiz” na disputa pelo Senado",
+   "titulo": "O desabafo de Tereza Cristina sobre os votos que tem na eleição para o Senado",
    "secao": "politica",
-   "n_fontes": 3,
+   "n_fontes": 4,
    "motivo": "assunto novo: 3 veículos em 90 min (politica)",
    "chave": [
     "acordo",
@@ -28,9 +28,11 @@
     "atrair",
     "comando",
     "cristina",
+    "desabafo",
     "descarta",
     "direita",
     "disputa",
+    "eleicao",
     "entrevista",
     "esquerda",
     "leia",
@@ -46,6 +48,13 @@
    "acao": "nova",
    "manchetes": [
     {
+     "veiculo": "Veja",
+     "titulo": "O desabafo de Tereza Cristina sobre os votos que tem na eleição para o Senado",
+     "url": "https://veja.abril.com.br/politica/o-desabafo-de-tereza-cristina-sobre-os-votos-que-tem-na-eleicao-para-o-senado/",
+     "hora": "20/12 10h38",
+     "lide": "Senadora é pré-candidata ao lado de Rogério Marinho e de Davi Alcolumbre"
+    },
+    {
      "veiculo": "Gazeta do Povo República",
      "titulo": "Tereza Cristina aposta em votos da esquerda para superar “direita raiz” na disputa pelo Senado",
      "url": "https://www.gazetadopovo.com.br/republica/tereza-cristina-aposta-em-votos-da-esquerda-para-superar-direita-raiz-na-disputa-pelo-senado/",
@@ -58,6 +67,42 @@
      "url": "https://valor.globo.com/politica/noticia/2026/12/20/tereza-cristina-diz-que-pode-atrair-senadores-que-no-votariam-em-marinho-na-disputa-pelo-comando-do-senado-leia-entrevista.ghtml",
      "hora": "20/12 09h41",
      "lide": "Senadora aposta em perfil moderado para atrair votos do centro e defende mudanças nos ritos e na condução da Casa"
+    }
+   ]
+  }
+ ],
+ "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
+ "novos": [
+  {
+   "assunto": "O desabafo de Tereza Cristina sobre os votos que tem na eleição para o Senado",
+   "secao": "politica",
+   "n_fontes": 4,
+   "fontes": [
+    "antag",
+    "gp",
+    "valor",
+    "veja"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "O desabafo de Tereza Cristina sobre os votos que tem na eleição para o Senado",
+     "url": "https://veja.abril.com.br/politica/o-desabafo-de-tereza-cristina-sobre-os-votos-que-tem-na-eleicao-para-o-senado/",
+     "hora": "20/12 10h38"
+    },
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Tereza Cristina aposta em votos da esquerda para superar “direita raiz” na disputa pelo Senado",
+     "url": "https://www.gazetadopovo.com.br/republica/tereza-cristina-aposta-em-votos-da-esquerda-para-superar-direita-raiz-na-disputa-pelo-senado/",
+     "hora": "20/12 09h57"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Tereza Cristina diz que pode atrair senadores que não votariam em Marinho na disputa pelo comando do Senado; leia entrevista",
+     "url": "https://valor.globo.com/politica/noticia/2026/12/20/tereza-cristina-diz-que-pode-atrair-senadores-que-no-votariam-em-marinho-na-disputa-pelo-comando-do-senado-leia-entrevista.ghtml",
+     "hora": "20/12 09h41"
     },
     {
      "veiculo": "O Antagonista",
@@ -65,11 +110,10 @@
      "url": "https://oantagonista.com.br/brasil/tereza-cristina-descarta-acordo-com-alcolumbre-na-disputa-pelo-comando-do-senado/",
      "hora": "20/12 09h00"
     }
-   ]
-  }
- ],
- "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
- "novos": [
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-20T10:38-03:00"
+  },
   {
    "assunto": "Vivi Araújo no Salgueiro, Anitta na Grande Rio, Bella Campos na Mangueira; veja imagens dos ensaios das escolas de samba neste sábado",
    "secao": "educacao",
@@ -249,38 +293,59 @@
    "ultima_iso": "2026-12-20T08:46-03:00"
   },
   {
-   "assunto": "Tereza Cristina aposta em votos da esquerda para superar “direita raiz” na disputa pelo Senado",
-   "secao": "politica",
-   "n_fontes": 3,
+   "assunto": "A tecnologia que permite ver através das paredes (usando apenas um roteador wi-fi)",
+   "secao": null,
+   "n_fontes": 2,
    "fontes": [
-    "antag",
-    "gp",
-    "valor"
+    "bbc",
+    "g1"
    ],
    "ja_e_breve": false,
-   "relevante": true,
+   "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Gazeta do Povo República",
-     "titulo": "Tereza Cristina aposta em votos da esquerda para superar “direita raiz” na disputa pelo Senado",
-     "url": "https://www.gazetadopovo.com.br/republica/tereza-cristina-aposta-em-votos-da-esquerda-para-superar-direita-raiz-na-disputa-pelo-senado/",
-     "hora": "20/12 09h57"
+     "veiculo": "g1",
+     "titulo": "A tecnologia que permite ver através das paredes (usando apenas um roteador wi-fi)",
+     "url": "https://g1.globo.com/tecnologia/noticia/2026/12/20/a-tecnologia-que-permite-ver-atraves-das-paredes-usando-apenas-um-roteador-wi-fi.ghtml",
+     "hora": "20/12 10h42"
     },
     {
-     "veiculo": "Valor Econômico",
-     "titulo": "Tereza Cristina diz que pode atrair senadores que não votariam em Marinho na disputa pelo comando do Senado; leia entrevista",
-     "url": "https://valor.globo.com/politica/noticia/2026/12/20/tereza-cristina-diz-que-pode-atrair-senadores-que-no-votariam-em-marinho-na-disputa-pelo-comando-do-senado-leia-entrevista.ghtml",
-     "hora": "20/12 09h41"
-    },
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Tereza Cristina descarta acordo com Alcolumbre na disputa pelo comando do Senado",
-     "url": "https://oantagonista.com.br/brasil/tereza-cristina-descarta-acordo-com-alcolumbre-na-disputa-pelo-comando-do-senado/",
-     "hora": "20/12 09h00"
+     "veiculo": "BBC News Brasil",
+     "titulo": "A tecnologia que permite ver através das paredes (usando apenas um roteador wi-fi)",
+     "url": "https://www.bbc.com/portuguese/articles/cwq6eezny8yvo?at_medium=RSS&at_campaign=rss",
+     "hora": "20/12 09h59"
     }
    ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-20T09:57-03:00"
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-20T10:42-03:00"
+  },
+  {
+   "assunto": "Após temporal, bairros do Rio amanhecem sem luz e com árvores caídas",
+   "secao": "brasil",
+   "n_fontes": 2,
+   "fontes": [
+    "met",
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Após temporal, bairros do Rio amanhecem sem luz e com árvores caídas",
+     "url": "https://www.metropoles.com/brasil/apos-temporal-bairros-do-rio-amanhecem-sem-luz-e-com-arvores-caidas",
+     "hora": "20/12 10h40"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Após temporal com raios e ventos fortes, Rio amanhece com diversos bairros sem luz e árvores caídas; veja a previsão do tempo",
+     "url": "https://oglobo.globo.com/rio/noticia/2026/12/20/apos-temporal-com-raios-e-ventos-fortes-rio-amanhece-com-diversos-bairros-sem-luz-e-arvores-caidas.ghtml",
+     "hora": "20/12 08h38"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-20T10:40-03:00",
+   "lixo": true
   },
   {
    "assunto": "As adolescentes vulneráveis recrutadas pela Rússia para envenenar soldados na Ucrânia",
@@ -382,7 +447,7 @@
     },
     {
      "veiculo": "g1",
-     "titulo": "VÍDEO: Muro desaba e mulher escapa por um triz de ser atingida",
+     "titulo": "VÍDEO: Muro desaba e idosa escapa por um triz de ser atingida",
      "url": "https://g1.globo.com/go/goias/noticia/2026/12/20/video-muro-desaba-e-mulher-escapa-por-um-triz-de-ser-atingida.ghtml",
      "hora": "20/12 08h25"
     }
@@ -446,7 +511,7 @@
    "ultima_iso": "2026-12-20T09:22-03:00"
   },
   {
-   "assunto": "Quem é Belle Kinzel? Ex-cunhada de Richarlison expôs supostas investidas do jogador",
+   "assunto": "Noiva de Richarlison se manifesta sobre polêmica envolvendo jogador e ex-cunhada",
    "secao": "esportes",
    "n_fontes": 2,
    "fontes": [
@@ -456,12 +521,6 @@
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Quem é Belle Kinzel? Ex-cunhada de Richarlison expôs supostas investidas do jogador",
-     "url": "https://oglobo.globo.com/retratos-da-vida/noticia/2026/12/20/quem-e-belle-kinzel-ex-cunhada-de-richarlison-expos-supostas-investidas-do-jogador.ghtml",
-     "hora": "20/12 10h26"
-    },
     {
      "veiculo": "Veja",
      "titulo": "Noiva de Richarlison se manifesta sobre polêmica envolvendo jogador e ex-cunhada",
@@ -476,7 +535,34 @@
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-20T10:26-03:00"
+   "ultima_iso": "2026-12-20T09:36-03:00"
+  },
+  {
+   "assunto": "Repórter do SBT é roubada durante entrada ao vivo no Rio; veja vídeo",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "estadao",
+    "g1"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Brasil",
+     "titulo": "Repórter do SBT é roubada durante entrada ao vivo no Rio; veja vídeo",
+     "url": "https://www.estadao.com.br/brasil/reporter-do-sbt-e-roubada-durante-entrada-ao-vivo-no-rio-veja-video-npr/",
+     "hora": "20/12 10h16"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Repórter do SBT furtada durante entrada ao vivo estava na calçada do MP e OAB-RJ",
+     "url": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/20/reporter-do-sbt-furtada-durante-entrada-ao-vivo-perto-mp-e-oab-rj.ghtml",
+     "hora": "20/12 08h44"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-20T10:16-03:00"
   },
   {
    "assunto": "“Como é que resolve? Não sei”, diz Tarcísio sobre enchentes em cidades de SP",
@@ -666,26 +752,6 @@
    "ultima_iso": "2026-12-20T08:00-03:00"
   },
   {
-   "assunto": "A tecnologia que permite ver através das paredes (usando apenas um roteador wi-fi)",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "bbc"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "BBC News Brasil",
-     "titulo": "A tecnologia que permite ver através das paredes (usando apenas um roteador wi-fi)",
-     "url": "https://www.bbc.com/portuguese/articles/cwq6eezny8yvo?at_medium=RSS&at_campaign=rss",
-     "hora": "20/12 09h59"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-20T09:59-03:00"
-  },
-  {
    "assunto": "A trajetória de Rafaela Mesanelli, a brasileira que conquistou o Bolshoi",
    "secao": null,
    "n_fontes": 1,
@@ -784,46 +850,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-20T09:30-03:00"
-  },
-  {
-   "assunto": "Afastada de Xuxa, Bárbara Borges agradece mobilização por sua participação no show 'O último voo da nave' e diz compreender negativa: 'Estarei na plateia'",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Afastada de Xuxa, Bárbara Borges agradece mobilização por sua participação no show 'O último voo da nave' e diz compreender negativa: 'Estarei na plateia'",
-     "url": "https://oglobo.globo.com/play/noticia/2026/12/20/apos-afastamento-de-xuxa-barbara-borges-publica-video-agradecendo-mobilizacao-por-sua-participacao-no-o-ultimo-voo-da-nave-estarei-na-plateia.ghtml",
-     "hora": "20/12 07h22"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-20T07:22-03:00"
-  },
-  {
-   "assunto": "Agenda de mercados: IPCA-15 e PIB dos EUA são destaque",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Agenda de mercados: IPCA-15 e PIB dos EUA são destaque",
-     "url": "https://valor.globo.com/financas/noticia/2026/12/20/agenda-de-mercados-ipca-15-e-pib-dos-eua-sao-destaque.ghtml",
-     "hora": "20/12 07h57"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-20T07:57-03:00"
   }
  ],
  "em_pautas": {
@@ -938,7 +964,7 @@
    "ultima": "20/12 10h35",
    "ultima_iso": "2026-12-20T10:35-03:00",
    "pauta_atualizada_em": "2026-12-20T06:52-03:00",
-   "horas_sem_atualizar": 3.7,
+   "horas_sem_atualizar": 3.9,
    "principal": true,
    "manchetes": [
     {
@@ -983,7 +1009,7 @@
    "ultima": "20/12 10h00",
    "ultima_iso": "2026-12-20T10:00-03:00",
    "pauta_atualizada_em": "2026-12-18T23:29-03:00",
-   "horas_sem_atualizar": 35.1,
+   "horas_sem_atualizar": 35.3,
    "principal": false,
    "manchetes": [
     {
@@ -1006,7 +1032,7 @@
    "ultima": "20/12 09h52",
    "ultima_iso": "2026-12-20T09:52-03:00",
    "pauta_atualizada_em": "2026-12-19T18:26-03:00",
-   "horas_sem_atualizar": 16.2,
+   "horas_sem_atualizar": 16.4,
    "principal": true,
    "manchetes": [
     {
@@ -1039,7 +1065,7 @@
    "ultima": "20/12 09h48",
    "ultima_iso": "2026-12-20T09:48-03:00",
    "pauta_atualizada_em": "2026-12-19T21:01-03:00",
-   "horas_sem_atualizar": 13.6,
+   "horas_sem_atualizar": 13.8,
    "principal": false,
    "manchetes": [
     {
@@ -1060,7 +1086,7 @@
    "ultima": "20/12 08h07",
    "ultima_iso": "2026-12-20T08:07-03:00",
    "pauta_atualizada_em": "2026-12-19T22:00-03:00",
-   "horas_sem_atualizar": 12.6,
+   "horas_sem_atualizar": 12.8,
    "principal": false,
    "manchetes": [
     {
@@ -1218,16 +1244,10 @@
    ]
   },
   {
-   "assunto": "Quem é Belle Kinzel? Ex-cunhada de Richarlison expôs supostas investidas do jogador",
+   "assunto": "Noiva de Richarlison se manifesta sobre polêmica envolvendo jogador e ex-cunhada",
    "secao": "esportes",
    "n_fontes": 2,
    "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Quem é Belle Kinzel? Ex-cunhada de Richarlison expôs supostas investidas do jogador",
-     "url": "https://oglobo.globo.com/retratos-da-vida/noticia/2026/12/20/quem-e-belle-kinzel-ex-cunhada-de-richarlison-expos-supostas-investidas-do-jogador.ghtml",
-     "hora": "20/12 10h26"
-    },
     {
      "veiculo": "Veja",
      "titulo": "Noiva de Richarlison se manifesta sobre polêmica envolvendo jogador e ex-cunhada",
@@ -1246,7 +1266,7 @@
  "ultima_rodada": "2026-12-20T09:13-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
-  "CNN Brasil": "ok: 60 itens, 24 nas últimas 10 h",
+  "CNN Brasil": "ok: 60 itens, 28 nas últimas 10 h",
   "Agência Brasil": "ok: 10 itens, 2 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
@@ -1254,7 +1274,7 @@
   "g1 Economia": "ok: 100 itens, 8 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 8 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
-  "ge": "ok: 100 itens, 42 nas últimas 10 h",
+  "ge": "ok: 100 itens, 44 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 2 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 5 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 6 nas últimas 10 h",
@@ -1267,9 +1287,9 @@
   "Agência Câmara": "falhou: URLError(TimeoutError('timed out'))",
   "Estadão Política": "ok: 20 itens, 3 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 6 nas últimas 10 h",
-  "Estadão Brasil": "ok: 20 itens, 5 nas últimas 10 h",
+  "Estadão Brasil": "ok: 20 itens, 6 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 5 nas últimas 10 h",
-  "O Globo": "ok: 100 itens, 94 nas últimas 10 h",
+  "O Globo": "ok: 100 itens, 93 nas últimas 10 h",
   "Valor Econômico": "ok: 100 itens, 13 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
