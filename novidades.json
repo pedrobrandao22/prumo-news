@@ -1,20 +1,50 @@
 {
- "gerado": "2026-12-20T16:07-03:00",
+ "gerado": "2026-12-20T16:19-03:00",
  "desde": "2026-12-20T14:38-03:00",
  "feed_atualizado_em": "2026-12-20T15:13:00-03:00",
  "resumo": {
-  "manchetes": 145,
+  "manchetes": 166,
   "assuntos_novos_relevantes": 2,
-  "assuntos_novos": 114,
-  "pautas_com_novidade": 4,
+  "assuntos_novos": 129,
+  "pautas_com_novidade": 5,
   "pautas_com_novidade_3_fontes": 1,
-  "pautas_com_relatos": 9,
-  "acionar_itens": 1,
-  "ja_avaliados": 1
+  "pautas_com_relatos": 10,
+  "acionar_itens": 3,
+  "ja_avaliados": 0
  },
  "acionar": true,
- "acionar_motivo": "pauta lula-troca-chanceler-itamaraty: 3 veículos em 90 min depois da última atualização",
+ "acionar_motivo": "pauta reforma-tributaria-adiamento-pedido: 3 veículos em 90 min depois da última atualização; pauta lula-troca-chanceler-itamaraty: 3 veículos em 90 min depois da última atualização; assunto novo: 4 veículos em 90 min (mundo)",
  "acionar_itens": [
+  {
+   "tipo": "pauta",
+   "pid": "reforma-tributaria-adiamento-pedido",
+   "titulo": "Adiamento da reforma tributária: veja o que muda para as empresas",
+   "n_fontes": 6,
+   "motivo": "pauta reforma-tributaria-adiamento-pedido: 3 veículos em 90 min depois da última atualização",
+   "acao": "atualiza: reforma-tributaria-adiamento-pedido",
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Adiamento da reforma tributária: veja o que muda para as empresas",
+     "url": "https://www.infomoney.com.br/business/adiamento-da-reforma-tributaria-veja-o-que-muda-para-as-empresas/",
+     "hora": "20/12 16h17",
+     "lide": "Governo aceitou levar ao Supremo proposta que estende os testes até 1º de março e mantém PIS, Cofins e IPI em janeiro e fevereiro. Até a decisão da Corte, vale o calendário original"
+    },
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Acordo para adiar reforma tributária chega ao STF",
+     "url": "https://oantagonista.com.br/brasil/acordo-para-adiar-reforma-tributaria-chega-ao-stf/",
+     "hora": "20/12 15h49"
+    },
+    {
+     "veiculo": "Estadão Economia",
+     "titulo": "Acordo para adiar reforma tributária é protocolado no STF e pode ter aval ainda em 2026",
+     "url": "https://www.estadao.com.br/economia/acordo-para-adiar-reforma-tributaria-e-protocolado-no-stf-e-pode-ter-aval-ainda-em-2026/",
+     "hora": "20/12 14h28",
+     "lide": "Segundo apurou a reportagem, ministro Dias Toffoli, relator das ações que questionam o calendário da reforma, já está a par da proposta, que prevê transferir de 1º de janeiro para 1º de março de 2027 cobrança dos novos tributos"
+    }
+   ]
+  },
   {
    "tipo": "pauta",
    "pid": "lula-troca-chanceler-itamaraty",
@@ -44,15 +74,57 @@
      "hora": "20/12 15h32"
     }
    ]
+  },
+  {
+   "tipo": "novo",
+   "titulo": "Senado dos EUA aprova mais restrições à exportação de chips após escândalo da Nvidia",
+   "secao": "mundo",
+   "n_fontes": 4,
+   "motivo": "assunto novo: 4 veículos em 90 min (mundo)",
+   "chave": [
+    "aprova",
+    "chips",
+    "escandalo",
+    "eua",
+    "exportacao",
+    "nvidia",
+    "restricoes",
+    "senado"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Senado dos EUA aprova mais restrições à exportação de chips após escândalo da Nvidia",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/20/eua-restricoes-exportacao-chips.ghtml",
+     "hora": "20/12 16h09",
+     "lide": "O pacote prevê verificar a localização de chips para a IA e ampliar a fiscalização das vendas ao exterior. Câmara dos Representantes pode votar as medidas nesta segunda-feira (21)."
+    },
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "Senado dos EUA aprova mais restrições à exportação de chips após escândalo da Nvidia",
+     "url": "https://www.cartacapital.com.br/mundo/senado-dos-eua-aprova-mais-restricoes-a-exportacao-de-chips-apos-escandalo-da-nvidia/",
+     "hora": "20/12 15h56",
+     "lide": "A medida pode provocar uma reação negativa da China e reacender o conflito comercial entre as duas potências"
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Senado dos EUA aprova mais restrições à exportação de chips após escândalo da Nvidia",
+     "url": "https://jovempan.com.br/mundo/senado-dos-eua-aprova-mais-restricoes-a-exportacao-de-chips-apos-escandalo-da-nvidia/",
+     "hora": "20/12 15h45",
+     "lide": "Se a Câmara dos Representantes não aprovar os textos, o Congresso terá que recomeçar o processo em janeiro, quando terá uma nova composição, de maioria democrata"
+    }
+   ]
   }
  ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Premier League: Arsenal bate United por 3 x 2 e afunda o rival na lanterna",
+   "assunto": "Manchester United perde do Arsenal e fica na lanterna da Premier League",
    "secao": null,
-   "n_fontes": 3,
+   "n_fontes": 4,
    "fontes": [
+    "folha",
     "ge",
     "met",
     "oglobo"
@@ -60,6 +132,12 @@
    "ja_e_breve": false,
    "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "Folha Esporte",
+     "titulo": "Manchester United perde do Arsenal e fica na lanterna da Premier League",
+     "url": "https://redir.folha.com.br/redir/online/esporte/rss091/*https://www1.folha.uol.com.br/esporte/2026/12/manchester-united-perde-do-arsenal-e-fica-na-lanterna-da-premier-league.shtml",
+     "hora": "20/12 16h13"
+    },
     {
      "veiculo": "Metrópoles",
      "titulo": "Premier League: Arsenal bate United por 3 x 2 e afunda o rival na lanterna",
@@ -79,21 +157,28 @@
      "hora": "20/12 15h35"
     }
    ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-20T15:36-03:00"
+   "n_fontes_90min": 4,
+   "ultima_iso": "2026-12-20T16:13-03:00"
   },
   {
    "assunto": "Senado dos EUA aprova mais restrições à exportação de chips após escândalo da Nvidia",
    "secao": "mundo",
-   "n_fontes": 3,
+   "n_fontes": 4,
    "fontes": [
     "cc",
     "ex",
+    "g1",
     "jp"
    ],
    "ja_e_breve": false,
    "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Senado dos EUA aprova mais restrições à exportação de chips após escândalo da Nvidia",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/20/eua-restricoes-exportacao-chips.ghtml",
+     "hora": "20/12 16h09"
+    },
     {
      "veiculo": "CartaCapital",
      "titulo": "Senado dos EUA aprova mais restrições à exportação de chips após escândalo da Nvidia",
@@ -113,8 +198,8 @@
      "hora": "20/12 15h04"
     }
    ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-20T15:56-03:00"
+   "n_fontes_90min": 4,
+   "ultima_iso": "2026-12-20T16:09-03:00"
   },
   {
    "assunto": "'Vingadores: Doutor Destino' se torna segunda maior estreia global da história",
@@ -198,7 +283,7 @@
    "ultima_iso": "2026-12-20T15:09-03:00"
   },
   {
-   "assunto": "Lula confirma permanência de Margareth Menezes na Cultura após pressão de artistas por mudanças",
+   "assunto": "Lula mantém Margareth Menezes no Ministério da Cultura e rebate críticas à sua gestão; cantora agradece",
    "secao": "politica",
    "n_fontes": 2,
    "fontes": [
@@ -210,7 +295,7 @@
    "manchetes": [
     {
      "veiculo": "O Globo",
-     "titulo": "Lula confirma permanência de Margareth Menezes na Cultura após pressão de artistas por mudanças",
+     "titulo": "Lula mantém Margareth Menezes no Ministério da Cultura e rebate críticas à sua gestão; cantora agradece",
      "url": "https://oglobo.globo.com/cultura/noticia/2026/12/20/lula-confirma-permanencia-de-margareth-menezes-na-cultura-apos-pressao-de-artistas-por-mudancas.ghtml",
      "hora": "20/12 16h01"
     },
@@ -304,6 +389,34 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-20T16:01-03:00"
+  },
+  {
+   "assunto": "Serginho Hondjakoff, campeão de 'A Fazenda 18', ganha documentário",
+   "secao": "economia",
+   "n_fontes": 2,
+   "fontes": [
+    "ex",
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Serginho Hondjakoff, campeão de 'A Fazenda 18', ganha documentário",
+     "url": "https://exame.com/pop/serginho-hondjakoff-campeao-de-a-fazenda-18-ganha-documentario/",
+     "hora": "20/12 16h08"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Serginho Hondjakoff, campeão de 'A Fazenda 18', ganha documentário; relembre polêmicas",
+     "url": "https://oglobo.globo.com/cultura/noticia/2026/12/20/serginho-hondjakoff-campeao-de-a-fazenda-18-ganha-documentario-relembre-polemicas.ghtml",
+     "hora": "20/12 14h40"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-20T16:08-03:00",
+   "lixo": true
   },
   {
    "assunto": "A avaliação de Michel Temer sobre o ano de 2026",
@@ -466,6 +579,26 @@
    "ultima_iso": "2026-12-20T15:13-03:00"
   },
   {
+   "assunto": "Após temporal e estragos, BH recebe novo alerta severo de chuva",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Após temporal e estragos, BH recebe novo alerta severo de chuva",
+     "url": "https://www.metropoles.com/minas-gerais/apos-temporal-e-estragos-bh-recebe-novo-alerta-severo-de-chuva",
+     "hora": "20/12 16h14"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-20T16:14-03:00"
+  },
+  {
    "assunto": "Após transplante de rim, deputado federal eleito Cláudio Mitidieri recebe alta médica",
    "secao": "politica",
    "n_fontes": 1,
@@ -484,6 +617,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-20T15:03-03:00"
+  },
+  {
+   "assunto": "Aritmética do perdão em Caracas",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Aritmética do perdão em Caracas",
+     "url": "https://revistaoeste.com/mundo/marcio-coimbra-aritmetica-do-perdao-em-caracas/",
+     "hora": "20/12 16h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-20T16:00-03:00"
   },
   {
    "assunto": "As empresas chinesas que estão contratando jovens africanos para jogar videogames",
@@ -526,6 +679,26 @@
    "ultima_iso": "2026-12-20T15:00-03:00"
   },
   {
+   "assunto": "Atlético-PI anuncia renovações de Bruno Lambão e Kaio Muvuka para temporada 2027",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Atlético-PI anuncia renovações de Bruno Lambão e Kaio Muvuka para temporada 2027",
+     "url": "https://ge.globo.com/pi/futsal/noticia/2026/12/20/atletico-pi-anuncia-renovacoes-de-bruno-lambao-e-kaio-muvuka-para-temporada-2027.ghtml",
+     "hora": "20/12 16h05"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-20T16:05-03:00"
+  },
+  {
    "assunto": "Autoridades do Irã prendem 26 pessoas antes de completar um ano de onda de protestos",
    "secao": "mundo",
    "n_fontes": 1,
@@ -544,6 +717,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-20T15:49-03:00"
+  },
+  {
+   "assunto": "Bebê do Acre tem alta da UTI após retirar grão milho do pulmão em SC",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Bebê do Acre tem alta da UTI após retirar grão milho do pulmão em SC",
+     "url": "https://g1.globo.com/sc/santa-catarina/noticia/2026/12/20/bebe-acre-alta-uti-grao-milho-pulmao-sc.ghtml",
+     "hora": "20/12 16h10"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-20T16:10-03:00"
   },
   {
    "assunto": "Brasileira que casou no exterior precisa registrar o casamento no Brasil e descobre que o documento estrangeiro só tem validade aqui com tradução juramentada feita por tradutor ofi",
@@ -624,107 +817,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-20T16:00-03:00"
-  },
-  {
-   "assunto": "Caminhoneiro segue pela faixa da esquerda na rodovia de pista dupla e descobre que veículo lento e pesado tem de rodar pela direita",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Caminhoneiro segue pela faixa da esquerda na rodovia de pista dupla e descobre que veículo lento e pesado tem de rodar pela direita",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/caminhoneiro-segue-pela-faixa-da-esquerda-na-rodovia-de-pista-dupla-e-descobre-que-veiculo-lento-e-pesado-tem-de-rodar-pela-direita/",
-     "hora": "20/12 15h53"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-20T15:53-03:00"
-  },
-  {
-   "assunto": "Campeão Paralímpico da Rio 2016 é morto na guerra da Ucrânia, diz site",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Campeão Paralímpico da Rio 2016 é morto na guerra da Ucrânia, diz site",
-     "url": "https://ge.globo.com/paralimpiadas/noticia/2026/12/20/campeao-paralimpico-da-rio-2016-e-morto-em-guerra-da-ucrania-diz-site.ghtml",
-     "hora": "20/12 15h35"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-20T15:35-03:00"
-  },
-  {
-   "assunto": "Capital nacional dos cavalos de corrida ingleses por lei, a cidade gaúcha na fronteira com o Uruguai nasceu de um acampamento militar em 1811",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Capital nacional dos cavalos de corrida ingleses por lei, a cidade gaúcha na fronteira com o Uruguai nasceu de um acampamento militar em 1811",
-     "url": "https://oantagonista.com.br/ladooa/turismo/capital-nacional-dos-cavalos-de-corrida-ingleses-por-lei-a-cidade-gaucha-na-fronteira-com-o-uruguai-nasceu-de-um-acampamento-militar-em-1811/",
-     "hora": "20/12 14h43"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-20T14:43-03:00"
-  },
-  {
-   "assunto": "Card raro de Michael Jordan é leiloado por R$ 31 milhões e bate recorde",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "im"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Card raro de Michael Jordan é leiloado por R$ 31 milhões e bate recorde",
-     "url": "https://www.infomoney.com.br/consumo/card-raro-de-michael-jordan-e-leiloado-por-r-31-milhoes-e-bate-recorde/",
-     "hora": "20/12 15h07"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-20T15:07-03:00"
-  },
-  {
-   "assunto": "Cliente compra uma geladeira anunciada por um preço muito baixo no site, a loja cancela o pedido alegando erro e ele descobre como a Justiça trata a oferta com preço errado",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Cliente compra uma geladeira anunciada por um preço muito baixo no site, a loja cancela o pedido alegando erro e ele descobre como a Justiça trata a oferta com preço errado",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/cliente-compra-uma-geladeira-anunciada-por-um-preco-muito-baixo-no-site-a-loja-cancela-o-pedido-alegando-erro-e-ele-descobre-como-a-justica-trata-a-oferta-com-preco-errado/",
-     "hora": "20/12 16h03"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-20T16:03-03:00",
-   "lixo": true
   }
  ],
  "em_pautas": {
@@ -743,6 +835,12 @@
      "titulo": "EUA emitem alertas de perigo para voos em zona que inclui espaço aéreo de Cuba",
      "url": "https://www.cnnbrasil.com.br/internacional/eua-emitem-alertas-de-perigo-para-voos-em-zona-que-inclui-espaco-aereo-de-cuba/",
      "hora": "20/12 15h39"
+    },
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Ditador de Cuba promete ‘inferno na Terra’ em caso de invasão",
+     "url": "https://revistaoeste.com/mundo/ditador-de-cuba-promete-inferno-na-terra-em-caso-de-invasao/",
+     "hora": "20/12 16h20"
     }
    ]
   },
@@ -809,6 +907,24 @@
      "titulo": "Acordo para adiar reforma tributária chega ao STF",
      "url": "https://oantagonista.com.br/brasil/acordo-para-adiar-reforma-tributaria-chega-ao-stf/",
      "hora": "20/12 15h49"
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Adiamento da reforma tributária: veja o que muda para as empresas",
+     "url": "https://www.infomoney.com.br/business/adiamento-da-reforma-tributaria-veja-o-que-muda-para-as-empresas/",
+     "hora": "20/12 16h17"
+    }
+   ]
+  },
+  "medina-tetracampeao-mundial-surfe-2026": {
+   "secao": "esportes",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Gabriel Medina posta mensagem ao acordar após tetra mundial: \"Foi e está sendo irado demais\"",
+     "url": "https://ge.globo.com/surfe/wsl/noticia/2026/12/20/gabriel-medina-posta-mensagem-ao-acordar-apos-tetra-mundial-foi-e-esta-sendo-irado-demais.ghtml",
+     "hora": "20/12 16h10"
     }
    ]
   }
@@ -816,21 +932,28 @@
  "novos_relatos": {
   "reforma-tributaria-adiamento-pedido": {
    "n": 6,
-   "n_fontes": 5,
+   "n_fontes": 6,
    "fontes": [
     "antag",
     "bdf",
     "estadao",
     "gp",
+    "im",
     "valor"
    ],
    "n_fontes_90min": 3,
-   "ultima": "20/12 15h49",
-   "ultima_iso": "2026-12-20T15:49-03:00",
+   "ultima": "20/12 16h17",
+   "ultima_iso": "2026-12-20T16:17-03:00",
    "pauta_atualizada_em": "2026-12-20T06:52-03:00",
-   "horas_sem_atualizar": 9.3,
+   "horas_sem_atualizar": 9.5,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Adiamento da reforma tributária: veja o que muda para as empresas",
+     "url": "https://www.infomoney.com.br/business/adiamento-da-reforma-tributaria-veja-o-que-muda-para-as-empresas/",
+     "hora": "20/12 16h17"
+    },
     {
      "veiculo": "O Antagonista",
      "titulo": "Acordo para adiar reforma tributária chega ao STF",
@@ -860,12 +983,6 @@
      "titulo": "Governo federal propõe adiar início da reforma tributária após pressão de setores econômicos",
      "url": "https://www.brasildefato.com.br/2026/12/20/governo-federal-propoe-adiar-inicio-da-reforma-tributaria-apos-pressao-de-setores-economicos/",
      "hora": "20/12 11h22"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "O que ainda falta ser definido na reforma tributária. Entenda",
-     "url": "https://valor.globo.com/legislacao/noticia/2026/12/20/o-que-ainda-falta-ser-definido-na-reforma-tributaria-entenda.ghtml",
-     "hora": "20/12 10h00"
     }
    ]
   },
@@ -879,7 +996,7 @@
    "ultima": "20/12 13h12",
    "ultima_iso": "2026-12-20T13:12-03:00",
    "pauta_atualizada_em": "2026-12-18T09:54-03:00",
-   "horas_sem_atualizar": 54.2,
+   "horas_sem_atualizar": 54.4,
    "principal": false,
    "manchetes": [
     {
@@ -902,7 +1019,7 @@
    "ultima": "20/12 15h48",
    "ultima_iso": "2026-12-20T15:48-03:00",
    "pauta_atualizada_em": "2026-12-20T14:55-03:00",
-   "horas_sem_atualizar": 1.2,
+   "horas_sem_atualizar": 1.4,
    "principal": true,
    "manchetes": [
     {
@@ -932,20 +1049,27 @@
    ]
   },
   "cuba-diaz-canel-inferno-invasao-eua": {
-   "n": 4,
-   "n_fontes": 3,
+   "n": 5,
+   "n_fontes": 4,
    "fontes": [
     "bdf",
     "cnn",
-    "icl"
+    "icl",
+    "oeste"
    ],
    "n_fontes_90min": 2,
-   "ultima": "20/12 15h39",
-   "ultima_iso": "2026-12-20T15:39-03:00",
+   "ultima": "20/12 16h20",
+   "ultima_iso": "2026-12-20T16:20-03:00",
    "pauta_atualizada_em": "2026-12-19T18:26-03:00",
-   "horas_sem_atualizar": 21.7,
+   "horas_sem_atualizar": 21.9,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Ditador de Cuba promete ‘inferno na Terra’ em caso de invasão",
+     "url": "https://revistaoeste.com/mundo/ditador-de-cuba-promete-inferno-na-terra-em-caso-de-invasao/",
+     "hora": "20/12 16h20"
+    },
     {
      "veiculo": "CNN Brasil",
      "titulo": "EUA emitem alertas de perigo para voos em zona que inclui espaço aéreo de Cuba",
@@ -972,6 +1096,27 @@
     }
    ]
   },
+  "medina-tetracampeao-mundial-surfe-2026": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "20/12 16h10",
+   "ultima_iso": "2026-12-20T16:10-03:00",
+   "pauta_atualizada_em": "2026-12-19T18:02-03:00",
+   "horas_sem_atualizar": 22.3,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Gabriel Medina posta mensagem ao acordar após tetra mundial: \"Foi e está sendo irado demais\"",
+     "url": "https://ge.globo.com/surfe/wsl/noticia/2026/12/20/gabriel-medina-posta-mensagem-ao-acordar-apos-tetra-mundial-foi-e-esta-sendo-irado-demais.ghtml",
+     "hora": "20/12 16h10"
+    }
+   ]
+  },
   "raizen-venda-distribuicao-combustiveis": {
    "n": 1,
    "n_fontes": 1,
@@ -982,7 +1127,7 @@
    "ultima": "20/12 11h00",
    "ultima_iso": "2026-12-20T11:00-03:00",
    "pauta_atualizada_em": "2026-12-19T20:30-03:00",
-   "horas_sem_atualizar": 19.6,
+   "horas_sem_atualizar": 19.8,
    "principal": true,
    "manchetes": [
     {
@@ -1004,7 +1149,7 @@
    "ultima": "20/12 14h36",
    "ultima_iso": "2026-12-20T14:36-03:00",
    "pauta_atualizada_em": "2026-12-19T21:01-03:00",
-   "horas_sem_atualizar": 19.1,
+   "horas_sem_atualizar": 19.3,
    "principal": false,
    "manchetes": [
     {
@@ -1031,7 +1176,7 @@
    "ultima": "20/12 11h53",
    "ultima_iso": "2026-12-20T11:53-03:00",
    "pauta_atualizada_em": "2026-12-19T22:00-03:00",
-   "horas_sem_atualizar": 18.1,
+   "horas_sem_atualizar": 18.3,
    "principal": false,
    "manchetes": [
     {
@@ -1070,7 +1215,7 @@
    "ultima": "20/12 14h33",
    "ultima_iso": "2026-12-20T14:33-03:00",
    "pauta_atualizada_em": "2026-12-20T14:33-03:00",
-   "horas_sem_atualizar": 1.6,
+   "horas_sem_atualizar": 1.8,
    "principal": false,
    "manchetes": [
     {
@@ -1092,7 +1237,7 @@
    "ultima": "20/12 15h00",
    "ultima_iso": "2026-12-20T15:00-03:00",
    "pauta_atualizada_em": "2026-12-20T13:07-03:00",
-   "horas_sem_atualizar": 3.0,
+   "horas_sem_atualizar": 3.2,
    "principal": false,
    "manchetes": [
     {
@@ -1342,31 +1487,6 @@
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
-   "assunto": "Senado dos EUA aprova mais restrições à exportação de chips após escândalo da Nvidia",
-   "secao": "mundo",
-   "n_fontes": 3,
-   "manchetes": [
-    {
-     "veiculo": "CartaCapital",
-     "titulo": "Senado dos EUA aprova mais restrições à exportação de chips após escândalo da Nvidia",
-     "url": "https://www.cartacapital.com.br/mundo/senado-dos-eua-aprova-mais-restricoes-a-exportacao-de-chips-apos-escandalo-da-nvidia/",
-     "hora": "20/12 15h56"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Senado dos EUA aprova mais restrições à exportação de chips após escândalo da Nvidia",
-     "url": "https://jovempan.com.br/mundo/senado-dos-eua-aprova-mais-restricoes-a-exportacao-de-chips-apos-escandalo-da-nvidia/",
-     "hora": "20/12 15h45"
-    },
-    {
-     "veiculo": "Exame",
-     "titulo": "Senado dos EUA aprova novas restrições à exportação de chips após escândalo da Nvidia",
-     "url": "https://exame.com/mundo/senado-dos-eua-aprova-novas-restricoes-a-exportacao-de-chips-apos-escandalo-da-nvidia/",
-     "hora": "20/12 15h04"
-    }
-   ]
-  },
-  {
    "assunto": "Jovem é morto e duas pessoas são baleadas em festa no interior de São Paulo",
    "secao": "brasil",
    "n_fontes": 2,
@@ -1386,13 +1506,13 @@
    ]
   },
   {
-   "assunto": "Lula confirma permanência de Margareth Menezes na Cultura após pressão de artistas por mudanças",
+   "assunto": "Lula mantém Margareth Menezes no Ministério da Cultura e rebate críticas à sua gestão; cantora agradece",
    "secao": "politica",
    "n_fontes": 2,
    "manchetes": [
     {
      "veiculo": "O Globo",
-     "titulo": "Lula confirma permanência de Margareth Menezes na Cultura após pressão de artistas por mudanças",
+     "titulo": "Lula mantém Margareth Menezes no Ministério da Cultura e rebate críticas à sua gestão; cantora agradece",
      "url": "https://oglobo.globo.com/cultura/noticia/2026/12/20/lula-confirma-permanencia-de-margareth-menezes-na-cultura-apos-pressao-de-artistas-por-mudancas.ghtml",
      "hora": "20/12 16h01"
     },
@@ -1465,30 +1585,30 @@
  "ultima_rodada": "2026-12-20T15:13-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
-  "CNN Brasil": "ok: 60 itens, 59 nas últimas 10 h",
+  "CNN Brasil": "ok: 60 itens, 56 nas últimas 10 h",
   "Agência Brasil": "ok: 10 itens, 10 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
   "g1 Política": "ok: 100 itens, 6 nas últimas 10 h",
   "g1 Economia": "ok: 100 itens, 3 nas últimas 10 h",
-  "g1 Mundo": "ok: 100 itens, 15 nas últimas 10 h",
+  "g1 Mundo": "ok: 100 itens, 16 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
-  "ge": "ok: 100 itens, 95 nas últimas 10 h",
-  "Folha Poder": "ok: 100 itens, 7 nas últimas 10 h",
-  "Folha Mercado": "ok: 100 itens, 12 nas últimas 10 h",
-  "Folha Cotidiano": "ok: 100 itens, 9 nas últimas 10 h",
-  "Folha Mundo": "ok: 100 itens, 5 nas últimas 10 h",
+  "ge": "ok: 100 itens, 97 nas últimas 10 h",
+  "Folha Poder": "ok: 100 itens, 6 nas últimas 10 h",
+  "Folha Mercado": "ok: 100 itens, 9 nas últimas 10 h",
+  "Folha Cotidiano": "ok: 100 itens, 8 nas últimas 10 h",
+  "Folha Mundo": "ok: 100 itens, 6 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
-  "Folha Esporte": "ok: 100 itens, 3 nas últimas 10 h",
+  "Folha Esporte": "ok: 100 itens, 4 nas últimas 10 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 10 h",
-  "BBC News Brasil": "ok: 31 itens, 7 nas últimas 10 h",
+  "BBC News Brasil": "ok: 31 itens, 8 nas últimas 10 h",
   "Agência Senado": "falhou: URLError(TimeoutError('timed out'))",
   "Agência Câmara": "falhou: URLError(TimeoutError('timed out'))",
   "Estadão Política": "ok: 20 itens, 4 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 4 nas últimas 10 h",
-  "Estadão Brasil": "ok: 20 itens, 7 nas últimas 10 h",
+  "Estadão Brasil": "ok: 20 itens, 6 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 4 nas últimas 10 h",
-  "O Globo": "ok: 100 itens, 73 nas últimas 10 h",
+  "O Globo": "ok: 100 itens, 70 nas últimas 10 h",
   "Valor Econômico": "ok: 100 itens, 21 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
