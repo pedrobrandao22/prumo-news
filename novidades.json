@@ -1,20 +1,73 @@
 {
- "gerado": "2026-12-20T10:00-03:00",
+ "gerado": "2026-12-20T10:12-03:00",
  "desde": "2026-12-20T06:42-03:00",
  "feed_atualizado_em": "2026-12-20T09:13:00-03:00",
  "resumo": {
-  "manchetes": 242,
-  "assuntos_novos_relevantes": 5,
-  "assuntos_novos": 208,
+  "manchetes": 282,
+  "assuntos_novos_relevantes": 6,
+  "assuntos_novos": 244,
   "pautas_com_novidade": 5,
   "pautas_com_novidade_3_fontes": 0,
   "pautas_com_relatos": 5,
-  "acionar_itens": 0,
+  "acionar_itens": 1,
   "ja_avaliados": 2
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (208 assuntos fora do feed, 5 pautas com relatos, 2 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 3 veículos em 90 min (politica)",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Tereza Cristina aposta em votos da esquerda para superar “direita raiz” na disputa pelo Senado",
+   "secao": "politica",
+   "n_fontes": 3,
+   "motivo": "assunto novo: 3 veículos em 90 min (politica)",
+   "chave": [
+    "acordo",
+    "alcolumbre",
+    "aposta",
+    "atrair",
+    "comando",
+    "cristina",
+    "descarta",
+    "direita",
+    "disputa",
+    "entrevista",
+    "esquerda",
+    "leia",
+    "marinho",
+    "raiz",
+    "senado",
+    "senadores",
+    "superar",
+    "tereza",
+    "votariam",
+    "votos"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Tereza Cristina aposta em votos da esquerda para superar “direita raiz” na disputa pelo Senado",
+     "url": "https://www.gazetadopovo.com.br/republica/tereza-cristina-aposta-em-votos-da-esquerda-para-superar-direita-raiz-na-disputa-pelo-senado/",
+     "hora": "20/12 09h57",
+     "lide": "Tereza Cristina defende candidatura única da direita contra Alcolumbre, que já conta com o apoio do PT, MDB e da federação União Brasil-PP."
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Tereza Cristina diz que pode atrair senadores que não votariam em Marinho na disputa pelo comando do Senado; leia entrevista",
+     "url": "https://valor.globo.com/politica/noticia/2026/12/20/tereza-cristina-diz-que-pode-atrair-senadores-que-no-votariam-em-marinho-na-disputa-pelo-comando-do-senado-leia-entrevista.ghtml",
+     "hora": "20/12 09h41",
+     "lide": "Senadora aposta em perfil moderado para atrair votos do centro e defende mudanças nos ritos e na condução da Casa"
+    },
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Tereza Cristina descarta acordo com Alcolumbre na disputa pelo comando do Senado",
+     "url": "https://oantagonista.com.br/brasil/tereza-cristina-descarta-acordo-com-alcolumbre-na-disputa-pelo-comando-do-senado/",
+     "hora": "20/12 09h00"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
@@ -187,6 +240,40 @@
    ],
    "n_fontes_90min": 3,
    "ultima_iso": "2026-12-20T08:46-03:00"
+  },
+  {
+   "assunto": "Tereza Cristina aposta em votos da esquerda para superar “direita raiz” na disputa pelo Senado",
+   "secao": "politica",
+   "n_fontes": 3,
+   "fontes": [
+    "antag",
+    "gp",
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Tereza Cristina aposta em votos da esquerda para superar “direita raiz” na disputa pelo Senado",
+     "url": "https://www.gazetadopovo.com.br/republica/tereza-cristina-aposta-em-votos-da-esquerda-para-superar-direita-raiz-na-disputa-pelo-senado/",
+     "hora": "20/12 09h57"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Tereza Cristina diz que pode atrair senadores que não votariam em Marinho na disputa pelo comando do Senado; leia entrevista",
+     "url": "https://valor.globo.com/politica/noticia/2026/12/20/tereza-cristina-diz-que-pode-atrair-senadores-que-no-votariam-em-marinho-na-disputa-pelo-comando-do-senado-leia-entrevista.ghtml",
+     "hora": "20/12 09h41"
+    },
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Tereza Cristina descarta acordo com Alcolumbre na disputa pelo comando do Senado",
+     "url": "https://oantagonista.com.br/brasil/tereza-cristina-descarta-acordo-com-alcolumbre-na-disputa-pelo-comando-do-senado/",
+     "hora": "20/12 09h00"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-20T09:57-03:00"
   },
   {
    "assunto": "As adolescentes vulneráveis recrutadas pela Rússia para envenenar soldados na Ucrânia",
@@ -379,60 +466,6 @@
    "ultima_iso": "2026-12-20T09:36-03:00"
   },
   {
-   "assunto": "Taxar big techs vai ajudar a reequilibrar as contas públicas do Brasil?",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "cnn",
-    "p360"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Taxar big techs vai ajudar a reequilibrar as contas públicas do Brasil?",
-     "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/taxar-big-techs-vai-ajudar-a-reequilibrar-as-contas-publicas-do-brasil/",
-     "hora": "20/12 08h35"
-    },
-    {
-     "veiculo": "Poder360",
-     "titulo": "Como o Brasil quer fazer as big techs pagarem por notícias com IA",
-     "url": "https://www.poder360.com.br/poder-midia/como-o-brasil-quer-fazer-as-big-techs-pagarem-por-noticias-com-ia/",
-     "hora": "20/12 08h20"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-20T08:35-03:00"
-  },
-  {
-   "assunto": "Tereza Cristina diz que pode atrair senadores que não votariam em Marinho na disputa pelo comando do Senado; leia entrevista",
-   "secao": "politica",
-   "n_fontes": 2,
-   "fontes": [
-    "antag",
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Tereza Cristina diz que pode atrair senadores que não votariam em Marinho na disputa pelo comando do Senado; leia entrevista",
-     "url": "https://valor.globo.com/politica/noticia/2026/12/20/tereza-cristina-diz-que-pode-atrair-senadores-que-no-votariam-em-marinho-na-disputa-pelo-comando-do-senado-leia-entrevista.ghtml",
-     "hora": "20/12 09h41"
-    },
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Tereza Cristina descarta acordo com Alcolumbre na disputa pelo comando do Senado",
-     "url": "https://oantagonista.com.br/brasil/tereza-cristina-descarta-acordo-com-alcolumbre-na-disputa-pelo-comando-do-senado/",
-     "hora": "20/12 09h00"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-20T09:41-03:00"
-  },
-  {
    "assunto": "\"Maceta\", \"cega\"? Conheça as 'gírias' nortistas que o rapper Wiu aprende com a namorada em vídeo",
    "secao": null,
    "n_fontes": 1,
@@ -493,6 +526,26 @@
    "ultima_iso": "2026-12-20T10:00-03:00"
   },
   {
+   "assunto": "49% são a favor e 41% são contra cotas em universidades",
+   "secao": "educacao",
+   "n_fontes": 1,
+   "fontes": [
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "49% são a favor e 41% são contra cotas em universidades",
+     "url": "https://www.poder360.com.br/poderdata/49-sao-a-favor-e-41-sao-contra-cotas-em-universidades/",
+     "hora": "20/12 10h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-20T10:00-03:00"
+  },
+  {
    "assunto": "A 2 horas de catamarã de Salvador, a cidade baiana espalhada por 26 ilhas guarda a praia que o Tripadvisor colocou em 4º lugar no mundo",
    "secao": null,
    "n_fontes": 1,
@@ -513,6 +566,26 @@
    "ultima_iso": "2026-12-20T08:43-03:00"
   },
   {
+   "assunto": "A infraestrutura financeira da América Latina evoluiu; falta avançar na tokenização de ativos",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "ex"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "A infraestrutura financeira da América Latina evoluiu; falta avançar na tokenização de ativos",
+     "url": "https://exame.com/future-of-money/a-infraestrutura-financeira-da-america-latina-evoluiu-falta-avancar-na-tokenizacao-de-ativos/",
+     "hora": "20/12 10h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-20T10:00-03:00"
+  },
+  {
    "assunto": "A nova tendência nas passarelas e nos tapetes vermelhos: o resgate dos chapéus exagerados",
    "secao": null,
    "n_fontes": 1,
@@ -531,6 +604,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-20T08:00-03:00"
+  },
+  {
+   "assunto": "A tecnologia que permite ver através das paredes (usando apenas um roteador wi-fi)",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "bbc"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "BBC News Brasil",
+     "titulo": "A tecnologia que permite ver através das paredes (usando apenas um roteador wi-fi)",
+     "url": "https://www.bbc.com/portuguese/articles/cwq6eezny8yvo?at_medium=RSS&at_campaign=rss",
+     "hora": "20/12 09h59"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-20T09:59-03:00"
   },
   {
    "assunto": "A trajetória de Rafaela Mesanelli, a brasileira que conquistou o Bolshoi",
@@ -633,24 +726,24 @@
    "ultima_iso": "2026-12-20T09:13-03:00"
   },
   {
-   "assunto": "AfD: partido de extrema direita na Alemanha pode estar com futuro ameaçado",
-   "secao": "mundo",
+   "assunto": "Acre no ge: veja os principais destaques do esporte acreano na última semana",
+   "secao": "esportes",
    "n_fontes": 1,
    "fontes": [
-    "met"
+    "ge"
    ],
-   "ja_e_breve": true,
+   "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Metrópoles",
-     "titulo": "AfD: partido de extrema direita na Alemanha pode estar com futuro ameaçado",
-     "url": "https://www.metropoles.com/mundo/afd-partido-de-extrema-direita-na-alemanha-pode-estar-com-futuro-ameacado",
-     "hora": "20/12 07h04"
+     "veiculo": "ge",
+     "titulo": "Acre no ge: veja os principais destaques do esporte acreano na última semana",
+     "url": "https://ge.globo.com/ac/noticia/2026/12/20/acre-no-ge-veja-os-principais-destaques-do-esporte-acreano-na-ultima-semana.ghtml",
+     "hora": "20/12 09h30"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-20T07:04-03:00"
+   "ultima_iso": "2026-12-20T09:30-03:00"
   },
   {
    "assunto": "Afastada de Xuxa, Bárbara Borges agradece mobilização por sua participação no show 'O último voo da nave' e diz compreender negativa: 'Estarei na plateia'",
@@ -711,46 +804,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-20T07:00-03:00"
-  },
-  {
-   "assunto": "Ainda sob impasse, STF deixa para 2027 decisões sobre Master, ministros e diretor da PF",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "veja"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Veja",
-     "titulo": "Ainda sob impasse, STF deixa para 2027 decisões sobre Master, ministros e diretor da PF",
-     "url": "https://veja.abril.com.br/politica/ainda-sob-impasse-stf-deixa-para-2027-decisoes-sobre-master-ministros-e-diretor-da-pf/",
-     "hora": "20/12 08h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-20T08:00-03:00"
-  },
-  {
-   "assunto": "Aluno-soldado se ajoelha e surpreende namorada com pedido de casamento durante cerimônia da PM no TO; VÍDEO",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Aluno-soldado se ajoelha e surpreende namorada com pedido de casamento durante cerimônia da PM no TO; VÍDEO",
-     "url": "https://g1.globo.com/to/tocantins/noticia/2026/12/20/aluno-soldado-se-ajoelha-e-surpreende-namorada-com-pedido-de-casamento-durante-cerimonia-da-pm-no-to-video.ghtml",
-     "hora": "20/12 07h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-20T07:00-03:00"
   }
  ],
  "em_pautas": {
@@ -796,6 +849,12 @@
     },
     {
      "veiculo": "Exame",
+     "titulo": "Pix entre pessoas físicas vai ser taxado com o split payment? Veja quando há imposto",
+     "url": "https://exame.com/invest/minhas-financas/pix-entre-pessoas-fisicas-vai-ser-taxado-com-o-split-payment-veja-quando-ha-imposto/",
+     "hora": "20/12 10h00"
+    },
+    {
+     "veiculo": "Exame",
      "titulo": "Desconto no Pix vai acabar? O efeito do split payment, da reforma tributária, no seu bolso",
      "url": "https://exame.com/invest/minhas-financas/desconto-no-pix-vai-acabar-entenda-o-efeito-do-split-payment-da-reforma-tributaria/",
      "hora": "20/12 08h06"
@@ -805,6 +864,12 @@
      "titulo": "O que muda com o possível adiamento da reforma tributária, segundo especialistas",
      "url": "https://valor.globo.com/brasil/noticia/2026/12/20/o-que-muda-com-o-adiamento-da-reforma-tributaria-segundo-especialistas.ghtml",
      "hora": "20/12 09h23"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "O que ainda falta ser definido na reforma tributária. Entenda",
+     "url": "https://valor.globo.com/legislacao/noticia/2026/12/20/o-que-ainda-falta-ser-definido-na-reforma-tributaria-entenda.ghtml",
+     "hora": "20/12 10h00"
     }
    ]
   },
@@ -835,7 +900,7 @@
  },
  "novos_relatos": {
   "reforma-tributaria-adiamento-pedido": {
-   "n": 3,
+   "n": 4,
    "n_fontes": 3,
    "fontes": [
     "ex",
@@ -843,12 +908,18 @@
     "valor"
    ],
    "n_fontes_90min": 3,
-   "ultima": "20/12 09h23",
-   "ultima_iso": "2026-12-20T09:23-03:00",
+   "ultima": "20/12 10h00",
+   "ultima_iso": "2026-12-20T10:00-03:00",
    "pauta_atualizada_em": "2026-12-20T06:52-03:00",
-   "horas_sem_atualizar": 3.1,
+   "horas_sem_atualizar": 3.3,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "O que ainda falta ser definido na reforma tributária. Entenda",
+     "url": "https://valor.globo.com/legislacao/noticia/2026/12/20/o-que-ainda-falta-ser-definido-na-reforma-tributaria-entenda.ghtml",
+     "hora": "20/12 10h00"
+    },
     {
      "veiculo": "Valor Econômico",
      "titulo": "O que muda com o possível adiamento da reforma tributária, segundo especialistas",
@@ -879,7 +950,7 @@
    "ultima": "20/12 10h00",
    "ultima_iso": "2026-12-20T10:00-03:00",
    "pauta_atualizada_em": "2026-12-18T23:29-03:00",
-   "horas_sem_atualizar": 34.5,
+   "horas_sem_atualizar": 34.7,
    "principal": false,
    "manchetes": [
     {
@@ -902,7 +973,7 @@
    "ultima": "20/12 09h52",
    "ultima_iso": "2026-12-20T09:52-03:00",
    "pauta_atualizada_em": "2026-12-19T18:26-03:00",
-   "horas_sem_atualizar": 15.6,
+   "horas_sem_atualizar": 15.8,
    "principal": true,
    "manchetes": [
     {
@@ -935,7 +1006,7 @@
    "ultima": "20/12 09h48",
    "ultima_iso": "2026-12-20T09:48-03:00",
    "pauta_atualizada_em": "2026-12-19T21:01-03:00",
-   "horas_sem_atualizar": 13.0,
+   "horas_sem_atualizar": 13.2,
    "principal": false,
    "manchetes": [
     {
@@ -956,7 +1027,7 @@
    "ultima": "20/12 08h07",
    "ultima_iso": "2026-12-20T08:07-03:00",
    "pauta_atualizada_em": "2026-12-19T22:00-03:00",
-   "horas_sem_atualizar": 12.0,
+   "horas_sem_atualizar": 12.2,
    "principal": false,
    "manchetes": [
     {
@@ -1131,60 +1202,41 @@
      "hora": "20/12 08h58"
     }
    ]
-  },
-  {
-   "assunto": "Tereza Cristina diz que pode atrair senadores que não votariam em Marinho na disputa pelo comando do Senado; leia entrevista",
-   "secao": "politica",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Tereza Cristina diz que pode atrair senadores que não votariam em Marinho na disputa pelo comando do Senado; leia entrevista",
-     "url": "https://valor.globo.com/politica/noticia/2026/12/20/tereza-cristina-diz-que-pode-atrair-senadores-que-no-votariam-em-marinho-na-disputa-pelo-comando-do-senado-leia-entrevista.ghtml",
-     "hora": "20/12 09h41"
-    },
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Tereza Cristina descarta acordo com Alcolumbre na disputa pelo comando do Senado",
-     "url": "https://oantagonista.com.br/brasil/tereza-cristina-descarta-acordo-com-alcolumbre-na-disputa-pelo-comando-do-senado/",
-     "hora": "20/12 09h00"
-    }
-   ]
   }
  ],
  "ultima_rodada": "2026-12-20T09:13-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
-  "CNN Brasil": "ok: 60 itens, 20 nas últimas 10 h",
+  "CNN Brasil": "ok: 60 itens, 24 nas últimas 10 h",
   "Agência Brasil": "ok: 10 itens, 2 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
-  "g1 Política": "ok: 100 itens, 5 nas últimas 10 h",
-  "g1 Economia": "ok: 100 itens, 13 nas últimas 10 h",
+  "g1 Política": "ok: 100 itens, 3 nas últimas 10 h",
+  "g1 Economia": "ok: 100 itens, 8 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 8 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
-  "ge": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
+  "ge": "ok: 100 itens, 39 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 2 nas últimas 10 h",
-  "Folha Mercado": "ok: 100 itens, 3 nas últimas 10 h",
-  "Folha Cotidiano": "ok: 100 itens, 5 nas últimas 10 h",
-  "Folha Mundo": "ok: 100 itens, 1 nas últimas 10 h",
+  "Folha Mercado": "ok: 100 itens, 5 nas últimas 10 h",
+  "Folha Cotidiano": "ok: 100 itens, 6 nas últimas 10 h",
+  "Folha Mundo": "ok: 100 itens, 2 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 0 nas últimas 10 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 10 h",
-  "BBC News Brasil": "ok: 31 itens, 2 nas últimas 10 h",
+  "BBC News Brasil": "ok: 31 itens, 3 nas últimas 10 h",
   "Agência Senado": "falhou: URLError(TimeoutError('timed out'))",
   "Agência Câmara": "falhou: URLError(TimeoutError('timed out'))",
   "Estadão Política": "ok: 20 itens, 3 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 6 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 5 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 5 nas últimas 10 h",
-  "O Globo": "ok: 100 itens, 100 nas últimas 10 h",
-  "Valor Econômico": "ok: 100 itens, 10 nas últimas 10 h",
+  "O Globo": "ok: 100 itens, 95 nas últimas 10 h",
+  "Valor Econômico": "ok: 100 itens, 12 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 0 nas últimas 10 h",
   "DW Brasil": "ok: 64 itens, 1 nas últimas 10 h",
-  "Gazeta do Povo República": "ok: 64 itens, 0 nas últimas 10 h",
+  "Gazeta do Povo República": "ok: 49 itens, 1 nas últimas 10 h",
   "Gazeta do Povo Economia": "ok: 24 itens, 2 nas últimas 10 h",
   "Revista Oeste": "ok: 10 itens, 6 nas últimas 10 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 10 h",
