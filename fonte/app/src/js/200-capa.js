@@ -225,11 +225,21 @@ function cp225Agenda(){const hj=hojeSP(),am=somaDias(hj,1),fds=fimDeSemana();
 document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-cp225]");if(!t)return;const b=(FEED&&FEED.breves||[])[+t.dataset.cp225];if(!b)return;
   try{uso("cp225_alto")}catch(x){}
   try{if(b.texto&&typeof ct222Abre==="function")ct222Abre(b.url);else abrirUrgente(+t.dataset.cp225)}catch(x){}});
+/* 228 (21/12, regra aprovada pelo Pedro: "depois de 48 horas sem fato novo, a notícia sai da Capa e fica só na busca e
+   em Para acompanhar, a não ser que seja cobertura ampla"). Vale para destaques, relacionadas e listas das seções; a
+   manchete é escolha da rodada e fica. "Ao vivo" e cobertura ampla não saem. A notícia continua na seção ("Ver a
+   seção"), no Feed, na busca e, se tem página de cobertura, em "Para acompanhar". Se sobrarem menos de 10 notícias
+   com fato recente (feriado, madrugada sem rodada), a regra não se aplica, para a Capa não esvaziar.
+   Para desfazer: ET228.on=false. */
+var ET228={on:true,horas:48,minimo:10};
+function cp228Velha(p){try{if(!ET228.on||!p||p.status==="ao_vivo"||p.ampla===true)return false;const t=cp225Ult(p);return !!t&&Date.now()-t>ET228.horas*3600e3}catch(e){return false}}
+function cp228Vale(ps){try{return !!ET228.on&&(ps||[]).filter(p=>!cp228Velha(p)).length>=ET228.minimo}catch(e){return false}}
 function renderCapa(){nm186EmDia();
   const desenha=()=>{const v=$("#v-capa");if(!v)return;carregarCapaFixa();
   if(!FEED){if(v.querySelector(".cp.f4-pre"))return;  /* 121: o alto da Capa já desenhado com o feed-leve fica até a Capa de verdade */
   if(v.querySelector(".cp-sk.ab141-sk")&&!v.querySelector(".cpi"))return;v.innerHTML=`<div class="gut cp"><div class="cp-top"><span class="word">prumo<small>NEWS</small></span><span class="cp-ed ab141-sk-ed" aria-hidden="true">Edição da noite · dom, 00 de nov</span></div><div class="cp-sk ab141-sk" role="status" aria-label="Carregando a Capa"><i class="ab141-sk-art"></i><i style="height:11px;width:34%"></i><i style="height:26px;width:94%"></i><i style="height:26px;width:88%"></i><i style="height:26px;width:52%"></i><i style="height:14px;width:97%"></i><i style="height:14px;width:91%"></i><i style="height:14px;width:62%"></i></div></div>`;return}
-  const {ps,ord,man,dest,fixa,linha}=capaEscolha();const L=lente();
+  const esc0=capaEscolha();const {ps,ord,man,fixa,linha}=esc0;const L=lente();
+  const v228=cp228Vale(ps),velha=p=>v228&&cp228Velha(p),dest=(esc0.dest||[]).filter(p=>!velha(p));
   const usados=new Set([man,...dest].filter(Boolean).map(p=>p.id));
   const vivo=ps.filter(p=>p.status==="ao_vivo");
   let h=`<div class="gut cp"><header class="cp-top"><span class="word">prumo<small>NEWS</small></span><span class="cp-ed">${esc(capaEdicao())}${FEED.contagem?" · "+esc(FEED.contagem):""}</span></header>`;
@@ -237,7 +247,7 @@ function renderCapa(){nm186EmDia();
   if(man){const u=ultimaAtualizacao(man)||man.hora;
     const meta=`<span class="cp-meta">${cobStatus(man)}${u?`<span>${esc(atualizadoTxt(u))}</span>`:""}${fixa?`<span class="cp-fixa">Fixada</span>`:""}</span>`;
     h+=cpItem(man,{tam:"man",sub:true,arte:true,linha:L==="neutro"?linha:"",meta});
-    const tm=temaDe(man);const rel=ps.filter(p=>p!==man&&!usados.has(p.id)&&(tm&&temaDe(p)===tm)/* 25/11: só o mesmo assunto (o subtema juntava a posse com a 6×1) */).slice(0,2);
+    const tm=temaDe(man);const rel=ps.filter(p=>p!==man&&!usados.has(p.id)&&!velha(p)&&(tm&&temaDe(p)===tm)/* 25/11: só o mesmo assunto (o subtema juntava a posse com a 6×1) */).slice(0,2);
     if(rel.length){rel.forEach(p=>usados.add(p.id));h+=`<div class="cp-rel"><span>Relacionadas</span>${rel.map(p=>cpItem(p,{tam:"rel"})).join("")}</div>`}}
   /* 208: "Acabou de sair" logo depois da manchete */
   try{h+=ac208HTML("capa")}catch(e){}
@@ -246,10 +256,10 @@ function renderCapa(){nm186EmDia();
   h+=capaIndicadores();
   const agTopo=ET225.on&&ET225.agenda;if(agTopo){try{h+=cp225Agenda()}catch(e){}}
   const NSEC={politica:5,economia:5};const naTela=new Set(usados);  /* 224: o que já apareceu como cartão */
-  SECS().forEach(s=>{const l=ord.filter(p=>secOf(p)===s.id&&!usados.has(p.id)).slice(0,NSEC[s.id]||3);if(!l.length)return;
+  SECS().forEach(s=>{const l=ord.filter(p=>secOf(p)===s.id&&!usados.has(p.id)&&!velha(p)).slice(0,NSEC[s.id]||3);if(!l.length)return;
     l.forEach(p=>naTela.add(p.id));
     h+=`<div class="cp-h"><h3><i style="background:${secCor(s.id)}"></i>${esc(s.nome)}</h3><button type="button" data-capasec="${esc(s.id)}">Ver a seção ›</button></div><div class="cp-sl">${l.map((p,i)=>cpItem(p,{tam:i?"li":"um",sub:!i,arte:true})).join("")}</div>`});
-  const acomp=ps.filter(p=>typeof cobTemPagina==="function"&&cobTemPagina(p)&&!(CP224.on&&naTela.has(p.id))).sort((a,b)=>tms(ultimaAtualizacao(b)||b.hora)-tms(ultimaAtualizacao(a)||a.hora)).slice(0,CP224.on?5:8);
+  const acomp=ps.filter(p=>typeof cobTemPagina==="function"&&cobTemPagina(p)&&!(CP224.on&&naTela.has(p.id))).sort((a,b)=>tms(ultimaAtualizacao(b)||b.hora)-tms(ultimaAtualizacao(a)||a.hora)).slice(0,CP224.on&&!v228?5:8);
   try{if(typeof ct222Capa==="function")h+=ct222Capa()}catch(e){}  /* 222/223 (03/12): "Mais notícias", as curtas por seção, logo depois das seções e antes de "Para acompanhar" (Pedro) */
   if(acomp.length)h+=`<div class="cp-h"><h3>Para acompanhar</h3></div><ul class="cp-l">${acomp.map(p=>{const et=cobEtapaAtual(p);return `<li><button type="button" data-cobpag="${esc(p.id)}"><span class="s">${esc(quando(ultimaAtualizacao(p)||p.hora))}</span><b>${esc(temaDe(p)||versao(p,L).titulo)}${et?" · "+esc(et):p.status==="ao_vivo"?" · ao vivo":p.status==="encerrada"?" · encerrada":""}</b></button></li>`}).join("")}</ul>`;
   const ult=CP224.on?tickerItens(14).filter(i=>!naTela.has(i.pid)).slice(0,5):tickerItens(8);

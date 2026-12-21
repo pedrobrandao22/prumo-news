@@ -60,7 +60,7 @@ const INIT = `(() => {
 })();`;
 
 // marcação comparável: sem o desenho da arte (o 121 não tem as cenas), sem os detalhes que a foto ganha ao carregar
-function norm(h) { return String(h || '').replace(/ f4-pre/g, '').replace(/(<svg[^>]*>)[\s\S]*?<\/svg>/g, '$1</svg>').replace(/ onerror="[^"]*"/g, '').replace(/ data-cr170="[^"]*"/g, '').replace(/ class="ok"/g, '').replace(/ class="ag-entra"/g, '') }
+function norm(h) { return String(h || '').replace(/ f4-pre/g, '').replace(/(<svg[^>]*>)[\s\S]*?<\/svg>/g, '$1</svg>').replace(/ onerror="[^"]*"/g, '').replace(/ data-cr170="[^"]*"/g, '').replace(/ class="ok"/g, '').replace(/ class="ag-entra"/g, '').replace(/ data-agsig="[^"]*"/g, '').replace(/;animation-delay:-[\d.]+s/g, '') }  // 226 (21/12): a faixa pronta guarda a assinatura e continua de onde a antecipada estava
 
 (async () => {
   fs.rmSync(DIR, { recursive: true, force: true }); fs.cpSync(path.join(__dirname, '..', 'site'), DIR, { recursive: true });
