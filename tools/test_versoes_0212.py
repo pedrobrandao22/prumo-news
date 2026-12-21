@@ -84,12 +84,45 @@ class Versoes(unittest.TestCase):
             rc, out = roda(VS.cmd_lista, [a])
         s.assertIn("[a] politica", out); s.assertNotIn("[b]", out); s.assertIn("1 de 2 com Direita e Esquerda", out)
         F["pautas"][0].update(direita=V, esquerda=V)
-        for p in F["pautas"]: p["hora"] = "2026-11-20T10:00:00-03:00"
+        for p in F["pautas"]:
+            p["hora"] = "2026-11-20T10:00:00-03:00"
+            if p["secao"] != "brasil": p.update(direita=dict(V, materia="x"), esquerda=dict(V, materia="x")); p["materia_ref"] = VS.assinatura(p)
         with tempfile.TemporaryDirectory() as d:
             a = os.path.join(d, "f.json"); json.dump(F, open(a, "w"))
             rc, out = roda(VS.cmd_lista, [a])
         s.assertTrue(out.startswith("NADA A FAZER"), out)
 
+
+    def test_materia_completa(s):
+        # 21/12: notícias de Política e Economia do alto da Capa ganham a matéria inteira de cada lado
+        d = {"titulo": "Corte é pouco diante do gasto", "texto": "O corte de 10 bilhões é pouco.", "pontos": ["Um.", "Dois.", "Três."]}
+        e = {"titulo": "Corte atinge serviços", "texto": "O corte de 10 bilhões pesa nos serviços.", "pontos": ["Um.", "Dois.", "Três."]}
+        p = P("a", "politica", direita=dict(d), esquerda=dict(e), o_que_muda="A direita x; a esquerda y.", prioridade=90)
+        p["versoes_ref"] = VS.assinatura(p)
+        q = P("b", "esportes", prioridade=80)
+        F = {"pautas": [p, q]}
+        s.assertEqual([x["id"] for x in VS.topo_materia(F)], ["a"])
+        s.assertEqual(VS.falta_materia(p), "escrever")
+        with tempfile.TemporaryDirectory() as dd:
+            f = os.path.join(dd, "f.json"); json.dump(F, open(f, "w"))
+            rc, out = roda(VS.cmd_lista, [f])
+            s.assertIn("MATÉRIA COMPLETA", out); s.assertIn("[a] politica", out); s.assertNotIn("NADA A FAZER", out)
+        par = "O governo cortou 10 bilhões do Orçamento na terça (1), e a conta ainda não fecha para quem paga imposto. "
+        m = "\n".join([par * 2] * 4)
+        rc, out, ops = s._patch(F, {"a": {"d": {"m": m}, "e": {"m": m}}})
+        s.assertEqual(rc, 0, out)
+        cam = {o["path"] for o in ops}
+        s.assertTrue({"direita.materia", "esquerda.materia", "materia_ref"} <= cam, cam)
+        for ruim, trecho in (({"a": {"d": {"m": m}}}, "DOIS lados"), ({"a": {"d": {"m": "Curta."}, "e": {"m": m}}}, "caracteres"),
+                             ({"a": {"d": {"m": m.replace("\n", " ")}, "e": {"m": m}}}, "parágrafo"),
+                             ({"a": {"d": {"m": m + "\nPara a direita, é pouco."}, "e": {"m": m}}}, "sem dizer o lado"),
+                             ({"a": {"d": {"m": m.replace("10 bilhões", "50 bilhões")}, "e": {"m": m}}}, "números")):
+            rc, out, ops = s._patch({"pautas": [json.loads(json.dumps(p)), q]}, ruim)
+            s.assertEqual(rc, 1, out); s.assertIn(trecho, out)
+        p["direita"]["materia"] = m; p["esquerda"]["materia"] = m; p["materia_ref"] = VS.assinatura(p)
+        s.assertEqual(VS.falta_materia(p), "")
+        p["atualizacoes"] = [{"hora": "2026-12-02T12:00:00-03:00", "texto": "Fato novo."}]
+        s.assertEqual(VS.falta_materia(p), "atualizar")
 
 if __name__ == "__main__":
     unittest.main()
