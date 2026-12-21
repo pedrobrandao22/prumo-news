@@ -184,6 +184,14 @@ class Feed:
             if ks == ["o_que_se_sabe"] and not (isinstance(val, list) and all(isinstance(x, str) and x.strip() for x in val)):
                 raise Recusa("o_que_se_sabe é uma lista de 3 a 5 frases confirmadas (manual 12, EM ANDAMENTO)")
             if ks == ["origem"] and val not in ("agenda", "alerta"): raise Recusa("origem deve ser agenda ou alerta (manual 12)")
+            if ks and ks[0] in ("direita", "esquerda") and val is not None:
+                # 21/12 (pedido do Pedro): a versão lê como um jornal daquele lado, sem dizer "Para a direita, …" nem "a esquerda vê…"
+                try:
+                    import versoes as _VS
+                    alvo = val if ks == [ks[0]] else ({ks[1]: val} if len(ks) == 2 else None)
+                    rt = _VS.rotulos(alvo, p) if isinstance(alvo, dict) else []
+                except ImportError: rt = []
+                if rt: raise Recusa(f"[{p['id']}] {ks[0]}: escreva como um jornal desse lado escreveria, sem dizer o lado: tire {', '.join(repr(x) for x in rt)} (manual 2c, VOZ DAS VERSÕES)")
             if ks == ["foto_busca"]: val = foto_busca_ok(val)
             if ks == ["foto_fora"] and not (isinstance(val, list) and len(val) <= 12 and all(isinstance(u, str) and u.startswith("https://") for u in val)):
                 raise Recusa("foto_fora é a lista de endereços das fotos recusadas para a notícia; use a operação foto_troca (manual 13)")

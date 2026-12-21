@@ -59,6 +59,27 @@ def nums(s):
     return out
 
 
+# 21/12 (pedido do Pedro): a versão é escrita como um JORNAL daquele lado escreveria, numa leitura natural. O título, o
+# texto e os pontos não dizem "Para a direita, …", "a esquerda vê…", "esse campo" nem "esse lado". As palavras direita e
+# esquerda só entram quando fazem parte do próprio fato (estão no título ou no texto neutro: "frente de esquerda vence…").
+ROTULO = re.compile(r"\b(direita|esquerda|direitistas?|esquerdistas?|(?:[dn]?es[st]e|[dn]?aquele) (?:campo|lado)|campo (?:conservador|progressista)|"
+                    r"conservadores (?:veem|v[eê]m|dizem|criticam|defendem|destacam|avaliam|apontam|cobram)|progressistas (?:veem|v[eê]m|dizem|criticam|defendem|destacam|avaliam|apontam|cobram))\b", re.I)
+
+
+def rotulos(v, p):
+    """Palavras de rótulo de lado na versão v (dict titulo/texto/pontos) que não fazem parte do fato da notícia p."""
+    if not isinstance(v, dict): return []
+    n = (p or {}).get("neutro") or {}
+    base = norm(" ".join([str(n.get("titulo") or ""), str(n.get("texto") or "")]))
+    txt = " ".join([str(v.get("titulo") or ""), str(v.get("texto") or "")] + [x for x in (v.get("pontos") or []) if isinstance(x, str)])
+    out = []
+    for m in ROTULO.finditer(txt):
+        w = m.group(0).lower()
+        if w in ("direita", "esquerda") and re.search(r"\b" + w + r"\b", base): continue
+        if w not in out: out.append(w)
+    return out
+
+
 def completa(v):
     return isinstance(v, dict) and bool(v.get("titulo")) and bool(v.get("texto"))
 
@@ -91,6 +112,7 @@ def classifica(p, nov):
     if sec not in SECOES_SEMPRE + SECOES_SE_POLITICA: return ""
     d, e = completa(p.get("direita")), completa(p.get("esquerda"))
     if d and e:
+        if rotulos(p.get("direita"), p) or rotulos(p.get("esquerda"), p): return "reescrever"   # voz antiga ("Para a direita, …")
         ref = p.get("versoes_ref")
         if ref == assinatura(p): return ""
         if not ref:
@@ -122,13 +144,16 @@ def cmd_lista(args):
         except Exception: nov = None
     # Política e Economia primeiro; dentro de cada grupo, da maior prioridade para a menor
     ps = sorted((p for p in F.get("pautas") or [] if isinstance(p, dict)), key=lambda p: (p.get("secao") not in SECOES_SEMPRE, -(p.get("prioridade") or 0)))
-    esc, aju = [], []
+    esc, aju, ree = [], [], []
     for p in ps:
         c = classifica(p, nov)
         if c == "escrever": esc.append(p)
+        elif c == "reescrever": ree.append(p)
         elif c == "ajustar": aju.append(p)
     total = sum(1 for p in ps if p.get("secao") in SECOES_SEMPRE)
     com = sum(1 for p in ps if p.get("secao") in SECOES_SEMPRE and completa(p.get("direita")) and completa(p.get("esquerda")))
+    REE = {p.get("id") for p in ree}
+    esc = esc + ree   # as que faltam primeiro; depois as que estão na voz antiga
     if not esc and not aju:
         print(f"NADA A FAZER · Política e Economia: {com} de {total} com Direita e Esquerda"); return 0
     resto = max(0, len(esc) + len(aju) - mx)
@@ -145,7 +170,8 @@ def cmd_lista(args):
         print("direita publicou: " + ("; ".join(m["d"]) or "nada"))
         print("esquerda publicou: " + ("; ".join(m["e"]) or "nada"))
         for la, nome in (("direita", "direita"), ("esquerda", "esquerda")):
-            if completa(p.get(la)): print(f"{nome} já escrita (mantenha; mande só o outro lado e o c): {p[la].get('titulo')}")
+            if p.get("id") in REE: print(f"{nome} está na voz antiga (REESCREVA d e e inteiros, como jornal desse lado, sem dizer o lado): {p[la].get('titulo')}")
+            elif completa(p.get(la)): print(f"{nome} já escrita (mantenha; mande só o outro lado e o c): {p[la].get('titulo')}")
     if aju: print("\n== A AJUSTAR (fato novo; mande SÓ o que muda, ou {\"ok\": true}) ==")
     for p in aju:
         n = p.get("neutro") or {}; ats = [a for a in (p.get("atualizacoes") or []) if isinstance(a, dict)]
@@ -205,6 +231,8 @@ def cmd_patch(args):
             if extra: erros.append(f"[{pid}] {la}: números que não estão nos fatos da notícia: {sorted(extra)} (use só os fatos dados)"); ruim = True
             for asp in re.findall(r"[“\"«]([^”\"»]{12,})[”\"»]", vt):   # fala entre aspas só se já está nos fatos da notícia
                 if norm(asp) not in norm(base): erros.append(f"[{pid}] {la}: frase entre aspas que não está nos fatos (não atribua fala a ninguém): “{asp[:50]}”"); ruim = True
+            rt = rotulos(novo, p)
+            if rt: erros.append(f"[{pid}] {la}: escreva como um jornal desse lado escreveria, sem dizer o lado: tire {', '.join(repr(x) for x in rt)} do título, do texto e dos pontos (nada de 'Para a {la}, …', 'a {la} vê…', 'esse campo')"); ruim = True
             if norm(novo["titulo"]) == norm(n.get("titulo")): erros.append(f"[{pid}] {la}: o título é igual ao neutro; dê o foco desse lado"); ruim = True
             if novo != atual:
                 mudou = True
@@ -216,6 +244,8 @@ def cmd_patch(args):
         if ruim: continue
         if not (completa(p.get("direita")) and completa(p.get("esquerda"))):
             erros.append(f"[{pid}] precisa das duas versões (d e e)"); continue
+        velha = [la for la in ("direita", "esquerda") if rotulos(p.get(la), p)]
+        if velha: erros.append(f"[{pid}] {' e '.join(velha)} ainda na voz antiga (diz o lado no texto): mande essa versão inteira reescrita"); continue
         c = r.get("c")
         if isinstance(c, str) and c.strip():
             cn = norm(c)

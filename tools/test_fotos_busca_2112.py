@@ -44,7 +44,8 @@ banco["termos"]["gabriel medina"] = {"termo": "Gabriel Medina", "fotos": [foto("
 banco["termos"]["surfe campeonato"] = {"termo": "surfe campeonato", "fotos": [foto("s1")], "buscado": (AG - timedelta(hours=2)).isoformat(), "buscas": 1}
 banco["termos"]["cachalote"] = {"termo": "cachalote", "fotos": [], "buscado": (AG - timedelta(hours=30)).isoformat(), "buscas": 1}
 pl = B.plano(feed, banco, AG)
-ok([x[1] for x in pl] == ["cachalote"] and pl[0][3] == 50, "plano: cheio não busca; pobre há menos de 20 h espera; vazio de ontem tenta de novo, mais fundo", pl)
+ok([x[1] for x in pl] == ["cachalote"] and pl[0][3] == 0, "plano: cheio não busca; pobre há menos de 20 h espera; vazio de ontem tenta de novo", pl)
+ok([x[1:3] for x in B.plano(feed, banco, AG, extras=["surfe campeonato"])][0] == ("surfe campeonato", 3), "plano: pedido à mão procura já, mesmo buscado há pouco")
 feed["pautas"][0]["foto_fora"] = [foto(f"m{i}")["url"] for i in (1, 2, 3)]
 pl = B.plano(feed, banco, AG)
 ok(pl[0][1] == "Gabriel Medina" and pl[0][2] == 4 and pl[0][3] == 50, "plano: fotos recusadas → procura mais", pl)
@@ -83,4 +84,56 @@ ps = V.pendencias_fotos(f2, banco)
 ok([p["tipo"] for p in ps] == ["sem_foto_busca", "foto_busca_vazia"] and "c, d, e" in ps[0]["texto"] and ps[1]["pid"] == "b", "pendências: sem termo e termo vazio", ps)
 for p in f2["pautas"]: p["foto_busca"] = ["Gabriel Medina"]
 ok(V.pendencias_fotos(f2, banco) == [], "tudo com termo e foto: sem pendência")
+
+# 6. Agência Brasil: lista, crédito, índice, candidatas e arquivo de download
+item = lambda pg, leg, aut, tit: f'''<div class="galeria-item">\n <a href="https://agenciabrasil.ebc.com.br/foto/2026-12/{pg}" class="">\n <img src="/x.gif" alt="a" title="{aut}">\n <noscript><img src="https://imagens.ebc.com.br/abc=/0x270/https://agenciabrasil.ebc.com.br/x.jpg" alt="a" title="{tit}"></noscript>\n <div class="titulo-foto">\n {leg} </div>\n <div class="autor-foto">{aut}</div>\n </a>\n</div><!-- END scald=1 -->'''
+H0 = item("banco-central-1797699569", "Brasília/DF 19/12/2026 - Fachada do Banco Central. Foto: Rafa N/Agência Brasil", "Rafa N/Agência Brasil", "Banco Central") + \
+     item("banco-central-1797699569-0", "Brasília/DF - Fachada do Banco Central, outro ângulo", "Rafa N/Agência Brasil", "Banco Central") + \
+     item("haddad-cafe-1797513460-1", "Brasília - O ministro Fernando Haddad fala do Banco Central em café com jornalistas", "José Cruz/Agência Brasil", "Ministro da Fazenda toma café") + \
+     item("jogo-3", "Lance do jogo", "Fulano/Reuters/Direitos Reservados", "Jogo") + item("posse-4", "Posse do ministro. Foto: Ricardo S/PR", "Ricardo S/PR", "Posse") + \
+     item("show-5", "Show em Brasília - Divulgação", "Maria/Agência Brasil", "Show")
+its = B.ebc_lista(H0)
+ok([x["pagina"].split("/")[-1] for x in its] == ["banco-central-1797699569", "banco-central-1797699569-0", "haddad-cafe-1797513460-1"], "Agência Brasil: só crédito 'Fotógrafo/Agência Brasil', sem direitos reservados nem divulgação", its)
+pedidos_get = []
+def get(u):
+    pedidos_get.append(u)
+    if "page=2" in u: raise OSError("erro 500")
+    return H0 if u.endswith("/fotos") else ""
+ind, ne = B.ebc_atualiza({}, AG, get)
+ok(ne == 3 and len(ind["fotos"]) == 3 and ind["fundo"] == 2 and ind["atualizado"], "índice novo: guarda as 3; a página que falhou fica para a próxima execução", ind.get("fundo"))
+n0 = len(pedidos_get); ind2, ne2 = B.ebc_atualiza(dict(ind, fundo=40), AG + timedelta(minutes=30), get)
+ok(ne2 == 0 and len(pedidos_get) == n0, "índice atualizado há menos de 2 h e acervo completo: não vai ao site")
+n0 = len(pedidos_get); ind3, ne3 = B.ebc_atualiza(dict(ind, fundo=40), AG + timedelta(hours=3), get)
+ok(ne3 == 0 and len(pedidos_get) == n0 + 1, "sem foto nova: para na 1ª página")
+def get_ruim(u): raise OSError("fora")
+ind4, _ = B.ebc_atualiza(dict(ind, fundo=40), AG + timedelta(hours=3), get_ruim)
+ok(ind4["atualizado"] == ind["atualizado"] and len(ind4["fotos"]) == 3, "site fora: não perde o índice e tenta de novo na próxima execução")
+cs = B.ebc_candidatas("Banco Central", ind, set())
+ok([c["pagina"].split("/")[-1] for c in cs] == ["banco-central-1797699569", "haddad-cafe-1797513460-1"], "candidatas: termo no título primeiro; uma por ensaio", cs)
+ok(B.ebc_candidatas("Fernando Haddad", ind, set())[0]["titulo"].startswith("Ministro") and B.ebc_candidatas("Gabriel Medina", ind, set()) == [], "candidatas pela legenda; sem termo, nada")
+PAGF = '<meta name="description" content="Fachada" /><a href="https://imagens.ebc.com.br/Liv=/1024x768/https://agenciabrasil.ebc.com.br/sites/x/img_1.jpg?itok=J_D?download" class="download-btn">   <span>Download Web (1024x768)</span></a>'
+f = B.ebc_foto(cs[0], "Banco Central", lambda u: PAGF)
+ok(f["url"].endswith("img_1.jpg?itok=J_D") and f["credito"] == "Foto de arquivo: Rafa N/Agência Brasil" and f["fonte"] == "Agência Brasil" and f["pagina"] == cs[0]["pagina"], "foto: arquivo 'Download Web' e crédito", f)
+ok(B.ebc_foto(cs[0], "x", lambda u: "<html>sem botão</html>") is None, "sem botão de download (foto de parceira): não usa")
+
+# 7. pedidos do Leitor: recusa a foto no ar, põe os termos na frente, vale uma vez por dia
+import leitor_fotos as LF
+fd = {"pautas": [{"id": "a", "prioridade": 90, "neutro": {"titulo": "Fux suspende decisão de Fachin sobre câmara"}, "foto_busca": ["Supremo Tribunal Federal"]},
+                 {"id": "b", "prioridade": 50, "neutro": {"titulo": "Turistas estrangeiros gastaram um recorde no Brasil"}}]}
+res, av = LF.confere(fd, [{"noticia": "a", "mostrar": ["Luiz Fux"], "motivo": "a foto é do Fachin"},
+                          {"noticia": "Turistas estrangeiros gastaram um recorde no Brasil", "mostrar": "turistas Cristo Redentor"},
+                          {"noticia": "não existe essa notícia aqui", "mostrar": ["x y z"]}, {"noticia": "b", "mostrar": ["outra"]},
+                          {"noticia": "a", "mostrar": ["https://x.com/a.jpg"]}], "2026-12-22")
+ok([x["id"] for x in res["pedidos"]] == ["a", "b"] and res["pedidos"][1]["mostrar"] == ["turistas Cristo Redentor"] and len(av) == 1, "leitor_fotos: acha por id e por título, tira repetido e inválido", (res, av))
+d = tempfile.mkdtemp(); cam = os.path.join(d, "leitor-fotos.json"); json.dump(res, open(cam, "w"))
+bk = {"termos": {}, "pedidos": {"velha": {"fora": ["https://x/1.jpg"], "termos": [], "dia": "2026-12-01"}}}
+mapa = {"a": {"url": "https://upload.wikimedia.org/x/fachin.jpg"}, "b": {"url": "https://upload.wikimedia.org/x/soja.jpg"}}
+ok(B.le_pedidos(cam, bk, fd, mapa) == 2 and "velha" not in bk["pedidos"], "pedidos novos entram; o de notícia que saiu da edição some")
+ok(bk["pedidos"]["a"]["fora"] == ["https://upload.wikimedia.org/x/fachin.jpg"] and bk["pedidos"]["a"]["termos"] == ["Luiz Fux"], "pedido: recusa a foto no ar e guarda os termos", bk["pedidos"]["a"])
+mapa["a"] = {"url": "https://upload.wikimedia.org/x/fux.jpg"}
+ok(B.le_pedidos(cam, bk, fd, mapa) == 0 and bk["pedidos"]["a"]["fora"] == ["https://upload.wikimedia.org/x/fachin.jpg"], "o mesmo pedido não recusa a foto NOVA na execução seguinte")
+ps = B.junta_pedidos(copy.deepcopy(fd["pautas"]), bk)
+ok(ps[0]["foto_busca"] == ["Luiz Fux", "Supremo Tribunal Federal"] and ps[0]["foto_fora"] == ["https://upload.wikimedia.org/x/fachin.jpg"] and ps[1]["foto_busca"] == ["turistas Cristo Redentor"], "junta: termos do Leitor na frente dos da notícia", ps[0])
+ok("foto_busca" not in fd["pautas"][1], "o feed de verdade não é tocado")
+ok([x[1] for x in B.plano({"pautas": ps}, bk, AG)] == ["Luiz Fux", "Supremo Tribunal Federal", "turistas Cristo Redentor"], "os termos pedidos entram na fila de busca")
 print(f"test_fotos_busca_2112: {N[0]} ok")

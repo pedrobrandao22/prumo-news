@@ -9,7 +9,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 import versoes as VS  # noqa: E402
 
-V = {"titulo": "Título de lado", "texto": "Para esse lado, o fato pesa.", "pontos": ["Um.", "Dois.", "Três."]}
+V = {"titulo": "Título de lado", "texto": "O fato pesa no bolso de quem paga a conta.", "pontos": ["Um.", "Dois.", "Três."]}
 
 
 def P(i, sec, t="Governo corta 10 bilhões do Orçamento", **k):
@@ -48,8 +48,8 @@ class Versoes(unittest.TestCase):
 
     def test_patch_escreve(s):
         F = {"pautas": [P("a", "politica")]}
-        r = {"a": {"d": {"t": "Corte é pouco diante do gasto", "x": "Para a direita, cortar 10 bilhões é pouco.", "p": ["Um.", "Dois.", "Três."]},
-                   "e": {"t": "Corte atinge serviços públicos", "x": "Para a esquerda, o corte pesa nos serviços.", "p": ["Um.", "Dois.", "Três."]},
+        r = {"a": {"d": {"t": "Corte é pouco diante do gasto", "x": "Cortar 10 bilhões é pouco diante do tamanho do gasto.", "p": ["Um.", "Dois.", "Três."]},
+                   "e": {"t": "Corte atinge serviços públicos", "x": "O corte pesa nos serviços de quem mais precisa.", "p": ["Um.", "Dois.", "Três."]},
                    "c": "A direita destaca que é pouco; a esquerda, o peso nos serviços."}}
         rc, out, ops = s._patch(F, r)
         s.assertEqual(rc, 0, out)
@@ -57,8 +57,8 @@ class Versoes(unittest.TestCase):
 
     def test_patch_recusa(s):
         F = {"pautas": [P("a", "politica"), P("z", "esportes")]}
-        base = {"t": "Corte é pouco", "x": "Para a direita, é pouco.", "p": ["Um.", "Dois.", "Três."]}
-        casos = [({"a": {"d": dict(base, x="Para a direita, faltam 50 bilhões."), "e": base, "c": "A direita x; a esquerda y."}}, "números"),
+        base = {"t": "Corte é pouco", "x": "O corte é pouco.", "p": ["Um.", "Dois.", "Três."]}
+        casos = [({"a": {"d": dict(base, x="Faltam 50 bilhões."), "e": base, "c": "A direita x; a esquerda y."}}, "números"),
                  ({"a": {"d": dict(base, x="O ministro disse: “vamos cortar muito mais do que isso”."), "e": base, "c": "A direita x; a esquerda y."}}, "aspas"),
                  ({"a": {"d": base, "c": "A direita x; a esquerda y."}}, "duas versões"),
                  ({"a": {"d": dict(base, p=["Um."]), "e": base, "c": "A direita x; a esquerda y."}}, "3 frases"),
@@ -71,7 +71,7 @@ class Versoes(unittest.TestCase):
 
     def test_patch_ajusta_so_o_que_muda(s):
         p = P("a", "politica", direita=dict(V), esquerda=dict(V), o_que_muda="A direita x; a esquerda y.")
-        rc, out, ops = s._patch({"pautas": [p]}, {"a": {"d": {"x": "Para a direita, o corte de 10 bilhões veio tarde."}}})
+        rc, out, ops = s._patch({"pautas": [p]}, {"a": {"d": {"x": "O corte de 10 bilhões veio tarde."}}})
         s.assertEqual(rc, 0, out)
         s.assertEqual([o["path"] for o in ops], ["direita.texto", "versoes_ref"])                # título, pontos e a esquerda ficam como estavam
         rc, out, ops = s._patch({"pautas": [p]}, {"a": {"ok": True}})
