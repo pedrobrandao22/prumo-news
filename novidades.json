@@ -1,26 +1,26 @@
 {
- "gerado": "2026-12-21T20:03-03:00",
+ "gerado": "2026-12-21T20:14-03:00",
  "desde": "2026-12-21T18:38-03:00",
  "feed_atualizado_em": "2026-12-21T19:14:00-03:00",
  "resumo": {
-  "manchetes": 206,
+  "manchetes": 209,
   "assuntos_novos_relevantes": 2,
-  "assuntos_novos": 158,
-  "pautas_com_novidade": 8,
+  "assuntos_novos": 161,
+  "pautas_com_novidade": 7,
   "pautas_com_novidade_3_fontes": 2,
-  "pautas_com_relatos": 19,
+  "pautas_com_relatos": 17,
   "acionar_itens": 2,
-  "ja_avaliados": 9
+  "ja_avaliados": 7
  },
  "acionar": true,
- "acionar_motivo": "pauta caso-master: 8 veículos em 90 min depois da última atualização; assunto novo: 4 veículos em 90 min (mundo) — hoje só breve",
+ "acionar_motivo": "pauta caso-master: 7 veículos em 90 min depois da última atualização; assunto novo: 5 veículos em 90 min (mundo) — hoje só breve",
  "acionar_itens": [
   {
    "tipo": "pauta",
    "pid": "caso-master",
    "titulo": "Mendonça autoriza inquérito da PF contra Hugo Motta no Caso Master",
-   "n_fontes": 8,
-   "motivo": "pauta caso-master: 8 veículos em 90 min depois da última atualização",
+   "n_fontes": 7,
+   "motivo": "pauta caso-master: 7 veículos em 90 min depois da última atualização",
    "acao": "atualiza: caso-master",
    "manchetes": [
     {
@@ -48,10 +48,10 @@
   },
   {
    "tipo": "novo",
-   "titulo": "ONU escolhe Catherine Pollard como substituta interina de Guterres no comando da ONU",
+   "titulo": "Conselho de Segurança indica Catherine Pollard como secretária-geral interina da ONU",
    "secao": "mundo",
-   "n_fontes": 4,
-   "motivo": "assunto novo: 4 veículos em 90 min (mundo) — hoje só breve",
+   "n_fontes": 5,
+   "motivo": "assunto novo: 5 veículos em 90 min (mundo) — hoje só breve",
    "chave": [
     "burocrata",
     "candidata",
@@ -66,40 +66,37 @@
     "geral",
     "guiana",
     "guterres",
-    "impasse",
     "indica",
     "interina",
-    "meio",
     "onu",
     "pollard",
     "recomenda",
     "secretaria",
     "seguranca",
-    "substituta",
-    "sucessao"
+    "substituta"
    ],
    "ja_e_breve": true,
    "acao": "nova (e tire a breve do mesmo assunto)",
    "manchetes": [
     {
+     "veiculo": "Jovem Pan",
+     "titulo": "Conselho de Segurança indica Catherine Pollard como secretária-geral interina da ONU",
+     "url": "https://jovempan.com.br/mundo/conselho-de-seguranca-indica-catherine-pollard-como-secretaria-geral-interina-da-onu/",
+     "hora": "21/12 20h09",
+     "lide": "Mandato de Guterres expira em 31 de dezembro; Assembleia Geral tem de ratificar a nomeação para que Pollard ocupe o cargo de 1º de janeiro a 28 de fevereiro"
+    },
+    {
+     "veiculo": "Poder360",
+     "titulo": "Conselho da ONU indica Catherine Pollard para secretária-geral interina",
+     "url": "https://www.poder360.com.br/poder-internacional/conselho-da-onu-indica-catherine-pollard-para-secretaria-geral-interina/",
+     "hora": "21/12 20h05",
+     "lide": "Diplomata da Guiana poderá ser a 1ª mulher a liderar a organização; indicação depende do aval da Assembleia Geral. Leia no Poder360."
+    },
+    {
      "veiculo": "Exame",
      "titulo": "ONU escolhe Catherine Pollard como substituta interina de Guterres no comando da ONU",
      "url": "https://exame.com/mundo/onu-escolhe-catherine-pollard-como-substituta-interina-de-guterres-no-comando-da-onu/",
      "hora": "21/12 19h44"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Conselho de Segurança da ONU recomenda candidata da Guiana como secretária-geral interina",
-     "url": "https://www.cnnbrasil.com.br/internacional/conselho-de-seguranca-da-onu-recomenda-candidata-da-guiana-como-secretaria-geral-interina/",
-     "hora": "21/12 19h19",
-     "lide": "Atualmente, Catherine Pollard é subscretária-geral para Estratégia de Gestão, Políticas e Conformidade. Se aprovada na assembleia geral, ela deve assumir o cargo em 1º de janeiro de 2027."
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Conselho de Segurança da ONU indica secretária-geral interina em meio a impasse na sucessão de Guterres",
-     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/21/conselho-de-seguranca-da-onu-indica-secretaria-geral-interina-em-meio-a-impasse-na-sucessao-de-guterres.ghtml",
-     "hora": "21/12 19h08",
-     "lide": "Catherine Pollard, da Guiana, foi indicada para liderar a ONU até o fim de fevereiro, mas nomeação depende de aprovação pela Assembleia Geral"
     }
    ]
   }
@@ -107,18 +104,31 @@
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "ONU escolhe Catherine Pollard como substituta interina de Guterres no comando da ONU",
+   "assunto": "Conselho de Segurança indica Catherine Pollard como secretária-geral interina da ONU",
    "secao": "mundo",
-   "n_fontes": 4,
+   "n_fontes": 5,
    "fontes": [
     "cnn",
     "ex",
     "g1",
-    "oglobo"
+    "jp",
+    "p360"
    ],
    "ja_e_breve": true,
    "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Conselho de Segurança indica Catherine Pollard como secretária-geral interina da ONU",
+     "url": "https://jovempan.com.br/mundo/conselho-de-seguranca-indica-catherine-pollard-como-secretaria-geral-interina-da-onu/",
+     "hora": "21/12 20h09"
+    },
+    {
+     "veiculo": "Poder360",
+     "titulo": "Conselho da ONU indica Catherine Pollard para secretária-geral interina",
+     "url": "https://www.poder360.com.br/poder-internacional/conselho-da-onu-indica-catherine-pollard-para-secretaria-geral-interina/",
+     "hora": "21/12 20h05"
+    },
     {
      "veiculo": "Exame",
      "titulo": "ONU escolhe Catherine Pollard como substituta interina de Guterres no comando da ONU",
@@ -130,22 +140,10 @@
      "titulo": "Conselho de Segurança da ONU recomenda candidata da Guiana como secretária-geral interina",
      "url": "https://www.cnnbrasil.com.br/internacional/conselho-de-seguranca-da-onu-recomenda-candidata-da-guiana-como-secretaria-geral-interina/",
      "hora": "21/12 19h19"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Conselho de Segurança da ONU indica secretária-geral interina em meio a impasse na sucessão de Guterres",
-     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/21/conselho-de-seguranca-da-onu-indica-secretaria-geral-interina-em-meio-a-impasse-na-sucessao-de-guterres.ghtml",
-     "hora": "21/12 19h08"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Burocrata, experiente, esperança para crise: quem é Catherine Pollard, escolhida como secretária-geral interina da ONU",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/21/burocrata-experiente-esperanca-para-crise-quem-e-catherine-pollard-nova-secretaria-geral-da-onu.ghtml",
-     "hora": "21/12 18h40"
     }
    ],
-   "n_fontes_90min": 4,
-   "ultima_iso": "2026-12-21T19:44-03:00"
+   "n_fontes_90min": 5,
+   "ultima_iso": "2026-12-21T20:09-03:00"
   },
   {
    "assunto": "Gilmar Mendes vota contra guerra de decisões monocráticas no STF",
@@ -180,33 +178,6 @@
    ],
    "n_fontes_90min": 3,
    "ultima_iso": "2026-12-21T18:57-03:00"
-  },
-  {
-   "assunto": "Anthropic lança novos modelos de IA após restrições ao Claude provocarem críticas",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "g1",
-    "oglobo"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Anthropic lança novos modelos de IA após restrições ao Claude provocarem críticas",
-     "url": "https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/21/anthropic-lanca-novos-modelos-de-ia-apos-restricoes-ao-claude-provocarem-criticas.ghtml",
-     "hora": "21/12 19h33"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Anthropic, criadora do Claude, lança novos modelos de IA com regras de segurança mais rígidas",
-     "url": "https://g1.globo.com/tecnologia/noticia/2026/12/21/anthropic-novos-modelos.ghtml",
-     "hora": "21/12 18h41"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-21T19:33-03:00"
   },
   {
    "assunto": "Cecília supera Helena e lidera ranking de nomes de bebês em Piracicaba em 2026; veja lista",
@@ -275,6 +246,33 @@
    "ultima_iso": "2026-12-21T19:04-03:00"
   },
   {
+   "assunto": "Chuvas associadas ao El Niño deixam 19 mortos em povoado do Equador",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "folha",
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Mundo",
+     "titulo": "Chuvas associadas ao El Niño deixam 19 mortos em povoado do Equador",
+     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/chuvas-associadas-ao-el-nino-deixam-19-mortos-em-povoado-do-equador.shtml",
+     "hora": "21/12 20h08"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Enchentes associadas ao El Niño afetam o Paraguai e deixam 25 mortos",
+     "url": "https://www.metropoles.com/mundo/enchentes-associadas-ao-el-nino-atingem-o-paraguai-e-deixam-25-mortos",
+     "hora": "21/12 18h59"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-21T20:08-03:00"
+  },
+  {
    "assunto": "Com grande atuação de Alysson, Aston Villa vence Chelsea na Premier League",
    "secao": "esportes",
    "n_fontes": 2,
@@ -334,93 +332,6 @@
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-21T19:42-03:00",
    "pid_provavel": "camara-obsolescencia-programada-direito-reparo"
-  },
-  {
-   "assunto": "Foguete da SpaceX é visto de cidades da Paraíba após missão para colocar satélites em órbita; VÍDEO",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "ex",
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Foguete da SpaceX é visto de cidades da Paraíba após missão para colocar satélites em órbita; VÍDEO",
-     "url": "https://g1.globo.com/pb/paraiba/noticia/2026/12/21/foguete-da-spacex-e-visto-de-cidades-da-paraiba-apos-missao-para-colocar-satelites-em-orbita-video.ghtml",
-     "hora": "21/12 19h56"
-    },
-    {
-     "veiculo": "Exame",
-     "titulo": "SpaceX captura propulsor e avança em missão histórica com maior foguete do mundo; veja vídeo",
-     "url": "https://exame.com/ciencia/spacex-de-musk-recupera-propulsor-e-tenta-feito-inedito-com-maior-foguete-do-mundo-veja-video/",
-     "hora": "21/12 19h53"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "SpaceX lança Starship e consegue recuperar propulsor de foguete em teste; nave deve voltar à Terra nesta terça",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/21/spacex-lanca-starship-e-consegue-recuperar-propulsor-de-foguete-em-teste.ghtml",
-     "hora": "21/12 19h37"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-21T19:56-03:00"
-  },
-  {
-   "assunto": "Musk e SpaceX distribuem ações a crianças nos EUA em contas de Trump; doação pode superar US$ 20 bilhões",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "fontes": [
-    "folha",
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Musk e SpaceX distribuem ações a crianças nos EUA em contas de Trump; doação pode superar US$ 20 bilhões",
-     "url": "https://oglobo.globo.com/economia/noticia/2026/12/21/musk-e-spacex-comecam-a-distribuir-acoes-a-criancas-nos-eua-em-doacao-que-pode-superar-us-20-bilhoes.ghtml",
-     "hora": "21/12 19h14"
-    },
-    {
-     "veiculo": "Folha Mercado",
-     "titulo": "Musk e SpaceX doam US$ 20 bilhões a contas de investimento criadas por Trump para crianças",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/musk-e-spacex-doam-us-20-bilhoes-a-contas-de-investimento-criadas-por-trump-para-criancas.shtml",
-     "hora": "21/12 18h53"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-21T19:14-03:00"
-  },
-  {
-   "assunto": "O brasileiro chega ao Natal sem dinheiro e sem confiança",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "oglobo",
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "O brasileiro chega ao Natal sem dinheiro e sem confiança",
-     "url": "https://oglobo.globo.com/patrocinado/dino/noticia/2026/12/21/o-brasileiro-chega-ao-natal-sem-dinheiro-e-sem-confianca-1.ghtml",
-     "hora": "21/12 18h50"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "O brasileiro chega ao Natal sem dinheiro e sem confiança",
-     "url": "https://valor.globo.com/patrocinado/dino/noticia/2026/12/21/o-brasileiro-chega-ao-natal-sem-dinheiro-e-sem-confianca-1.ghtml",
-     "hora": "21/12 18h50"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-21T18:50-03:00"
   },
   {
    "assunto": "Senado amplia papel de associações em negociação coletiva de servidores, e texto volta à Câmara",
@@ -538,27 +449,6 @@
    "ultima_iso": "2026-12-21T19:23-03:00"
   },
   {
-   "assunto": "AO VIVO: Praia Clube x Montes Claros pela Superliga Masculina",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "AO VIVO: Praia Clube x Montes Claros pela Superliga Masculina",
-     "url": "https://ge.globo.com/mg/triangulo-mineiro/volei/ao-vivo/ao-vivo-praia-clube-x-montes-claros-pela-superliga-masculina.ghtml",
-     "hora": "21/12 19h50"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-21T19:50-03:00",
-   "lixo": true
-  },
-  {
    "assunto": "AO VIVO: assista à programação da NSC TV",
    "secao": null,
    "n_fontes": 1,
@@ -618,6 +508,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-21T18:53-03:00"
+  },
+  {
+   "assunto": "Anthropic, criadora do Claude, lança novos modelos de IA com regras de segurança mais rígidas",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Anthropic, criadora do Claude, lança novos modelos de IA com regras de segurança mais rígidas",
+     "url": "https://g1.globo.com/tecnologia/noticia/2026/12/21/anthropic-novos-modelos.ghtml",
+     "hora": "21/12 18h41"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-21T18:41-03:00"
   },
   {
    "assunto": "Anvisa proíbe venda de produtos antimofo e para desentupir pias; veja os itens impactados",
@@ -804,6 +714,26 @@
    "ultima_iso": "2026-12-21T19:53-03:00"
   },
   {
+   "assunto": "Azul terá 381 voos extras para o Carnaval de 2027",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Azul terá 381 voos extras para o Carnaval de 2027",
+     "url": "https://www.poder360.com.br/poder-brasil/azul-tera-381-voos-extras-para-o-carnaval-de-2027/",
+     "hora": "21/12 20h09"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-21T20:09-03:00"
+  },
+  {
    "assunto": "Açougueira morre após bater moto contra poste no interior de SP",
    "secao": null,
    "n_fontes": 1,
@@ -824,6 +754,26 @@
    "ultima_iso": "2026-12-21T18:42-03:00"
   },
   {
+   "assunto": "Ações da GM sobem mais de 7% em estreia no Nasdaq 100",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Ações da GM sobem mais de 7% em estreia no Nasdaq 100",
+     "url": "https://valor.globo.com/empresas/noticia/2026/12/21/aes-da-gm-sobem-mais-de-7-pontos-percentuais-em-estreia-no-nasdaq-100.ghtml",
+     "hora": "21/12 20h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-21T20:00-03:00"
+  },
+  {
    "assunto": "BDS e entidades pedem que Brasil não convide Israel para posse presidencial nem normalize relações",
    "secao": "mundo",
    "n_fontes": 1,
@@ -842,6 +792,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-21T19:49-03:00"
+  },
+  {
+   "assunto": "Bahia reforça vigilância contra Mpox para festas de verão",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Bahia reforça vigilância contra Mpox para festas de verão",
+     "url": "https://g1.globo.com/ba/bahia/noticia/2026/12/21/bahia-reforca-vigilancia-contra-mpox-para-festas-de-verao.ghtml",
+     "hora": "21/12 19h31"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-21T19:31-03:00"
   }
  ],
  "em_pautas": {
@@ -863,9 +833,51 @@
     }
    ]
   },
+  "reforma-tributaria-adiamento-pedido": {
+   "secao": "politica",
+   "n_fontes": 3,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Fux acompanha Toffoli e vota para adiar início da reforma tributária",
+     "url": "https://oantagonista.com.br/brasil/fux-acompanha-toffoli-e-vota-para-adiar-inicio-da-reforma-tributaria/",
+     "hora": "21/12 19h49"
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Fux vota para manter acordo que adia reforma tributária; placar está 2 a 0",
+     "url": "https://jovempan.com.br/politica/fux-vota-para-manter-acordo-que-adia-reforma-tributaria-placar-esta-2-a-0/",
+     "hora": "21/12 19h20"
+    },
+    {
+     "veiculo": "Estadão Economia",
+     "titulo": "Fux acompanha Toffoli e endossa acordo que adia reforma tributária para 1º de março de 2027",
+     "url": "https://www.estadao.com.br/economia/fux-acompanha-toffoli-e-endossa-acordo-que-adia-reforma-tributaria-para-1-de-marco-de-2027/",
+     "hora": "21/12 19h05"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Toffoli e Fux votam para validar acordo que adia implementação da reforma tributária",
+     "url": "https://valor.globo.com/legislacao/noticia/2026/12/21/toffoli-e-fux-votam-para-validar-acordo-que-adia-implementacao-da-reforma-tributaria.ghtml",
+     "hora": "21/12 18h46"
+    },
+    {
+     "veiculo": "Poder360",
+     "titulo": "Saiba o que muda com o adiamento da reforma tributária",
+     "url": "https://www.poder360.com.br/poder-economia/saiba-o-que-muda-com-o-adiamento-da-reforma-tributaria/",
+     "hora": "21/12 19h03"
+    },
+    {
+     "veiculo": "Veja",
+     "titulo": "STF tem três votos a favor de adiamento da reforma tributária",
+     "url": "https://veja.abril.com.br/brasil/stf-adiamento-reforma-tributaria/",
+     "hora": "21/12 18h48"
+    }
+   ]
+  },
   "caso-master": {
    "secao": "politica",
-   "n_fontes": 7,
+   "n_fontes": 6,
    "manchetes": [
     {
      "veiculo": "CartaCapital",
@@ -890,60 +902,6 @@
      "titulo": "Mendonça autoriza abertura de inquérito contra Hugo Motta no caso Master",
      "url": "https://valor.globo.com/politica/noticia/2026/12/21/mendonca-autoriza-abertura-de-inquerito-contra-hugo-motta-no-caso-master.ghtml",
      "hora": "21/12 19h21"
-    }
-   ]
-  },
-  "reforma-tributaria-adiamento-pedido": {
-   "secao": "politica",
-   "n_fontes": 5,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Fux acompanha Toffoli e vota para adiar início da reforma tributária",
-     "url": "https://oantagonista.com.br/brasil/fux-acompanha-toffoli-e-vota-para-adiar-inicio-da-reforma-tributaria/",
-     "hora": "21/12 19h49"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Fux vota para manter acordo que adia reforma tributária; placar está 2 a 0",
-     "url": "https://jovempan.com.br/politica/fux-vota-para-manter-acordo-que-adia-reforma-tributaria-placar-esta-2-a-0/",
-     "hora": "21/12 19h20"
-    },
-    {
-     "veiculo": "Estadão Economia",
-     "titulo": "Fux acompanha Toffoli e endossa acordo que adia reforma tributária para 1º de março de 2027",
-     "url": "https://www.estadao.com.br/economia/fux-acompanha-toffoli-e-endossa-acordo-que-adia-reforma-tributaria-para-1-de-marco-de-2027/",
-     "hora": "21/12 19h05"
-    },
-    {
-     "veiculo": "Poder360",
-     "titulo": "Saiba o que muda com o adiamento da reforma tributária",
-     "url": "https://www.poder360.com.br/poder-economia/saiba-o-que-muda-com-o-adiamento-da-reforma-tributaria/",
-     "hora": "21/12 19h03"
-    }
-   ]
-  },
-  "dolar-volta-acima-5": {
-   "secao": "economia",
-   "n_fontes": 1,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Bolsa fecha em alta de 1,41%, puxada por Petrobras e Itaú; dólar recua a R$ 5,65",
-     "url": "https://oglobo.globo.com/economia/financas/ao-vivo/ibovespa-hoje-acompanhe-bolsa-e-dolar.ghtml",
-     "hora": "21/12 18h59"
-    }
-   ]
-  },
-  "torres-pede-reducao-pena-dosimetria": {
-   "secao": "politica",
-   "n_fontes": 1,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Moraes reduz pena de condenado pelos atos golpistas que quebrou relógio de Dom João VI, após Lei da Dosimetria",
-     "url": "https://oglobo.globo.com/politica/noticia/2026/12/21/moraes-reduz-pena-de-condenado-pelos-atos-golpistas-que-quebrou-relogio-de-dom-joao-vi-apos-lei-da-dosimetria.ghtml",
-     "hora": "21/12 19h06"
     }
    ]
   },
@@ -989,6 +947,36 @@
     }
    ]
   },
+  "spacex-starship-lancamento-adiado-vazamento": {
+   "secao": "economia",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Foguete Starship da SpaceX é visto do PI e intriga moradores: \"é o fim dos tempos?\"",
+     "url": "https://g1.globo.com/pi/piaui/noticia/2026/12/21/foguete-visto-pi.ghtml",
+     "hora": "21/12 20h06"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Foguete da SpaceX é visto de cidades da Paraíba após missão para colocar satélites em órbita; VÍDEO",
+     "url": "https://g1.globo.com/pb/paraiba/noticia/2026/12/21/foguete-da-spacex-e-visto-de-cidades-da-paraiba-apos-missao-para-colocar-satelites-em-orbita-video.ghtml",
+     "hora": "21/12 19h56"
+    },
+    {
+     "veiculo": "Exame",
+     "titulo": "SpaceX captura propulsor e avança em missão histórica com maior foguete do mundo; veja vídeo",
+     "url": "https://exame.com/ciencia/spacex-de-musk-recupera-propulsor-e-tenta-feito-inedito-com-maior-foguete-do-mundo-veja-video/",
+     "hora": "21/12 19h53"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "SpaceX lança Starship e consegue recuperar propulsor de foguete em teste; nave deve voltar à Terra nesta terça",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/21/spacex-lanca-starship-e-consegue-recuperar-propulsor-de-foguete-em-teste.ghtml",
+     "hora": "21/12 19h37"
+    }
+   ]
+  },
   "camara-aprova-emendas-bancada-assistencia-social": {
    "secao": "politica",
    "n_fontes": 1,
@@ -1004,8 +992,8 @@
  },
  "novos_relatos": {
   "caso-master": {
-   "n": 8,
-   "n_fontes": 8,
+   "n": 7,
+   "n_fontes": 7,
    "fontes": [
     "antag",
     "cc",
@@ -1013,14 +1001,13 @@
     "gp",
     "icl",
     "met",
-    "oglobo",
     "valor"
    ],
-   "n_fontes_90min": 8,
+   "n_fontes_90min": 7,
    "ultima": "21/12 20h03",
    "ultima_iso": "2026-12-21T20:03-03:00",
    "pauta_atualizada_em": "2026-12-19T18:48-03:00",
-   "horas_sem_atualizar": 49.3,
+   "horas_sem_atualizar": 49.4,
    "principal": false,
    "manchetes": [
     {
@@ -1061,27 +1048,6 @@
     }
    ]
   },
-  "dolar-volta-acima-5": {
-   "n": 1,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "21/12 18h59",
-   "ultima_iso": "2026-12-21T18:59-03:00",
-   "pauta_atualizada_em": "2026-12-21T18:48-03:00",
-   "horas_sem_atualizar": 1.3,
-   "principal": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Bolsa fecha em alta de 1,41%, puxada por Petrobras e Itaú; dólar recua a R$ 5,65",
-     "url": "https://oglobo.globo.com/economia/financas/ao-vivo/ibovespa-hoje-acompanhe-bolsa-e-dolar.ghtml",
-     "hora": "21/12 18h59"
-    }
-   ]
-  },
   "reforma-tributaria-adiamento-pedido": {
    "n": 5,
    "n_fontes": 5,
@@ -1096,7 +1062,7 @@
    "ultima": "21/12 19h49",
    "ultima_iso": "2026-12-21T19:49-03:00",
    "pauta_atualizada_em": "2026-12-21T18:48-03:00",
-   "horas_sem_atualizar": 1.3,
+   "horas_sem_atualizar": 1.4,
    "principal": true,
    "manchetes": [
     {
@@ -1125,32 +1091,25 @@
     },
     {
      "veiculo": "Veja",
-     "titulo": "Fux acompanha Toffoli, e STF tem dois votos a favor de adiamento da reforma tributária",
+     "titulo": "STF tem três votos a favor de adiamento da reforma tributária",
      "url": "https://veja.abril.com.br/brasil/stf-adiamento-reforma-tributaria/",
      "hora": "21/12 18h48"
     }
    ]
   },
   "torres-pede-reducao-pena-dosimetria": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 1,
+   "n_fontes": 1,
    "fontes": [
-    "oglobo",
     "valor"
    ],
-   "n_fontes_90min": 2,
-   "ultima": "21/12 19h06",
-   "ultima_iso": "2026-12-21T19:06-03:00",
+   "n_fontes_90min": 1,
+   "ultima": "21/12 18h11",
+   "ultima_iso": "2026-12-21T18:11-03:00",
    "pauta_atualizada_em": "2026-12-21T14:48-03:00",
-   "horas_sem_atualizar": 5.3,
+   "horas_sem_atualizar": 5.4,
    "principal": false,
    "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Moraes reduz pena de condenado pelos atos golpistas que quebrou relógio de Dom João VI, após Lei da Dosimetria",
-     "url": "https://oglobo.globo.com/politica/noticia/2026/12/21/moraes-reduz-pena-de-condenado-pelos-atos-golpistas-que-quebrou-relogio-de-dom-joao-vi-apos-lei-da-dosimetria.ghtml",
-     "hora": "21/12 19h06"
-    },
     {
      "veiculo": "Valor Econômico",
      "titulo": "Moraes aplica Lei da Dosimetria e reduz pena de homem que quebrou relógio histórico no 8 de janeiro",
@@ -1170,7 +1129,7 @@
    "ultima": "21/12 17h06",
    "ultima_iso": "2026-12-21T17:06-03:00",
    "pauta_atualizada_em": "2026-12-21T14:48-03:00",
-   "horas_sem_atualizar": 5.3,
+   "horas_sem_atualizar": 5.4,
    "principal": true,
    "manchetes": [
     {
@@ -1200,7 +1159,7 @@
    "ultima": "21/12 17h19",
    "ultima_iso": "2026-12-21T17:19-03:00",
    "pauta_atualizada_em": "2026-12-21T10:01-03:00",
-   "horas_sem_atualizar": 10.0,
+   "horas_sem_atualizar": 10.2,
    "principal": false,
    "manchetes": [
     {
@@ -1240,7 +1199,7 @@
    "ultima": "21/12 17h34",
    "ultima_iso": "2026-12-21T17:34-03:00",
    "pauta_atualizada_em": "2026-12-19T21:01-03:00",
-   "horas_sem_atualizar": 47.0,
+   "horas_sem_atualizar": 47.2,
    "principal": false,
    "manchetes": [
     {
@@ -1268,7 +1227,7 @@
    "ultima": "21/12 19h52",
    "ultima_iso": "2026-12-21T19:52-03:00",
    "pauta_atualizada_em": "2026-12-20T17:12-03:00",
-   "horas_sem_atualizar": 26.9,
+   "horas_sem_atualizar": 27.0,
    "principal": false,
    "manchetes": [
     {
@@ -1295,7 +1254,7 @@
    "ultima": "21/12 19h13",
    "ultima_iso": "2026-12-21T19:13-03:00",
    "pauta_atualizada_em": "2026-12-21T06:52-03:00",
-   "horas_sem_atualizar": 13.2,
+   "horas_sem_atualizar": 13.4,
    "principal": true,
    "manchetes": [
     {
@@ -1317,7 +1276,7 @@
    "ultima": "21/12 18h03",
    "ultima_iso": "2026-12-21T18:03-03:00",
    "pauta_atualizada_em": "2026-12-20T20:39-03:00",
-   "horas_sem_atualizar": 23.4,
+   "horas_sem_atualizar": 23.6,
    "principal": true,
    "manchetes": [
     {
@@ -1335,18 +1294,24 @@
    ]
   },
   "spacex-starship-lancamento-adiado-vazamento": {
-   "n": 1,
+   "n": 2,
    "n_fontes": 1,
    "fontes": [
     "g1"
    ],
    "n_fontes_90min": 1,
-   "ultima": "21/12 19h37",
-   "ultima_iso": "2026-12-21T19:37-03:00",
+   "ultima": "21/12 20h06",
+   "ultima_iso": "2026-12-21T20:06-03:00",
    "pauta_atualizada_em": "2026-12-21T18:48-03:00",
-   "horas_sem_atualizar": 1.3,
+   "horas_sem_atualizar": 1.4,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Foguete Starship da SpaceX é visto do PI e intriga moradores: \"é o fim dos tempos?\"",
+     "url": "https://g1.globo.com/pi/piaui/noticia/2026/12/21/foguete-visto-pi.ghtml",
+     "hora": "21/12 20h06"
+    },
     {
      "veiculo": "g1",
      "titulo": "SpaceX lança Starship e consegue recuperar propulsor de foguete em teste; nave deve voltar à Terra nesta terça",
@@ -1369,7 +1334,7 @@
    "ultima": "21/12 18h00",
    "ultima_iso": "2026-12-21T18:00-03:00",
    "pauta_atualizada_em": "2026-12-21T14:48-03:00",
-   "horas_sem_atualizar": 5.3,
+   "horas_sem_atualizar": 5.4,
    "principal": true,
    "manchetes": [
     {
@@ -1411,25 +1376,18 @@
    ]
   },
   "prefeita-aracaju-carro-tiros": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 1,
+   "n_fontes": 1,
    "fontes": [
-    "g1",
     "icl"
    ],
-   "n_fontes_90min": 2,
-   "ultima": "21/12 17h52",
-   "ultima_iso": "2026-12-21T17:52-03:00",
+   "n_fontes_90min": 1,
+   "ultima": "21/12 17h00",
+   "ultima_iso": "2026-12-21T17:00-03:00",
    "pauta_atualizada_em": "2026-12-21T10:16-03:00",
-   "horas_sem_atualizar": 9.8,
+   "horas_sem_atualizar": 10.0,
    "principal": true,
    "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Homem é preso suspeito de atirar e ferir morador após invadir prédio em bairro de João Pessoa",
-     "url": "https://g1.globo.com/pb/paraiba/noticia/2026/12/21/homem-e-preso-suspeito-de-atirar-e-ferir-morador-apos-invadir-predio-em-bairro-de-joao-pessoa.ghtml",
-     "hora": "21/12 17h52"
-    },
     {
      "veiculo": "ICL Notícias",
      "titulo": "Advogado é preso suspeito de atirar contra carro que transportava prefeita de Aracaju",
@@ -1449,7 +1407,7 @@
    "ultima": "21/12 19h43",
    "ultima_iso": "2026-12-21T19:43-03:00",
    "pauta_atualizada_em": "2026-12-21T18:48-03:00",
-   "horas_sem_atualizar": 1.3,
+   "horas_sem_atualizar": 1.4,
    "principal": false,
    "manchetes": [
     {
@@ -1482,7 +1440,7 @@
    "ultima": "21/12 15h26",
    "ultima_iso": "2026-12-21T15:26-03:00",
    "pauta_atualizada_em": "2026-12-21T05:52-03:00",
-   "horas_sem_atualizar": 14.2,
+   "horas_sem_atualizar": 14.4,
    "principal": false,
    "manchetes": [
     {
@@ -1490,27 +1448,6 @@
      "titulo": "De saída do Corinthians, Yuri Alberto é o maior artilheiro do clube no século; veja números",
      "url": "https://www.cnnbrasil.com.br/esportes/futebol/corinthians/de-saida-do-corinthians-yuri-alberto-e-o-maior-artilheiro-do-clube-no-seculo-veja-numeros/",
      "hora": "21/12 15h26"
-    }
-   ]
-  },
-  "instituto-raoni-meta-anuncio-morte-nudez": {
-   "n": 1,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "21/12 15h24",
-   "ultima_iso": "2026-12-21T15:24-03:00",
-   "pauta_atualizada_em": "2026-12-20T20:54-03:00",
-   "horas_sem_atualizar": 23.2,
-   "principal": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Meta restaura post sobre morte do cacique Raoni após denúncia de censura por 'nudez'; MP foi acionado",
-     "url": "https://oglobo.globo.com/brasil/noticia/2026/12/21/meta-restaura-post-sobre-morte-do-cacique-raoni-apos-denuncia-de-censura-por-nudez-mp-foi-acionado.ghtml",
-     "hora": "21/12 15h24"
     }
    ]
   },
@@ -1527,7 +1464,7 @@
    "ultima": "21/12 19h51",
    "ultima_iso": "2026-12-21T19:51-03:00",
    "pauta_atualizada_em": "2026-12-21T14:46-03:00",
-   "horas_sem_atualizar": 5.3,
+   "horas_sem_atualizar": 5.5,
    "principal": false,
    "manchetes": [
     {
@@ -1557,18 +1494,17 @@
    ]
   },
   "camara-obsolescencia-programada-direito-reparo": {
-   "n": 3,
-   "n_fontes": 3,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
     "ab",
-    "cc",
-    "p360"
+    "cc"
    ],
-   "n_fontes_90min": 3,
+   "n_fontes_90min": 2,
    "ultima": "21/12 18h55",
    "ultima_iso": "2026-12-21T18:55-03:00",
    "pauta_atualizada_em": "2026-12-21T17:41-03:00",
-   "horas_sem_atualizar": 2.4,
+   "horas_sem_atualizar": 2.6,
    "principal": false,
    "manchetes": [
     {
@@ -1582,12 +1518,6 @@
      "titulo": "Congresso aprova tornar obsolescência programada uma prática abusiva",
      "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/congresso-aprova-tornar-obsolescencia-programada-uma-pratica-abusiva",
      "hora": "21/12 17h45"
-    },
-    {
-     "veiculo": "Poder360",
-     "titulo": "Câmara aprova urgência de projeto que proíbe obsolescência programada",
-     "url": "https://www.poder360.com.br/poder-congresso/camara-aprova-urgencia-de-projeto-que-proibe-obsolescencia-programada/",
-     "hora": "21/12 17h41"
     }
    ]
   },
@@ -1601,7 +1531,7 @@
    "ultima": "21/12 18h30",
    "ultima_iso": "2026-12-21T18:30-03:00",
    "pauta_atualizada_em": "2026-12-21T18:07-03:00",
-   "horas_sem_atualizar": 1.9,
+   "horas_sem_atualizar": 2.1,
    "principal": false,
    "manchetes": [
     {
@@ -2309,6 +2239,25 @@
    ]
   },
   {
+   "assunto": "Chuvas associadas ao El Niño deixam 19 mortos em povoado do Equador",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Folha Mundo",
+     "titulo": "Chuvas associadas ao El Niño deixam 19 mortos em povoado do Equador",
+     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/chuvas-associadas-ao-el-nino-deixam-19-mortos-em-povoado-do-equador.shtml",
+     "hora": "21/12 20h08"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Enchentes associadas ao El Niño afetam o Paraguai e deixam 25 mortos",
+     "url": "https://www.metropoles.com/mundo/enchentes-associadas-ao-el-nino-atingem-o-paraguai-e-deixam-25-mortos",
+     "hora": "21/12 18h59"
+    }
+   ]
+  },
+  {
    "assunto": "Com grande atuação de Alysson, Aston Villa vence Chelsea na Premier League",
    "secao": "esportes",
    "n_fontes": 2,
@@ -2324,25 +2273,6 @@
      "titulo": "Aston Villa vence o Chelsea com dois gols de Alysson, ex-Grêmio",
      "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-ingles/jogo/21-12-2026/Chelsea-Astonvilla.ghtml",
      "hora": "21/12 19h04"
-    }
-   ]
-  },
-  {
-   "assunto": "Musk e SpaceX distribuem ações a crianças nos EUA em contas de Trump; doação pode superar US$ 20 bilhões",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Musk e SpaceX distribuem ações a crianças nos EUA em contas de Trump; doação pode superar US$ 20 bilhões",
-     "url": "https://oglobo.globo.com/economia/noticia/2026/12/21/musk-e-spacex-comecam-a-distribuir-acoes-a-criancas-nos-eua-em-doacao-que-pode-superar-us-20-bilhoes.ghtml",
-     "hora": "21/12 19h14"
-    },
-    {
-     "veiculo": "Folha Mercado",
-     "titulo": "Musk e SpaceX doam US$ 20 bilhões a contas de investimento criadas por Trump para crianças",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/musk-e-spacex-doam-us-20-bilhoes-a-contas-de-investimento-criadas-por-trump-para-criancas.shtml",
-     "hora": "21/12 18h53"
     }
    ]
   },
@@ -2378,27 +2308,27 @@
   "g1 Mundo": "ok: 100 itens, 12 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 1 nas últimas 10 h",
   "ge": "ok: 100 itens, 100 nas últimas 10 h",
-  "Folha Poder": "ok: 100 itens, 13 nas últimas 10 h",
+  "Folha Poder": "ok: 100 itens, 12 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 40 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 27 nas últimas 10 h",
-  "Folha Mundo": "ok: 100 itens, 11 nas últimas 10 h",
+  "Folha Mundo": "ok: 100 itens, 12 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 3 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 5 nas últimas 10 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 10 h",
-  "BBC News Brasil": "ok: 31 itens, 9 nas últimas 10 h",
+  "BBC News Brasil": "ok: 31 itens, 10 nas últimas 10 h",
   "Agência Senado": "ok: 15 itens, 15 nas últimas 10 h",
   "Agência Câmara": "ok: 20 itens, 17 nas últimas 10 h",
   "Estadão Política": "ok: 20 itens, 18 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 12 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 8 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 6 nas últimas 10 h",
-  "O Globo": "ok: 100 itens, 100 nas últimas 10 h",
+  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
   "Valor Econômico": "ok: 100 itens, 100 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 20 nas últimas 10 h",
   "DW Brasil": "ok: 65 itens, 10 nas últimas 10 h",
-  "Gazeta do Povo República": "ok: 29 itens, 18 nas últimas 10 h",
+  "Gazeta do Povo República": "ok: 29 itens, 17 nas últimas 10 h",
   "Gazeta do Povo Economia": "ok: 24 itens, 9 nas últimas 10 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 10 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 10 h",
