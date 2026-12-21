@@ -72,6 +72,7 @@ O Pedro prefere pecar pelo excesso a pecar pela falta. Não sugira desfazer esta
 - **Notícia curta no alto da Capa pode.** Se o fato é relevante, vale ter duas frases no topo. É problema quando fica assim por muito tempo (mais de um dia) ou quando o fato não é relevante. O app avisa no fim do texto que a notícia cresce com as atualizações.
 - **Toda notícia tem foto.** Foto que não combina é achado (diga qual e por quê, para o banco de fotos melhorar), mas a solução nunca é "mostrar sem foto".
 - **Política e Economia sempre com Direita e Esquerda**, mesmo quando as duas leituras ficam parecidas ou não há veículo para citar. É problema quando um lado traz fato errado ou velho, não quando os lados coincidem.
+- **Direita e Esquerda leem como jornal daquele lado (21/12).** O título e o texto da versão não dizem "Para a direita, …" nem "a esquerda vê…": afirmam direto. Se uma versão ainda disser o lado no texto, isso É achado (Conteúdo). Versão com foco de um lado não é erro; fato errado ou inventado é.
 - **A faixa "Agora" mostra o que acabou de sair nos veículos, mesmo o que o Prumo ainda não cobriu.** É para isso que ela serve. O texto da faixa corre: numa foto ele aparece cortado, e isso não é defeito.
 
 ## 3d. Fotos que não combinam: pedido de troca (21/12, pedido do Pedro)
