@@ -107,7 +107,9 @@ def busca(termo, n, vistos, pular=0, api=None):
                    "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata",
                    "iiextmetadatafilter": "Artist|LicenseShortName|ImageDescription|Categories"}
             if pular: par["gsroffset"] = str(pular)
-            d = api(par); break
+            d = api(par)
+            if isinstance(d, dict) and (d.get("error") or {}).get("code") == "cirrussearch-too-busy-error" and tentativa < 2: time.sleep(6 * (tentativa + 1)); continue
+            break
         except Exception as e:
             if getattr(e, "code", 0) == 429 and tentativa < 2: time.sleep(20 * (tentativa + 1)); continue
             if getattr(e, "code", 0) == 429: PAROU[0] = True      # o Commons pediu para parar: o resto fica para a próxima execução
