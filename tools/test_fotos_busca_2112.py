@@ -44,7 +44,8 @@ banco["termos"]["gabriel medina"] = {"termo": "Gabriel Medina", "fotos": [foto("
 banco["termos"]["surfe campeonato"] = {"termo": "surfe campeonato", "fotos": [foto("s1")], "buscado": (AG - timedelta(hours=2)).isoformat(), "buscas": 1}
 banco["termos"]["cachalote"] = {"termo": "cachalote", "fotos": [], "buscado": (AG - timedelta(hours=30)).isoformat(), "buscas": 1}
 pl = B.plano(feed, banco, AG)
-ok([x[1] for x in pl] == ["cachalote"] and pl[0][3] == 50, "plano: cheio não busca; pobre há menos de 20 h espera; vazio de ontem tenta de novo, mais fundo", pl)
+ok([x[1] for x in pl] == ["cachalote"] and pl[0][3] == 0, "plano: cheio não busca; pobre há menos de 20 h espera; vazio de ontem tenta de novo", pl)
+ok([x[1:3] for x in B.plano(feed, banco, AG, extras=["surfe campeonato"])][0] == ("surfe campeonato", 3), "plano: pedido à mão procura já, mesmo buscado há pouco")
 feed["pautas"][0]["foto_fora"] = [foto(f"m{i}")["url"] for i in (1, 2, 3)]
 pl = B.plano(feed, banco, AG)
 ok(pl[0][1] == "Gabriel Medina" and pl[0][2] == 4 and pl[0][3] == 50, "plano: fotos recusadas → procura mais", pl)

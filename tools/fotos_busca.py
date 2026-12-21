@@ -137,7 +137,7 @@ def plano(feed, banco, agora, raiz=None, extras=()):
     pr = lambda p: p.get("prioridade") if isinstance(p.get("prioridade"), (int, float)) and not isinstance(p.get("prioridade"), bool) else 0
     ps = sorted([p for p in feed.get("pautas") or [] if isinstance(p, dict)], key=lambda p: -pr(p))
     out, ja = [], set()
-    if extras: ps = [{"foto_busca": [t]} for t in extras] + ps
+    if extras: ps = [{"foto_busca": [t], "_forca": True} for t in extras] + ps
     for p in ps:
         fora = fora_da_pauta(p)
         for t in termos_da_pauta(p):
@@ -149,12 +149,12 @@ def plano(feed, banco, agora, raiz=None, extras=()):
             horas = (agora - ult).total_seconds() / 3600 if ult else 1e9
             aceitas = [f for f in fs if f["url"] not in fora]
             falta = 0
-            if not ult: falta = POR_TERMO
+            if not ult or (p.get("_forca") and len(fs) < POR_TERMO): falta = POR_TERMO - len(fs) if ult else POR_TERMO  # pedido à mão: procura já
             elif nb < MAX_BUSCAS and len(fs) < MAX_FOTOS:
                 if fora and len(aceitas) < 2 and horas >= 1: falta = POR_TERMO       # a notícia recusou as fotos: procura mais fundo
                 elif len(fs) < POR_TERMO and horas >= 20: falta = POR_TERMO - len(fs)  # termo pobre: tenta de novo no dia seguinte
             if falta:
-                ja.add(k); out.append((k, t, min(falta, MAX_FOTOS - len(fs)), 50 * nb if fs or nb else 0))
+                ja.add(k); out.append((k, t, min(falta, MAX_FOTOS - len(fs)), 50 * nb if fs else 0))  # termo ainda sem foto recomeça do início
     return out
 
 
