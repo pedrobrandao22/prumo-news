@@ -1,34 +1,96 @@
 {
- "gerado": "2026-12-21T11:26-03:00",
+ "gerado": "2026-12-21T11:36-03:00",
  "desde": "2026-12-21T10:38-03:00",
  "feed_atualizado_em": "2026-12-21T11:13:00-03:00",
  "resumo": {
-  "manchetes": 173,
+  "manchetes": 200,
   "assuntos_novos_relevantes": 1,
-  "assuntos_novos": 148,
-  "pautas_com_novidade": 12,
+  "assuntos_novos": 172,
+  "pautas_com_novidade": 11,
   "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 22,
-  "acionar_itens": 0,
+  "pautas_com_relatos": 21,
+  "acionar_itens": 1,
   "ja_avaliados": 4
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (148 assuntos fora do feed, 22 pautas com relatos, 4 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 4 veículos em 90 min (brasil) — hoje só breve",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Ataque a tiros deixa oito mortos em ‘paredão’ do Comando Vermelho em Salvador",
+   "secao": "brasil",
+   "n_fontes": 4,
+   "motivo": "assunto novo: 4 veículos em 90 min (brasil) — hoje só breve",
+   "chave": [
+    "apontado",
+    "ataque",
+    "burro",
+    "chefe",
+    "comando",
+    "deixa",
+    "drogas",
+    "feridos",
+    "gel",
+    "integrantes",
+    "membro",
+    "mortos",
+    "oito",
+    "paredao",
+    "salvador",
+    "tiros",
+    "tiroteio",
+    "trafico",
+    "tres",
+    "vermelho"
+   ],
+   "ja_e_breve": true,
+   "acao": "nova (e tire a breve do mesmo assunto)",
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Ataque a tiros deixa oito mortos em ‘paredão’ do Comando Vermelho em Salvador",
+     "url": "https://veja.abril.com.br/brasil/ataque-a-tiros-deixa-oito-mortos-em-paredao-do-comando-vermelho-em-salvador/",
+     "hora": "21/12 11h35",
+     "lide": "Segundo a polícia, festa com caixas de som na rua de Pirajá reunia membros da facção criminosa; uma das vítimas foi apontada como liderança do tráfico na cidade"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Ataque a tiros deixa oito integrantes do Comando Vermelho mortos em Salvador",
+     "url": "https://www.cnnbrasil.com.br/nacional/nordeste/ba/ataque-a-tiros-deixa-oito-integrantes-do-comando-vermelho-mortos-em-salvador/",
+     "hora": "21/12 11h04",
+     "lide": "Ocorrência se trata de confronto entre a facção BDM (Bonde do Maluco), conhecida pelo elo com o PCC (Primeiro Comando da Capital), e organização criminosa carioca"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "'Gel Burro', membro do CV apontado como chefe do tráfico de drogas, está entre os oito mortos em ataque a tiros em Salvador",
+     "url": "https://g1.globo.com/ba/bahia/noticia/2026/12/21/homem-morto-em-ataque-a-tiros-em-salvador.ghtml",
+     "hora": "21/12 10h57",
+     "lide": "Jefferson Santos Conceição, conhecido como Gel Burro, foi preso durante o carnaval de 2024 e fugiu de uma delegacia. Policiamento foi reforçado no bairro por tempo indeterminado."
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Ataque a tiros deixa oito integrantes do Comando Vermelho mortos em Salvador",
+   "assunto": "Ataque a tiros deixa oito mortos em ‘paredão’ do Comando Vermelho em Salvador",
    "secao": "brasil",
-   "n_fontes": 3,
+   "n_fontes": 4,
    "fontes": [
     "ab",
     "cnn",
-    "g1"
+    "g1",
+    "veja"
    ],
    "ja_e_breve": true,
    "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Ataque a tiros deixa oito mortos em ‘paredão’ do Comando Vermelho em Salvador",
+     "url": "https://veja.abril.com.br/brasil/ataque-a-tiros-deixa-oito-mortos-em-paredao-do-comando-vermelho-em-salvador/",
+     "hora": "21/12 11h35"
+    },
     {
      "veiculo": "CNN Brasil",
      "titulo": "Ataque a tiros deixa oito integrantes do Comando Vermelho mortos em Salvador",
@@ -48,8 +110,8 @@
      "hora": "21/12 10h43"
     }
    ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-21T11:04-03:00"
+   "n_fontes_90min": 4,
+   "ultima_iso": "2026-12-21T11:35-03:00"
   },
   {
    "assunto": "Exportações de rochas naturais brasileiras sobem 2% em 2026",
@@ -315,6 +377,47 @@
    "ultima_iso": "2026-12-21T11:24-03:00"
   },
   {
+   "assunto": "AO VIVO: Assista ao GR1",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "AO VIVO: Assista ao GR1",
+     "url": "https://g1.globo.com/pe/petrolina-regiao/ao-vivo/ao-vivo-assista-ao-gr1.ghtml",
+     "hora": "21/12 11h26"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-21T11:26-03:00",
+   "lixo": true
+  },
+  {
+   "assunto": "Admiral Hackett e Ten. General Shepherd, os personagens de Lance Henriksen",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Admiral Hackett e Ten. General Shepherd, os personagens de Lance Henriksen",
+     "url": "https://www.metropoles.com/colunas/metropoles-games/admiral-hackett-e-ten-general-shepherd-os-personagens-de-lance-henriksen",
+     "hora": "21/12 11h30"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-21T11:30-03:00"
+  },
+  {
    "assunto": "Adolescente de 16 anos morre afogado durante confraternização familiar na Lagoa Azul, em Suzano",
    "secao": null,
    "n_fontes": 1,
@@ -395,6 +498,26 @@
    "ultima_iso": "2026-12-21T10:40-03:00"
   },
   {
+   "assunto": "Andrés Hurtado faz trabalhos separados e pode ser negociado pelo Bragantino",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Andrés Hurtado faz trabalhos separados e pode ser negociado pelo Bragantino",
+     "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/futebol/times/bragantino/noticia/2026/12/21/andres-hurtado-faz-trabalhos-separados-e-pode-ser-negociado-pelo-bragantino.ghtml",
+     "hora": "21/12 11h30"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-21T11:30-03:00"
+  },
+  {
    "assunto": "As 20 famílias mais ricas do mundo concentram fortuna de R$ 14,3 trilhões; veja o ranking",
    "secao": null,
    "n_fontes": 1,
@@ -427,12 +550,33 @@
     {
      "veiculo": "CartaCapital",
      "titulo": "As últimas horas de Diego Maradona, reconstituídas no julgamento sobre sua morte",
-     "url": "https://www.cartacapital.com.br/carta-capital/as-ultimas-horas-de-diego-maradona-reconstituidas-no-julgamento-sobre-sua-morte/",
+     "url": "https://www.cartacapital.com.br/mundo/as-ultimas-horas-de-diego-maradona-reconstituidas-no-julgamento-sobre-sua-morte/",
      "hora": "21/12 11h13"
     }
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-21T11:13-03:00"
+  },
+  {
+   "assunto": "Assista ao EPTV1",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Assista ao EPTV1",
+     "url": "https://g1.globo.com/sp/ribeirao-preto-franca/ao-vivo/eptv1.ghtml",
+     "hora": "21/12 11h23"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-21T11:23-03:00",
+   "lixo": true
   },
   {
    "assunto": "Avaí 2027: contratações, renovações e quem sai do clube",
@@ -495,24 +639,24 @@
    "ultima_iso": "2026-12-21T11:07-03:00"
   },
   {
-   "assunto": "BCE recomenda dinheiro em espécie na zona do euro com bancos na mira de hackers",
-   "secao": "economia",
+   "assunto": "Bancos terão horário especial de atendimento no fim do ano",
+   "secao": null,
    "n_fontes": 1,
    "fontes": [
-    "im"
+    "p360"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "InfoMoney",
-     "titulo": "BCE recomenda dinheiro em espécie na zona do euro com bancos na mira de hackers",
-     "url": "https://www.infomoney.com.br/mundo/bce-recomenda-dinheiro-em-especie-na-zona-do-euro-com-bancos-na-mira-de-hackers/",
-     "hora": "21/12 10h55"
+     "veiculo": "Poder360",
+     "titulo": "Bancos terão horário especial de atendimento no fim do ano",
+     "url": "https://www.poder360.com.br/poder-brasil/bancos-terao-horario-especial-de-atendimento-no-fim-do-ano/",
+     "hora": "21/12 11h27"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-21T10:55-03:00"
+   "ultima_iso": "2026-12-21T11:27-03:00"
   },
   {
    "assunto": "Bitcoin cai mais 3% e prossegue derrocada de 24% em dezembro",
@@ -555,6 +699,26 @@
    "ultima_iso": "2026-12-21T11:00-03:00"
   },
   {
+   "assunto": "Bombom de morango na travessa: aprenda a fazer sobremesa para a ceia de Natal",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Bombom de morango na travessa: aprenda a fazer sobremesa para a ceia de Natal",
+     "url": "https://g1.globo.com/ro/rondonia/noticia/2026/12/21/bombom-de-morango-na-travessa-aprenda-a-fazer-sobremesa-para-a-ceia-de-natal.ghtml",
+     "hora": "21/12 11h26"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-21T11:26-03:00"
+  },
+  {
    "assunto": "Brasil no G-20 e nos precatórios. Dois pesos, duas medidas",
    "secao": "politica",
    "n_fontes": 1,
@@ -573,106 +737,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-21T11:07-03:00"
-  },
-  {
-   "assunto": "Brusque renova com o goleiro Matheus Nogueira para 2027",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Brusque renova com o goleiro Matheus Nogueira para 2027",
-     "url": "https://ge.globo.com/sc/futebol/times/brusque/noticia/2026/12/21/brusque-renova-com-o-goleiro-matheus-nogueira-para-2027.ghtml",
-     "hora": "21/12 11h08"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-21T11:08-03:00"
-  },
-  {
-   "assunto": "CVM defere pedido de cancelamento de registro da Emae",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "CVM defere pedido de cancelamento de registro da Emae",
-     "url": "https://valor.globo.com/empresas/noticia/2026/12/21/cvm-defere-pedido-de-cancelamento-de-registro-da-emae.ghtml",
-     "hora": "21/12 10h57"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-21T10:57-03:00"
-  },
-  {
-   "assunto": "Cafezinho custa quatro vezes mais em Confins do que na rodoviária BH",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Cafezinho custa quatro vezes mais em Confins do que na rodoviária BH",
-     "url": "https://www.metropoles.com/minas-gerais/cafezinho-custa-quatro-vezes-mais-em-confins-do-que-na-rodoviaria-bh",
-     "hora": "21/12 10h55"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-21T10:55-03:00"
-  },
-  {
-   "assunto": "Campinense anuncia lateral-direito Andrezinho e chega ao 24º reforço para o Paraibano 2027",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Campinense anuncia lateral-direito Andrezinho e chega ao 24º reforço para o Paraibano 2027",
-     "url": "https://ge.globo.com/pb/futebol/times/campinense/noticia/2026/12/21/campinense-anuncia-lateral-direito-andrezinho-e-chega-ao-24o-reforco-para-o-paraibano-2027.ghtml",
-     "hora": "21/12 11h02"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-21T11:02-03:00"
-  },
-  {
-   "assunto": "Carro cai de barranco de 30 metros e mulher fica gravemente ferida em MG",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Carro cai de barranco de 30 metros e mulher fica gravemente ferida em MG",
-     "url": "https://g1.globo.com/mg/triangulo-mineiro/noticia/2026/12/21/carro-cai-de-barranco-de-30-metros-e-mulher-fica-gravemente-ferida-em-mg.ghtml",
-     "hora": "21/12 11h17"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-21T11:17-03:00"
   }
  ],
  "em_pautas": {
@@ -733,6 +797,12 @@
      "titulo": "Reforma Tributária: Toffoli já analisa acordo que adia para março início do novo sistema",
      "url": "https://oglobo.globo.com/blogs/miriam-leitao/post/2026/12/reforma-tributaria-toffoli-ja-analisa-acordo-que-adia-para-marco-inicio-do-novo-sistema.ghtml",
      "hora": "21/12 11h10"
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Tesouro Direto: taxas sobem com Focus e reforma tributária no radar",
+     "url": "https://www.infomoney.com.br/onde-investir/tesouro-direto-taxas-sobem-com-focus-e-reforma-tributaria-no-radar/",
+     "hora": "21/12 11h28"
     }
    ]
   },
@@ -751,18 +821,6 @@
      "titulo": "Crusoé: EUA farão o possível para “acelerar” mudanças em Cuba, diz Rubio",
      "url": "https://oantagonista.com.br/mundo/crusoe-eua-farao-o-possivel-para-acelerar-mudancas-em-cuba-diz-rubio/",
      "hora": "21/12 11h13"
-    }
-   ]
-  },
-  "spacex-starship-lancamento-adiado-vazamento": {
-   "secao": "economia",
-   "n_fontes": 1,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "SpaceX retoma tentativa de lançamento do Starship após vazamento de combustível",
-     "url": "https://www.infomoney.com.br/mundo/spacex-retoma-tentativa-de-lancamento-do-starship-nesta-apos-vazamento-de-combustivel/",
-     "hora": "21/12 10h56"
     }
    ]
   },
@@ -810,8 +868,14 @@
   },
   "baleia-cachalote-encalhada-itanhaem": {
    "secao": "brasil",
-   "n_fontes": 1,
+   "n_fontes": 2,
    "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Baleia de 11 metros que morreu após encalhar em SP tinha plástico e cordas no estômago",
+     "url": "https://g1.globo.com/sp/santos-regiao/noticia/2026/12/21/baleia-de-11-metros-que-morreu-apos-encalhar-em-sp-tinha-plastico-e-cordas-no-estomago.ghtml",
+     "hora": "21/12 11h24"
+    },
     {
      "veiculo": "O Globo",
      "titulo": "Baleia de 11 metros morre encalhada em praia de SP com plásticos e corda no estômago",
@@ -838,7 +902,7 @@
    "manchetes": [
     {
      "veiculo": "Veja",
-     "titulo": "Posse de Lula já tem cerca de 100 delegações estrangeiras confirmadas",
+     "titulo": "Posse de Lula já tem cerca de cem delegações estrangeiras confirmadas",
      "url": "https://veja.abril.com.br/mundo/posse-de-lula-ja-tem-cerca-de-100-delegacoes-estrangeiras-confirmadas/",
      "hora": "21/12 11h25"
     }
@@ -856,7 +920,7 @@
    "ultima": "21/12 11h00",
    "ultima_iso": "2026-12-21T11:00-03:00",
    "pauta_atualizada_em": "2026-12-19T18:48-03:00",
-   "horas_sem_atualizar": 40.6,
+   "horas_sem_atualizar": 40.8,
    "principal": false,
    "manchetes": [
     {
@@ -877,7 +941,7 @@
    "ultima": "21/12 09h28",
    "ultima_iso": "2026-12-21T09:28-03:00",
    "pauta_atualizada_em": "2026-12-18T21:48-03:00",
-   "horas_sem_atualizar": 61.6,
+   "horas_sem_atualizar": 61.8,
    "principal": false,
    "manchetes": [
     {
@@ -889,23 +953,30 @@
    ]
   },
   "reforma-tributaria-adiamento-pedido": {
-   "n": 10,
-   "n_fontes": 6,
+   "n": 11,
+   "n_fontes": 7,
    "fontes": [
     "cc",
     "cnn",
     "ex",
     "g1",
     "gp",
+    "im",
     "oglobo"
    ],
    "n_fontes_90min": 4,
-   "ultima": "21/12 11h10",
-   "ultima_iso": "2026-12-21T11:10-03:00",
+   "ultima": "21/12 11h28",
+   "ultima_iso": "2026-12-21T11:28-03:00",
    "pauta_atualizada_em": "2026-12-21T06:52-03:00",
-   "horas_sem_atualizar": 4.6,
+   "horas_sem_atualizar": 4.7,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Tesouro Direto: taxas sobem com Focus e reforma tributária no radar",
+     "url": "https://www.infomoney.com.br/onde-investir/tesouro-direto-taxas-sobem-com-focus-e-reforma-tributaria-no-radar/",
+     "hora": "21/12 11h28"
+    },
     {
      "veiculo": "O Globo",
      "titulo": "Reforma Tributária: Toffoli já analisa acordo que adia para março início do novo sistema",
@@ -935,12 +1006,6 @@
      "titulo": "Frigorífico de SC fecha após quase 30 anos por escala 5×2 e reforma tributária",
      "url": "https://www.gazetadopovo.com.br/economia/frigorifico-sc-fecha-apos-quase-30-anos-escala-5x2-reforma-tributaria/",
      "hora": "21/12 09h30"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Reforma Tributária: por que o pedido adiamento foi necessário e como explicar a perda de arrecadação",
-     "url": "https://oglobo.globo.com/blogs/miriam-leitao/post/2026/12/reforma-tributaria-por-que-o-pedido-adiamento-foi-necessario-e-como-explicar-a-perda-de-arrecadacao.ghtml",
-     "hora": "21/12 09h23"
     }
    ]
   },
@@ -954,7 +1019,7 @@
    "ultima": "21/12 08h23",
    "ultima_iso": "2026-12-21T08:23-03:00",
    "pauta_atualizada_em": "2026-12-19T03:15-03:00",
-   "horas_sem_atualizar": 56.2,
+   "horas_sem_atualizar": 56.4,
    "principal": false,
    "manchetes": [
     {
@@ -976,7 +1041,7 @@
    "ultima": "21/12 11h13",
    "ultima_iso": "2026-12-21T11:13-03:00",
    "pauta_atualizada_em": "2026-12-21T10:01-03:00",
-   "horas_sem_atualizar": 1.4,
+   "horas_sem_atualizar": 1.6,
    "principal": false,
    "manchetes": [
     {
@@ -1003,7 +1068,7 @@
    "ultima": "21/12 10h02",
    "ultima_iso": "2026-12-21T10:02-03:00",
    "pauta_atualizada_em": "2026-12-19T20:30-03:00",
-   "horas_sem_atualizar": 38.9,
+   "horas_sem_atualizar": 39.1,
    "principal": false,
    "manchetes": [
     {
@@ -1024,7 +1089,7 @@
    "ultima": "21/12 09h12",
    "ultima_iso": "2026-12-21T09:12-03:00",
    "pauta_atualizada_em": "2026-12-20T01:02-03:00",
-   "horas_sem_atualizar": 34.4,
+   "horas_sem_atualizar": 34.6,
    "principal": false,
    "manchetes": [
     {
@@ -1045,7 +1110,7 @@
    "ultima": "21/12 10h41",
    "ultima_iso": "2026-12-21T10:41-03:00",
    "pauta_atualizada_em": "2026-12-20T09:57-03:00",
-   "horas_sem_atualizar": 25.5,
+   "horas_sem_atualizar": 25.7,
    "principal": false,
    "manchetes": [
     {
@@ -1067,12 +1132,12 @@
    "ultima": "21/12 11h25",
    "ultima_iso": "2026-12-21T11:25-03:00",
    "pauta_atualizada_em": "2026-12-20T14:33-03:00",
-   "horas_sem_atualizar": 20.9,
+   "horas_sem_atualizar": 21.1,
    "principal": false,
    "manchetes": [
     {
      "veiculo": "Veja",
-     "titulo": "Posse de Lula já tem cerca de 100 delegações estrangeiras confirmadas",
+     "titulo": "Posse de Lula já tem cerca de cem delegações estrangeiras confirmadas",
      "url": "https://veja.abril.com.br/mundo/posse-de-lula-ja-tem-cerca-de-100-delegacoes-estrangeiras-confirmadas/",
      "hora": "21/12 11h25"
     },
@@ -1094,7 +1159,7 @@
    "ultima": "21/12 10h40",
    "ultima_iso": "2026-12-21T10:40-03:00",
    "pauta_atualizada_em": "2026-12-20T13:07-03:00",
-   "horas_sem_atualizar": 22.3,
+   "horas_sem_atualizar": 22.5,
    "principal": false,
    "manchetes": [
     {
@@ -1115,7 +1180,7 @@
    "ultima": "21/12 10h37",
    "ultima_iso": "2026-12-21T10:37-03:00",
    "pauta_atualizada_em": "2026-12-20T17:47-03:00",
-   "horas_sem_atualizar": 17.7,
+   "horas_sem_atualizar": 17.8,
    "principal": false,
    "manchetes": [
     {
@@ -1136,7 +1201,7 @@
    "ultima": "21/12 10h19",
    "ultima_iso": "2026-12-21T10:19-03:00",
    "pauta_atualizada_em": "2026-12-20T17:12-03:00",
-   "horas_sem_atualizar": 18.2,
+   "horas_sem_atualizar": 18.4,
    "principal": false,
    "manchetes": [
     {
@@ -1159,7 +1224,7 @@
    "ultima": "21/12 10h41",
    "ultima_iso": "2026-12-21T10:41-03:00",
    "pauta_atualizada_em": "2026-12-21T06:52-03:00",
-   "horas_sem_atualizar": 4.6,
+   "horas_sem_atualizar": 4.7,
    "principal": true,
    "manchetes": [
     {
@@ -1182,27 +1247,6 @@
     }
    ]
   },
-  "spacex-starship-lancamento-adiado-vazamento": {
-   "n": 1,
-   "n_fontes": 1,
-   "fontes": [
-    "im"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "21/12 10h56",
-   "ultima_iso": "2026-12-21T10:56-03:00",
-   "pauta_atualizada_em": "2026-12-20T20:38-03:00",
-   "horas_sem_atualizar": 14.8,
-   "principal": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "SpaceX retoma tentativa de lançamento do Starship após vazamento de combustível",
-     "url": "https://www.infomoney.com.br/mundo/spacex-retoma-tentativa-de-lancamento-do-starship-nesta-apos-vazamento-de-combustivel/",
-     "hora": "21/12 10h56"
-    }
-   ]
-  },
   "camara-urgencia-ia-fundo-partidario": {
    "n": 4,
    "n_fontes": 4,
@@ -1216,7 +1260,7 @@
    "ultima": "21/12 10h37",
    "ultima_iso": "2026-12-21T10:37-03:00",
    "pauta_atualizada_em": "2026-12-21T06:37-03:00",
-   "horas_sem_atualizar": 4.8,
+   "horas_sem_atualizar": 5.0,
    "principal": true,
    "manchetes": [
     {
@@ -1255,7 +1299,7 @@
    "ultima": "21/12 10h16",
    "ultima_iso": "2026-12-21T10:16-03:00",
    "pauta_atualizada_em": "2026-12-21T10:16-03:00",
-   "horas_sem_atualizar": 1.2,
+   "horas_sem_atualizar": 1.3,
    "principal": true,
    "manchetes": [
     {
@@ -1282,7 +1326,7 @@
    "ultima": "21/12 11h10",
    "ultima_iso": "2026-12-21T11:10-03:00",
    "pauta_atualizada_em": "2026-12-21T06:11-03:00",
-   "horas_sem_atualizar": 5.3,
+   "horas_sem_atualizar": 5.4,
    "principal": false,
    "manchetes": [
     {
@@ -1334,7 +1378,7 @@
    "ultima": "21/12 11h12",
    "ultima_iso": "2026-12-21T11:12-03:00",
    "pauta_atualizada_em": "2026-12-21T05:52-03:00",
-   "horas_sem_atualizar": 5.6,
+   "horas_sem_atualizar": 5.7,
    "principal": false,
    "manchetes": [
     {
@@ -1362,7 +1406,7 @@
    "ultima": "21/12 11h21",
    "ultima_iso": "2026-12-21T11:21-03:00",
    "pauta_atualizada_em": "2026-12-21T06:21-03:00",
-   "horas_sem_atualizar": 5.1,
+   "horas_sem_atualizar": 5.3,
    "principal": false,
    "manchetes": [
     {
@@ -1389,7 +1433,7 @@
    "ultima": "21/12 11h13",
    "ultima_iso": "2026-12-21T11:13-03:00",
    "pauta_atualizada_em": "2026-12-21T01:06-03:00",
-   "horas_sem_atualizar": 10.3,
+   "horas_sem_atualizar": 10.5,
    "principal": false,
    "manchetes": [
     {
@@ -1411,7 +1455,7 @@
    "ultima": "21/12 06h54",
    "ultima_iso": "2026-12-21T06:54-03:00",
    "pauta_atualizada_em": "2026-12-21T05:53-03:00",
-   "horas_sem_atualizar": 5.6,
+   "horas_sem_atualizar": 5.7,
    "principal": false,
    "manchetes": [
     {
@@ -1438,7 +1482,7 @@
    "ultima": "21/12 10h18",
    "ultima_iso": "2026-12-21T10:18-03:00",
    "pauta_atualizada_em": "2026-12-21T10:18-03:00",
-   "horas_sem_atualizar": 1.1,
+   "horas_sem_atualizar": 1.3,
    "principal": true,
    "manchetes": [
     {
@@ -1477,6 +1521,15 @@
    "credito": "Foto: Agência Brasil",
    "hora": "21/12 08h12",
    "pid_sugerido": "prefeita-aracaju-carro-tiros"
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Comissão aprova projeto que cria estatuto de proteção financeira da pessoa idosa",
+   "materia": "https://www.camara.leg.br/noticias/1331802-comissao-aprova-projeto-que-cria-estatuto-de-protecao-financeira-da-pessoa-idosa",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261215162313048-768x473.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "21/12 11h32",
+   "pid_sugerido": null
   },
   {
    "veiculo": "Agência Câmara",
@@ -1647,15 +1700,6 @@
    "img": "https://www.camara.leg.br/midias/image/2026/12/img20261217165703036-768x473.jpg",
    "credito": "Foto: Agência Câmara",
    "hora": "17/12 23h18",
-   "pid_sugerido": null
-  },
-  {
-   "veiculo": "Agência Câmara",
-   "titulo": "Congresso rejeita vetos a 18 projetos, que serão convertidos em norma legal",
-   "materia": "https://www.camara.leg.br/noticias/1331009-congresso-rejeita-vetos-a-18-projetos-que-serao-convertidos-em-norma-legal",
-   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261217165629790-768x473.jpg",
-   "credito": "Foto: Agência Câmara",
-   "hora": "17/12 21h54",
    "pid_sugerido": null
   }
  ],
@@ -1853,7 +1897,7 @@
   "g1 Economia": "ok: 100 itens, 14 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 7 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 1 nas últimas 10 h",
-  "ge": "ok: 100 itens, 69 nas últimas 10 h",
+  "ge": "ok: 100 itens, 71 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 4 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 13 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 8 nas últimas 10 h",
@@ -1863,7 +1907,7 @@
   "InfoMoney": "ok: 10 itens, 10 nas últimas 10 h",
   "BBC News Brasil": "ok: 31 itens, 6 nas últimas 10 h",
   "Agência Senado": "ok: 15 itens, 3 nas últimas 10 h",
-  "Agência Câmara": "ok: 20 itens, 6 nas últimas 10 h",
+  "Agência Câmara": "ok: 20 itens, 7 nas últimas 10 h",
   "Estadão Política": "ok: 20 itens, 10 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 8 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 4 nas últimas 10 h",
