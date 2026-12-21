@@ -229,9 +229,9 @@ def ebc_candidatas(termo, ind, vistos):
         out.append((0 if all(f" {w}" in tit for w in ws) else 1, i, f))
     res, albuns = [], set()
     for _, _, f in sorted(out, key=lambda x: x[:2]):   # uma foto por ensaio (as do mesmo ensaio são quase iguais)
-        alb = re.sub(r"-\d{1,2}$", "", f["pagina"])
-        if alb in albuns: continue
-        albuns.add(alb); res.append(f)
+        alb = re.sub(r"-\d{1,2}$", "", f["pagina"]); tit = "t:" + F.norm(f.get("titulo") or f["pagina"])
+        if alb in albuns or tit in albuns: continue
+        albuns.update((alb, tit)); res.append(f)
     return res
 
 
