@@ -113,11 +113,14 @@ def busca(termo, n, vistos, pular=0, api=None):
             if getattr(e, "code", 0) == 429: PAROU[0] = True      # o Commons pediu para parar: o resto fica para a próxima execução
             print("  busca falhou:", termo, repr(e)[:100]); return None
     if d is None: return None
+    if isinstance(d, dict) and d.get("error"):                   # o Commons responde 200 com o erro dentro (busca ocupada, limite)
+        print("  busca recusada:", termo, json.dumps(d["error"], ensure_ascii=False)[:160]); return None
     pags = sorted((d.get("query") or {}).get("pages") or [], key=lambda p: p.get("index", 99))
     out = []
     for i, pag in enumerate(pags):
         f = avalia(pag, termo, vistos)
         if f: f["_n"] -= i * 0.02; out.append(f)                 # empate: vale a ordem do próprio Commons
+    print(f"  {termo}: {len(pags)} resultados no Commons, {len(out)} servem" + ("" if pags else " · resposta: " + json.dumps(d, ensure_ascii=False)[:200]))
     out.sort(key=lambda x: -x["_n"])
     res = []
     for f in out:
@@ -229,12 +232,15 @@ def main(argv):
     # --termos "Nome Um;Nome Dois": semear o banco à mão (o nome passa a valer para qualquer título que o traga)
     extras = [t.strip() for t in re.split(r"[;\n]", opts["--termos"]) if 3 <= len(t.strip()) <= 60 and palavras(t)][:40]
     for t in extras: T.setdefault(chave(t), {"termo": t, "fotos": []})["visto"] = hoje
-    t0 = time.time()
+    t0 = time.time(); falhas = 0
     for k, termo, falta, pular in plano(feed, banco, agora, raiz, extras):
         if not E["baixar"] or E["restam"] <= 0 or PAROU[0] or time.time() - t0 > float(opts["--minutos"]) * 60: break
         e = T[k]
         achadas = busca(termo, falta * 2, vistos | fora_tudo, pular)
-        if achadas is None: continue                             # a rede falhou: não conta como busca feita
+        if achadas is None:                                      # a rede falhou: não conta como busca feita
+            falhas += 1
+            if falhas >= 3: print("  3 buscas falharam: o resto fica para a próxima execução"); break
+            time.sleep(8); continue
         novas = 0
         for f in achadas:
             if novas >= falta or E["restam"] <= 0: break
