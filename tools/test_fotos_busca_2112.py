@@ -45,10 +45,10 @@ banco["termos"]["surfe campeonato"] = {"termo": "surfe campeonato", "fotos": [fo
 banco["termos"]["cachalote"] = {"termo": "cachalote", "fotos": [], "buscado": (AG - timedelta(hours=30)).isoformat(), "buscas": 1}
 pl = B.plano(feed, banco, AG)
 ok([x[1] for x in pl] == ["cachalote"] and pl[0][3] == 0, "plano: cheio não busca; pobre há menos de 20 h espera; vazio de ontem tenta de novo", pl)
-ok([x[1:3] for x in B.plano(feed, banco, AG, extras=["surfe campeonato"])][0] == ("surfe campeonato", 3), "plano: pedido à mão procura já, mesmo buscado há pouco")
+ok([x[1:3] for x in B.plano(feed, banco, AG, extras=["surfe campeonato"])][0] == ("surfe campeonato", B.POR_TERMO - 1), "plano: pedido à mão procura já, mesmo buscado há pouco")
 feed["pautas"][0]["foto_fora"] = [foto(f"m{i}")["url"] for i in (1, 2, 3)]
 pl = B.plano(feed, banco, AG)
-ok(pl[0][1] == "Gabriel Medina" and pl[0][2] == 4 and pl[0][3] == 50, "plano: fotos recusadas → procura mais", pl)
+ok(pl[0][1] == "Gabriel Medina" and pl[0][2] == B.POR_TERMO and pl[0][3] == 50, "plano: fotos recusadas → procura mais", pl)
 banco["termos"]["gabriel medina"]["buscas"] = B.MAX_BUSCAS
 ok("Gabriel Medina" not in [x[1] for x in B.plano(feed, banco, AG)], "plano: busca esgotada para de insistir")
 
@@ -138,4 +138,17 @@ ok("foto_busca" not in fd["pautas"][1], "o feed de verdade não é tocado")
 ok([x[1] for x in B.plano({"pautas": ps}, bk, AG)] == ["Luiz Fux", "Supremo Tribunal Federal", "turistas Cristo Redentor"], "os termos pedidos entram na fila de busca")
 o = B._ordem("flavio bolsonaro", [{"url": "https://u/Ato_pr%C3%B3-Fl%C3%A1vio_Bolsonaro_em_Campinas.jpg"}, {"url": "https://u/Fl%C3%A1vio_Bolsonaro_-_555_%28cropped%29.jpg"}, {"url": "https://u/Outra.jpg"}])
 ok([x["url"][-12:] for x in o] == ["cropped%29.jpg", "Campinas.jpg", "/u/Outra.jpg"][:0] or o[0]["url"].endswith("%28cropped%29.jpg") and o[1]["url"].endswith("Campinas.jpg"), "a foto cujo arquivo começa pelo termo vem primeiro", o)
+# 8. a mesma imagem não aparece duas vezes: nem em outro arquivo (assinatura visual), nem a que o acervo antigo escolheu
+ok(B.perto("ffff0000ffff0000", "ffff0000ffff0003") and not B.perto("ffff0000ffff0000", "0000ffff0000ffff") and not B.perto(None, "ffff0000ffff0000"), "assinatura: perto e longe")
+fz = lambda n, dh: dict(foto(n), dh=dh)
+bk2 = {"termos": {"lula": {"termo": "Lula", "fotos": [fz("l1", "ffff0000ffff0000"), fz("l2", "ffff0000ffff0001"), fz("l3", "0f0f0f0f0f0f0f0f")], "buscas": 1},
+                  "planalto": {"termo": "Planalto", "fotos": [fz("p1", "ffff0000ffff0002"), fz("p2", "00ff00ff00ff00ff")], "buscas": 1}}}
+ps2 = [{"id": "x1", "prioridade": 90, "neutro": {"titulo": "A"}, "foto_busca": ["Lula"]}, {"id": "x2", "prioridade": 80, "neutro": {"titulo": "B"}, "foto_busca": ["Lula"]},
+       {"id": "x3", "prioridade": 70, "neutro": {"titulo": "C"}, "foto_busca": ["Planalto"]}, {"id": "x4", "prioridade": 60, "neutro": {"titulo": "D"}}]
+FA2 = {"x4": dict(foto("velha"), dh="0f0f0f0f0f0f0f0e")}
+B.aplica(ps2, bk2, FA2)
+sin = [FA2[k]["dh"] for k in ("x1", "x2", "x3")]
+ok(len({FA2[k]["url"] for k in ("x1", "x2", "x3")}) == 3 and not any(B.perto(a, b) for i, a in enumerate(sin) for b in sin[i + 1:]), "três notícias, três imagens diferentes (nem a mesma em outro arquivo)", sin)
+ok(FA2["x3"]["url"].endswith("/p2.jpg"), "x3 pula a foto do Planalto que é igual ao retrato já usado")
+ok(FA2["x4"] is None, "a foto do acervo antigo igual a uma já usada sai (a notícia recebe outra do acervo)")
 print(f"test_fotos_busca_2112: {N[0]} ok")
