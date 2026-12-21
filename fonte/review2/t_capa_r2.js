@@ -150,6 +150,26 @@ const ev = (p, fn, a) => p.evaluate(fn, a);
       ok(!a6.sem && a6.atraso <= -6.5 && a6.atraso3 <= -6.5, '226: a faixa Agora continua de onde estava (atraso negativo pelo relógio), também quando os assuntos mudam', JSON.stringify(a6));
       ok(a6.mesmo && a6.minuto && a6.trocou, '226: com os mesmos assuntos a faixa não é trocada (só os minutos); com assunto novo, é', JSON.stringify(a6));
       ok(a6.pausa === false, '226: o toque não congela mais o texto da faixa', JSON.stringify(a6));
+      // 228 (21/12): notícia sem fato novo há mais de 48 h sai dos cartões da Capa (menos ao vivo e cobertura ampla)
+      const v8 = await ev(P, () => { const F0 = JSON.stringify(FEED), iso = h => new Date(Date.now() - h * 3600e3).toISOString();
+        const ps = FEED.pautas, base = ps.map(p => p.id);
+        ps.forEach(p => { p.hora = iso(2); p.atualizacoes = [] });
+        const cap = FEED.capa || {}, fora = new Set([cap.manchete, ...(cap.destaques || [])]);
+        const cand = ps.filter(p => !fora.has(p.id) && p.status !== 'ao_vivo');
+        ET228.on = false; CAPA_SIG = 'x'; renderCapa();
+        const naCapa = new Set([...document.querySelectorAll('#v-capa .cp-sl [data-cpx]')].map(x => x.dataset.cpx)), vis = cand.filter(p => naCapa.has(p.id));
+        const a = vis[0], b = vis[1], c = vis[2]; if (!c) { FEED = JSON.parse(F0); return { sem: true, vis: vis.length } }
+        a.hora = iso(60); b.hora = iso(60); b.ampla = true; c.hora = iso(60); c.status = 'ao_vivo';
+        const cartoes = () => new Set([...document.querySelectorAll('#v-capa .cp-sl [data-cpx], #v-capa .cp-dest [data-cpx], #v-capa .cp-rel [data-cpx]')].map(x => x.dataset.cpx));
+        const desenha = k => { FEED.atualizado_em = new Date(Date.now() - k * 1000).toISOString(); CAPA_SIG = 'x'; document.getElementById('v-capa').innerHTML = ''; renderCapa() };  // desenho inteiro, como na abertura do app (sem a mescla da abertura estável)
+        ET228.on = false; desenha(3); const antes = cartoes();
+        ET228.on = true; desenha(2); const depois = cartoes();
+        const r = { n: ps.length, vale: cp228Vale(ps), aAntes: antes.has(a.id), aDepois: depois.has(a.id), bIgual: antes.has(b.id) === depois.has(b.id), cIgual: antes.has(c.id) === depois.has(c.id), velhaA: cp228Velha(a), velhaB: cp228Velha(b), velhaC: cp228Velha(c) };
+        ps.forEach(p => { p.hora = iso(60) }); r.poucas = cp228Vale(ps);
+        FEED = JSON.parse(F0); CAPA_SIG = 'x'; renderCapa(); return r });
+      ok(!v8.sem && v8.velhaA && !v8.velhaB && !v8.velhaC && v8.vale, '228: 48 h sem fato novo marca a notícia; cobertura ampla e ao vivo, não', JSON.stringify(v8));
+      ok(v8.aAntes && !v8.aDepois && v8.bIgual && v8.cIgual, '228: a notícia parada sai dos cartões da Capa; as outras ficam onde estavam', JSON.stringify(v8));
+      ok(v8.poucas === false, '228: com menos de 10 notícias recentes a regra não vale (a Capa não esvazia)', JSON.stringify(v8));
       // 227 (21/12): matéria completa do lado escolhido e texto em bloco único quebrado em parágrafos
       const c7 = await ev(P, () => { const longo = Array.from({ length: 9 }, (_, i) => 'Esta é a frase número ' + (i + 1) + ' do texto, com tamanho de frase de jornal para o teste.').join(' ');
         const p = { id: 'x227', neutro: { titulo: 'N', texto: longo }, direita: { titulo: 'D', texto: 'Texto curto da direita.', materia: 'Primeiro parágrafo da matéria completa, escrito como um jornal daquele lado escreveria a notícia inteira, com o foco próprio.\nSegundo parágrafo, com os fatos na ordem que esse jornal escolheria, sem dizer de que lado está, numa leitura natural.\nTerceiro parágrafo, que fecha a matéria com o que vem depois e o que muda para o leitor no dia a dia.' }, esquerda: { titulo: 'E', texto: 'Texto curto da esquerda.' } };
