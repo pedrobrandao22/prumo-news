@@ -57,6 +57,11 @@ function abrirMateria(pid,manter){
 }
 
 /* ===== o desenho (o que o 031 fazia) ===== */
+/* 226 (21/12, Pedro): notícia relevante pode ficar no alto com duas frases; o que não pode é parecer acabada. Enquanto o
+   texto tiver até 3 frases e a notícia não estiver encerrada, uma linha no fim avisa que ela cresce com as atualizações. */
+var MT226={on:true,max:3};
+function mt226Curta(p,v){try{if(!MT226.on||!p||p.status==="encerrada")return "";const tx=String(v&&v.texto||"").trim();if(!tx||frases(tx).length>MT226.max)return "";
+  return `<p class="mt226">Esta notícia ainda está no começo. Qualquer nova atualização será incorporada aqui.</p>`}catch(e){return ""}}
 function mt202Monta(pid,manter){const p=pautaById(pid);if(!p)return;const L=lente(),v=versao(p,L),n=p.neutro||{},id=esc(p.id);
   const Ly=$("#layer");const vazio=!Ly.innerHTML;MAT_PID=pid;if(!manter){uso("materia");evento("materia",pid,secOf(p));try{marcarLida(pid)}catch(e){}}
   const u=ultimaAtualizacao(p)||p.hora,sv=!!(S.salvos||{})[p.id],f=fotoDe(p);
@@ -71,7 +76,7 @@ function mt202Monta(pid,manter){const p=pautaById(pid);if(!p)return;const L=lent
   /* 19/11 noite (Pedro): o "Em 30 segundos" já aparece na Capa ao abrir a notícia; na matéria, só enquanto o texto ainda carrega */
   if(!String(v.texto||"").trim())h+=`<div class="cpx-30 mat-30"><b>Em 30 segundos</b><ul>${pontosDe(p,L).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
   h+=frases(v.texto).length>3?`<div class="mat-p">${v.texto.split(/\n+/).map(x=>`<p>${marcarTermos(x)}</p>`).join("")}</div>`:`<div class="mat-p"><p>${marcarTermos(v.texto)}</p></div>`;
-  h+=matCorBloco(p);h+=matVisuais(p);
+  h+=mt226Curta(p,v);h+=matCorBloco(p);h+=matVisuais(p);
   if(v.tem&&n.texto)h+=`<div class="cpx-neutro"><b>O fato, sem enquadramento</b><p>${esc(n.texto)}</p></div>`;
   /* 19/11 noite: "Como cada lado conta" desceu para o fim da matéria (ct210LadosHTML) */
   const es=Array.isArray(p.essencial)?p.essencial.filter(x=>typeof x==="string"&&x):[];

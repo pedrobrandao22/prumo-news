@@ -132,6 +132,27 @@ const ev = (p, fn, a) => p.evaluate(fn, a);
       ok(e3.ia >= 0 && e3.ip >= 0 && e3.ia < e3.ip && e3.previa, '225: agenda de hoje e amanhã vem antes das seções, com a prévia', JSON.stringify(e3));
       ok(Math.abs(e3.d36 - 36) < 0.1 && e3.d2 === 0 && e3.dv === 0 && e3.d99 === 40 && e3.par, '225: notícia parada perde 1,5 ponto por hora depois de 12 h (até 40); ao vivo não perde', JSON.stringify(e3));
       ok(e3.off, '225: ET225.on=false desliga tudo', JSON.stringify(e3));
+
+      // 226 (21/12): a faixa "Agora" não recomeça a animação quando é atualizada, e o toque não congela o texto
+      const a6 = await ev(P, async () => { const n0 = NOVID_AG, t = Date.now(), hm = m => { const d = new Date(t - m * 6e4), z = x => String(x).padStart(2, '0'); return z(d.getDate()) + '/' + z(d.getMonth() + 1) + ' ' + z(d.getHours()) + 'h' + z(d.getMinutes()) };
+        const mk = (ass, m) => ({ assunto: ass, n_fontes: 4, relevante: true, secao: 'politica', manchetes: [{ veiculo: 'g1', titulo: ass, hora: hm(m) }, { veiculo: 'Folha', titulo: ass, hora: hm(m + 3) }] });
+        NOVID_AG = { gerado: new Date(t).toISOString(), novos: [mk('Senado aprova a regulação das grandes plataformas digitais', 12), mk('Governo anuncia novo ministro da Defesa em cerimônia no Planalto', 25)] };
+        AG226_T0 = Date.now() - 7000; CAPA_SIG = 'x'; renderCapa(); atualizarAgora();
+        const el1 = document.querySelector('#v-capa .cp-agora'), run1 = el1 && el1.querySelector('.ag-run'); if (!run1) { NOVID_AG = n0; return { sem: true, itens: agoraItens().length } }
+        const d1 = parseFloat(run1.style.animationDelay), tm = el1.querySelector('.ag-i time'); tm.textContent = 'zz';
+        atualizarAgora(); const el2 = document.querySelector('#v-capa .cp-agora');
+        const r = { atraso: d1, mesmo: el1 === el2, minuto: el2.querySelector('.ag-i time').textContent !== 'zz' };
+        NOVID_AG = { ...NOVID_AG, novos: [mk('Câmara aprova o projeto que muda as regras do Imposto de Renda', 5), NOVID_AG.novos[0]] };
+        atualizarAgora(); const el3 = document.querySelector('#v-capa .cp-agora'), d3 = parseFloat(el3.querySelector('.ag-run').style.animationDelay);
+        r.trocou = el3 !== el1 && /Imposto de Renda/.test(el3.textContent); r.atraso3 = d3;
+        r.pausa = [...document.styleSheets].some(ss => { try { return [...ss.cssRules].some(c => /ag-vp:active/.test(c.selectorText || '')) } catch (e) { return false } });
+        NOVID_AG = n0; CAPA_SIG = 'x'; renderCapa(); return r });
+      ok(!a6.sem && a6.atraso <= -6.5 && a6.atraso3 <= -6.5, '226: a faixa Agora continua de onde estava (atraso negativo pelo relógio), também quando os assuntos mudam', JSON.stringify(a6));
+      ok(a6.mesmo && a6.minuto && a6.trocou, '226: com os mesmos assuntos a faixa não é trocada (só os minutos); com assunto novo, é', JSON.stringify(a6));
+      ok(a6.pausa === false, '226: o toque não congela mais o texto da faixa', JSON.stringify(a6));
+      // 226: notícia de até 3 frases avisa que cresce com as atualizações
+      const m6 = await ev(P, () => { const p = { id: 'x226', status: 'ativa' }; return { curta: mt226Curta(p, { texto: 'Uma frase só. E mais uma.' }), longa: mt226Curta(p, { texto: 'Um. Dois. Três. Quatro. Cinco.' }), enc: mt226Curta({ id: 'y', status: 'encerrada' }, { texto: 'Uma frase.' }), vazio: mt226Curta(p, { texto: '' }) } });
+      ok(/Qualquer nova atualização será incorporada aqui/.test(m6.curta) && m6.longa === '' && m6.enc === '' && m6.vazio === '', '226: notícia curta avisa que novas atualizações entram ali; longa e encerrada, não', JSON.stringify(m6));
       const vem = await ev(P, () => { const p = FEED.pautas.find(p => temaDe(p)); const s0 = JSON.stringify([p.proximo, p.hora, p.atualizacoes, p.titulos]); p.titulos = [{ hora: p.hora, titulo: 'a' }, { hora: p.hora, titulo: 'b' }];
         const ont = somaDias(hojeSP(), -1), w = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'][new Date(ont + 'T12:00:00Z').getUTCDay()];
         p.proximo = `O mercado reabre na ${w} (${+ont.slice(8, 10)}), com o Focus.`; p.hora = new Date(Date.now() - 2.2 * 864e5).toISOString(); p.atualizacoes = [];

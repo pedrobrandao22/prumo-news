@@ -50,11 +50,19 @@ function agoraItens(){const d=NOVID_AG;if(!d||!FEED)return [];const g=Date.parse
     const tt=ms.map(m=>assuntoCurto(m.titulo)).find(t=>t&&t.replace("…","").length>=24);
     out.push({t:tt||temaDe(p)||versao(p,lente()).titulo,h,pid,peso:8+n})});
   return out.sort((a,b)=>b.peso-a.peso||b.h-a.h).slice(0,4)}
+/* 226 (21/12, Pedro: "o texto que está passando fica travando"): a faixa era trocada inteira a cada leitura do radar e a
+   cada redesenho da Capa (o "12 min" de cada item muda o HTML), e a animação recomeçava do zero: o texto dava um tranco e
+   voltava ao início. Agora (1) a animação continua de onde estava, pelo relógio AG226_T0 (atraso negativo); (2) se os
+   assuntos são os mesmos, só os minutos são trocados, sem mexer na faixa; (3) o toque não congela mais o texto. */
+var AG226_T0=Date.now();
+function ag226Sig(l){return l.map(x=>(x.pid||"")+"|"+x.t).join("\n")}
 function agoraHTML(){const l=agoraItens();if(!l.length)return "";
   const um=l.map((x,i)=>`<span class="ag-i" data-agi="${i}" data-agstrip="${esc(x.pid||"")}"><time>${esc(quando(new Date(x.h).toISOString()).replace("há ",""))}</time>${esc(x.t)}</span><i class="ag-sep" aria-hidden="true"></i>`).join("");
   const n=l.reduce((a,x)=>a+x.t.length+12,0);
-  return `<div class="cp-agora" role="region" aria-label="Agora: ${esc(l.map(x=>x.t).join("; "))}"><button type="button" class="ag-lbl" data-agora><i></i>Agora</button><div class="ag-vp"><div class="ag-run" style="animation-duration:${Math.max(18,Math.round(n*.17))}s">${um}${um}</div></div></div>`}
+  const dur=Math.max(18,Math.round(n*.17)),off=((Date.now()-AG226_T0)/1000)%dur;
+  return `<div class="cp-agora" data-agsig="${esc(ag226Sig(l))}" role="region" aria-label="Agora: ${esc(l.map(x=>x.t).join("; "))}"><button type="button" class="ag-lbl" data-agora><i></i>Agora</button><div class="ag-vp"><div class="ag-run" style="animation-duration:${dur}s;animation-delay:-${off.toFixed(2)}s">${um}${um}</div></div></div>`}
 function atualizarAgora(){if(VIEW!=="capa")return;const old=$("#v-capa .cp-agora"),nh=agoraHTML(),cp=$("#v-capa .cp");
+  if(old&&nh){const l=agoraItens();if(old.dataset.agsig===ag226Sig(l)){old.querySelectorAll(".ag-i").forEach(el=>{const x=l[+el.dataset.agi],tm=el.querySelector("time");if(x&&tm){const s=quando(new Date(x.h).toISOString()).replace("há ","");if(tm.textContent!==s)tm.textContent=s}});return}}
   if(old){if(nh&&old.outerHTML===nh)return;if(nh){const w=document.createElement("div");w.innerHTML=nh;old.replaceWith(w.firstElementChild)}else{const h=old.offsetHeight;old.remove();if(scrollY>=40)window.scrollBy(0,-h)}return}
   if(!nh||!cp)return;const w=document.createElement("div");w.innerHTML=nh;const el=w.firstElementChild;const tp=cp.querySelector(":scope>.cp-top");cp.insertBefore(el,tp?tp.nextSibling:cp.firstChild);
   const cs=getComputedStyle(el),alt=el.offsetHeight+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom);
