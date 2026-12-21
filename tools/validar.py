@@ -306,6 +306,8 @@ def pendencias(f, agora, IND=None, OFI=None):
     out += pendencias_do_dia(f, agora, IND)
     out += desfechos_vencidos([p for p in f.get("pautas") or [] if isinstance(p, dict)], agora)
     out += oficiais_pendentes(f, agora, OFI)
+    try: out += pendencias_fotos(f)
+    except Exception: pass
     try: out += pendencias_etapa2(f, agora, NOVIDADES)
     except Exception: pass   # regra nova nunca derruba a conferência
     return out
@@ -330,6 +332,32 @@ def ordem_capa(f):
     ids = [i for i in [capa.get("manchete")] + list(capa.get("destaques") or []) if i in P]
     ids += [p["id"] for p in sorted(ps, key=lambda p: -(p.get("prioridade") or 0)) if p["id"] not in ids]
     return [P[i] for i in ids]
+
+
+def pendencias_fotos(f, banco=None):
+    """21/12 (pedido do Pedro: buscar sempre fotos novas e trocar a que não representa bem). PENDÊNCIA, nunca erro.
+    1. notícia sem foto própria e sem "foto_busca": a rodada diz o que a foto deve mostrar (até 12 por rodada, do alto da Capa);
+    2. termo já procurado que não achou nenhuma foto livre: a rodada escreve outro termo."""
+    out = []
+    ps = [p for p in ordem_capa(f) if p.get("status") != "encerrada"]
+    tem = lambda p: isinstance(p.get("foto_busca"), list) and any(isinstance(t, str) and t.strip() for t in p["foto_busca"])
+    sem = [p for p in ps if not tem(p) and not (isinstance(p.get("foto"), dict) and p["foto"].get("url"))]
+    if sem:
+        out.append({"pid": "", "tipo": "sem_foto_busca", "texto": f"{len(sem)} notícia(s) sem \"foto_busca\" (o que a foto deve mostrar; manual 13). "
+                    "Escreva nesta rodada para estas, do alto da Capa: " + ", ".join(p["id"] for p in sem[:12])})
+    if banco is None:
+        try: banco = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fotos-busca.json"), encoding="utf-8"))
+        except (OSError, ValueError): banco = {}
+    T = banco.get("termos") if isinstance(banco, dict) and isinstance(banco.get("termos"), dict) else {}
+    ch = lambda t: re.sub(r"\s+", " ", "".join(c for c in unicodedata.normalize("NFD", str(t).lower()) if unicodedata.category(c) != "Mn")).strip()
+    for p in ps:
+        if not tem(p): continue
+        ts = [t for t in p["foto_busca"] if isinstance(t, str) and t.strip()]
+        es = [T.get(ch(t)) for t in ts]
+        if all(isinstance(e, dict) and int(e.get("buscas") or 0) >= 1 and not e.get("fotos") for e in es):
+            out.append({"pid": p["id"], "tipo": "foto_busca_vazia", "texto": f"[{p['id']}] nenhum termo de foto_busca achou foto livre ({'; '.join(ts)}): "
+                        "troque por outro (nome completo, o órgão, o lugar ou o objeto; vale em inglês) com set foto_busca (manual 13)"})
+    return out
 
 
 def pendencias_etapa2(f, agora, NOV=None):
