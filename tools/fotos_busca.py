@@ -316,6 +316,15 @@ def _titulo(p):
     return str((p.get("neutro") or {}).get("titulo") or "")
 
 
+def _ordem(k, fotos):
+    """Primeiro a foto cujo arquivo COMEÇA pelo termo ("Flávio Bolsonaro - … (cropped)" antes de "Ato pró-Flávio Bolsonaro
+    em Campinas"): é a foto do próprio assunto, não de um evento sobre ele. O resto fica na ordem em que foi guardado."""
+    import urllib.parse
+    def nome(f): return re.sub(r"[^a-z0-9]+", " ", F.norm(urllib.parse.unquote(str(f.get("url") or "").split("/")[-1]))).strip()
+    alvo = re.sub(r"[^a-z0-9]+", " ", k).strip()
+    return sorted(fotos, key=lambda f: 0 if alvo and nome(f).startswith(alvo) else 1)
+
+
 def candidatas(p, banco, raiz=None):
     """[(termo, foto)] para a notícia: primeiro os termos que ela pediu (na ordem); depois os termos guardados no banco
     cujo nome inteiro está no título (nome com 2+ palavras, ou 1 palavra de 6+ letras escrita com maiúscula no título)."""
@@ -323,7 +332,7 @@ def candidatas(p, banco, raiz=None):
     out, ja = [], set()
     for t in termos_da_pauta(p):
         k = chave(t); ja.add(k)
-        out += [(T[k].get("termo") or t, f) for f in validas(T.get(k), raiz)]
+        out += [(T[k].get("termo") or t, f) for f in _ordem(k, validas(T.get(k), raiz))]
     tit = _titulo(p); lim = " " + re.sub(r"[^a-z0-9]+", " ", F.norm(tit)) + " "
     achados = []
     for k, e in T.items():
@@ -335,7 +344,7 @@ def candidatas(p, banco, raiz=None):
             if len(ws[0]) < 6 or not m or not re.match(r"[A-ZÀ-Þ]", m.group(0)): continue
         achados.append((-len(ws), k, e))
     for _, k, e in sorted(achados, key=lambda x: x[:2]):
-        out += [(e.get("termo") or k, f) for f in validas(e, raiz)]
+        out += [(e.get("termo") or k, f) for f in _ordem(k, validas(e, raiz))]
     return out
 
 
