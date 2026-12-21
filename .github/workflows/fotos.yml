@@ -6,10 +6,14 @@ on:
   schedule:
     - cron: "17 8 * * *"
   workflow_dispatch:
+    inputs:
+      termos:
+        description: "Fotos por notícia: nomes para procurar e guardar no banco, separados por ; (opcional)"
+        default: ""
   push:
     branches: [main]
     # 02/12: também a cada edição (feed.json), para o retrato de quem entrou no noticiário chegar no mesmo dia, não só no dia seguinte
-    paths: [feed.json, tools/fotos_arquivo.py, .github/workflows/fotos.yml]
+    paths: [feed.json, tools/fotos_arquivo.py, tools/fotos_busca.py, .github/workflows/fotos.yml]
 permissions:
   contents: write
 concurrency:
@@ -35,6 +39,12 @@ jobs:
       - name: Buscar fotos
         # domingo: tira do acervo as fotos que ninguém usa mais (pessoas fora do noticiário há mais de 120 dias)
         run: python3 -I tools/fotos_arquivo.py feed.json fotos-arquivo.json --pasta acervo --limite 120 --max-mb 300 $( [ "$(date +%u)" = 7 ] && echo --podar )
+      - name: Fotos por notícia
+        # 21/12 (pedido do Pedro): procura a foto que cada notícia pede ("foto_busca"), troca a recusada ("foto_fora") e
+        # guarda tudo em fotos-busca.json + acervo/b/ para as próximas notícias. Sem IA. Se falhar, o resto segue.
+        env:
+          TERMOS: ${{ inputs.termos }}
+        run: python3 -I tools/fotos_busca.py feed.json fotos-busca.json --limite 40 --minutos 8 --termos "$TERMOS" || echo "fotos por notícia falharam; o resto segue"
       - name: Páginas de compartilhamento com as fotos novas
         # commits do robô não disparam o workflow das páginas: atualiza aqui mesmo
         run: python3 -I tools/paginas.py feed.json m fotos-arquivo.json
@@ -45,6 +55,7 @@ jobs:
           git config user.name "prumo-robo"
           git config user.email "prumo-robo@users.noreply.github.com"
           git add fotos-arquivo.json
+          if [ -f fotos-busca.json ]; then git add fotos-busca.json; fi
           if [ -d acervo ]; then git add acervo; fi
           git checkout -q -- m 2>/dev/null || true; git clean -fdq m 2>/dev/null || true
           git diff --cached --quiet && exit 0

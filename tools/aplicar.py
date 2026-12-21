@@ -106,6 +106,15 @@ def para_iso(h, agora):
     if m: return iso(agora.replace(hour=int(m[1]), minute=int(m[2] or 0)))
     raise Recusa(f"hora inválida: {h} (use ISO com -03:00 ou 21h48)")
 
+def foto_busca_ok(val):
+    """1 a 3 termos curtos (3 a 60 caracteres) do que a foto deve mostrar; manual 13."""
+    if isinstance(val, str): val = [val]
+    if not (isinstance(val, list) and 1 <= len(val) <= 3 and all(isinstance(t, str) and 3 <= len(t.strip()) <= 60 for t in val)):
+        raise Recusa("foto_busca é uma lista de 1 a 3 termos de 3 a 60 caracteres: o que a foto deve mostrar, do mais certo para o mais geral (manual 13)")
+    if any(re.search(r"https?://|[\"<>|]", t) for t in val): raise Recusa("foto_busca leva só palavras (nome, lugar, objeto), sem endereço nem aspas (manual 13)")
+    return [t.strip() for t in val]
+
+
 def caminho(path):
     return [int(k) if re.fullmatch(r"\d+", k) else k for k in str(path).split(".") if k != ""]
 
@@ -175,7 +184,25 @@ class Feed:
             if ks == ["o_que_se_sabe"] and not (isinstance(val, list) and all(isinstance(x, str) and x.strip() for x in val)):
                 raise Recusa("o_que_se_sabe é uma lista de 3 a 5 frases confirmadas (manual 12, EM ANDAMENTO)")
             if ks == ["origem"] and val not in ("agenda", "alerta"): raise Recusa("origem deve ser agenda ou alerta (manual 12)")
+            if ks == ["foto_busca"]: val = foto_busca_ok(val)
+            if ks == ["foto_fora"] and not (isinstance(val, list) and len(val) <= 12 and all(isinstance(u, str) and u.startswith("https://") for u in val)):
+                raise Recusa("foto_fora é a lista de endereços das fotos recusadas para a notícia; use a operação foto_troca (manual 13)")
             set_path(p, op.get("path"), val)
+        elif k == "foto_troca":
+            # 21/12 (Pedro: "se a foto não representar bem, o sistema busca novas até encontrar uma melhor e faz a
+            # substituição"): recusa a foto que está no ar para esta notícia e, se vier "busca", troca os termos
+            p = self.pauta(op.get("pid"))
+            url = op.get("url")
+            if not url:
+                try: url = ((json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "m", "fotos.json"), encoding="utf-8")).get("mapa") or {}).get(p["id"]) or {}).get("url")
+                except (OSError, ValueError): url = None
+            if not (isinstance(url, str) and url.startswith("https://")) and not op.get("busca"):
+                raise Recusa(f"[{p['id']}] foto_troca: não achei a foto no ar (m/fotos.json); mande \"url\" ou \"busca\" com novos termos")
+            if isinstance(url, str) and url.startswith("https://"):
+                fora = [u for u in p.get("foto_fora") or [] if isinstance(u, str)]
+                if url not in fora: fora.append(url)
+                p["foto_fora"] = fora[-12:]
+            if op.get("busca") is not None: p["foto_busca"] = foto_busca_ok(op.get("busca"))
         elif k == "update_add":
             if op.get("pid") in self.encerradas:
                 raise Recusa(f"[{op.get('pid')}] cobertura encerrada (atingiu o fim): não recebe atualização. Fato novo do tema abre cobertura nova (add_pauta com id e tema novos e o seu \"fim\"; ex.: \"Implementação da escala 6x1\")")

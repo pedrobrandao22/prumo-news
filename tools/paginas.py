@@ -467,10 +467,11 @@ def mapa_fotos(pautas, A, pessoas_feed=None):
     for p in ordem:
         if not p.get("id") or p.get("id") in prop: continue
         L, h, esc = fa_listas(p, A), hash_str(p["id"]), None
+        fora_p = {u for u in p.get("foto_fora") or [] if isinstance(u, str)} if isinstance(p.get("foto_fora"), list) else set()  # 21/12: foto recusada pela notícia
         for l in L:
             for j in range(len(l)):
                 f = l[(h + j) % len(l)]
-                if fa_valida(f) and fa_nome(f["url"]) not in usados: esc = f; break
+                if fa_valida(f) and fa_nome(f["url"]) not in usados and f["url"] not in fora_p: esc = f; break
             if esc: break
         if esc:
             usados.add(fa_nome(esc["url"]))
@@ -749,6 +750,20 @@ def main(argv):
     propria = lambda p: propria_ok(p, p.get("foto"), AP, PF)
     # 26/11 (pedido do Pedro): toda notícia tem foto. A que ficou sem foto própria e sem foto do acervo de pessoas e
     # instituições ganha uma do catálogo por assunto (acervo-catalogo.json), marcada como ilustrativa quando é genérica.
+    # 21/12 (pedido do Pedro): banco de fotos POR NOTÍCIA (fotos-busca.json, tools/fotos_busca.py). A notícia diz o que a
+    # foto deve mostrar ("foto_busca"); a foto achada para ela vale mais que a do acervo antigo e fica guardada para
+    # as próximas notícias com o mesmo nome no título. Sem o arquivo, tudo segue como antes.
+    BUSCA = set()
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import fotos_busca as FB
+        raiz_site = os.path.dirname(os.path.abspath(feed))
+        BANCO = json.load(open(os.path.join(raiz_site, "fotos-busca.json"), encoding="utf-8"))
+        FB.aplica(pautas, BANCO, FA, lambda p: fa_valida(p.get("foto")) and not bloqueada(p["foto"]) and propria(p), raiz_site)
+        BUSCA = {k for k, v in FA.items() if isinstance(v, dict) and v.get("busca")}
+        for k in [k for k, v in FA.items() if v is None]: del FA[k]
+    except (OSError, ValueError, ImportError) as e:
+        if not isinstance(e, FileNotFoundError): print("banco de fotos por notícia indisponível:", repr(e)[:100])
     try:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import acervo_escolha as AE
@@ -759,6 +774,10 @@ def main(argv):
             if not isinstance(pid, str) or FA.get(pid): continue
             if fa_valida(p.get("foto")) and not bloqueada(p["foto"]) and propria(p): continue
             f = AE.foto_de(p, CAT, usadas_cat)
+            fora_p = {u for u in p.get("foto_fora") or [] if isinstance(u, str)} if isinstance(p.get("foto_fora"), list) else set()
+            for _ in range(8):  # 21/12: foto recusada pela notícia → a seguinte do mesmo assunto
+                if not f or f.get("url") not in fora_p: break
+                f = AE.foto_de(p, CAT, usadas_cat)
             if f: FA[pid] = f
     except (OSError, ValueError, ImportError) as e:
         print("catálogo por assunto indisponível:", repr(e)[:100])
