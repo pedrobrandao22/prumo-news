@@ -71,7 +71,7 @@ def rotulos(v, p):
     if not isinstance(v, dict): return []
     n = (p or {}).get("neutro") or {}
     base = norm(" ".join([str(n.get("titulo") or ""), str(n.get("texto") or "")]))
-    txt = " ".join([str(v.get("titulo") or ""), str(v.get("texto") or "")] + [x for x in (v.get("pontos") or []) if isinstance(x, str)])
+    txt = " ".join([str(v.get("titulo") or ""), str(v.get("texto") or ""), str(v.get("materia") or "")] + [x for x in (v.get("pontos") or []) if isinstance(x, str)])
     out = []
     for m in ROTULO.finditer(txt):
         w = m.group(0).lower()
@@ -128,6 +128,34 @@ def classifica(p, nov):
     return "escrever" if (POLITICA_RE.search(txt) or (m["d"] and m["e"])) else ""
 
 
+# 21/12 (pedido do Pedro: "toda a matéria como se fosse um jornal de direita ou de esquerda"): as notícias de Política e
+# Economia do alto da Capa ganham, em cada lado, a MATÉRIA COMPLETA ("materia"): o texto inteiro escrito por aquele jornal,
+# em parágrafos curtos. O app mostra a matéria no lugar do texto curto quando o leitor escolhe o lado.
+TOPO_M, POR_RODADA_M, MIN_M, MAX_M = 8, 3, 600, 2600
+
+
+def topo_materia(F):
+    """As notícias de Política e Economia entre as TOPO_M primeiras da Capa (manchete, destaques, prioridade)."""
+    ps = [p for p in F.get("pautas") or [] if isinstance(p, dict) and p.get("id") and p.get("status") != "encerrada"]
+    P = {p["id"]: p for p in ps}
+    capa = F.get("capa") if isinstance(F.get("capa"), dict) else {}
+    ids = [i for i in [capa.get("manchete")] + list(capa.get("destaques") or []) if i in P]
+    ids += [p["id"] for p in sorted(ps, key=lambda p: -(p.get("prioridade") or 0)) if p["id"] not in ids]
+    return [P[i] for i in ids[:TOPO_M] if P[i].get("secao") in SECOES_SEMPRE]
+
+
+def falta_materia(p):
+    """'' (em dia), 'escrever' (algum lado sem matéria) ou 'atualizar' (a notícia ganhou fato novo depois da matéria)."""
+    d, e = p.get("direita"), p.get("esquerda")
+    if not (completa(d) and completa(e)) or rotulos(d, p) or rotulos(e, p): return ""   # primeiro as versões curtas, na voz nova
+    if not (d.get("materia") and e.get("materia")): return "escrever"
+    return "" if p.get("materia_ref") == assinatura(p) else "atualizar"
+
+
+def paragrafos(t):
+    return [re.sub(r"\s+", " ", x).strip() for x in re.split(r"\n+", str(t or "")) if x.strip()]
+
+
 def corta(s, n):
     s = re.sub(r"\s+", " ", str(s or "")).strip()
     return s if len(s) <= n else s[:n].rsplit(" ", 1)[0] + "…"
@@ -154,6 +182,26 @@ def cmd_lista(args):
     com = sum(1 for p in ps if p.get("secao") in SECOES_SEMPRE and completa(p.get("direita")) and completa(p.get("esquerda")))
     REE = {p.get("id") for p in ree}
     esc = esc + ree   # as que faltam primeiro; depois as que estão na voz antiga
+    tm = [(p, falta_materia(p)) for p in topo_materia(F)]
+    mat = ([p for p, c in tm if c == "escrever"] + [p for p, c in tm if c == "atualizar"])[:POR_RODADA_M]
+    if mat and not esc and not aju: print(f"VERSÕES · Política e Economia: {com} de {total} com Direita e Esquerda · nesta rodada: só matérias completas")
+    def lista_materias():
+        if not mat: return
+        print("\n== MATÉRIA COMPLETA (mande {\"<id>\": {\"d\": {\"m\": texto}, \"e\": {\"m\": texto}}}; m = a matéria inteira desse jornal, 4 a 6 parágrafos curtos separados por \\n, 900 a 2.200 caracteres) ==")
+        for p in mat:
+            n = p.get("neutro") or {}; ats = [a for a in (p.get("atualizacoes") or []) if isinstance(a, dict) and a.get("texto")]
+            print(f"\n[{p.get('id')}] {p.get('secao')}" + (" (a notícia ganhou fato novo: reescreva as duas matérias)" if falta_materia(p) == "atualizar" else ""))
+            print("título: " + str(n.get("titulo") or ""))
+            print("fatos: " + corta(n.get("texto"), 1800))
+            pts = [x for x in (n.get("pontos") or []) if isinstance(x, str)]
+            if pts: print("pontos: " + " | ".join(corta(x, 160) for x in pts[:5]))
+            if p.get("contexto"): print("contexto: " + corta(p.get("contexto"), 500))
+            if p.get("proximo"): print("o que vem agora: " + corta(p.get("proximo"), 300))
+            for a in ats[-4:]: print("atualização: " + corta(a.get("texto"), 300))
+            for la in ("direita", "esquerda"):
+                v = p.get(la) or {}
+                print(f"{la} (título e texto curto, para manter o foco): {v.get('titulo')} | {corta(v.get('texto'), 420)}")
+    if not esc and not aju and mat: lista_materias(); return 0
     if not esc and not aju:
         print(f"NADA A FAZER · Política e Economia: {com} de {total} com Direita e Esquerda"); return 0
     resto = max(0, len(esc) + len(aju) - mx)
@@ -181,6 +229,7 @@ def cmd_lista(args):
         for la in ("direita", "esquerda"):
             v = p.get(la) or {}
             print(f"{la} atual: t={v.get('titulo')} | x={corta(v.get('texto'), 420)}")
+    if len(esc) + len(aju) <= 8: lista_materias()   # rodada já cheia de versões: as matérias ficam para a próxima
     return 0
 
 
@@ -221,12 +270,17 @@ def cmd_patch(args):
             if "t" in v: novo["titulo"] = re.sub(r"\s+", " ", str(v["t"])).strip()
             if "x" in v: novo["texto"] = re.sub(r"\s+", " ", str(v["x"])).strip()
             if "p" in v: novo["pontos"] = [re.sub(r"\s+", " ", str(x)).strip() for x in (v["p"] if isinstance(v["p"], list) else [])]
+            if "m" in v:
+                pm = paragrafos(v["m"]); novo["materia"] = "\n".join(pm); tam = len(novo["materia"])
+                if not (3 <= len(pm) <= 8): erros.append(f"[{pid}] {la}: a matéria (m) tem {len(pm)} parágrafo(s); mande de 4 a 6 parágrafos curtos separados por \\n"); ruim = True
+                if not (MIN_M <= tam <= MAX_M): erros.append(f"[{pid}] {la}: a matéria (m) tem {tam} caracteres (de {MIN_M} a {MAX_M})"); ruim = True
+                if any(len(x) > 700 for x in pm): erros.append(f"[{pid}] {la}: parágrafo da matéria com mais de 700 caracteres; quebre em dois"); ruim = True
             if not novo.get("titulo") or not novo.get("texto"): erros.append(f"[{pid}] {la}: faltam título (t) e texto (x)"); ruim = True; continue
             if not isinstance(novo.get("pontos"), list) or len(novo["pontos"]) != 3 or not all(novo["pontos"]):
                 erros.append(f"[{pid}] {la}: pontos (p) são 3 frases curtas"); ruim = True; continue
             if len(novo["titulo"]) > LIM_T: erros.append(f"[{pid}] {la}: título com {len(novo['titulo'])} caracteres (máx. {LIM_T})"); ruim = True
             if len(novo["texto"]) > LIM_X: erros.append(f"[{pid}] {la}: texto com {len(novo['texto'])} caracteres (máx. {LIM_X})"); ruim = True
-            vt = " ".join([novo["titulo"], novo["texto"]] + novo["pontos"])
+            vt = " ".join([novo["titulo"], novo["texto"], str(novo.get("materia") or "") if "m" in v else ""] + novo["pontos"])
             extra = nums(vt) - bn
             if extra: erros.append(f"[{pid}] {la}: números que não estão nos fatos da notícia: {sorted(extra)} (use só os fatos dados)"); ruim = True
             for asp in re.findall(r"[“\"«]([^”\"»]{12,})[”\"»]", vt):   # fala entre aspas só se já está nos fatos da notícia
@@ -237,9 +291,9 @@ def cmd_patch(args):
             if novo != atual:
                 mudou = True
                 if completa(atual):
-                    for campo in ("titulo", "texto", "pontos"):
+                    for campo in ("titulo", "texto", "pontos", "materia"):
                         if novo.get(campo) != atual.get(campo): ops.append({"op": "set", "pid": pid, "path": f"{la}.{campo}", "value": novo[campo]})
-                else: ops.append({"op": "set", "pid": pid, "path": la, "value": {"titulo": novo["titulo"], "texto": novo["texto"], "pontos": novo["pontos"]}})
+                else: ops.append({"op": "set", "pid": pid, "path": la, "value": dict({"titulo": novo["titulo"], "texto": novo["texto"], "pontos": novo["pontos"]}, **({"materia": novo["materia"]} if novo.get("materia") else {}))})
                 p[la] = novo
         if ruim: continue
         if not (completa(p.get("direita")) and completa(p.get("esquerda"))):
@@ -255,6 +309,9 @@ def cmd_patch(args):
         elif not p.get("o_que_muda"): erros.append(f"[{pid}] falta c (1 frase que compara as duas versões)"); continue
         if p.get("sem_versoes"): ops.append({"op": "set", "pid": pid, "path": "sem_versoes", "value": None})
         ops.append({"op": "set", "pid": pid, "path": "versoes_ref", "value": ass})
+        if any(isinstance(r.get(k), dict) and "m" in r[k] for k in ("d", "e")):
+            if not (p["direita"].get("materia") and p["esquerda"].get("materia")): erros.append(f"[{pid}] matéria completa: mande o m dos DOIS lados"); continue
+            ops.append({"op": "set", "pid": pid, "path": "materia_ref", "value": ass}); feitos["materias"] = feitos.get("materias", 0) + 1
         if not mudou: feitos["sem_mudanca"] += 1
         elif r.get("ok") or any(k in r and set(r[k]) != {"t", "x", "p"} for k in ("d", "e") if isinstance(r.get(k), dict)): feitos["ajustadas"] += 1
         else: feitos["escritas"] += 1
