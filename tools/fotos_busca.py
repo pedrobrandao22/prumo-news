@@ -88,6 +88,7 @@ def avalia(pag, termo, vistos):
          "alt": "Foto de arquivo: " + termo, "_ret": h > w * 1.1}
     if F.bloqueada(f): return None
     no_nome = sum(1 for x in ws if re.search(r"\b" + re.escape(x), tit))
+    if len(ws) == 1 and not no_nome: return None                 # termo de uma palavra só ("Nvidia", "Pix"): tem de estar no NOME do arquivo
     n = 4 * no_nome / len(ws)                                   # o termo no NOME do arquivo vale mais que só na descrição
     n += 1 if w >= h * 1.2 else 0                                # deitada cabe melhor na Capa
     n += 1 if re.search(r"cropped|official|oficial", tit) else 0
