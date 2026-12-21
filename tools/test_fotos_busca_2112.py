@@ -96,13 +96,18 @@ its = B.ebc_lista(H0)
 ok([x["pagina"].split("/")[-1] for x in its] == ["banco-central-1797699569", "banco-central-1797699569-0", "haddad-cafe-1797513460-1"], "Agência Brasil: só crédito 'Fotógrafo/Agência Brasil', sem direitos reservados nem divulgação", its)
 pedidos_get = []
 def get(u):
-    pedidos_get.append(u); return H0 if u.endswith("/fotos") else ""
+    pedidos_get.append(u)
+    if "page=2" in u: raise OSError("erro 500")
+    return H0 if u.endswith("/fotos") else ""
 ind, ne = B.ebc_atualiza({}, AG, get)
-ok(ne == 3 and len(ind["fotos"]) == 3 and len(pedidos_get) >= 2, "índice novo: guarda as 3 e segue para a página seguinte")
-ind2, ne2 = B.ebc_atualiza(ind, AG + timedelta(minutes=30), get)
-ok(ne2 == 0 and ind2 is ind, "índice atualizado há menos de 2 h: não vai ao site")
-n0 = len(pedidos_get); ind3, ne3 = B.ebc_atualiza(ind, AG + timedelta(hours=3), get)
+ok(ne == 3 and len(ind["fotos"]) == 3 and ind["fundo"] == 2 and ind["atualizado"], "índice novo: guarda as 3; a página que falhou fica para a próxima execução", ind.get("fundo"))
+n0 = len(pedidos_get); ind2, ne2 = B.ebc_atualiza(dict(ind, fundo=40), AG + timedelta(minutes=30), get)
+ok(ne2 == 0 and len(pedidos_get) == n0, "índice atualizado há menos de 2 h e acervo completo: não vai ao site")
+n0 = len(pedidos_get); ind3, ne3 = B.ebc_atualiza(dict(ind, fundo=40), AG + timedelta(hours=3), get)
 ok(ne3 == 0 and len(pedidos_get) == n0 + 1, "sem foto nova: para na 1ª página")
+def get_ruim(u): raise OSError("fora")
+ind4, _ = B.ebc_atualiza(dict(ind, fundo=40), AG + timedelta(hours=3), get_ruim)
+ok(ind4["atualizado"] == ind["atualizado"] and len(ind4["fotos"]) == 3, "site fora: não perde o índice e tenta de novo na próxima execução")
 cs = B.ebc_candidatas("Banco Central", ind, set())
 ok([c["pagina"].split("/")[-1] for c in cs] == ["banco-central-1797699569", "haddad-cafe-1797513460-1"], "candidatas: termo no título primeiro; uma por ensaio", cs)
 ok(B.ebc_candidatas("Fernando Haddad", ind, set())[0]["titulo"].startswith("Ministro") and B.ebc_candidatas("Gabriel Medina", ind, set()) == [], "candidatas pela legenda; sem termo, nada")

@@ -108,7 +108,7 @@ def busca(termo, n, vistos, pular=0, api=None):
                    "iiextmetadatafilter": "Artist|LicenseShortName|ImageDescription|Categories"}
             if pular: par["gsroffset"] = str(pular)
             d = api(par)
-            if isinstance(d, dict) and (d.get("error") or {}).get("code") == "cirrussearch-too-busy-error" and tentativa < 2: time.sleep(6 * (tentativa + 1)); continue
+            if isinstance(d, dict) and (d.get("error") or {}).get("code") == "cirrussearch-too-busy-error" and tentativa < 2: time.sleep(15 * (tentativa + 1)); continue
             break
         except Exception as e:
             if getattr(e, "code", 0) == 429 and tentativa < 2: time.sleep(20 * (tentativa + 1)); continue
@@ -140,6 +140,7 @@ def busca(termo, n, vistos, pular=0, api=None):
 # fotos-ebc.json; a foto só é baixada quando casa com o termo de alguma notícia.
 EBC = "https://agenciabrasil.ebc.com.br"
 EBC_ESPERA, EBC_MAX, EBC_POR_TERMO, EBC_POR_RODADA = 10.5, 3000, 2, 10
+EBC_UA = "Mozilla/5.0 (compatible; PrumoNews/1.0; +https://prumonews.com.br)"   # a borda do site devolve erro 500 para "python-urllib"
 EBC_CRED = re.compile(r"^[^/<>]{3,60}/Ag[êe]ncia Brasil$")
 EBC_NAO = re.compile(r"(direitos reservados|reuters|\bafp\b|\bap photo|\befe\b|lusa|xinhua|divulga[cç][aã]o|reprodu[cç][aã]o|arquivo pessoal|redes sociais|frame|v[ií]deo)", re.I)
 _ebc_t = [0.0]
@@ -149,7 +150,9 @@ def ebc_get(url, binario=False):
     falta = EBC_ESPERA - (time.time() - _ebc_t[0])
     if falta > 0: time.sleep(falta)
     try:
-        b = F.get_bytes(url, tempo=30, maximo=3_000_000)
+        import urllib.request
+        req = urllib.request.Request(url, headers={"User-Agent": EBC_UA, "Accept": "text/html,*/*", "Accept-Language": "pt-BR,pt;q=0.9"})
+        with urllib.request.urlopen(req, timeout=30) as r: b = r.read(3_000_001)
     finally:
         _ebc_t[0] = time.time()
     return b if binario else b.decode("utf-8", "replace")
@@ -174,32 +177,43 @@ def ebc_lista(htm):
     return out
 
 
-def ebc_atualiza(ind, agora, get=None):
-    """Põe as fotos novas da Agência Brasil no índice (1ª vez: as 20 páginas mais recentes; depois, até achar o que já tem)."""
+def ebc_atualiza(ind, agora, get=None, fundo_max=40, por_vez=8):
+    """Põe as fotos da Agência Brasil no índice. A cada 2 h olha as páginas mais recentes até achar o que já tem; e, até
+    chegar a fundo_max páginas (umas 600 fotos), desce mais por_vez páginas por execução ("fundo" = a próxima a ler).
+    Página que falha (o site devolve erro 500 de vez em quando) é pulada e fica para a próxima execução."""
     get = get or ebc_get
     fotos = [f for f in ind.get("fotos") or [] if isinstance(f, dict) and f.get("pagina")]
     tem = {f["pagina"] for f in fotos}
     try: ult = datetime.fromisoformat(ind["atualizado"])
     except Exception: ult = None
-    if ult and (agora - ult).total_seconds() < 2 * 3600: return ind, 0
-    novas = []
-    falhas = 0
-    for pg in range(20 if not fotos else 5):
-        its = None
-        for _ in range(2):  # o site às vezes responde erro 500 na 1ª vez que uma página é pedida: tenta de novo
-            try: its = ebc_lista(get(f"{EBC}/fotos" + (f"?page={pg}" if pg else ""))); break
+    fundo = int(ind.get("fundo") or 0)
+    recente = not ult or (agora - ult).total_seconds() >= 2 * 3600
+    if not recente and fundo >= fundo_max: return ind, 0
+    def le(pg):
+        for _ in range(2):
+            try: return ebc_lista(get(f"{EBC}/fotos" + (f"?page={pg}" if pg else "")))
             except Exception as e: print(f"  Agência Brasil: página {pg} da lista falhou:", repr(e)[:80])
-        if its is None:
-            falhas += 1
-            if falhas >= 2: break
-            continue
-        falhas = 0
+        return None
+    hoje = agora.strftime("%Y-%m-%d"); novas, velhas, ok0 = [], [], False
+    if recente:
+        for pg in range(4):
+            its = le(pg)
+            if its is None: continue
+            if pg == 0: ok0 = True
+            frescas = [f for f in its if f["pagina"] not in tem]
+            for f in frescas: f["visto"] = hoje; tem.add(f["pagina"])
+            novas += frescas
+            if len(frescas) < len(its): break                    # chegou no que já estava guardado
+    lidas = 0
+    while fundo < fundo_max and lidas < por_vez:                # completa o acervo aos poucos, das mais novas para as antigas
+        its = le(fundo); lidas += 1
+        if its is None: break                                    # tenta esta mesma página na próxima execução
         frescas = [f for f in its if f["pagina"] not in tem]
-        for f in frescas: f["visto"] = agora.strftime("%Y-%m-%d"); tem.add(f["pagina"])
-        novas += frescas
-        if not its or (fotos and len(frescas) < len(its)): break   # chegou no que já estava guardado
-    ind = {"versao": 1, "atualizado": agora.isoformat(timespec="minutes"), "fotos": (novas + fotos)[:EBC_MAX]}
-    return ind, len(novas)
+        for f in frescas: f["visto"] = hoje; tem.add(f["pagina"])
+        velhas += frescas; fundo += 1
+    out = {"versao": 1, "atualizado": agora.isoformat(timespec="minutes") if (recente and ok0) else ind.get("atualizado"),
+           "fundo": fundo, "fotos": (novas + fotos + velhas)[:EBC_MAX]}
+    return out, len(novas) + len(velhas)
 
 
 def ebc_candidatas(termo, ind, vistos):
@@ -372,7 +386,7 @@ def main(argv):
     if not isinstance(IND, dict): IND = {}
     if "--sem-baixar" not in argv:
         IND, ne = ebc_atualiza(IND, agora)
-        if ne or not os.path.exists(cam_ebc):
+        if ne or IND.get("fundo") is not None:
             with open(cam_ebc, "w", encoding="utf-8") as fh: json.dump(IND, fh, ensure_ascii=False, separators=(",", ":"))
             print(f"Agência Brasil: {ne} fotos novas no índice ({len(IND.get('fotos') or [])} no total)")
     ebc_baixadas = 0
@@ -390,11 +404,13 @@ def main(argv):
     for k, termo, falta, pular in plano(feed, banco, agora, raiz, extras):
         if not E["baixar"] or E["restam"] <= 0 or PAROU[0] or time.time() - t0 > float(opts["--minutos"]) * 60: break
         e = T[k]
-        achadas = busca(termo, falta * 2, vistos | fora_tudo, pular)
-        if achadas is None:                                      # a rede falhou: não conta como busca feita
-            falhas += 1
-            if falhas >= 3: print("  3 buscas falharam: o resto fica para a próxima execução"); break
-            time.sleep(8); continue
+        achadas = None if falhas >= 3 else busca(termo, falta * 2, vistos | fora_tudo, pular)
+        commons_ok = achadas is not None
+        if not commons_ok:                                       # o Commons falhou: não conta como busca feita, mas a 2ª fonte segue
+            if falhas < 3:
+                falhas += 1
+                if falhas >= 3: print("  3 buscas do Commons falharam: nesta execução segue só a Agência Brasil")
+            achadas = []
         novas = 0
         for f in achadas:
             if novas >= falta or E["restam"] <= 0: break
@@ -410,8 +426,8 @@ def main(argv):
             f = ebc_foto(c, termo); ebc_baixadas += 1
             if not f or f["url"] in vistos or f["url"] in fora_tudo: continue
             if F.guardar(f, k, PASTA, False, E) and not F.fina_demais(f): e["fotos"].append(f); vistos.add(f["url"]); n2 += 1
-        e["buscado"] = agora.isoformat(timespec="minutes"); e["buscas"] = int(e.get("buscas") or 0) + 1
-        print(f"{termo}: +{novas} do Commons, +{n2} da Agência Brasil ({len(e['fotos'])} no banco)")
+        if commons_ok: e["buscado"] = agora.isoformat(timespec="minutes"); e["buscas"] = int(e.get("buscas") or 0) + 1
+        print(f"{termo}: " + (f"+{novas} do Commons" if commons_ok else "Commons fora") + f", +{n2} da Agência Brasil ({len(e['fotos'])} no banco)")
         time.sleep(1.5)
     if json.dumps([T, banco.get("pedidos")], sort_keys=True, ensure_ascii=False) == antes: print("fotos por notícia: nada novo"); return 0
     banco.update({"versao": 1, "gerado": agora.isoformat(timespec="minutes"), "total": sum(len(e["fotos"]) for e in T.values())})
