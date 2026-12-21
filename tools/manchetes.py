@@ -293,6 +293,23 @@ def hm(d):
     return d.strftime("%d/%m %Hh%M") if d else ""
 
 
+HORAS_RODADA = 10   # 18/12: alcance máximo da janela dos "novos" (da rápida das 21h48 até a manhã das 6h52)
+
+
+def ref_rodada(rodadas, agora):
+    """18/12: início da última rodada que escreveu e publicou notícia (completa ou rápida), pelo rodadas.json.
+    None = não há rodadas.json com "dia" (testes antigos). False = há, mas nenhuma rodada dessas ainda (madrugada)."""
+    if not isinstance(rodadas, dict) or not rodadas.get("dia"): return None
+    cands = []
+    for k, r in (rodadas.get("itens") or {}).items():
+        if isinstance(r, dict) and r.get("tipo") in ("completa", "rapida") and r.get("publicou") is True and re.match(r"\d\dh\d\d$", str(k)):
+            # só a que PUBLICOU: a rápida "sem mudanças" não zera a janela (o que ela viu fica na memória "avaliados")
+            try: c = datetime.fromisoformat(f"{rodadas['dia']}T{k[:2]}:{k[3:]}:00-03:00")
+            except ValueError: continue
+            if c <= agora: cands.append(c)
+    return max(cands) if cands else False
+
+
 def ultima_rodada(feed, rodadas):
     """Início da última rodada do Claude (rodadas.json) ou a última publicação do feed, o que for mais novo."""
     cands = [iso(feed.get("atualizado_em"))]
@@ -329,10 +346,20 @@ def acao_de(c):
 def analisar(itens_todos, feed, agora, horas=6, anterior=None, oficiais=None, rodadas=None, fotos=()):
     """Toda a lógica sem rede (testável). itens_todos: [{titulo,url,hora(datetime),fonte,veiculo,secao,tk}]."""
     anterior, oficiais, rodadas = anterior or {}, oficiais or {}, rodadas or {}
-    ref = iso(feed.get("atualizado_em")) or agora - timedelta(hours=horas)
-    desde = max(ref, agora - timedelta(hours=horas)) - timedelta(minutes=10)
+    # 18/12: a janela dos "novos" começava na última PUBLICAÇÃO do feed. Só que a Virada (0h10 e 6h15, sem IA), a tarefa
+    # Versões e curtas e o Plantão também publicam, sem escrever notícia: a rodada da manhã (6h52) só via o que saiu depois
+    # das 6h05 (em 17/12 havia 6 assuntos relevantes às 6h10 e 0 às 6h50) e a rápida perdia a hora anterior. Agora a janela
+    # começa na última rodada que ESCREVE notícia (completa ou rápida, em rodadas.json), com alcance de até 10 h.
+    ref_r = ref_rodada(rodadas, agora)
+    if ref_r is not None:
+        piso = agora - timedelta(hours=max(horas, HORAS_RODADA))
+        desde = max(ref_r or piso, piso) - timedelta(minutes=10)
+    else:   # sem rodadas.json (testes antigos): como era
+        ref = iso(feed.get("atualizado_em")) or agora - timedelta(hours=horas)
+        desde = max(ref, agora - timedelta(hours=horas)) - timedelta(minutes=10)
     limite6h = agora - timedelta(hours=horas) - timedelta(minutes=10)
-    todos = [x for x in itens_todos if x["hora"] and x["hora"] >= limite6h and x["hora"] <= agora + timedelta(minutes=5)]
+    limite_max = min(limite6h, desde)
+    todos = [x for x in itens_todos if x["hora"] and x["hora"] >= limite_max and x["hora"] <= agora + timedelta(minutes=5)]
     itens = [x for x in todos if x["hora"] >= desde]
 
     # o que já é pauta (título, tema e tag) e o que já é breve
@@ -522,7 +549,7 @@ def analisar(itens_todos, feed, agora, horas=6, anterior=None, oficiais=None, ro
     fila = []
     try:
         gs = []
-        for x in sorted((x for x in todos if not x.get("pid") and not x.get("lixo")), key=lambda x: x["hora"]):
+        for x in sorted((x for x in todos if x["hora"] >= limite6h and not x.get("pid") and not x.get("lixo")), key=lambda x: x["hora"]):
             alvo = None
             for g in gs:
                 am = g["itens"][:8]
@@ -676,7 +703,7 @@ def main(argv):
     anterior = ler_json(argv[1])
     oficiais = ler_json(os.path.join(pasta, "oficiais.json"))
     rodadas = ler_json(os.path.join(pasta, "rodadas.json"))
-    itens, fotos, status = coletar(agora, horas)
+    itens, fotos, status = coletar(agora, max(horas, HORAS_RODADA))
     if status and all(v.startswith("falhou") for v in status.values()) and anterior:
         print("nenhum veículo respondeu: mantém o novidades.json anterior")
         for k, v in status.items(): print(f"  {k}: {v}")

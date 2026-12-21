@@ -222,6 +222,30 @@ def t_lixo_pagina_de_jogo_2211():
         assert not M.lixo(t), t
 
 
+def t_janela_nao_zera_com_virada_versoes_ou_plantao():
+    """18/12: a Virada (6h15), a Versões e curtas e o Plantão publicam o feed sem escrever notícia; a rodada da manhã
+    tem de ver o que saiu de madrugada, e a rápida, o que saiu desde a rodada anterior."""
+    agora = datetime.fromisoformat("2026-11-04T06:50-03:00")
+    def it(v, t, h): return dict(mk(t, v, "00:00", "mundo"), hora=datetime.fromisoformat(h))
+    madrugada = [it(v, "Presidente dos Estados Unidos veta lei de transparência dos arquivos do caso", "2026-11-04T03:%02d-03:00" % (10 + i)) for i, v in enumerate(["g1", "folha", "cnn", "p360"])]
+    feed = copy.deepcopy(FEED); feed["atualizado_em"] = "2026-11-04T06:15:00-03:00"          # a Virada acabou de publicar
+    vir = {"dia": "2026-11-04", "itens": {"00h10": {"tipo": "virada", "status": "ok", "publicou": True}, "06h15": {"tipo": "virada", "status": "ok", "publicou": True}}}
+    out = M.analisar([dict(x) for x in madrugada], feed, agora, rodadas=vir)
+    assert sum(1 for g in out["novos"] if g["relevante"]) == 1, [g["assunto"] for g in out["novos"]]
+    assert M.ref_rodada(vir, agora) is False and M.ref_rodada({}, agora) is None
+    # sem rodadas.json (como era): a janela começa na publicação do feed e a madrugada some
+    assert M.analisar([dict(x) for x in madrugada], feed, agora)["novos"] == []
+    # depois que a rodada da manhã publica, a janela começa nela; rápida "sem mudanças" não conta
+    dep = {"dia": "2026-11-04", "itens": dict(vir["itens"], **{"06h52": {"tipo": "completa", "status": "ok", "publicou": True}, "08h48": {"tipo": "rapida", "status": "sem_mudancas", "publicou": False}})}
+    ag2 = datetime.fromisoformat("2026-11-04T10:40-03:00")
+    assert M.ref_rodada(dep, ag2) == datetime.fromisoformat("2026-11-04T06:52-03:00")
+    feed2 = copy.deepcopy(feed); feed2["atualizado_em"] = "2026-11-04T10:27:00-03:00"       # o Plantão publicou um alerta às 10h27
+    manha = [it(v, "Senado aprova regulação das grandes plataformas digitais em votação", "2026-11-04T09:%02d-03:00" % (30 + i)) for i, v in enumerate(["g1", "folha", "cnn"])]
+    out2 = M.analisar([dict(x) for x in madrugada + manha], feed2, ag2, rodadas=dep)
+    assert [g["relevante"] for g in out2["novos"]] == [True] and "Senado" in out2["novos"][0]["assunto"], [g["assunto"] for g in out2["novos"]]
+    assert len(out2["_fila_curtas"]) >= 1                                                     # a fila das curtas segue com 6 h
+
+
 TESTES = [v for k, v in sorted(globals().items()) if k.startswith("t_")]
 if __name__ == "__main__":
     falhas = 0
