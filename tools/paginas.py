@@ -745,6 +745,15 @@ def main(argv):
     except (OSError, ValueError): A = None
     pautas = [p for p in F.get("pautas") or [] if isinstance(p, dict)]
     PF = F.get("pessoas") if isinstance(F.get("pessoas"), dict) else {}
+    BANCO = None
+    try:  # 21/12: banco de fotos por notícia; os pedidos do Leitor (foto recusada, novos termos) entram antes da escolha
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import fotos_busca as FB
+        raiz_site = os.path.dirname(os.path.abspath(feed))
+        BANCO = json.load(open(os.path.join(raiz_site, "fotos-busca.json"), encoding="utf-8"))
+        FB.junta_pedidos(pautas, BANCO)
+    except (OSError, ValueError, ImportError) as e:
+        if not isinstance(e, FileNotFoundError): print("banco de fotos por notícia indisponível:", repr(e)[:100])
     FA = mapa_fotos(pautas, A, PF)
     AP = preparar(A) if isinstance(A, dict) else {}
     propria = lambda p: propria_ok(p, p.get("foto"), AP, PF)
@@ -753,17 +762,12 @@ def main(argv):
     # 21/12 (pedido do Pedro): banco de fotos POR NOTÍCIA (fotos-busca.json, tools/fotos_busca.py). A notícia diz o que a
     # foto deve mostrar ("foto_busca"); a foto achada para ela vale mais que a do acervo antigo e fica guardada para
     # as próximas notícias com o mesmo nome no título. Sem o arquivo, tudo segue como antes.
-    BUSCA = set()
-    try:
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        import fotos_busca as FB
-        raiz_site = os.path.dirname(os.path.abspath(feed))
-        BANCO = json.load(open(os.path.join(raiz_site, "fotos-busca.json"), encoding="utf-8"))
-        FB.aplica(pautas, BANCO, FA, lambda p: fa_valida(p.get("foto")) and not bloqueada(p["foto"]) and propria(p), raiz_site)
-        BUSCA = {k for k, v in FA.items() if isinstance(v, dict) and v.get("busca")}
-        for k in [k for k, v in FA.items() if v is None]: del FA[k]
-    except (OSError, ValueError, ImportError) as e:
-        if not isinstance(e, FileNotFoundError): print("banco de fotos por notícia indisponível:", repr(e)[:100])
+    if BANCO:
+        try:
+            FB.aplica(pautas, BANCO, FA, lambda p: fa_valida(p.get("foto")) and not bloqueada(p["foto"]) and propria(p), raiz_site)
+            for k in [k for k, v in FA.items() if v is None]: del FA[k]
+        except Exception as e:
+            print("banco de fotos por notícia falhou:", repr(e)[:100])
     try:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import acervo_escolha as AE

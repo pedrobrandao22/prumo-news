@@ -132,6 +132,143 @@ def busca(termo, n, vistos, pular=0, api=None):
     return res
 
 
+# ---------- 2ª fonte (21/12): Agência Brasil (EBC), fotos do dia ----------
+# A agência pública permite o uso gratuito das fotos dos seus profissionais, com crédito obrigatório "Fotógrafo/Agência
+# Brasil" (Carta de Serviços, gov.br). Foto de agência parceira vem com "direitos reservados" e sem botão de download:
+# fica de fora. O robô lê só a lista pública agenciabrasil.ebc.com.br/fotos (não usa a busca do site, que o robots.txt
+# pede para não varrer), espera 10 s entre páginas (Crawl-delay do site) e guarda um índice com legenda e crédito em
+# fotos-ebc.json; a foto só é baixada quando casa com o termo de alguma notícia.
+EBC = "https://agenciabrasil.ebc.com.br"
+EBC_ESPERA, EBC_MAX, EBC_POR_TERMO, EBC_POR_RODADA = 10.5, 3000, 2, 10
+EBC_CRED = re.compile(r"^[^/<>]{3,60}/Ag[êe]ncia Brasil$")
+EBC_NAO = re.compile(r"(direitos reservados|reuters|\bafp\b|\bap photo|\befe\b|lusa|xinhua|divulga[cç][aã]o|reprodu[cç][aã]o|arquivo pessoal|redes sociais|frame|v[ií]deo)", re.I)
+_ebc_t = [0.0]
+
+
+def ebc_get(url, binario=False):
+    falta = EBC_ESPERA - (time.time() - _ebc_t[0])
+    if falta > 0: time.sleep(falta)
+    try:
+        b = F.get_bytes(url, tempo=30, maximo=3_000_000)
+    finally:
+        _ebc_t[0] = time.time()
+    return b if binario else b.decode("utf-8", "replace")
+
+
+def _txt(h):
+    return re.sub(r"\s+", " ", F.limpa(h) or "").strip()
+
+
+def ebc_lista(htm):
+    """Fotos de uma página da lista /fotos: [{pagina, legenda, autor, titulo}]."""
+    out = []
+    for bloco in re.findall(r'<div class="galeria-item">(.*?)<!-- END scald', htm or "", re.S):
+        m = re.search(r'<a href="(https://agenciabrasil\.ebc\.com\.br/foto/[^"#?]+)"', bloco)
+        leg = re.search(r'<div class="titulo-foto">(.*?)</div>', bloco, re.S)
+        aut = re.search(r'<div class="autor-foto">(.*?)</div>', bloco, re.S)
+        tit = re.search(r'<noscript>.*?title="([^"]*)"', bloco, re.S)
+        if not (m and leg and aut): continue
+        autor = _txt(aut.group(1)); legenda = _txt(leg.group(1))
+        if not EBC_CRED.match(autor) or EBC_NAO.search(autor) or EBC_NAO.search(legenda): continue
+        out.append({"pagina": m.group(1), "legenda": legenda[:400], "autor": autor, "titulo": _txt(tit.group(1))[:120] if tit else ""})
+    return out
+
+
+def ebc_atualiza(ind, agora, get=None):
+    """Põe as fotos novas da Agência Brasil no índice (1ª vez: as 20 páginas mais recentes; depois, até achar o que já tem)."""
+    get = get or ebc_get
+    fotos = [f for f in ind.get("fotos") or [] if isinstance(f, dict) and f.get("pagina")]
+    tem = {f["pagina"] for f in fotos}
+    try: ult = datetime.fromisoformat(ind["atualizado"])
+    except Exception: ult = None
+    if ult and (agora - ult).total_seconds() < 2 * 3600: return ind, 0
+    novas = []
+    falhas = 0
+    for pg in range(20 if not fotos else 5):
+        its = None
+        for _ in range(2):  # o site às vezes responde erro 500 na 1ª vez que uma página é pedida: tenta de novo
+            try: its = ebc_lista(get(f"{EBC}/fotos" + (f"?page={pg}" if pg else ""))); break
+            except Exception as e: print(f"  Agência Brasil: página {pg} da lista falhou:", repr(e)[:80])
+        if its is None:
+            falhas += 1
+            if falhas >= 2: break
+            continue
+        falhas = 0
+        frescas = [f for f in its if f["pagina"] not in tem]
+        for f in frescas: f["visto"] = agora.strftime("%Y-%m-%d"); tem.add(f["pagina"])
+        novas += frescas
+        if not its or (fotos and len(frescas) < len(its)): break   # chegou no que já estava guardado
+    ind = {"versao": 1, "atualizado": agora.isoformat(timespec="minutes"), "fotos": (novas + fotos)[:EBC_MAX]}
+    return ind, len(novas)
+
+
+def ebc_candidatas(termo, ind, vistos):
+    """Fotos do índice cuja legenda (ou título) traz o termo inteiro; primeiro as que o trazem no título, depois as mais novas."""
+    ws = palavras(termo)
+    if not ws: return []
+    out = []
+    for i, f in enumerate(ind.get("fotos") or []):
+        if f["pagina"] in vistos: continue
+        tit = " " + re.sub(r"[^a-z0-9]+", " ", F.norm(f.get("titulo") or "")) + " "
+        leg = " " + re.sub(r"[^a-z0-9]+", " ", F.norm(f.get("legenda") or "")) + " "
+        if not all(f" {w}" in tit + leg for w in ws): continue
+        out.append((0 if all(f" {w}" in tit for w in ws) else 1, i, f))
+    res, albuns = [], set()
+    for _, _, f in sorted(out, key=lambda x: x[:2]):   # uma foto por ensaio (as do mesmo ensaio são quase iguais)
+        alb = re.sub(r"-\d{1,2}$", "", f["pagina"])
+        if alb in albuns: continue
+        albuns.add(alb); res.append(f)
+    return res
+
+
+def ebc_foto(c, termo, get=None):
+    """Abre a página da foto e pega o arquivo "Download Web" (só existe em foto de uso livre). None se não houver."""
+    get = get or ebc_get
+    try: htm = get(c["pagina"])
+    except Exception as e:
+        print("  Agência Brasil: página falhou:", repr(e)[:100]); return None
+    m = re.search(r'<a href="(https://imagens\.ebc\.com\.br/[^"]+?)(?:\?download)?" class="download-btn">\s*<span>Download Web', htm)
+    if not m or re.search(r"direitos reservados", _txt(" ".join(re.findall(r'<meta name="description" content="([^"]*)"', htm))), re.I): return None
+    return {"url": m.group(1).replace("&amp;", "&"), "credito": f"Foto de arquivo: {c['autor']}", "pagina": c["pagina"],
+            "licenca": "uso livre com crédito (Agência Brasil)", "autor": c["autor"], "fonte": "Agência Brasil", "alt": "Foto de arquivo: " + termo,
+            "legenda": c.get("legenda", "")[:200]}
+
+
+# ---------- pedidos do Leitor (21/12): foto que não combina é trocada sem esperar rodada ----------
+def le_pedidos(caminho, banco, feed, mapa):
+    """leitor-fotos.json = {"dia": "AAAA-MM-DD", "pedidos": [{"id", "mostrar": [termos], "motivo"}]} (gravado pelo Leitor com
+    tools/leitor_fotos.py). Cada pedido novo recusa a foto que está no ar para aquela notícia (mapa = m/fotos.json) e
+    passa os termos na frente dos da notícia. Fica em banco["pedidos"] enquanto a notícia estiver na edição."""
+    P = banco.setdefault("pedidos", {})
+    ids = {p.get("id") for p in feed.get("pautas") or [] if isinstance(p, dict)}
+    for k in [k for k in P if k not in ids]: del P[k]
+    try: L = json.load(open(caminho, encoding="utf-8"))
+    except (OSError, ValueError): return 0
+    dia = str(L.get("dia") or "") if isinstance(L, dict) else ""
+    n = 0
+    for x in (L.get("pedidos") or [])[:12] if dia else []:
+        pid = x.get("id") if isinstance(x, dict) else None
+        if pid not in ids or (P.get(pid) or {}).get("dia") == dia: continue
+        e = P.setdefault(pid, {"fora": [], "termos": []})
+        url = (mapa.get(pid) or {}).get("url") if isinstance(mapa, dict) else None
+        if isinstance(url, str) and url.startswith("https://") and url not in e["fora"]: e["fora"] = (e["fora"] + [url])[-12:]
+        ts = termos_da_pauta({"foto_busca": x.get("mostrar")})
+        if ts: e["termos"] = ts
+        e["dia"] = dia; e["motivo"] = str(x.get("motivo") or "")[:160]; n += 1
+    return n
+
+
+def junta_pedidos(pautas, banco):
+    """Aplica os pedidos do Leitor nas notícias (só na memória; o feed.json não é tocado)."""
+    P = (banco or {}).get("pedidos") if isinstance(banco, dict) else None
+    for p in pautas if isinstance(P, dict) else []:
+        e = P.get(p.get("id")) if isinstance(p, dict) else None
+        if not isinstance(e, dict): continue
+        if e.get("termos"): p["foto_busca"] = (list(e["termos"]) + [t for t in termos_da_pauta(p) if chave(t) not in {chave(x) for x in e["termos"]}])[:3]
+        if e.get("fora"): p["foto_fora"] = sorted(fora_da_pauta(p) | set(e["fora"]))
+    return pautas
+
+
 def plano(feed, banco, agora, raiz=None, extras=()):
     """[(chave, termo, quantas faltam, pular)] na ordem de busca: os termos pedidos à mão (extras) e depois os das
     notícias, a mais importante primeiro."""
@@ -223,7 +360,22 @@ def main(argv):
     except (OSError, ValueError): banco = {}
     if not isinstance(banco, dict) or not isinstance(banco.get("termos"), dict): banco = {"versao": 1, "termos": {}}
     T = banco["termos"]; agora = datetime.now(F.SP); hoje = agora.strftime("%Y-%m-%d")
-    antes = json.dumps(T, sort_keys=True, ensure_ascii=False)
+    antes = json.dumps([T, banco.get("pedidos")], sort_keys=True, ensure_ascii=False)
+    try: mapa = json.load(open(os.path.join(raiz, "m", "fotos.json"), encoding="utf-8")).get("mapa") or {}
+    except (OSError, ValueError): mapa = {}
+    np_ = le_pedidos(os.path.join(raiz, "leitor-fotos.json"), banco, feed, mapa)
+    if np_: print(f"pedidos do Leitor: {np_} novo(s)")
+    junta_pedidos([p for p in feed.get("pautas") or [] if isinstance(p, dict)], banco)
+    cam_ebc = os.path.join(raiz, "fotos-ebc.json")
+    try: IND = json.load(open(cam_ebc, encoding="utf-8"))
+    except (OSError, ValueError): IND = {}
+    if not isinstance(IND, dict): IND = {}
+    if "--sem-baixar" not in argv:
+        IND, ne = ebc_atualiza(IND, agora)
+        if ne or not os.path.exists(cam_ebc):
+            with open(cam_ebc, "w", encoding="utf-8") as fh: json.dump(IND, fh, ensure_ascii=False, separators=(",", ":"))
+            print(f"Agência Brasil: {ne} fotos novas no índice ({len(IND.get('fotos') or [])} no total)")
+    ebc_baixadas = 0
     for e in T.values(): e["fotos"] = validas(e, raiz)          # arquivo que sumiu do site sai da lista
     for p in feed.get("pautas") or []:
         for t in termos_da_pauta(p):
@@ -248,10 +400,20 @@ def main(argv):
             if novas >= falta or E["restam"] <= 0: break
             ret = bool(f.pop("_ret", False))
             if F.guardar(f, k, PASTA, ret, E) and not F.fina_demais(f): e["fotos"].append(f); vistos.add(f["url"]); novas += 1
+        # 2ª fonte: até 2 fotos recentes da Agência Brasil por termo (entram depois das do Commons)
+        ja_ebc = sum(1 for f in e["fotos"] if f.get("fonte") == "Agência Brasil"); n2 = 0
+        usados_ebc = {f.get("pagina") for x in T.values() for f in x["fotos"] if f.get("fonte") == "Agência Brasil"}
+        albuns_ebc = {re.sub(r"-\d{1,2}$", "", u) for u in usados_ebc if u}
+        for c in ebc_candidatas(termo, IND, usados_ebc):
+            if re.sub(r"-\d{1,2}$", "", c["pagina"]) in albuns_ebc: continue
+            if ja_ebc + n2 >= EBC_POR_TERMO or ebc_baixadas >= EBC_POR_RODADA or E["restam"] <= 0 or time.time() - t0 > float(opts["--minutos"]) * 60: break
+            f = ebc_foto(c, termo); ebc_baixadas += 1
+            if not f or f["url"] in vistos or f["url"] in fora_tudo: continue
+            if F.guardar(f, k, PASTA, False, E) and not F.fina_demais(f): e["fotos"].append(f); vistos.add(f["url"]); n2 += 1
         e["buscado"] = agora.isoformat(timespec="minutes"); e["buscas"] = int(e.get("buscas") or 0) + 1
-        print(f"{termo}: +{novas} ({len(e['fotos'])} no banco)")
+        print(f"{termo}: +{novas} do Commons, +{n2} da Agência Brasil ({len(e['fotos'])} no banco)")
         time.sleep(1.5)
-    if json.dumps(T, sort_keys=True, ensure_ascii=False) == antes: print("fotos por notícia: nada novo"); return 0
+    if json.dumps([T, banco.get("pedidos")], sort_keys=True, ensure_ascii=False) == antes: print("fotos por notícia: nada novo"); return 0
     banco.update({"versao": 1, "gerado": agora.isoformat(timespec="minutes"), "total": sum(len(e["fotos"]) for e in T.values())})
     with open(argv[2], "w", encoding="utf-8") as fh: json.dump(banco, fh, ensure_ascii=False, separators=(",", ":"))
     print(f"gravado: {len(T)} termos, {banco['total']} fotos ({E['novas']} novas)")
