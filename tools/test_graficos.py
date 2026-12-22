@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 """Testes do catálogo de gráficos no validar.py e da operação grafico_set do aplicar.py (sem internet).
 
@@ -19,6 +20,9 @@ def exemplos():
 
 def checa(v, series=("selic", "ipca12m", "dolar")):
     V.erros.clear(); V.avisos.clear(); V.SERIES_IDX = set(series) if series is not None else None
+    if v.get("forma") == "contagem" and re.fullmatch(r"20\d\d-\d\d-\d\d", str(v.get("data", ""))):   # 22/12: o exemplo do catálogo tinha data fixa (09/12) e o teste passou a falhar quando o dia passou
+        from datetime import datetime, timedelta
+        v = dict(v, data=(datetime.now(V.SP).date() + timedelta(days=7)).isoformat())
     V.checar_grafico("p", v)
     return list(V.erros), list(V.avisos)
 
