@@ -89,6 +89,8 @@ Escreva /tmp/pedidos-fotos.json, uma lista:
   completo: a pessoa ("Luiz Fux"), a empresa ou o órgão ("Raízen", "Banco Central"), o lugar ("Itanhaém praia"), o
   bicho ou o objeto ("cachalote", "Starship SpaceX"). O 2º é um plano B mais geral ("baleia encalhada"). Nunca frase,
   nunca o título, nunca endereço de site.
+- Lugar ou órgão de outro país vai em inglês ("White House", "United States Department of the Treasury"): "Casa Branca"
+  trouxe a igreja da cidade paulista de Casa Branca.
 - Depois rode `python3 -I /tmp/prumo/tools/leitor_fotos.py /tmp/pedidos-fotos.json`. Ele confere e grava
   /tmp/prumo/leitor-fotos.json; leia os AVISOS e corrija uma vez se algum pedido não passou.
 - Publicar esse arquivo é a ÚNICA gravação que o Leitor faz no repositório (o pedido da tarefa diz como). Nenhum outro
