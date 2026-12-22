@@ -40,10 +40,6 @@ function capaOrdemIds(){const ids=[...document.querySelectorAll("#v-capa .cpi[id
 var CPV=new Set(),CPV_OBS=null,SAIU_EM=0;
 function capaNovas(){if(!FEED)return [];return (FEED.pautas||[]).filter(p=>(NOVAS.has(p.id)||ATUALIZADAS.has(p.id))&&!lidaAtual(p))}
 function cpNovo(p){if(lidaAtual(p))return "";if(NOVAS.has(p.id))return `<em class="cp-nv">Novo</em>`;if(ATUALIZADAS.has(p.id))return `<em class="cp-nv up">Atualizado</em>`;return ""}
-function capaNovBar(){const l=capaNovas();if(!l.length)return "";const n=l.length;
-  return `<button type="button" class="cp-nov" data-cpnov><span class="nb-d"></span><span class="cp-nov-t"><b>${n} ${n===1?"novidade":"novidades"}</b> desde a sua última visita${VISITA0&&hhmm(VISITA0)?` <span>(${esc(diaHora(VISITA0))})</span>`:""}</span><span class="chev" aria-hidden="true">›</span></button>`}
-function abrirNovCapa(){const l=capaNovas();const L=lente();
-  sheet("Desde a sua última visita",`${VISITA0?`<p class="hint" style="margin:0">Sua última visita foi ${esc(diaHora(VISITA0))}.</p>`:""}${l.length?"":`<p class="hint">Você já viu todas as novidades.</p>`}<ul class="ult">${l.map(p=>`<li><button type="button" data-cpnovir="${esc(p.id)}"><span class="u-t"><b style="color:${secCor(secOf(p))}">${NOVAS.has(p.id)?"Nova":"Atualizada"}</b> · ${esc(secNome(secOf(p)))}</span><span class="u-x">${esc(versao(p,L).titulo||"")}</span></button></li>`).join("")}</ul>`)}
 function capaObservar(){if(!("IntersectionObserver" in window))return;if(CPV_OBS)CPV_OBS.disconnect();const tm=new Map();
   CPV_OBS=new IntersectionObserver(es=>es.forEach(en=>{const id=en.target.id.slice(4);if(en.isIntersecting){tm.set(id,setTimeout(()=>CPV.add(id),1200))}else{clearTimeout(tm.get(id));tm.delete(id)}}),{threshold:.6});
   document.querySelectorAll("#v-capa .cpi[id^='cpi-']").forEach(el=>CPV_OBS.observe(el))}

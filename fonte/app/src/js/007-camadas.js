@@ -11,14 +11,6 @@ function openSecStory(sec){uso("story");const ps=pautasDa(sec);let i=ps.findInde
 function storyActs(pid){const {likes,cm}=socialOf(pid),mine=!!(S.uid&&likes.includes(S.uid));
   return `<button type="button" class="sact ${mine?"on":""}" data-a="like" aria-pressed="${mine}" aria-label="Curtir">${ICON.like}<span>${likes.length||"Curtir"}</span></button><button type="button" class="sact" data-a="cmt" aria-label="Comentar">${ICON.cmt}<span>${cm.length||""}</span></button><button type="button" class="sact" data-a="send" aria-label="Enviar">${ICON.send}</button><span class="sp"></span><button type="button" class="sact go" data-goto="${esc(pid)}">Ver no feed</button>`}
 
-function wireStorySwipe(el){if(!el)return;let x0=0,y0=0,on=false;
-  const sb=el.querySelector(".s-body");if(sb){let sy=0,mv=false;sb.addEventListener("pointerdown",e=>{sy=(e.target.closest("p")||{}).scrollTop||0;mv=false},{passive:true});sb.addEventListener("pointermove",()=>{mv=true},{passive:true});
-    sb.addEventListener("click",e=>{if(e.target.closest("button,a"))return;const p=e.target.closest("p");if(p&&Math.abs((p.scrollTop||0)-sy)>4)return;if(String(getSelection&&getSelection())!=="")return;storyGo(e.clientX<innerWidth*0.33?-1:1)})}
-  el.addEventListener("touchstart",e=>{if(e.target.closest(".s-f"))return;const t=e.touches[0];x0=t.clientX;y0=t.clientY;on=true},{passive:true});
-  el.addEventListener("touchend",e=>{if(!on)return;on=false;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;
-    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.3){e.preventDefault();storySec(dx<0?1:-1)}
-    else if(dy>110&&Math.abs(dy)>Math.abs(dx)*1.5&&!e.target.closest(".s-body")?.scrollTop){e.preventDefault();closeLayer()}},{passive:false});
-}
 
 let VIRANDO=false;
 function storySec(d){if(VIRANDO)return;const L=storyOrdem(),k=L.indexOf(ST.sec),nx=L[k+d];if(!nx){if(d>0)closeLayer();return}

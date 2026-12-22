@@ -6,12 +6,6 @@ var _FH24=null;function horaSP(){_FH24=_FH24||new Intl.DateTimeFormat("en-US",{h
 function estadoRadar(){const a=atrasoMin();if(a==null)return {ok:true,txt:""};const h=horaSP();const ativo=h>=8&&h<=23;
   if(ativo&&a>150&&rodadaRecenteMin()>300)return {ok:false,txt:`Sem atualização há ${Math.floor(a/60)} h${a%60?` ${a%60} min`:""}. Uma rodada pode ter falhado.`};
   return {ok:true,txt:`Atualizado ${quando(horaEdicaoIso())}.`}}
-function saudeHTML(){
-  const e=estadoRadar();const r=S.rodadas||{};const it=Object.entries(r.itens||{}).sort((a,b)=>b[0].localeCompare(a[0]));
-  const ok=it.filter(([,x])=>x.status==="ok").length,fal=it.filter(([,x])=>x.status&&x.status!=="ok"&&x.status!=="sem_mudancas").length,sem=it.filter(([,x])=>x.status==="sem_mudancas").length;
-  return `<div class="card health"><b>Saúde do Prumo</b><button type="button" class="st ${e.ok?"ok":"bad"}" data-rodadas><i></i>${esc(e.txt||"Sem informação ainda.")}<span class="chev">›</span></button>
-    ${it.length?`<p class="hint">Hoje: ${esc(ok)} ${ok===1?"rodada publicada":"rodadas publicadas"}${sem?`, ${sem} sem novidade`:""}${fal?`, <b style="color:var(--hot)">${fal} com problema</b>`:""}.</p><ul class="secpref">${it.slice(0,8).map(([h,x])=>`<li style="flex-direction:column;align-items:flex-start;gap:1px"><b style="font-size:14px">${esc(h)} · ${x.tipo==="completa"?"Rodada completa":x.tipo==="virada"?"Virada da meia-noite":"Rodada rápida"} · ${x.status==="ok"?"publicada":x.status==="sem_mudancas"?"sem novidade":"problema"}</b><span class="hint">${x.pautas!=null?esc(x.pautas)+" notícias · ":""}${x.mudancas!=null?esc(x.mudancas)+" mudanças · ":""}${x.checagem?esc(x.checagem):""}${x.nota?" · "+esc(x.nota):""}</span></li>`).join("")}</ul>`:`<p class="hint">O registro das rodadas aparece aqui a partir da próxima atualização.</p>`}</div>`;
-}
 var OFFLINE=false;
 /* o aviso de atraso só sai depois que a edição da rede (ou a falta dela) e o rodadas.json já chegaram: antes disso o app ainda não sabe
    se está atrasado (a cópia guardada pode ser velha e o rodadas.json ainda não veio), e o aviso piscava por um instante na abertura.

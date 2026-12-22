@@ -1,6 +1,5 @@
 /* ---------- assinaturas que dependem da edição e do dia ---------- */
 const UNS={};
-function trocaSub(k,id,fn){if(UNS[k]?.id===id)return false;try{UNS[k]?.off&&UNS[k].off()}catch(e){}UNS[k]={id,off:fn()};return true}
 function subEdicao(){derivaQuiz();renderChgBox();updatePlayBadge();if(VIEW==="play")renderPlay()}
 /* rodadas.json e erros-respostas.json: arquivos do site, publicados pelas rodadas */
 let RODT=0,ERRT=0;

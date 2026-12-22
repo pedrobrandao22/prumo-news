@@ -6,7 +6,6 @@ function comPend(col,itens){const out={...(itens||{})};for(const [key,p] of Obje
     const same=p.v==null?cur==null:(col==="votos"?JSON.stringify(cur)===JSON.stringify(p.v):cur!=null);
     if(same||Date.now()-p.t>30000){delete PEND[key];continue}if(p.v==null)delete out[p.k];else out[p.k]=p.v}return out}
 function recalcSoc(col){const raw=S.raw[col]||{},o={...raw};if(S.uid)o[S.uid]=comPend(col,raw[S.uid]);S.soc[col]=o}
-function derivaJuntos(){const j={};Object.entries(S.soc.juntos||{}).forEach(([u,m])=>Object.entries(m||{}).forEach(([k,v])=>{if(v)(j[k]=j[k]||{})[u]=v}));S.juntos=j}
 function montarListas(){const raw=S.raw.listas||{},coms=new Set([...Object.keys(raw),...Object.values(PEND).filter(p=>p.col.startsWith("lista:")).map(p=>p.col.slice(6))]);
   S.listas={};coms.forEach(c=>{S.listas[c]=comPend("lista:"+c,raw[c])});S.lista={};Object.values(S.listas).forEach(m=>Object.entries(m).forEach(([pid,x])=>{if(x)S.lista[pid]=x}))}
 const FILA={};

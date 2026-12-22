@@ -58,7 +58,6 @@ function rcAnelFim(){document.querySelectorAll("#layer .rc-ring").forEach(x=>x.r
 {const _gi96=camGravaIni;camGravaIni=function(max){const r=_gi96.apply(this,arguments);if(r){rcAnel(max);$("#layer .ce")?.classList.add("rc-gravando")}return r}}
 {const _gf96=camGravaFim;camGravaFim=function(){rcAnelFim();$("#layer .ce")?.classList.remove("rc-gravando");return _gf96.apply(this,arguments)}}
 /* aviso curto dentro da câmera (não cobre o botão como o toast) */
-function rcAviso(t){const ce=$("#layer .ce");if(!ce)return;ce.querySelector(".rc-aviso")?.remove();const a=document.createElement("div");a.className="rc-aviso";a.setAttribute("role","status");a.textContent=t;ce.appendChild(a);setTimeout(()=>{if(rcAnim()){a.classList.add("sai");setTimeout(()=>a.remove(),300)}else a.remove()},1700)}
 /* "Abrindo o vídeo…" some quando o vídeo abre */
 {const _vp96=edVidPronto;edVidPronto=async function(){const r=await _vp96.apply(this,arguments);document.querySelectorAll(".toast").forEach(x=>{if(/Abrindo o vídeo/.test(x.textContent))x.remove()});return r}}
 /* toque duplo vira a câmera; pinça faz zoom quando o aparelho deixa */

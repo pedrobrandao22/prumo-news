@@ -51,10 +51,6 @@ async function compartilhar(pid){uso("compartilhar");evento("compartilhar",pid);
   const txt=`${tit}\n${url}`;try{await navigator.clipboard.writeText(txt);toast("Link copiado. É só colar no WhatsApp.")}catch(e){sheet("Compartilhar",`<p class="hint" style="margin:0">Copie e cole onde quiser:</p><textarea class="field" rows="3" readonly style="font-family:var(--f-ui)">${esc(txt)}</textarea>`)}}
 function sequencia(dias){let n=0;let d=dataSP(FEED?.atualizado_em);if(!dias[d])d=somaDias(d,-1);while(dias[d]){n++;d=somaDias(d,-1)}return n}
 function extraQuiz(u){const d=(S.quizDias||{})[u];if(!d)return "";const n=sequencia(d);let a=0,t=0;for(let i=0;i<7;i++){const x=d[somaDias(dataSP(),-i)];if(x){a+=+x.acertos||0;t+=+x.total||0}}return `${n>1?` · ${n} dias seguidos`:""}${t?` · ${a}/${t} na semana`:""}`}
-function sequenciasHTML(){const Q=S.quizDias||{};const ids=Object.keys(Q).filter(u=>ehVisivel(u));if(!ids.length)return "";
-  const sem=u=>{let a=0,t=0;for(let i=0;i<7;i++){const x=Q[u][somaDias(dataSP(),-i)];if(x){a+=+x.acertos||0;t+=+x.total||0}}return t?`${a}/${t} na semana`:""};
-  return `<div class="streak">${ids.map(u=>{const n=sequencia(Q[u]||{});return `<span>${avatar(u)}<b>${esc(u===S.uid?"Você":nomeDe(u))}</b>${n?` · ${n} ${n===1?"dia":"dias"} seguidos`:""}${sem(u)?` · ${sem(u)}`:""}</span>`}).join("")}</div>`}
-function juntosKey(a){return safeId((a._d||"")+"-"+norm(a.texto).replace(/[^a-z0-9]+/g,"-").slice(0,60))}
 /* 25. sugestões de busca */
 function sugestoes(){if(!FEED)return [];return [...new Set([...Object.keys(FEED.explicadores||{}),...ordenadas(FEED.pautas||[]).map(p=>p.tag).filter(Boolean)])].slice(0,10)}
 /* 26. fim do feed */
