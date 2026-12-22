@@ -1,20 +1,70 @@
 {
- "gerado": "2026-12-22T15:39-03:00",
+ "gerado": "2026-12-22T15:51-03:00",
  "desde": "2026-12-22T14:38-03:00",
  "feed_atualizado_em": "2026-12-22T15:13:00-03:00",
  "resumo": {
-  "manchetes": 162,
+  "manchetes": 193,
   "assuntos_novos_relevantes": 2,
-  "assuntos_novos": 144,
+  "assuntos_novos": 172,
   "pautas_com_novidade": 4,
   "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 17,
-  "acionar_itens": 0,
+  "pautas_com_relatos": 16,
+  "acionar_itens": 1,
   "ja_avaliados": 2
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (144 assuntos fora do feed, 17 pautas com relatos, 2 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 3 veículos em 90 min (economia)",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Wagner diz que fala de Haddad sobre PT do Nordeste foi \"momento de ciúmes\"",
+   "secao": "economia",
+   "n_fontes": 3,
+   "motivo": "assunto novo: 3 veículos em 90 min (economia)",
+   "chave": [
+    "ciume",
+    "ciumes",
+    "criticar",
+    "declaracao",
+    "fala",
+    "haddad",
+    "infeliz",
+    "jaques",
+    "jeronimo",
+    "lideres",
+    "momento",
+    "nordeste",
+    "reagem",
+    "rodrigues",
+    "teve",
+    "wagner"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Wagner diz que fala de Haddad sobre PT do Nordeste foi \"momento de ciúmes\"",
+     "url": "https://www.metropoles.com/brasil/wagner-diz-que-fala-de-haddad-sobre-pt-do-nordeste-foi-momento-de-ciumes",
+     "hora": "22/12 15h34",
+     "lide": "Ex-ministro da Fazenda, Haddad disse que \"ninguém do Nordeste\" quis disputar a eleição de 2018, com Lula preso"
+    },
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "‘Ciúme’ e ‘infeliz’: Jaques Wagner e Jerônimo Rodrigues reagem a declaração de Haddad sobre 2018",
+     "url": "https://www.cartacapital.com.br/politica/ciume-e-infeliz-jaques-wagner-e-jeronimo-rodrigues-reagem-a-declaracao-de-haddad-sobre-2018/",
+     "hora": "22/12 15h11",
+     "lide": "O ex-ministro da Fazenda afirmou que nenhum petista do Nordeste 'se apresentou' para disputar a Presidência há oito anos"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Jaques Wagner diz que Haddad teve “momento de ciúmes” ao criticar líderes do PT no Nordeste",
+     "url": "https://www.cnnbrasil.com.br/politica/jaques-wagner-diz-que-haddad-teve-momento-de-ciumes-ao-criticar-lideres-do-pt-no-nordeste/",
+     "hora": "22/12 15h08",
+     "lide": "Em entrevista, Fernando Haddad afirmou que lideranças do PT (Partido dos Trabalhadores) no Nordeste deixaram de reivindicar a candidatura de Lula em 2018"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
@@ -53,17 +103,23 @@
    "pid_provavel": "marcos-pereira-recusa-ministerio-lula"
   },
   {
-   "assunto": "‘Ciúme’ e ‘infeliz’: Jaques Wagner e Jerônimo Rodrigues reagem a declaração de Haddad sobre 2018",
-   "secao": null,
+   "assunto": "Wagner diz que fala de Haddad sobre PT do Nordeste foi \"momento de ciúmes\"",
+   "secao": "economia",
    "n_fontes": 3,
    "fontes": [
     "cc",
     "cnn",
-    "oglobo"
+    "met"
    ],
    "ja_e_breve": false,
    "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Wagner diz que fala de Haddad sobre PT do Nordeste foi \"momento de ciúmes\"",
+     "url": "https://www.metropoles.com/brasil/wagner-diz-que-fala-de-haddad-sobre-pt-do-nordeste-foi-momento-de-ciumes",
+     "hora": "22/12 15h34"
+    },
     {
      "veiculo": "CartaCapital",
      "titulo": "‘Ciúme’ e ‘infeliz’: Jaques Wagner e Jerônimo Rodrigues reagem a declaração de Haddad sobre 2018",
@@ -75,16 +131,37 @@
      "titulo": "Jaques Wagner diz que Haddad teve “momento de ciúmes” ao criticar líderes do PT no Nordeste",
      "url": "https://www.cnnbrasil.com.br/politica/jaques-wagner-diz-que-haddad-teve-momento-de-ciumes-ao-criticar-lideres-do-pt-no-nordeste/",
      "hora": "22/12 15h08"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Governador petista da Bahia sobe tom ao críticar Haddad por fala sobre o Nordeste: 'Não somos piores que o Sudeste'",
-     "url": "https://oglobo.globo.com/politica/noticia/2026/12/22/governador-petista-da-bahia-sobe-tom-ao-criticar-haddad-por-fala-sobre-o-nordeste-nao-somos-piores-que-o-sudeste.ghtml",
-     "hora": "22/12 14h39"
     }
    ],
    "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-22T15:11-03:00"
+   "ultima_iso": "2026-12-22T15:34-03:00"
+  },
+  {
+   "assunto": "Calor chega a 34,9°C nesta terça (22) e bate o recorde de temperatura do ano em SP",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "folha",
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Calor chega a 34,9°C nesta terça (22) e bate o recorde de temperatura do ano em SP",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/calor-chega-a-349c-nesta-terca-22-e-bate-o-recorde-de-temperatura-do-ano-em-sp.shtml",
+     "hora": "22/12 15h44"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Cidade de SP bate recorde de calor no ano com 34,9°C; regiões da capital entram em estado de atenção para alagamentos",
+     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/22/cidade-de-sp-recorde-calor-estado-de-atencao-alagamentos.ghtml",
+     "hora": "22/12 15h38"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-22T15:44-03:00"
   },
   {
    "assunto": "Deslizamento de terra no sul do Peru deixa ao menos 23 mortos",
@@ -142,6 +219,39 @@
    "lixo": true
   },
   {
+   "assunto": "Moraes autoriza visita de barbeiro a Bolsonaro às vésperas do Natal",
+   "secao": "politica",
+   "n_fontes": 2,
+   "fontes": [
+    "jp",
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Moraes autoriza visita de barbeiro a Bolsonaro às vésperas do Natal",
+     "url": "https://jovempan.com.br/colunistas/bruno-pinheiro/moraes-autoriza-visita-de-barbeiro-a-bolsonaro-as-vesperas-do-natal/",
+     "hora": "22/12 15h45"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Moraes autoriza Bolsonaro a receber barbeiro em casa antes do Natal",
+     "url": "https://www.metropoles.com/colunas/manoela-alcantara/moraes-autoriza-bolsonaro-a-receber-barbeiro-em-casa-antes-do-natal",
+     "hora": "22/12 15h24"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Bolsonaro pede a Moraes autorização para receber barbeiro antes do Natal",
+     "url": "https://www.metropoles.com/colunas/manoela-alcantara/bolsonaro-pede-a-moraes-autorizacao-para-receber-barbeiro-antes-do-natal",
+     "hora": "22/12 14h55"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-22T15:45-03:00"
+  },
+  {
    "assunto": "Por que cena que aparece depois dos créditos de 'Vingadores' está gerando revolta nos fãs da Marvel",
    "secao": null,
    "n_fontes": 2,
@@ -196,31 +306,32 @@
    "ultima_iso": "2026-12-22T15:14-03:00"
   },
   {
-   "assunto": "Sungrow avança na energia residencial do Brasil",
+   "assunto": "VÍDEOS: Jornal do Acre 1ª Edição desta terça-feira, 22 de dezembro de 2026",
    "secao": null,
    "n_fontes": 2,
    "fontes": [
-    "oglobo",
-    "valor"
+    "g1",
+    "ge"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Valor Econômico",
-     "titulo": "Sungrow avança na energia residencial do Brasil",
-     "url": "https://valor.globo.com/patrocinado/dino/noticia/2026/12/22/sungrow-avanca-na-energia-residencial-do-brasil-1.ghtml",
-     "hora": "22/12 15h31"
+     "veiculo": "g1",
+     "titulo": "VÍDEOS: Jornal do Acre 1ª Edição desta terça-feira, 22 de dezembro de 2026",
+     "url": "https://g1.globo.com/ac/acre/playlist/videos-jornal-do-acre-1-edicao-desta-terca-feira-22-de-dezembro-de-2026.ghtml",
+     "hora": "22/12 15h44"
     },
     {
-     "veiculo": "O Globo",
-     "titulo": "Sungrow avança na energia residencial do Brasil",
-     "url": "https://oglobo.globo.com/patrocinado/dino/noticia/2026/12/22/sungrow-avanca-na-energia-residencial-do-brasil-1.ghtml",
-     "hora": "22/12 15h30"
+     "veiculo": "ge",
+     "titulo": "Veja os destaques do esporte no Diário TV 1ª Edição desta terça-feira, 22 de dezembro",
+     "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/noticia/2026/12/22/veja-os-destaques-do-esporte-no-diario-tv-1a-edicao-desta-terca-feira-22-de-dezembro.ghtml",
+     "hora": "22/12 15h36"
     }
    ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-22T15:31-03:00"
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-22T15:44-03:00",
+   "lixo": true
   },
   {
    "assunto": "'Não investir em IA também é uma decisão com custo', diz CIO da Zurich",
@@ -261,6 +372,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-22T14:43-03:00"
+  },
+  {
+   "assunto": "A empresa de IA que ajudou a recuperar 2,5 mil veículos roubados no Brasil",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "veja"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "A empresa de IA que ajudou a recuperar 2,5 mil veículos roubados no Brasil",
+     "url": "https://veja.abril.com.br/brasil/a-empresa-de-ia-que-ajudou-a-recuperar-25-mil-veiculos-roubados-no-brasil/",
+     "hora": "22/12 15h46"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-22T15:46-03:00"
   },
   {
    "assunto": "Acre recebe 50 doses de imunizantes contra mpox do Ministério da Saúde",
@@ -363,6 +494,26 @@
    "ultima_iso": "2026-12-22T14:48-03:00"
   },
   {
+   "assunto": "Alstom assina contrato de 107 milhões de euros para fornecimento de dez novos trens ao metrô de Salvador",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Alstom assina contrato de 107 milhões de euros para fornecimento de dez novos trens ao metrô de Salvador",
+     "url": "https://valor.globo.com/empresas/noticia/2026/12/22/alstom-assina-contrato-de-107-milhes-de-euros-para-fornecimento-de-dez-novos-trens-ao-metr-de-salvador.ghtml",
+     "hora": "22/12 15h36"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-22T15:36-03:00"
+  },
+  {
    "assunto": "Aluno-soldado que passou mal durante treinamento da PM e foi parar na UTI apresenta melhora: 'Quase tiraram a vida dele', diz irmão",
    "secao": null,
    "n_fontes": 1,
@@ -381,6 +532,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-22T14:40-03:00"
+  },
+  {
+   "assunto": "América-RN premia atletas de 12 modalidades no \"Melhores do Ano\"",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "América-RN premia atletas de 12 modalidades no \"Melhores do Ano\"",
+     "url": "https://ge.globo.com/rn/futebol/times/america-rn/noticia/2026/12/22/america-rn-premia-atletas-de-12-modalidades-no-melhores-do-ano.ghtml",
+     "hora": "22/12 15h39"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-22T15:39-03:00"
   },
   {
    "assunto": "Ana Castela revive música de Roberto Carlos e relembra infância na fazenda",
@@ -484,6 +655,26 @@
    "ultima_iso": "2026-12-22T15:01-03:00"
   },
   {
+   "assunto": "Ataque hacker à ClickBus: o que se sabe sobre o caso e como se proteger",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "estadao"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Economia",
+     "titulo": "Ataque hacker à ClickBus: o que se sabe sobre o caso e como se proteger",
+     "url": "https://www.estadao.com.br/economia/negocios/ataque-hacker-a-clickbus-o-que-se-sabe-sobre-o-caso-e-como-se-proteger/",
+     "hora": "22/12 15h24"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-22T15:24-03:00"
+  },
+  {
    "assunto": "Atrás só da Tijuca e de Iguaçu entre os parques nacionais mais visitados em 2025, a vila cearense tem lagoas mornas e um arco de pedra moldado pelas ondas",
    "secao": null,
    "n_fontes": 1,
@@ -544,7 +735,7 @@
    "ultima_iso": "2026-12-22T15:11-03:00"
   },
   {
-   "assunto": "Buscas por idoso de 79 anos desaparecido em área de mata são encerradas em Nova Serrana",
+   "assunto": "Bahia: indústria representa 25% do PIB, mas precisa qualificar 850 mil pessoas até 2030",
    "secao": null,
    "n_fontes": 1,
    "fontes": [
@@ -555,133 +746,13 @@
    "manchetes": [
     {
      "veiculo": "g1",
-     "titulo": "Buscas por idoso de 79 anos desaparecido em área de mata são encerradas em Nova Serrana",
-     "url": "https://g1.globo.com/mg/centro-oeste/noticia/2026/12/22/buscas-por-idoso-de-79-anos-desaparecido-em-area-de-mata-sao-encerradas-em-nova-serrana.ghtml",
-     "hora": "22/12 14h43"
+     "titulo": "Bahia: indústria representa 25% do PIB, mas precisa qualificar 850 mil pessoas até 2030",
+     "url": "https://g1.globo.com/ba/bahia/especial-publicitario/fieb/noticia/2026/12/22/bahia-industria-representa-25percent-do-pib-mas-precisa-qualificar-850-mil-pessoas-ate-2030.ghtml",
+     "hora": "22/12 15h39"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T14:43-03:00"
-  },
-  {
-   "assunto": "Cachorro-do-mato parece um cão doméstico pequeno, vive em casais pelo Brasil e come de frutas a caranguejos dependendo da região",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Cachorro-do-mato parece um cão doméstico pequeno, vive em casais pelo Brasil e come de frutas a caranguejos dependendo da região",
-     "url": "https://oantagonista.com.br/mundo/cachorro-do-mato-parece-um-cao-domestico-pequeno-vive-em-casais-pelo-brasil-e-come-de-frutas-a-caranguejos-dependendo-da-regiao/",
-     "hora": "22/12 14h53"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T14:53-03:00"
-  },
-  {
-   "assunto": "Carnatal 2026 movimentou R$ 160,9 milhões, aponta pesquisa",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Carnatal 2026 movimentou R$ 160,9 milhões, aponta pesquisa",
-     "url": "https://g1.globo.com/rn/rio-grande-do-norte/noticia/2026/12/22/carnatal-2026-movimenta-aponta-pesquisa.ghtml",
-     "hora": "22/12 14h38"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T14:38-03:00"
-  },
-  {
-   "assunto": "Certificações para quem trabalha com finanças corporativas: qual faz sentido em cada cargo",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "ex"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "Certificações para quem trabalha com finanças corporativas: qual faz sentido em cada cargo",
-     "url": "https://exame.com/blog-saint-paul/certificacoes-para-quem-trabalha-com-financas-corporativas-qual-faz-sentido-em-cada-cargo/",
-     "hora": "22/12 14h40"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T14:40-03:00"
-  },
-  {
-   "assunto": "Chile denuncia executivos de mineradora por poluição de rio que abastece parte de Santiago",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Chile denuncia executivos de mineradora por poluição de rio que abastece parte de Santiago",
-     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/22/chile-denuncia-executivos-de-mineradora-por-poluicao-de-rio-que-abastece-parte-de-santiago.ghtml",
-     "hora": "22/12 15h33"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T15:33-03:00"
-  },
-  {
-   "assunto": "China já tem mais poder sobre o preço do petróleo que a Opep, diz Bremmer",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "veja"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Veja",
-     "titulo": "China já tem mais poder sobre o preço do petróleo que a Opep, diz Bremmer",
-     "url": "https://veja.abril.com.br/economia/china-ja-tem-mais-poder-sobre-o-preco-do-petroleo-que-a-opep-diz-bremmer/",
-     "hora": "22/12 15h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T15:00-03:00"
-  },
-  {
-   "assunto": "Cliente compra uma geladeira, ela para de funcionar com dois meses de uso e descobre que a garantia legal do CDC é de 90 dias",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Cliente compra uma geladeira, ela para de funcionar com dois meses de uso e descobre que a garantia legal do CDC é de 90 dias",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/cliente-compra-uma-geladeira-ela-para-de-funcionar-com-dois-meses-de-uso-e-descobre-que-a-garantia-legal-do-cdc-e-de-90-dias/",
-     "hora": "22/12 15h13"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T15:13-03:00"
+   "ultima_iso": "2026-12-22T15:39-03:00"
   }
  ],
  "em_pautas": {
@@ -729,8 +800,14 @@
   },
   "casas-bahia-prejuizo-terceiro-trimestre": {
    "secao": "economia",
-   "n_fontes": 1,
+   "n_fontes": 2,
    "manchetes": [
+    {
+     "veiculo": "Gazeta do Povo Economia",
+     "titulo": "Casas Bahia pede desconto de 80% em parte das dívidas para recuperar contas",
+     "url": "https://www.gazetadopovo.com.br/economia/casas-bahia-desconto-80-parte-dividas-recuperar-contas/",
+     "hora": "22/12 15h41"
+    },
     {
      "veiculo": "Metrópoles",
      "titulo": "Recuperação judicial: Casas Bahia quer desconto de 80% e 15 anos para pagar",
@@ -763,7 +840,7 @@
    "ultima": "22/12 10h34",
    "ultima_iso": "2026-12-22T10:34-03:00",
    "pauta_atualizada_em": "2026-12-21T18:48-03:00",
-   "horas_sem_atualizar": 20.9,
+   "horas_sem_atualizar": 21.1,
    "principal": true,
    "manchetes": [
     {
@@ -784,7 +861,7 @@
    "ultima": "22/12 15h20",
    "ultima_iso": "2026-12-22T15:20-03:00",
    "pauta_atualizada_em": "2026-12-22T14:48-03:00",
-   "horas_sem_atualizar": 0.9,
+   "horas_sem_atualizar": 1.1,
    "principal": true,
    "manchetes": [
     {
@@ -796,13 +873,12 @@
    ]
   },
   "cuba-diaz-canel-inferno-invasao-eua": {
-   "n": 10,
-   "n_fontes": 8,
+   "n": 9,
+   "n_fontes": 7,
    "fontes": [
     "antag",
     "cc",
     "cnn",
-    "estadao",
     "g1",
     "im",
     "oeste",
@@ -812,7 +888,7 @@
    "ultima": "22/12 15h17",
    "ultima_iso": "2026-12-22T15:17-03:00",
    "pauta_atualizada_em": "2026-12-22T06:52-03:00",
-   "horas_sem_atualizar": 8.8,
+   "horas_sem_atualizar": 9.0,
    "principal": true,
    "manchetes": [
     {
@@ -853,33 +929,6 @@
     }
    ]
   },
-  "senado-eua-restricoes-chips-china": {
-   "n": 2,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "22/12 12h54",
-   "ultima_iso": "2026-12-22T12:54-03:00",
-   "pauta_atualizada_em": "2026-12-22T10:48-03:00",
-   "horas_sem_atualizar": 4.9,
-   "principal": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "'Desnecessárias e imprudentes': China, Europa e Japão criticam restrições dos EUA à exportação de chips",
-     "url": "https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/22/desnecessarias-e-imprudentes-china-europa-e-japao-criticam-restricoes-dos-eua-a-exportacao-de-chips.ghtml",
-     "hora": "22/12 12h54"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Ibovespa recua mais de 1% e dólar passa a cair com tensão entre EUA e China por chips de IA",
-     "url": "https://oglobo.globo.com/economia/financas/ao-vivo/ibovespa-hoje-acompanhe-bolsa-e-dolar.ghtml",
-     "hora": "22/12 12h10"
-    }
-   ]
-  },
   "fux-dino-diplomacao-deltan": {
    "n": 1,
    "n_fontes": 1,
@@ -890,7 +939,7 @@
    "ultima": "22/12 11h20",
    "ultima_iso": "2026-12-22T11:20-03:00",
    "pauta_atualizada_em": "2026-12-22T10:48-03:00",
-   "horas_sem_atualizar": 4.9,
+   "horas_sem_atualizar": 5.1,
    "principal": true,
    "manchetes": [
     {
@@ -902,25 +951,18 @@
    ]
   },
   "petroleo-alta-ataques-oriente-medio": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 1,
+   "n_fontes": 1,
    "fontes": [
-    "gp",
-    "im"
+    "gp"
    ],
-   "n_fontes_90min": 2,
-   "ultima": "22/12 13h57",
-   "ultima_iso": "2026-12-22T13:57-03:00",
+   "n_fontes_90min": 1,
+   "ultima": "22/12 13h31",
+   "ultima_iso": "2026-12-22T13:31-03:00",
    "pauta_atualizada_em": "2026-12-21T18:07-03:00",
-   "horas_sem_atualizar": 21.5,
+   "horas_sem_atualizar": 21.7,
    "principal": false,
    "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Petróleo sobe 3% com aumento de ataques a petroleiros perto do Estreito de Ormuz",
-     "url": "https://www.infomoney.com.br/mercados/petroleo-abertura-fechamento-ira-eua-22122026/",
-     "hora": "22/12 13h57"
-    },
     {
      "veiculo": "Gazeta do Povo Economia",
      "titulo": "Euro para no tempo no recesso, mas petróleo dispara com ataques e França prepara dívida recorde",
@@ -939,7 +981,7 @@
    "ultima": "22/12 15h39",
    "ultima_iso": "2026-12-22T15:39-03:00",
    "pauta_atualizada_em": "2026-12-22T06:11-03:00",
-   "horas_sem_atualizar": 9.5,
+   "horas_sem_atualizar": 9.7,
    "principal": true,
    "manchetes": [
     {
@@ -960,7 +1002,7 @@
    "ultima": "22/12 14h11",
    "ultima_iso": "2026-12-22T14:11-03:00",
    "pauta_atualizada_em": "2026-12-21T13:56-03:00",
-   "horas_sem_atualizar": 25.7,
+   "horas_sem_atualizar": 25.9,
    "principal": false,
    "manchetes": [
     {
@@ -979,27 +1021,27 @@
     "estadao",
     "folha",
     "g1",
-    "met",
-    "oglobo"
+    "gp",
+    "met"
    ],
    "n_fontes_90min": 2,
-   "ultima": "22/12 15h33",
-   "ultima_iso": "2026-12-22T15:33-03:00",
+   "ultima": "22/12 15h41",
+   "ultima_iso": "2026-12-22T15:41-03:00",
    "pauta_atualizada_em": "2026-12-22T08:50-03:00",
-   "horas_sem_atualizar": 6.8,
+   "horas_sem_atualizar": 7.0,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "Gazeta do Povo Economia",
+     "titulo": "Casas Bahia pede desconto de 80% em parte das dívidas para recuperar contas",
+     "url": "https://www.gazetadopovo.com.br/economia/casas-bahia-desconto-80-parte-dividas-recuperar-contas/",
+     "hora": "22/12 15h41"
+    },
     {
      "veiculo": "Metrópoles",
      "titulo": "Recuperação judicial: Casas Bahia quer desconto de 80% e 15 anos para pagar",
      "url": "https://www.metropoles.com/colunas/dinheiro-e-negocios/recuperacao-judicial-casas-bahia-quer-desconto-de-80-e-15-anos-para-pagar",
      "hora": "22/12 15h33"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Casas Bahia apresenta plano de recuperação judicial para renegociar dívida de R$17,3 bilhões",
-     "url": "https://oglobo.globo.com/economia/noticia/2026/12/22/casas-bahia-apresenta-plano-de-recuperacao-judicial-para-renegociar-divida-de-r173-bilhoes.ghtml",
-     "hora": "22/12 14h32"
     },
     {
      "veiculo": "Estadão Economia",
@@ -1028,17 +1070,16 @@
    ]
   },
   "eua-sancoes-politicos-empresarios-caribe-china": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 1,
+   "n_fontes": 1,
    "fontes": [
-    "cc",
-    "oglobo"
+    "cc"
    ],
    "n_fontes_90min": 1,
    "ultima": "22/12 13h30",
    "ultima_iso": "2026-12-22T13:30-03:00",
    "pauta_atualizada_em": "2026-12-22T05:05-03:00",
-   "horas_sem_atualizar": 10.6,
+   "horas_sem_atualizar": 10.8,
    "principal": false,
    "manchetes": [
     {
@@ -1046,12 +1087,6 @@
      "titulo": "China reage aos EUA e nega ter agentes de influência na América Central e no Caribe",
      "url": "https://www.cartacapital.com.br/mundo/china-reage-aos-eua-e-nega-ter-agentes-de-influencia-na-america-central-e-no-caribe/",
      "hora": "22/12 13h30"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "China rebate acusações e nega manter rede de influência na América Latina e no Caribe após sanções dos EUA",
-     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/22/china-rebate-acusacoes-e-nega-manter-rede-de-influencia-na-america-latina-e-no-caribe-apos-sancoes-dos-eua.ghtml",
-     "hora": "22/12 09h35"
     }
    ]
   },
@@ -1065,7 +1100,7 @@
    "ultima": "22/12 10h06",
    "ultima_iso": "2026-12-22T10:06-03:00",
    "pauta_atualizada_em": "2026-12-22T02:57-03:00",
-   "horas_sem_atualizar": 12.7,
+   "horas_sem_atualizar": 12.9,
    "principal": false,
    "manchetes": [
     {
@@ -1086,7 +1121,7 @@
    "ultima": "22/12 14h00",
    "ultima_iso": "2026-12-22T14:00-03:00",
    "pauta_atualizada_em": "2026-12-21T21:16-03:00",
-   "horas_sem_atualizar": 18.4,
+   "horas_sem_atualizar": 18.6,
    "principal": false,
    "manchetes": [
     {
@@ -1114,7 +1149,7 @@
    "ultima": "22/12 13h36",
    "ultima_iso": "2026-12-22T13:36-03:00",
    "pauta_atualizada_em": "2026-12-22T10:27-03:00",
-   "horas_sem_atualizar": 5.2,
+   "horas_sem_atualizar": 5.4,
    "principal": false,
    "manchetes": [
     {
@@ -1143,7 +1178,7 @@
    "ultima": "22/12 14h03",
    "ultima_iso": "2026-12-22T14:03-03:00",
    "pauta_atualizada_em": "2026-12-22T10:15-03:00",
-   "horas_sem_atualizar": 5.4,
+   "horas_sem_atualizar": 5.6,
    "principal": false,
    "manchetes": [
     {
@@ -1177,7 +1212,7 @@
    "ultima": "22/12 14h47",
    "ultima_iso": "2026-12-22T14:47-03:00",
    "pauta_atualizada_em": "2026-12-22T14:14-03:00",
-   "horas_sem_atualizar": 1.4,
+   "horas_sem_atualizar": 1.6,
    "principal": false,
    "manchetes": [
     {
@@ -1204,7 +1239,7 @@
    "ultima": "22/12 14h35",
    "ultima_iso": "2026-12-22T14:35-03:00",
    "pauta_atualizada_em": "2026-12-22T14:35-03:00",
-   "horas_sem_atualizar": 1.1,
+   "horas_sem_atualizar": 1.3,
    "principal": false,
    "manchetes": [
     {
@@ -1216,17 +1251,16 @@
    ]
   },
   "rio-calor-nivel-4-natal": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 1,
+   "n_fontes": 1,
    "fontes": [
-    "met",
     "veja"
    ],
-   "n_fontes_90min": 2,
+   "n_fontes_90min": 1,
    "ultima": "22/12 15h18",
    "ultima_iso": "2026-12-22T15:18-03:00",
    "pauta_atualizada_em": "2026-12-22T14:24-03:00",
-   "horas_sem_atualizar": 1.3,
+   "horas_sem_atualizar": 1.5,
    "principal": false,
    "manchetes": [
     {
@@ -1234,12 +1268,6 @@
      "titulo": "Rio entra em Calor 4, penúltimo nível da escala, e prefeito faz alerta",
      "url": "https://veja.abril.com.br/brasil/rio-entra-em-calor-4-penultimo-nivel-da-escala-e-prefeito-faz-alerta/",
      "hora": "22/12 15h18"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Rio pode registrar mais de 40°C no Natal. Cidade entrou no nível 4 de calor",
-     "url": "https://www.metropoles.com/brasil/rio-pode-registrar-mais-de-40c-no-natal-cidade-entrou-no-nivel-4-de-calor",
-     "hora": "22/12 14h24"
     }
    ]
   }
@@ -1817,6 +1845,31 @@
      "hora": "22/12 14h40"
     }
    ]
+  },
+  {
+   "assunto": "Moraes autoriza visita de barbeiro a Bolsonaro às vésperas do Natal",
+   "secao": "politica",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Moraes autoriza visita de barbeiro a Bolsonaro às vésperas do Natal",
+     "url": "https://jovempan.com.br/colunistas/bruno-pinheiro/moraes-autoriza-visita-de-barbeiro-a-bolsonaro-as-vesperas-do-natal/",
+     "hora": "22/12 15h45"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Moraes autoriza Bolsonaro a receber barbeiro em casa antes do Natal",
+     "url": "https://www.metropoles.com/colunas/manoela-alcantara/moraes-autoriza-bolsonaro-a-receber-barbeiro-em-casa-antes-do-natal",
+     "hora": "22/12 15h24"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Bolsonaro pede a Moraes autorização para receber barbeiro antes do Natal",
+     "url": "https://www.metropoles.com/colunas/manoela-alcantara/bolsonaro-pede-a-moraes-autorizacao-para-receber-barbeiro-antes-do-natal",
+     "hora": "22/12 14h55"
+    }
+   ]
   }
  ],
  "ultima_rodada": "2026-12-22T15:13-03:00",
@@ -1833,7 +1886,7 @@
   "ge": "ok: 100 itens, 100 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 11 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 20 nas últimas 10 h",
-  "Folha Cotidiano": "ok: 100 itens, 19 nas últimas 10 h",
+  "Folha Cotidiano": "ok: 100 itens, 20 nas últimas 10 h",
   "Folha Mundo": "ok: 100 itens, 9 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 2 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 4 nas últimas 10 h",
@@ -1841,18 +1894,18 @@
   "BBC News Brasil": "ok: 31 itens, 10 nas últimas 10 h",
   "Agência Senado": "falhou: URLError(TimeoutError('timed out'))",
   "Agência Câmara": "falhou: URLError(TimeoutError('timed out'))",
-  "Estadão Política": "ok: 20 itens, 17 nas últimas 10 h",
+  "Estadão Política": "ok: 20 itens, 15 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 6 nas últimas 10 h",
-  "Estadão Brasil": "ok: 20 itens, 6 nas últimas 10 h",
-  "Estadão Internacional": "ok: 20 itens, 4 nas últimas 10 h",
-  "O Globo": "ok: 100 itens, 100 nas últimas 10 h",
-  "Valor Econômico": "ok: 100 itens, 87 nas últimas 10 h",
+  "Estadão Brasil": "ok: 20 itens, 4 nas últimas 10 h",
+  "Estadão Internacional": "ok: 20 itens, 3 nas últimas 10 h",
+  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
+  "Valor Econômico": "ok: 100 itens, 90 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 1 nas últimas 10 h",
   "DW Brasil": "ok: 59 itens, 9 nas últimas 10 h",
   "Gazeta do Povo República": "ok: 44 itens, 11 nas últimas 10 h",
-  "Gazeta do Povo Economia": "ok: 28 itens, 7 nas últimas 10 h",
+  "Gazeta do Povo Economia": "ok: 30 itens, 9 nas últimas 10 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 10 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 10 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
