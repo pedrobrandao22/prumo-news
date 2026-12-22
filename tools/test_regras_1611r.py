@@ -84,7 +84,7 @@ class EdicaoDaTarde(unittest.TestCase):
                                          {"data": "2026-11-16", "hora": "", "texto": "Fies: resultado da chamada", "pid": "dolar"}])
         pe = V.pendencias(f, hora("13:52"))
         s.assertEqual([p["texto"][:5] for p in pe if p["tipo"] == "agenda_comecou"], ["8h25 "])
-        s.assertFalse(V.pendencias(f, hora("08:00")))
+        s.assertFalse([p for p in V.pendencias(f, hora("08:00")) if p["tipo"] != "sem_foto_busca"])   # a pendência de foto (21/12) é outra conversa
         _, a = roda(f, hora("08:00"))
         s.assertTrue(tem(a, "8h25")); s.assertFalse(tem(a, "Fies"))
 

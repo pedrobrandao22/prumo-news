@@ -37,7 +37,15 @@ jobs:
         run: |
           git config user.name "prumo-robo"
           git config user.email "prumo-robo@users.noreply.github.com"
-          git add m
-          git diff --cached --quiet && exit 0
-          git commit -q -m "Páginas de compartilhamento $(TZ=America/Sao_Paulo date +'%d/%m %Hh%M')"
-          for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i * 10)); done; exit 1
+          # 22/12: quando outro robô gravava m/ no meio (o de fotos ficou mais demorado em 21/12), o "pull --rebase" dava
+          # conflito e a execução falhava (3 vezes em 21/12). Agora, no conflito, pega o que está no ar e refaz as páginas.
+          for i in 1 2 3 4; do
+            git add m
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Páginas de compartilhamento $(TZ=America/Sao_Paulo date +'%d/%m %Hh%M')"
+            git pull -q --rebase && git push -q && exit 0
+            git rebase --abort 2>/dev/null || true
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 -I tools/paginas.py feed.json m
+            sleep $((i * 5))
+          done; exit 1

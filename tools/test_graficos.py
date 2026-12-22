@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 """Testes do catálogo de gráficos no validar.py e da operação grafico_set do aplicar.py (sem internet).
 
@@ -29,6 +30,9 @@ class TesteCatalogo(unittest.TestCase):
         formas = {k.split("_camara")[0].split("_senado")[0].split("_stf")[0] for k in ex}
         s.assertEqual(formas, set(V.FORMAS))
         for k, v in ex.items():
+            if v.get("forma") == "contagem":   # 22/12: o exemplo do catálogo tem data fixa (09/12); o teste falhava desde que o dia passou
+                from datetime import datetime, timedelta
+                v = dict(v, data=(datetime.now(V.SP).date() + timedelta(days=7)).isoformat())
             e, a = checa(v); s.assertEqual(e, [], k); s.assertEqual(a, [], k)
 
     def test_fonte_obrigatoria_menos_com_serie(s):

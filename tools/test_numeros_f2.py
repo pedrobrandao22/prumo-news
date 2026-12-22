@@ -159,7 +159,7 @@ class Paginas(unittest.TestCase):
         s.assertIn("Ibovespa a 170.634 pontos", h)
         s.assertNotIn("{dolar", h)
         idx = json.load(open(os.path.join(d, "m", "indice.json"), encoding="utf-8"))
-        s.assertEqual(idx.get(p0["id"]), "dolar-fecha-a-na")
+        s.assertEqual(idx.get(p0["id"]), "dolar-fecha-a")   # desde 25/11 o endereço não termina em palavra solta ("na")
 
 
 if __name__ == "__main__":
