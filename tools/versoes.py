@@ -131,17 +131,19 @@ def classifica(p, nov):
 # 21/12 (pedido do Pedro: "toda a matéria como se fosse um jornal de direita ou de esquerda"): as notícias de Política e
 # Economia do alto da Capa ganham, em cada lado, a MATÉRIA COMPLETA ("materia"): o texto inteiro escrito por aquele jornal,
 # em parágrafos curtos. O app mostra a matéria no lugar do texto curto quando o leitor escolhe o lado.
-TOPO_M, POR_RODADA_M, MIN_M, MAX_M = 8, 3, 600, 2600
+# 22/12 (Pedro: matéria completa para mais notícias): valia para as de Política e Economia entre as 8 do alto da Capa,
+# 3 por rodada; passa a valer para TODAS as de Política e Economia da edição (até 20), do alto da Capa para baixo, 4 por rodada.
+TOPO_M, POR_RODADA_M, MIN_M, MAX_M = 20, 4, 600, 2600
 
 
 def topo_materia(F):
-    """As notícias de Política e Economia entre as TOPO_M primeiras da Capa (manchete, destaques, prioridade)."""
+    """As notícias de Política e Economia da edição, na ordem da Capa (manchete, destaques, prioridade), até TOPO_M."""
     ps = [p for p in F.get("pautas") or [] if isinstance(p, dict) and p.get("id") and p.get("status") != "encerrada"]
     P = {p["id"]: p for p in ps}
     capa = F.get("capa") if isinstance(F.get("capa"), dict) else {}
     ids = [i for i in [capa.get("manchete")] + list(capa.get("destaques") or []) if i in P]
     ids += [p["id"] for p in sorted(ps, key=lambda p: -(p.get("prioridade") or 0)) if p["id"] not in ids]
-    return [P[i] for i in ids[:TOPO_M] if P[i].get("secao") in SECOES_SEMPRE]
+    return [P[i] for i in ids if P[i].get("secao") in SECOES_SEMPRE][:TOPO_M]
 
 
 def falta_materia(p):
