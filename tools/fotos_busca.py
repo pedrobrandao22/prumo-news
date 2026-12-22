@@ -26,7 +26,7 @@ import fotos_arquivo as F
 POR_TERMO, MAX_FOTOS, MAX_BUSCAS = 6, 18, 12   # 21/12 (Pedro: "banco mais robusto, sempre imagens novas")
 PASTA = "acervo/b"
 # o que não é foto do assunto: mapa, logotipo, desenho, documento, foto muito antiga, cena forte
-RUIM = re.compile(r"(\bmap\b|mapa|locator|diagram|\blogo|logotipo|icon|coat of arms|brasao|flag of|bandeira d|stamp|selo|sketch|drawing|desenho|"
+RUIM = re.compile(r"(\brender(?:ing|ed)?\b|concept art|\bproposed\b|mock-?up|maquete|ilustra[cç][aã]o|illustration|\bmap\b|mapa|locator|diagram|\blogo|logotipo|icon|coat of arms|brasao|flag of|bandeira d|stamp|selo|sketch|drawing|desenho|"
                   r"painting|pintura|engraving|gravura|cartoon|caricatur|chart|grafico|screenshot|poster|cartaz|signature|assinatura|autograph|"
                   r"\b1[5-9]\d\d\b|black and white|preto e branco|postcard|cartao postal|nude|naked|corpse|dead body|cadaver|blood|sangue|"
                   r"wounded|ferido|grave of|tumulo|tombstone|book cover|capa do livro|album cover|\.svg|\.pdf|\.djvu)")
