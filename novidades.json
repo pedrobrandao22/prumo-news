@@ -1,72 +1,104 @@
 {
- "gerado": "2026-12-22T15:51-03:00",
+ "gerado": "2026-12-22T16:03-03:00",
  "desde": "2026-12-22T14:38-03:00",
  "feed_atualizado_em": "2026-12-22T15:13:00-03:00",
  "resumo": {
-  "manchetes": 193,
-  "assuntos_novos_relevantes": 2,
-  "assuntos_novos": 172,
-  "pautas_com_novidade": 4,
+  "manchetes": 256,
+  "assuntos_novos_relevantes": 3,
+  "assuntos_novos": 219,
+  "pautas_com_novidade": 7,
   "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 16,
-  "acionar_itens": 1,
-  "ja_avaliados": 2
+  "pautas_com_relatos": 18,
+  "acionar_itens": 0,
+  "ja_avaliados": 4
  },
- "acionar": true,
- "acionar_motivo": "assunto novo: 3 veículos em 90 min (economia)",
- "acionar_itens": [
+ "acionar": false,
+ "acionar_motivo": "nada novo que acione (219 assuntos fora do feed, 18 pautas com relatos, 4 já vistos por uma rodada)",
+ "acionar_itens": [],
+ "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
+ "novos": [
   {
-   "tipo": "novo",
-   "titulo": "Wagner diz que fala de Haddad sobre PT do Nordeste foi \"momento de ciúmes\"",
-   "secao": "economia",
-   "n_fontes": 3,
-   "motivo": "assunto novo: 3 veículos em 90 min (economia)",
-   "chave": [
-    "ciume",
-    "ciumes",
-    "criticar",
-    "declaracao",
-    "fala",
-    "haddad",
-    "infeliz",
-    "jaques",
-    "jeronimo",
-    "lideres",
-    "momento",
-    "nordeste",
-    "reagem",
-    "rodrigues",
-    "teve",
-    "wagner"
+   "assunto": "Chuva deixa São Paulo entra em estado de atenção; 532 mil imóveis estão sem luz na capital e região metropolitana",
+   "secao": "brasil",
+   "n_fontes": 4,
+   "fontes": [
+    "cnn",
+    "folha",
+    "g1",
+    "met"
    ],
-   "acao": "nova",
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Chuva deixa São Paulo entra em estado de atenção; 532 mil imóveis estão sem luz na capital e região metropolitana",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/chuva-deixa-sao-paulo-entra-em-estado-de-atencao-532-mil-imoveis-estao-sem-luz-na-capital-e-regiao-metropolitana.shtml",
+     "hora": "22/12 15h54"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Zonas sul e leste de São Paulo entram em estado de atenção para alagamentos",
+     "url": "https://www.metropoles.com/sao-paulo/zonas-sul-e-leste-de-sao-paulo-entram-em-estado-de-atencao-para-alagamentos",
+     "hora": "22/12 15h53"
+    },
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Calor chega a 34,9°C nesta terça (22) e bate o recorde de temperatura do ano em SP",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/calor-chega-a-349c-nesta-terca-22-e-bate-o-recorde-de-temperatura-do-ano-em-sp.shtml",
+     "hora": "22/12 15h44"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Tempestades após calor colocam São Paulo em atenção para alagamentos",
+     "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/tempestades-apos-calor-colocam-sao-paulo-em-atencao-para-alagamentos/",
+     "hora": "22/12 15h39"
+    }
+   ],
+   "n_fontes_90min": 4,
+   "ultima_iso": "2026-12-22T15:54-03:00"
+  },
+  {
+   "assunto": "Wagner diz que fala de Haddad sobre PT do Nordeste foi \"momento de ciúmes\"",
+   "secao": null,
+   "n_fontes": 4,
+   "fontes": [
+    "cc",
+    "cnn",
+    "met",
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
    "manchetes": [
     {
      "veiculo": "Metrópoles",
      "titulo": "Wagner diz que fala de Haddad sobre PT do Nordeste foi \"momento de ciúmes\"",
      "url": "https://www.metropoles.com/brasil/wagner-diz-que-fala-de-haddad-sobre-pt-do-nordeste-foi-momento-de-ciumes",
-     "hora": "22/12 15h34",
-     "lide": "Ex-ministro da Fazenda, Haddad disse que \"ninguém do Nordeste\" quis disputar a eleição de 2018, com Lula preso"
+     "hora": "22/12 15h34"
     },
     {
      "veiculo": "CartaCapital",
      "titulo": "‘Ciúme’ e ‘infeliz’: Jaques Wagner e Jerônimo Rodrigues reagem a declaração de Haddad sobre 2018",
      "url": "https://www.cartacapital.com.br/politica/ciume-e-infeliz-jaques-wagner-e-jeronimo-rodrigues-reagem-a-declaracao-de-haddad-sobre-2018/",
-     "hora": "22/12 15h11",
-     "lide": "O ex-ministro da Fazenda afirmou que nenhum petista do Nordeste 'se apresentou' para disputar a Presidência há oito anos"
+     "hora": "22/12 15h11"
     },
     {
      "veiculo": "CNN Brasil",
      "titulo": "Jaques Wagner diz que Haddad teve “momento de ciúmes” ao criticar líderes do PT no Nordeste",
      "url": "https://www.cnnbrasil.com.br/politica/jaques-wagner-diz-que-haddad-teve-momento-de-ciumes-ao-criticar-lideres-do-pt-no-nordeste/",
-     "hora": "22/12 15h08",
-     "lide": "Em entrevista, Fernando Haddad afirmou que lideranças do PT (Partido dos Trabalhadores) no Nordeste deixaram de reivindicar a candidatura de Lula em 2018"
+     "hora": "22/12 15h08"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Governador petista da Bahia sobe tom ao críticar Haddad por fala sobre o Nordeste: 'Não somos piores que o Sudeste'",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/12/22/governador-petista-da-bahia-sobe-tom-ao-criticar-haddad-por-fala-sobre-o-nordeste-nao-somos-piores-que-o-sudeste.ghtml",
+     "hora": "22/12 14h39"
     }
-   ]
-  }
- ],
- "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
- "novos": [
+   ],
+   "n_fontes_90min": 4,
+   "ultima_iso": "2026-12-22T15:34-03:00"
+  },
   {
    "assunto": "Marcos Pereira rejeita ministério, mas nega pressão e diz desejar que ‘governo vá bem’",
    "secao": "politica",
@@ -103,65 +135,45 @@
    "pid_provavel": "marcos-pereira-recusa-ministerio-lula"
   },
   {
-   "assunto": "Wagner diz que fala de Haddad sobre PT do Nordeste foi \"momento de ciúmes\"",
-   "secao": "economia",
+   "assunto": "Jornal da Oeste, Segunda Edição: assista ao noticiário de 22/12/2026",
+   "secao": null,
    "n_fontes": 3,
    "fontes": [
-    "cc",
-    "cnn",
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Wagner diz que fala de Haddad sobre PT do Nordeste foi \"momento de ciúmes\"",
-     "url": "https://www.metropoles.com/brasil/wagner-diz-que-fala-de-haddad-sobre-pt-do-nordeste-foi-momento-de-ciumes",
-     "hora": "22/12 15h34"
-    },
-    {
-     "veiculo": "CartaCapital",
-     "titulo": "‘Ciúme’ e ‘infeliz’: Jaques Wagner e Jerônimo Rodrigues reagem a declaração de Haddad sobre 2018",
-     "url": "https://www.cartacapital.com.br/politica/ciume-e-infeliz-jaques-wagner-e-jeronimo-rodrigues-reagem-a-declaracao-de-haddad-sobre-2018/",
-     "hora": "22/12 15h11"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Jaques Wagner diz que Haddad teve “momento de ciúmes” ao criticar líderes do PT no Nordeste",
-     "url": "https://www.cnnbrasil.com.br/politica/jaques-wagner-diz-que-haddad-teve-momento-de-ciumes-ao-criticar-lideres-do-pt-no-nordeste/",
-     "hora": "22/12 15h08"
-    }
-   ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-22T15:34-03:00"
-  },
-  {
-   "assunto": "Calor chega a 34,9°C nesta terça (22) e bate o recorde de temperatura do ano em SP",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "folha",
-    "g1"
+    "g1",
+    "ge",
+    "oeste"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Folha Cotidiano",
-     "titulo": "Calor chega a 34,9°C nesta terça (22) e bate o recorde de temperatura do ano em SP",
-     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/calor-chega-a-349c-nesta-terca-22-e-bate-o-recorde-de-temperatura-do-ano-em-sp.shtml",
-     "hora": "22/12 15h44"
+     "veiculo": "Revista Oeste",
+     "titulo": "Jornal da Oeste, Segunda Edição: assista ao noticiário de 22/12/2026",
+     "url": "https://revistaoeste.com/videos/jornal-da-oeste/jornal-da-oeste-segunda-edicao-assista-ao-noticiario-de-22-12-2026/",
+     "hora": "22/12 16h00"
     },
     {
      "veiculo": "g1",
-     "titulo": "Cidade de SP bate recorde de calor no ano com 34,9°C; regiões da capital entram em estado de atenção para alagamentos",
-     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/22/cidade-de-sp-recorde-calor-estado-de-atencao-alagamentos.ghtml",
-     "hora": "22/12 15h38"
+     "titulo": "VÍDEOS: Jornal Anhanguera 1ª Edição-TO desta terça-feira, 22 de dezembro de 2026",
+     "url": "https://g1.globo.com/to/tocantins/playlist/videos-jornal-anhanguera-1-edicao-to-desta-terca-feira-22-de-dezembro-de-2026.ghtml",
+     "hora": "22/12 15h57"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "VÍDEOS: Jornal do Acre 1ª Edição desta terça-feira, 22 de dezembro de 2026",
+     "url": "https://g1.globo.com/ac/acre/playlist/videos-jornal-do-acre-1-edicao-desta-terca-feira-22-de-dezembro-de-2026.ghtml",
+     "hora": "22/12 15h44"
+    },
+    {
+     "veiculo": "ge",
+     "titulo": "Veja os destaques do esporte no Diário TV 1ª Edição desta terça-feira, 22 de dezembro",
+     "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/noticia/2026/12/22/veja-os-destaques-do-esporte-no-diario-tv-1a-edicao-desta-terca-feira-22-de-dezembro.ghtml",
+     "hora": "22/12 15h36"
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-22T15:44-03:00"
+   "ultima_iso": "2026-12-22T16:00-03:00",
+   "lixo": true
   },
   {
    "assunto": "Deslizamento de terra no sul do Peru deixa ao menos 23 mortos",
@@ -219,6 +231,33 @@
    "lixo": true
   },
   {
+   "assunto": "Férias sem dengue: veja quais cuidados ter com a casa antes de viajar",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "antag",
+    "cc"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Férias sem dengue: veja quais cuidados ter com a casa antes de viajar",
+     "url": "https://oantagonista.com.br/ladooa/variedades/ferias-sem-dengue-veja-quais-cuidados-ter-com-a-casa-antes-de-viajar/",
+     "hora": "22/12 16h04"
+    },
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "Férias sem dengue: veja quais cuidados ter com a casa antes de viajar",
+     "url": "https://www.cartacapital.com.br/bem-estar/ferias-sem-dengue-veja-quais-cuidados-ter-com-a-casa-antes-de-viajar/",
+     "hora": "22/12 16h03"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-22T16:04-03:00"
+  },
+  {
    "assunto": "Moraes autoriza visita de barbeiro a Bolsonaro às vésperas do Natal",
    "secao": "politica",
    "n_fontes": 2,
@@ -252,6 +291,60 @@
    "ultima_iso": "2026-12-22T15:45-03:00"
   },
   {
+   "assunto": "Mpox: Goiás confirma primeira morte pela doença no estado",
+   "secao": "brasil",
+   "n_fontes": 2,
+   "fontes": [
+    "g1",
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Mpox: Goiás confirma primeira morte pela doença no estado",
+     "url": "https://www.metropoles.com/brasil/mpox-goias-confirma-1a-morte-pela-doenca-no-estado",
+     "hora": "22/12 15h51"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Jovem morre com mpox, e Goiás registra primeira morte pela doença",
+     "url": "https://g1.globo.com/go/goias/noticia/2026/12/22/goias-confirma-primeira-morte-por-mpox.ghtml",
+     "hora": "22/12 15h14"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-22T15:51-03:00"
+  },
+  {
+   "assunto": "Peru de Natal: aprenda a preparar essa receita para deixar a carne macia e suculenta",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "antag",
+    "cc"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "Peru de Natal: aprenda a preparar essa receita para deixar a carne macia e suculenta",
+     "url": "https://www.cartacapital.com.br/receitas/peru-de-natal-aprenda-a-preparar-essa-receita-para-deixar-a-carne-macia-e-suculenta/",
+     "hora": "22/12 16h03"
+    },
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Peru de Natal: aprenda a preparar essa receita para deixar a carne macia e suculenta",
+     "url": "https://oantagonista.com.br/ladooa/variedades/peru-de-natal-aprenda-a-preparar-essa-receita-para-deixar-a-carne-macia-e-suculenta/",
+     "hora": "22/12 15h34"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-22T16:03-03:00"
+  },
+  {
    "assunto": "Por que cena que aparece depois dos créditos de 'Vingadores' está gerando revolta nos fãs da Marvel",
    "secao": null,
    "n_fontes": 2,
@@ -270,7 +363,7 @@
     },
     {
      "veiculo": "BBC News Brasil",
-     "titulo": "A revolta de fãs da Marvel cena que aparece depois dos créditos de 'Vingadores'",
+     "titulo": "A revolta de fãs da Marvel com cena que aparece após créditos de 'Vingadores'",
      "url": "https://www.bbc.com/portuguese/articles/cm988ywjz837o?at_medium=RSS&at_campaign=rss",
      "hora": "22/12 14h43"
     }
@@ -306,32 +399,31 @@
    "ultima_iso": "2026-12-22T15:14-03:00"
   },
   {
-   "assunto": "VÍDEOS: Jornal do Acre 1ª Edição desta terça-feira, 22 de dezembro de 2026",
+   "assunto": "Sungrow avança na energia residencial do Brasil",
    "secao": null,
    "n_fontes": 2,
    "fontes": [
-    "g1",
-    "ge"
+    "oglobo",
+    "valor"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "g1",
-     "titulo": "VÍDEOS: Jornal do Acre 1ª Edição desta terça-feira, 22 de dezembro de 2026",
-     "url": "https://g1.globo.com/ac/acre/playlist/videos-jornal-do-acre-1-edicao-desta-terca-feira-22-de-dezembro-de-2026.ghtml",
-     "hora": "22/12 15h44"
+     "veiculo": "Valor Econômico",
+     "titulo": "Sungrow avança na energia residencial do Brasil",
+     "url": "https://valor.globo.com/patrocinado/dino/noticia/2026/12/22/sungrow-avanca-na-energia-residencial-do-brasil-1.ghtml",
+     "hora": "22/12 15h31"
     },
     {
-     "veiculo": "ge",
-     "titulo": "Veja os destaques do esporte no Diário TV 1ª Edição desta terça-feira, 22 de dezembro",
-     "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/noticia/2026/12/22/veja-os-destaques-do-esporte-no-diario-tv-1a-edicao-desta-terca-feira-22-de-dezembro.ghtml",
-     "hora": "22/12 15h36"
+     "veiculo": "O Globo",
+     "titulo": "Sungrow avança na energia residencial do Brasil",
+     "url": "https://oglobo.globo.com/patrocinado/dino/noticia/2026/12/22/sungrow-avanca-na-energia-residencial-do-brasil-1.ghtml",
+     "hora": "22/12 15h30"
     }
    ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T15:44-03:00",
-   "lixo": true
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-22T15:31-03:00"
   },
   {
    "assunto": "'Não investir em IA também é uma decisão com custo', diz CIO da Zurich",
@@ -392,6 +484,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-22T15:46-03:00"
+  },
+  {
+   "assunto": "ABC faz amistoso contra o Santa Cruz de Natal nesta quarta-feira",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "ABC faz amistoso contra o Santa Cruz de Natal nesta quarta-feira",
+     "url": "https://ge.globo.com/rn/futebol/times/abc/noticia/2026/12/22/abc-faz-amistoso-contra-o-santa-cruz-de-natal-nesta-quarta-feira.ghtml",
+     "hora": "22/12 15h54"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-22T15:54-03:00"
   },
   {
    "assunto": "Acre recebe 50 doses de imunizantes contra mpox do Ministério da Saúde",
@@ -534,6 +646,26 @@
    "ultima_iso": "2026-12-22T14:40-03:00"
   },
   {
+   "assunto": "Ambulante leva garrafada e é roubado enquanto empurrava carrinho de milho no litoral de SP",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Ambulante leva garrafada e é roubado enquanto empurrava carrinho de milho no litoral de SP",
+     "url": "https://g1.globo.com/sp/santos-regiao/noticia/2026/12/22/ambulante-leva-garrafada-e-e-roubado-enquanto-empurrava-carrinho-de-milho-no-litoral-de-sp.ghtml",
+     "hora": "22/12 15h48"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-22T15:48-03:00"
+  },
+  {
    "assunto": "América-RN premia atletas de 12 modalidades no \"Melhores do Ano\"",
    "secao": "esportes",
    "n_fontes": 1,
@@ -633,133 +765,19 @@
    "n_fontes_90min": 0,
    "ultima_iso": "2026-12-22T15:00-03:00",
    "lixo": true
-  },
-  {
-   "assunto": "Após 90 anos, Manchester United passará o Natal na lanterna do Campeonato Inglês",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Após 90 anos, Manchester United passará o Natal na lanterna do Campeonato Inglês",
-     "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/22/apos-90-anos-manchester-united-passara-o-natal-na-lanterna-do-campeonato-ingles.ghtml",
-     "hora": "22/12 15h01"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T15:01-03:00"
-  },
-  {
-   "assunto": "Ataque hacker à ClickBus: o que se sabe sobre o caso e como se proteger",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "estadao"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Estadão Economia",
-     "titulo": "Ataque hacker à ClickBus: o que se sabe sobre o caso e como se proteger",
-     "url": "https://www.estadao.com.br/economia/negocios/ataque-hacker-a-clickbus-o-que-se-sabe-sobre-o-caso-e-como-se-proteger/",
-     "hora": "22/12 15h24"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T15:24-03:00"
-  },
-  {
-   "assunto": "Atrás só da Tijuca e de Iguaçu entre os parques nacionais mais visitados em 2025, a vila cearense tem lagoas mornas e um arco de pedra moldado pelas ondas",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Atrás só da Tijuca e de Iguaçu entre os parques nacionais mais visitados em 2025, a vila cearense tem lagoas mornas e um arco de pedra moldado pelas ondas",
-     "url": "https://oantagonista.com.br/ladooa/turismo/atras-so-da-tijuca-e-de-iguacu-entre-os-parques-nacionais-mais-visitados-em-2025-a-vila-cearense-tem-lagoas-mornas-e-um-arco-de-pedra-moldado-pelas-ondas/",
-     "hora": "22/12 14h43"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T14:43-03:00"
-  },
-  {
-   "assunto": "Avião que pousou sem trem de pouso é retirado da pista de aeródromo em Manaus; VÍDEO",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Avião que pousou sem trem de pouso é retirado da pista de aeródromo em Manaus; VÍDEO",
-     "url": "https://g1.globo.com/am/amazonas/noticia/2026/12/22/aviao-que-pousou-sem-trem-de-pouso-e-retirado-da-pista-de-aerodromo-em-manaus-video.ghtml",
-     "hora": "22/12 14h46"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T14:46-03:00"
-  },
-  {
-   "assunto": "Ação judicial questiona implosão de passarela em Rio Branco e MP pede suspensão da demolição",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Ação judicial questiona implosão de passarela em Rio Branco e MP pede suspensão da demolição",
-     "url": "https://g1.globo.com/ac/acre/noticia/2026/12/22/acao-judicial-questiona-implosao-de-passarela-em-rio-branco-e-mp-pede-suspensao-da-demolicao.ghtml",
-     "hora": "22/12 15h11"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T15:11-03:00"
-  },
-  {
-   "assunto": "Bahia: indústria representa 25% do PIB, mas precisa qualificar 850 mil pessoas até 2030",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Bahia: indústria representa 25% do PIB, mas precisa qualificar 850 mil pessoas até 2030",
-     "url": "https://g1.globo.com/ba/bahia/especial-publicitario/fieb/noticia/2026/12/22/bahia-industria-representa-25percent-do-pib-mas-precisa-qualificar-850-mil-pessoas-ate-2030.ghtml",
-     "hora": "22/12 15h39"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T15:39-03:00"
   }
  ],
  "em_pautas": {
   "cuba-diaz-canel-inferno-invasao-eua": {
    "secao": "mundo",
-   "n_fontes": 1,
+   "n_fontes": 2,
    "manchetes": [
+    {
+     "veiculo": "Brasil de Fato",
+     "titulo": "Invasão de Cuba é possível, mas custo político para os EUA seria muito alto, aponta especialista",
+     "url": "https://www.brasildefato.com.br/2026/12/22/invasao-de-cuba-e-possivel-mas-custo-politico-para-os-eua-seria-muito-alto-aponta-especialista/",
+     "hora": "22/12 15h59"
+    },
     {
      "veiculo": "CNN Brasil",
      "titulo": "China e Rússia não defenderiam Cuba de uma invasão dos EUA, avalia professor",
@@ -786,10 +804,28 @@
     }
    ]
   },
-  "rio-calor-nivel-4-natal": {
-   "secao": "brasil",
+  "maradona-condenados-equipe-medica": {
+   "secao": "mundo",
    "n_fontes": 1,
    "manchetes": [
+    {
+     "veiculo": "Brasil de Fato",
+     "titulo": "Justiça da Argentina condena equipe médica de Diego Maradona pela morte do ex-jogador",
+     "url": "https://www.brasildefato.com.br/2026/12/22/justica-da-argentina-condena-equipe-medica-de-diego-maradona-pela-morte-do-ex-jogador/",
+     "hora": "22/12 15h03"
+    }
+   ]
+  },
+  "rio-calor-nivel-4-natal": {
+   "secao": "brasil",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Defesa Civil emite alerta severo após Rio entrar em calor nível 4",
+     "url": "https://jovempan.com.br/brasil/defesa-civil-emite-alerta-severo-apos-rio-entrar-em-calor-nivel-4/",
+     "hora": "22/12 16h02"
+    },
     {
      "veiculo": "Veja",
      "titulo": "Rio entra em Calor 4, penúltimo nível da escala, e prefeito faz alerta",
@@ -827,9 +863,54 @@
      "hora": "22/12 15h39"
     }
    ]
+  },
+  "caso-master": {
+   "secao": "politica",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Distrito Federal vota criação de estatal para socorrer BRB depois do caso Master",
+     "url": "https://revistaoeste.com/economia/distrito-federal-vota-criacao-de-estatal-para-socorrer-brb-depois-do-caso-master/",
+     "hora": "22/12 15h56"
+    }
+   ]
+  },
+  "ira-ataque-patriot-base-kuwait": {
+   "secao": "mundo",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Irã promete ‘vingança dolorosa’ após ataque dos EUA matar três iranianos no Iraque",
+     "url": "https://veja.abril.com.br/mundo/ira-promete-vinganca-dolorosa-apos-ataque-dos-eua-matar-tres-iranianos-no-iraque/",
+     "hora": "22/12 16h00"
+    }
+   ]
   }
  },
  "novos_relatos": {
+  "caso-master": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "oeste"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "22/12 15h56",
+   "ultima_iso": "2026-12-22T15:56-03:00",
+   "pauta_atualizada_em": "2026-12-22T06:52-03:00",
+   "horas_sem_atualizar": 9.2,
+   "principal": true,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Distrito Federal vota criação de estatal para socorrer BRB depois do caso Master",
+     "url": "https://revistaoeste.com/economia/distrito-federal-vota-criacao-de-estatal-para-socorrer-brb-depois-do-caso-master/",
+     "hora": "22/12 15h56"
+    }
+   ]
+  },
   "reforma-tributaria-adiamento-pedido": {
    "n": 1,
    "n_fontes": 1,
@@ -840,7 +921,7 @@
    "ultima": "22/12 10h34",
    "ultima_iso": "2026-12-22T10:34-03:00",
    "pauta_atualizada_em": "2026-12-21T18:48-03:00",
-   "horas_sem_atualizar": 21.1,
+   "horas_sem_atualizar": 21.3,
    "principal": true,
    "manchetes": [
     {
@@ -861,7 +942,7 @@
    "ultima": "22/12 15h20",
    "ultima_iso": "2026-12-22T15:20-03:00",
    "pauta_atualizada_em": "2026-12-22T14:48-03:00",
-   "horas_sem_atualizar": 1.1,
+   "horas_sem_atualizar": 1.3,
    "principal": true,
    "manchetes": [
     {
@@ -873,24 +954,29 @@
    ]
   },
   "cuba-diaz-canel-inferno-invasao-eua": {
-   "n": 9,
-   "n_fontes": 7,
+   "n": 7,
+   "n_fontes": 6,
    "fontes": [
-    "antag",
+    "bdf",
     "cc",
     "cnn",
     "g1",
     "im",
-    "oeste",
     "p360"
    ],
-   "n_fontes_90min": 6,
-   "ultima": "22/12 15h17",
-   "ultima_iso": "2026-12-22T15:17-03:00",
+   "n_fontes_90min": 5,
+   "ultima": "22/12 15h59",
+   "ultima_iso": "2026-12-22T15:59-03:00",
    "pauta_atualizada_em": "2026-12-22T06:52-03:00",
-   "horas_sem_atualizar": 9.0,
+   "horas_sem_atualizar": 9.2,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "Brasil de Fato",
+     "titulo": "Invasão de Cuba é possível, mas custo político para os EUA seria muito alto, aponta especialista",
+     "url": "https://www.brasildefato.com.br/2026/12/22/invasao-de-cuba-e-possivel-mas-custo-politico-para-os-eua-seria-muito-alto-aponta-especialista/",
+     "hora": "22/12 15h59"
+    },
     {
      "veiculo": "CartaCapital",
      "titulo": "EUA anunciam exercícios militares perto de Cuba em pleno aumento da tensão bilateral",
@@ -916,16 +1002,37 @@
      "hora": "22/12 14h59"
     },
     {
-     "veiculo": "O Antagonista",
-     "titulo": "Crusoé: EUA ampliam exercícios militares nas proximidades de Cuba",
-     "url": "https://oantagonista.com.br/mundo/crusoe-eua-ampliam-exercicios-militares-nas-proximidades-de-cuba/",
-     "hora": "22/12 14h20"
-    },
-    {
-     "veiculo": "g1",
+     "veiculo": "g1 Mundo",
      "titulo": "EUA anunciam mais exercícios militares perto de Cuba",
      "url": "https://g1.globo.com/mundo/noticia/2026/12/22/eua-anunciam-exercicios-militares-perto-de-cuba-apos-manobras-em-guantanamo.ghtml",
      "hora": "22/12 13h54"
+    }
+   ]
+  },
+  "senado-eua-restricoes-chips-china": {
+   "n": 2,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "22/12 12h54",
+   "ultima_iso": "2026-12-22T12:54-03:00",
+   "pauta_atualizada_em": "2026-12-22T10:48-03:00",
+   "horas_sem_atualizar": 5.3,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "'Desnecessárias e imprudentes': China, Europa e Japão criticam restrições dos EUA à exportação de chips",
+     "url": "https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/22/desnecessarias-e-imprudentes-china-europa-e-japao-criticam-restricoes-dos-eua-a-exportacao-de-chips.ghtml",
+     "hora": "22/12 12h54"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Ibovespa recua mais de 1% e dólar passa a cair com tensão entre EUA e China por chips de IA",
+     "url": "https://oglobo.globo.com/economia/financas/ao-vivo/ibovespa-hoje-acompanhe-bolsa-e-dolar.ghtml",
+     "hora": "22/12 12h10"
     }
    ]
   },
@@ -939,7 +1046,7 @@
    "ultima": "22/12 11h20",
    "ultima_iso": "2026-12-22T11:20-03:00",
    "pauta_atualizada_em": "2026-12-22T10:48-03:00",
-   "horas_sem_atualizar": 5.1,
+   "horas_sem_atualizar": 5.3,
    "principal": true,
    "manchetes": [
     {
@@ -960,7 +1067,7 @@
    "ultima": "22/12 13h31",
    "ultima_iso": "2026-12-22T13:31-03:00",
    "pauta_atualizada_em": "2026-12-21T18:07-03:00",
-   "horas_sem_atualizar": 21.7,
+   "horas_sem_atualizar": 21.9,
    "principal": false,
    "manchetes": [
     {
@@ -981,7 +1088,7 @@
    "ultima": "22/12 15h39",
    "ultima_iso": "2026-12-22T15:39-03:00",
    "pauta_atualizada_em": "2026-12-22T06:11-03:00",
-   "horas_sem_atualizar": 9.7,
+   "horas_sem_atualizar": 9.9,
    "principal": true,
    "manchetes": [
     {
@@ -1002,7 +1109,7 @@
    "ultima": "22/12 14h11",
    "ultima_iso": "2026-12-22T14:11-03:00",
    "pauta_atualizada_em": "2026-12-21T13:56-03:00",
-   "horas_sem_atualizar": 25.9,
+   "horas_sem_atualizar": 26.1,
    "principal": false,
    "manchetes": [
     {
@@ -1014,21 +1121,22 @@
    ]
   },
   "casas-bahia-prejuizo-terceiro-trimestre": {
-   "n": 6,
-   "n_fontes": 6,
+   "n": 7,
+   "n_fontes": 7,
    "fontes": [
     "cnn",
     "estadao",
     "folha",
     "g1",
     "gp",
-    "met"
+    "met",
+    "oglobo"
    ],
-   "n_fontes_90min": 2,
+   "n_fontes_90min": 3,
    "ultima": "22/12 15h41",
    "ultima_iso": "2026-12-22T15:41-03:00",
    "pauta_atualizada_em": "2026-12-22T08:50-03:00",
-   "horas_sem_atualizar": 7.0,
+   "horas_sem_atualizar": 7.2,
    "principal": false,
    "manchetes": [
     {
@@ -1042,6 +1150,12 @@
      "titulo": "Recuperação judicial: Casas Bahia quer desconto de 80% e 15 anos para pagar",
      "url": "https://www.metropoles.com/colunas/dinheiro-e-negocios/recuperacao-judicial-casas-bahia-quer-desconto-de-80-e-15-anos-para-pagar",
      "hora": "22/12 15h33"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Casas Bahia apresenta plano de recuperação judicial para renegociar dívida de R$17,3 bilhões",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/22/casas-bahia-apresenta-plano-de-recuperacao-judicial-para-renegociar-divida-de-r173-bilhoes.ghtml",
+     "hora": "22/12 14h32"
     },
     {
      "veiculo": "Estadão Economia",
@@ -1060,12 +1174,6 @@
      "titulo": "Casas Bahia divulga plano de recuperação judicial e propõe renegociar dívida",
      "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/casas-bahia-divulga-plano-de-recuperacao-judicial-e-propoe-renegociar-divida.shtml",
      "hora": "22/12 11h33"
-    },
-    {
-     "veiculo": "g1 Economia",
-     "titulo": "Casas Bahia apresenta plano de recuperação judicial para renegociar R$ 17,3 bilhões em dívidas",
-     "url": "https://g1.globo.com/economia/noticia/2026/12/22/casas-bahia-apresenta-plano-de-recuperacao-judicial-para-renegociar-r-173-bilhoes-em-dividas.ghtml",
-     "hora": "22/12 10h06"
     }
    ]
   },
@@ -1079,7 +1187,7 @@
    "ultima": "22/12 13h30",
    "ultima_iso": "2026-12-22T13:30-03:00",
    "pauta_atualizada_em": "2026-12-22T05:05-03:00",
-   "horas_sem_atualizar": 10.8,
+   "horas_sem_atualizar": 11.0,
    "principal": false,
    "manchetes": [
     {
@@ -1091,18 +1199,25 @@
    ]
   },
   "ira-ataque-patriot-base-kuwait": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
-    "valor"
+    "valor",
+    "veja"
    ],
    "n_fontes_90min": 1,
-   "ultima": "22/12 10h06",
-   "ultima_iso": "2026-12-22T10:06-03:00",
+   "ultima": "22/12 16h00",
+   "ultima_iso": "2026-12-22T16:00-03:00",
    "pauta_atualizada_em": "2026-12-22T02:57-03:00",
-   "horas_sem_atualizar": 12.9,
+   "horas_sem_atualizar": 13.1,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Irã promete ‘vingança dolorosa’ após ataque dos EUA matar três iranianos no Iraque",
+     "url": "https://veja.abril.com.br/mundo/ira-promete-vinganca-dolorosa-apos-ataque-dos-eua-matar-tres-iranianos-no-iraque/",
+     "hora": "22/12 16h00"
+    },
     {
      "veiculo": "Valor Econômico",
      "titulo": "Irã atribui aos EUA ataque no Iraque que matou três iranianos",
@@ -1121,7 +1236,7 @@
    "ultima": "22/12 14h00",
    "ultima_iso": "2026-12-22T14:00-03:00",
    "pauta_atualizada_em": "2026-12-21T21:16-03:00",
-   "horas_sem_atualizar": 18.6,
+   "horas_sem_atualizar": 18.8,
    "principal": false,
    "manchetes": [
     {
@@ -1139,17 +1254,16 @@
    ]
   },
   "quaest-ranking-aprovacao-governadores-dez": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 1,
+   "n_fontes": 1,
    "fontes": [
-    "cnn",
     "folha"
    ],
    "n_fontes_90min": 1,
    "ultima": "22/12 13h36",
    "ultima_iso": "2026-12-22T13:36-03:00",
    "pauta_atualizada_em": "2026-12-22T10:27-03:00",
-   "horas_sem_atualizar": 5.4,
+   "horas_sem_atualizar": 5.6,
    "principal": false,
    "manchetes": [
     {
@@ -1157,28 +1271,21 @@
      "titulo": "Quaest: 19 governadores têm aprovação acima de 50%; Fonteles marca 77%, e Tarcísio, 65%",
      "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/quaest-19-governadores-tem-aprovacao-acima-de-50-fonteles-marca-77-e-tarcisio-65.shtml",
      "hora": "22/12 13h36"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Quaest: Rafael Fonteles lidera ranking de aprovação de governadores em 2026, com 77%",
-     "url": "https://www.cnnbrasil.com.br/politica/quaest-rafael-fonteles-lidera-ranking-de-aprovacao-de-governadores-em-2026-com-77/",
-     "hora": "22/12 11h39"
     }
    ]
   },
   "novo-arcebispo-sao-paulo-sergio-da-rocha": {
-   "n": 3,
-   "n_fontes": 3,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
     "ab",
-    "cc",
     "cnn"
    ],
-   "n_fontes_90min": 2,
+   "n_fontes_90min": 1,
    "ultima": "22/12 14h03",
    "ultima_iso": "2026-12-22T14:03-03:00",
    "pauta_atualizada_em": "2026-12-22T10:15-03:00",
-   "horas_sem_atualizar": 5.6,
+   "horas_sem_atualizar": 5.8,
    "principal": false,
    "manchetes": [
     {
@@ -1186,12 +1293,6 @@
      "titulo": "Papa aceita renúncia de Dom Odilo Scherer da Arquidiocese de São Paulo; Dom Sergio da Rocha assume",
      "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/papa-aceita-renuncia-de-dom-odilo-scherer-da-arquidiocese-de-sao-paulo-dom-sergio-da-rocha-assume/",
      "hora": "22/12 14h03"
-    },
-    {
-     "veiculo": "CartaCapital",
-     "titulo": "Papa Leão XIV nomeia Dom Sérgio da Rocha como novo arcebispo de São Paulo",
-     "url": "https://www.cartacapital.com.br/sociedade/papa-leao-xiv-nomeia-cardeal-dom-sergio-da-rocha-como-novo-arcebispo-de-sao-paulo/",
-     "hora": "22/12 12h21"
     },
     {
      "veiculo": "Agência Brasil",
@@ -1202,17 +1303,16 @@
    ]
   },
   "marcos-pereira-recusa-ministerio-lula": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 1,
+   "n_fontes": 1,
    "fontes": [
-    "im",
-    "veja"
+    "im"
    ],
-   "n_fontes_90min": 2,
+   "n_fontes_90min": 1,
    "ultima": "22/12 14h47",
    "ultima_iso": "2026-12-22T14:47-03:00",
    "pauta_atualizada_em": "2026-12-22T14:14-03:00",
-   "horas_sem_atualizar": 1.6,
+   "horas_sem_atualizar": 1.8,
    "principal": false,
    "manchetes": [
     {
@@ -1220,28 +1320,29 @@
      "titulo": "Marcos Pereira recusa convite de Lula para ministério e cita eleitores de direita",
      "url": "https://www.infomoney.com.br/politica/marcos-pereira-recusa-convite-de-lula-para-ministerio-e-cita-eleitores-de-direita/",
      "hora": "22/12 14h47"
-    },
-    {
-     "veiculo": "Veja",
-     "titulo": "A reaproximação entre Lula e o ministro Dias Toffoli",
-     "url": "https://veja.abril.com.br/politica/a-reaproximacao-entre-lula-e-o-ministro-dias-toffoli/",
-     "hora": "22/12 14h22"
     }
    ]
   },
   "maradona-condenados-equipe-medica": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
+    "bdf",
     "ex"
    ],
-   "n_fontes_90min": 1,
-   "ultima": "22/12 14h35",
-   "ultima_iso": "2026-12-22T14:35-03:00",
+   "n_fontes_90min": 2,
+   "ultima": "22/12 15h03",
+   "ultima_iso": "2026-12-22T15:03-03:00",
    "pauta_atualizada_em": "2026-12-22T14:35-03:00",
-   "horas_sem_atualizar": 1.3,
+   "horas_sem_atualizar": 1.5,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "Brasil de Fato",
+     "titulo": "Justiça da Argentina condena equipe médica de Diego Maradona pela morte do ex-jogador",
+     "url": "https://www.brasildefato.com.br/2026/12/22/justica-da-argentina-condena-equipe-medica-de-diego-maradona-pela-morte-do-ex-jogador/",
+     "hora": "22/12 15h03"
+    },
     {
      "veiculo": "Exame",
      "titulo": "Médico de Maradona e outros cinco profissionais de saúde são condenados por morte do ex-jogador",
@@ -1251,18 +1352,25 @@
    ]
   },
   "rio-calor-nivel-4-natal": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
+    "jp",
     "veja"
    ],
-   "n_fontes_90min": 1,
-   "ultima": "22/12 15h18",
-   "ultima_iso": "2026-12-22T15:18-03:00",
+   "n_fontes_90min": 2,
+   "ultima": "22/12 16h02",
+   "ultima_iso": "2026-12-22T16:02-03:00",
    "pauta_atualizada_em": "2026-12-22T14:24-03:00",
-   "horas_sem_atualizar": 1.5,
+   "horas_sem_atualizar": 1.7,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Defesa Civil emite alerta severo após Rio entrar em calor nível 4",
+     "url": "https://jovempan.com.br/brasil/defesa-civil-emite-alerta-severo-apos-rio-entrar-em-calor-nivel-4/",
+     "hora": "22/12 16h02"
+    },
     {
      "veiculo": "Veja",
      "titulo": "Rio entra em Calor 4, penúltimo nível da escala, e prefeito faz alerta",
@@ -1828,6 +1936,37 @@
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
+   "assunto": "Chuva deixa São Paulo entra em estado de atenção; 532 mil imóveis estão sem luz na capital e região metropolitana",
+   "secao": "brasil",
+   "n_fontes": 4,
+   "manchetes": [
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Chuva deixa São Paulo entra em estado de atenção; 532 mil imóveis estão sem luz na capital e região metropolitana",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/chuva-deixa-sao-paulo-entra-em-estado-de-atencao-532-mil-imoveis-estao-sem-luz-na-capital-e-regiao-metropolitana.shtml",
+     "hora": "22/12 15h54"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Zonas sul e leste de São Paulo entram em estado de atenção para alagamentos",
+     "url": "https://www.metropoles.com/sao-paulo/zonas-sul-e-leste-de-sao-paulo-entram-em-estado-de-atencao-para-alagamentos",
+     "hora": "22/12 15h53"
+    },
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Calor chega a 34,9°C nesta terça (22) e bate o recorde de temperatura do ano em SP",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/calor-chega-a-349c-nesta-terca-22-e-bate-o-recorde-de-temperatura-do-ano-em-sp.shtml",
+     "hora": "22/12 15h44"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Tempestades após calor colocam São Paulo em atenção para alagamentos",
+     "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/tempestades-apos-calor-colocam-sao-paulo-em-atencao-para-alagamentos/",
+     "hora": "22/12 15h39"
+    }
+   ]
+  },
+  {
    "assunto": "Deslizamento de terra no sul do Peru deixa ao menos 23 mortos",
    "secao": "mundo",
    "n_fontes": 2,
@@ -1870,6 +2009,44 @@
      "hora": "22/12 14h55"
     }
    ]
+  },
+  {
+   "assunto": "Mpox: Goiás confirma primeira morte pela doença no estado",
+   "secao": "brasil",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Mpox: Goiás confirma primeira morte pela doença no estado",
+     "url": "https://www.metropoles.com/brasil/mpox-goias-confirma-1a-morte-pela-doenca-no-estado",
+     "hora": "22/12 15h51"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Jovem morre com mpox, e Goiás registra primeira morte pela doença",
+     "url": "https://g1.globo.com/go/goias/noticia/2026/12/22/goias-confirma-primeira-morte-por-mpox.ghtml",
+     "hora": "22/12 15h14"
+    }
+   ]
+  },
+  {
+   "assunto": "Peru de Natal: aprenda a preparar essa receita para deixar a carne macia e suculenta",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "Peru de Natal: aprenda a preparar essa receita para deixar a carne macia e suculenta",
+     "url": "https://www.cartacapital.com.br/receitas/peru-de-natal-aprenda-a-preparar-essa-receita-para-deixar-a-carne-macia-e-suculenta/",
+     "hora": "22/12 16h03"
+    },
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Peru de Natal: aprenda a preparar essa receita para deixar a carne macia e suculenta",
+     "url": "https://oantagonista.com.br/ladooa/variedades/peru-de-natal-aprenda-a-preparar-essa-receita-para-deixar-a-carne-macia-e-suculenta/",
+     "hora": "22/12 15h34"
+    }
+   ]
   }
  ],
  "ultima_rodada": "2026-12-22T15:13-03:00",
@@ -1884,9 +2061,9 @@
   "g1 Mundo": "ok: 100 itens, 8 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 2 nas últimas 10 h",
   "ge": "ok: 100 itens, 100 nas últimas 10 h",
-  "Folha Poder": "ok: 100 itens, 11 nas últimas 10 h",
+  "Folha Poder": "ok: 100 itens, 12 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 20 nas últimas 10 h",
-  "Folha Cotidiano": "ok: 100 itens, 20 nas últimas 10 h",
+  "Folha Cotidiano": "ok: 100 itens, 22 nas últimas 10 h",
   "Folha Mundo": "ok: 100 itens, 9 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 2 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 4 nas últimas 10 h",
@@ -1898,19 +2075,19 @@
   "Estadão Economia": "ok: 20 itens, 6 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 4 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 3 nas últimas 10 h",
-  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
+  "O Globo": "ok: 100 itens, 100 nas últimas 10 h",
   "Valor Econômico": "ok: 100 itens, 90 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 1 nas últimas 10 h",
-  "DW Brasil": "ok: 59 itens, 9 nas últimas 10 h",
-  "Gazeta do Povo República": "ok: 44 itens, 11 nas últimas 10 h",
+  "DW Brasil": "ok: 59 itens, 10 nas últimas 10 h",
+  "Gazeta do Povo República": "ok: 43 itens, 11 nas últimas 10 h",
   "Gazeta do Povo Economia": "ok: 30 itens, 9 nas últimas 10 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 10 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 10 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
   "CartaCapital": "ok: 20 itens, 20 nas últimas 10 h",
-  "Brasil de Fato": "ok: 99 itens, 9 nas últimas 10 h",
+  "Brasil de Fato": "ok: 99 itens, 13 nas últimas 10 h",
   "ICL Notícias": "ok: 10 itens, 10 nas últimas 10 h"
  }
 }
