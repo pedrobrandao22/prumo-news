@@ -62,9 +62,11 @@ document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.targ
 {const _is=igSet;igSet=function(sec,pos){const n=_is.apply(this,arguments);try{if(CT210.pidAbre&&pos==="novo"){const k=stPs().findIndex(p=>p&&p.id===CT210.pidAbre&&!p.__vis);CT210.pidAbre=null;if(k>=0)ST.i=k}}catch(e){}return n}}
 
 /* ===== 9. fotos: retrato em pé não vira faixa cortada no rosto; na matéria, retrato pequeno não é esticado ===== */
+var CT230={on:true};
 function ct210Foto(img){try{if(img.closest(".story.sg .sg-bg")){img.classList.toggle("ct210-dt",img.naturalWidth>img.naturalHeight*1.15&&innerHeight>innerWidth);return}const c=img.closest(".paper.foto");if(!c||!img.naturalWidth||img.classList.contains("ct210-fd"))return;const pe=img.naturalHeight>img.naturalWidth*1.05,peq=img.naturalWidth<600;
   c.classList.toggle("ct210-pe",pe);
-  if(c.closest(".mat-arte")&&(pe||peq)&&!c.querySelector(".ct210-fd")){c.classList.add("ct210-ret");const f=img.cloneNode(false);f.className="ct210-fd";f.removeAttribute("onload");f.removeAttribute("onerror");f.alt="";f.setAttribute("aria-hidden","true");c.insertBefore(f,c.firstChild)}}catch(e){}}
+  /* 22/12 (Pedro): na manchete da Capa o retrato em pé também aparece inteiro, com o fundo desfocado (CT230.on=false volta ao corte) */
+  if((c.closest(".mat-arte")&&(pe||peq)||CT230.on&&pe&&c.closest(".cpi-man"))&&!c.querySelector(".ct210-fd")){c.classList.add("ct210-ret");const f=img.cloneNode(false);f.className="ct210-fd";f.removeAttribute("onload");f.removeAttribute("onerror");f.alt="";f.setAttribute("aria-hidden","true");c.insertBefore(f,c.firstChild)}}catch(e){}}
 document.addEventListener("load",e=>{const t=e.target;if(t&&t.tagName==="IMG")ct210Foto(t)},true);
 (function(){const vig=()=>{const L=document.getElementById("layer");if(!L)return setTimeout(vig,400);new MutationObserver(()=>{L.querySelectorAll(".mat-arte .paper.foto img:not(.ct210-fd)").forEach(i=>{if(i.complete)ct210Foto(i)})}).observe(L,{childList:true,subtree:true})};vig()})();
 

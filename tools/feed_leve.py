@@ -26,6 +26,7 @@ GUARDAR = 8  # versões de detalhe mantidas (quem está com um leve antigo em ca
 # só o que a Capa (e a primeira tela) não usa; o teste review2/t_feed_leve.js confere que a Capa sai igual
 PAUTA_DET = ("links", "social", "visuais", "enquadramentos", "contexto", "checagem", "proximo", "o_que_muda", "servicos", "desfecho", "essencial", "e_o_brasil")
 NEUTRO_DET = ("texto",)
+LADO_DET = ("materia",)          # 22/12: a matéria completa de cada lado só é lida com a notícia aberta; fica no detalhe
 TOPO_DET = ("dormentes", "explicadores", "glossario", "espectro", "calendario", "pesquisas_2t")
 
 
@@ -54,17 +55,21 @@ def dividir(dados):
     for p in F.get("pautas") if isinstance(F.get("pautas"), list) else []:
         if not isinstance(p, dict):
             leve["pautas"].append(p); pd.append(None); continue
-        lp, campos, nd = {}, {}, None
+        lp, campos, nd, lados = {}, {}, None, {}
         for k, x in p.items():
             if k in PAUTA_DET: campos[k] = x
             elif k == "neutro" and isinstance(x, dict) and any(c in x for c in NEUTRO_DET):
                 lp[k] = {a: b for a, b in x.items() if a not in NEUTRO_DET}
                 nd = {"ordem": list(x.keys()), "campos": {a: b for a, b in x.items() if a in NEUTRO_DET}}
+            elif k in ("direita", "esquerda") and isinstance(x, dict) and any(c in x for c in LADO_DET):
+                lp[k] = {a: b for a, b in x.items() if a not in LADO_DET}
+                lados[k] = {"ordem": list(x.keys()), "campos": {a: b for a, b in x.items() if a in LADO_DET}}
             else: lp[k] = x
         leve["pautas"].append(lp)
-        if campos or nd:
+        if campos or nd or lados:
             d = {"id": p.get("id"), "ordem": list(p.keys()), "campos": campos}
             if nd: d["neutro"] = nd
+            d.update(lados)
             pd.append(d)
         else: pd.append(None)
     if "pautas" in F and not isinstance(F["pautas"], list): leve["pautas"] = F["pautas"]
@@ -87,8 +92,8 @@ def juntar(leve, det):
                 if not isinstance(p, dict) or p.get("id") != d.get("id"): raise ValueError("pauta fora de ordem")
                 q = {}
                 for c in d["ordem"]:
-                    if c == "neutro" and d.get("neutro"):
-                        n, nd = p.get("neutro") or {}, d["neutro"]
+                    if c in ("neutro", "direita", "esquerda") and d.get(c):
+                        n, nd = p.get(c) or {}, d[c]
                         q[c] = {a: (nd["campos"][a] if a in nd["campos"] else n[a]) for a in nd["ordem"]}
                     else: q[c] = d["campos"][c] if c in d["campos"] else p[c]
                 lst.append(q)

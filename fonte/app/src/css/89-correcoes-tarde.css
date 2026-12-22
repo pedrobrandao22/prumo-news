@@ -125,3 +125,8 @@ html.fzg .dm-row .dm-pv{white-space:normal!important;overflow:visible!important;
 /* revisão 20/11 (testador): no Feed havia dois "+" a um palmo que abriam a mesma Nova publicação; no Feed fica só o da
    barra "O que você acha?" */
 html:has(#v-feed:not([hidden]) #cn102-bar:not([hidden])) #b-criar{display:none!important}
+/* 22/12: retrato em pé inteiro também na manchete da Capa */
+.cpi-man .paper.foto.ct210-ret{position:relative;overflow:hidden}
+.cpi-man .paper.foto.ct210-ret>img:not(.ct210-fd){object-fit:contain!important;object-position:50% 50%;position:absolute;inset:0;width:100%;height:100%;z-index:1;background:transparent}
+.cpi-man .paper.foto.ct210-ret>.ct210-fd{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(20px) brightness(.8);z-index:0;opacity:1}
+.cpi-man .ct210-ret .cred{position:absolute;z-index:2}
