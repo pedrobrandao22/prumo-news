@@ -15,6 +15,8 @@ function gravarFeed(f) { fs.writeFileSync(path.join(DIR, 'feed.json'), JSON.stri
   fs.rmSync(DIR, { recursive: true, force: true }); fs.cpSync(path.join(__dirname, '..', 'site'), DIR, { recursive: true });
   let F; try { F = JSON.parse(fs.readFileSync(path.join(U.REPO, 'feed.json'), 'utf8')) } catch (e) { F = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'app', 'feed.json'), 'utf8')) }
   F.atualizado_em = new Date(Date.now() - 12 * 60000 - 3 * 3600e3).toISOString().slice(0, 19) + '-03:00';
+  // 22/12: a matéria completa de cada lado vai para o detalhe e volta inteira
+  { const pm = F.pautas.find(p => p && p.direita && p.esquerda); if (pm) { pm.direita.materia = ['Primeiro parágrafo da matéria de um lado.', 'Segundo parágrafo.']; pm.esquerda.materia = ['Primeiro parágrafo da matéria do outro lado.', 'Segundo.'] } }
   const V1 = gravarFeed(F);
   const srv = U.servir('fl119t', 8734), srv2 = U.servir('fl119t', 8735); await sleep(900);
   const H = await require('../harness').criar(); const b = await U.navegador();
@@ -55,6 +57,7 @@ function gravarFeed(f) { fs.writeFileSync(path.join(DIR, 'feed.json'), JSON.stri
   ok(await completo(A.p), 'o detalhe chega e entra nas pautas');
   ok(A.reqs.filter(u => u.startsWith('feed-det/')).length === 1 && A.reqs.includes('feed-det/' + V1 + '.json') && !A.reqs.includes('feed.json'), 'detalhe pedido uma vez, da mesma versão', A.reqs);
   ok(await igualAoFeed(A.p), 'depois do detalhe, a edição na memória é igual ao feed.json');
+  ok(!/"materia"/.test(fs.readFileSync(path.join(DIR, 'feed-leve.json'), 'utf8')) && await ev(A.p, () => FEED.pautas.some(p => p.direita && Array.isArray(p.direita.materia) && p.direita.materia.length === 2 && p.esquerda.materia.length === 2)), '22/12: a matéria completa de cada lado não pesa na abertura e volta inteira com o detalhe');
   const capaInteira = semCarga(await ev(A.p, () => { renderCapa(); return document.querySelector('#v-capa').innerHTML }));
   ok(capaLeve === capaInteira, 'Capa do leve = Capa do feed inteiro', (() => { let i = 0; while (i < capaLeve.length && capaLeve[i] === capaInteira[i]) i++; return [capaLeve.slice(i - 80, i + 120), capaInteira.slice(i - 80, i + 120)] })());
   ok(await ev(A.p, v => localStorage.getItem('prumo-fl-v') === v && JSON.parse(localStorage.getItem('radar-feed')).pautas.some(x => x.neutro.texto), V1), 'edição inteira guardada no aparelho, com a versão');

@@ -277,7 +277,7 @@ function goMostra(v,fromPop){
   {const nav=$(".nav"),topo=$("header.top");if(nav&&topo){nav.classList.remove("mini");topo.classList.remove("esconde");
     if(mudou&&document.readyState!=="loading"&&!document.documentElement.classList.contains("ab141-abrindo")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const sec=document.getElementById("v-"+v);if(sec){try{sec.animate([{opacity:0},{opacity:1}],{duration:150,easing:"ease-out"})}catch(e){}}}}}
   /* [031] lente, Capa, Busca e aba guardada */
-  if(typeof lenteBotao==="function")lenteBotao();if(v==="capa"){capaSeMudou();uso("capa")}if(v==="busca"){renderBuscaView();uso("aba_busca");if(!fromPop){const q=$("#bvq");if(q&&!q.value)try{q.focus({preventScroll:true})}catch(e){}}}if(!fromPop&&(v==="feed"||v==="capa"))try{localStorage.setItem("prumo-aba",v);localStorage.setItem("prumo-aba-dia",hojeSP())}catch(e){}
+  if(typeof lenteBotao==="function")lenteBotao();if(v==="capa"){capaSeMudou();uso("capa")}if(v==="busca"){renderBuscaView();uso("aba_busca");if(!fromPop){const q=$("#bvq");if(q&&!q.value)try{q.focus({preventScroll:true})}catch(e){}}}/* 22/12 (revisão): o app gravava aqui a última aba ("prumo-aba", "prumo-aba-dia") e ninguém mais lia; a gravação saiu */
 }
 
 /* ===== sheet: folha que sobe de baixo (título, corpo, rodapé) =====

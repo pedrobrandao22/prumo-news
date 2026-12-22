@@ -114,6 +114,8 @@ const INIT = `(() => {
     publica('Nova: ');
     ctx = await contexto(); ({ p, M } = await abrir(ctx, 'edição nova')); confere('edição nova', M);
     if (!PASTA_OUTRA) { ok(M.mans.length === 1 && /^Nova: /.test(M.mans[0]), `edição nova: a Capa já abre com a manchete nova, sem mostrar a guardada antes (${JSON.stringify(M.mans.map(x => x.slice(0, 30)))})`);
+      // 22/12: o detalhe chega depois da Capa; em máquina lenta a leitura vinha antes dele. Espera até 10 s.
+      await p.waitForFunction(() => { try { return /^Nova: /.test(JSON.parse(localStorage.getItem('radar-feed')).pautas[0].neutro.titulo) } catch (e) { return false } }, null, { timeout: 10000 }).catch(() => {});
       const g = await p.evaluate(() => { try { return JSON.parse(localStorage.getItem('radar-feed')).pautas[0].neutro.titulo } catch (e) { return '' } });
       ok(/^Nova: /.test(g), 'edição nova: a edição nova fica guardada no aparelho (com o detalhe)');
       await p.click('#v-capa .cpi-man .cpi-b').catch(() => { }); await sleep(900);

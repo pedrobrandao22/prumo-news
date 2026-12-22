@@ -177,6 +177,10 @@ const ev = (p, fn, a) => p.evaluate(fn, a);
         return { n: n.pars.length, nmax: Math.max(...n.pars.map(x => x.length)), ntudo: n.pars.join(' ') === longo, d: d.pars.length, dl: d.lado, d1: d.pars[0].slice(0, 18), e: e.pars, el: e.lado, c: c.pars.length } });
       ok(c7.n >= 3 && c7.nmax < 620 && c7.ntudo, '227: texto longo num bloco só vira parágrafos curtos, sem perder nenhuma frase', JSON.stringify(c7));
       ok(c7.d === 3 && c7.dl === true && c7.d1 === 'Primeiro parágrafo', '227: com o lado escolhido, aparece a matéria completa daquele lado', JSON.stringify(c7));
+      const l7 = await ev(P, () => { const p = { id: 'y227', neutro: { titulo: 'N', texto: 'x' }, direita: { titulo: 'Título da direita', texto: 'Resumo curto da direita.', pontos: ['Um.'], materia: 'Primeiro parágrafo da matéria completa da direita, com bem mais de cem letras para valer como matéria inteira e não como resumo curto do lado.\nSegundo parágrafo da matéria completa, que segue com os fatos na ordem que esse jornal escolheria e o contexto do caso.\nTerceiro parágrafo, com o que vem depois e o que muda para o leitor.' }, esquerda: { titulo: 'Título da esquerda', texto: 'Resumo curto da esquerda.', pontos: ['Dois.'] } };
+        const d = ct210LadoCorpo(p, 'direita'), e = ct210LadoCorpo(p, 'esquerda');
+        return { dPars: (d.match(/class="ct210-ld-m"/g) || []).length, dResumo: /Resumo curto da direita/.test(d), dTit: /Título da direita/.test(d), eResumo: /<p>Resumo curto da esquerda\.<\/p>/.test(e), ePars: /ct210-ld-m/.test(e) } });
+      ok(l7.dPars === 3 && !l7.dResumo && l7.dTit && l7.eResumo && !l7.ePars, '227: em "Como cada lado conta", o lado com matéria completa mostra a matéria inteira; o outro, o resumo', JSON.stringify(l7));
       ok(c7.e.length === 1 && c7.e[0] === 'Texto curto da esquerda.' && c7.el === false && c7.c === 1, '227: lado sem matéria completa e texto curto ficam como antes', JSON.stringify(c7));
       // 226: notícia de até 3 frases avisa que cresce com as atualizações
       const m6 = await ev(P, () => { const p = { id: 'x226', status: 'ativa' }; return { curta: mt226Curta(p, { texto: 'Uma frase só. E mais uma.' }), longa: mt226Curta(p, { texto: 'Um. Dois. Três. Quatro. Cinco.' }), enc: mt226Curta({ id: 'y', status: 'encerrada' }, { texto: 'Uma frase.' }), vazio: mt226Curta(p, { texto: '' }) } });
@@ -257,6 +261,12 @@ const ev = (p, fn, a) => p.evaluate(fn, a);
     await U.foto(P, 'capa_r2-deitado' + (se ? '-se' : ''));
     await P.setViewportSize({ width: dev.w, height: dev.h }); await sleep(400);
 
+    // 22/12: retrato em pé na manchete aparece inteiro (fundo desfocado); foto deitada continua cortando para encher
+    { const r230 = await P.evaluate(async () => { go('capa'); await new Promise(r => setTimeout(r, 500)); const c = document.querySelector('#v-capa .cpi-man .art'); if (!c) return null;
+        const faz = async (w, h) => { c.className = 'art paper foto'; c.innerHTML = '<img class="ok" alt="">'; const i = c.firstChild; const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').fillRect(0, 0, w, h);
+          await new Promise(r => { i.onload = r; i.src = cv.toDataURL('image/png') }); await new Promise(r => setTimeout(r, 150)); return { ret: c.classList.contains('ct210-ret'), fd: !!c.querySelector('.ct210-fd'), fit: getComputedStyle(i).objectFit } };
+        const pe = await faz(640, 800), dt = await faz(800, 500); CT230.on = false; const off = await faz(640, 800); CT230.on = true; renderCapa(); return { pe, dt, off } });
+      ok(r230 && r230.pe.ret && r230.pe.fd && r230.pe.fit === 'contain' && !r230.dt.ret && r230.dt.fit === 'cover' && !r230.off.ret, '230: retrato em pé inteiro na manchete; foto deitada igual; chave desliga' + tag, JSON.stringify(r230)) }
     ok(!P._erros.length, 'sem erro de JavaScript' + tag, P._erros.slice(0, 3));
     await ctx.close();
   }

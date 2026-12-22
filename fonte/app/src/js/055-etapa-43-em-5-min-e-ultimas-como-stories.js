@@ -1,5 +1,5 @@
 /* ---------- Etapa 43: "Em 5 min" e "Últimas" como stories ---------- */
-var ULT_VISTOS=new Set((()=>{try{return JSON.parse(localStorage.getItem("prumo-ult-vistos")||"[]")}catch(e){return []}})());
+var ULT_VISTOS=new Set(lsArr("prumo-ult-vistos")) /* 22/12 (revisão): valor antigo ou estragado no aparelho não derruba mais o app */;
 function ultKey(i){return i.pid+"|"+(i.hora||"")+"|"+(i.txt||"").slice(0,40)}
 function cincoLista(){const top=ordenadas(visiveis()).filter(p=>!lidaAtual(p)).slice(0,5);return top.length?top:ordenadas(visiveis()).slice(0,5)}
 

@@ -1,6 +1,6 @@
 /* ---------- Etapa 54: publicações dos membros ---------- */
 var PUB={on:null,itens:[],urls:{},carregou:false,uid:null};
-var PUB_VISTOS=new Set((()=>{try{return JSON.parse(localStorage.getItem("prumo-pub-vistos")||"[]")}catch(e){return []}})());
+var PUB_VISTOS=new Set(lsArr("prumo-pub-vistos")) /* 22/12 (revisão): valor antigo ou estragado no aparelho não derruba mais o app */;
 const PUB_FUNDOS=[["#ff8a5b","#c2185b"],["#5b8cff","#2a2f86"],["#1db58a","#0c5d63"],["#f6c344","#e2572c"],["#8e5bff","#d14fb3"],["#242a38","#0d1119"]];
 const pubSrc=u=>{const t=String(u||"");return /^https:\/\//i.test(t)||/^data:image\//i.test(t)||/^blob:/i.test(t)?esc(t):""};
 function pubFundo(i){const f=PUB_FUNDOS[(+i||0)%PUB_FUNDOS.length];return `linear-gradient(160deg,${f[0]},${f[1]})`}

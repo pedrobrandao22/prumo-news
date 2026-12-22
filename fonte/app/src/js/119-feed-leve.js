@@ -21,7 +21,7 @@ function fl119Montar(j,d){const meta=j&&j._leve;
   for(const k of d.ordem){nao(k);
     if(k==="pautas"&&Array.isArray(ps))out.pautas=ps.map((p,i)=>{const x=d.pautas[i];if(!x)return p;
       if(!p||typeof p!=="object"||p.id!==x.id||!Array.isArray(x.ordem))throw new Error("fl119 ordem");const q={};
-      for(const c of x.ordem){nao(c);if(c==="neutro"&&x.neutro){const n=p.neutro||{},nd=x.neutro,o={};for(const a of nd.ordem){nao(a);if(fl119Tem(nd.campos,a))o[a]=nd.campos[a];else if(fl119Tem(n,a))o[a]=n[a];else throw new Error("fl119 neutro")}q.neutro=o}
+      for(const c of x.ordem){nao(c);if((c==="neutro"||c==="direita"||c==="esquerda")&&x[c]){/* 22/12: a matéria completa de cada lado também fica no detalhe */const n=p[c]||{},nd=x[c],o={};if(!nd||!Array.isArray(nd.ordem)||!nd.campos)throw new Error("fl119 "+c);for(const a of nd.ordem){nao(a);if(fl119Tem(nd.campos,a))o[a]=nd.campos[a];else if(fl119Tem(n,a))o[a]=n[a];else throw new Error("fl119 "+c)}q[c]=o}
         else if(fl119Tem(x.campos,c))q[c]=x.campos[c];else if(fl119Tem(p,c))q[c]=p[c];else throw new Error("fl119 campo")}return q});
     else if(fl119Tem(d.topo,k))out[k]=d.topo[k];else if(fl119Tem(j,k))out[k]=j[k];else throw new Error("fl119 topo")}
   return out}

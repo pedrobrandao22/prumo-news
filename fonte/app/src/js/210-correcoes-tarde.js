@@ -62,9 +62,11 @@ document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.targ
 {const _is=igSet;igSet=function(sec,pos){const n=_is.apply(this,arguments);try{if(CT210.pidAbre&&pos==="novo"){const k=stPs().findIndex(p=>p&&p.id===CT210.pidAbre&&!p.__vis);CT210.pidAbre=null;if(k>=0)ST.i=k}}catch(e){}return n}}
 
 /* ===== 9. fotos: retrato em pé não vira faixa cortada no rosto; na matéria, retrato pequeno não é esticado ===== */
+var CT230={on:true};
 function ct210Foto(img){try{if(img.closest(".story.sg .sg-bg")){img.classList.toggle("ct210-dt",img.naturalWidth>img.naturalHeight*1.15&&innerHeight>innerWidth);return}const c=img.closest(".paper.foto");if(!c||!img.naturalWidth||img.classList.contains("ct210-fd"))return;const pe=img.naturalHeight>img.naturalWidth*1.05,peq=img.naturalWidth<600;
   c.classList.toggle("ct210-pe",pe);
-  if(c.closest(".mat-arte")&&(pe||peq)&&!c.querySelector(".ct210-fd")){c.classList.add("ct210-ret");const f=img.cloneNode(false);f.className="ct210-fd";f.removeAttribute("onload");f.removeAttribute("onerror");f.alt="";f.setAttribute("aria-hidden","true");c.insertBefore(f,c.firstChild)}}catch(e){}}
+  /* 22/12 (Pedro): na manchete da Capa o retrato em pé também aparece inteiro, com o fundo desfocado (CT230.on=false volta ao corte) */
+  if((c.closest(".mat-arte")&&(pe||peq)||CT230.on&&pe&&c.closest(".cpi-man"))&&!c.querySelector(".ct210-fd")){c.classList.add("ct210-ret");const f=img.cloneNode(false);f.className="ct210-fd";f.removeAttribute("onload");f.removeAttribute("onerror");f.alt="";f.setAttribute("aria-hidden","true");c.insertBefore(f,c.firstChild)}}catch(e){}}
 document.addEventListener("load",e=>{const t=e.target;if(t&&t.tagName==="IMG")ct210Foto(t)},true);
 (function(){const vig=()=>{const L=document.getElementById("layer");if(!L)return setTimeout(vig,400);new MutationObserver(()=>{L.querySelectorAll(".mat-arte .paper.foto img:not(.ct210-fd)").forEach(i=>{if(i.complete)ct210Foto(i)})}).observe(L,{childList:true,subtree:true})};vig()})();
 
@@ -171,7 +173,10 @@ window.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;le
    Só quando a notícia tem versão de algum lado; sem versão, nada aparece (nem aviso). Não muda a lente do app. ===== */
 function ct210LadoVeic(p,lado){const vs=[],vis=new Set();try{(Array.isArray(p.links)?p.links:[]).forEach(l=>{if(!l||!l.fonte||!l.url||vis.has(l.fonte))return;if(mt158Esp(l.fonte)!==lado)return;vis.add(l.fonte);vs.push(l)})}catch(e){}return vs.slice(0,4)}
 function ct210LadoCorpo(p,lado){const x=p[lado];if(!x||!x.titulo)return "";const vs=ct210LadoVeic(p,lado);
-  return `<h4>${esc(x.titulo)}</h4>${x.texto?`<p>${esc(x.texto)}</p>`:""}${Array.isArray(x.pontos)&&x.pontos.length?`<ul>${x.pontos.slice(0,3).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}${vs.length?`<p class="ct210-ld-vs">Nos veículos: ${vs.map(l=>`<a href="${escU(l.url)}" target="_blank" rel="noopener">${esc(nomeFonte?nomeFonte(l.fonte):l.fonte)}</a>`).join(", ")}</p>`:""}`}
+  /* 22/12 (pedido do Pedro, 21/12: "toda a matéria como se fosse um jornal de direita ou de esquerda"): quando o lado tem a
+     MATÉRIA COMPLETA (x.materia), a troca Direita · Esquerda mostra a matéria inteira, em parágrafos, no lugar do resumo. */
+  const mat=MT227.on&&MT227.materia&&typeof x.materia==="string"&&x.materia.trim().length>=300?x.materia.split(/\n+/).map(t=>t.trim()).filter(Boolean):null;
+  return `<h4>${esc(x.titulo)}</h4>${mat?mat.map(t=>`<p class="ct210-ld-m">${esc(t)}</p>`).join(""):(x.texto?`<p>${esc(x.texto)}</p>`:"")}${Array.isArray(x.pontos)&&x.pontos.length?`<ul>${x.pontos.slice(0,3).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}${vs.length?`<p class="ct210-ld-vs">Nos veículos: ${vs.map(l=>`<a href="${escU(l.url)}" target="_blank" rel="noopener">${esc(nomeFonte?nomeFonte(l.fonte):l.fonte)}</a>`).join(", ")}</p>`:""}`}
 function ct210LadosHTML(p,L){const ls=["direita","esquerda"].filter(k=>p[k]&&typeof p[k]==="object"&&p[k].titulo);if(!ls.length)return "";
   const sel=ls.includes(L)?L:ls[0];
   return `<section class="ct210-ld" data-ct210ld="${esc(p.id)}" aria-label="Como cada lado conta"><b class="ct210-ld-h">Como cada lado conta</b>${p.o_que_muda?`<p class="ct210-ld-c">${esc(p.o_que_muda)}</p>`:""}

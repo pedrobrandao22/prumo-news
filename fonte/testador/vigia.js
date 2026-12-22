@@ -89,7 +89,7 @@ async function medir(p, tela, disp) {
           else if (p._av212) out.vencidas.push(`${tit.slice(0, 70)} — ${p._av212.nota.slice(0, 80)}`);
           let f = null; try { f = fotoDe(p) } catch (e) {}
           if (f && f.url) {
-            try { const txt = ft213N(tit + ' ' + (p.subtitulo || '')); if (!ft213Ok(f, txt)) out.regra.push(`${tit.slice(0, 60)} → ${ft213Nome(f).slice(0, 60)}`) } catch (e) {}
+            try { const txt = ft213N(tit + ' ' + (p.subtitulo || '')); if (!f.busca && !ft213Ok(f, txt)) out.regra.push(`${tit.slice(0, 60)} → ${ft213Nome(f).slice(0, 60)}`) } catch (e) {}
             const k = String(f.url).split('?')[0]; (vistas[k] = vistas[k] || []).push(tit.slice(0, 50));
             if (f.alt && /^foto de arquivo: /i.test(f.alt) && typeof FT213_EN !== 'undefined' && FT213_EN.test(f.alt) && !/\b(de|da|do|em|na|no)\b/i.test(f.alt.slice(17))) out.ingles.push(`${tit.slice(0, 50)} → ${f.alt.slice(0, 60)}`);
           }
