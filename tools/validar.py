@@ -353,6 +353,8 @@ def pendencias_fotos(f, banco=None):
     for p in ps:
         if not tem(p): continue
         ts = [t for t in p["foto_busca"] if isinstance(t, str) and t.strip()]
+        ped = ((banco.get("pedidos") or {}).get(p["id"]) or {}) if isinstance(banco, dict) else {}   # 22/12: o Leitor já pediu outros termos para esta notícia
+        if any((T.get(ch(t)) or {}).get("fotos") for t in ped.get("termos") or []): continue
         es = [T.get(ch(t)) for t in ts]
         if all(isinstance(e, dict) and int(e.get("buscas") or 0) >= 1 and not e.get("fotos") for e in es):
             out.append({"pid": p["id"], "tipo": "foto_busca_vazia", "texto": f"[{p['id']}] nenhum termo de foto_busca achou foto livre ({'; '.join(ts)}): "
