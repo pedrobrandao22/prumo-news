@@ -34,7 +34,7 @@ function igDrawVis(p){const ps=stPs();const vsec=ST.sec,base=pautaById(p.id.slic
   requestAnimationFrame(()=>requestAnimationFrame(()=>$("#layer .story")?.classList.add("sgv-on")));renderSecs()}
 
 /* ===== destaques (coberturas longas) ===== */
-var DEST_VISTOS=new Set((()=>{try{return JSON.parse(localStorage.getItem("prumo-dest-vistos")||"[]")}catch(e){return []}})());
+var DEST_VISTOS=new Set(lsArr("prumo-dest-vistos")) /* 22/12 (revisão): valor antigo ou estragado no aparelho não derruba mais o app */;
 function destMarcos(p){const tl=(p.visuais||[]).find(v=>v.tipo==="linha_do_tempo"&&(v.itens||[]).length>=3);
   if(tl)return tl.itens.slice(-8).map(i=>({quando:i.quando,texto:i.texto}));
   const up=(p.atualizacoes||[]).filter(u=>u&&u.texto&&u.hora).slice().sort((a,b)=>String(a.hora).localeCompare(String(b.hora)));
