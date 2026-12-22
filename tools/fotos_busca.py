@@ -18,6 +18,7 @@ para a foto seguinte do termo e este robô volta a procurar (mais fundo no resul
 aceitas para aquela notícia, até MAX_FOTOS por termo.
 Nunca agência paga, nunca foto de jornal, nunca imagem gerada por IA (as mesmas travas do tools/fotos_arquivo.py).
 """
+import html
 import json, os, re, sys, time
 from datetime import datetime, timedelta
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
@@ -186,7 +187,8 @@ def ebc_get(url, binario=False):
 
 
 def _txt(h):
-    return re.sub(r"\s+", " ", F.limpa(h) or "").strip()
+    # texto inteiro (22/12): o F.limpa corta em 70 letras, e a legenda cortada escondia os nomes que vêm depois
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", str(h or "")))).strip()
 
 
 def ebc_lista(htm):
@@ -214,6 +216,12 @@ def ebc_atualiza(ind, agora, get=None, fundo_max=40, por_vez=8):
     try: ult = datetime.fromisoformat(ind["atualizado"])
     except Exception: ult = None
     fundo = int(ind.get("fundo") or 0)
+    if int(ind.get("versao") or 1) < 2: fundo = 0                # índice antigo guardou as legendas cortadas: relê para completar
+    por_pag = {f["pagina"]: f for f in fotos}
+    def completa(its):
+        for f in its:
+            v = por_pag.get(f["pagina"])
+            if v and len(f.get("legenda") or "") > len(v.get("legenda") or ""): v["legenda"] = f["legenda"]
     recente = not ult or (agora - ult).total_seconds() >= 2 * 3600
     if not recente and fundo >= fundo_max: return ind, 0
     def le(pg):
@@ -227,7 +235,7 @@ def ebc_atualiza(ind, agora, get=None, fundo_max=40, por_vez=8):
             its = le(pg)
             if its is None: continue
             if pg == 0: ok0 = True
-            frescas = [f for f in its if f["pagina"] not in tem]
+            completa(its); frescas = [f for f in its if f["pagina"] not in tem]
             for f in frescas: f["visto"] = hoje; tem.add(f["pagina"])
             novas += frescas
             if len(frescas) < len(its): break                    # chegou no que já estava guardado
@@ -235,10 +243,10 @@ def ebc_atualiza(ind, agora, get=None, fundo_max=40, por_vez=8):
     while fundo < fundo_max and lidas < por_vez:                # completa o acervo aos poucos, das mais novas para as antigas
         its = le(fundo); lidas += 1
         if its is None: break                                    # tenta esta mesma página na próxima execução
-        frescas = [f for f in its if f["pagina"] not in tem]
+        completa(its); frescas = [f for f in its if f["pagina"] not in tem]
         for f in frescas: f["visto"] = hoje; tem.add(f["pagina"])
         velhas += frescas; fundo += 1
-    out = {"versao": 1, "atualizado": agora.isoformat(timespec="minutes") if (recente and ok0) else ind.get("atualizado"),
+    out = {"versao": 2, "atualizado": agora.isoformat(timespec="minutes") if (recente and ok0) else ind.get("atualizado"),
            "fundo": fundo, "fotos": (novas + fotos + velhas)[:EBC_MAX]}
     return out, len(novas) + len(velhas)
 
