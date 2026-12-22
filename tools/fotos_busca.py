@@ -18,6 +18,7 @@ para a foto seguinte do termo e este robô volta a procurar (mais fundo no resul
 aceitas para aquela notícia, até MAX_FOTOS por termo.
 Nunca agência paga, nunca foto de jornal, nunca imagem gerada por IA (as mesmas travas do tools/fotos_arquivo.py).
 """
+import html
 import json, os, re, sys, time
 from datetime import datetime, timedelta
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
@@ -186,7 +187,8 @@ def ebc_get(url, binario=False):
 
 
 def _txt(h):
-    return re.sub(r"\s+", " ", F.limpa(h) or "").strip()
+    # texto inteiro (22/12): o F.limpa corta em 70 letras, e a legenda cortada escondia os nomes que vêm depois
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", str(h or "")))).strip()
 
 
 def ebc_lista(htm):
@@ -214,6 +216,12 @@ def ebc_atualiza(ind, agora, get=None, fundo_max=40, por_vez=8):
     try: ult = datetime.fromisoformat(ind["atualizado"])
     except Exception: ult = None
     fundo = int(ind.get("fundo") or 0)
+    if int(ind.get("versao") or 1) < 2: fundo = 0                # índice antigo guardou as legendas cortadas: relê para completar
+    por_pag = {f["pagina"]: f for f in fotos}
+    def completa(its):
+        for f in its:
+            v = por_pag.get(f["pagina"])
+            if v and len(f.get("legenda") or "") > len(v.get("legenda") or ""): v["legenda"] = f["legenda"]
     recente = not ult or (agora - ult).total_seconds() >= 2 * 3600
     if not recente and fundo >= fundo_max: return ind, 0
     def le(pg):
@@ -227,7 +235,7 @@ def ebc_atualiza(ind, agora, get=None, fundo_max=40, por_vez=8):
             its = le(pg)
             if its is None: continue
             if pg == 0: ok0 = True
-            frescas = [f for f in its if f["pagina"] not in tem]
+            completa(its); frescas = [f for f in its if f["pagina"] not in tem]
             for f in frescas: f["visto"] = hoje; tem.add(f["pagina"])
             novas += frescas
             if len(frescas) < len(its): break                    # chegou no que já estava guardado
@@ -235,10 +243,10 @@ def ebc_atualiza(ind, agora, get=None, fundo_max=40, por_vez=8):
     while fundo < fundo_max and lidas < por_vez:                # completa o acervo aos poucos, das mais novas para as antigas
         its = le(fundo); lidas += 1
         if its is None: break                                    # tenta esta mesma página na próxima execução
-        frescas = [f for f in its if f["pagina"] not in tem]
+        completa(its); frescas = [f for f in its if f["pagina"] not in tem]
         for f in frescas: f["visto"] = hoje; tem.add(f["pagina"])
         velhas += frescas; fundo += 1
-    out = {"versao": 1, "atualizado": agora.isoformat(timespec="minutes") if (recente and ok0) else ind.get("atualizado"),
+    out = {"versao": 2, "atualizado": agora.isoformat(timespec="minutes") if (recente and ok0) else ind.get("atualizado"),
            "fundo": fundo, "fotos": (novas + fotos + velhas)[:EBC_MAX]}
     return out, len(novas) + len(velhas)
 
@@ -273,6 +281,76 @@ def ebc_foto(c, termo, get=None):
     return {"url": m.group(1).replace("&amp;", "&"), "credito": f"Foto de arquivo: {c['autor']}", "pagina": c["pagina"],
             "licenca": "uso livre com crédito (Agência Brasil)", "autor": c["autor"], "fonte": "Agência Brasil", "alt": "Foto de arquivo: " + termo,
             "legenda": c.get("legenda", "")[:200]}
+
+
+# ---------- 3ª fonte (22/12, pedido do Pedro): fotos OFICIAIS do Senado, do STF e do TSE ----------
+# As três casas publicam as fotos do dia no Flickr com licença livre (Agência Senado: CC BY-SA; STF e TSE: domínio
+# público). O robô lê a lista pública de cada conta (as 20 mais recentes, sem chave nem cadastro), guarda título e
+# legenda em fotos-oficiais.json e, quando uma foto casa com o termo de uma notícia, abre a página dela e CONFERE A
+# LICENÇA DAQUELA FOTO antes de baixar. O Palácio do Planalto fica de fora: publica com "sem derivações" (CC BY-ND),
+# que não permite recortar a foto. A Câmara não tem conta no Flickr.
+FLK_CONTAS = [("49143546@N06", "Agência Senado"), ("192203401@N04", "STF"), ("144801833@N06", "TSE")]
+FLK_ESPERA, FLK_MAX, FLK_POR_TERMO, FLK_POR_RODADA = 2.5, 3000, 3, 10
+FLK_LIVRE = re.compile(r"^(CC BY(-SA)? \d\.\d|CC0( \d\.\d)?|Public Domain (Work|Mark|Dedication)( \d\.\d)?|United States Government Work)$", re.I)
+_flk_t = [0.0]
+
+
+def flk_get(url):
+    falta = FLK_ESPERA - (time.time() - _flk_t[0])
+    if falta > 0: time.sleep(falta)
+    try:
+        import urllib.request
+        req = urllib.request.Request(url, headers={"User-Agent": EBC_UA, "Accept": "text/html,application/json,*/*", "Accept-Language": "pt-BR,pt;q=0.9"})
+        with urllib.request.urlopen(req, timeout=30) as r: return r.read(2_000_001).decode("utf-8", "replace")
+    finally:
+        _flk_t[0] = time.time()
+
+
+def flk_lista(txt, conta):
+    """Itens da lista pública de uma conta do Flickr (JSON) → [{pagina, img, titulo, legenda, autor}]."""
+    try: d = json.loads(txt)
+    except ValueError: return []
+    out = []
+    for x in d.get("items") or [] if isinstance(d, dict) else []:
+        link = str(x.get("link") or ""); m = str((x.get("media") or {}).get("m") or "")
+        if not re.match(r"https://www\.flickr\.com/photos/[^/]+/\d+/?$", link) or not re.match(r"https://live\.staticflickr\.com/\d+/\d+_[0-9a-f]+_m\.jpg$", m): continue
+        desc = re.sub(r"posted a photo:", " ", _txt(x.get("description") or ""))
+        desc = re.sub(r"^\s*" + re.escape(str(d.get("title") or "").replace("Uploads from ", "")) + r"\s*", "", desc).strip()
+        casa = {"STF": "Supremo Tribunal Federal STF", "TSE": "Tribunal Superior Eleitoral TSE", "Agência Senado": "Senado Federal"}.get(conta, "")
+        out.append({"pagina": link.rstrip("/"), "img": m.replace("_m.jpg", "_b.jpg"), "titulo": _txt(x.get("title") or "")[:140], "legenda": (desc[:460] + " · " + casa).strip(" ·"), "autor": conta})
+    return out
+
+
+def flk_atualiza(ind, agora, get=None):
+    get = get or flk_get
+    fotos = [f for f in ind.get("fotos") or [] if isinstance(f, dict) and f.get("pagina")]
+    try: ult = datetime.fromisoformat(ind["atualizado"])
+    except Exception: ult = None
+    if ult and (agora - ult).total_seconds() < 3600: return ind, 0
+    tem = {f["pagina"] for f in fotos}; novas = []; ok = False
+    for nsid, conta in FLK_CONTAS:
+        try: its = flk_lista(get(f"https://www.flickr.com/services/feeds/photos_public.gne?id={nsid}&format=json&nojsoncallback=1"), conta)
+        except Exception as e:
+            print(f"  fotos oficiais: lista de {conta} falhou:", repr(e)[:80]); continue
+        ok = True
+        for f in its:
+            if f["pagina"] not in tem: f["visto"] = agora.strftime("%Y-%m-%d"); tem.add(f["pagina"]); novas.append(f)
+    return {"versao": 1, "atualizado": agora.isoformat(timespec="minutes") if ok else ind.get("atualizado"), "fotos": (novas + fotos)[:FLK_MAX]}, len(novas)
+
+
+def flk_foto(c, termo, get=None):
+    """Abre a página da foto, confere a licença e monta a foto. None se a licença daquela foto não for livre."""
+    get = get or flk_get
+    try: htm = get(c["pagina"] + "/")
+    except Exception as e:
+        print("  fotos oficiais: página falhou:", repr(e)[:100]); return None
+    m = re.search(r'rel="license[^"]*"[^>]*title="([^"]+)"', htm)
+    lic = _txt(m.group(1)) if m else ""
+    if not FLK_LIVRE.match(lic) or F.PROIBIDO.search(lic): return None
+    fot = re.search(r"Foto[s]?:\s*([A-ZÀ-Ý][^/|<\n\"]{2,40})\s*/\s*(Ag[êe]ncia Senado|STF|SCO/STF|TSE|Ascom/TSE|Secom/TSE)", _txt(htm[:400000]))
+    autor = f"{fot.group(1).strip()}/{fot.group(2)}" if fot else c["autor"]
+    return {"url": c["img"], "credito": F.limpa_credito(f"Foto de arquivo: {autor} ({lic})"), "pagina": c["pagina"], "licenca": lic, "autor": autor,
+            "fonte": c["autor"], "alt": "Foto de arquivo: " + termo, "legenda": (c.get("titulo") or "")[:200]}
 
 
 # ---------- pedidos do Leitor (21/12): foto que não combina é trocada sem esperar rodada ----------
@@ -386,6 +464,11 @@ def _titulo(p):
     return str((p.get("neutro") or {}).get("titulo") or "")
 
 
+def _nome_arq(f):
+    import urllib.parse
+    return re.sub(r"[^a-z0-9]+", " ", F.norm(urllib.parse.unquote(str((f or {}).get("url") or "").split("/")[-1]))).strip()
+
+
 def _ordem(k, fotos):
     """Primeiro a foto cujo arquivo COMEÇA pelo termo ("Flávio Bolsonaro - … (cropped)" antes de "Ato pró-Flávio Bolsonaro
     em Campinas"): é a foto do próprio assunto, não de um evento sobre ele. O resto fica na ordem em que foi guardado."""
@@ -442,7 +525,10 @@ def aplica(pautas, banco, FA, tem_propria=None, raiz=None):
         if not isinstance(pid, str) or (tem_propria and tem_propria(p)): continue
         fora = fora_da_pauta(p); cs = [(t, f) for t, f in candidatas(p, banco, raiz) if f["url"] not in fora]
         if not cs: continue
-        t0 = cs[0][0]; prim = [c for c in cs if c[0] == t0][:4]            # as 4 melhores do 1º termo: rodízio fixo por notícia
+        t0 = cs[0][0]; k0 = re.sub(r"[^a-z0-9]+", " ", chave(t0)).strip()
+        # rodízio fixo por notícia, só entre as fotos do PRÓPRIO assunto (arquivo que começa pelo termo); foto de evento sobre
+        # o assunto ("Ato pró-Fulano") fica para depois (22/12: o rodízio entre as 4 primeiras punha a praça no lugar do senador)
+        prim = [c for c in cs if c[0] == t0 and _nome_arq(c[1]).startswith(k0)][:4] or cs[:1]
         k = sum(ord(c) for c in pid) % len(prim)
         cs = prim[k:] + prim[:k] + [c for c in cs if c not in prim]
         for termo, f in cs:
@@ -487,7 +573,16 @@ def main(argv):
         if ne or IND.get("fundo") is not None:
             with open(cam_ebc, "w", encoding="utf-8") as fh: json.dump(IND, fh, ensure_ascii=False, separators=(",", ":"))
             print(f"Agência Brasil: {ne} fotos novas no índice ({len(IND.get('fotos') or [])} no total)")
-    ebc_baixadas = 0
+    cam_flk = os.path.join(raiz, "fotos-oficiais.json")
+    try: INDF = json.load(open(cam_flk, encoding="utf-8"))
+    except (OSError, ValueError): INDF = {}
+    if not isinstance(INDF, dict): INDF = {}
+    if "--sem-baixar" not in argv:
+        INDF, nf = flk_atualiza(INDF, agora)
+        if nf or not os.path.exists(cam_flk):
+            with open(cam_flk, "w", encoding="utf-8") as fh: json.dump(INDF, fh, ensure_ascii=False, separators=(",", ":"))
+            print(f"fotos oficiais (Senado, STF, TSE): {nf} novas no índice ({len(INDF.get('fotos') or [])} no total)")
+    ebc_baixadas = 0; flk_baixadas = 0
     for e in T.values(): e["fotos"] = validas(e, raiz)          # arquivo que sumiu do site sai da lista
     for e in T.values():                                         # assinatura visual de cada foto (para não repetir a mesma imagem na edição)
         for f in e["fotos"]:
@@ -538,8 +633,21 @@ def main(argv):
                 d = dhash(os.path.join(raiz, f["local"])) if f.get("local") else None
                 if d: f["dh"] = d
                 e["fotos"].append(f); vistos.add(f["url"]); n2 += 1
+        # 3ª fonte: até 3 fotos oficiais (Senado, STF, TSE) por termo, com a licença conferida foto a foto
+        OFI = {c for _, c in FLK_CONTAS}
+        ja_of = sum(1 for f in e["fotos"] if f.get("fonte") in OFI); n3 = 0
+        usados_of = {f.get("pagina") for x in T.values() for f in x["fotos"] if f.get("fonte") in OFI}
+        for c in ebc_candidatas(termo, INDF, usados_of):
+            if ja_of + n3 >= FLK_POR_TERMO or flk_baixadas >= FLK_POR_RODADA or E["restam"] <= 0 or time.time() - t0 > float(opts["--minutos"]) * 60: break
+            f = flk_foto(c, termo); flk_baixadas += 1
+            if not f or f["url"] in vistos or f["url"] in fora_tudo: continue
+            if F.guardar(f, k, PASTA, False, E) and not F.fina_demais(f):
+                d = dhash(os.path.join(raiz, f["local"])) if f.get("local") else None
+                if d and any(perto(d, x.get("dh")) for x in e["fotos"]): continue
+                if d: f["dh"] = d
+                e["fotos"].append(f); vistos.add(f["url"]); n3 += 1
         if commons_ok: e["buscado"] = agora.isoformat(timespec="minutes"); e["buscas"] = int(e.get("buscas") or 0) + 1
-        print(f"{termo}: " + (f"+{novas} do Commons" if commons_ok else "Commons fora") + f", +{n2} da Agência Brasil ({len(e['fotos'])} no banco)")
+        print(f"{termo}: " + (f"+{novas} do Commons" if commons_ok else "Commons fora") + f", +{n2} da Agência Brasil, +{n3} oficiais ({len(e['fotos'])} no banco)")
         time.sleep(1.5)
     if json.dumps([T, banco.get("pedidos")], sort_keys=True, ensure_ascii=False) == antes: print("fotos por notícia: nada novo"); return 0
     banco.update({"versao": 1, "gerado": agora.isoformat(timespec="minutes"), "total": sum(len(e["fotos"]) for e in T.values())})
