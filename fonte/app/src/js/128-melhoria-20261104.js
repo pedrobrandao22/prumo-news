@@ -13,15 +13,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   setTimeout(()=>{const o=document.querySelector(".sheet .opt");if(!o||o.querySelector("[data-mc1104ed]"))return;
     o.insertAdjacentHTML("afterbegin",`<button type="button" data-mc1104ed="${esc(x.id)}">Editar a coluna<span>título, linha fina, texto e hashtags</span></button>`)},0)},true);
 
-function mc1104Tags(x){const t=String(x.texto||""),i=t.indexOf("\n\n");if(i<0)return "";const ult=t.split("\n\n").pop();return /^#/.test(ult)?ult:""}
-function mc1104Abre(id){const x=pubDe(id),c=x&&cs123Col(x);if(!x||!c||x.autor!==S.uid){toast("Esta coluna não está disponível para editar.");return}
-  if(typeof ED!=="undefined"&&ED){ED=null}
-  const L=$("#layer");if(L.innerHTML){closeLayer._ok=true;try{closeLayer()}finally{closeLayer._ok=false}}
-  const f=x.fotos&&x.fotos[0],u=f&&pubUrl(f);
-  CS123.ed=cs123EdNovo({tit:c.tit,linha:c.linha,corpo:c.corpo,tags:mc1104Tags(x),pub:x.publico==="seguidores"?"seguidores":"amigos",capa:u?{url:u}:null,deRasc:true,
-    mc1104:{id:x.id,tit:c.tit,linha:c.linha,corpo:c.corpo,tags:mc1104Tags(x),temFoto:!!f}});
-  L.innerHTML=`<div class="cs123-ed" role="dialog" aria-modal="true" aria-label="Editar coluna"></div>`;if(pushH())HST++;cs123EdDesenha();
-  setTimeout(()=>{const i=$("#cs123-corpo");if(i)try{i.focus({preventScroll:true});i.setSelectionRange(0,0);i.scrollTop=0}catch(e){}},80)}
+function mc1104Abre(){}
 
 /* o editor em modo "editar": sem rascunhos, sem trocar capa nem público, botão "Salvar" */
 {const _ed=cs123EdDesenha;cs123EdDesenha=function(){const r=_ed.apply(this,arguments);try{const E=CS123.ed,el=$("#layer .cs123-ed");if(!E||!E.mc1104||!el)return r;

@@ -26,7 +26,7 @@ function edFigHTML(e,vivo,x,k){const q=esc(e.q||"");
   else{const px=W*.055,t=e.t==="local"?"📍 "+String(e.tx).toUpperCase():"#"+String(e.tx).replace(/^#/,"").toUpperCase();g.font=`900 ${px}px "Public Sans", sans-serif`;const w=g.measureText(t).width;g.fillStyle="#ffffff";edRR(g,-w/2-px*.45,-px*.8,w+px*.9,px*1.6,px*.35);g.fill();
     if(e.t==="local"){g.fillStyle="#8338ec"}else{const gr=g.createLinearGradient(-w/2,0,w/2,0);gr.addColorStop(0,"#ff9f1c");gr.addColorStop(1,"#ff3d77");g.fillStyle=gr}g.textAlign="center";g.textBaseline="middle";g.fillText(t,0,px*.04)}
   g.restore()}}
-{const _cv61=edCover;edCover=function(g,img,W,H,z,ox,oy,dx,dy){if(dx==null)return _cv61.apply(this,arguments);g.save();g.translate(dx,dy);_cv61.call(this,g,img,W,H,z,ox,oy);g.restore()}}
+{const _cv61=edCover;}
 edItemExtra=(e,o)=>{if(["perg","add"].includes(e.t))o.q=String(e.q||"").slice(0,90);if(e.t==="quiz"){o.q=String(e.q||"").slice(0,90);o.o=(e.o||[]).map(x=>String(x).slice(0,30)).slice(0,4);o.c=+e.c||0}
   if(e.t==="cont"){o.q=String(e.q||"").slice(0,40);o.ate=+e.ate||0}if(e.t==="slid"){o.q=String(e.q||"").slice(0,80);o.emo=String(e.emo||"😍").slice(0,8)}if(e.t==="link"){o.url=edUrlOk(String(e.url||"").slice(0,300));o.tit=String(e.tit||"").slice(0,30)}if(e.t==="add"&&e.ref)o.ref=String(e.ref).slice(0,40);return o};
 /* formulários das figurinhas */

@@ -26,7 +26,7 @@ function nt124Tipos(){return NT124_TIPOS.filter(t=>!t[4]||NT124.v9===true)}
 function nt124Pref(){const n=PREF.notif&&typeof PREF.notif==="object"?PREF.notif:{};return n}
 function nt124App(tipo){const a=nt124Pref().app;return !(a&&a[tipo]===false)}
 function nt124BadgeOn(){return nt124Pref().badge!==false}
-function nt124PrefMuda(f){PREF.notif={...nt124Pref()};f(PREF.notif);salvarPrefs()}
+function nt124PrefMuda(){}
 
 /* ===== 1. categoria de cada item da Atividade ===== */
 function nt124Cat(x){const k=String(x&&x.k||""),a=x&&x.acao||"";
@@ -43,10 +43,7 @@ function nt124Cat(x){const k=String(x&&x.k||""),a=x&&x.acao||"";
   return "outros"}
 function nt124MsgsN(){try{const bl=S.bloq||[];return (S.msgsIn||[]).filter(m=>!m.lida&&!bl.includes(m.de)).length}catch(e){return 0}}
 /* o que é novo desde a última visita (e os pedidos de amizade ainda sem resposta), já com as escolhas "no app" */
-function nt124Contagem(){const out={por:{},ativ:0,msgs:0,total:0};if(!S.uid||!S.membro)return out;
-  let l=[];try{l=atItens()}catch(e){}const v=atVisto();
-  l.forEach(x=>{if(!(x.fixo||x.at>v))return;const c=nt124Cat(x);if(c!=="outros"&&!nt124App(c))return;out.por[c]=(out.por[c]||0)+1;out.ativ++});
-  out.msgs=nt124App("mensagens")?nt124MsgsN():0;out.total=out.ativ+out.msgs;return out}
+function nt124Contagem(){}
 /* o ♥ do topo (atDot) também respeita as escolhas */
 {const _an124=atNovas;atNovas=function(){try{return nt124Contagem().ativ}catch(e){return _an124.apply(this,arguments)}}}
 /* visto: neste aparelho e nas preferências (os outros aparelhos da pessoa também sabem) */
@@ -149,10 +146,7 @@ async function nt124Desativar(){if(NT124.ocupado)return;NT124.ocupado=true;nt124
     if(ep&&SB)await SB.from("push_inscricoes").delete().eq("endpoint",ep);if(sub)try{await sub.unsubscribe()}catch(e){}
     nt124LocalSalva({ativo:false,endpoint:null});toast("Notificações desativadas neste aparelho")}
   catch(e){toast("Não deu para desativar agora.")}finally{NT124.ocupado=false;nt124Desenha()}}
-async function nt124PushTroca(tipo){if(!nt124Ativo()){await nt124Ativar(tipo);return}
-  const L=nt124Local(),prefs=nt124PushPrefs();prefs[tipo]=!prefs[tipo];nt124LocalSalva({prefs});nt124Desenha();
-  try{const r=await SB.from("push_inscricoes").update({prefs}).eq("endpoint",L.endpoint);if(r&&r.error)throw r.error}
-  catch(e){prefs[tipo]=!prefs[tipo];nt124LocalSalva({prefs});nt124Desenha();toast("Não deu para salvar agora.")}}
+function nt124PushTroca(){}
 /* o aparelho continua inscrito no servidor? (troca de conta, aparelho apagado por expirar…) */
 async function nt124Confere(){const L=nt124Local();if(!L.ativo||!L.endpoint||!SB)return;
   try{const r=await SB.from("push_inscricoes").select("endpoint,prefs").eq("endpoint",L.endpoint);if(r.error)return;

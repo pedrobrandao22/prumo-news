@@ -149,10 +149,7 @@ function cs123Comeca(pre){if(precisaConta())return;if(PUB.on===false){toast("Pub
   if(typeof ED!=="undefined"&&ED){ED=null;closeLayer._ok=true;try{closeLayer()}finally{closeLayer._ok=false}}else if($("#layer").innerHTML)closeLayer();
   cs123EdAbre(pre||{})}
 function cs123EdNovo(o){return {rid:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),tit:"",linha:"",corpo:"",tags:"",pub:"amigos",capa:null,env:false,...o}}
-function cs123EdAbre(pre,rasc){const L=$("#layer");if(L.innerHTML)closeLayer();
-  CS123.ed=rasc?cs123EdNovo({...rasc,capa:rasc.capa?{url:rasc.capa,du:rasc.capa}:null}):cs123EdNovo({tit:cs123S(pre.tit,90),corpo:cs123S(pre.corpo,cs123Lim())});CS123.ed.deRasc=!!rasc;
-  L.innerHTML=`<div class="cs123-ed" role="dialog" aria-modal="true" aria-label="Nova coluna"></div>`;if(pushH())HST++;cs123EdDesenha();
-  setTimeout(()=>{const i=$(CS123.ed&&CS123.ed.tit?"#cs123-corpo":"#cs123-tit");if(i)try{i.focus({preventScroll:true})}catch(e){}},80)}
+function cs123EdAbre(){}
 function cs123PubOpc(){const E=CS123.ed;if(!V9.on||!CS123.aberto){if(E.pub==="seguidores")E.pub="amigos";return ""}
   return `<div class="cs123-pub" role="radiogroup" aria-label="Quem pode ler"><span>Quem pode ler</span><button type="button" role="radio" data-cs123pubv="amigos" aria-checked="${E.pub!=="seguidores"}">Amigos</button><button type="button" role="radio" data-cs123pubv="seguidores" aria-checked="${E.pub==="seguidores"}">Seguidores e amigos</button></div>`}
 function cs123Conta(){const E=CS123.ed;if(!E)return;const lim=cs123Lim(),n=E.corpo.length,min=cs123Min(E.corpo);const el=$("#layer [data-cs123n=\"corpo\"]");
@@ -191,7 +188,7 @@ function cs123Capa(){const ed=$("#layer .cs123-ed");if(!ed)return;$("#cs123-file
   try{inp.click()}catch(e){}}
 /* rascunhos: ficam no aparelho (até 10), com a foto de capa se ela for pequena */
 const cs123RK=()=>"prumo-cs123-rasc:"+S.uid;
-function cs123RascLe(){try{const l=JSON.parse(localStorage.getItem(cs123RK())||"[]");return Array.isArray(l)?l.filter(r=>r&&r.rid).sort((a,b)=>(b.at||0)-(a.at||0)):[]}catch(e){return []}}
+function cs123RascLe(){}
 function cs123RascGrava(l){try{localStorage.setItem(cs123RK(),JSON.stringify(l.slice(0,10)))}catch(e){try{localStorage.setItem(cs123RK(),JSON.stringify(l.slice(0,10).map(r=>({...r,capa:null}))))}catch(_){}}}
 function cs123RascGuarda(aviso){const E=CS123.ed;if(!E)return;const tem=!!(E.tit.trim()||E.linha.trim()||E.corpo.trim());let l=cs123RascLe().filter(r=>r.rid!==E.rid);
   if(tem){l.unshift({rid:E.rid,tit:E.tit,linha:E.linha,corpo:E.corpo,tags:E.tags,pub:E.pub,capa:E.capa&&E.capa.du||null,at:Date.now()});

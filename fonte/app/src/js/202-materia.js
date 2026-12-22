@@ -202,20 +202,9 @@ function mc143NomeTl(){const m=$("#layer .mat");if(!m)return;const tl=m.querySel
   const bt=m.querySelector(`.fs2-cap-b[aria-controls="${tl.id}"]`);if(!bt)return;
   const b=tl.querySelector(":scope > b"),nome=((b&&b.textContent)||"").replace(/\s+/g," ").trim();
   const t=[...bt.childNodes].filter(n=>n.nodeType===3).pop();if(t&&nome.length>=3&&nome.length<=32)t.textContent=nome}
-function f113CapVai(i){/* 158: o capítulo tocado fica marcado até a pessoa rolar */
-  MT158_CAPTAP=null;try{const m=$("#layer .mat"),el=m&&m.querySelector("#fs2c-"+i);if(el){const y=el.getBoundingClientRect().top-m.getBoundingClientRect().top+m.scrollTop-f113Off(m);
-  MT158_CAPTAP={i:+i,t:Date.now(),s0:m.scrollTop,y:Math.max(0,Math.min(y,m.scrollHeight-m.clientHeight))}}}catch(e){}
-  const m=$("#layer .mat"),el=m&&m.querySelector("#fs2c-"+i),nav=m&&m.querySelector(".fs2-cap");if(!el)return;uso("fase2_capitulo");
-  const y=el.getBoundingClientRect().top-m.getBoundingClientRect().top+m.scrollTop-f113Off(m);
-  F113_CAPFIXO=Date.now()+(f113Reduz()?60:700);if(nav)f113CapMarca(nav,i);
-  try{m.scrollTo({top:Math.max(0,y),behavior:f113Reduz()?"auto":"smooth"})}catch(e){m.scrollTop=Math.max(0,y)}
-  try{el.focus({preventScroll:true})}catch(e){}setTimeout(()=>{F113_CAPFIXO=0},720)}
+function f113CapVai(){}
 /* 168: linha de leitura no terço de cima; na última tela ela desce até o fim */
-function f113CapAtual(){const m=$("#layer .mat");if(!m||Date.now()<F113_CAPFIXO)return;const nav=m.querySelector(".fs2-cap");if(!nav)return;
-  const tp=MT158_CAPTAP;if(tp&&nav.querySelector(`[data-f113cap="${tp.i}"]`)&&(Math.abs(m.scrollTop-tp.y)<30||(Date.now()-tp.t<1600&&m.scrollTop>=Math.min(tp.s0,tp.y)-30&&m.scrollTop<=Math.max(tp.s0,tp.y)+30))){f113CapMarca(nav,tp.i);return}MT158_CAPTAP=null;
-  const off=f113Off(m),top=m.getBoundingClientRect().top,H=Math.max(1,m.clientHeight-off),els=[...m.querySelectorAll(".fs2-alvo[id^='fs2c-']")];if(!els.length)return;
-  let lim=off+Math.max(60,H*.33);const resta=m.scrollHeight-m.clientHeight-m.scrollTop;if(resta<H){const f=1-Math.max(0,resta)/H;lim+=(m.clientHeight-24-lim)*f}
-  let i=0;els.forEach((e,k)=>{if(e.getBoundingClientRect().top-top<=lim)i=k});f113CapMarca(nav,i)}
+function f113CapAtual(){}
 /* 158: rola a faixa pela posição real da aba */
 function f113CapMarca(nav,i){nav.querySelectorAll("[data-f113cap]").forEach(b=>{if(+b.dataset.f113cap===i)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
   const b=nav.querySelector(`[data-f113cap="${i}"]`),l=nav.querySelector(".fs2-cap-l");if(!b||!l)return;
@@ -232,8 +221,7 @@ function f113CapMarca(nav,i){nav.querySelectorAll("[data-f113cap]").forEach(b=>{
 /* 21/11 (corretor, causa celular-pequeno-2): no fim da faixa o navegador não consegue parar no começo de uma aba (a rolagem
    máxima cai no meio da aba anterior) e sobrava pedaço de palavra colado ao "NESTA MATÉRIA" ("as" de "Perguntas").
    Aba cortada pela borda esquerda some inteira; volta quando a faixa rola de novo. Vale em qualquer largura e letra. */
-function f113CapCorta(l){if(!l)return;if(!l.__f113c){l.__f113c=1;let pend=0;l.addEventListener("scroll",()=>{if(pend)return;pend=requestAnimationFrame(()=>{pend=0;f113CapCorta(l)})},{passive:true})}
-  const esq=l.getBoundingClientRect().left;l.querySelectorAll(".fs2-cap-b").forEach(b=>{const r=b.getBoundingClientRect();b.classList.toggle("f113-corta",r.left<esq-.5&&r.right>esq+.5)})}
+function f113CapCorta(){}
 
 /* ===== convite para comentar no fim ===== */
 function fc105Mat(pid){(()=>{const m=$("#layer .mat");if(!m||m.querySelector(".fc105-mc")||!S.membro||PUB.on===false||!pautaById(pid))return;const ref=m.querySelector(".mat-pe,.mat-prox,.mat-rod");if(!ref)return;

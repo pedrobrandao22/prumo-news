@@ -1,6 +1,6 @@
 /* ---------- Etapa 70: arquivo, destaques, editar e fixar ---------- */
 var V5={on:null},DEST={},ARQ=null;
-async function v5Testa(){if(V5.on!==null||!SB||!S.uid)return V5.on;try{const r=await SB.from("destaques").select("id").limit(1);V5.on=!r.error}catch(e){V5.on=false}return V5.on}
+function v5Testa(){}
 async function pubAssinaLista(l){const now=Date.now(),fs=[],vs=[];l.forEach(x=>{(x.fotos||[]).forEach(p=>{const c=PUB.urls[p];if(!c||c.exp<now+600e3)fs.push(p)});const v=x.estilo&&x.estilo.video;if(v){const c=PUB.urls[v];if(!c||c.exp<now+600e3)vs.push(v)}});
   try{if(fs.length){const r=await SB.storage.from("fotos").createSignedUrls(fs,6*3600);(r.data||[]).forEach(d=>{if(d&&d.signedUrl)PUB.urls[d.path]={u:d.signedUrl,exp:now+6*3600e3}})}
     if(vs.length){const r=await SB.storage.from("videos").createSignedUrls(vs,6*3600);(r.data||[]).forEach(d=>{if(d&&d.signedUrl)PUB.urls[d.path]={u:d.signedUrl,exp:now+6*3600e3}})}}catch(e){}}
@@ -10,7 +10,7 @@ async function destCarregar(u){if(!(await v5Testa()))return [];try{const r=await
   const ds=(r.data||[]).filter(d=>Array.isArray(d.itens));const ids=[...new Set(ds.flatMap(d=>d.itens))];let st=[];
   if(ids.length){const q=await SB.from("publicacoes").select("*").in("id",ids);st=(q.data||[]).map(pubNorm)}const by={};st.forEach(x=>by[x.id]=x);
   ds.forEach(d=>{d.stories=d.itens.map(i=>by[i]).filter(Boolean)});DEST[u]=ds.filter(d=>d.stories.length||d.dono===S.uid);await pubAssinaLista(st);return DEST[u]}catch(e){return DEST[u]||[]}}
-function destCapa(d){const x=(d.capa&&d.stories.find(s=>s.id===d.capa))||d.stories[0];const f=x&&x.fotos[0]&&pubUrl(x.fotos[0]);return f?`<img src="${pubSrc(f)}" alt="">`:`<span style="background:${pubFundo(1)}"></span>`}
+function destCapa(){}
 /* lista especial no visualizador de stories ("_u:~…") */
 {const _sd70=pubStoriesDe;pubStoriesDe=function(u){if(String(u).charAt(0)==="~")return (ST&&ST._lista)||[];return _sd70.apply(this,arguments)}}
 

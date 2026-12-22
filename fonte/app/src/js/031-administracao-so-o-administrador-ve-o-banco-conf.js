@@ -38,7 +38,7 @@ async function gerarConvite(){const bx=$("#cvbox");if(bx)bx.innerHTML=`<p class=
   catch(e){const m=String(e&&(e.message+" "+e.code));if($("#cvbox"))$("#cvbox").innerHTML=/sem convites|54001/.test(m)?`<p class="erro-t">Seus convites acabaram. Peça mais ao Pedro.</p>`:`<p class="erro-t">${/demais|54000/.test(m)?"Você já tem muitos convites sem uso. Espere alguém usar um deles.":"Não deu para gerar o convite agora."}</p><button type="button" class="btn" data-gerarconvite>Tentar de novo</button>`;return}
   carregarMeusConvites()}
 async function copiarConvite(){const l=S._cvlink;if(!l)return;try{await navigator.clipboard.writeText(l);toast("Link copiado.")}catch(e){const i=$("#cvurl");if(i){i.focus();i.select()}toast("Selecione e copie o link.")}}
-async function enviarConvite(){const l=S._cvlink;if(!l)return;try{if(navigator.share){await navigator.share({title:"Prumo News",text:"Entre no Prumo News com o meu convite:",url:l});return}}catch(e){if(e&&e.name==="AbortError")return}copiarConvite()}
+function enviarConvite(){}
 function abrirPrivacidade(){sheet("Política de privacidade",`<div class="priv" style="display:flex;flex-direction:column;gap:8px">
   <h4>O que o Prumo guarda</h4><p>Seu nome e e-mail; suas curtidas, votos, comentários e leituras; o quiz; as mensagens; as guardadas e as notas; o histórico de leitura; as preferências do app; e os avisos de erro que você manda.</p>
   <h4>Quem vê</h4><p>Quem segue você vê suas curtidas, votos e comentários. Mensagens, só quem mandou e quem recebeu. Guardadas, notas, leituras, quiz, histórico e preferências, só você. Seu nome aparece para os seus amigos e para os amigos deles; outras pessoas só te acham digitando o seu nome completo.</p>
@@ -291,8 +291,7 @@ function dataCurta(d){try{return new Date(d+"T12:00:00Z").toLocaleDateString("pt
 function calendarioDe(sec,n){const hj=hojeSP();return (Array.isArray(FEED?.calendario)?FEED.calendario:[]).filter(c=>c&&c.secao===sec&&c.data&&((c.ate||c.data)>=hj)).sort((a,b)=>String(a.data).localeCompare(String(b.data))).slice(0,n||8)}
 function calPeriodo(c){const a=dataCurta(c.data);if(!c.ate||c.ate===c.data)return a;const b=dataCurta(c.ate),ma=a.split(" de "),mb=b.split(" de ");return ma.length===2&&mb.length===2&&ma[1]===mb[1]?ma[0]+" a "+b:a+" a "+b}
 function calHTML(l){return `<ul class="sh4-cal">${l.map(c=>`<li><time>${esc(calPeriodo(c))}</time><span>${esc(c.texto)}${c.tipo?`<em>${esc(c.tipo)}</em>`:""}</span></li>`).join("")}</ul>`}
-function indPainel(){const it=indItens().filter(x=>x&&x.nome&&x.valor);if(!it.length)return "";
-  return `<div class="sh4-b"><h5>Indicadores <small>toque para ver o gráfico</small></h5><div class="sh4-ind">${it.map(indTile).join("")}</div></div>`}
+function indPainel(){}
 function secHub(sec){if(!FEED||FILTRO[0]==="_")return "";if(!SECF||SECF.sec!==sec)SECF={sec,sub:"",uf:""};
   const todas=pautasDa(sec);if(!todas.length)return "";const ordem=((FEED.taxonomia||{})[sec]||[]);
   const cont={};todas.forEach(p=>{const k=p.subtema||"Outros";cont[k]=(cont[k]||0)+1});const ks=Object.keys(cont).sort((a,b)=>{const ia=ordem.indexOf(a),ib=ordem.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)});

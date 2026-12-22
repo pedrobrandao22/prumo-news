@@ -68,7 +68,7 @@ function fd156Id(id){return String(id||"").split("#")[0]}
   if(p){FD156_EXCL.add(fd156Id(p.id));try{if(typeof SR150_USADAS!=="undefined"&&SR150_USADAS){SR150_USADAS.delete(r.p.id);SR150_USADAS.add(p.id)}}catch(e){}return {p,t:versao(p,lente()).titulo}}}catch(e){}return r}}
 {const _tl156=vn112Tiles;vn112Tiles=function(){FD156_EXCL=new Set();try{const u=_vp156Ult();if(u)FD156_EXCL.add(fd156Id(u));if(VIEW==="feed"||!document.getElementById("v-feed")?.hidden){const l=(LOTE&&LOTE.lista&&LOTE.lista.length?LOTE.lista:listaFeed())||[];const f=l.find(x=>x&&x.id&&pautaById(x.id));if(f)FD156_EXCL.add(fd156Id(f.id))}}catch(e){}
   try{return _tl156.apply(this,arguments)}finally{FD156_EXCL=null}}}
-function _vp156Ult(){try{const r=igLista("_ult");const i=r.itens.find(x=>!ULT_VISTOS.has(ultKey(x)))||r.itens[0];return i&&i.pid}catch(e){return null}}
+function _vp156Ult(){}
 function fd156Rotulos(){try{document.querySelectorAll("#secs [data-sec-story][aria-label]").forEach(b=>{const a=b.getAttribute("aria-label");
   const n=a.replace(/\b1 notícias\b/,"1 notícia").replace(/\b1 não vistas\b/,"1 não vista");if(n!==a)b.setAttribute("aria-label",n)})}catch(e){}}
 
@@ -147,9 +147,7 @@ function fd156CmtGuarda(){try{const i=document.getElementById("ctext");const t=i
   const l=fd156CmtLe();l.push({pid:FD156_PID,texto:t,uid:S.uid,at:Date.now()});fd156CmtGrava(l);i.value="";
   const b=document.querySelector("#cform .sendc");if(b)b.disabled=true;try{if(typeof cm106Ajusta==="function")cm106Ajusta(i)}catch(e){}return true}catch(e){return false}}
 /* Cancelar: tira o último da fila e devolve o texto para a caixa, se ela ainda estiver aberta */
-function fd156CmtCancela(){const l=fd156CmtLe(),x=l.pop();fd156CmtGrava(l);if(!x)return;const i=document.getElementById("ctext");
-  if(i&&!i.value){i.value=x.texto;const b=document.querySelector("#cform .sendc");if(b)b.disabled=false;try{i.focus()}catch(e){}}
-  else{try{navigator.clipboard&&navigator.clipboard.writeText(x.texto)}catch(e){}toast("Comentário cancelado.")}}
+function fd156CmtCancela(){}
 async function fd156CmtEnvia(){if(fd156Offline()||!S.uid||typeof gravarMapa!=="function")return;const l=fd156CmtLe();if(!l.length)return;
   const fica=[];let n=0;
   for(const x of l){if(x.uid!==S.uid){fica.push(x);continue}

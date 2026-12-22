@@ -12,8 +12,7 @@ async function atCarregar(){if(!SB||!S.uid||!S.membro||AT.carregando)return;AT.c
     AT.pubs=pubs;AT.rows=rows.filter(x=>x.uid!==S.uid&&+x.at>=desde);AT.t=Date.now();
     const usadas=[...new Set(AT.rows.map(x=>x.pub))].map(id=>pubs[id]).filter(Boolean);if(usadas.length)await pubAssinaLista(usadas)}catch(e){}finally{AT.carregando=false;atDot();atRedesenha()}}
 /* coisas sem horário (pedido, amizade nova, voto diferente) ganham a hora em que o app viu pela primeira vez */
-function atPrimeiraVez(chaves){let l=atLed();const base=!l;l=l||{};const agora=Date.now(),vivas=new Set(chaves);
-  chaves.forEach(k=>{if(!(k in l))l[k]=base?0:agora});Object.keys(l).forEach(k=>{if(!vivas.has(k)&&!/^_/.test(k))delete l[k]});l._b=1;atLedSalva(l);return l}
+function atPrimeiraVez(){}
 function atPubNome(x){return !x?"sua publicação":x.tipo==="story"?"seu giro":x.estilo&&x.estilo.reel?"seu reel":"seu post"}
 function atJunta(us){const n=[...new Set(us)].map(nomeDe);if(n.length===1)return n[0];if(n.length===2)return n[0]+" e "+n[1];return n[0]+", "+n[1]+" e mais "+(n.length-2)}
 function atNovas(){const v=atVisto();return atItens().filter(x=>x.at>v).length}

@@ -24,7 +24,7 @@ function semDados(){const agora=Date.now(),de=agora-7*864e5;
   const comp={};if(S.uid)l.forEach(h=>{try{leram(h.pid).forEach(u=>{if(u!==S.uid&&S.amigos.has(u))comp[u]=(comp[u]||0)+1})}catch(e){}});
   const amg=Object.entries(comp).sort((a,b)=>b[1]-a[1]).slice(0,3);const seg=Object.values(PREF.seguindo||{}).slice(0,5);
   return {l,dias,temas,cm,enq,amg,seg,de}}
-function semChave(){const d=new Date();const sp=new Date(_FDSP.format(d)+"T12:00:00Z");const dw=sp.getUTCDay();sp.setUTCDate(sp.getUTCDate()-((dw+1)%7));return sp.toISOString().slice(0,10)}
+function semChave(){}
 function semMostra(){if(!FEED)return false;let dia;try{dia=new Date().toLocaleDateString("en-US",{weekday:"short",timeZone:"America/Sao_Paulo"})}catch(e){dia=""}
   return (window.SEM_SEMPRE||["Fri","Sat","Sun","Mon"].includes(dia))&&semDados().l.length>=3}
 function semFrames(){const d=semDados();const fr=[{id:"w0",tipo:"capa",d}];if(d.temas.length)fr.push({id:"w1",tipo:"temas",d});if(d.l.length)fr.push({id:"w2",tipo:"lidas",d});

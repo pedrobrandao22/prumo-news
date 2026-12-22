@@ -18,10 +18,7 @@ function cartaoResumo(){const its=(FEED&&FEED.resumo_dia&&Array.isArray(FEED.res
 var RES_ARQ=null,RES_P=null;
 function prepararResumo(){if(RES_P)return RES_P;const c=cartaoResumo();if(!c)return Promise.resolve(null);RES_P=new Promise(r=>c.toBlob(b=>{RES_ARQ=b?new File([b],"prumo-1-minuto.png",{type:"image/png"}):null;r(RES_ARQ)},"image/png"));return RES_P}
 document.addEventListener("pointerdown",e=>{if(e.target&&e.target.closest&&e.target.closest("[data-1mshare]"))prepararResumo()},true);
-async function mandarResumo(){uso("capa_1min_mandar");const file=RES_ARQ||await prepararResumo();RES_P=null;RES_ARQ=null;if(!file){toast("Sem resumo nesta edição.");return}const blob=file;
-  const texto=`${resumoTitulo()} · Prumo News\nhttps://prumonews.com.br`;
-  try{if(navigator.canShare&&navigator.canShare({files:[file],text:texto})){await navigator.share({files:[file],text:texto});return}}catch(e){if(e&&e.name==="AbortError")return}
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="prumo-1-minuto.png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast("Imagem salva: é só mandar no WhatsApp.")}
+function mandarResumo(){}
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-1mshare]");if(!b)return;e.stopPropagation();e.preventDefault();mandarResumo()},true);
 
 /* página da pessoa: foto de arquivo, quem é e as notícias em que aparece */
