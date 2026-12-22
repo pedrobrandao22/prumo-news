@@ -109,7 +109,7 @@ edPintaTracos=function(g,W,H){ED_TRACOS_DE(g).forEach(t=>{if(t.pts.length<1)retu
   if(t.neon){g.shadowColor=t.cor;g.shadowBlur=t.w*W*1.6;g.strokeStyle="#fff"}g.beginPath();t.pts.forEach((p,i)=>i?g.lineTo(p[0]*W,p[1]*H):g.moveTo(p[0]*W,p[1]*H));if(t.pts.length===1)g.lineTo(t.pts[0][0]*W+.1,t.pts[0][1]*H);g.stroke();g.restore()})};
 var ED_TRACOS_ST=null;const ED_TRACOS_DE=()=>(ED_TRACOS_ST||ED.st).tracos;
 {const _di60=edDesenhaIni;edDesenhaIni=function(e){const r=_di60.apply(this,arguments);if(ED._tr&&ED.st.caneta){ED._tr.mk=!!ED.st.caneta.mk;if(ED._tr.mk){ED._tr.neon=false;ED._tr.bor=false}}return r}}
-{const _cn60=edCaneta;edCaneta=function(){const r=_cn60.apply(this,arguments);const c=ED.st.caneta;const nb=$("#layer .ce-cn [data-edcnneon]");if(nb)nb.insertAdjacentHTML("beforebegin",`<button type="button" class="ce-chip${c.mk?" on":""}" data-edcnmk>Marcador</button>`);return r}}
+{const _cn60=edCaneta;}
 /* texto: tamanho e animação */
 edTexto=function(el){if($("#layer .ce-tx"))return;const novo=!el;const e=el||{id:edNid(),t:"texto",tx:"",f:"classico",cor:"#ffffff",al:"c",fd:0,tam:1,an:"",x:.5,y:.42,s:1,r:0};
   const anN=(ED_ANIMS.find(a=>a[0]===(e.an||""))||ED_ANIMS[0])[1];

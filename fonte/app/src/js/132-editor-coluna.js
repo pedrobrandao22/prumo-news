@@ -182,8 +182,8 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 
 /* ===== 4. rascunhos: no aparelho e (v12) no banco ===== */
 const ed132RK=()=>"prumo-ed132-rasc:"+S.uid;
-function ed132RascLe(){try{const l=JSON.parse(localStorage.getItem(ed132RK())||"[]");return Array.isArray(l)?l.filter(r=>r&&typeof r.rid==="string"&&/^[a-z0-9]{4,40}$/.test(r.rid)).sort((a,b)=>(b.at||0)-(a.at||0)):[]}catch(e){return []}}
-function ed132RascGrava(l){try{localStorage.setItem(ed132RK(),JSON.stringify(l.sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,30)));return true}catch(e){return false}}
+function ed132RascLe(){}
+function ed132RascGrava(){}
 function ed132RascPoe(d){const l=ed132RascLe().filter(r=>r.rid!==d.rid);l.unshift(d);return ed132RascGrava(l)}
 function ed132RascTira(rid){ed132RascGrava(ed132RascLe().filter(r=>r.rid!==rid));ed132RemTira(rid)}
 async function ed132RemPoe(d){if(ED132.v12.ra!==true||typeof SB==="undefined"||!SB||!S.uid)return false;const dados={...d};delete dados.sync;
@@ -293,7 +293,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden&&ED132.E)tr
 addEventListener("pagehide",()=>{if(ED132.E)try{ed132Guarda()}catch(e){}});
 
 /* ===== 7. teclado, seleção e comandos ===== */
-function ed132Kb(){const el=$("#layer > .ed132");if(!el)return;const v=window.visualViewport;const kb=v?Math.max(0,innerHeight-v.height-v.offsetTop):0;el.style.setProperty("--ed132-kb",Math.round(kb)+"px")}
+function ed132Kb(){}
 /* chama pelo nome: o 137/138 trocam ed132Kb pela versão que dimensiona o editor pela área visível */
 if(window.visualViewport){visualViewport.addEventListener("resize",()=>ed132Kb());visualViewport.addEventListener("scroll",()=>ed132Kb())}
 document.addEventListener("selectionchange",()=>{const cp=$("#ed132-corpo");if(!cp)return;const s=getSelection();if(s&&s.rangeCount&&cp.contains(s.anchorNode)){ED132.rg=s.getRangeAt(0).cloneRange();ed132BarEstado()}});

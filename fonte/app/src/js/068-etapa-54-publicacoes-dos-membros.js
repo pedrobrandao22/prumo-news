@@ -98,7 +98,7 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;let 
   if(t.closest("[data-crsemnt]")){e.stopPropagation();CR.pid=null;criarDesenha();return}
   if(b=t.closest("[data-crnts]")){e.stopPropagation();if(CR){CR.pid=b.dataset.crnts;closeLayer();setTimeout(criarDesenha,30)}return}
   if(t.closest("[data-crpub]")){e.stopPropagation();criarPublicar();return}},true);
-function criarMenu(){if(precisaConta())return;if(PUB.on===false){toast("Publicar ainda não está ligado no Prumo.");return}sheet("Criar",`<div class="opt cr-menu"><button type="button" data-criarde="post">Post<span>fotos, texto ou uma notícia, no Feed dos seus amigos</span></button><button type="button" data-criarde="story">Story<span>some em 24 horas</span></button></div>`)}
+function criarMenu(){}
 /* fechar o criador com algo escrito: pergunta antes */
 function confirmaDescartar(){const b=$("#layer .cr-x");if(b&&!b.classList.contains("conf")){b.classList.add("conf");b.innerHTML="Descartar?";setTimeout(()=>{if(b.isConnected){b.classList.remove("conf");b.innerHTML=ICON.close}},2500);return false}closeLayer._ok=true;return true}
 /* botão + no topo do Feed */
@@ -152,7 +152,7 @@ function igDrawUser(){const x=ST.itens[ST.i];if(!x)return closeLayer();const u=x
   </div></div>`;
   igWire($("#layer .story"));if(vazioS&&pushH())HST++;storyAuto(null);igEntra();
   if(eu)pubContaVistos(x.id);igPreCarrega()}
-async function pubContaVistos(id){try{const r=await SB.from("pub_vistos").select("uid,at").eq("pub",id);const n=(r.data||[]).filter(v=>v.uid!==S.uid).length;const b=$(`#layer [data-usvistos="${CSS.escape(id)}"] span`);if(b)b.textContent=n?`Visto por ${n}`:"Ninguém viu ainda"}catch(e){}}
+function pubContaVistos(){}
 
 document.addEventListener("click",async e=>{const t=e.target;if(!t.closest)return;let b;
   if(b=t.closest("#layer [data-usvistos]")){e.stopPropagation();igPausa();const r=await SB.from("pub_vistos").select("uid,at").eq("pub",b.dataset.usvistos);const vs=(r.data||[]).filter(v=>v.uid!==S.uid).sort((a,c)=>c.at-a.at);

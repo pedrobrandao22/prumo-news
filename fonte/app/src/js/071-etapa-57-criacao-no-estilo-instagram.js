@@ -13,11 +13,10 @@ function edFiltra(c,f,aj){const P=(ED_FILTROS.find(x=>x[0]===f)||ED_FILTROS[0])[
   for(let i=0;i<p.length;i+=4){let r=p[i]/255,gg=p[i+1]/255,bb=p[i+2]/255;r+=b;gg+=b;bb+=b;r=(r-.5)*k+.5;gg=(gg-.5)*k+.5;bb=(bb-.5)*k+.5;const l=.2126*r+.7152*gg+.0722*bb;r=l+(r-l)*ks;gg=l+(gg-l)*ks;bb=l+(bb-l)*ks;r+=w*.08;bb-=w*.08;
     if(fa){r=fa+r*(1-fa);gg=fa+gg*(1-fa);bb=fa+bb*(1-fa)}p[i]=Math.max(0,Math.min(255,r*255));p[i+1]=Math.max(0,Math.min(255,gg*255));p[i+2]=Math.max(0,Math.min(255,bb*255))}g.putImageData(d,0,0)}
 /* desenha a foto com enquadramento (cover + zoom + deslocamento) */
-function edCover(g,img,W,H,z,ox,oy){const iw=img.naturalWidth,ih=img.naturalHeight,k=Math.max(W/iw,H/ih)*(z||1),w=iw*k,h=ih*k;g.drawImage(img,(W-w)/2+(ox||0)*W,(H-h)/2+(oy||0)*H,w,h)}
+function edCover(){}
 
 /* ===== abrir ===== */
-criarMenu=function(){criarAbrir("post")};
-function edTemAlgo(){if(!ED)return false;return (ED.st.tx&&String(ED.st.tx.tx||"").trim())||ED.st.els.length||ED.st.tracos.length||ED.st.bg.tipo==="foto"||ED.po.fotos.length||ED.po.texto.trim()||ED.po.pid}
+function edTemAlgo(){}
 function edModos(){return `<div class="ce-modos" role="tablist"><button type="button" role="tab" data-edmodo="post" aria-selected="${ED.modo==="post"}">POST</button><button type="button" role="tab" data-edmodo="story" aria-selected="${ED.modo==="story"}">GIRO</button></div>`}
 const EDI={x:'<svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',aa:'<b class="ce-aa">Aa</b>',fig:'<svg class="ico" viewBox="0 0 24 24"><path d="M14 3H7a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4h7l7-7V7a4 4 0 0 0-4-4z" /><path d="M14 21v-4a3 3 0 0 1 3-3h4"/><circle cx="9" cy="10" r=".8"/><circle cx="14" cy="10" r=".8"/><path d="M8.5 14.2c1.4 1.3 3.6 1.3 5 0"/></svg>',caneta:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13.5 7.5l3 3"/></svg>',fundo:'<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>',gal:'<svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-5 4 4 2.5-2.5L20 17"/></svg>',vol:'<svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',lixo:'<svg class="ico" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg>',desf:'<svg class="ico" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12"/></svg>'};
 
@@ -43,34 +42,14 @@ function edElHTML(e,vivo){const tr=`left:${e.x*100}%;top:${e.y*100}%;transform:t
 function edEls(){const box=$("#ce-els");if(!box)return;box.innerHTML=ED.st.els.map(e=>edElHTML(e)).join("")}
 function edPosEl(e){const d=$(`#ce-els [data-eid="${e.id}"]`);if(d)d.style.transform=`translate(-50%,-50%) rotate(${e.r||0}deg) scale(${e.s||1})`,d.style.left=e.x*100+"%",d.style.top=e.y*100+"%"}
 function edTracos(){const c=$("#ce-draw");if(!c)return;const g=c.getContext("2d");g.clearRect(0,0,c.width,c.height);edPintaTracos(g,c.width,c.height)}
-function edPintaTracos(g,W,H){ED.st.tracos.forEach(t=>{if(t.pts.length<1)return;g.save();g.lineCap="round";g.lineJoin="round";g.lineWidth=t.w*W;g.globalCompositeOperation=t.bor?"destination-out":"source-over";g.strokeStyle=t.cor;
-  if(t.neon){g.shadowColor=t.cor;g.shadowBlur=t.w*W*1.6;g.strokeStyle="#fff"}g.beginPath();t.pts.forEach((p,i)=>i?g.lineTo(p[0]*W,p[1]*H):g.moveTo(p[0]*W,p[1]*H));if(t.pts.length===1)g.lineTo(t.pts[0][0]*W+.1,t.pts[0][1]*H);g.stroke();g.restore()})}
+function edPintaTracos(){}
 /* gestos no palco: arrastar, pinçar, girar, lixeira; foto de fundo se não pegar num item */
-function edGestos(){const cv=$("#ce-cv");if(!cv)return;const pts=new Map();let G=null;
-  const xy=e=>{const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height,cx:e.clientX,cy:e.clientY}};
-  const base=()=>{const ps=[...pts.values()];if(ps.length<2)return null;const dx=ps[1].cx-ps[0].cx,dy=ps[1].cy-ps[0].cy;return {d:Math.hypot(dx,dy),a:Math.atan2(dy,dx)*180/Math.PI,m:{x:(ps[0].x+ps[1].x)/2,y:(ps[0].y+ps[1].y)/2}}};
-  cv.addEventListener("pointerdown",e=>{if(ED.st.ferr==="caneta"){edDesenhaIni(e);return}const p=xy(e);pts.set(e.pointerId,p);try{cv.setPointerCapture(e.pointerId)}catch(_){}
-    if(pts.size===1){const d=e.target.closest(".ce-el"),el=d&&ED.st.els.find(x=>x.id===d.dataset.eid);G={el,t0:Date.now(),p0:p,mov:false,b:el?{x:el.x,y:el.y,s:el.s||1,r:el.r||0}:{...ED.st.bg}};if(el){ED.st.els.splice(ED.st.els.indexOf(el),1);ED.st.els.push(el);cv.querySelector("#ce-els").appendChild(d)}}
-    else if(pts.size===2&&G){G.two=base();G.b2=G.el?{x:G.el.x,y:G.el.y,s:G.el.s||1,r:G.el.r||0}:{...ED.st.bg};G.mov=true}});
-  cv.addEventListener("pointermove",e=>{if(ED.st.ferr==="caneta"){edDesenhaMove(e);return}if(!pts.has(e.pointerId)||!G)return;const p=xy(e);pts.set(e.pointerId,p);
-    if(pts.size===1&&!G.two){const dx=p.x-G.p0.x,dy=p.y-G.p0.y;if(Math.abs(dx)+Math.abs(dy)>.01)G.mov=true;
-      if(G.el){G.el.x=G.b.x+dx;G.el.y=G.b.y+dy;edPosEl(G.el);const lx=$("#ce-lixo");if(lx){lx.hidden=false;const perto=p.y>.86&&Math.abs(p.x-.5)<.14;lx.classList.toggle("on",perto);G.lixo=perto}}
-      else if(ED.st.bg.tipo==="foto"){ED.st.bg.ox=G.b.ox+dx;ED.st.bg.oy=G.b.oy+dy;edBgPos()}}
-    else if(pts.size>=2&&G.two){const b=base();if(G.lixo){G.lixo=false;const lx=$("#ce-lixo");if(lx)lx.classList.remove("on")}const k=b.d/G.two.d,da=b.a-G.two.a;
-      if(G.el){G.el.s=Math.max(.3,Math.min(5,G.b2.s*k));G.el.r=G.b2.r+da;G.el.x=G.b2.x+(b.m.x-G.two.m.x);G.el.y=G.b2.y+(b.m.y-G.two.m.y);edPosEl(G.el)}
-      else if(ED.st.bg.tipo==="foto"){ED.st.bg.z=Math.max(1,Math.min(5,G.b2.z*k));ED.st.bg.ox=G.b2.ox+(b.m.x-G.two.m.x);ED.st.bg.oy=G.b2.oy+(b.m.y-G.two.m.y);edBgPos()}}});
-  const fim=e=>{if(ED.st.ferr==="caneta"){edDesenhaFim(e);return}if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(pts.size)return;const g=G;G=null;const lx=$("#ce-lixo");if(lx){lx.hidden=true;lx.classList.remove("on")}if(!g)return;
-    if(g.el&&g.lixo){ED.st.els=ED.st.els.filter(x=>x!==g.el);vibrar(10);edEls();return}
-    if(!g.mov&&Date.now()-g.t0<350){ED._abriu=Date.now();const el=g.el;setTimeout(()=>{if(!ED||ED.env||$("#layer .ce-tx,#layer .ce-sel,#layer .ce-fig"))return;if(el&&el.t==="texto")edTexto(el);else if(el&&el.t==="enq")edEnquete(el);else if(!el)edTexto(null)},60)}};
-  cv.addEventListener("pointerup",fim);cv.addEventListener("pointercancel",fim)}
+function edGestos(){}
 /* caneta */
 function edDesenhaIni(e){if(ED._tr)return;ED._trp=e.pointerId;const cv=$("#ce-cv"),r=cv.getBoundingClientRect(),c=ED.st.caneta;ED._tr={cor:c.cor,w:c.w,bor:c.bor,neon:c.neon,pts:[[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]]};ED.st.tracos.push(ED._tr);try{cv.setPointerCapture(e.pointerId)}catch(_){}edTracos()}
 function edDesenhaMove(e){if(!ED._tr||e.pointerId!==ED._trp)return;const r=$("#ce-cv").getBoundingClientRect();ED._tr.pts.push([(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]);edTracos()}
 function edDesenhaFim(e){if(e&&e.pointerId!==ED._trp)return;ED._tr=null}
-function edCaneta(){ED.st.ferr="caneta";ED.st.caneta=ED.st.caneta||{cor:"#ffffff",w:.012,bor:false,neon:false};const c=ED.st.caneta;
-  const ov=document.createElement("div");ov.className="ce-cn";ov.innerHTML=`<div class="ce-top"><button type="button" class="ce-b" data-edcndesf aria-label="Desfazer">${EDI.desf}</button><span class="sp"></span><button type="button" class="ce-chip${c.neon?" on":""}" data-edcnneon>Neon</button><button type="button" class="ce-chip${c.bor?" on":""}" data-edcnbor>Borracha</button><button type="button" class="ce-ok" data-edcnok>Concluir</button></div>
-    <input type="range" class="ce-esp" id="ce-esp" min="4" max="40" value="${Math.round(c.w*1000)}" aria-label="Espessura"><div class="ce-cores">${ED_CORES.map(x=>`<button type="button" data-edcncor="${x}" style="background:${x}" aria-pressed="${x===c.cor}"></button>`).join("")}</div>`;
-  $("#layer .ce").appendChild(ov);$("#layer .ce").classList.add("desenhando");$("#ce-esp").addEventListener("input",e=>{c.w=e.target.value/1000})}
+function edCaneta(){}
 /* texto */
 function edTexto(el){const novo=!el;const e=el||{id:edNid(),t:"texto",tx:"",f:"classico",cor:"#ffffff",al:"c",fd:0,x:.5,y:.42,s:1,r:0};if(!novo)e._velho=e.tx;
   const ov=document.createElement("div");ov.className="ce-tx";ov.innerHTML=`<div class="ce-top"><button type="button" class="ce-b" data-edtxal aria-label="Alinhamento">${e.al==="e"?"⇤":e.al==="d"?"⇥":"≡"}</button><button type="button" class="ce-b ce-fd" data-edtxfd aria-label="Fundo do texto"><b class="ce-aa">A</b></button><span class="sp"></span><button type="button" class="ce-ok" data-edtxok>Concluir</button></div>

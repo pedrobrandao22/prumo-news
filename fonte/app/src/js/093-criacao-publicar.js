@@ -57,8 +57,7 @@ pqAnimCls();try{REDUZ.addEventListener("change",pqAnimCls)}catch(e){}
 function edPop(id){if(!id||!ANIM_OK())return;const d=document.querySelector(`#ce-els [data-eid="${id}"]`);if(!d)return;d.classList.add("ce-pop");setTimeout(()=>d.classList.remove("ce-pop"),400)}
 /* figurinhas novas não nascem empilhadas: cada uma desce um pouco */
 const ED_CASCATA=[[0,0]].concat(...[1,2,3,4,5,6,7,8].map(k=>[[0,.07*k],[0,-.07*k],[.06*k,.07*k],[-.06*k,.07*k]]));
-function edLivre(x,y,els){const perto=(a,b)=>els.some(o=>Math.abs((o.x==null?.5:o.x)-a)<.035&&Math.abs((o.y==null?.5:o.y)-b)<.035);
-  for(const [dx,dy] of ED_CASCATA){const a=x+dx,b=y+dy;if(a<.12||a>.88||b<.1||b>.9)continue;if(!perto(a,b))return [a,b]}return [x,y]}
+function edLivre(){}
 {const _ad93=edAdd;edAdd=function(e){try{if(ED&&ED.st&&e){const [x,y]=edLivre(e.x==null?.5:e.x,e.y==null?.5:e.y,ED.st.els);e={...e,x:+x.toFixed(4),y:+y.toFixed(4)}}}catch(_){}
   const n0=ED&&ED.st?ED.st.els.length:0;const r=_ad93.call(this,e);try{if(ED&&ED.st&&ED.st.els.length>n0)edPop(ED.st.els[ED.st.els.length-1].id)}catch(_){}return r}}
 {const _to93=edTextoOk;edTextoOk=function(){const x=ED&&ED.st&&ED.st.tx,novo=ED&&ED.st&&ED.st.txNovo;const r=_to93.apply(this,arguments);try{if(x&&novo&&ED&&ED.st.els.includes(x))edPop(x.id)}catch(e){}return r}}

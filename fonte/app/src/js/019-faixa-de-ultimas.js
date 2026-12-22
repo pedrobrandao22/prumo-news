@@ -14,8 +14,7 @@ function tickerItens(lim=10){
   if(out.length<3)porPrio.forEach(add);   /* edição velha: mostra mesmo assim (com o dia na hora) */
   return out.slice(0,lim).sort((a,b)=>tms(b.hora)-tms(a.hora));
 }
-function abrirUltimas(){uso("ultimas");const it=tickerItens(15);const at=new Date(FEED.atualizado_em);
-  sheet("Últimas notícias",`<p class="hint" style="margin:0">Atualizado ${isNaN(at)?"":esc(diaHora(horaEdicaoIso()))}. O Prumo confere os veículos de hora em hora. ${proximaRodadaTxt()}</p><ul class="ult">${it.map(i=>`<li><button type="button" data-goto="${esc(i.pid)}"><span class="u-t"><b style="color:${secCor(i.sec)}">${esc(i.tag)}</b>${i.hora?` · ${esc(horaDia(i.hora))}`:""}</span><span class="u-x">${esc(i.txt)}</span></button></li>`).join("")}</ul>`)}
+function abrirUltimas(){}
 function renderTicker(){
   const tk=$("#ticker"),run=$("#tkrun");if(!tk||!run)return;const it=tickerItens();
   if(!it.length){tk.hidden=true;return}tk.hidden=false;

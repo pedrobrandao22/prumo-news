@@ -57,6 +57,8 @@ async function foto(page, nome) { await sleep(250); await page.screenshot({ path
 // religa tudo (FT182_ESCONDE vazio), para continuar testando o código que ficou guardado atrás do interruptor
 const formatosTodos = ctx => process.env.PRUMO_FORMATOS_TODOS ? ctx.addInitScript(() => { try { localStorage.setItem('prumo-teste-formatos', 'todos') } catch (e) {} }).then(() => ctx) : ctx;
 async function navegador(o) { const b = await chromium.launch({ executablePath: EXE, ...(o || {}) });
+  // enxugar, passo 2: com PRUMO_VELHA=<arquivo>, anota as versões antigas de função que ainda executam (fonte/enxugar/marcar.js)
+  if (process.env.PRUMO_VELHA) { const nc = b.newContext.bind(b); b.newContext = async (...a) => { const c = await nc(...a); try { await c.exposeBinding('__velhaReg', (src, n) => { try { fs.appendFileSync(process.env.PRUMO_VELHA, String(n) + '\n') } catch (e) {} }) } catch (e) {} return c }; const np = b.newPage.bind(b); b.newPage = async (...a) => { const c = await b.newContext(...a); return c.newPage() } }
   if (process.env.PRUMO_FORMATOS_TODOS) { const nc = b.newContext.bind(b), np = b.newPage.bind(b);
     b.newContext = async (...a) => formatosTodos(await nc(...a)); b.newPage = async (...a) => { const c = await b.newContext(...a); return c.newPage() } }
   return b; }

@@ -34,7 +34,7 @@ function cfpCores(b){const key=b.f||"normal";if(b._cor&&b._cor.k===key&&b._cor.i
   try{const c=document.createElement("canvas");c.width=16;c.height=16;const g=c.getContext("2d");g.drawImage(b.img,0,0,16,16);if(key!=="normal")edFiltra(c,key,{});const d=g.getImageData(0,0,16,16).data;
     const med=(y0,y1)=>{let r=0,gg=0,bb=0,n=0;for(let y=y0;y<y1;y++)for(let x=0;x<16;x++){const i=(y*16+x)*4;r+=d[i];gg+=d[i+1];bb+=d[i+2];n++}r/=n;gg/=n;bb/=n;const l=.2126*r+.7152*gg+.0722*bb,c=x=>Math.max(0,Math.min(255,Math.round((l+(x-l)*1.3)*.86)));return `rgb(${c(r)},${c(gg)},${c(bb)})`};v=[med(0,3),med(13,16)]}catch(e){}
   b._cor={k:key,img:b.img,v};return v}
-function cfpFundoCss(b){const [a,z]=cfpCores(b);return `linear-gradient(180deg,${a},${z})`}
+function cfpFundoCss(){}
 function cfpDesenhaCont(g,img,W,H,f){const [iw,ih]=edWH(img),k=Math.min(W/iw,H/ih)*(f.z||1),w=iw*k,h=ih*k;g.drawImage(img,(W-w)/2+(f.ox||0)*W,(H-h)/2+(f.oy||0)*H,w,h)}
 {const _es95=edStory;edStory=function(el){cfpMarcaSts();return _es95.apply(this,arguments)}}
 /* filtro do story: aparece na hora (CSS); a versão em pixels (igual à foto final) entra quando o dedo para */

@@ -57,15 +57,6 @@ function igFechar(){const si=$("#layer .story .story-in");if(!si||REDUZ.matches|
   const a=si.animate([{transform:getComputedStyle(si).transform==="none"?"none":getComputedStyle(si).transform,opacity:1},{transform:"translateY(24%) scale(.82)",opacity:0}],{duration:200,easing:"cubic-bezier(.4,0,1,1)",fill:"forwards"});
   const st=$("#layer .story");if(st)st.animate([{backgroundColor:"rgb(0 0 0 / 1)"},{backgroundColor:"rgb(0 0 0 / 0)"}],{duration:200,fill:"forwards"});
   a.onfinish=()=>closeLayer()}
-igWire=function(el){if(!el)return;let x0=0,y0=0,on=false,modo="";const si=el.querySelector(".story-in");
-  el.addEventListener("touchstart",e=>{if(e.target.closest(".s-f,.s-h,.us-it"))return;const t=e.touches[0];x0=t.clientX;y0=t.clientY;on=true;modo=""},{passive:true});
-  el.addEventListener("touchmove",e=>{if(!on)return;const t=e.touches[0],dx=t.clientX-x0,dy=t.clientY-y0;
-    if(!modo&&(Math.abs(dx)>8||Math.abs(dy)>8))modo=Math.abs(dy)>Math.abs(dx)*1.2&&dy>0?"baixo":"lado";
-    if(modo==="baixo"&&si){if(e.cancelable)e.preventDefault();const k=Math.max(0,dy);si.style.transition="none";si.style.transform=`translateY(${k}px) scale(${Math.max(.85,1-k/1600)})`;el.style.backgroundColor=`rgb(0 0 0 / ${Math.max(.3,1-k/500)})`}},{passive:false});
-  el.addEventListener("touchend",e=>{if(!on)return;on=false;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;
-    if(modo==="baixo"){e.preventDefault();if(dy>110)igFechar();else if(si){si.style.transition="transform .22s cubic-bezier(.3,.7,.4,1)";si.style.transform="";el.style.backgroundColor="";setTimeout(()=>{si.style.transition=""},240)}return}
-    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.3){e.preventDefault();storySec(dx<0?1:-1)}
-    else if(dy<-80&&Math.abs(dy)>Math.abs(dx)*1.5){e.preventDefault();const pid=$("#s-acts")?.dataset.pid;if(pid)igLerMateria(pid)}},{passive:false})};
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("#layer .story [data-close]");if(!b)return;e.stopPropagation();igFechar()},true);
 /* abrir os círculos especiais crescendo do círculo, como as seções */
 window.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("#secs [data-5min],#secs [data-ultimas],#secs [data-igagenda]");if(!b)return;e.stopPropagation();if(!FEED)return;

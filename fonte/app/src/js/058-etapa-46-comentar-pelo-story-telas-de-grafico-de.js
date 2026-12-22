@@ -119,17 +119,4 @@ function igDragFim(dr,dx,vel){if(dr.nada){dr.old.animate([{transform:dr.old.styl
   dr.nw.animate([{transform:igTf(dr.W,90*s*(1-pr)),filter:`brightness(${.55+.45*pr})`},{transform:igTf(dr.W,vai?0:90*s),filter:`brightness(${vai?1:.55})`}],op);
   dr.clone.style.transform=dr.nw.style.transform="";dr.clone.style.filter=dr.nw.style.filter="";
   a1.onfinish=()=>{VIRANDO=false;if(vai){vibrar(6);IG_CUBO=true;try{drawStory()}finally{IG_CUBO=false}}else{ST=dr.antes;IG_CUBO=true;try{drawStory()}finally{IG_CUBO=false}}$("#layer .story")?.classList.remove("sg-cubo")}}
-igWire=function(el){if(!el)return;let x0=0,y0=0,t0=0,on=false,modo="",dr=null,lx=0,lt=0,vel=0;const si=el.querySelector(".story-in");
-  el.addEventListener("touchstart",e=>{if(e.target.closest(".s-f,.s-h,.us-it")||IG_DIG||VIRANDO)return;const t=e.touches[0];x0=lx=t.clientX;y0=t.clientY;t0=lt=Date.now();on=true;modo="";dr=null;vel=0},{passive:true});
-  el.addEventListener("touchmove",e=>{if(!on)return;const t=e.touches[0],dx=t.clientX-x0,dy=t.clientY-y0;
-    if(!modo&&(Math.abs(dx)>8||Math.abs(dy)>8))modo=Math.abs(dy)>Math.abs(dx)*1.2?(dy>0?"baixo":"cima"):"lado";
-    if(modo==="baixo"&&si){if(e.cancelable)e.preventDefault();const k=Math.max(0,dy);si.style.transition="none";si.style.transform=`translateY(${k}px) scale(${Math.max(.85,1-k/1600)})`;el.style.backgroundColor=`rgb(0 0 0 / ${Math.max(.3,1-k/500)})`}
-    if(modo==="lado"){e.preventDefault();const now=Date.now();if(now>lt){vel=(t.clientX-lx)/(now-lt);lx=t.clientX;lt=now}
-      if(!dr&&Math.abs(dx)>10){dr=igDragIni(dx<0?1:-1)||{falhou:true}}
-      if(dr&&!dr.falhou)igDragMove(dr,dx)}},{passive:false});
-  el.addEventListener("touchend",e=>{if(!on)return;on=false;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;
-    if(modo==="baixo"){e.preventDefault();if(dy>110)igFechar();else if(si){si.style.transition="transform .22s cubic-bezier(.3,.7,.4,1)";si.style.transform="";el.style.backgroundColor="";setTimeout(()=>{si.style.transition=""},240);storyRetoma()}return}
-    if(modo==="lado"){e.preventDefault();if(dr&&!dr.falhou)igDragFim(dr,dx,vel);else if(Math.abs(dx)>60)storySec(dx<0?1:-1);dr=null;return}
-    if(modo==="cima"&&dy<-80){e.preventDefault();const pid=$("#s-acts")?.dataset.pid;if(pid)igLerMateria(pid)}},{passive:false});
-  el.addEventListener("touchcancel",()=>{if(dr&&!dr.falhou)igDragFim(dr,0,0);dr=null;on=false},{passive:true})};
 
