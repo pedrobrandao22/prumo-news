@@ -20,9 +20,6 @@ def exemplos():
 
 def checa(v, series=("selic", "ipca12m", "dolar")):
     V.erros.clear(); V.avisos.clear(); V.SERIES_IDX = set(series) if series is not None else None
-    if v.get("forma") == "contagem" and re.fullmatch(r"20\d\d-\d\d-\d\d", str(v.get("data", ""))):   # 22/12: o exemplo do catálogo tinha data fixa (09/12) e o teste passou a falhar quando o dia passou
-        from datetime import datetime, timedelta
-        v = dict(v, data=(datetime.now(V.SP).date() + timedelta(days=7)).isoformat())
     V.checar_grafico("p", v)
     return list(V.erros), list(V.avisos)
 
@@ -33,6 +30,9 @@ class TesteCatalogo(unittest.TestCase):
         formas = {k.split("_camara")[0].split("_senado")[0].split("_stf")[0] for k in ex}
         s.assertEqual(formas, set(V.FORMAS))
         for k, v in ex.items():
+            if v.get("forma") == "contagem":   # 22/12: o exemplo do catálogo tem data fixa (09/12); o teste falhava desde que o dia passou
+                from datetime import datetime, timedelta
+                v = dict(v, data=(datetime.now(V.SP).date() + timedelta(days=7)).isoformat())
             e, a = checa(v); s.assertEqual(e, [], k); s.assertEqual(a, [], k)
 
     def test_fonte_obrigatoria_menos_com_serie(s):
