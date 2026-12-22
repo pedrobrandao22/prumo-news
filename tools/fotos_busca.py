@@ -23,10 +23,10 @@ from datetime import datetime, timedelta
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 import fotos_arquivo as F
 
-POR_TERMO, MAX_FOTOS, MAX_BUSCAS = 4, 10, 8
+POR_TERMO, MAX_FOTOS, MAX_BUSCAS = 6, 18, 12   # 21/12 (Pedro: "banco mais robusto, sempre imagens novas")
 PASTA = "acervo/b"
 # o que não é foto do assunto: mapa, logotipo, desenho, documento, foto muito antiga, cena forte
-RUIM = re.compile(r"(\bmap\b|mapa|locator|diagram|\blogo|logotipo|icon|coat of arms|brasao|flag of|bandeira d|stamp|selo|sketch|drawing|desenho|"
+RUIM = re.compile(r"(\brender(?:ing|ed)?\b|concept art|\bproposed\b|mock-?up|maquete|ilustra[cç][aã]o|illustration|\bmap\b|mapa|locator|diagram|\blogo|logotipo|icon|coat of arms|brasao|flag of|bandeira d|stamp|selo|sketch|drawing|desenho|"
                   r"painting|pintura|engraving|gravura|cartoon|caricatur|chart|grafico|screenshot|poster|cartaz|signature|assinatura|autograph|"
                   r"\b1[5-9]\d\d\b|black and white|preto e branco|postcard|cartao postal|nude|naked|corpse|dead body|cadaver|blood|sangue|"
                   r"wounded|ferido|grave of|tumulo|tombstone|book cover|capa do livro|album cover|\.svg|\.pdf|\.djvu)")
@@ -63,15 +63,16 @@ def validas(e, raiz=None):
     return [f for f in fs if raiz is None or os.path.exists(os.path.join(raiz, f["local"]))]
 
 
-def avalia(pag, termo, vistos):
-    """Uma página do resultado do Commons → foto (com "_n", a nota) ou None."""
+def avalia(pag, termo, vistos, confia=False):
+    """Uma página do resultado do Commons → foto (com "_n", a nota) ou None. confia=True: o arquivo veio da categoria
+    que tem o nome do termo, então o termo não precisa estar escrito no arquivo."""
     ii = (pag.get("imageinfo") or [{}])[0]; md = ii.get("extmetadata") or {}
     tit = F.norm(pag.get("title", "")).replace("_", " ")
     desc = F.norm(F.limpa((md.get("ImageDescription") or {}).get("value")) or "")[:500]
     cats = F.norm((md.get("Categories") or {}).get("value") or "")
     ws = palavras(termo)
     tudo = f"{tit} {desc} {cats}"
-    if not ws or not all(re.search(r"\b" + re.escape(w), tudo) for w in ws): return None
+    if not ws or (not confia and not all(re.search(r"\b" + re.escape(w), tudo) for w in ws)): return None
     if RUIM.search(tit) or RUIM.search(cats) or F.NEGADAS.search(tit): return None
     if any(b in tit for b in F.BLOQUEADAS): return None
     if ii.get("mime") not in ("image/jpeg", "image/webp"): return None
@@ -88,6 +89,7 @@ def avalia(pag, termo, vistos):
          "alt": "Foto de arquivo: " + termo, "_ret": h > w * 1.1}
     if F.bloqueada(f): return None
     no_nome = sum(1 for x in ws if re.search(r"\b" + re.escape(x), tit))
+    if len(ws) == 1 and not no_nome and not confia: return None                 # termo de uma palavra só ("Nvidia", "Pix"): tem de estar no NOME do arquivo
     n = 4 * no_nome / len(ws)                                   # o termo no NOME do arquivo vale mais que só na descrição
     n += 1 if w >= h * 1.2 else 0                                # deitada cabe melhor na Capa
     n += 1 if re.search(r"cropped|official|oficial", tit) else 0
@@ -95,6 +97,31 @@ def avalia(pag, termo, vistos):
     n += 1 if re.search(r"\b20(1[5-9]|2\d)\b", tit + " " + desc[:120]) else 0  # foto recente
     f["_n"] = n
     return f
+
+
+def busca_categoria(termo, n, vistos, api=None):
+    """Fotos da categoria do Commons que tem o nome do termo ("Category:Hugo Motta"). Não usa o buscador do Commons (que
+    recusa pedidos quando está ocupado) e costuma trazer a foto certa de pessoa, lugar ou objeto com nome próprio.
+    [] se a categoria não existe; None se a rede falhou."""
+    api = api or F.api
+    try:
+        d = api({"action": "query", "generator": "categorymembers", "gcmtitle": "Category:" + termo.strip(), "gcmtype": "file", "gcmlimit": "60",
+                 "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiextmetadatafilter": "Artist|LicenseShortName|ImageDescription|Categories"})
+    except Exception as e:
+        print("  categoria falhou:", termo, repr(e)[:80]); return None
+    if not isinstance(d, dict) or d.get("error"): return None
+    out = []
+    for i, pag in enumerate((d.get("query") or {}).get("pages") or []):
+        f = avalia(pag, termo, vistos, confia=True)
+        if f: f["_n"] -= i * 0.01; out.append(f)
+    out.sort(key=lambda x: -x["_n"])
+    res = []
+    for f in out:
+        if sum(1 for x in res if x.get("autor") == f.get("autor")) >= 2: continue
+        res.append({k: v for k, v in f.items() if k != "_n"})
+        if len(res) >= n: break
+    if out: print(f"  {termo}: {len(out)} fotos na categoria do Commons")
+    return res
 
 
 def busca(termo, n, vistos, pular=0, api=None):
@@ -139,7 +166,7 @@ def busca(termo, n, vistos, pular=0, api=None):
 # pede para não varrer), espera 10 s entre páginas (Crawl-delay do site) e guarda um índice com legenda e crédito em
 # fotos-ebc.json; a foto só é baixada quando casa com o termo de alguma notícia.
 EBC = "https://agenciabrasil.ebc.com.br"
-EBC_ESPERA, EBC_MAX, EBC_POR_TERMO, EBC_POR_RODADA = 10.5, 3000, 2, 10
+EBC_ESPERA, EBC_MAX, EBC_POR_TERMO, EBC_POR_RODADA = 10.5, 3000, 5, 12
 EBC_UA = "Mozilla/5.0 (compatible; PrumoNews/1.0; +https://prumonews.com.br)"   # a borda do site devolve erro 500 para "python-urllib"
 EBC_CRED = re.compile(r"^[^/<>]{3,60}/Ag[êe]ncia Brasil$")
 EBC_NAO = re.compile(r"(direitos reservados|reuters|\bafp\b|\bap photo|\befe\b|lusa|xinhua|divulga[cç][aã]o|reprodu[cç][aã]o|arquivo pessoal|redes sociais|frame|v[ií]deo)", re.I)
@@ -290,6 +317,9 @@ def plano(feed, banco, agora, raiz=None, extras=()):
     pr = lambda p: p.get("prioridade") if isinstance(p.get("prioridade"), (int, float)) and not isinstance(p.get("prioridade"), bool) else 0
     ps = sorted([p for p in feed.get("pautas") or [] if isinstance(p, dict)], key=lambda p: -pr(p))
     out, ja = [], set()
+    uso = {}
+    for p in ps:
+        for t in termos_da_pauta(p)[:1]: uso[chave(t)] = uso.get(chave(t), 0) + 1
     if extras: ps = [{"foto_busca": [t], "_forca": True} for t in extras] + ps
     for p in ps:
         fora = fora_da_pauta(p)
@@ -306,13 +336,63 @@ def plano(feed, banco, agora, raiz=None, extras=()):
             elif nb < MAX_BUSCAS and len(fs) < MAX_FOTOS:
                 if fora and len(aceitas) < 2 and horas >= 1: falta = POR_TERMO       # a notícia recusou as fotos: procura mais fundo
                 elif len(fs) < POR_TERMO and horas >= 20: falta = POR_TERMO - len(fs)  # termo pobre: tenta de novo no dia seguinte
+                elif uso.get(k, 1) > 1 and len(fs) < POR_TERMO + 2 * (uso[k] - 1) and horas >= 2: falta = 3     # várias notícias com o mesmo termo: cada uma precisa da sua foto
+                elif horas >= 72: falta = 2                                                # termo em uso: imagens novas a cada 3 dias
             if falta:
                 ja.add(k); out.append((k, t, min(falta, MAX_FOTOS - len(fs)), 50 * nb if fs else 0))  # termo ainda sem foto recomeça do início
     return out
 
 
+# ---------- a mesma imagem não aparece duas vezes no mesmo momento (21/12, pedido do Pedro) ----------
+# Duas fotos com endereços diferentes podem ser a MESMA imagem (o retrato oficial e o recorte dele). Cada foto do banco
+# guarda uma assinatura visual ("dh": a imagem reduzida a 9x8 tons de cinza, 64 bits); duas fotos com até DH_PERTO bits
+# de diferença são tratadas como a mesma imagem e não entram juntas na edição.
+DH_PERTO = 10
+_dh_cache = {}
+
+
+def dhash(caminho):
+    """Assinatura visual do arquivo (hex de 16 dígitos) ou None (sem Pillow, arquivo ausente ou ilegível)."""
+    if caminho in _dh_cache: return _dh_cache[caminho]
+    r = None
+    try:
+        from PIL import Image
+        with Image.open(caminho) as im:
+            w, h = im.size
+            if h > w * 1.15: im = im.crop((0, 0, w, int(w * 1.0)))   # retrato: compara a parte de cima (o rosto), que é o que o cartão mostra
+            g = list(im.convert("L").resize((9, 8)).getdata())
+        v = 0
+        for y in range(8):
+            for x in range(8): v = (v << 1) | (1 if g[y * 9 + x] > g[y * 9 + x + 1] else 0)
+        r = f"{v:016x}"
+    except Exception: r = None
+    _dh_cache[caminho] = r
+    return r
+
+
+def dh_de(f, raiz=None):
+    if not isinstance(f, dict): return None
+    if isinstance(f.get("dh"), str) and len(f["dh"]) == 16: return f["dh"]
+    loc = f.get("local")
+    return dhash(os.path.join(raiz, loc)) if raiz and isinstance(loc, str) else None
+
+
+def perto(a, b):
+    try: return a is not None and b is not None and bin(int(a, 16) ^ int(b, 16)).count("1") <= DH_PERTO
+    except ValueError: return False
+
+
 def _titulo(p):
     return str((p.get("neutro") or {}).get("titulo") or "")
+
+
+def _ordem(k, fotos):
+    """Primeiro a foto cujo arquivo COMEÇA pelo termo ("Flávio Bolsonaro - … (cropped)" antes de "Ato pró-Flávio Bolsonaro
+    em Campinas"): é a foto do próprio assunto, não de um evento sobre ele. O resto fica na ordem em que foi guardado."""
+    import urllib.parse
+    def nome(f): return re.sub(r"[^a-z0-9]+", " ", F.norm(urllib.parse.unquote(str(f.get("url") or "").split("/")[-1]))).strip()
+    alvo = re.sub(r"[^a-z0-9]+", " ", k).strip()
+    return sorted(fotos, key=lambda f: 0 if alvo and nome(f).startswith(alvo) else 1)
 
 
 def candidatas(p, banco, raiz=None):
@@ -322,7 +402,7 @@ def candidatas(p, banco, raiz=None):
     out, ja = [], set()
     for t in termos_da_pauta(p):
         k = chave(t); ja.add(k)
-        out += [(T[k].get("termo") or t, f) for f in validas(T.get(k), raiz)]
+        out += [(T[k].get("termo") or t, f) for f in _ordem(k, validas(T.get(k), raiz))]
     tit = _titulo(p); lim = " " + re.sub(r"[^a-z0-9]+", " ", F.norm(tit)) + " "
     achados = []
     for k, e in T.items():
@@ -334,30 +414,48 @@ def candidatas(p, banco, raiz=None):
             if len(ws[0]) < 6 or not m or not re.match(r"[A-ZÀ-Þ]", m.group(0)): continue
         achados.append((-len(ws), k, e))
     for _, k, e in sorted(achados, key=lambda x: x[:2]):
-        out += [(e.get("termo") or k, f) for f in validas(e, raiz)]
+        out += [(e.get("termo") or k, f) for f in _ordem(k, validas(e, raiz))]
     return out
 
 
 def aplica(pautas, banco, FA, tem_propria=None, raiz=None):
     """Põe em FA (mapa id → foto, o m/fotos.json) a foto do banco por notícia. A notícia de maior prioridade escolhe
-    primeiro; não repete foto na edição; foto recusada pela notícia ("foto_fora") não entra. Devolve quantas trocou."""
+    primeiro. A MESMA imagem não aparece duas vezes na edição: nem o mesmo endereço, nem a mesma imagem em outro arquivo
+    (assinatura visual). Foto recusada pela notícia ("foto_fora") não entra. Para a edição ter imagens variadas, cada
+    notícia começa a escolher num ponto diferente da lista das melhores do termo (fixo por notícia: a foto dela não fica
+    trocando). Devolve quantas notícias ficaram com foto do banco."""
     if not isinstance(banco, dict) or not banco.get("termos"): return 0
     pr = lambda p: p.get("prioridade") if isinstance(p.get("prioridade"), (int, float)) and not isinstance(p.get("prioridade"), bool) else 0
     ordem = [p for _, p in sorted(enumerate(pautas), key=lambda x: (-pr(x[1]), x[0]))]
-    usadas, n = set(), 0
+    usadas, sinais, n = set(), [], 0
+    for p in ordem:  # a foto própria da notícia (do fato) também conta como imagem já usada
+        if tem_propria and tem_propria(p) and isinstance(p.get("foto"), dict) and p["foto"].get("url"): usadas.add(p["foto"]["url"])
+    def livre(f):
+        if f["url"] in usadas: return False
+        d = dh_de(f, raiz)
+        return not any(perto(d, x) for x in sinais)
+    def marca(f):
+        usadas.add(f["url"]); d = dh_de(f, raiz)
+        if d: sinais.append(d)
     for p in ordem:
         pid = p.get("id")
         if not isinstance(pid, str) or (tem_propria and tem_propria(p)): continue
-        fora = fora_da_pauta(p)
-        for termo, f in candidatas(p, banco, raiz):
-            if f["url"] in fora or f["url"] in usadas: continue
-            usadas.add(f["url"]); n += 1
-            FA[pid] = dict({k: v for k, v in f.items() if not str(k).startswith("_")}, busca=termo,
+        fora = fora_da_pauta(p); cs = [(t, f) for t, f in candidatas(p, banco, raiz) if f["url"] not in fora]
+        if not cs: continue
+        t0 = cs[0][0]; prim = [c for c in cs if c[0] == t0][:4]            # as 4 melhores do 1º termo: rodízio fixo por notícia
+        k = sum(ord(c) for c in pid) % len(prim)
+        cs = prim[k:] + prim[:k] + [c for c in cs if c not in prim]
+        for termo, f in cs:
+            if not livre(f): continue
+            marca(f); n += 1
+            FA[pid] = dict({k2: v for k2, v in f.items() if not str(k2).startswith("_")}, busca=termo,
                            credito=f.get("credito") or "Foto de arquivo: Wikimedia Commons", alt="Foto de arquivo: " + termo)
             break
-    for p in ordem:  # outra notícia que ficou com a mesma foto pelo acervo antigo: a do banco por notícia tem a preferência
+    for p in ordem:  # o acervo antigo não repete o que o banco por notícia já pôs na edição (nem a mesma imagem em outro arquivo)
         pid = p.get("id"); f = FA.get(pid)
-        if isinstance(f, dict) and not f.get("busca") and f.get("url") in usadas: FA[pid] = None
+        if not isinstance(f, dict) or f.get("busca"): continue
+        if f.get("url") in usadas or any(perto(dh_de(f, raiz), x) for x in sinais): FA[pid] = None
+        else: marca(f)
     return n
 
 
@@ -391,6 +489,11 @@ def main(argv):
             print(f"Agência Brasil: {ne} fotos novas no índice ({len(IND.get('fotos') or [])} no total)")
     ebc_baixadas = 0
     for e in T.values(): e["fotos"] = validas(e, raiz)          # arquivo que sumiu do site sai da lista
+    for e in T.values():                                         # assinatura visual de cada foto (para não repetir a mesma imagem na edição)
+        for f in e["fotos"]:
+            if not f.get("dh"):
+                d = dhash(os.path.join(raiz, f["local"]))
+                if d: f["dh"] = d
     for p in feed.get("pautas") or []:
         for t in termos_da_pauta(p):
             T.setdefault(chave(t), {"termo": t, "fotos": []})["visto"] = hoje
@@ -404,18 +507,24 @@ def main(argv):
     for k, termo, falta, pular in plano(feed, banco, agora, raiz, extras):
         if not E["baixar"] or E["restam"] <= 0 or PAROU[0] or time.time() - t0 > float(opts["--minutos"]) * 60: break
         e = T[k]
-        achadas = None if falhas >= 3 else busca(termo, falta * 2, vistos | fora_tudo, pular)
-        commons_ok = achadas is not None
-        if not commons_ok:                                       # o Commons falhou: não conta como busca feita, mas a 2ª fonte segue
+        da_cat = (busca_categoria(termo, falta * 2, vistos | fora_tudo) or []) if not pular else []   # 1º a categoria com o nome do termo
+        achadas = None if (falhas >= 3 or len(da_cat) >= falta) else busca(termo, falta * 2, vistos | fora_tudo | {f["url"] for f in da_cat}, pular)
+        commons_ok = achadas is not None or len(da_cat) >= falta
+        if da_cat: achadas = da_cat + (achadas or [])
+        if not commons_ok:                                       # o buscador do Commons falhou: não conta como busca feita; categoria e 2ª fonte seguem
             if falhas < 3:
                 falhas += 1
-                if falhas >= 3: print("  3 buscas do Commons falharam: nesta execução segue só a Agência Brasil")
-            achadas = []
+                if falhas >= 3: print("  3 buscas do Commons falharam: nesta execução seguem só as categorias e a Agência Brasil")
+            achadas = achadas or []
         novas = 0
         for f in achadas:
             if novas >= falta or E["restam"] <= 0: break
             ret = bool(f.pop("_ret", False))
-            if F.guardar(f, k, PASTA, ret, E) and not F.fina_demais(f): e["fotos"].append(f); vistos.add(f["url"]); novas += 1
+            if F.guardar(f, k, PASTA, ret, E) and not F.fina_demais(f):
+                d = dhash(os.path.join(raiz, f["local"])) if f.get("local") else None
+                if d and any(perto(d, x.get("dh")) for x in e["fotos"]): continue   # a mesma imagem em outro arquivo: não guarda duas vezes
+                if d: f["dh"] = d
+                e["fotos"].append(f); vistos.add(f["url"]); novas += 1
         # 2ª fonte: até 2 fotos recentes da Agência Brasil por termo (entram depois das do Commons)
         ja_ebc = sum(1 for f in e["fotos"] if f.get("fonte") == "Agência Brasil"); n2 = 0
         usados_ebc = {f.get("pagina") for x in T.values() for f in x["fotos"] if f.get("fonte") == "Agência Brasil"}
@@ -425,7 +534,10 @@ def main(argv):
             if ja_ebc + n2 >= EBC_POR_TERMO or ebc_baixadas >= EBC_POR_RODADA or E["restam"] <= 0 or time.time() - t0 > float(opts["--minutos"]) * 60: break
             f = ebc_foto(c, termo); ebc_baixadas += 1
             if not f or f["url"] in vistos or f["url"] in fora_tudo: continue
-            if F.guardar(f, k, PASTA, False, E) and not F.fina_demais(f): e["fotos"].append(f); vistos.add(f["url"]); n2 += 1
+            if F.guardar(f, k, PASTA, False, E) and not F.fina_demais(f):
+                d = dhash(os.path.join(raiz, f["local"])) if f.get("local") else None
+                if d: f["dh"] = d
+                e["fotos"].append(f); vistos.add(f["url"]); n2 += 1
         if commons_ok: e["buscado"] = agora.isoformat(timespec="minutes"); e["buscas"] = int(e.get("buscas") or 0) + 1
         print(f"{termo}: " + (f"+{novas} do Commons" if commons_ok else "Commons fora") + f", +{n2} da Agência Brasil ({len(e['fotos'])} no banco)")
         time.sleep(1.5)
