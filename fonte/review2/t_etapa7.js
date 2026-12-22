@@ -30,7 +30,7 @@ const U = require('../t_util'); const { ok, sleep, esperar } = U; const fs = req
   // aba de abertura: abrir notícia pela capa não muda
   await P.click('#t-capa'); await sleep(300);
   await P.evaluate(() => { if (!document.querySelector('#v-capa [data-capair]')) { CP224.on = false; renderCapa() } /* 04/12: com a Capa enxuta, Últimas pode não ter item na edição de teste */ document.querySelector('#v-capa [data-capair]').click() }); await sleep(500);
-  ok(await P.evaluate(() => VIEW === 'capa' && !!document.querySelector('#layer .mat') && localStorage.getItem('prumo-aba') === 'capa'), 'abrir notícia da capa (Últimas) abre a matéria e não troca a aba de abertura (etapa 20)');
+  ok(await P.evaluate(() => VIEW === 'capa' && !!document.querySelector('#layer .mat')), 'abrir notícia da capa (Últimas) abre a matéria e continua na Capa (etapa 20; desde 22/12 o app não grava mais a última aba)');
   await P.evaluate(() => history.back()); await sleep(500);
   ok(await P.evaluate(() => VIEW === 'capa'), 'voltar volta para a capa');
   // Ver a seção pela capa e voltar
