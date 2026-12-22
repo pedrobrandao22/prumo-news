@@ -1,26 +1,26 @@
 {
- "gerado": "2026-12-22T16:27-03:00",
+ "gerado": "2026-12-22T16:39-03:00",
  "desde": "2026-12-22T14:38-03:00",
  "feed_atualizado_em": "2026-12-22T15:13:00-03:00",
  "resumo": {
-  "manchetes": 296,
-  "assuntos_novos_relevantes": 3,
-  "assuntos_novos": 257,
-  "pautas_com_novidade": 7,
+  "manchetes": 323,
+  "assuntos_novos_relevantes": 2,
+  "assuntos_novos": 276,
+  "pautas_com_novidade": 10,
   "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 17,
+  "pautas_com_relatos": 16,
   "acionar_itens": 1,
   "ja_avaliados": 2
  },
  "acionar": true,
- "acionar_motivo": "assunto novo: 3 veículos em 90 min (economia)",
+ "acionar_motivo": "assunto novo: 4 veículos em 90 min (economia)",
  "acionar_itens": [
   {
    "tipo": "novo",
-   "titulo": "Wagner diz que fala de Haddad sobre PT do Nordeste foi \"momento de ciúmes\"",
+   "titulo": "“Foi um momento de ciúmes”, diz Jaques Wagner sobre Haddad",
    "secao": "economia",
-   "n_fontes": 3,
-   "motivo": "assunto novo: 3 veículos em 90 min (economia)",
+   "n_fontes": 4,
+   "motivo": "assunto novo: 4 veículos em 90 min (economia)",
    "chave": [
     "ciume",
     "ciumes",
@@ -42,6 +42,50 @@
    "acao": "nova",
    "manchetes": [
     {
+     "veiculo": "O Antagonista",
+     "titulo": "“Foi um momento de ciúmes”, diz Jaques Wagner sobre Haddad",
+     "url": "https://oantagonista.com.br/brasil/foi-um-momento-de-ciumes-diz-jaques-wagner-sobre-haddad/",
+     "hora": "22/12 16h32"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Wagner diz que fala de Haddad sobre PT do Nordeste foi \"momento de ciúmes\"",
+     "url": "https://www.metropoles.com/brasil/wagner-diz-que-fala-de-haddad-sobre-pt-do-nordeste-foi-momento-de-ciumes",
+     "hora": "22/12 15h34",
+     "lide": "Ex-ministro da Fazenda, Haddad disse que \"ninguém do Nordeste\" quis disputar a eleição de 2018, com Lula preso"
+    },
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "‘Ciúme’ e ‘infeliz’: Jaques Wagner e Jerônimo Rodrigues reagem a declaração de Haddad sobre 2018",
+     "url": "https://www.cartacapital.com.br/politica/ciume-e-infeliz-jaques-wagner-e-jeronimo-rodrigues-reagem-a-declaracao-de-haddad-sobre-2018/",
+     "hora": "22/12 15h11",
+     "lide": "O ex-ministro da Fazenda afirmou que nenhum petista do Nordeste 'se apresentou' para disputar a Presidência há oito anos"
+    }
+   ]
+  }
+ ],
+ "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
+ "novos": [
+  {
+   "assunto": "“Foi um momento de ciúmes”, diz Jaques Wagner sobre Haddad",
+   "secao": "economia",
+   "n_fontes": 4,
+   "fontes": [
+    "antag",
+    "cc",
+    "cnn",
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "“Foi um momento de ciúmes”, diz Jaques Wagner sobre Haddad",
+     "url": "https://oantagonista.com.br/brasil/foi-um-momento-de-ciumes-diz-jaques-wagner-sobre-haddad/",
+     "hora": "22/12 16h32"
+    },
+    {
      "veiculo": "Metrópoles",
      "titulo": "Wagner diz que fala de Haddad sobre PT do Nordeste foi \"momento de ciúmes\"",
      "url": "https://www.metropoles.com/brasil/wagner-diz-que-fala-de-haddad-sobre-pt-do-nordeste-foi-momento-de-ciumes",
@@ -51,21 +95,18 @@
      "veiculo": "CartaCapital",
      "titulo": "‘Ciúme’ e ‘infeliz’: Jaques Wagner e Jerônimo Rodrigues reagem a declaração de Haddad sobre 2018",
      "url": "https://www.cartacapital.com.br/politica/ciume-e-infeliz-jaques-wagner-e-jeronimo-rodrigues-reagem-a-declaracao-de-haddad-sobre-2018/",
-     "hora": "22/12 15h11",
-     "lide": "O ex-ministro da Fazenda afirmou que nenhum petista do Nordeste 'se apresentou' para disputar a Presidência há oito anos"
+     "hora": "22/12 15h11"
     },
     {
      "veiculo": "CNN Brasil",
      "titulo": "Jaques Wagner diz que Haddad teve “momento de ciúmes” ao criticar líderes do PT no Nordeste",
      "url": "https://www.cnnbrasil.com.br/politica/jaques-wagner-diz-que-haddad-teve-momento-de-ciumes-ao-criticar-lideres-do-pt-no-nordeste/",
-     "hora": "22/12 15h08",
-     "lide": "Em entrevista, Fernando Haddad afirmou que lideranças do PT (Partido dos Trabalhadores) no Nordeste deixaram de reivindicar a candidatura de Lula em 2018"
+     "hora": "22/12 15h08"
     }
-   ]
-  }
- ],
- "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
- "novos": [
+   ],
+   "n_fontes_90min": 4,
+   "ultima_iso": "2026-12-22T16:32-03:00"
+  },
   {
    "assunto": "Com 34,9°C, São Paulo registra recorde de calor no ano nesta terça-feira",
    "secao": "brasil",
@@ -99,75 +140,6 @@
    ],
    "n_fontes_90min": 3,
    "ultima_iso": "2026-12-22T15:58-03:00"
-  },
-  {
-   "assunto": "Marcos Pereira rejeita ministério, mas nega pressão e diz desejar que ‘governo vá bem’",
-   "secao": "politica",
-   "n_fontes": 3,
-   "fontes": [
-    "gp",
-    "im",
-    "veja"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "Veja",
-     "titulo": "Marcos Pereira rejeita ministério, mas nega pressão e diz desejar que ‘governo vá bem’",
-     "url": "https://veja.abril.com.br/politica/marcos-pereira-rejeita-ministerio-mas-nega-pressao-e-diz-desejar-que-governo-va-bem/",
-     "hora": "22/12 15h20"
-    },
-    {
-     "veiculo": "Gazeta do Povo República",
-     "titulo": "Após crítica de Tarcísio, presidente do Republicanos nega convite para ministério de Lula",
-     "url": "https://www.gazetadopovo.com.br/republica/apos-critica-tarcisio-republicanos-nega-convite-ministerio-lula/",
-     "hora": "22/12 15h03"
-    },
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Marcos Pereira recusa convite de Lula para ministério e cita eleitores de direita",
-     "url": "https://www.infomoney.com.br/politica/marcos-pereira-recusa-convite-de-lula-para-ministerio-e-cita-eleitores-de-direita/",
-     "hora": "22/12 14h47"
-    }
-   ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-22T15:20-03:00",
-   "pid_provavel": "marcos-pereira-recusa-ministerio-lula"
-  },
-  {
-   "assunto": "Wagner diz que fala de Haddad sobre PT do Nordeste foi \"momento de ciúmes\"",
-   "secao": "economia",
-   "n_fontes": 3,
-   "fontes": [
-    "cc",
-    "cnn",
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Wagner diz que fala de Haddad sobre PT do Nordeste foi \"momento de ciúmes\"",
-     "url": "https://www.metropoles.com/brasil/wagner-diz-que-fala-de-haddad-sobre-pt-do-nordeste-foi-momento-de-ciumes",
-     "hora": "22/12 15h34"
-    },
-    {
-     "veiculo": "CartaCapital",
-     "titulo": "‘Ciúme’ e ‘infeliz’: Jaques Wagner e Jerônimo Rodrigues reagem a declaração de Haddad sobre 2018",
-     "url": "https://www.cartacapital.com.br/politica/ciume-e-infeliz-jaques-wagner-e-jeronimo-rodrigues-reagem-a-declaracao-de-haddad-sobre-2018/",
-     "hora": "22/12 15h11"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Jaques Wagner diz que Haddad teve “momento de ciúmes” ao criticar líderes do PT no Nordeste",
-     "url": "https://www.cnnbrasil.com.br/politica/jaques-wagner-diz-que-haddad-teve-momento-de-ciumes-ao-criticar-lideres-do-pt-no-nordeste/",
-     "hora": "22/12 15h08"
-    }
-   ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-22T15:34-03:00"
   },
   {
    "assunto": "Jornal da Oeste, Segunda Edição: assista ao noticiário de 22/12/2026",
@@ -344,7 +316,7 @@
     },
     {
      "veiculo": "Folha Mercado",
-     "titulo": "Eve, controlada da Embraer, anuncia conclusão de testes em 'carro voador'",
+     "titulo": "Eve, controlada pela Embraer, anuncia conclusão de testes em 'carro voador'",
      "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/economia-sustentavel/2026/12/eve-controlada-da-embraer-anuncia-conclusao-de-testes-em-carro-voador.shtml",
      "hora": "22/12 16h03"
     }
@@ -452,7 +424,7 @@
     },
     {
      "veiculo": "g1",
-     "titulo": "Jovem morre com mpox, e Goiás registra primeira morte pela doença",
+     "titulo": "Goiás registra a primeira morte por mpox no estado",
      "url": "https://g1.globo.com/go/goias/noticia/2026/12/22/goias-confirma-primeira-morte-por-mpox.ghtml",
      "hora": "22/12 15h14"
     }
@@ -609,6 +581,26 @@
    "ultima_iso": "2026-12-22T16:10-03:00"
   },
   {
+   "assunto": "67% dos plásticos que chegam às cooperativas de reciclagem vão para aterros ou lixões, aponta estudo",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "nexo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Nexo",
+     "titulo": "67% dos plásticos que chegam às cooperativas de reciclagem vão para aterros ou lixões, aponta estudo",
+     "url": "https://www.nexojornal.com.br/externo/2026/12/22/lixo-reciclagem-plastico-aterro-lixao-catador",
+     "hora": "22/12 16h40"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-22T16:40-03:00"
+  },
+  {
    "assunto": "7 das maiores descobertas científicas de 2026 — e uma revelação exclusiva",
    "secao": null,
    "n_fontes": 1,
@@ -629,6 +621,26 @@
    "ultima_iso": "2026-12-22T14:43-03:00"
   },
   {
+   "assunto": "7 dicas para preparar sua empresa para os desafios de 2027",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "7 dicas para preparar sua empresa para os desafios de 2027",
+     "url": "https://oantagonista.com.br/ladooa/variedades/7-dicas-para-preparar-sua-empresa-para-os-desafios-de-2027/",
+     "hora": "22/12 16h34"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-22T16:34-03:00"
+  },
+  {
    "assunto": "A empresa de IA que ajudou a recuperar 2,5 mil veículos roubados no Brasil",
    "secao": null,
    "n_fontes": 1,
@@ -647,6 +659,32 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-22T15:46-03:00"
+  },
+  {
+   "assunto": "A liberdade e os riscos de morar sozinho",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "folha"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Poder",
+     "titulo": "A liberdade e os riscos de morar sozinho",
+     "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/colunas/deborah-bizarria/2026/12/a-liberdade-e-os-riscos-de-morar-sozinho.shtml",
+     "hora": "22/12 16h30"
+    },
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "A liberdade e os riscos de morar sozinho",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/deborah-bizarria/2026/12/a-liberdade-e-os-riscos-de-morar-sozinho.shtml",
+     "hora": "22/12 16h30"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-22T16:30-03:00"
   },
   {
    "assunto": "ABC faz amistoso contra o Santa Cruz de Natal nesta quarta-feira",
@@ -689,8 +727,8 @@
    "ultima_iso": "2026-12-22T15:09-03:00"
   },
   {
-   "assunto": "Aeronave apreendida em ação contra o tráfico será leiloada pela Polícia Civil com lance inicial de R$ 105 mil",
-   "secao": "brasil",
+   "assunto": "Aeroporto de Brasília prevê receber 256 mil passageiros durante semana da posse presidencial",
+   "secao": null,
    "n_fontes": 1,
    "fontes": [
     "g1"
@@ -700,26 +738,6 @@
    "manchetes": [
     {
      "veiculo": "g1",
-     "titulo": "Aeronave apreendida em ação contra o tráfico será leiloada pela Polícia Civil com lance inicial de R$ 105 mil",
-     "url": "https://g1.globo.com/to/tocantins/noticia/2026/12/22/aeronave-apreendida-em-acao-contra-o-trafico-sera-leiloada-pela-policia-civil-com-lance-inicial-de-r-105-mil.ghtml",
-     "hora": "22/12 14h43"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T14:43-03:00"
-  },
-  {
-   "assunto": "Aeroporto de Brasília prevê receber 256 mil passageiros durante semana da posse presidencial",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1 Política",
      "titulo": "Aeroporto de Brasília prevê receber 256 mil passageiros durante semana da posse presidencial",
      "url": "https://g1.globo.com/df/distrito-federal/noticia/2026/12/22/aeroporto-de-brasilia-preve-receber-256-mil-passageiros-durante-semana-da-posse-presidencial.ghtml",
      "hora": "22/12 16h21"
@@ -747,6 +765,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-22T15:03-03:00"
+  },
+  {
+   "assunto": "Aimorés entra em situação de emergência por falta de água após derramamento químico em Lajinha",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Aimorés entra em situação de emergência por falta de água após derramamento químico em Lajinha",
+     "url": "https://g1.globo.com/mg/vales-mg/noticia/2026/12/22/aimores-entra-em-situacao-de-emergencia-por-falta-de-agua-apos-derramamento-quimico-em-lajinha.ghtml",
+     "hora": "22/12 16h37"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-22T16:37-03:00"
   },
   {
    "assunto": "Al-Ahli x Al-Nassr - Supercopa da Arábia Saudita 2026 - globoesporte.com",
@@ -787,46 +825,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-22T14:48-03:00"
-  },
-  {
-   "assunto": "Alstom assina contrato de 107 milhões de euros para fornecimento de dez novos trens ao metrô de Salvador",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Alstom assina contrato de 107 milhões de euros para fornecimento de dez novos trens ao metrô de Salvador",
-     "url": "https://valor.globo.com/empresas/noticia/2026/12/22/alstom-assina-contrato-de-107-milhes-de-euros-para-fornecimento-de-dez-novos-trens-ao-metr-de-salvador.ghtml",
-     "hora": "22/12 15h36"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T15:36-03:00"
-  },
-  {
-   "assunto": "Aluno-soldado que passou mal durante treinamento da PM e foi parar na UTI apresenta melhora: 'Quase tiraram a vida dele', diz irmão",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Aluno-soldado que passou mal durante treinamento da PM e foi parar na UTI apresenta melhora: 'Quase tiraram a vida dele', diz irmão",
-     "url": "https://g1.globo.com/sp/sorocaba-jundiai/noticia/2026/12/22/aluno-soldado-que-passou-mal-durante-treinamento-da-pm-e-foi-parar-na-uti-apresenta-melhora-quase-tiraram-a-vida-dele-diz-irmao.ghtml",
-     "hora": "22/12 14h40"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T14:40-03:00"
   }
  ],
  "em_pautas": {
@@ -883,6 +881,12 @@
    "n_fontes": 2,
    "manchetes": [
     {
+     "veiculo": "Veja",
+     "titulo": "Defesa Civil emite alerta de calor extremo no Rio; temperaturas podem chegar aos 40°C",
+     "url": "https://veja.abril.com.br/agenda-verde/defesa-civil-emite-alerta-de-calor-extremo-no-rio-temperaturas-podem-chegar-aos-40c/",
+     "hora": "22/12 16h31"
+    },
+    {
      "veiculo": "Jovem Pan",
      "titulo": "Defesa Civil emite alerta severo após Rio entrar em calor nível 4",
      "url": "https://jovempan.com.br/brasil/defesa-civil-emite-alerta-severo-apos-rio-entrar-em-calor-nivel-4/",
@@ -893,6 +897,18 @@
      "titulo": "Rio entra em Calor 4, penúltimo nível da escala, e prefeito faz alerta",
      "url": "https://veja.abril.com.br/brasil/rio-entra-em-calor-4-penultimo-nivel-da-escala-e-prefeito-faz-alerta/",
      "hora": "22/12 15h18"
+    }
+   ]
+  },
+  "lula-troca-chanceler-itamaraty": {
+   "secao": "politica",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Marcos Pereira rejeita ministério, mas nega pressão e diz desejar que ‘governo vá bem’",
+     "url": "https://veja.abril.com.br/politica/marcos-pereira-rejeita-ministerio-mas-nega-pressao-e-diz-desejar-que-governo-va-bem/",
+     "hora": "22/12 15h20"
     }
    ]
   },
@@ -911,6 +927,12 @@
      "titulo": "Recuperação judicial: Casas Bahia quer desconto de 80% e 15 anos para pagar",
      "url": "https://www.metropoles.com/colunas/dinheiro-e-negocios/recuperacao-judicial-casas-bahia-quer-desconto-de-80-e-15-anos-para-pagar",
      "hora": "22/12 15h33"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Exclusivo: Credores questionam plano da Casas Bahia e veem ‘pegadinha’",
+     "url": "https://valor.globo.com/empresas/noticia/2026/12/22/exclusivo-credores-questionam-plano-da-casas-bahia-e-veem-pegadinha.ghtml",
+     "hora": "22/12 16h36"
     }
    ]
   },
@@ -955,6 +977,30 @@
      "hora": "22/12 16h00"
     }
    ]
+  },
+  "spacex-starship-lancamento-adiado-vazamento": {
+   "secao": "economia",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "AO VIVO: acompanhe o retorno da Starship e a tentativa de captura da SpaceX no 16º voo",
+     "url": "https://www.cnnbrasil.com.br/ciencia/ao-vivo-acompanhe-o-retorno-da-starship-e-a-tentativa-de-captura-da-spacex-no-16o-voo/",
+     "hora": "22/12 16h22"
+    }
+   ]
+  },
+  "neymar-renova-santos-ate-2027": {
+   "secao": "esportes",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "A repercussão mundial da renovação de Neymar com o Santos",
+     "url": "https://veja.abril.com.br/esporte/a-repercussao-mundial-da-renovacao-de-neymar-com-o-santos/",
+     "hora": "22/12 16h39"
+    }
+   ]
   }
  },
  "novos_relatos": {
@@ -968,7 +1014,7 @@
    "ultima": "22/12 15h56",
    "ultima_iso": "2026-12-22T15:56-03:00",
    "pauta_atualizada_em": "2026-12-22T06:52-03:00",
-   "horas_sem_atualizar": 9.6,
+   "horas_sem_atualizar": 9.8,
    "principal": true,
    "manchetes": [
     {
@@ -989,7 +1035,7 @@
    "ultima": "22/12 10h34",
    "ultima_iso": "2026-12-22T10:34-03:00",
    "pauta_atualizada_em": "2026-12-21T18:48-03:00",
-   "horas_sem_atualizar": 21.7,
+   "horas_sem_atualizar": 21.9,
    "principal": true,
    "manchetes": [
     {
@@ -1010,7 +1056,7 @@
    "ultima": "22/12 15h20",
    "ultima_iso": "2026-12-22T15:20-03:00",
    "pauta_atualizada_em": "2026-12-22T14:48-03:00",
-   "horas_sem_atualizar": 1.7,
+   "horas_sem_atualizar": 1.9,
    "principal": true,
    "manchetes": [
     {
@@ -1035,7 +1081,7 @@
    "ultima": "22/12 15h59",
    "ultima_iso": "2026-12-22T15:59-03:00",
    "pauta_atualizada_em": "2026-12-22T06:52-03:00",
-   "horas_sem_atualizar": 9.6,
+   "horas_sem_atualizar": 9.8,
    "principal": true,
    "manchetes": [
     {
@@ -1086,7 +1132,7 @@
    "ultima": "22/12 11h20",
    "ultima_iso": "2026-12-22T11:20-03:00",
    "pauta_atualizada_em": "2026-12-22T10:48-03:00",
-   "horas_sem_atualizar": 5.7,
+   "horas_sem_atualizar": 5.9,
    "principal": true,
    "manchetes": [
     {
@@ -1107,7 +1153,7 @@
    "ultima": "22/12 13h31",
    "ultima_iso": "2026-12-22T13:31-03:00",
    "pauta_atualizada_em": "2026-12-21T18:07-03:00",
-   "horas_sem_atualizar": 22.3,
+   "horas_sem_atualizar": 22.5,
    "principal": false,
    "manchetes": [
     {
@@ -1128,7 +1174,7 @@
    "ultima": "22/12 15h39",
    "ultima_iso": "2026-12-22T15:39-03:00",
    "pauta_atualizada_em": "2026-12-22T06:11-03:00",
-   "horas_sem_atualizar": 10.3,
+   "horas_sem_atualizar": 10.5,
    "principal": true,
    "manchetes": [
     {
@@ -1149,7 +1195,7 @@
    "ultima": "22/12 14h11",
    "ultima_iso": "2026-12-22T14:11-03:00",
    "pauta_atualizada_em": "2026-12-21T13:56-03:00",
-   "horas_sem_atualizar": 26.5,
+   "horas_sem_atualizar": 26.7,
    "principal": false,
    "manchetes": [
     {
@@ -1164,19 +1210,25 @@
    "n": 5,
    "n_fontes": 5,
    "fontes": [
-    "cnn",
     "estadao",
     "folha",
     "gp",
-    "met"
+    "met",
+    "valor"
    ],
-   "n_fontes_90min": 2,
-   "ultima": "22/12 15h41",
-   "ultima_iso": "2026-12-22T15:41-03:00",
+   "n_fontes_90min": 3,
+   "ultima": "22/12 16h36",
+   "ultima_iso": "2026-12-22T16:36-03:00",
    "pauta_atualizada_em": "2026-12-22T08:50-03:00",
-   "horas_sem_atualizar": 7.6,
+   "horas_sem_atualizar": 7.8,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Exclusivo: Credores questionam plano da Casas Bahia e veem ‘pegadinha’",
+     "url": "https://valor.globo.com/empresas/noticia/2026/12/22/exclusivo-credores-questionam-plano-da-casas-bahia-e-veem-pegadinha.ghtml",
+     "hora": "22/12 16h36"
+    },
     {
      "veiculo": "Gazeta do Povo Economia",
      "titulo": "Casas Bahia pede desconto de 80% em parte das dívidas para recuperar contas",
@@ -1196,12 +1248,6 @@
      "hora": "22/12 13h10"
     },
     {
-     "veiculo": "CNN Brasil",
-     "titulo": "Casas Bahia apresenta plano de recuperação judicial para renegociar R$ 17,3 bilhões",
-     "url": "https://www.cnnbrasil.com.br/economia/money/negocios/casas-bahia-apresenta-plano-de-recuperacao-judicial-para-renegociar-r-173-bilhoes/",
-     "hora": "22/12 12h18"
-    },
-    {
      "veiculo": "Folha Mercado",
      "titulo": "Casas Bahia divulga plano de recuperação judicial e propõe renegociar dívida",
      "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/casas-bahia-divulga-plano-de-recuperacao-judicial-e-propoe-renegociar-divida.shtml",
@@ -1219,7 +1265,7 @@
    "ultima": "22/12 13h30",
    "ultima_iso": "2026-12-22T13:30-03:00",
    "pauta_atualizada_em": "2026-12-22T05:05-03:00",
-   "horas_sem_atualizar": 11.4,
+   "horas_sem_atualizar": 11.6,
    "principal": false,
    "manchetes": [
     {
@@ -1240,7 +1286,7 @@
    "ultima": "22/12 16h00",
    "ultima_iso": "2026-12-22T16:00-03:00",
    "pauta_atualizada_em": "2026-12-22T02:57-03:00",
-   "horas_sem_atualizar": 13.5,
+   "horas_sem_atualizar": 13.7,
    "principal": false,
    "manchetes": [
     {
@@ -1252,18 +1298,25 @@
    ]
   },
   "neymar-renova-santos-ate-2027": {
-   "n": 2,
-   "n_fontes": 1,
+   "n": 3,
+   "n_fontes": 2,
    "fontes": [
-    "ge"
+    "ge",
+    "veja"
    ],
    "n_fontes_90min": 1,
-   "ultima": "22/12 14h00",
-   "ultima_iso": "2026-12-22T14:00-03:00",
+   "ultima": "22/12 16h39",
+   "ultima_iso": "2026-12-22T16:39-03:00",
    "pauta_atualizada_em": "2026-12-21T21:16-03:00",
-   "horas_sem_atualizar": 19.2,
+   "horas_sem_atualizar": 19.4,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "A repercussão mundial da renovação de Neymar com o Santos",
+     "url": "https://veja.abril.com.br/esporte/a-repercussao-mundial-da-renovacao-de-neymar-com-o-santos/",
+     "hora": "22/12 16h39"
+    },
     {
      "veiculo": "ge",
      "titulo": "Reforço do Avaí já teve multa rescisória maior que a de Neymar no Santos e foi interesse de Barcelona",
@@ -1288,7 +1341,7 @@
    "ultima": "22/12 13h36",
    "ultima_iso": "2026-12-22T13:36-03:00",
    "pauta_atualizada_em": "2026-12-22T10:27-03:00",
-   "horas_sem_atualizar": 6.0,
+   "horas_sem_atualizar": 6.2,
    "principal": false,
    "manchetes": [
     {
@@ -1310,7 +1363,7 @@
    "ultima": "22/12 14h03",
    "ultima_iso": "2026-12-22T14:03-03:00",
    "pauta_atualizada_em": "2026-12-22T10:15-03:00",
-   "horas_sem_atualizar": 6.2,
+   "horas_sem_atualizar": 6.4,
    "principal": false,
    "manchetes": [
     {
@@ -1327,27 +1380,6 @@
     }
    ]
   },
-  "marcos-pereira-recusa-ministerio-lula": {
-   "n": 1,
-   "n_fontes": 1,
-   "fontes": [
-    "im"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "22/12 14h47",
-   "ultima_iso": "2026-12-22T14:47-03:00",
-   "pauta_atualizada_em": "2026-12-22T14:14-03:00",
-   "horas_sem_atualizar": 2.2,
-   "principal": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Marcos Pereira recusa convite de Lula para ministério e cita eleitores de direita",
-     "url": "https://www.infomoney.com.br/politica/marcos-pereira-recusa-convite-de-lula-para-ministerio-e-cita-eleitores-de-direita/",
-     "hora": "22/12 14h47"
-    }
-   ]
-  },
   "maradona-condenados-equipe-medica": {
    "n": 3,
    "n_fontes": 3,
@@ -1360,7 +1392,7 @@
    "ultima": "22/12 16h12",
    "ultima_iso": "2026-12-22T16:12-03:00",
    "pauta_atualizada_em": "2026-12-22T14:35-03:00",
-   "horas_sem_atualizar": 1.9,
+   "horas_sem_atualizar": 2.1,
    "principal": false,
    "manchetes": [
     {
@@ -1384,19 +1416,25 @@
    ]
   },
   "rio-calor-nivel-4-natal": {
-   "n": 2,
+   "n": 3,
    "n_fontes": 2,
    "fontes": [
     "jp",
     "veja"
    ],
    "n_fontes_90min": 2,
-   "ultima": "22/12 16h02",
-   "ultima_iso": "2026-12-22T16:02-03:00",
+   "ultima": "22/12 16h31",
+   "ultima_iso": "2026-12-22T16:31-03:00",
    "pauta_atualizada_em": "2026-12-22T14:24-03:00",
-   "horas_sem_atualizar": 2.1,
+   "horas_sem_atualizar": 2.3,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Defesa Civil emite alerta de calor extremo no Rio; temperaturas podem chegar aos 40°C",
+     "url": "https://veja.abril.com.br/agenda-verde/defesa-civil-emite-alerta-de-calor-extremo-no-rio-temperaturas-podem-chegar-aos-40c/",
+     "hora": "22/12 16h31"
+    },
     {
      "veiculo": "Jovem Pan",
      "titulo": "Defesa Civil emite alerta severo após Rio entrar em calor nível 4",
@@ -2062,7 +2100,7 @@
     },
     {
      "veiculo": "g1",
-     "titulo": "Jovem morre com mpox, e Goiás registra primeira morte pela doença",
+     "titulo": "Goiás registra a primeira morte por mpox no estado",
      "url": "https://g1.globo.com/go/goias/noticia/2026/12/22/goias-confirma-primeira-morte-por-mpox.ghtml",
      "hora": "22/12 15h14"
     }
@@ -2096,13 +2134,13 @@
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
   "g1 Política": "ok: 100 itens, 11 nas últimas 10 h",
-  "g1 Economia": "ok: 100 itens, 5 nas últimas 10 h",
+  "g1 Economia": "ok: 100 itens, 6 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 8 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 2 nas últimas 10 h",
   "ge": "ok: 100 itens, 100 nas últimas 10 h",
-  "Folha Poder": "ok: 100 itens, 12 nas últimas 10 h",
-  "Folha Mercado": "ok: 100 itens, 23 nas últimas 10 h",
-  "Folha Cotidiano": "ok: 100 itens, 21 nas últimas 10 h",
+  "Folha Poder": "ok: 100 itens, 13 nas últimas 10 h",
+  "Folha Mercado": "ok: 100 itens, 24 nas últimas 10 h",
+  "Folha Cotidiano": "ok: 100 itens, 20 nas últimas 10 h",
   "Folha Mundo": "ok: 100 itens, 9 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 1 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 5 nas últimas 10 h",
@@ -2115,12 +2153,12 @@
   "Estadão Brasil": "ok: 20 itens, 4 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 3 nas últimas 10 h",
   "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
-  "Valor Econômico": "ok: 100 itens, 95 nas últimas 10 h",
+  "Valor Econômico": "ok: 100 itens, 96 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
-  "Nexo": "ok: 20 itens, 1 nas últimas 10 h",
+  "Nexo": "ok: 20 itens, 2 nas últimas 10 h",
   "DW Brasil": "ok: 59 itens, 10 nas últimas 10 h",
-  "Gazeta do Povo República": "ok: 44 itens, 12 nas últimas 10 h",
+  "Gazeta do Povo República": "ok: 46 itens, 15 nas últimas 10 h",
   "Gazeta do Povo Economia": "ok: 30 itens, 9 nas últimas 10 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 10 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 10 h",
