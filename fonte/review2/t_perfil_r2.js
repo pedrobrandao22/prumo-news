@@ -115,6 +115,19 @@ const fileira = p => ev(p, () => [...document.querySelectorAll('#v-me .vn-pf .pf
   ok(/^Falta o código do convite/.test(await ev(B, () => document.querySelector('#lerro').textContent)), 'criar conta sem código: fala do código do convite');
   await ev(B, () => closeLayer());
 
+  // 229 (22/12, pedido do Pedro): o Perfil abre sempre na 1ª aba (Publicações), mesmo depois de passar pelos Ajustes
+  const p9 = await ev(A, async () => { const sel = () => (document.querySelector('#v-me .vn-abas [aria-selected="true"]') || { dataset: {} }).dataset.vnpfaba, w = ms => new Promise(r => setTimeout(r, ms));
+    if (document.querySelector('#layer').innerHTML) closeLayer();
+    try { localStorage.setItem('prumo-pf-aba', 'conta') } catch (e) {}   // o que ficou guardado em quem usou a versão antiga
+    go('capa'); await w(80); go('me'); renderMe(); await w(150); const ini = sel();
+    document.querySelector('#v-me [data-vnpfaba="conta"]').click(); await w(200); const naConta = sel(), fica = PF_ABA;
+    go('capa'); await w(100); go('me'); renderMe(); await w(200); const volta = sel();
+    document.querySelector('#v-me [data-vnpfaba="resp"]').click(); await w(150); const resp = sel();
+    go('capa'); await w(100); go('me'); renderMe(); await w(200);
+    return { ini, naConta, fica, volta, resp, volta2: sel(), ini0: pf229Ini() } });
+  ok(p9.ini === 'posts' && p9.ini0 === 'posts', '229: o Perfil abre em Publicações mesmo com "Ajustes" guardado da versão antiga', JSON.stringify(p9));
+  ok(p9.naConta === 'conta' && p9.fica === 'conta' && p9.volta === 'posts' && p9.resp === 'resp' && p9.volta2 === 'posts', '229: a aba escolhida vale enquanto se está no Perfil; ao sair e voltar, Publicações', JSON.stringify(p9));
+
   ok(!A._erros.length && !B._erros.length, 'sem erros ' + A._erros.concat(B._erros).join('|'));
   const R = U.resumo(); console.log(`\nRESUMO t_perfil_r2: ${R.OKS} ok, ${R.FALHAS} falhas`);
   await b.close(); srv.kill(); process.exit(R.FALHAS ? 1 : 0) })().catch(e => { console.error(e); process.exit(2) });

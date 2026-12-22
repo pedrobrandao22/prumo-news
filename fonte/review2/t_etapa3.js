@@ -12,7 +12,7 @@ const fs = require('fs');
   f.pautas.find(p => p.id === 'estudiantes-flamengo-semi-libertadores').status = 'ao_vivo';
   fs.writeFileSync(__dirname + '/../site/feed.json', JSON.stringify(f));
   const srv = U.servir('site', 8778); await sleep(800);
-  const H = await require('../harness').criar(); { const _pg = H.pagina; H.pagina = async (...a) => { const p = await _pg(...a); await p.context().addInitScript(() => { try { localStorage.setItem('prumo-pf-aba', 'conta') } catch (e) { } }); return p } }
+  const H = await require('../harness').criar(); { const _pg = H.pagina; H.pagina = async (...a) => { const p = await _pg(...a); await p.context().addInitScript(() => { try { localStorage.setItem('prumo-teste-pf-aba', 'conta') } catch (e) { } }); return p } }
   const a = await H.criarConta('a@x', '123456'), b2 = await H.criarConta('b@x', '123456');
   await H.sql(`insert into public.membros(uid,nome,papel) values ($1,'Pedro','admin'),($2,'Ana','membro')`, [a, b2]);
   const br = await U.navegador();

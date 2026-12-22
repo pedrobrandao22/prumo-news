@@ -13,7 +13,7 @@ async function fecha(p) { if (await p.$('#layer .sheet, #layer2 .sheet')) { awai
 (async () => {
   U.feedFresco('site');
   const srv = U.servir('site', 8773); await sleep(800);
-  const H = await require('./harness').criar(); { const _pg = H.pagina; H.pagina = async (...a) => { const p = await _pg(...a); await p.context().addInitScript(() => { try { localStorage.setItem('prumo-pf-aba', 'conta') } catch (e) { } }); return p } }
+  const H = await require('./harness').criar(); { const _pg = H.pagina; H.pagina = async (...a) => { const p = await _pg(...a); await p.context().addInitScript(() => { try { localStorage.setItem('prumo-teste-pf-aba', 'conta') } catch (e) { } }); return p } }
   const nomes = ['Pedro', 'Ana', 'Caio', 'Dani', 'Edu Lima'];
   const uids = [];
   for (let i = 0; i < nomes.length; i++) uids.push(await H.criarConta(`u${i}@x.com`, '123456'));
