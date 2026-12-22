@@ -386,6 +386,11 @@ def _titulo(p):
     return str((p.get("neutro") or {}).get("titulo") or "")
 
 
+def _nome_arq(f):
+    import urllib.parse
+    return re.sub(r"[^a-z0-9]+", " ", F.norm(urllib.parse.unquote(str((f or {}).get("url") or "").split("/")[-1]))).strip()
+
+
 def _ordem(k, fotos):
     """Primeiro a foto cujo arquivo COMEÇA pelo termo ("Flávio Bolsonaro - … (cropped)" antes de "Ato pró-Flávio Bolsonaro
     em Campinas"): é a foto do próprio assunto, não de um evento sobre ele. O resto fica na ordem em que foi guardado."""
@@ -442,7 +447,10 @@ def aplica(pautas, banco, FA, tem_propria=None, raiz=None):
         if not isinstance(pid, str) or (tem_propria and tem_propria(p)): continue
         fora = fora_da_pauta(p); cs = [(t, f) for t, f in candidatas(p, banco, raiz) if f["url"] not in fora]
         if not cs: continue
-        t0 = cs[0][0]; prim = [c for c in cs if c[0] == t0][:4]            # as 4 melhores do 1º termo: rodízio fixo por notícia
+        t0 = cs[0][0]; k0 = re.sub(r"[^a-z0-9]+", " ", chave(t0)).strip()
+        # rodízio fixo por notícia, só entre as fotos do PRÓPRIO assunto (arquivo que começa pelo termo); foto de evento sobre
+        # o assunto ("Ato pró-Fulano") fica para depois (22/12: o rodízio entre as 4 primeiras punha a praça no lugar do senador)
+        prim = [c for c in cs if c[0] == t0 and _nome_arq(c[1]).startswith(k0)][:4] or cs[:1]
         k = sum(ord(c) for c in pid) % len(prim)
         cs = prim[k:] + prim[:k] + [c for c in cs if c not in prim]
         for termo, f in cs:
