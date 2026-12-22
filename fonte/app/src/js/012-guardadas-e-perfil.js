@@ -1,7 +1,6 @@
 /* ---------- guardadas e perfil ---------- */
 let ABA_G=lsGet("prumo-abag","minhas");
 function linhaSalva(pid,s,sub,extra=""){return `<li><button type="button" class="svr" data-open="${esc(pid)}"><span class="svt paper" data-sec="${esc(s.secao||"politica")}">${svgOf(s.imagem)}</span><span class="svx"><b>${esc(s.titulo||"Notícia")}</b><span>${sub}</span>${extra}</span></button></li>`}
-function itensLista(){const out=[];Object.entries(S.listas||{}).forEach(([u,m])=>Object.entries(m||{}).forEach(([pid,x])=>{if(x&&typeof x==="object")out.push({...x,pid,com:u,uid:x.uid===S.uid?S.uid:u})}));return out.sort((a,b)=>(b.at||0)-(a.at||0))}
 function renderSaved(){
   const v=$("#v-saved"),nossa=[],tem=false;if(!tem&&ABA_G==="nossa")ABA_G="minhas";if(tem&&!renderSaved._ok){const nm=Object.values(S.salvos).filter(Boolean).length,nn=nossa.length;if(ABA_G==="minhas"&&!nm&&nn)ABA_G="nossa";else if(ABA_G==="nossa"&&!nn&&nm)ABA_G="minhas"}if(S.amigosOk)renderSaved._ok=true;
   const items=Object.entries(S.salvos).filter(([,x])=>x).sort((a,b)=>b[1].at-a[1].at);

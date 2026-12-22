@@ -80,11 +80,6 @@ function atualizarEmDia(){
   /* 20/11 (testador): depois de rolar o Feed inteiro, "Faltam 24 notícias para ficar em dia" soava como cobrança sem caminho */
   el.innerHTML=faltam?`<span>Você chegou ao fim do Feed. ${faltam===1?"Uma notícia você ainda não abriu":faltam+" notícias você ainda não abriu"}: o resumo de cada uma está nos cartões acima.</span><button type="button" class="btn ghost" data-cinco>Ler as principais em 5 minutos</button>`:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><b>Você está em dia</b><span>Leu todas as notícias desta edição. Quando houver novidade, ela aparece aqui de novo.</span>${fimExtras()}`;
 }
-function renderChg(){
-  const m=FEED.mudancas;const box=$("#chg");
-  if(FILTRO!=="tudo"||!m||!(m.itens||[]).length){box.innerHTML="";return}
-  box.innerHTML=`<div class="chg gut"><h4>${esc(m.titulo||"O que mudou")}</h4><ul>${m.itens.slice(0,8).map(i=>`<li><button type="button" data-goto="${esc(i.pid)}"><em class="${esc(i.tipo)}">${i.tipo==="nova"?"Nova":i.tipo==="atualizada"?"Atualizada":"Saiu"}</em><span>${esc(i.texto||pautaById(i.pid)?.neutro?.titulo||"")}</span></button></li>`).join("")}</ul></div>`;
-}
 
 function renderFeed(){
   if(!FEED)return;
