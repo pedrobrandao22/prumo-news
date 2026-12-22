@@ -151,4 +151,9 @@ sin = [FA2[k]["dh"] for k in ("x1", "x2", "x3")]
 ok(len({FA2[k]["url"] for k in ("x1", "x2", "x3")}) == 3 and not any(B.perto(a, b) for i, a in enumerate(sin) for b in sin[i + 1:]), "três notícias, três imagens diferentes (nem a mesma em outro arquivo)", sin)
 ok(FA2["x3"]["url"].endswith("/p2.jpg"), "x3 pula a foto do Planalto que é igual ao retrato já usado")
 ok(FA2["x4"] is None, "a foto do acervo antigo igual a uma já usada sai (a notícia recebe outra do acervo)")
+# 9. categoria do Commons com o nome do termo: não depende do buscador
+apic = lambda par: {"query": {"pages": [pag(1, "Plenario 2026 (123).jpg", autor="Zeca Ribeiro"), pag(2, "Motta logo.jpg"), pag(3, "Sessao solene.jpg", lic="CC BY-NC 2.0")]}} if par.get("gcmtitle") == "Category:Hugo Motta" else {"batchcomplete": True}
+rc = B.busca_categoria("Hugo Motta", 4, set(), api=apic)
+ok([x["url"].split("/")[-1] for x in rc] == ["Plenario_2026_(123).jpg"] and rc[0]["alt"] == "Foto de arquivo: Hugo Motta", "categoria: aceita arquivo sem o nome escrito, mantém licença e filtros", rc)
+ok(B.busca_categoria("Nome Sem Categoria", 4, set(), api=apic) == [] and B.busca_categoria("X Y", 4, set(), api=falha) is None, "categoria que não existe: vazio; rede fora: None")
 print(f"test_fotos_busca_2112: {N[0]} ok")

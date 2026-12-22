@@ -63,15 +63,16 @@ def validas(e, raiz=None):
     return [f for f in fs if raiz is None or os.path.exists(os.path.join(raiz, f["local"]))]
 
 
-def avalia(pag, termo, vistos):
-    """Uma página do resultado do Commons → foto (com "_n", a nota) ou None."""
+def avalia(pag, termo, vistos, confia=False):
+    """Uma página do resultado do Commons → foto (com "_n", a nota) ou None. confia=True: o arquivo veio da categoria
+    que tem o nome do termo, então o termo não precisa estar escrito no arquivo."""
     ii = (pag.get("imageinfo") or [{}])[0]; md = ii.get("extmetadata") or {}
     tit = F.norm(pag.get("title", "")).replace("_", " ")
     desc = F.norm(F.limpa((md.get("ImageDescription") or {}).get("value")) or "")[:500]
     cats = F.norm((md.get("Categories") or {}).get("value") or "")
     ws = palavras(termo)
     tudo = f"{tit} {desc} {cats}"
-    if not ws or not all(re.search(r"\b" + re.escape(w), tudo) for w in ws): return None
+    if not ws or (not confia and not all(re.search(r"\b" + re.escape(w), tudo) for w in ws)): return None
     if RUIM.search(tit) or RUIM.search(cats) or F.NEGADAS.search(tit): return None
     if any(b in tit for b in F.BLOQUEADAS): return None
     if ii.get("mime") not in ("image/jpeg", "image/webp"): return None
@@ -88,7 +89,7 @@ def avalia(pag, termo, vistos):
          "alt": "Foto de arquivo: " + termo, "_ret": h > w * 1.1}
     if F.bloqueada(f): return None
     no_nome = sum(1 for x in ws if re.search(r"\b" + re.escape(x), tit))
-    if len(ws) == 1 and not no_nome: return None                 # termo de uma palavra só ("Nvidia", "Pix"): tem de estar no NOME do arquivo
+    if len(ws) == 1 and not no_nome and not confia: return None                 # termo de uma palavra só ("Nvidia", "Pix"): tem de estar no NOME do arquivo
     n = 4 * no_nome / len(ws)                                   # o termo no NOME do arquivo vale mais que só na descrição
     n += 1 if w >= h * 1.2 else 0                                # deitada cabe melhor na Capa
     n += 1 if re.search(r"cropped|official|oficial", tit) else 0
@@ -96,6 +97,31 @@ def avalia(pag, termo, vistos):
     n += 1 if re.search(r"\b20(1[5-9]|2\d)\b", tit + " " + desc[:120]) else 0  # foto recente
     f["_n"] = n
     return f
+
+
+def busca_categoria(termo, n, vistos, api=None):
+    """Fotos da categoria do Commons que tem o nome do termo ("Category:Hugo Motta"). Não usa o buscador do Commons (que
+    recusa pedidos quando está ocupado) e costuma trazer a foto certa de pessoa, lugar ou objeto com nome próprio.
+    [] se a categoria não existe; None se a rede falhou."""
+    api = api or F.api
+    try:
+        d = api({"action": "query", "generator": "categorymembers", "gcmtitle": "Category:" + termo.strip(), "gcmtype": "file", "gcmlimit": "60",
+                 "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiextmetadatafilter": "Artist|LicenseShortName|ImageDescription|Categories"})
+    except Exception as e:
+        print("  categoria falhou:", termo, repr(e)[:80]); return None
+    if not isinstance(d, dict) or d.get("error"): return None
+    out = []
+    for i, pag in enumerate((d.get("query") or {}).get("pages") or []):
+        f = avalia(pag, termo, vistos, confia=True)
+        if f: f["_n"] -= i * 0.01; out.append(f)
+    out.sort(key=lambda x: -x["_n"])
+    res = []
+    for f in out:
+        if sum(1 for x in res if x.get("autor") == f.get("autor")) >= 2: continue
+        res.append({k: v for k, v in f.items() if k != "_n"})
+        if len(res) >= n: break
+    if out: print(f"  {termo}: {len(out)} fotos na categoria do Commons")
+    return res
 
 
 def busca(termo, n, vistos, pular=0, api=None):
@@ -481,13 +507,15 @@ def main(argv):
     for k, termo, falta, pular in plano(feed, banco, agora, raiz, extras):
         if not E["baixar"] or E["restam"] <= 0 or PAROU[0] or time.time() - t0 > float(opts["--minutos"]) * 60: break
         e = T[k]
-        achadas = None if falhas >= 3 else busca(termo, falta * 2, vistos | fora_tudo, pular)
-        commons_ok = achadas is not None
-        if not commons_ok:                                       # o Commons falhou: não conta como busca feita, mas a 2ª fonte segue
+        da_cat = (busca_categoria(termo, falta * 2, vistos | fora_tudo) or []) if not pular else []   # 1º a categoria com o nome do termo
+        achadas = None if (falhas >= 3 or len(da_cat) >= falta) else busca(termo, falta * 2, vistos | fora_tudo | {f["url"] for f in da_cat}, pular)
+        commons_ok = achadas is not None or len(da_cat) >= falta
+        if da_cat: achadas = da_cat + (achadas or [])
+        if not commons_ok:                                       # o buscador do Commons falhou: não conta como busca feita; categoria e 2ª fonte seguem
             if falhas < 3:
                 falhas += 1
-                if falhas >= 3: print("  3 buscas do Commons falharam: nesta execução segue só a Agência Brasil")
-            achadas = []
+                if falhas >= 3: print("  3 buscas do Commons falharam: nesta execução seguem só as categorias e a Agência Brasil")
+            achadas = achadas or []
         novas = 0
         for f in achadas:
             if novas >= falta or E["restam"] <= 0: break
