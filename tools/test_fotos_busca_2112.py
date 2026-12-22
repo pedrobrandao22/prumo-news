@@ -156,4 +156,19 @@ apic = lambda par: {"query": {"pages": [pag(1, "Plenario 2026 (123).jpg", autor=
 rc = B.busca_categoria("Hugo Motta", 4, set(), api=apic)
 ok([x["url"].split("/")[-1] for x in rc] == ["Plenario_2026_(123).jpg"] and rc[0]["alt"] == "Foto de arquivo: Hugo Motta", "categoria: aceita arquivo sem o nome escrito, mantém licença e filtros", rc)
 ok(B.busca_categoria("Nome Sem Categoria", 4, set(), api=apic) == [] and B.busca_categoria("X Y", 4, set(), api=falha) is None, "categoria que não existe: vazio; rede fora: None")
+# 10. fotos oficiais (Senado, STF, TSE): lista pública, licença conferida foto a foto
+LF = json.dumps({"title": "Uploads from Senado Federal", "items": [
+    {"title": "Plenário do Senado", "link": "https://www.flickr.com/photos/agenciasenado/55722781063/", "media": {"m": "https://live.staticflickr.com/65535/55722781063_22639d1d20_m.jpg"}, "description": "<p><a href='x'>Senado Federal</a> posted a photo:</p><p>Em pronunciamento, à bancada, senador Fulano de Tal (PT-CE). Foto: Zé Lima/Agência Senado</p>"},
+    {"title": "Sem mídia", "link": "https://www.flickr.com/photos/agenciasenado/1/", "media": {"m": "https://outro.site/x.jpg"}}]})
+its = B.flk_lista(LF, "Agência Senado")
+ok(len(its) == 1 and its[0]["img"].endswith("_b.jpg") and "Fulano de Tal" in its[0]["legenda"] and "Senado Federal" in its[0]["legenda"] and "posted a photo" not in its[0]["legenda"], "oficiais: lê a lista, troca para o tamanho grande, limpa a legenda", its)
+indf, nf = B.flk_atualiza({}, AG, lambda u: LF if "49143546" in u else json.dumps({"items": []}))
+ok(nf == 1 and [c["titulo"] for c in B.ebc_candidatas("Fulano de Tal", indf, set())] == ["Plenário do Senado"] and B.ebc_candidatas("Senado Federal", indf, set()), "oficiais: índice e busca pelo nome da legenda ou da casa")
+ok(B.flk_atualiza(indf, AG + timedelta(minutes=20), lambda u: 1 / 0)[1] == 0, "oficiais: índice atualizado há menos de 1 h não vai ao site")
+pagf = lambda lic: '<a href="https://creativecommons.org/licenses/x" rel="license noopener noreferrer" title="' + lic + '" target="_newtab">x</a> Foto: Zé Lima/Agência Senado'
+f = B.flk_foto(its[0], "Fulano de Tal", lambda u: pagf("CC BY-SA 4.0"))
+ok(f and f["licenca"] == "CC BY-SA 4.0" and f["fonte"] == "Agência Senado" and "Zé Lima/Agência Senado" in f["credito"] and f["url"].endswith("_b.jpg"), "oficiais: foto com licença livre e crédito do fotógrafo", f)
+ok(B.flk_foto(its[0], "x", lambda u: pagf("Public Domain Work")) is not None, "oficiais: domínio público entra")
+for ruim in ("CC BY-ND 4.0", "CC BY-NC 2.0", "All rights reserved", ""):
+    ok(B.flk_foto(its[0], "x", lambda u: pagf(ruim) if ruim else "<html>sem licença</html>") is None, "oficiais: licença que não é livre fica de fora", ruim)
 print(f"test_fotos_busca_2112: {N[0]} ok")

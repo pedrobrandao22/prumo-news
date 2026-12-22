@@ -59,6 +59,7 @@ jobs:
           git add fotos-arquivo.json
           if [ -f fotos-busca.json ]; then git add fotos-busca.json; fi
           if [ -f fotos-ebc.json ]; then git add fotos-ebc.json; fi
+          if [ -f fotos-oficiais.json ]; then git add fotos-oficiais.json; fi
           if [ -d acervo ]; then git add acervo; fi
           git checkout -q -- m 2>/dev/null || true; git clean -fdq m 2>/dev/null || true
           git diff --cached --quiet && exit 0
