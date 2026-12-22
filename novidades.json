@@ -1,32 +1,76 @@
 {
- "gerado": "2026-12-22T11:21-03:00",
+ "gerado": "2026-12-22T11:32-03:00",
  "desde": "2026-12-22T10:38-03:00",
  "feed_atualizado_em": "2026-12-22T11:13:00-03:00",
  "resumo": {
-  "manchetes": 146,
-  "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 127,
-  "pautas_com_novidade": 5,
-  "pautas_com_novidade_3_fontes": 1,
-  "pautas_com_relatos": 16,
-  "acionar_itens": 0,
-  "ja_avaliados": 4
+  "manchetes": 184,
+  "assuntos_novos_relevantes": 1,
+  "assuntos_novos": 154,
+  "pautas_com_novidade": 6,
+  "pautas_com_novidade_3_fontes": 2,
+  "pautas_com_relatos": 17,
+  "acionar_itens": 2,
+  "ja_avaliados": 3
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (127 assuntos fora do feed, 16 pautas com relatos, 4 já vistos por uma rodada)",
- "acionar_itens": [],
- "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
- "novos": [
+ "acionar": true,
+ "acionar_motivo": "pauta pf-buscas-flavio-bolsonaro-willer-tomaz: 6 veículos em 90 min depois da última atualização; assunto novo: 3 veículos em 90 min (politica) — hoje só breve",
+ "acionar_itens": [
   {
-   "assunto": "Celina Leão envia projeto de lei que viabiliza acordo para salvar o BRB",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "antag",
-    "met"
+   "tipo": "pauta",
+   "pid": "pf-buscas-flavio-bolsonaro-willer-tomaz",
+   "titulo": "Veja o que foi apreendido pela PF em ação que mira Willer Tomaz e Flávio",
+   "n_fontes": 7,
+   "motivo": "pauta pf-buscas-flavio-bolsonaro-willer-tomaz: 6 veículos em 90 min depois da última atualização",
+   "acao": "atualiza: pf-buscas-flavio-bolsonaro-willer-tomaz",
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Veja o que foi apreendido pela PF em ação que mira Willer Tomaz e Flávio",
+     "url": "https://www.metropoles.com/colunas/mirelle-pinheiro/veja-o-que-foi-apreendido-pela-pf-em-acao-que-mira-willer-tomaz-e-flavio",
+     "hora": "22/12 11h23"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Indicação do PL e relação profissional com Willer: quem é o ex-presidente da Loterj que foi alvo de operação que também mirou Flávio Bolsonaro",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/12/22/indicacao-do-pl-e-relacao-profissional-com-willer-quem-e-o-ex-presidente-da-loterj-que-foi-alvo-de-operacao-que-tambem-mirou-flavio-bolsonaro.ghtml",
+     "hora": "22/12 11h05",
+     "lide": "PF apura se Hazenclever Lopes favoreceu o advogado amigo do filho do presidente em contratos firmados com o órgão que cuida das atividades lotéricas do Rio"
+    },
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "Entenda as conexões de Flávio Bolsonaro e Willer Tomaz, investigados pela PF",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/entenda-as-conexoes-de-flavio-bolsonaro-e-willer-tomaz-investigados-pela-pf.shtml",
+     "hora": "22/12 10h43",
+     "lide": "Celular de Willer tinha fotos, documentos pessoais e referências a encontros com senador"
+    }
+   ]
+  },
+  {
+   "tipo": "novo",
+   "titulo": "Celina Leão envia projeto de lei que viabiliza acordo para salvar o BRB",
+   "secao": "politica",
+   "n_fontes": 3,
+   "motivo": "assunto novo: 3 veículos em 90 min (politica) — hoje só breve",
+   "chave": [
+    "acordo",
+    "brb",
+    "celina",
+    "cldf",
+    "envia",
+    "executar",
+    "hibrida",
+    "leao",
+    "lei",
+    "nesta",
+    "projeto",
+    "salvar",
+    "sessao",
+    "uniao",
+    "viabiliza",
+    "votara"
    ],
    "ja_e_breve": true,
-   "relevante": false,
+   "acao": "nova (e tire a breve do mesmo assunto)",
    "manchetes": [
     {
      "veiculo": "O Antagonista",
@@ -39,10 +83,79 @@
      "titulo": "CLDF votará projeto de acordo sobre BRB em sessão híbrida nesta 4ª",
      "url": "https://www.metropoles.com/colunas/grande-angular/cldf-votara-projeto-de-acordo-sobre-brb-em-sessao-hibrida-nesta-4a",
      "hora": "22/12 10h59"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Celina Leão envia à CLDF projeto para executar acordo entre União e BRB",
+     "url": "https://www.cnnbrasil.com.br/politica/celina-leao-envia-a-cldf-projeto-que-trata-do-acordo-entre-uniao-e-brb/",
+     "hora": "22/12 10h51",
+     "lide": "Projeto enviado pela governadora Celina Leão à Câmara Legislativa em regime de urgência estabelece que órgão ficará responsável pelos ativos ligados ao Master"
+    }
+   ]
+  }
+ ],
+ "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
+ "novos": [
+  {
+   "assunto": "Celina Leão envia projeto de lei que viabiliza acordo para salvar o BRB",
+   "secao": "politica",
+   "n_fontes": 3,
+   "fontes": [
+    "antag",
+    "cnn",
+    "met"
+   ],
+   "ja_e_breve": true,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Celina Leão envia projeto de lei que viabiliza acordo para salvar o BRB",
+     "url": "https://oantagonista.com.br/economia/celina-leao-envia-projeto-de-lei-que-viabiliza-acordo-para-salvar-o-brb/",
+     "hora": "22/12 11h11"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "CLDF votará projeto de acordo sobre BRB em sessão híbrida nesta 4ª",
+     "url": "https://www.metropoles.com/colunas/grande-angular/cldf-votara-projeto-de-acordo-sobre-brb-em-sessao-hibrida-nesta-4a",
+     "hora": "22/12 10h59"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Celina Leão envia à CLDF projeto para executar acordo entre União e BRB",
+     "url": "https://www.cnnbrasil.com.br/politica/celina-leao-envia-a-cldf-projeto-que-trata-do-acordo-entre-uniao-e-brb/",
+     "hora": "22/12 10h51"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-22T11:11-03:00"
+  },
+  {
+   "assunto": "Arqueólogos encontram mosaico em local onde Aristóteles ensinou Alexandre, o Grande",
+   "secao": "educacao",
+   "n_fontes": 2,
+   "fontes": [
+    "dw",
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Arqueólogos encontram mosaico em local onde Aristóteles ensinou Alexandre, o Grande",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/22/arqueologos-encontram-mosaico-em-local-onde-aristoteles-ensinou-alexandre-o-grande.ghtml",
+     "hora": "22/12 11h16"
+    },
+    {
+     "veiculo": "DW Brasil",
+     "titulo": "Raro mosaico é encontrado em escola de Alexandre, o Grande",
+     "url": "https://www.dw.com/pt-br/raro-mosaico-é-encontrado-em-escola-de-alexandre-o-grande/a-80278682?maca=bra-rss-br-all-1030-rdf",
+     "hora": "22/12 10h53"
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-22T11:11-03:00"
+   "ultima_iso": "2026-12-22T11:16-03:00"
   },
   {
    "assunto": "Crusoé: Após barrar Milei, Lula convida vice argentina para a posse",
@@ -99,6 +212,61 @@
    "ultima_iso": "2026-12-22T10:40-03:00"
   },
   {
+   "assunto": "Fachin diz que tentará construir consenso após Mendonça suspender julgamento da guerra de liminares",
+   "secao": "politica",
+   "n_fontes": 2,
+   "fontes": [
+    "cnn",
+    "folha"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Poder",
+     "titulo": "Fachin diz que tentará construir consenso após Mendonça suspender julgamento da guerra de liminares",
+     "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/fachin-diz-que-tentara-construir-consenso-apos-mendonca-suspender-julgamento-da-guerra-de-liminares.shtml",
+     "hora": "22/12 11h20"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Fachin diz que conversará com ministros para buscar “consensos mínimos” sobre julgamento de “guerra de liminares”",
+     "url": "https://www.cnnbrasil.com.br/politica/fachin-diz-que-conversara-com-ministros-para-buscar-consensos-minimos-sobre-julgamento-de-guerra-de-liminares/",
+     "hora": "22/12 10h46"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-22T11:20-03:00",
+   "pid_provavel": "fux-dino-diplomacao-deltan"
+  },
+  {
+   "assunto": "Guimarães deixa Relações Institucionais e diz que vai 'servir seu Estado' em gestão do PT no CE",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "jp",
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Guimarães deixa Relações Institucionais e diz que vai 'servir seu Estado' em gestão do PT no CE",
+     "url": "https://valor.globo.com/politica/noticia/2026/12/22/guimaraes-deixa-relacoes-institucionais-e-diz-que-vai-servir-seu-estado-em-gestao-petista-no-ceara.ghtml",
+     "hora": "22/12 11h24"
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "José Guimarães anuncia saída da Secretaria de Relações Institucionais",
+     "url": "https://jovempan.com.br/politica/jose-guimaraes-anuncia-saida-da-secretaria-de-relacoes-institucionais/",
+     "hora": "22/12 10h39"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-22T11:24-03:00"
+  },
+  {
    "assunto": "Ibovespa recua em dia de ajustes e pressão de Vale",
    "secao": "economia",
    "n_fontes": 2,
@@ -126,7 +294,7 @@
    "ultima_iso": "2026-12-22T11:09-03:00"
   },
   {
-   "assunto": "Moraes reduz a pena de golpista que destruiu relógio de Dom João VI no 8 de Janeiro",
+   "assunto": "Moraes reduz penas de 220 condenados pelo 8 de janeiro",
    "secao": "politica",
    "n_fontes": 2,
    "fontes": [
@@ -136,6 +304,12 @@
    "ja_e_breve": true,
    "relevante": false,
    "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Moraes reduz penas de 220 condenados pelo 8 de janeiro",
+     "url": "https://revistaoeste.com/politica/moraes-reduz-penas-de-220-condenados-pelo-8-de-janeiro/",
+     "hora": "22/12 11h24"
+    },
     {
      "veiculo": "CartaCapital",
      "titulo": "Moraes reduz a pena de golpista que destruiu relógio de Dom João VI no 8 de Janeiro",
@@ -150,7 +324,34 @@
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-22T10:56-03:00"
+   "ultima_iso": "2026-12-22T11:24-03:00"
+  },
+  {
+   "assunto": "Quaest: Jerônimo Rodrigues tem 57% de aprovação e 34% de desaprovação na Bahia",
+   "secao": "esportes",
+   "n_fontes": 2,
+   "fontes": [
+    "g1",
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Quaest: Jerônimo Rodrigues tem 57% de aprovação e 34% de desaprovação na Bahia",
+     "url": "https://g1.globo.com/ba/bahia/noticia/2026/12/22/pesquisa-quaest-jeronimo-rodrigues.ghtml",
+     "hora": "22/12 11h17"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Celina Leão tem 58% de aprovação e 28% de desaprovação, diz Quaest",
+     "url": "https://www.metropoles.com/distrito-federal/celina-leao-tem-58-de-aprovacao-e-28-de-desaprovacao-diz-quaest",
+     "hora": "22/12 10h56"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-22T11:17-03:00"
   },
   {
    "assunto": "Rodrigo Queiroz Moreira e Gama Engenharia apoiam retomada do São José no Amapá",
@@ -205,6 +406,61 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-22T11:13-03:00"
+  },
+  {
+   "assunto": "VÍDEO: Cidade na Ucrânia cobre árvore de Natal com capa anti-drone",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "cnn",
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "VÍDEO: Cidade na Ucrânia cobre árvore de Natal com capa anti-drone",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/22/video-cidade-na-ucrania-cobre-arvore-de-natal-com-capa-anti-drone.ghtml",
+     "hora": "22/12 11h24"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Vídeo: Cidade ucraniana em zona de guerra se prepara para festas com rede antidrones em árvore de Natal",
+     "url": "https://www.cnnbrasil.com.br/internacional/video-cidade-ucraniana-em-zona-de-guerra-se-prepara-para-festas-com-rede-anti-drones-em-arvore-de-natal/",
+     "hora": "22/12 11h13"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-22T11:24-03:00",
+   "lixo": true
+  },
+  {
+   "assunto": "Zanin acompanha Gilmar e STF tem 2 a 1 para limitar decisões monocráticas",
+   "secao": "politica",
+   "n_fontes": 2,
+   "fontes": [
+    "cnn",
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Zanin acompanha Gilmar e STF tem 2 a 1 para limitar decisões monocráticas",
+     "url": "https://www.metropoles.com/brasil/zanin-acompanha-gilmar-e-stf-tem-2-a-1-para-limitar-decisoes-monocraticas",
+     "hora": "22/12 11h23"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Zanin vota para impedir ministros do STF de derrubar decisões de colegas; placar é de 2×1",
+     "url": "https://www.cnnbrasil.com.br/politica/zanin-vota-para-impedir-ministros-do-stf-de-derrubar-decisoes-de-colegas-placar-e-de-2x1/",
+     "hora": "22/12 11h16"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-22T11:23-03:00"
   },
   {
    "assunto": "'Amigas': especial de fim de ano reúne estrelas do feminejo na tela da Globo nesta terça",
@@ -327,6 +583,46 @@
    "ultima_iso": "2026-12-22T10:48-03:00"
   },
   {
+   "assunto": "Alagoas confirma primeiro caso de Mpox em 2026; paciente está em isolamento domiciliar",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Alagoas confirma primeiro caso de Mpox em 2026; paciente está em isolamento domiciliar",
+     "url": "https://g1.globo.com/al/alagoas/noticia/2026/12/22/alagoas-confirma-primeiro-caso-de-mpox-em-2026-paciente-esta-em-isolamento-domiciliar.ghtml",
+     "hora": "22/12 11h25"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-22T11:25-03:00"
+  },
+  {
+   "assunto": "Allan e Paim criticam Nikolas por participar de evento de pôquer de Neymar",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Allan e Paim criticam Nikolas por participar de evento de pôquer de Neymar",
+     "url": "https://www.poder360.com.br/poder-brasil/allan-e-paim-criticam-nikolas-por-participar-de-evento-de-poquer-de-neymar/",
+     "hora": "22/12 11h29"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-22T11:29-03:00"
+  },
+  {
    "assunto": "Alvo da PF, ex-presidente da Loterj queria transformar o Rio em ‘Las Vegas’",
    "secao": null,
    "n_fontes": 1,
@@ -407,6 +703,27 @@
    "ultima_iso": "2026-12-22T11:01-03:00"
   },
   {
+   "assunto": "Assista ao Bahia Meio Dia da TV Subaé",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Assista ao Bahia Meio Dia da TV Subaé",
+     "url": "https://g1.globo.com/ba/feira-de-santana-regiao/ao-vivo/assista-aos-telejornais-da-tv-subae.ghtml",
+     "hora": "22/12 11h19"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-22T11:19-03:00",
+   "lixo": true
+  },
+  {
    "assunto": "Assista ao EPTV 1 Campinas ao vivo",
    "secao": null,
    "n_fontes": 1,
@@ -425,6 +742,27 @@
    ],
    "n_fontes_90min": 0,
    "ultima_iso": "2026-12-22T11:00-03:00",
+   "lixo": true
+  },
+  {
+   "assunto": "Assista ao EPTV1",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Assista ao EPTV1",
+     "url": "https://g1.globo.com/sp/ribeirao-preto-franca/ao-vivo/eptv1.ghtml",
+     "hora": "22/12 11h27"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-22T11:27-03:00",
    "lixo": true
   },
   {
@@ -466,214 +804,19 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-22T11:06-03:00"
-  },
-  {
-   "assunto": "Brasil terá chuvas, onda de calor e ventania; veja previsão do tempo",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "cnn"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Brasil terá chuvas, onda de calor e ventania; veja previsão do tempo",
-     "url": "https://www.cnnbrasil.com.br/nacional/brasil-tera-chuvas-onda-de-calor-e-ventania-veja-previsao-do-tempo/",
-     "hora": "22/12 10h39"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-22T10:39-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Celina Leão tem 58% de aprovação e 28% de desaprovação, diz Quaest",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Celina Leão tem 58% de aprovação e 28% de desaprovação, diz Quaest",
-     "url": "https://www.metropoles.com/distrito-federal/celina-leao-tem-58-de-aprovacao-e-28-de-desaprovacao-diz-quaest",
-     "hora": "22/12 10h56"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T10:56-03:00"
-  },
-  {
-   "assunto": "Celina assina ordem de serviço para obras de drenagem em Ceilândia",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Celina assina ordem de serviço para obras de drenagem em Ceilândia",
-     "url": "https://www.metropoles.com/distrito-federal/celina-assina-ordem-de-servico-para-obras-de-drenagem-em-ceilandia",
-     "hora": "22/12 10h58"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T10:58-03:00"
-  },
-  {
-   "assunto": "Celina quer mudanças no transporte de presos após morte de policial",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Celina quer mudanças no transporte de presos após morte de policial",
-     "url": "https://www.metropoles.com/distrito-federal/celina-cobra-mudancas-na-transferencia-de-presos-apos-morte-de-policial",
-     "hora": "22/12 10h38"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T10:38-03:00"
-  },
-  {
-   "assunto": "Cellshop e Shopping Dubai unem forças em campanha para ajudar desabrigados",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Cellshop e Shopping Dubai unem forças em campanha para ajudar desabrigados",
-     "url": "https://g1.globo.com/ms/mato-grosso-do-sul/especial-publicitario/cellshop-cellshop-pedro-juan-seu-novo-destino-de-compras-no-paraguai/noticia/2026/12/22/cellshop-e-shopping-dubai-unem-forcas-em-campanha-para-ajudar-desabrigados.ghtml",
-     "hora": "22/12 11h12"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T11:12-03:00"
-  },
-  {
-   "assunto": "Cellshop projeta novo shopping e amplia seus investimentos na fronteira em 2027",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Cellshop projeta novo shopping e amplia seus investimentos na fronteira em 2027",
-     "url": "https://g1.globo.com/ms/mato-grosso-do-sul/especial-publicitario/cellshop-cellshop-pedro-juan-seu-novo-destino-de-compras-no-paraguai/noticia/2026/12/22/cellshop-projeta-novo-shopping-e-amplia-seus-investimentos-na-fronteira-em-2027.ghtml",
-     "hora": "22/12 11h12"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T11:12-03:00"
-  },
-  {
-   "assunto": "Chuva deixa 250 médicos e estudantes de medicina da USP sem conseguir sair de cidade após missão em MS",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Chuva deixa 250 médicos e estudantes de medicina da USP sem conseguir sair de cidade após missão em MS",
-     "url": "https://g1.globo.com/ms/mato-grosso-do-sul/noticia/2026/12/22/chuva-deixa-250-medicos-e-estudantes-de-medicina-da-usp-sem-conseguir-sair-de-cidade-apos-missao-em-ms.ghtml",
-     "hora": "22/12 11h12"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T11:12-03:00"
-  },
-  {
-   "assunto": "Cientistas acham ponto fraco do câncer de mama triplo negativo",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "cc"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "CartaCapital",
-     "titulo": "Cientistas acham ponto fraco do câncer de mama triplo negativo",
-     "url": "https://www.cartacapital.com.br/cartalab/cientistas-acham-ponto-fraco-do-cancer-de-mama-triplo-negativo/",
-     "hora": "22/12 11h05"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T11:05-03:00"
-  },
-  {
-   "assunto": "Cobogó: o elemento vazado brasileiro que voltou à decoração",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Cobogó: o elemento vazado brasileiro que voltou à decoração",
-     "url": "https://g1.globo.com/pr/parana/especial-publicitario/panorama/guia-da-construcao-panorama/noticia/2026/12/22/cobogo-o-elemento-vazado-brasileiro-que-voltou-a-decoracao.ghtml",
-     "hora": "22/12 10h38"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T10:38-03:00"
-  },
-  {
-   "assunto": "Cofre com R$ 110 mil é encontrado pela PF em hangar de Willer Tomaz",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Cofre com R$ 110 mil é encontrado pela PF em hangar de Willer Tomaz",
-     "url": "https://www.metropoles.com/colunas/mirelle-pinheiro/cofre-com-r-110-mil-e-encontrado-pela-pf-em-hangar-de-willer-tomaz",
-     "hora": "22/12 10h44"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T10:44-03:00"
   }
  ],
  "em_pautas": {
   "pf-buscas-flavio-bolsonaro-willer-tomaz": {
    "secao": "politica",
-   "n_fontes": 2,
+   "n_fontes": 3,
    "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Veja o que foi apreendido pela PF em ação que mira Willer Tomaz e Flávio",
+     "url": "https://www.metropoles.com/colunas/mirelle-pinheiro/veja-o-que-foi-apreendido-pela-pf-em-acao-que-mira-willer-tomaz-e-flavio",
+     "hora": "22/12 11h23"
+    },
     {
      "veiculo": "O Globo",
      "titulo": "Indicação do PL e relação profissional com Willer: quem é o ex-presidente da Loterj que foi alvo de operação que também mirou Flávio Bolsonaro",
@@ -721,6 +864,12 @@
      "titulo": "Ibovespa cai mais de 1% e dólar sobe a R$ 5,66 com prévia da inflação e adiamento da reforma tributária no radar",
      "url": "https://oglobo.globo.com/economia/financas/ao-vivo/ibovespa-hoje-acompanhe-bolsa-e-dolar.ghtml",
      "hora": "22/12 10h56"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Reforma tributária e infraestrutura: a falta de planejamento pode comprometer a competitividade das empresas",
+     "url": "https://www.cnnbrasil.com.br/infra/reforma-tributaria-e-infraestrutura-a-falta-de-planejamento-pode-comprometer-a-competitividade-das-empresas/",
+     "hora": "22/12 11h01"
     }
    ]
   },
@@ -747,6 +896,18 @@
      "hora": "22/12 11h05"
     }
    ]
+  },
+  "camara-obsolescencia-programada-direito-reparo": {
+   "secao": "economia",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Congresso aprova projeto contra obsolescência programada de produtos",
+     "url": "https://www.gazetadopovo.com.br/republica/congresso-aprova-projeto-contra-obsolescencia-programada-produtos/",
+     "hora": "22/12 11h26"
+    }
+   ]
   }
  },
  "novos_relatos": {
@@ -761,7 +922,7 @@
    "ultima": "22/12 08h01",
    "ultima_iso": "2026-12-22T08:01-03:00",
    "pauta_atualizada_em": "2026-12-22T06:52-03:00",
-   "horas_sem_atualizar": 4.5,
+   "horas_sem_atualizar": 4.7,
    "principal": true,
    "manchetes": [
     {
@@ -779,20 +940,21 @@
    ]
   },
   "reforma-tributaria-adiamento-pedido": {
-   "n": 6,
-   "n_fontes": 5,
+   "n": 7,
+   "n_fontes": 6,
    "fontes": [
+    "cnn",
     "g1",
     "met",
     "oglobo",
     "valor",
     "veja"
    ],
-   "n_fontes_90min": 4,
+   "n_fontes_90min": 5,
    "ultima": "22/12 11h18",
    "ultima_iso": "2026-12-22T11:18-03:00",
    "pauta_atualizada_em": "2026-12-21T18:48-03:00",
-   "horas_sem_atualizar": 16.6,
+   "horas_sem_atualizar": 16.7,
    "principal": true,
    "manchetes": [
     {
@@ -800,6 +962,12 @@
      "titulo": "Ibovespa cai com adiamento da Reforma Tributária no radar do mercado",
      "url": "https://veja.abril.com.br/economia/ibovespa-cai-com-adiamento-da-reforma-tributaria-no-radar-do-mercado/",
      "hora": "22/12 11h18"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Reforma tributária e infraestrutura: a falta de planejamento pode comprometer a competitividade das empresas",
+     "url": "https://www.cnnbrasil.com.br/infra/reforma-tributaria-e-infraestrutura-a-falta-de-planejamento-pode-comprometer-a-competitividade-das-empresas/",
+     "hora": "22/12 11h01"
     },
     {
      "veiculo": "Metrópoles",
@@ -824,12 +992,6 @@
      "titulo": "Dólar sobe a R$ 5,67 com adiamento da reforma tributária e inflação no radar; Ibovespa cai mais de 1%",
      "url": "https://g1.globo.com/economia/noticia/2026/12/22/dolar-ibovespa.ghtml",
      "hora": "22/12 09h00"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Adiamento da reforma tributária pode beneficiar microempresas e prejudicar as grandes",
-     "url": "https://valor.globo.com/legislacao/noticia/2026/12/22/adiamento-da-reforma-tributaria-pode-beneficiar-microempresas-e-prejudicar-as-grandes.ghtml",
-     "hora": "22/12 07h00"
     }
    ]
   },
@@ -843,7 +1005,7 @@
    "ultima": "22/12 10h35",
    "ultima_iso": "2026-12-22T10:35-03:00",
    "pauta_atualizada_em": "2026-12-21T14:48-03:00",
-   "horas_sem_atualizar": 20.6,
+   "horas_sem_atualizar": 20.7,
    "principal": true,
    "manchetes": [
     {
@@ -870,7 +1032,7 @@
    "ultima": "22/12 10h58",
    "ultima_iso": "2026-12-22T10:58-03:00",
    "pauta_atualizada_em": "2026-12-22T06:52-03:00",
-   "horas_sem_atualizar": 4.5,
+   "horas_sem_atualizar": 4.7,
    "principal": true,
    "manchetes": [
     {
@@ -921,7 +1083,7 @@
    "ultima": "22/12 10h24",
    "ultima_iso": "2026-12-22T10:24-03:00",
    "pauta_atualizada_em": "2026-12-22T06:52-03:00",
-   "horas_sem_atualizar": 4.5,
+   "horas_sem_atualizar": 4.7,
    "principal": false,
    "manchetes": [
     {
@@ -942,7 +1104,7 @@
    "ultima": "22/12 08h13",
    "ultima_iso": "2026-12-22T08:13-03:00",
    "pauta_atualizada_em": "2026-12-21T05:52-03:00",
-   "horas_sem_atualizar": 29.5,
+   "horas_sem_atualizar": 29.7,
    "principal": false,
    "manchetes": [
     {
@@ -964,7 +1126,7 @@
    "ultima": "22/12 09h10",
    "ultima_iso": "2026-12-22T09:10-03:00",
    "pauta_atualizada_em": "2026-12-21T14:46-03:00",
-   "horas_sem_atualizar": 20.6,
+   "horas_sem_atualizar": 20.8,
    "principal": false,
    "manchetes": [
     {
@@ -981,6 +1143,27 @@
     }
    ]
   },
+  "camara-obsolescencia-programada-direito-reparo": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "gp"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "22/12 11h26",
+   "ultima_iso": "2026-12-22T11:26-03:00",
+   "pauta_atualizada_em": "2026-12-21T17:41-03:00",
+   "horas_sem_atualizar": 17.9,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Congresso aprova projeto contra obsolescência programada de produtos",
+     "url": "https://www.gazetadopovo.com.br/republica/congresso-aprova-projeto-contra-obsolescencia-programada-produtos/",
+     "hora": "22/12 11h26"
+    }
+   ]
+  },
   "petroleo-alta-ataques-oriente-medio": {
    "n": 1,
    "n_fontes": 1,
@@ -991,7 +1174,7 @@
    "ultima": "22/12 08h22",
    "ultima_iso": "2026-12-22T08:22-03:00",
    "pauta_atualizada_em": "2026-12-21T18:07-03:00",
-   "horas_sem_atualizar": 17.2,
+   "horas_sem_atualizar": 17.4,
    "principal": false,
    "manchetes": [
     {
@@ -1012,7 +1195,7 @@
    "ultima": "22/12 06h11",
    "ultima_iso": "2026-12-22T06:11-03:00",
    "pauta_atualizada_em": "2026-12-22T06:11-03:00",
-   "horas_sem_atualizar": 5.2,
+   "horas_sem_atualizar": 5.4,
    "principal": true,
    "manchetes": [
     {
@@ -1034,7 +1217,7 @@
    "ultima": "22/12 10h06",
    "ultima_iso": "2026-12-22T10:06-03:00",
    "pauta_atualizada_em": "2026-12-22T08:50-03:00",
-   "horas_sem_atualizar": 2.5,
+   "horas_sem_atualizar": 2.7,
    "principal": false,
    "manchetes": [
     {
@@ -1061,7 +1244,7 @@
    "ultima": "22/12 09h35",
    "ultima_iso": "2026-12-22T09:35-03:00",
    "pauta_atualizada_em": "2026-12-22T05:05-03:00",
-   "horas_sem_atualizar": 6.3,
+   "horas_sem_atualizar": 6.5,
    "principal": false,
    "manchetes": [
     {
@@ -1084,7 +1267,7 @@
    "ultima": "22/12 11h05",
    "ultima_iso": "2026-12-22T11:05-03:00",
    "pauta_atualizada_em": "2026-12-21T23:58-03:00",
-   "horas_sem_atualizar": 11.4,
+   "horas_sem_atualizar": 11.6,
    "principal": false,
    "manchetes": [
     {
@@ -1118,7 +1301,7 @@
    "ultima": "22/12 10h27",
    "ultima_iso": "2026-12-22T10:27-03:00",
    "pauta_atualizada_em": "2026-12-22T02:57-03:00",
-   "horas_sem_atualizar": 8.4,
+   "horas_sem_atualizar": 8.6,
    "principal": false,
    "manchetes": [
     {
@@ -1136,23 +1319,30 @@
    ]
   },
   "pf-buscas-flavio-bolsonaro-willer-tomaz": {
-   "n": 7,
-   "n_fontes": 6,
+   "n": 8,
+   "n_fontes": 7,
    "fontes": [
     "ab",
     "bbc",
     "cc",
     "folha",
     "g1",
+    "met",
     "oglobo"
    ],
-   "n_fontes_90min": 5,
-   "ultima": "22/12 11h05",
-   "ultima_iso": "2026-12-22T11:05-03:00",
+   "n_fontes_90min": 6,
+   "ultima": "22/12 11h23",
+   "ultima_iso": "2026-12-22T11:23-03:00",
    "pauta_atualizada_em": "2026-12-22T08:50-03:00",
-   "horas_sem_atualizar": 2.5,
+   "horas_sem_atualizar": 2.7,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Veja o que foi apreendido pela PF em ação que mira Willer Tomaz e Flávio",
+     "url": "https://www.metropoles.com/colunas/mirelle-pinheiro/veja-o-que-foi-apreendido-pela-pf-em-acao-que-mira-willer-tomaz-e-flavio",
+     "hora": "22/12 11h23"
+    },
     {
      "veiculo": "O Globo",
      "titulo": "Indicação do PL e relação profissional com Willer: quem é o ex-presidente da Loterj que foi alvo de operação que também mirou Flávio Bolsonaro",
@@ -1182,27 +1372,20 @@
      "titulo": "PF mira Flávio Bolsonaro e Willer Tomaz em operação contra lavagem de dinheiro",
      "url": "https://www.bbc.com/portuguese/articles/crgqq830yglqo?at_medium=RSS&at_campaign=rss",
      "hora": "22/12 10h06"
-    },
-    {
-     "veiculo": "Agência Brasil",
-     "titulo": "PF faz operação em endereços ligados a Flávio Bolsonaro e Willer Tomaz",
-     "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/pf-faz-operacao-em-enderecos-ligados-flavio-bolsonaro-e-willer-tomaz",
-     "hora": "22/12 09h21"
     }
    ]
   },
   "quaest-ranking-aprovacao-governadores-dez": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 1,
+   "n_fontes": 1,
    "fontes": [
-    "ex",
-    "met"
+    "ex"
    ],
-   "n_fontes_90min": 2,
+   "n_fontes_90min": 1,
    "ultima": "22/12 10h43",
    "ultima_iso": "2026-12-22T10:43-03:00",
    "pauta_atualizada_em": "2026-12-22T10:27-03:00",
-   "horas_sem_atualizar": 0.9,
+   "horas_sem_atualizar": 1.1,
    "principal": false,
    "manchetes": [
     {
@@ -1210,12 +1393,6 @@
      "titulo": "Quem são os governadores com maior e menor aprovação no país?",
      "url": "https://exame.com/brasil/quem-sao-os-governadores-com-maior-e-menor-aprovacao-no-pais/",
      "hora": "22/12 10h43"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Quaest: Mateus Simões, de MG, tem a 3ª menor aprovação entre governadores",
-     "url": "https://www.metropoles.com/minas-gerais/quaest-mateus-simoes-de-mg-tem-a-3a-menor-aprovacao-entre-governadores",
-     "hora": "22/12 10h27"
     }
    ]
   },
@@ -1229,7 +1406,7 @@
    "ultima": "22/12 10h15",
    "ultima_iso": "2026-12-22T10:15-03:00",
    "pauta_atualizada_em": "2026-12-22T10:15-03:00",
-   "horas_sem_atualizar": 1.1,
+   "horas_sem_atualizar": 1.3,
    "principal": false,
    "manchetes": [
     {
@@ -1604,6 +1781,25 @@
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
+   "assunto": "Arqueólogos encontram mosaico em local onde Aristóteles ensinou Alexandre, o Grande",
+   "secao": "educacao",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Arqueólogos encontram mosaico em local onde Aristóteles ensinou Alexandre, o Grande",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/22/arqueologos-encontram-mosaico-em-local-onde-aristoteles-ensinou-alexandre-o-grande.ghtml",
+     "hora": "22/12 11h16"
+    },
+    {
+     "veiculo": "DW Brasil",
+     "titulo": "Raro mosaico é encontrado em escola de Alexandre, o Grande",
+     "url": "https://www.dw.com/pt-br/raro-mosaico-é-encontrado-em-escola-de-alexandre-o-grande/a-80278682?maca=bra-rss-br-all-1030-rdf",
+     "hora": "22/12 10h53"
+    }
+   ]
+  },
+  {
    "assunto": "Ibovespa recua em dia de ajustes e pressão de Vale",
    "secao": "economia",
    "n_fontes": 2,
@@ -1621,6 +1817,44 @@
      "hora": "22/12 10h40"
     }
    ]
+  },
+  {
+   "assunto": "Quaest: Jerônimo Rodrigues tem 57% de aprovação e 34% de desaprovação na Bahia",
+   "secao": "esportes",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Quaest: Jerônimo Rodrigues tem 57% de aprovação e 34% de desaprovação na Bahia",
+     "url": "https://g1.globo.com/ba/bahia/noticia/2026/12/22/pesquisa-quaest-jeronimo-rodrigues.ghtml",
+     "hora": "22/12 11h17"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Celina Leão tem 58% de aprovação e 28% de desaprovação, diz Quaest",
+     "url": "https://www.metropoles.com/distrito-federal/celina-leao-tem-58-de-aprovacao-e-28-de-desaprovacao-diz-quaest",
+     "hora": "22/12 10h56"
+    }
+   ]
+  },
+  {
+   "assunto": "Zanin acompanha Gilmar e STF tem 2 a 1 para limitar decisões monocráticas",
+   "secao": "politica",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Zanin acompanha Gilmar e STF tem 2 a 1 para limitar decisões monocráticas",
+     "url": "https://www.metropoles.com/brasil/zanin-acompanha-gilmar-e-stf-tem-2-a-1-para-limitar-decisoes-monocraticas",
+     "hora": "22/12 11h23"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Zanin vota para impedir ministros do STF de derrubar decisões de colegas; placar é de 2×1",
+     "url": "https://www.cnnbrasil.com.br/politica/zanin-vota-para-impedir-ministros-do-stf-de-derrubar-decisoes-de-colegas-placar-e-de-2x1/",
+     "hora": "22/12 11h16"
+    }
+   ]
   }
  ],
  "ultima_rodada": "2026-12-22T11:13-03:00",
@@ -1632,13 +1866,13 @@
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
   "g1 Política": "ok: 100 itens, 7 nas últimas 10 h",
   "g1 Economia": "ok: 100 itens, 10 nas últimas 10 h",
-  "g1 Mundo": "ok: 100 itens, 5 nas últimas 10 h",
+  "g1 Mundo": "ok: 100 itens, 6 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 3 nas últimas 10 h",
   "ge": "ok: 100 itens, 66 nas últimas 10 h",
-  "Folha Poder": "ok: 100 itens, 4 nas últimas 10 h",
+  "Folha Poder": "ok: 100 itens, 5 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 12 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 14 nas últimas 10 h",
-  "Folha Mundo": "ok: 100 itens, 7 nas últimas 10 h",
+  "Folha Mundo": "ok: 100 itens, 8 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 2 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 2 nas últimas 10 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 10 h",
@@ -1646,8 +1880,8 @@
   "Agência Senado": "falhou: URLError(TimeoutError('timed out'))",
   "Agência Câmara": "falhou: URLError(TimeoutError('timed out'))",
   "Estadão Política": "ok: 20 itens, 5 nas últimas 10 h",
-  "Estadão Economia": "ok: 20 itens, 1 nas últimas 10 h",
-  "Estadão Brasil": "ok: 20 itens, 3 nas últimas 10 h",
+  "Estadão Economia": "ok: 20 itens, 2 nas últimas 10 h",
+  "Estadão Brasil": "ok: 20 itens, 4 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 3 nas últimas 10 h",
   "O Globo": "ok: 100 itens, 100 nas últimas 10 h",
   "Valor Econômico": "ok: 100 itens, 100 nas últimas 10 h",
@@ -1655,8 +1889,8 @@
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 0 nas últimas 10 h",
   "DW Brasil": "ok: 60 itens, 3 nas últimas 10 h",
-  "Gazeta do Povo República": "ok: 41 itens, 7 nas últimas 10 h",
-  "Gazeta do Povo Economia": "ok: 24 itens, 5 nas últimas 10 h",
+  "Gazeta do Povo República": "ok: 42 itens, 8 nas últimas 10 h",
+  "Gazeta do Povo Economia": "ok: 25 itens, 5 nas últimas 10 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 10 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 10 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
