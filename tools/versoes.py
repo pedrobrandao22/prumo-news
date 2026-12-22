@@ -149,7 +149,21 @@ def falta_materia(p):
     d, e = p.get("direita"), p.get("esquerda")
     if not (completa(d) and completa(e)) or rotulos(d, p) or rotulos(e, p): return ""   # primeiro as versões curtas, na voz nova
     if not (d.get("materia") and e.get("materia")): return "escrever"
+    if parecidas(d.get("materia"), e.get("materia")): return "atualizar"   # os dois lados saíram quase iguais: reescrever
     return "" if p.get("materia_ref") == assinatura(p) else "atualizar"
+
+
+def parecidas(a, b):
+    """'' ou o motivo: as matérias dos dois lados não podem abrir igual nem ser quase o mesmo texto (22/12, pedido do
+    Pedro: cada lado é um jornal diferente; mesmos fatos, outra abertura, outra ordem, outras palavras)."""
+    import difflib
+    pa, pb = paragrafos(a), paragrafos(b)
+    if not pa or not pb: return ""
+    r1 = difflib.SequenceMatcher(None, norm(pa[0]), norm(pb[0])).ratio()
+    if r1 > 0.72: return "o 1º parágrafo é quase igual nos dois lados: cada jornal abre pelo fato que ELE poria na frente, com as palavras dele"
+    iguais = sum(1 for x in pa if any(difflib.SequenceMatcher(None, norm(x), norm(y)).ratio() > 0.85 for y in pb))
+    if iguais * 2 > len(pa): return f"{iguais} de {len(pa)} parágrafos são quase iguais nos dois lados: mude a ordem dos fatos e reescreva com o foco de cada lado"
+    return ""
 
 
 def paragrafos(t):
@@ -190,7 +204,7 @@ def cmd_lista(args):
         print("\n== MATÉRIA COMPLETA (mande {\"<id>\": {\"d\": {\"m\": texto}, \"e\": {\"m\": texto}}}; m = a matéria inteira desse jornal, 4 a 6 parágrafos curtos separados por \\n, 900 a 2.200 caracteres) ==")
         for p in mat:
             n = p.get("neutro") or {}; ats = [a for a in (p.get("atualizacoes") or []) if isinstance(a, dict) and a.get("texto")]
-            print(f"\n[{p.get('id')}] {p.get('secao')}" + (" (a notícia ganhou fato novo: reescreva as duas matérias)" if falta_materia(p) == "atualizar" else ""))
+            print(f"\n[{p.get('id')}] {p.get('secao')}" + (" (reescreva as duas matérias: a notícia ganhou fato novo ou os dois lados ficaram quase iguais)" if falta_materia(p) == "atualizar" else ""))
             print("título: " + str(n.get("titulo") or ""))
             print("fatos: " + corta(n.get("texto"), 1800))
             pts = [x for x in (n.get("pontos") or []) if isinstance(x, str)]
@@ -311,6 +325,8 @@ def cmd_patch(args):
         ops.append({"op": "set", "pid": pid, "path": "versoes_ref", "value": ass})
         if any(isinstance(r.get(k), dict) and "m" in r[k] for k in ("d", "e")):
             if not (p["direita"].get("materia") and p["esquerda"].get("materia")): erros.append(f"[{pid}] matéria completa: mande o m dos DOIS lados"); continue
+            mot = parecidas(p["direita"].get("materia"), p["esquerda"].get("materia"))
+            if mot: erros.append(f"[{pid}] matéria completa: {mot}"); continue
             ops.append({"op": "set", "pid": pid, "path": "materia_ref", "value": ass}); feitos["materias"] = feitos.get("materias", 0) + 1
         if not mudou: feitos["sem_mudanca"] += 1
         elif r.get("ok") or any(k in r and set(r[k]) != {"t", "x", "p"} for k in ("d", "e") if isinstance(r.get(k), dict)): feitos["ajustadas"] += 1

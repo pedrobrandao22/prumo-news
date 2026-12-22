@@ -86,7 +86,7 @@ class Versoes(unittest.TestCase):
         F["pautas"][0].update(direita=V, esquerda=V)
         for p in F["pautas"]:
             p["hora"] = "2026-11-20T10:00:00-03:00"
-            if p["secao"] != "brasil": p.update(direita=dict(V, materia="x"), esquerda=dict(V, materia="x")); p["materia_ref"] = VS.assinatura(p)
+            if p["secao"] != "brasil": p.update(direita=dict(V, materia="O corte veio tarde e a conta ficou para o contribuinte."), esquerda=dict(V, materia="Quem depende do serviço público sente primeiro a tesoura.")); p["materia_ref"] = VS.assinatura(p)
         with tempfile.TemporaryDirectory() as d:
             a = os.path.join(d, "f.json"); json.dump(F, open(a, "w"))
             rc, out = roda(VS.cmd_lista, [a])
@@ -108,18 +108,23 @@ class Versoes(unittest.TestCase):
             rc, out = roda(VS.cmd_lista, [f])
             s.assertIn("MATÉRIA COMPLETA", out); s.assertIn("[a] politica", out); s.assertNotIn("NADA A FAZER", out)
         par = "O governo cortou 10 bilhões do Orçamento na terça (1), e a conta ainda não fecha para quem paga imposto. "
-        m = "\n".join([par * 2] * 4)
-        rc, out, ops = s._patch(F, {"a": {"d": {"m": m}, "e": {"m": m}}})
+        par2 = "Os serviços públicos perdem 10 bilhões com a tesoura anunciada na terça (1), e quem depende deles sente primeiro. "
+        m = "\n".join([par * 2] * 4); m2 = "\n".join([par2 * 2] * 4)
+        rc, out, ops = s._patch(json.loads(json.dumps(F)), {"a": {"d": {"m": m}, "e": {"m": m}}})
+        s.assertEqual(rc, 1, out); s.assertIn("quase igual", out)
+        rc, out, ops = s._patch(F, {"a": {"d": {"m": m}, "e": {"m": m2}}})
         s.assertEqual(rc, 0, out)
         cam = {o["path"] for o in ops}
         s.assertTrue({"direita.materia", "esquerda.materia", "materia_ref"} <= cam, cam)
-        for ruim, trecho in (({"a": {"d": {"m": m}}}, "DOIS lados"), ({"a": {"d": {"m": "Curta."}, "e": {"m": m}}}, "caracteres"),
-                             ({"a": {"d": {"m": m.replace("\n", " ")}, "e": {"m": m}}}, "parágrafo"),
-                             ({"a": {"d": {"m": m + "\nPara a direita, é pouco."}, "e": {"m": m}}}, "sem dizer o lado"),
-                             ({"a": {"d": {"m": m.replace("10 bilhões", "50 bilhões")}, "e": {"m": m}}}, "números")):
+        for ruim, trecho in (({"a": {"d": {"m": m}}}, "DOIS lados"), ({"a": {"d": {"m": "Curta."}, "e": {"m": m2}}}, "caracteres"),
+                             ({"a": {"d": {"m": m.replace("\n", " ")}, "e": {"m": m2}}}, "parágrafo"),
+                             ({"a": {"d": {"m": m + "\nPara a direita, é pouco."}, "e": {"m": m2}}}, "sem dizer o lado"),
+                             ({"a": {"d": {"m": m.replace("10 bilhões", "50 bilhões")}, "e": {"m": m2}}}, "números")):
             rc, out, ops = s._patch({"pautas": [json.loads(json.dumps(p)), q]}, ruim)
             s.assertEqual(rc, 1, out); s.assertIn(trecho, out)
         p["direita"]["materia"] = m; p["esquerda"]["materia"] = m; p["materia_ref"] = VS.assinatura(p)
+        s.assertEqual(VS.falta_materia(p), "atualizar")   # os dois lados iguais: reescrever
+        p["esquerda"]["materia"] = m2
         s.assertEqual(VS.falta_materia(p), "")
         p["atualizacoes"] = [{"hora": "2026-12-02T12:00:00-03:00", "texto": "Fato novo."}]
         s.assertEqual(VS.falta_materia(p), "atualizar")
