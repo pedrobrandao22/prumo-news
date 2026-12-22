@@ -196,6 +196,7 @@ function clMiolo(fromPop){
 function go(v,fromPop){
   /* 18/11 (Pedro): a busca guarda de onde veio, para "Cancelar" voltar à mesma tela e ao mesmo ponto */
   if(v==="busca"&&typeof VIEW==="string"&&VIEW!=="busca")BV_DE={v:VIEW,y:scrollY};
+  try{if(v==="me"&&VIEW!=="me"&&typeof pf229Ini==="function"){PF_ABA=pf229Ini();if(PF_ABA==="posts"&&typeof VN112_PF==="object")VN112_PF.me="posts"}}catch(e){}  /* 229: o Perfil abre na 1ª aba */
   if(!NUC_PRONTO){goMostra(v,fromPop);return}
   /* [182] Quiz e Enquete escondidos: "Interagir" vira Capa */
   if(v==="play"&&ft182Esc("quiz")&&ft182Esc("enquete"))v="capa";

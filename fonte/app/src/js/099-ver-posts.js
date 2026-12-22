@@ -46,7 +46,7 @@ async function vp99Salvar(pid){uso("salvar_post");if(precisaConta())return;const
   updateSocial(pid);if(on)vp99Pop(document.querySelector(`[id="p-${pid}"] .acts [data-a="save"]`));vibrar(8);
   toast(on?"Salvo":"Removido dos salvos",on?"Ver salvos":"",on?vp99VerSalvos:null);if(VIEW==="me"&&PF_ABA==="salvos")renderMe();
   try{await gravarMapa(`data/users/${S.uid}/salvos`,"itens",pid,val)}catch(e){if(on)delete S.salvos[pid];else S.salvos[pid]=ant;updateSocial(pid);if(VIEW==="me"&&PF_ABA==="salvos")renderMe();toast("Não deu para salvar agora.")}}
-function vp99VerSalvos(){if($("#layer").innerHTML)closeLayer();setTimeout(()=>{PF_ABA="salvos";go("me");renderMe();scrollTo(0,0)},60)}
+function vp99VerSalvos(){if($("#layer").innerHTML)closeLayer();setTimeout(()=>{go("me");PF_ABA="salvos";renderMe();scrollTo(0,0)},60)}
 /* aba Salvos no seu perfil (só você vê) */
 {const ic='<svg class="ico" viewBox="0 0 24 24"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.7-6.5 4.7v-16a1 1 0 0 1 1-1z"/></svg>';const i=PF_ABAS.findIndex(a=>a[0]==="conta");PF_ABAS.splice(i<0?PF_ABAS.length:i,0,["salvos","Guardados",ic])}
 function vp99ListaSalvos(){const sv=vp99Sv();return Object.entries(sv).filter(([k,v])=>v&&vp99EhPost(k)).map(([k,v])=>({x:pubDe(k.slice(2)),at:+v.at||0}))
