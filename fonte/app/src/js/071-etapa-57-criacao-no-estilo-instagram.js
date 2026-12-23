@@ -16,8 +16,13 @@ function edFiltra(c,f,aj){const P=(ED_FILTROS.find(x=>x[0]===f)||ED_FILTROS[0])[
 function edCover(){}
 
 /* ===== abrir ===== */
-function edTemAlgo(){}
-function edModos(){return `<div class="ce-modos" role="tablist"><button type="button" role="tab" data-edmodo="post" aria-selected="${ED.modo==="post"}">POST</button><button type="button" role="tab" data-edmodo="story" aria-selected="${ED.modo==="story"}">GIRO</button></div>`}
+function edTemAlgo(...a){
+  /* 074 */ const edTemAlgo$1=function(){if(!ED)return false;return (ED.st.tx&&String(ED.st.tx.tx||"").trim())||ED.sts.some(edStTem)||ED.po.fotos.length||ED.po.texto.trim()||ED.po.pid};
+  return edTemAlgo$1.apply(this,a)}
+function edModos(...a){
+  /* 077 */ const edModos$1=function(){return `<div class="ce-modos" role="tablist">${[["post","POST"],["story","STORY"]].map(([k,n])=>`<button type="button" role="tab" data-edmodo="${k}" aria-selected="${ED.modo===k}">${n}</button>`).join("")}</div>`};
+  /* 093 */ const edModos$2=function(){if(ED&&ED.modo==="story"&&ED.tela==="edit")return "";return edModos$1.apply(this,arguments)};
+  return edModos$2.apply(this,a)}
 const EDI={x:'<svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',aa:'<b class="ce-aa">Aa</b>',fig:'<svg class="ico" viewBox="0 0 24 24"><path d="M14 3H7a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4h7l7-7V7a4 4 0 0 0-4-4z" /><path d="M14 21v-4a3 3 0 0 1 3-3h4"/><circle cx="9" cy="10" r=".8"/><circle cx="14" cy="10" r=".8"/><path d="M8.5 14.2c1.4 1.3 3.6 1.3 5 0"/></svg>',caneta:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13.5 7.5l3 3"/></svg>',fundo:'<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>',gal:'<svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-5 4 4 2.5-2.5L20 17"/></svg>',vol:'<svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',lixo:'<svg class="ico" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg>',desf:'<svg class="ico" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12"/></svg>'};
 
 /* ===== STORY ===== */
@@ -30,53 +35,120 @@ function edStory(el){const st=ED.st,foto=st.bg.tipo==="foto";
   $("#ce-file").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const r=await edCarrega(f,2048);st.bg={tipo:"foto",...r,z:1,ox:0,oy:0};edDesenha()}catch(err){toast("Não deu para abrir essa foto.")}})}
 function edEncaixa(){const cv=$("#ce-cv"),pl=$("#layer .ce-palco");if(!cv||!pl)return;const r=pl.getBoundingClientRect();const w=Math.min(r.width,r.height*9/16);cv.style.width=w+"px";cv.style.height=(w*16/9)+"px";cv.style.setProperty("--bw",w+"px");
   const d=$("#ce-draw");if(d){const k=Math.min(2,devicePixelRatio||1);d.width=Math.round(w*k);d.height=Math.round(w*16/9*k)}edBgPos()}
-function edBgPos(){const i=$("#ce-bgi"),b=ED&&ED.st.bg;if(!i||!b||b.tipo!=="foto")return;const cv=$("#ce-cv");if(cv&&b.img)edLimita(b,cv);edPosImg(i,b,cv)}
-function edElHTML(e,vivo){const tr=`left:${e.x*100}%;top:${e.y*100}%;transform:translate(-50%,-50%) rotate(${e.r||0}deg) scale(${e.s||1})`;let c="";
+function edBgPos(...a){
+  /* 074 */ const edBgPos$1=function(){const b=ED&&ED.st.bg;if(!b)return;const cv=$("#ce-cv");if(!cv)return;
+  if(b.tipo==="foto"){const i=$("#ce-bgi");if(i&&b.img){edLimita(b,cv);edPosImg(i,b,cv)}}
+  else if(b.tipo==="layout")cv.querySelectorAll(".ce-bg img[data-ci]").forEach(im=>{const o=b.cel[+im.dataset.ci];if(o)edPosImg(im,o,im.parentElement)})};
+  /* 077 */ const edBgPos$2=function(){const b=ED&&ED.st.bg;if(b&&b.tipo==="video"){const v=$("#ce-bgv"),cv=$("#ce-cv");if(v&&cv&&b.img){edLimita(b,cv);edPosImg(v,b,cv)}return}return edBgPos$1.apply(this,arguments)};
+  return edBgPos$2.apply(this,a)}
+function edElHTML(...a){
+  /* 071 */ const edElHTML$0=function(e,vivo){const tr=`left:${e.x*100}%;top:${e.y*100}%;transform:translate(-50%,-50%) rotate(${e.r||0}deg) scale(${e.s||1})`;let c="";
   if(e.t==="texto")c=`<div class="ce-t f-${e.f} al-${e.al||"c"}${e.fd?" fd"+e.fd:""}" style="--cor:${e.cor}"><span>${esc(e.tx).replace(/\n/g,"<br>")}</span></div>`;
   else if(e.t==="emoji")c=`<div class="ce-emo">${esc(e.tx)}</div>`;
   else if(e.t==="hora")c=`<div class="ce-hora">${esc(e.tx)}</div>`;
   else if(e.t==="men")c=`<div class="ce-men">@${esc(String(nomeDe(e.uid)).toUpperCase())}</div>`;
   else if(e.t==="enq")c=`<div class="ce-enq"><b>${esc(e.q||"Enquete")}</b><div class="ce-eo">${(e.o||[]).map((o,i)=>`<span data-i="${i}">${esc(o)}</span>`).join("")}</div></div>`;
   else if(e.t==="nt"){const p=pautaById(e.pid);c=`<div class="ce-nt"><small style="color:${secCor(p?secOf(p):"politica")}">${esc(p?secNome(secOf(p)):"Notícia")}</small><b>${esc(p?versao(p,lente()).titulo:(e.tit||"Notícia"))}</b><i>Ler a matéria ›</i></div>`}
-  return `<div class="ce-el" data-eid="${e.id}" style="${tr}">${c}</div>`}
+  return `<div class="ce-el" data-eid="${e.id}" style="${tr}">${c}</div>`};
+  /* 074 */ const edElHTML$1=function(e){if(e.t!=="texto")return edElHTML$0.apply(this,arguments);return `<div class="ce-el" data-eid="${e.id}" style="left:${e.x*100}%;top:${e.y*100}%;transform:translate(-50%,-50%) rotate(${e.r||0}deg) scale(${e.s||1})">${edTxtHTML(e)}</div>`};
+  /* 075 */ const edElHTML$2=function(e){const h=edFigHTML(e,false);if(!h)return edElHTML$1.apply(this,arguments);return `<div class="ce-el" data-eid="${e.id}" style="left:${e.x*100}%;top:${e.y*100}%;transform:translate(-50%,-50%) rotate(${e.r||0}deg) scale(${e.s||1})">${h}</div>`};
+  /* 094 */ const edElHTML$3=function(e){let h=edElHTML$2.apply(this,arguments);const c=fg2CorN(e);if(c&&e.t==="enq")h=h.replace('class="ce-enq"',`class="ce-enq fgc-${c}"`);return h};
+  return edElHTML$3.apply(this,a)}
 function edEls(){const box=$("#ce-els");if(!box)return;box.innerHTML=ED.st.els.map(e=>edElHTML(e)).join("")}
 function edPosEl(e){const d=$(`#ce-els [data-eid="${e.id}"]`);if(d)d.style.transform=`translate(-50%,-50%) rotate(${e.r||0}deg) scale(${e.s||1})`,d.style.left=e.x*100+"%",d.style.top=e.y*100+"%"}
 function edTracos(){const c=$("#ce-draw");if(!c)return;const g=c.getContext("2d");g.clearRect(0,0,c.width,c.height);edPintaTracos(g,c.width,c.height)}
-function edPintaTracos(){}
+function edPintaTracos(...a){
+  /* 074 */ const edPintaTracos$1=function(g,W,H){ED_TRACOS_DE(g).forEach(t=>{if(t.pts.length<1)return;g.save();g.lineCap=t.mk?"square":"round";g.lineJoin="round";g.lineWidth=t.w*W*(t.mk?1.6:1);g.globalCompositeOperation=t.bor?"destination-out":"source-over";g.strokeStyle=t.cor;if(t.mk)g.globalAlpha=.45;
+  if(t.neon){g.shadowColor=t.cor;g.shadowBlur=t.w*W*1.6;g.strokeStyle="#fff"}g.beginPath();t.pts.forEach((p,i)=>i?g.lineTo(p[0]*W,p[1]*H):g.moveTo(p[0]*W,p[1]*H));if(t.pts.length===1)g.lineTo(t.pts[0][0]*W+.1,t.pts[0][1]*H);g.stroke();g.restore()})};
+  return edPintaTracos$1.apply(this,a)}
 /* gestos no palco: arrastar, pinçar, girar, lixeira; foto de fundo se não pegar num item */
-function edGestos(){}
+function edGestos(...a){
+  /* 074 */ const edGestos$1=function(){const cv=$("#ce-cv");if(!cv)return;const pts=new Map();let G=null;const gv=$("#ce-gv"),gh=$("#ce-gh");
+  const xy=e=>{const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height,cx:e.clientX,cy:e.clientY}};
+  const base=()=>{const ps=[...pts.values()];if(ps.length<2)return null;const dx=ps[1].cx-ps[0].cx,dy=ps[1].cy-ps[0].cy;return {d:Math.hypot(dx,dy),a:Math.atan2(dy,dx)*180/Math.PI,m:{x:(ps[0].x+ps[1].x)/2,y:(ps[0].y+ps[1].y)/2}}};
+  const guias=(x,y)=>{if(gv)gv.hidden=x!==.5;if(gh)gh.hidden=y!==.5};
+  cv.addEventListener("pointerdown",e=>{if(ED.env)return;if(ED.st.ferr==="caneta"){edDesenhaIni(e);return}const p=xy(e);pts.set(e.pointerId,p);try{cv.setPointerCapture(e.pointerId)}catch(_){}
+    if(pts.size===1){const d=e.target.closest(".ce-el"),el=d&&ED.st.els.find(x=>x.id===d.dataset.eid);G={el,t0:Date.now(),p0:p,mov:false,dx:0,dy:0,b:el?{x:el.x,y:el.y,s:el.s||1,r:el.r||0}:{...ED.st.bg}};if(el){ED.st.els.splice(ED.st.els.indexOf(el),1);ED.st.els.push(el);cv.querySelector("#ce-els").appendChild(d)}}
+    else if(pts.size===2&&G){G.two=base();G.b2=G.el?{x:G.el.x,y:G.el.y,s:G.el.s||1,r:G.el.r||0}:{...ED.st.bg};G.mov=true;if(G.lixo){G.lixo=false;$("#ce-lixo")?.classList.remove("on")}}});
+  cv.addEventListener("pointermove",e=>{if(ED.st.ferr==="caneta"){edDesenhaMove(e);return}if(!pts.has(e.pointerId)||!G)return;const p=xy(e);pts.set(e.pointerId,p);
+    if(pts.size===1&&!G.two){const dx=p.x-G.p0.x,dy=p.y-G.p0.y;G.dx=dx;G.dy=dy;if(Math.abs(dx)+Math.abs(dy)>.012)G.mov=true;
+      if(G.el&&G.mov){let nx=G.b.x+dx,ny=G.b.y+dy;if(Math.abs(nx-.5)<.015)nx=.5;if(Math.abs(ny-.5)<.012)ny=.5;G.el.x=nx;G.el.y=ny;edPosEl(G.el);guias(nx,ny);
+        const lx=$("#ce-lixo");if(lx){lx.hidden=false;const perto=p.y>.86&&Math.abs(p.x-.5)<.14;lx.classList.toggle("on",perto);if(perto&&!G.lixo)vibrar(6);G.lixo=perto}}}
+    else if(pts.size>=2&&G.two){const b=base();const k=b.d/G.two.d,da=b.a-G.two.a;
+      if(G.el){G.el.s=Math.max(.3,Math.min(6,G.b2.s*k));let r=G.b2.r+da;const rq=Math.round(r/90)*90;if(Math.abs(r-rq)<4)r=rq;G.el.r=r;G.el.x=G.b2.x+(b.m.x-G.two.m.x);G.el.y=G.b2.y+(b.m.y-G.two.m.y);edPosEl(G.el)}
+      else if(ED.st.bg.tipo==="foto"||ED.st.bg.tipo==="video"){const bg=ED.st.bg;bg.z=Math.max(1,Math.min(5,G.b2.z*k));bg.ox=G.b2.ox+(b.m.x-G.two.m.x);bg.oy=G.b2.oy+(b.m.y-G.two.m.y);edBgPos()}}});
+  const fim=e=>{if(ED.st.ferr==="caneta"){edDesenhaFim(e);return}if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(pts.size)return;const g=G;G=null;guias(-1,-1);const lx=$("#ce-lixo");if(lx){lx.hidden=true;lx.classList.remove("on")}if(!g)return;
+    if(g.el&&g.lixo){ED.st.els=ED.st.els.filter(x=>x!==g.el);vibrar(10);edEls();return}
+    if(!g.el&&!g.two&&g.mov){if(Math.abs(g.dx)>.12&&Math.abs(g.dx)>Math.abs(g.dy)*1.4)edTrocaFiltro(g.dx<0?1:-1);return}
+    if(!g.mov&&Date.now()-g.t0<350){ED._abriu=Date.now();const el=g.el;setTimeout(()=>{if(!ED||ED.env||$("#layer .ce-tx,#layer .ce-sel,#layer .ce-fig"))return;edToqueEl(el)},60)}};
+  cv.addEventListener("pointerup",fim);cv.addEventListener("pointercancel",fim)};
+  return edGestos$1.apply(this,a)}
 /* caneta */
-function edDesenhaIni(e){if(ED._tr)return;ED._trp=e.pointerId;const cv=$("#ce-cv"),r=cv.getBoundingClientRect(),c=ED.st.caneta;ED._tr={cor:c.cor,w:c.w,bor:c.bor,neon:c.neon,pts:[[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]]};ED.st.tracos.push(ED._tr);try{cv.setPointerCapture(e.pointerId)}catch(_){}edTracos()}
-function edDesenhaMove(e){if(!ED._tr||e.pointerId!==ED._trp)return;const r=$("#ce-cv").getBoundingClientRect();ED._tr.pts.push([(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]);edTracos()}
-function edDesenhaFim(e){if(e&&e.pointerId!==ED._trp)return;ED._tr=null}
+function edDesenhaIni(...a){
+  /* 071 */ const edDesenhaIni$0=function(e){if(ED._tr)return;ED._trp=e.pointerId;const cv=$("#ce-cv"),r=cv.getBoundingClientRect(),c=ED.st.caneta;ED._tr={cor:c.cor,w:c.w,bor:c.bor,neon:c.neon,pts:[[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]]};ED.st.tracos.push(ED._tr);try{cv.setPointerCapture(e.pointerId)}catch(_){}edTracos()};
+  /* 074 */ const edDesenhaIni$1=function(e){const r=edDesenhaIni$0.apply(this,arguments);if(ED._tr&&ED.st.caneta){ED._tr.mk=!!ED.st.caneta.mk;if(ED._tr.mk){ED._tr.neon=false;ED._tr.bor=false}}return r};
+  /* 094 */ const edDesenhaIni$2=function(e){const r=edDesenhaIni$1.apply(this,arguments);clearTimeout(FG2_SEG.t);const tr=ED&&ED._tr;if(!tr)return r;FG2_SEG={x:e.clientX,y:e.clientY,tr,
+      t:setTimeout(()=>{if(!ED||ED._tr!==tr)return;if(tr.bor){ED.st.tracos=[]}else{tr.pts=[[.5,.5]];tr.w=3;tr.neon=false}ED._tr=null;edTracos();vibrar(15)},600)};return r};
+  return edDesenhaIni$2.apply(this,a)}
+function edDesenhaMove(...a){
+  /* 071 */ const edDesenhaMove$0=function(e){if(!ED._tr||e.pointerId!==ED._trp)return;const r=$("#ce-cv").getBoundingClientRect();ED._tr.pts.push([(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]);edTracos()};
+  /* 094 */ const edDesenhaMove$1=function(e){if(FG2_SEG.t&&Math.hypot(e.clientX-FG2_SEG.x,e.clientY-FG2_SEG.y)>10){clearTimeout(FG2_SEG.t);FG2_SEG.t=0}return edDesenhaMove$0.apply(this,arguments)};
+  return edDesenhaMove$1.apply(this,a)}
+function edDesenhaFim(...a){
+  /* 071 */ const edDesenhaFim$0=function(e){if(e&&e.pointerId!==ED._trp)return;ED._tr=null};
+  /* 094 */ const edDesenhaFim$1=function(e){if(!e||e.pointerId===ED._trp){clearTimeout(FG2_SEG.t);FG2_SEG.t=0}return edDesenhaFim$0.apply(this,arguments)};
+  return edDesenhaFim$1.apply(this,a)}
 function edCaneta(){}
 /* texto */
-function edTexto(el){const novo=!el;const e=el||{id:edNid(),t:"texto",tx:"",f:"classico",cor:"#ffffff",al:"c",fd:0,x:.5,y:.42,s:1,r:0};if(!novo)e._velho=e.tx;
-  const ov=document.createElement("div");ov.className="ce-tx";ov.innerHTML=`<div class="ce-top"><button type="button" class="ce-b" data-edtxal aria-label="Alinhamento">${e.al==="e"?"⇤":e.al==="d"?"⇥":"≡"}</button><button type="button" class="ce-b ce-fd" data-edtxfd aria-label="Fundo do texto"><b class="ce-aa">A</b></button><span class="sp"></span><button type="button" class="ce-ok" data-edtxok>Concluir</button></div>
-    <div class="ce-txm"><div class="ce-t f-${e.f} al-${e.al}${e.fd?" fd"+e.fd:""}" style="--cor:${e.cor}"><textarea id="ce-txa" rows="1" maxlength="220" aria-label="Texto do giro" placeholder="Escreva…">${esc(e.tx)}</textarea></div></div>
+function edTexto(...a){
+  /* 074 */ const edTexto$1=function(el){if($("#layer .ce-tx"))return;const novo=!el;const e=el||{id:edNid(),t:"texto",tx:"",f:"classico",cor:"#ffffff",al:"c",fd:0,tam:1,an:"",x:.5,y:.42,s:1,r:0};
+  const anN=(ED_ANIMS.find(a=>a[0]===(e.an||""))||ED_ANIMS[0])[1];
+  const ov=document.createElement("div");ov.className="ce-tx";ov.innerHTML=`<div class="ce-top"><button type="button" class="ce-b" data-edtxal aria-label="Alinhamento">${e.al==="e"?"⇤":e.al==="d"?"⇥":"≡"}</button><button type="button" class="ce-b ce-fd" data-edtxfd data-fd="${e.fd||0}" aria-label="Fundo do texto"><b class="ce-aa">A</b></button><button type="button" class="ce-b ce-anb${e.an?" on":""}" data-edtxan aria-label="Animação: ${esc(anN)}"><b>✦</b></button><span class="sp"></span><button type="button" class="ce-ok" data-edtxok>Concluir</button></div>
+    <input type="range" class="ce-tam" id="ce-tam" min="50" max="260" value="${Math.round((e.tam||1)*100)}" aria-label="Tamanho do texto">
+    <div class="ce-txm"><div class="ce-t f-${e.f} al-${e.al}${e.fd?" fd"+e.fd:""}" style="--cor:${e.cor};--tam:${e.tam||1}"><textarea id="ce-txa" rows="1" maxlength="220" aria-label="Texto do giro" placeholder="Escreva…">${esc(e.tx)}</textarea></div></div>
+    <div class="ce-anl" id="ce-anl" ${e.an?"":"hidden"}>${esc(anN)}</div>
     <div class="ce-fts">${ED_FONTES.map(([k,n])=>`<button type="button" class="ce-chip f-${k}${k===e.f?" on":""}" data-edtxf="${k}">${n}</button>`).join("")}</div>
     <div class="ce-cores">${ED_CORES.map(x=>`<button type="button" data-edtxcor="${x}" style="background:${x}" aria-pressed="${x===e.cor}"></button>`).join("")}</div>`;
-  const cvw=$("#ce-cv")?.clientWidth;if(cvw)ov.style.setProperty("--bw",cvw+"px");ov.querySelector("[data-edtxfd]").dataset.fd=e.fd||0;
-  ED.st.tx=e;ED.st.txNovo=novo;$("#layer .ce").appendChild(ov);$("#layer .ce").classList.add("tx-on");if(!novo)$(`#ce-els [data-eid="${e.id}"]`)?.classList.add("editando");const ta=$("#ce-txa");const auto=()=>{ta.style.height="auto";ta.style.height=ta.scrollHeight+"px"};ta.addEventListener("input",()=>{e.tx=ta.value;auto();if(typeof menSugere==="function")menSugere(ta)});setTimeout(()=>{auto();ta.focus();try{ta.setSelectionRange(ta.value.length,ta.value.length)}catch(_){}},30)}
-function edTextoOk(){const e=ED.st.tx;if(!e)return;e.tx=String(e.tx||"").trim();if(e.tx){if(ED.st.txNovo)ED.st.els.push(e)}else ED.st.els=ED.st.els.filter(x=>x!==e);delete e._velho;ED.st.tx=null;$("#layer .ce-tx")?.remove();$("#layer .ce")?.classList.remove("tx-on");if(typeof menFecha==="function")menFecha();edDesenha()}
-function edTxRefaz(){const e=ED.st.tx,box=$("#layer .ce-tx .ce-t");if(!e||!box)return;box.className=`ce-t f-${e.f} al-${e.al}${e.fd?" fd"+e.fd:""}`;box.style.setProperty("--cor",e.cor);
+  const cvw=$("#ce-cv")?.clientWidth;if(cvw)ov.style.setProperty("--bw",cvw+"px");
+  ED.st.tx=e;ED.st.txNovo=novo;$("#layer .ce").appendChild(ov);$("#layer .ce").classList.add("tx-on");if(!novo)$(`#ce-els [data-eid="${e.id}"]`)?.classList.add("editando");
+  const ta=$("#ce-txa");const auto=()=>{ta.style.height="auto";ta.style.height=ta.scrollHeight+"px"};ta.addEventListener("input",()=>{e.tx=ta.value;auto();if(typeof menSugere==="function")menSugere(ta)});
+  $("#ce-tam").addEventListener("input",ev=>{e.tam=ev.target.value/100;$("#layer .ce-tx .ce-t")?.style.setProperty("--tam",e.tam);auto()});
+  setTimeout(()=>{auto();ta.focus();try{ta.setSelectionRange(ta.value.length,ta.value.length)}catch(_){}},30)};
+  /* 093 */ const edTexto$2=function(){const r=edTexto$1.apply(this,arguments);edTxIcones();return r};
+  return edTexto$2.apply(this,a)}
+function edTextoOk(...a){
+  /* 071 */ const edTextoOk$0=function(){const e=ED.st.tx;if(!e)return;e.tx=String(e.tx||"").trim();if(e.tx){if(ED.st.txNovo)ED.st.els.push(e)}else ED.st.els=ED.st.els.filter(x=>x!==e);delete e._velho;ED.st.tx=null;$("#layer .ce-tx")?.remove();$("#layer .ce")?.classList.remove("tx-on");if(typeof menFecha==="function")menFecha();edDesenha()};
+  /* 093 */ const edTextoOk$1=function(){const x=ED&&ED.st&&ED.st.tx,novo=ED&&ED.st&&ED.st.txNovo;const r=edTextoOk$0.apply(this,arguments);try{if(x&&novo&&ED&&ED.st.els.includes(x))edPop(x.id)}catch(e){}return r};
+  return edTextoOk$1.apply(this,a)}
+function edTxRefaz(...a){
+  /* 071 */ const edTxRefaz$0=function(){const e=ED.st.tx,box=$("#layer .ce-tx .ce-t");if(!e||!box)return;box.className=`ce-t f-${e.f} al-${e.al}${e.fd?" fd"+e.fd:""}`;box.style.setProperty("--cor",e.cor);
   document.querySelectorAll("#layer .ce-tx [data-edtxf]").forEach(b=>b.classList.toggle("on",b.dataset.edtxf===e.f));document.querySelectorAll("#layer .ce-tx [data-edtxcor]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.edtxcor===e.cor)));
-  const fdb=$("#layer [data-edtxfd]");if(fdb)fdb.dataset.fd=e.fd||0;const al=$("#layer [data-edtxal]");if(al)al.textContent=e.al==="e"?"⇤":e.al==="d"?"⇥":"≡";$("#ce-txa")?.focus()}
+  const fdb=$("#layer [data-edtxfd]");if(fdb)fdb.dataset.fd=e.fd||0;const al=$("#layer [data-edtxal]");if(al)al.textContent=e.al==="e"?"⇤":e.al==="d"?"⇥":"≡";$("#ce-txa")?.focus()};
+  /* 074 */ const edTxRefaz$1=function(){const r=edTxRefaz$0.apply(this,arguments);const e=ED.st.tx;if(!e)return r;const box=$("#layer .ce-tx .ce-t");if(box)box.style.setProperty("--tam",e.tam||1);
+  const an=(ED_ANIMS.find(a=>a[0]===(e.an||""))||ED_ANIMS[0]);const l=$("#ce-anl");if(l){l.hidden=!e.an;l.textContent=an[1];l.classList.remove("on");void l.offsetWidth;l.classList.add("on")}$("#layer [data-edtxan]")?.classList.toggle("on",!!e.an);return r};
+  /* 093 */ const edTxRefaz$2=function(){const r=edTxRefaz$1.apply(this,arguments);edTxIcones(PQ._lbl);PQ._lbl=null;return r};
+  return edTxRefaz$2.apply(this,a)}
 /* figurinhas */
 function edFigs(){const ov=document.createElement("div");ov.className="ce-fig";ov.innerHTML=`<div class="ce-figp"><div class="grab"></div><div class="ce-figs"><button type="button" data-edfig="men" class="fg-men">@MENÇÃO</button><button type="button" data-edfig="enq" class="fg-enq">ENQUETE</button><button type="button" data-edfig="nt" class="fg-nt">📰 NOTÍCIA</button><button type="button" data-edfig="hora" class="fg-hora">${esc(hhmm(new Date().toISOString()).replace("h",":"))}</button></div><div class="ce-emos">${ED_EMOJIS.map(x=>`<button type="button" data-edemo="${x}">${x}</button>`).join("")}</div></div>`;
   $("#layer .ce").appendChild(ov)}
 function edAdd(e){ED.st.els.push({id:edNid(),x:.5,y:.5,s:1,r:0,...e});$("#layer .ce-fig")?.remove();$("#layer .ce-sel")?.remove();edDesenha()}
 function edEnquete(el){const e=el||{t:"enq",q:"",o:["Sim","Não"]};const ov=document.createElement("div");ov.className="ce-sel";ov.innerHTML=`<div class="ce-selp"><b>Enquete</b><input class="field" id="ce-eq" maxlength="80" placeholder="Faça uma pergunta…" value="${esc(e.q||"")}"><input class="field" id="ce-e0" maxlength="24" value="${esc(e.o[0]||"Sim")}"><input class="field" id="ce-e1" maxlength="24" value="${esc(e.o[1]||"Não")}"><div class="ce-selb"><button type="button" class="btn ghost" data-edselx>Cancelar</button><button type="button" class="btn" data-edenqok>${el?"Salvar":"Pôr no giro"}</button></div></div>`;
   ED.st.enqEd=el||null;$("#layer .ce-fig")?.remove();$("#layer .ce").appendChild(ov);setTimeout(()=>$("#ce-eq")?.focus(),40)}
-function edLista(tit,itens,attr){const ov=document.createElement("div");ov.className="ce-sel";ov.innerHTML=`<div class="ce-selp"><b>${esc(tit)}</b><input class="field" id="ce-lq" type="search" placeholder="Buscar" autocomplete="off"><ul class="ce-lis">${itens.map(([v,h])=>`<li><button type="button" ${attr}="${esc(v)}">${h}</button></li>`).join("")||`<li class="hint">Nada por aqui</li>`}</ul><div class="ce-selb"><button type="button" class="btn ghost" data-edselx>Cancelar</button></div></div>`;
-  $("#layer .ce-fig")?.remove();$("#layer .ce").appendChild(ov);$("#ce-lq").addEventListener("input",e=>{const n=norm(e.target.value).trim();ov.querySelectorAll(".ce-lis li").forEach(li=>li.hidden=!!n&&!norm(li.textContent).includes(n))})}
+function edLista(...a){
+  /* 071 */ const edLista$0=function(tit,itens,attr){const ov=document.createElement("div");ov.className="ce-sel";ov.innerHTML=`<div class="ce-selp"><b>${esc(tit)}</b><input class="field" id="ce-lq" type="search" placeholder="Buscar" autocomplete="off"><ul class="ce-lis">${itens.map(([v,h])=>`<li><button type="button" ${attr}="${esc(v)}">${h}</button></li>`).join("")||`<li class="hint">Nada por aqui</li>`}</ul><div class="ce-selb"><button type="button" class="btn ghost" data-edselx>Cancelar</button></div></div>`;
+  $("#layer .ce-fig")?.remove();$("#layer .ce").appendChild(ov);$("#ce-lq").addEventListener("input",e=>{const n=norm(e.target.value).trim();ov.querySelectorAll(".ce-lis li").forEach(li=>li.hidden=!!n&&!norm(li.textContent).includes(n))})};
+  /* 094 */ const edLista$1=function(){const r=edLista$0.apply(this,arguments);$("#layer .ce-sel")?.classList.add("fg2-sel");return r};
+  return edLista$1.apply(this,a)}
 const edListaNoticias=attr=>edLista("Notícia",ordenadas(visiveis()).slice(0,60).map(p=>[p.id,`<small style="color:${secCor(secOf(p))}">${esc(secNome(secOf(p)))}</small><b>${esc(versao(p,lente()).titulo)}</b>`]),attr);
 const edListaAmigos=(attr,tit)=>edLista(tit||"Mencionar",amigosL().map(u=>[u,`${avatar(u)}<b>${esc(nomeDe(u))}</b>`]),attr);
 /* exporta o story como imagem 1080×1920 */
 function edLinhas(g,tx,max){const out=[];String(tx).split("\n").forEach(par=>{const ws=par.split(" ");let l="";
     ws.forEach(w=>{const t=l?l+" "+w:w;if(g.measureText(t).width<=max){l=t;return}if(l){out.push(l);l=""}
       if(g.measureText(w).width<=max){l=w;return}let p="";for(const ch of w){if(g.measureText(p+ch).width>max&&p){out.push(p);p=ch}else p+=ch}l=p});out.push(l)});return out}
-function edFonte(f,px){return f==="moderno"?`italic 600 ${px}px Newsreader, Georgia, serif`:f==="forte"?`900 ${px}px "Public Sans", system-ui, sans-serif`:f==="maquina"?`500 ${px}px "Courier New", ui-monospace, monospace`:`700 ${px}px "Public Sans", system-ui, sans-serif`}
+function edFonte(...a){
+  /* 071 */ const edFonte$0=function(f,px){return f==="moderno"?`italic 600 ${px}px Newsreader, Georgia, serif`:f==="forte"?`900 ${px}px "Public Sans", system-ui, sans-serif`:f==="maquina"?`500 ${px}px "Courier New", ui-monospace, monospace`:`700 ${px}px "Public Sans", system-ui, sans-serif`};
+  /* 105 */ const edFonte$1=function(f,px){return f==="jornal"?`600 ${px}px Newsreader, Georgia, serif`:edFonte$0.apply(this,arguments)};
+  return edFonte$1.apply(this,a)}
 function edRR(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 function edPintaEl(g,e,W,H){g.save();g.translate(e.x*W,e.y*H);g.rotate((e.r||0)*Math.PI/180);g.scale(e.s||1,e.s||1);
   if(e.t==="texto"){const px=W*.075,tx=e.f==="forte"?String(e.tx).toUpperCase():e.tx;g.font=edFonte(e.f,px);const ls=edLinhas(g,tx,W*.8-px*.25),lh=px*1.25,h=ls.length*lh;g.textBaseline="middle";
@@ -170,7 +242,12 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest||!$("#layer
 document.addEventListener("input",e=>{const r=e.target.closest&&e.target.closest("#layer [data-edaj]");if(!r||!ED)return;const f=ED.po.fotos[ED.po.cur];f.aj[r.dataset.edaj]=+r.value;const i=$("#ce-aj-"+r.dataset.edaj);if(i)i.textContent=r.value;edPrevFiltro()});
 function edMarcar(){const P=ED.po,am=amigosL();if(!am.length){toast("Você ainda não tem amigos no Prumo.");return}const ov=document.createElement("div");ov.className="ce-sel";
   ov.innerHTML=`<div class="ce-selp"><b>Marcar pessoas</b><div class="pick dm-pick">${am.map(u=>`<button type="button" data-edmarca="${esc(u)}" aria-pressed="${P.marcados.includes(u)}">${avatar(u)}<span>${esc(nomeDe(u))}</span><i class="dm-ck" aria-hidden="true"></i></button>`).join("")}</div><div class="ce-selb"><button type="button" class="btn" data-edmarcaok>Concluir</button></div></div>`;$("#layer .ce").appendChild(ov)}
-function edFechar(){if(ED&&ED.env){toast("Publicando…");return}if(edTemAlgo()){const b=$("#layer [data-edfechar]");if(b&&!b.classList.contains("conf")){b.classList.add("conf");b.innerHTML="Descartar?";setTimeout(()=>{if(b.isConnected){b.classList.remove("conf");b.innerHTML=EDI.x}},2500);return}}ED=null;closeLayer._ok=true;closeLayer()}
+function edFechar(...a){
+  /* 071 */ const edFechar$0=function(){if(ED&&ED.env){toast("Publicando…");return}if(edTemAlgo()){const b=$("#layer [data-edfechar]");if(b&&!b.classList.contains("conf")){b.classList.add("conf");b.innerHTML="Descartar?";setTimeout(()=>{if(b.isConnected){b.classList.remove("conf");b.innerHTML=EDI.x}},2500);return}}ED=null;closeLayer._ok=true;closeLayer()};
+  /* 076 */ const edFechar$1=function(){if(ED&&!ED.env&&ED.po&&(ED.modo==="post"||ED.po.fotos.length)&&(ED.modo!=="post"||edTemAlgo())&&ED.po.fotos.length+ED.po.texto.trim().length>0){if($("#layer .ce-sel.ce-sair"))return;const ov=document.createElement("div");ov.className="ce-sel ce-sair";
+    ov.innerHTML=`<div class="ce-selp"><b>Salvar como rascunho?</b><p class="ce-selh">O rascunho fica guardado neste aparelho para você continuar depois.</p><button type="button" class="btn" data-edrsalva>Salvar rascunho</button><button type="button" class="btn ghost ce-desc" data-edrdesc>Descartar</button><button type="button" class="btn ghost" data-edselx>Continuar editando</button></div>`;$("#layer .ce").appendChild(ov);return}
+  return edFechar$0.apply(this,arguments)};
+  return edFechar$1.apply(this,a)}
 addEventListener("resize",()=>{if($("#layer .ce-st")||$("#ce-cv")){edEncaixa();edTracos()}});
 
 /* ===== ver o story novo (imagem + enquete/notícia/menção tocáveis) ===== */

@@ -38,7 +38,6 @@ function pb136Redesenha(){try{if(typeof PFV!=="undefined"&&PFV&&PFV.u&&$("#layer
 
 /* ===== 1. editor: "Quem pode ler" com "Todos (link público)" (coluna nova) ===== */
 const pb136PubTx=E=>E.pb136?PB136_TX:ed132PubTx(E.pub);
-{const _pn=ed132Painel;ed132Painel=function(){const r=_pn.apply(this,arguments);try{pb136Painel()}catch(e){}return r}}
 function pb136Painel(){const E=ED132.E,root=$("#layer > .ed132 .ed132-pp");if(!E||!root||PB136.v14!==true||E.modo==="editar")return;
   let g=root.querySelector(".cs123-pub");
   if(!g){const ref=[...root.querySelectorAll(".ed132-ps")].find(s=>s.querySelector(".ed132-qv,.ed132-pvf"));if(!ref)return;
@@ -51,8 +50,6 @@ function pb136Painel(){const E=ED132.E,root=$("#layer > .ed132 .ed132-pp");if(!E
 window.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("#layer > .ed132 [data-ed132pubv]");if(!b||!ED132.E)return;const E=ED132.E;
   E.pb136=b.dataset.ed132pubv==="publico";setTimeout(()=>{try{pb136Painel();if(E.pb136)ed132Agenda()}catch(_){}},0)},true);
 /* o rascunho lembra a escolha */
-{const _r=ed132Rasc;ed132Rasc=function(E){const d=_r.apply(this,arguments);if(d&&E&&E.pb136)d.pb136=true;return d}}
-{const _d=ed132DoRasc;ed132DoRasc=function(d){const E=_d.apply(this,arguments);try{if(E&&d&&d.pb136===true)E.pb136=true}catch(e){}return E}}
 /* publicar: a coluna nova vai com publico = 'publico' */
 {const _p=ed132Publica;ed132Publica=async function(){const E=ED132.E;if(!E||!E.pb136||PB136.v14!==true||E.modo==="editar"||!$("#layer > .ed132 .ed132-pp")||typeof SB==="undefined"||!SB)return _p.apply(this,arguments);
   const f=SB.from,n0=PUB.itens.length;let foi=false;
@@ -128,14 +125,6 @@ async function pb136NlOutro(u,b){const v=String(($("#pb136-em")||{}).value||"").
 document.addEventListener("change",e=>{if(e.target&&e.target.id==="pb136-cons"){const b=document.querySelector("[data-pb136nla]");if(b)b.disabled=!e.target.checked}});
 
 /* ===== 6. a autora: "Minhas colunas" com a newsletter (contagem e lista dos confirmados) ===== */
-{const _h=ed132HubHTML;ed132HubHTML=function(){let h=_h.apply(this,arguments);try{if(PB136.v14!==true||!S.uid)return h;const i=PB136.info[S.uid]||{};
-  const c=+i.confirmados||0,p=+i.pendentes||0,tem=!!i.aberta;
-  const s=`<section class="pb136-hub" aria-label="Newsletter por e-mail"><h3 class="ed132-hh">Newsletter por e-mail <small>${tem?"das suas colunas abertas":"quando você publicar uma coluna para qualquer pessoa, leitores poderão assiná-la por e-mail"}</small></h3>
-    <p class="pb136-n"><b>${cs123Num(c)}</b> ${c===1?"assinante confirmado":"assinantes confirmados"}${p?` · ${cs123Num(p)} ${p===1?"esperando":"esperando"} confirmação`:""}</p>
-    <p class="hint">${tem?"Cada coluna aberta nova vai por e-mail para quem confirmou. Ninguém vê esta lista, só você.":"Publique uma coluna com “Todos (link público)”: a página aberta ganha o botão “Assinar por e-mail”."}</p>
-    ${c?`<button type="button" class="btn ghost" data-pb136csv>Baixar a lista (CSV)</button>`:""}</section>`;
-  return h.replace(/(<\/div><\/div>\s*)$/,s+"$1")}catch(e){}return h}}
-{const _hb=ed132Hub;ed132Hub=function(){const r=_hb.apply(this,arguments);if(PB136.v14===true)pb136Info(S.uid,true).then(()=>{try{ed132HubRedesenha()}catch(e){}});return r}}
 async function pb136Csv(b){if(!SB)return;if(b)b.disabled=true;try{const r=await SB.rpc("newsletter_exportar");if(r.error)throw r.error;const l=r.data||[];
     const q=s=>{s=String(s==null?"":s);return /[",\n;]/.test(s)?`"${s.replace(/"/g,'""')}"`:s};
     const csv="email,desde,origem\n"+l.map(x=>[x.email,x.desde?new Date(x.desde).toISOString().slice(0,10):"",x.origem==="app"?"app":"pagina"].map(q).join(",")).join("\n")+"\n";

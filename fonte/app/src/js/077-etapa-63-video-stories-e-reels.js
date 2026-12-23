@@ -37,10 +37,14 @@ function camGravaIni(max,pronto){if(!CAM.s)return false;const mime=vidMime();if(
   const sh=$("#layer .ce-shut");if(sh){sh.classList.add("grava");sh.style.setProperty("--dur",max+"s")}const tm=$("#rl-tempo");if(tm)tm.hidden=false;
   CAM.recI=setInterval(()=>{const s=(Date.now()-CAM.recT0)/1000;const tm=$("#rl-tempo");if(tm)tm.textContent=`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;if(s>=max)camGravaFim()},200);vibrar(15);return true}
 function camGravaFim(){clearInterval(CAM.recI);if(CAM.rec&&CAM.rec.state!=="inactive")try{CAM.rec.stop()}catch(e){}$("#layer .ce-shut")?.classList.remove("grava")}
-async function edVidPronto(blob,modo){if(!ED)return;toast("Abrindo o vídeo…");let vd;try{vd=await vidCarrega(blob)}catch(e){toast("Não deu para abrir esse vídeo.");return}if(!ED)return;
+function edVidPronto(...a){
+  /* 077 */ const edVidPronto$0=async function(blob,modo){if(!ED)return;toast("Abrindo o vídeo…");let vd;try{vd=await vidCarrega(blob)}catch(e){toast("Não deu para abrir esse vídeo.");return}if(!ED)return;
   if(!vidMime()&&blob.size>vidMB){toast("Vídeo grande demais para este aparelho. Escolha um mais curto.");return}camDesliga();
   if(edStOcupado(ED.st)){const st=edNovoSt();ED.sts.splice(ED.si+1,0,st);ED.si++;ED.st=st}
-  ED.st.bg={tipo:"video",...vd,img:vd.v,z:1,ox:0,oy:0,ini:0,fim:Math.min(15,vd.dur||15),mudo:false};ED.tela="edit";edDesenha()}
+  ED.st.bg={tipo:"video",...vd,img:vd.v,z:1,ox:0,oy:0,ini:0,fim:Math.min(15,vd.dur||15),mudo:false};ED.tela="edit";edDesenha()};
+  /* 080 */ const edVidPronto$1=async function(blob,modo,lote){if(!lote)return edVidPronto$0.apply(this,arguments);const d=edDesenha;edDesenha=function(){};try{await edVidPronto$0.call(this,blob,modo)}finally{edDesenha=d}};
+  /* 096 */ const edVidPronto$2=async function(){const r=await edVidPronto$1.apply(this,arguments);document.querySelectorAll(".toast").forEach(x=>{if(/Abrindo o vídeo/.test(x.textContent))x.remove()});return r};
+  return edVidPronto$2.apply(this,a)}
 /* story com vídeo no editor */
 {const _es63=edStory;edStory=function(el){const b=ED.st.bg;if(b.tipo!=="video")return _es63.apply(this,arguments);_es63.apply(this,arguments);
   const bg=el.querySelector(".ce-bg");bg.style.background="#000";bg.innerHTML=`<video id="ce-bgv" playsinline loop autoplay preload="auto"></video>`;const v=$("#ce-bgv");v.src=b.url;v.muted=b.mudo||!!ED._mPrev;v.currentTime=b.ini||0;
@@ -49,26 +53,55 @@ async function edVidPronto(blob,modo){if(!ED)return;toast("Abrindo o vídeo…")
   el.querySelector("[data-edsalvar]")?.remove();el.querySelector(".ce-dica")?.remove();
   el.querySelector(".ce-top [data-edtexto]")?.insertAdjacentHTML("beforebegin",`<button type="button" class="ce-b" data-edmudo aria-pressed="${!!b.mudo}" aria-label="${b.mudo?"Ligar o som":"Tirar o som"}">${b.mudo?"🔇":"🔊"}</button><button type="button" class="ce-b ce-trb" data-edtrim aria-label="Cortar o vídeo">✂</button>`);
   const g=el.querySelector("#ce-galt");if(g)g.remove()}}
-{const _bp63=edBgPos;edBgPos=function(){const b=ED&&ED.st.bg;if(b&&b.tipo==="video"){const v=$("#ce-bgv"),cv=$("#ce-cv");if(v&&cv&&b.img){edLimita(b,cv);edPosImg(v,b,cv)}return}return _bp63.apply(this,arguments)}}
-{const _tf63=edTrocaFiltro;edTrocaFiltro=function(){if(ED.st.bg.tipo==="video")return;return _tf63.apply(this,arguments)}}
-{const _st63=edStThumbs;edStThumbs=function(){_st63.apply(this,arguments);document.querySelectorAll("#layer canvas[data-stt]").forEach(c=>{const st=ED.sts[+c.dataset.stt];if(st&&st.bg.tipo==="video"&&st.bg.v){try{const g=c.getContext("2d");edCover(g,st.bg.v,c.width,c.height,1,0,0)}catch(e){}}})}}
 function edOverlayCanvas(st,W,H,tudo){const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");const d=document.createElement("canvas");d.width=W;d.height=H;ED_TRACOS_ST=st;try{edPintaTracos(d.getContext("2d"),W,H)}finally{ED_TRACOS_ST=null}g.drawImage(d,0,0);
   st.els.filter(e=>tudo?!ED_VIVOS.includes(e.t):edAssa(e)).forEach(e=>edPintaEl(g,e,W,H));return c}
 {const _ex63=edExportaStory;edExportaStory=async function(st0,tudo){const st=st0||ED.st;if(st.bg.tipo!=="video")return _ex63.apply(this,arguments);const b=st.bg;
   try{await Promise.all(st.els.filter(e=>e.t==="texto").map(e=>document.fonts.load(edFonte(e.f,40),e.tx)));await document.fonts.ready}catch(e){}
   const c=await vidQuadro(b,b.ini||0,1080,1920,b);c.getContext("2d").drawImage(edOverlayCanvas(st,1080,1920,tudo),0,0);return edJpeg(c)}}
-async function edVidStory(st,row,fotos){const b=st.bg;const sp=()=>$("#layer [data-edpubst='"+((ED&&ED._pubq)||"amigos")+"'] > span:not(.av)");
+function edVidStory(...a){
+  /* 077 */ const edVidStory$0=async function(st,row,fotos){const b=st.bg;const sp=()=>$("#layer [data-edpubst='"+((ED&&ED._pubq)||"amigos")+"'] > span:not(.av)");
   const r=await vidFinal(b,{W:720,H:1280,ini:b.ini||0,fim:b.fim||Math.min(15,b.dur||15),mudo:!!b.mudo,ox:b.ox,oy:b.oy,z:b.z,actx:ED&&ED._actx,v:ED&&ED._vu,prog:p=>{const s=sp();if(s)s.textContent=`Preparando o vídeo ${Math.round(p*100)}%`}});
   if(r.blob.size>vidMB)throw new Error("GRANDE");const s=sp();if(s)s.textContent="Enviando o vídeo…";const vp=await vidSobe(r.blob,r.mime);st._vp=vp;
   row.estilo.video=vp;row.estilo.dur=+Math.max(1,r.fim-r.ini).toFixed(2);if(r.orig){row.estilo.ini=+r.ini.toFixed(2);row.estilo.fim=+r.fim.toFixed(2)}row.estilo.mudo=!!b.mudo;
-  if(st.tracos.length||st.els.some(edAssa)){let pb=await new Promise(ok=>edOverlayCanvas(st,720,1280).toBlob(ok,"image/png"));if(pb&&pb.size>950000)pb=await new Promise(ok=>{const c2=document.createElement("canvas");c2.width=540;c2.height=960;c2.getContext("2d").drawImage(edOverlayCanvas(st,720,1280),0,0,540,960);c2.toBlob(ok,"image/png")});fotos.push(await pubSobePng(pb));row.estilo.ov=1}}
+  if(st.tracos.length||st.els.some(edAssa)){let pb=await new Promise(ok=>edOverlayCanvas(st,720,1280).toBlob(ok,"image/png"));if(pb&&pb.size>950000)pb=await new Promise(ok=>{const c2=document.createElement("canvas");c2.width=540;c2.height=960;c2.getContext("2d").drawImage(edOverlayCanvas(st,720,1280),0,0,540,960);c2.toBlob(ok,"image/png")});fotos.push(await pubSobePng(pb));row.estilo.ov=1}};
+  /* 077 */ const edVidStory$1=async function(){try{return await edVidStory$0.apply(this,arguments)}catch(e){window.__vErr=String(e&&e.message)==="SEM_VIDEOS"?"Os vídeos ainda não estão ligados no Prumo (falta rodar o SQL novo).":String(e&&e.message)==="GRANDE"?"O vídeo ficou grande demais. Corte um trecho menor.":null;setTimeout(()=>{window.__vErr=null},4000);throw e}};
+  return edVidStory$1.apply(this,a)}
 /* desbloqueia som e vídeo no toque de publicar (iPhone) */
 document.addEventListener("click",e=>{if(!ED||!e.target.closest||!e.target.closest("#layer [data-edpubst]"))return;try{if(!ED._actx)ED._actx=new (window.AudioContext||window.webkitAudioContext)();ED._actx.resume&&ED._actx.resume()}catch(_){}
   const vd=(ED.sts.find(s=>s.bg.tipo==="video")||{}).bg;if(vd&&vd.url&&!ED._vu){const v=document.createElement("video");v.playsInline=true;v.setAttribute("playsinline","");v.src=vd.url;v.muted=false;const p=v.play();if(p&&p.then)p.then(()=>v.pause()).catch(()=>{});ED._vu=v}},true);
 /* cortar */
-function edTrim(){}
+function edTrim(...a){
+  /* 096 */ const edTrim$1=function(o,max,vSel){$("#layer .ce-sel")?.remove();const d=Math.max(.5,o.dur||(o.vd&&o.vd.dur)||o.fim||1),url=o.url||(o.vd&&o.vd.url);
+  if(o.ini==null)o.ini=0;if(o.fim==null||o.fim>d)o.fim=Math.min(d,max);
+  const ov=document.createElement("div");ov.className="ce-sel ce-trim rc-trim";
+  ov.innerHTML=`<div class="ce-selp"><div class="rc-tt"><b>Cortar</b><span class="ce-trd" id="ce-trd"></span></div>
+    <div class="rc-fs" id="rc-fs"><div class="ce-trs" id="ce-trs"></div><i class="rc-dim rc-dl"></i><i class="rc-dim rc-dr"></i><div class="rc-win"><i class="rc-h rc-hl" data-h="i"></i><i class="rc-h rc-hr" data-h="f"></i></div><i class="rc-ph"></i></div>
+    <div class="rc-tms"><span id="rc-ti"></span><span id="rc-tf"></span></div>
+    <div class="rc-sr"><label>Início do trecho <input type="range" min="0" max="${d.toFixed(2)}" step="0.1" value="${(+o.ini).toFixed(2)}" data-trini></label><label>Fim do trecho <input type="range" min="0" max="${d.toFixed(2)}" step="0.1" value="${(+o.fim).toFixed(2)}" data-trfim></label></div>
+    <p class="ce-selh">Arraste as bordas para escolher o trecho. Até ${max} segundos.</p><div class="ce-selb"><button type="button" class="btn" data-trok>Concluir</button></div></div>`;
+  $("#layer .ce").appendChild(ov);
+  const fs=ov.querySelector("#rc-fs"),win=ov.querySelector(".rc-win"),dl=ov.querySelector(".rc-dl"),dr=ov.querySelector(".rc-dr"),ph=ov.querySelector(".rc-ph"),ri=ov.querySelector("[data-trini]"),rf=ov.querySelector("[data-trfim]");
+  const vid=()=>$(vSel)||$("#ce-bgv");
+  const pinta=()=>{const a=o.ini/d*100,b=o.fim/d*100;win.style.left=a+"%";win.style.width=(b-a)+"%";dl.style.width=a+"%";dr.style.left=b+"%";
+    $("#ce-trd").textContent=rcSeg(o.fim-o.ini);$("#rc-ti").textContent=rcTempo(o.ini);$("#rc-tf").textContent=rcTempo(o.fim);ri.value=o.ini;rf.value=o.fim;ri.setAttribute("aria-valuetext",rcTempo(o.ini));rf.setAttribute("aria-valuetext",rcTempo(o.fim))};
+  const aj=(a,b,k)=>{if(k==="m"){const len=o.fim-o.ini;a=Math.max(0,Math.min(d-len,a));b=a+len}
+    else{if(b-a<.5){if(k==="i")a=b-.5;else b=a+.5}if(b-a>max){if(k==="i")b=a+max;else a=b-max}a=Math.max(0,a);b=Math.min(d,b)}
+    o.ini=Math.round(a*100)/100;o.fim=Math.round(b*100)/100;pinta()};
+  const vai=(t,toca)=>{const v=vid();if(!v)return;if(!toca)v.pause();try{v.currentTime=Math.max(0,t)}catch(e){}if(toca)v.play().catch(()=>{})};
+  ri.addEventListener("input",()=>{aj(+ri.value,+rf.value,"i");vai(o.ini,true)});rf.addEventListener("input",()=>{aj(+ri.value,+rf.value,"f");vai(Math.max(o.ini,o.fim-1),true)});
+  let G=null;const tx=e=>{const r=fs.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*d};const q=x=>Math.round(x*10)/10;
+  const mexe=t=>{if(!G)return;if(G.k==="i")aj(q(t),o.fim,"i");else if(G.k==="f")aj(o.ini,q(t),"f");else aj(q(G.a+t-G.t0),0,"m");vai(G.k==="f"?o.fim:o.ini)};
+  fs.addEventListener("pointerdown",e=>{e.preventDefault();const t=tx(e),px=d/Math.max(1,fs.getBoundingClientRect().width),h=e.target.closest(".rc-h");
+    const k=h?h.dataset.h:Math.abs(t-o.ini)<20*px?"i":Math.abs(t-o.fim)<20*px?"f":(t>o.ini&&t<o.fim)?"m":t<o.ini?"i":"f";
+    G={k,t0:t,a:o.ini,id:e.pointerId};try{fs.setPointerCapture(e.pointerId)}catch(_){}fs.classList.add("arr");if(k!=="m")mexe(t);else vai(o.ini)});
+  fs.addEventListener("pointermove",e=>{if(G&&e.pointerId===G.id)mexe(tx(e))});
+  const solta=()=>{if(!G)return;G=null;fs.classList.remove("arr");vai(o.ini,true);vibrar(5)};fs.addEventListener("pointerup",solta);fs.addEventListener("pointercancel",solta);
+  const laco=()=>{if(!ov.isConnected)return;const v=vid();if(v){if(!G&&!v.paused&&(v.currentTime>=o.fim-.03||v.currentTime<o.ini-.25))try{v.currentTime=o.ini}catch(e){}ph.style.left=Math.max(0,Math.min(100,v.currentTime/d*100))+"%";ph.hidden=!!G}requestAnimationFrame(laco)};
+  pinta();laco();const v0=vid();if(v0&&v0.paused)v0.play().catch(()=>{});
+  const box=$("#ce-trs");if(box&&url){const n=10;rcTira(box,url,[...Array(n)].map((_,i)=>d*(i+.5)/n),54,96)}};
+  return edTrim$1.apply(this,a)}
 /* ===== modos do editor: POST e STORY (a criação de Reels saiu em 13/11; os Reels já publicados continuam tocando no Feed) ===== */
-edModos=function(){return `<div class="ce-modos" role="tablist">${[["post","POST"],["story","STORY"]].map(([k,n])=>`<button type="button" role="tab" data-edmodo="${k}" aria-selected="${ED.modo===k}">${n}</button>`).join("")}</div>`};
+
 /* cliques do vídeo no story */
 document.addEventListener("click",e=>{const t=e.target;if(!t.closest||!$("#layer .ce")||!ED||t.closest("#layer2"))return;let b;const pare=()=>{e.stopPropagation();e.stopImmediatePropagation();e.preventDefault()};
   if(Date.now()-(ED._gravou||0)<900&&t.closest("[data-edfoto]")){pare();return}
@@ -91,5 +124,4 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   const ligar=v.muted;document.querySelectorAll("#posts .up-vid").forEach(x=>{x.muted=true});document.querySelectorAll("#posts [data-upsom]").forEach(x=>x.textContent="🔇");v.muted=!ligar;b.textContent=ligar?"🔊":"🔇";if(ligar)v.play().catch(()=>{})},true);
 /* links assinados dos vídeos, e limpeza ao apagar */
 /* mensagens de erro do vídeo no story */
-{const _vs63=edVidStory;edVidStory=async function(){try{return await _vs63.apply(this,arguments)}catch(e){window.__vErr=String(e&&e.message)==="SEM_VIDEOS"?"Os vídeos ainda não estão ligados no Prumo (falta rodar o SQL novo).":String(e&&e.message)==="GRANDE"?"O vídeo ficou grande demais. Corte um trecho menor.":null;setTimeout(()=>{window.__vErr=null},4000);throw e}}}
 

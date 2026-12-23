@@ -154,7 +154,6 @@ async function cn102DpOk(){const D=CN102_DP,d=cn102DpDado();if(!D||!d||!ED)retur
   try{const c=await cn102DadoCanvas(d),b=await new Promise(ok=>c.toBlob(ok,"image/png"));if(!b||!ED)return;const {img,url}=await edImg(b);
     edAdd({t:"img",ft:1,forma:"rr",src:url,_img:img,ar:+(c.width/c.height).toFixed(3),y:.4,s:1.55,cnd:1});vibrar&&vibrar(8)}catch(e){toast("Não deu para criar o cartão.")}}
 /* tocar no cartão do dado não troca o formato (é um cartão, não uma foto) */
-{const _te=edToqueEl;edToqueEl=function(el){if(el&&el.t==="img"&&el.cnd)return;return _te.apply(this,arguments)}}
 
 /* ===== 6. cliques ===== */
 window.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest||!ED||!$("#layer .ce")||t.closest("#layer2"))return;let b;const P=ED.po;

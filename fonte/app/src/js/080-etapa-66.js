@@ -2,7 +2,6 @@
 function edGraf(t){try{if(window.Intl&&Intl.Segmenter)return [...new Intl.Segmenter("pt",{granularity:"grapheme"}).segment(t)].map(x=>x.segment)}catch(e){}return [...t]}
 function edStOcupado(st){return edStTem(st)&&!(st.bg.tipo==="grad"&&!st.tracos.length&&st.els.length&&st.els.every(e=>e.t==="add"))}
 /* vídeo da galeria dentro de uma seleção: não redesenha a cada item */
-{const _vp66=edVidPronto;edVidPronto=async function(blob,modo,lote){if(!lote)return _vp66.apply(this,arguments);const d=edDesenha;edDesenha=function(){};try{await _vp66.call(this,blob,modo)}finally{edDesenha=d}}}
 /* 1 e 2. antes de publicar: cabe no limite do servidor? animações sobram → viram texto fixo */
 function edCabe(st){let it=edItens(st);const tam=()=>JSON.stringify({v:2,itens:it}).length;const ani=st.els.filter(e=>e.t==="texto"&&e.an);let mudou=false;
   while((it.length>=10&&st.els.filter(e=>!edAssa(e)||e.t==="men").length>10||tam()>6000)&&ani.length){ani.pop().an="";mudou=true;it=edItens(st)}

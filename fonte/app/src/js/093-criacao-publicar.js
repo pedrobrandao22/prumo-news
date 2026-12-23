@@ -56,14 +56,14 @@ pqAnimCls();try{REDUZ.addEventListener("change",pqAnimCls)}catch(e){}
 function edPop(id){if(!id||!ANIM_OK())return;const d=document.querySelector(`#ce-els [data-eid="${id}"]`);if(!d)return;d.classList.add("ce-pop");setTimeout(()=>d.classList.remove("ce-pop"),400)}
 /* figurinhas novas não nascem empilhadas: cada uma desce um pouco */
 const ED_CASCATA=[[0,0]].concat(...[1,2,3,4,5,6,7,8].map(k=>[[0,.07*k],[0,-.07*k],[.06*k,.07*k],[-.06*k,.07*k]]));
-function edLivre(){}
+function edLivre(...a){
+  /* 100 */ const edLivre$1=function(x,y){return [x,y]};
+  return edLivre$1.apply(this,a)}
 {const _ad93=edAdd;edAdd=function(e){try{if(ED&&ED.st&&e){const [x,y]=edLivre(e.x==null?.5:e.x,e.y==null?.5:e.y,ED.st.els);e={...e,x:+x.toFixed(4),y:+y.toFixed(4)}}}catch(_){}
   const n0=ED&&ED.st?ED.st.els.length:0;const r=_ad93.call(this,e);try{if(ED&&ED.st&&ED.st.els.length>n0)edPop(ED.st.els[ED.st.els.length-1].id)}catch(_){}return r}}
-{const _to93=edTextoOk;edTextoOk=function(){const x=ED&&ED.st&&ED.st.tx,novo=ED&&ED.st&&ED.st.txNovo;const r=_to93.apply(this,arguments);try{if(x&&novo&&ED&&ED.st.els.includes(x))edPop(x.id)}catch(e){}return r}}
 
 /* ===== tela mais limpa ===== */
 /* depois de tirar ou escolher a foto, some o seletor POST/STORY/REELS */
-{const _md93=edModos;edModos=function(){if(ED&&ED.modo==="story"&&ED.tela==="edit")return "";return _md93.apply(this,arguments)}}
 /* arrastando um item: somem as barras, fica só a lixeira; o item encolhe sobre a lixeira */
 (function(){let on=false;const lig=v=>{const ce=$("#layer .ce");if(!ce)return;if(v)ce.dataset.arr="1";else delete ce.dataset.arr};
   document.addEventListener("pointermove",()=>{if(!ED||!$("#layer .ce"))return;const lx=$("#ce-lixo");const ag=!!lx&&!lx.hidden;if(ag!==on){on=ag;lig(ag)}
@@ -78,6 +78,4 @@ function edTxIcones(lbl){const e=ED&&ED.st&&ED.st.tx;if(!e)return;const al=$("#l
   const fd=$("#layer .ce-tx [data-edtxfd]");if(fd){fd.dataset.fd=e.fd||0;fd.setAttribute("aria-label","Fundo do texto: "+ED_FD_N[e.fd||0])}
   if(lbl){const ov=$("#layer .ce-tx");if(!ov)return;let l=ov.querySelector(".ce-txlbl");if(!l){l=document.createElement("div");l.className="ce-txlbl";l.setAttribute("aria-hidden","true");ov.appendChild(l)}
     l.textContent=lbl==="al"?({c:"Centralizado",e:"Alinhado à esquerda",d:"Alinhado à direita"})[e.al||"c"]:ED_FD_N[e.fd||0].replace(/^./,c=>c.toUpperCase());l.classList.remove("on");void l.offsetWidth;l.classList.add("on");clearTimeout(l._t);l._t=setTimeout(()=>l.classList.remove("on"),900)}}
-{const _tx93=edTexto;edTexto=function(){const r=_tx93.apply(this,arguments);edTxIcones();return r}}
-{const _rf93=edTxRefaz;edTxRefaz=function(){const r=_rf93.apply(this,arguments);edTxIcones(PQ._lbl);PQ._lbl=null;return r}}
 window.addEventListener("click",e=>{const t=e.target;if(!t.closest||!ED)return;if(t.closest("#layer .ce-tx [data-edtxal]"))PQ._lbl="al";else if(t.closest("#layer .ce-tx [data-edtxfd]"))PQ._lbl="fd"},true);

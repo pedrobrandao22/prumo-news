@@ -12,7 +12,6 @@ const FOCO_LIGADO=true;
 /* ===== 1. listas: o que fica e o que sai ===== */
 const FC105_FUNDOS=[["noite","#1f2c45","#0c1322"],["politica","#1d3a63","#0d1d36"],["economia","#24533c","#0f2a1c"],["vinho","#6e2633","#33111a"],["grafite","#3b4048","#15171b"],["terra","#6e4419","#311e0a"]];
 var FC105_F0=-1;/* índice do primeiro fundo sóbrio em PUB_FUNDOS */
-{const _fo=edFonte;edFonte=function(f,px){return f==="jornal"?`600 ${px}px Newsreader, Georgia, serif`:_fo.apply(this,arguments)}}
 function fc105Tira(arr,fn){for(let i=arr.length-1;i>=0;i--)if(fn(arr[i]))arr.splice(i,1)}
 function fc105Listas(){
   /* figurinhas */

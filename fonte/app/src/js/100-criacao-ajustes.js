@@ -5,7 +5,7 @@
    O tamanho vem do próprio elemento desenhado (offsetWidth/Height × escala, girado), não da animação de entrada.
    A cascata antiga (093 edLivre) fica desligada; o deslocamento do 094 continua rodando, mas a posição final é esta. */
 const CA100_MT=.085,CA100_MB=.13,CA100_ML=.03,CA100_PAD=8;
-edLivre=function(x,y){return [x,y]};
+
 function ca100Caixa(n,e,W,H){const s=Math.max(.2,+e.s||1),w=n.offsetWidth*s,h=n.offsetHeight*s,a=(+e.r||0)*Math.PI/180,c=Math.abs(Math.cos(a)),si=Math.abs(Math.sin(a));
   const bw=w*c+h*si,bh=w*si+h*c,cx=(+e.x||0)*W,cy=(+e.y||0)*H;return [cx-bw/2,cy-bh/2,cx+bw/2,cy+bh/2]}
 function ca100Lugar(el,alvo){const box=$("#ce-els");if(!box||!ED||!ED.st)return null;const W=box.clientWidth,H=box.clientHeight;if(W<40||H<40)return null;
@@ -62,8 +62,6 @@ function ca100Css(b,W,H){return `linear-gradient(180deg,${ca100Paradas(b,W,H).ma
 function ca100Pinta(g,b,W,H){const gr=g.createLinearGradient(0,0,0,H);ca100Paradas(b,W,H).forEach(([p,c])=>gr.addColorStop(p,c));g.fillStyle=gr;g.fillRect(0,0,W,H)}
 function ca100FundoEd(){const b=ED&&ED.st&&ED.st.bg,cv=$("#ce-cv"),bg=cv&&cv.querySelector(".ce-bg");if(!b||b.tipo!=="foto"||!b.cont||!bg)return;bg.style.background=ca100Css(b,cv.clientWidth||360,cv.clientHeight||640)}
 cfpFundoCss=function(b){const cv=$("#ce-cv");return ca100Css(b,(cv&&cv.clientWidth)||360,(cv&&cv.clientHeight)||640)};
-{const _st100=edStThumbs;edStThumbs=function(){const r=_st100.apply(this,arguments);try{document.querySelectorAll("#layer canvas[data-stt]").forEach(c=>{const st=ED.sts[+c.dataset.stt],b=st&&st.bg;if(!b||b.tipo!=="foto"||!b.cont||!b.img)return;
-  const g=c.getContext("2d");ca100Pinta(g,b,c.width,c.height);cfpDesenhaCont(g,b.img,c.width,c.height,b)})}catch(e){}return r}}
 {const _ex100=edExportaStory;edExportaStory=async function(st0,tudo){const st=st0||ED.st,b=st&&st.bg;if(!b||b.tipo!=="foto"||!b.cont||!b.img)return _ex100.apply(this,arguments);
   try{await Promise.all(st.els.filter(e=>e.t==="texto").map(e=>document.fonts.load(edFonte(e.f,40),e.tx)).concat([document.fonts.load('900 40px "Public Sans"'),document.fonts.load('800 40px "Public Sans"')]));await document.fonts.ready}catch(e){}
   const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");ca100Pinta(g,b,W,H);
@@ -125,7 +123,6 @@ window.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest||!ED||!$(
   if(t.closest("[data-ca100mok]")){ca100MenOk();return}
   if(t===ov||t.classList.contains("fe-box")){ca100MenOk();return}
   if(t.closest(".ca100-mw"))$("#ca100-mq")?.focus()},true);
-{const _te100=edToqueEl;edToqueEl=function(el){if($("#layer .ca100-men"))return;if(el&&el.t==="men")return ca100MenAbre(el);return _te100.apply(this,arguments)}}
 
 /* ===== 5. ajustes rápidos ===== */
 /* campos de uma linha nas figurinhas (local, hashtag, menção) crescem com o texto em vez de rolar e cortar o começo */

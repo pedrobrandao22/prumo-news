@@ -56,7 +56,6 @@ function ex133Pre(h){h=String(h||"");if(!/mso-|<o:p|class="?Mso/i.test(h))return
     while(c){let nx=c.nextSibling;while(nx&&nx.nodeType===3&&!String(nx.nodeValue).trim())nx=nx.nextSibling;feitos.add(c);const li=document.createElement("li");li.innerHTML=c.innerHTML;l.appendChild(li);c.remove();
       c=nx&&nx.nodeType===1&&nx.getAttribute("data-ex133l")===t?nx:null}});
   return tp.innerHTML}
-{const _l=ed132Limpa;ed132Limpa=function(h,o){return _l(ex133Pre(h),o)}}
 function ex133ContaImg(h){if(!h||!/<img/i.test(h))return 0;const tp=ex133Tpl(h);return [...tp.content.querySelectorAll("img")].filter(i=>!i.closest("figure[data-f]")&&!i.closest(".ed132-fe")).length}
 /* colar direto no editor: o 132 limpa; aqui só o aviso das imagens que ficaram de fora */
 document.addEventListener("paste",e=>{const cp=e.target&&e.target.closest&&e.target.closest("#ed132-corpo");if(!cp||!e.clipboardData)return;let n=0;try{n=ex133ContaImg(e.clipboardData.getData("text/html"))}catch(_){}
@@ -381,9 +380,6 @@ function ex133IgArqs(){const s=ex133Slug(EX133.F&&EX133.F.tit);return EX133.igb.
 
 /* ===== 8. botões: na página da coluna (só a autora), no editor e na folha ===== */
 {const _l=cs123LerHTML;cs123LerHTML=function(x,c,o){const h=_l.apply(this,arguments);try{if(!(o&&o.prev)&&x&&S.uid&&x.autor===S.uid&&c)return h.replace(/(<span class="cs123-tk">[^<]*<\/span>)/,`$1<button type="button" class="ex133-eb" data-ex133exp="${esc(x.id)}" aria-label="Exportar a coluna">${ed132Svg(EX133_IC.exp)}<span>Exportar</span></button>`)}catch(e){}return h}}
-{const _d=ed132Desenha;ed132Desenha=function(){const r=_d.apply(this,arguments);try{const m=$("#layer > .ed132 .ed132-m");if(m&&!m.querySelector("[data-ex133imp]"))m.querySelector(".ed132-seg")?.insertAdjacentHTML("afterend",`<button type="button" class="ex133-ib" data-ex133imp>${ed132Svg(EX133_IC.arq)}<span>Importar</span></button>`)}catch(e){}return r}}
-{const _m=ed132Mais;ed132Mais=function(){const r=_m.apply(this,arguments);try{const o=document.querySelector("#layer2 .sheet .opt")||document.querySelector(".sheet .opt");
-  if(o&&!o.querySelector("[data-ex133imp]"))o.insertAdjacentHTML("afterbegin",`<button type="button" data-ex133imp>Importar texto<span>de um arquivo .docx, .md, .html ou .txt, ou colado</span></button><button type="button" data-ex133expe>Exportar<span>e-mail, LinkedIn, X, Instagram, WhatsApp, PDF…</span></button>`)}catch(e){}return r}}
 window.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;let b;const pare=()=>{e.stopPropagation();e.preventDefault()};
   if(b=t.closest("[data-ex133exp]")){pare();ex133Exportar(ex133DaPub(b.dataset.ex133exp));return}
   if(t.closest("[data-ex133imp]")){pare();if(!ED132.E)return;if($("#layer2")?.innerHTML){closeLayer();setTimeout(ex133Importar,60)}else ex133Importar();return}

@@ -85,18 +85,6 @@ function mb138MenuLugar(){const el=mb138El(),m=el&&el.querySelector(".ed132-menu
   m.style.setProperty("--mb138-mb",Math.max(0,Math.round(er.bottom-bt+6))+"px");
   /* deixa pelo menos duas linhas de texto à vista entre o cabeçalho e o menu (a linha atual rola para lá) */
   m.style.setProperty("--mb138-mh",Math.max(112,Math.min(260,Math.round(bt-ht-84)))+"px")}
-{const _ma=ed132MenuAbre;ed132MenuAbre=function(q,barra){
-  /* fechado na mão: digitar mais na mesma linha não reabre (só um "/" novo) */
-  if(barra&&MB138.desc&&MB138.desc===ed132Topo()&&MB138.desc.isConnected&&/^\//.test(MB138.desc.textContent||""))return;
-  MB138.desc=null;const r=_ma.apply(this,arguments);try{const m=document.querySelector("#layer > .ed132 .ed132-menu");if(m&&!m.hidden){
-    if(!m.querySelector(".mb138-mh")){const t=m.querySelector(".ed132-mt");const its=[...m.querySelectorAll("[data-ed132bl]")];const g=document.createElement("div");g.className="mb138-g";its.forEach(b=>g.appendChild(b));
-      const h=document.createElement("div");h.className="mb138-mh";h.innerHTML=`<p class="ed132-mt">${q?"Inserir · “"+esc(q)+"”":"Inserir"}</p><button type="button" class="mb138-mx" data-mb138mx aria-label="Fechar o menu">${ed132Svg('<path d="M6 6l12 12M18 6L6 18"/>')}</button>`;
-      if(t)t.remove();m.prepend(h);m.appendChild(g);
-      /* nomes curtos para a grade do celular */
-      g.querySelectorAll("[data-ed132bl]").forEach(b=>{const c=MB138_CURTO[b.dataset.ed132bl];const sp=b.querySelector("span:last-child");if(c&&sp&&!sp.querySelector(".mb138-c"))sp.insertAdjacentHTML("beforeend",`<i class="mb138-c">${c}</i>`)})}
-    MB138.mbloco=ed132Topo();mb138MenuLugar();mb138Revela()}}catch(e){}return r}}
-{const _mf=ed132MenuFecha;ed132MenuFecha=function(manual){const barra=ED132.mbar,aberto=mb138MenuAberto();const r=_mf.apply(this,arguments);
-  if(manual===true&&aberto&&barra){const b=ed132Topo();if(b&&/^\//.test(b.textContent||""))MB138.desc=b}MB138.mbloco=null;try{mb138Revela()}catch(e){}return r}}
 function mb138MenuFechaMao(){if(mb138MenuAberto())ed132MenuFecha(true)}
 /* trocou de linha: fecha */
 function mb138MenuLinha(){if(!mb138MenuAberto())return;const b=ed132Topo();if(b&&MB138.mbloco&&b!==MB138.mbloco)mb138MenuFechaMao()}
@@ -104,7 +92,6 @@ function mb138MenuLinha(){if(!mb138MenuAberto())return;const b=ed132Topo();if(b&
 document.addEventListener("pointerdown",e=>{if(!mb138MenuAberto())return;const t=e.target;if(!t||!t.closest)return;
   if(t.closest("#layer > .ed132 .ed132-menu")||t.closest('#layer > .ed132 [data-ed132cmd="mais"]'))return;mb138MenuFechaMao()},true);
 window.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-mb138mx]");if(!b)return;e.stopPropagation();e.preventDefault();mb138MenuFechaMao()},true);
-{const _c=ed132Cmd;ed132Cmd=function(k){if(k==="mais"&&mb138MenuAberto()){mb138MenuFechaMao();return}return _c.apply(this,arguments)}}
 /* arrastar ou rolar o texto fecha */
 ["touchmove","wheel"].forEach(k=>document.addEventListener(k,e=>{if(mb138MenuAberto()&&e.target&&e.target.closest&&e.target.closest("#layer > .ed132 .ed132-sc"))mb138MenuFechaMao()},{passive:true,capture:true}));
 document.addEventListener("scroll",e=>{if(mb138MenuAberto()&&e.target&&e.target.classList&&e.target.classList.contains("ed132-sc")&&Date.now()-MB138.prog>250)mb138MenuFechaMao()},true);
@@ -162,5 +149,4 @@ window.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest||!t.close
   const k=(t.closest("[data-ed132cmd]")||{}).dataset;if(k&&/^(?:foto|graf|a)$/.test(k.ed132cmd||""))return;setTimeout(()=>{if(document.activeElement===document.body&&mb138Cp()&&!$("#layer2")?.innerHTML)try{mb138Cp().focus({preventScroll:true});if(ED132.rg){const s=getSelection();s.removeAllRanges();s.addRange(ED132.rg)}}catch(_){}},0)},true);
 
 /* novo desenho do editor (abrir, Prévia ↔ Escrever, recuperar): dimensiona de novo */
-{const _d=ed132Desenha;ed132Desenha=function(){const r=_d.apply(this,arguments);try{mb138Trava();mb138Vv()}catch(e){}return r}}
 if(window.visualViewport)addEventListener("orientationchange",()=>setTimeout(()=>{MB138.hmax=0;mb138Vv()},300));

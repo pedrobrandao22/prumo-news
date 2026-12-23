@@ -172,7 +172,6 @@ async function lt134Numeros(id){if(precisaConta()||LT134.v13!==true||typeof SB==
     const box=$("#lt134-np");if(box&&box.dataset.pub===id)box.innerHTML=lt134PainelHTML(x,c,r.data,LT134.mais)}
   catch(e){const box=$("#lt134-np");if(box)box.innerHTML=`<p class="erro-t">Não deu para carregar os números agora.</p>`}}
 /* Minhas colunas: os números de cada coluna publicada estão na lista "Publicadas" do próprio hub (132, col207PubHTML no 207) */
-{const _hb=ed132Hub;ed132Hub=function(){const r=_hb.apply(this,arguments);try{if(LT134.v13===true&&SB)Promise.resolve(SB.rpc("coluna_mais_lidas")).then(m=>{if(m&&!m.error){LT134.mais=m.data||[];ed132HubRedesenha()}}).catch(()=>{});else if(LT134.v13===null)lt134Testa().then(v=>{if(v)ed132HubRedesenha()})}catch(e){}return r}}
 
 /* ===== 6. citar e copiar um trecho ===== */
 function lt134Trecho(x){const t=x&&x.estilo&&x.estilo.trecho;if(!t||typeof t!=="object"||Array.isArray(t))return null;const s=cs123S(t.t,300).replace(/\s+/g," ").trim();if(!s)return null;

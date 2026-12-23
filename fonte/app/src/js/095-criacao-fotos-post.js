@@ -39,13 +39,6 @@ function cfpDesenhaCont(g,img,W,H,f){const [iw,ih]=edWH(img),k=Math.min(W/iw,H/i
 {const _es95=edStory;edStory=function(el){cfpMarcaSts();return _es95.apply(this,arguments)}}
 /* filtro do story: aparece na hora (CSS); a versão em pixels (igual à foto final) entra quando o dedo para */
 var CFP_ST=0;
-{const _bs95=edBgSrcs;edBgSrcs=function(){const b=ED&&ED.st&&ED.st.bg;if(!b||b.tipo!=="foto")return _bs95.apply(this,arguments);cfpMarcaSts();const i=$("#ce-bgi"),bg=$("#ce-cv .ce-bg");if(!i)return;
-  if(bg)bg.style.background=b.cont?cfpFundoCss(b):"#000";const f=b.f||"normal";clearTimeout(CFP_ST);
-  if(f==="normal"||(b._f&&b._f[f])||!CFP_OK){if(bg)bg.style.setProperty("--cfp","none");if(f==="normal")i.src=b.url;else{try{i.src=edFiltSrc(b,f)}catch(e){i.src=b.url}}return}
-  if(i.getAttribute("src")!==b.url)i.src=b.url;if(bg)bg.style.setProperty("--cfp",cfpFiltroPreset(f));
-  CFP_ST=setTimeout(()=>{if(!ED||ED.st.bg!==b||b.f!==f)return;let s;try{s=edFiltSrc(b,f)}catch(e){return}const t=new Image();t.src=s;
-    (t.decode?t.decode():Promise.resolve()).catch(()=>{}).then(()=>{if(!ED||ED.st.bg!==b||b.f!==f)return;const im=$("#ce-bgi"),g2=$("#ce-cv .ce-bg");if(im)im.src=s;if(g2)g2.style.setProperty("--cfp","none")})},60)}}
-{const _st95=edStThumbs;edStThumbs=function(){const r=_st95.apply(this,arguments);try{document.querySelectorAll("#layer canvas[data-stt]").forEach(c=>{const st=ED.sts[+c.dataset.stt],b=st&&st.bg;if(!b||b.tipo!=="foto"||!b.cont)return;const g=c.getContext("2d"),W=c.width,H=c.height,[a,z]=cfpCores(b),gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,a);gr.addColorStop(1,z);g.fillStyle=gr;g.fillRect(0,0,W,H);cfpDesenhaCont(g,b.img,W,H,b)})}catch(e){}return r}}
 {const _ex95=edExportaStory;edExportaStory=async function(st0,tudo){const st=st0||ED.st,b=st&&st.bg;if(!b||b.tipo!=="foto"||!b.cont)return _ex95.apply(this,arguments);
   try{await Promise.all(st.els.filter(e=>e.t==="texto").map(e=>document.fonts.load(edFonte(e.f,40),e.tx)).concat([document.fonts.load('900 40px "Public Sans"'),document.fonts.load('800 40px "Public Sans"')]));await document.fonts.ready}catch(e){}
   const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d"),[a,z]=cfpCores(b),gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,a);gr.addColorStop(1,z);g.fillStyle=gr;g.fillRect(0,0,W,H);
@@ -58,8 +51,6 @@ const CFP_TOOLS=[["aj","Ajustar",'<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M
 var CFP_RASC=null,CFP_RAF=0,CFP_SC=0;
 setTimeout(()=>{try{if(S&&S.uid)rascLista()}catch(e){}},2500);
 /* abrir o post já abre a galeria (sem o toque a mais em "Escolher fotos") */
-
-
 
 /* editar: prévia grande, deslizar entre as fotos, pontinhos, Filtros / Editar */
 function cfpPos(im,f,W,H){const [iw,ih]=edWH(edBase(f)),k=Math.max(W/iw,H/ih)*(f.z||1),w=iw*k,h=ih*k;im.style.cssText=`width:${w}px;height:${h}px;left:${(W-w)/2+(f.ox||0)*W}px;top:${(H-h)/2+(f.oy||0)*H}px`}

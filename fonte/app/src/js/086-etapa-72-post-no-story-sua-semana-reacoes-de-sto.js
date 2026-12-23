@@ -7,7 +7,6 @@ function pubFigHTML(...a){
   return `<${vivo?`button type="button" data-uspub="${esc(x.id)}"`:"div"} class="fg-pub"><span class="fg-pa">${avatar(x.autor)}<b>${esc(nomeDe(x.autor))}</b></span>${f?`<img src="${pubSrc(f)}" alt="">`:`<span class="fg-ptx" style="background:${pubFundo(x.estilo&&x.estilo.fundo)}">${esc(String(x.texto||"").slice(0,80))}</span>`}${x.texto&&f?`<small>${esc(String(x.texto).slice(0,70))}</small>`:""}${vivo?`<i>Ver post ›</i>`:""}</${vivo?"button":"div"}>`};
   /* 088 */ const pubFigHTML$1=function(e){if(e&&e.ref&&!pubDe(e.ref))pubBuscaUm(e.ref);return pubFigHTML$0.apply(this,arguments)};
   return pubFigHTML$1.apply(this,a)}
-{const _fh72=edFigHTML;edFigHTML=function(e,vivo){if(e&&e.t==="pub")return pubFigHTML(e,vivo);return _fh72.apply(this,arguments)}}
 {const _ie72=edItemExtra;edItemExtra=(e,o)=>{o=_ie72(e,o);if(e.t==="pub"){o.ref=String(e.ref||"");o.au=String(e.au||"")}return o}}
 function compStory(id){const x=pubDe(id);if(!x)return;if($("#layer").innerHTML)closeLayer();uso("post_no_story");
   setTimeout(()=>{criarAbrir("story");let n=0;(function w(){if(ED&&ED.modo==="story"&&$("#layer .ce")){ED.st.bg={tipo:"grad",g:Math.floor(Math.random()*PUB_FUNDOS.length)};ED.tela="edit";edAdd({t:"pub",ref:id,au:x.autor,y:.47,s:1});return}if(n++<60)setTimeout(w,50)})()},60)}

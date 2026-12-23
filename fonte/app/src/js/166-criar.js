@@ -45,8 +45,6 @@ window.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
   if(t.closest("#layer > .ed132 [data-ed132painel]")){const E=ED132.E;if(!E||E.env)return;try{ed132Le()}catch(_){}if(!String(E.tit||"").trim()){e.stopPropagation();e.stopImmediatePropagation();e.preventDefault();cr166ColTit()}return}
   if(t.closest("#layer > .ed132 [data-cr166tit]")){e.stopPropagation();e.stopImmediatePropagation();e.preventDefault();cr166ColTit()}},true);
 document.addEventListener("input",e=>{const t=e.target;if(t&&t.id==="ed132-tit"&&t.value.trim()){t.classList.remove("cr166-erc");$("#layer > .ed132 .cr166-er")?.remove()}},true);
-{const _pc166=ed132PainelCard;ed132PainelCard=function(){const r=_pc166.apply(this,arguments);try{const b=$("#layer > .ed132 .ed132-pp .ed132-pvf");const E=ED132.E;
-    if(b&&E&&!String(E.tit||"").trim())b.innerHTML=`<button type="button" class="cr166-lk" data-cr166tit>Escrever o título ›</button>`}catch(e){}return r}}
 
 /* ===== 5. giro: menu dentro do cartão ===== */
 function cr166Rail(){const ce=$("#layer .ce.ce-story");if(!ce)return;const rail=ce.querySelector(".ce-rail"),cv=ce.querySelector("#ce-cv");if(!rail||!cv)return;
