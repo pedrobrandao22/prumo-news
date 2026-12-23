@@ -20,5 +20,3 @@ function rb115CtxFeed(){const box=document.getElementById("posts");if(!box)retur
 /* ===== B08 ===== */
 const RB115_Y_CARTAO=.74;
 function rb115NoCartao(){try{return !!(ED&&ED.modo==="story"&&ED.st&&ED.st.bg&&ED.st.bg.fc105)}catch(e){return false}}
-if(typeof fg2Novo==="function"){const _fn115=fg2Novo;fg2Novo=function(){const e=_fn115.apply(this,arguments);try{if(e&&typeof e==="object"&&rb115NoCartao())e.y=RB115_Y_CARTAO}catch(_){}return e}}
-if(typeof edAdd==="function"){const _ea115=edAdd;edAdd=function(e){try{if(e&&typeof e==="object"&&e.y==null&&rb115NoCartao())e={...e,y:RB115_Y_CARTAO}}catch(_){}return _ea115.call(this,e)}}

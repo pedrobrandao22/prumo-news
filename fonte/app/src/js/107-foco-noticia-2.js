@@ -125,25 +125,13 @@ if(FOCO_LIGADO){
   /* Feed */
 
   /* post de membro: "Análise de" (como no cartão do story); análise e relato sem foto ficam do tamanho do texto */
-  {const _ck107=cn102Kick;cn102Kick=function(k,au){return k==="ana"?`Análise de ${esc(nomeDe(au))}`:_ck107.apply(this,arguments)}}
   /* barra de publicar */
-  {const _cb107=cn102Barra;cn102Barra=function(){const r=_cb107.apply(this,arguments);try{fc107Barra()}catch(e){}return r}}
-  {const _pc107=pubCarregar;pubCarregar=async function(){const r=await _pc107.apply(this,arguments);try{fc107Capa();fc107Barra()}catch(e){}return r}}
   /* Perfil */
   FC107_PL=pf205ListaAte99;
   /* Atividade */
-  {const _apn107=atPubNome;atPubNome=function(x){const n=_apn107.apply(this,arguments);try{if(!x||x.tipo!=="post")return n;const cn=cn102De(x),full=pubDe(x.id)||x,k=cn?cn.k:fc107EhTake(full)?"nt":"";
-      if(k==="nt"){const p=pautaById(full.pid);return p?`seu comentário sobre “${esc(fc107Curto(versao(p,lente()).titulo,70))}”`:"seu comentário sobre uma notícia"}
-      if(k==="ana"||k==="rel"||k==="enq"){const nm={ana:"sua análise",rel:"seu relato",enq:"sua pergunta"}[k];return cn.tit?`${nm} “${esc(fc107Curto(cn.tit,60))}”`:nm}}catch(e){}return n}}
-  {const _al107=atLiHTML;atLiHTML=function(x,i){let h=_al107.apply(this,arguments);try{const g=x&&x.fc107g;if(!g)return h;h=h.replace(/^<li>/,`<li class="fc107-atg${g.i===g.n-1?" fc107-atgl":""}">`);
-      if(g.i===0){const p=pautaById(g.pid);if(p)h=`<li class="fc107-ath"><button type="button" data-fc107mat="${esc(g.pid)}"><small style="color:${secCor(secOf(p))}">${esc(secNome(secOf(p)))}</small><b>${esc(versao(p,lente()).titulo)}</b></button></li>`+h}}catch(e){}return h}}
-  {const _ad107=atDesenha;atDesenha=function(){const r=_ad107.apply(this,arguments);try{const v=$("#layer .pfv-at .pf-vz span");if(v)v.textContent="Aqui aparecem os comentários dos seus amigos sobre as notícias, as reações ao que você publica, os pedidos de amizade e as novidades das coberturas que você segue."}catch(e){}return r}}
   /* stories */
   
   /* cartão de texto */
-  {const _ca107=fc105CsAbre;fc105CsAbre=function(){const r=_ca107.apply(this,arguments);requestAnimationFrame(fc107CsEncaixa);return r}}
-  {const _cr107=fc105CsRefaz;fc105CsRefaz=function(){const r=_cr107.apply(this,arguments);requestAnimationFrame(fc107CsEncaixa);return r}}
-  {const _cs107=fc105CsSai;fc105CsSai=function(){const r=_cs107.apply(this,arguments);fc107CsEncaixa();return r}}
   window.addEventListener("resize",()=>{if($("#layer .fc105-cs"))requestAnimationFrame(fc107CsEncaixa)});
   try{window.visualViewport&&visualViewport.addEventListener("resize",()=>{if($("#layer .fc105-cs"))setTimeout(fc107CsEncaixa,60)})}catch(e){}
 }

@@ -63,13 +63,16 @@ document.addEventListener("click",e=>{try{const ab=$("#layer .mat-aap");if(!ab)r
 
 /* ===== 12. rede lenta, primeira visita: a manchete já estava na tela havia mais de 2 s (o 121 desenhou cedo) quando o app ficou pronto:
    quem já está lendo não é interrompido pelo guia em tela cheia; aparece um convite pequeno para ver o guia ===== */
-function ct210GuiaChip(){if(document.getElementById("ct210gc"))return;const d=document.createElement("div");d.id="ct210gc";d.className="ct210-gc";d.setAttribute("role","status");
+function ct210GuiaChip(...a){
+  /* 210 */ const ct210GuiaChip$0=function(){if(document.getElementById("ct210gc"))return;const d=document.createElement("div");d.id="ct210gc";d.className="ct210-gc";d.setAttribute("role","status");
   d.innerHTML=`<button type="button" class="ct210-gcb" data-ct210gv>Primeira vez aqui? Veja como funciona</button><button type="button" class="ct210-gcx" data-ct210gx aria-label="Fechar">×</button>`;
   /* 20/11 (testador): o balão ficava fixo em cima do título da manchete; agora é uma linha no alto da Capa, sem cobrir texto,
      e some ao rolar */
   const capa=document.getElementById("v-capa");if(capa){d.classList.add("ct210-gc-in");capa.prepend(d);
     const some=()=>{if(scrollY>120){try{d.remove()}catch(e){}removeEventListener("scroll",some)}};addEventListener("scroll",some,{passive:true})}else document.body.appendChild(d);
-  setTimeout(()=>{try{d.remove()}catch(e){}},15000)}
+  setTimeout(()=>{try{d.remove()}catch(e){}},15000)};
+  /* 214 */ const ct210GuiaChip$1=function(){try{if(CT210.chip214||scrollY>40)return;CT210.chip214=1}catch(e){}return ct210GuiaChip$0.apply(this,arguments)};
+  return ct210GuiaChip$1.apply(this,a)}
 window.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
   if(t.closest("[data-ct210gv]")){e.preventDefault();e.stopPropagation();document.getElementById("ct210gc")?.remove();CT210.tourSim=1;try{const _tt=tourTelas;tourTelas=()=>sr150TelasVisitante(_tt);try{abrirTour("")}finally{tourTelas=_tt}}catch(_){abrirTour()}finally{CT210.tourSim=0}return}
   if(t.closest("[data-ct210gx]")){e.preventDefault();e.stopPropagation();document.getElementById("ct210gc")?.remove();try{localStorage.setItem("prumo-tour-visto","1")}catch(_){}}},true);

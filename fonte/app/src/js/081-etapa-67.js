@@ -4,10 +4,7 @@ const edTagF=t=>t.f||(ED&&ED.po.fotos[t.i])||null;
 function pubPodeVer(x){const s=new Set([x.autor]);if(x.autor===S.uid&&x.publico!=="proximos")amigosL().forEach(u=>s.add(u));try{const so=socialOf("u:"+x.id);(so.likes||[]).forEach(u=>s.add(u));(so.cm||[]).forEach(c=>s.add(c.uid))}catch(e){}((x.estilo||{}).marcados||[]).forEach(u=>s.add(u));return s}
 
 /* menção: nome inteiro, não pedaço de outro nome; primeiro nome sozinho vale se for único */
-mencionados=function(t){const n=norm(t||"");const am=amigosL().map(u=>[u,norm(nomeDe(u)).trim()]).filter(x=>x[1]).sort((a,b)=>b[1].length-a[1].length);let resto=n;const out=[];
-  const re=k=>new RegExp("@"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![a-z0-9\\u00c0-\\u024f])","i");
-  am.forEach(([u,nm])=>{const r=re(nm);if(r.test(resto)){out.push(u);resto=resto.replace(r," ")}});
-  const pri={};am.forEach(([u,nm])=>{const p=nm.split(/\s+/)[0];(pri[p]=pri[p]||[]).push(u)});Object.entries(pri).forEach(([p,us])=>{if(us.length===1&&!out.includes(us[0])&&re(p).test(resto)){out.push(us[0]);resto=resto.replace(re(p)," ")}});return out};
+
 /* curtir com dois toques nos posts dos amigos */
 (function(){let ult=0,alvo=null;document.addEventListener("pointerup",e=>{const sl=e.target.closest&&e.target.closest("#posts .upost .up-sl,#layer .pfv .upost .up-sl");if(!sl||e.target.closest("button,a,.up-ntc"))return;const now=Date.now();
   if(alvo===sl&&now-ult<320){ult=0;alvo=null;const a=sl.closest(".upost"),pid=a.dataset.pid;if(!socialOf(pid).likes.includes(S.uid))toggleLike(pid);const h=document.createElement("span");h.className="up-heart";h.textContent="♥";sl.appendChild(h);setTimeout(()=>h.remove(),900);return}ult=now;alvo=sl},true)})();

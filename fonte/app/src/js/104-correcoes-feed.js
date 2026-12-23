@@ -15,8 +15,6 @@ function cmDono(pid){if(String(pid||"").indexOf("u:")!==0||!S.uid)return false;c
 function fd104Troca(id){const x=pubDe(id);if(!x)return;document.querySelectorAll(`#posts [id="p-u:${id}"]`).forEach(el=>{try{const t=document.createElement("div");t.innerHTML=pubPostHTML(x);const n=t.firstElementChild;if(!n)return;
   const ab=el.querySelector(".up-leg:not(.up-curta)");el.replaceWith(n);if(ab){const l=n.querySelector(".up-leg.up-curta");if(l)l.classList.remove("up-curta")}wireTracks(n);updateSocial("u:"+id)}catch(e){}})}
 const fd104Sig=x=>[x.texto||"",x.editado||"",x.fixado||"",JSON.stringify(x.estilo||"").length].join("\u0001");
-{const _pc104=pubCarregar;pubCarregar=async function(){const antes={};try{(PUB.itens||[]).forEach(x=>{if(x&&x.tipo==="post")antes[x.id]=fd104Sig(x)})}catch(e){}const r=await _pc104.apply(this,arguments);
-  try{(PUB.itens||[]).forEach(x=>{if(x&&x.tipo==="post"&&antes[x.id]!=null&&antes[x.id]!==fd104Sig(x))fd104Troca(x.id)})}catch(e){}return r}}
 
 /* perfil: tocar em "N amigos" abre a lista de amigos */
 /* perfil de um amigo: menu "…" com desfazer amizade, bloquear e denunciar */

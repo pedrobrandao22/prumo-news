@@ -13,7 +13,9 @@ function edFiltra(c,f,aj){const P=(ED_FILTROS.find(x=>x[0]===f)||ED_FILTROS[0])[
   for(let i=0;i<p.length;i+=4){let r=p[i]/255,gg=p[i+1]/255,bb=p[i+2]/255;r+=b;gg+=b;bb+=b;r=(r-.5)*k+.5;gg=(gg-.5)*k+.5;bb=(bb-.5)*k+.5;const l=.2126*r+.7152*gg+.0722*bb;r=l+(r-l)*ks;gg=l+(gg-l)*ks;bb=l+(bb-l)*ks;r+=w*.08;bb-=w*.08;
     if(fa){r=fa+r*(1-fa);gg=fa+gg*(1-fa);bb=fa+bb*(1-fa)}p[i]=Math.max(0,Math.min(255,r*255));p[i+1]=Math.max(0,Math.min(255,gg*255));p[i+2]=Math.max(0,Math.min(255,bb*255))}g.putImageData(d,0,0)}
 /* desenha a foto com enquadramento (cover + zoom + deslocamento) */
-function edCover(){}
+function edCover(...a){
+  /* 076 */ const edCover$1=function(g,img,W,H,z,ox,oy,dx,dy){const [iw,ih]=edWH(img),k=Math.max(W/iw,H/ih)*(z||1),w=iw*k,h=ih*k;g.drawImage(img,(dx||0)+(W-w)/2+(ox||0)*W,(dy||0)+(H-h)/2+(oy||0)*H,w,h)};
+  return edCover$1.apply(this,a)}
 
 /* ===== abrir ===== */
 function edTemAlgo(...a){
@@ -26,13 +28,31 @@ function edModos(...a){
 const EDI={x:'<svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',aa:'<b class="ce-aa">Aa</b>',fig:'<svg class="ico" viewBox="0 0 24 24"><path d="M14 3H7a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4h7l7-7V7a4 4 0 0 0-4-4z" /><path d="M14 21v-4a3 3 0 0 1 3-3h4"/><circle cx="9" cy="10" r=".8"/><circle cx="14" cy="10" r=".8"/><path d="M8.5 14.2c1.4 1.3 3.6 1.3 5 0"/></svg>',caneta:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13.5 7.5l3 3"/></svg>',fundo:'<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>',gal:'<svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-5 4 4 2.5-2.5L20 17"/></svg>',vol:'<svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',lixo:'<svg class="ico" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg>',desf:'<svg class="ico" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12"/></svg>'};
 
 /* ===== STORY ===== */
-function edStory(el){const st=ED.st,foto=st.bg.tipo==="foto";
-  el.innerHTML=`<div class="ce-palco"><div class="ce-cv" id="ce-cv"><div class="ce-bg" style="${foto?"":"background:"+pubFundo(st.bg.g)}">${foto?`<img id="ce-bgi" alt="" draggable="false">`:""}</div><canvas id="ce-draw" class="ce-draw"></canvas><div class="ce-els" id="ce-els"></div>${!st.els.length&&!st.tracos.length&&!foto?`<div class="ce-dica">Toque em <b>Aa</b> para escrever<br>ou escolha uma foto na galeria</div>`:""}<div class="ce-lixo" id="ce-lixo" hidden>${EDI.lixo}</div></div></div>
-    <div class="ce-top"><button type="button" class="ce-b" data-edfechar aria-label="Fechar">${EDI.x}</button><span class="sp"></span>${foto?"":`<button type="button" class="ce-b" data-edfundo aria-label="Trocar o fundo">${EDI.fundo}</button>`}<button type="button" class="ce-b" data-edtexto aria-label="Texto">${EDI.aa}</button><button type="button" class="ce-b" data-edfig aria-label="Figurinhas">${EDI.fig}</button><button type="button" class="ce-b" data-edcaneta aria-label="Desenhar">${EDI.caneta}</button></div>
-    <div class="ce-bot"><button type="button" class="ce-gal" data-edgal aria-label="Galeria">${foto?`<img alt="" id="ce-galt">`:EDI.gal}</button>${foto?`<button type="button" class="ce-semf" data-edsemfoto>Sem foto</button>`:""}<span class="sp"></span><button type="button" class="ce-pub" data-edpubst ${ED.env?"disabled":""}>${avatar(S.uid)}<span>${ED.env?"Publicando…":"Seu giro"}</span><i>›</i></button></div>
-    ${edModos()}<input type="file" id="ce-file" accept="image/*" hidden>`;
-  if(foto){$("#ce-bgi").src=st.bg.url;$("#ce-galt").src=st.bg.url}edEncaixa();edEls();edTracos();edGestos();
-  $("#ce-file").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const r=await edCarrega(f,2048);st.bg={tipo:"foto",...r,z:1,ox:0,oy:0};edDesenha()}catch(err){toast("Não deu para abrir essa foto.")}})}
+function edStory(...a){
+  /* 074 */ const edStory$1=function(el){const st=ED.st,b=st.bg,foto=b.tipo==="foto",lay=b.tipo==="layout",multi=ED.sts.length>1;
+  const bgIn=foto?`<img id="ce-bgi" alt="" draggable="false">`:lay?ED_LAYS[b.lay].map((r,i)=>`<div class="ce-cel" style="left:${r[0]*100}%;top:${r[1]*100}%;width:${r[2]*100}%;height:${r[3]*100}%">${b.cel[i]?`<img alt="" data-ci="${i}" draggable="false">`:""}</div>`).join(""):"";
+  const n=ED.envN;
+  el.innerHTML=`<div class="ce-palco"><div class="ce-cv" id="ce-cv"><div class="ce-bg" style="background:${foto||lay?"#000":pubFundo(b.g)}">${bgIn}</div><canvas id="ce-draw" class="ce-draw"></canvas><div class="ce-els" id="ce-els"></div><i class="ce-gv" id="ce-gv" hidden></i><i class="ce-gh" id="ce-gh" hidden></i><div class="ce-fn" id="ce-fn"></div>${!st.els.length&&!st.tracos.length&&!foto&&!lay?`<div class="ce-dica">Toque para escrever<br><small>arraste para o lado para trocar a cor</small></div>`:""}<div class="ce-lixo" id="ce-lixo" hidden>${EDI.lixo}</div></div></div>
+    <div class="ce-top"><button type="button" class="ce-b" data-edfechar aria-label="Fechar">${EDI.x}</button><span class="sp"></span><button type="button" class="ce-b" data-edsalvar aria-label="Salvar no celular">${EDI.salvar}</button><button type="button" class="ce-b" data-edtexto aria-label="Texto">${EDI.aa}</button><button type="button" class="ce-b" data-edfig aria-label="Figurinhas">${EDI.fig}</button><button type="button" class="ce-b" data-edcaneta aria-label="Desenhar">${EDI.caneta}</button></div>
+    ${multi?`<div class="ce-sts">${ED.sts.map((x,i)=>`<button type="button" class="ce-stb${i===ED.si?" on":""}" data-edsti="${i}" aria-label="Giro ${i+1}"><canvas width="54" height="96" data-stt="${i}"></canvas>${i===ED.si?`<i data-edstx="${i}" role="button" aria-label="Tirar este giro">✕</i>`:""}</button>`).join("")}${ED.sts.length<10?`<button type="button" class="ce-stb ce-stm" data-edgal aria-label="Mais fotos">+</button>`:""}</div>`:""}
+    <div class="ce-bot"><button type="button" class="ce-gal" data-edgal aria-label="Galeria">${foto?`<img alt="" id="ce-galt">`:EDI.gal}</button><span class="sp"></span>
+      ${MA.on?`<button type="button" class="ce-pub ma" data-edpubst="proximos" ${ED.env?"disabled":""} aria-label="Mandar para os Melhores amigos"><i class="ma-ic">★</i><span>Melhores amigos</span></button>`:""}
+      <button type="button" class="ce-pub" data-edpubst="amigos" ${ED.env?"disabled":""}>${avatar(S.uid)}<span>${ED.env?(n&&n[1]>1?`Publicando ${Math.min(n[0]+1,n[1])}/${n[1]}…`:"Publicando…"):"Seu giro"}</span><i>›</i></button></div>
+    ${edModos()}<input type="file" id="ce-file" accept="image/*,video/*" multiple hidden>`;
+  if(foto){$("#ce-galt").src=b.url}edBgSrcs();edEncaixa();edEls();edTracos();edGestos();edArqStory();if(multi)edStThumbs()};
+  /* 077 */ const edStory$2=function(el){const b=ED.st.bg;if(b.tipo!=="video")return edStory$1.apply(this,arguments);edStory$1.apply(this,arguments);
+  const bg=el.querySelector(".ce-bg");bg.style.background="#000";bg.innerHTML=`<video id="ce-bgv" playsinline loop autoplay preload="auto"></video>`;const v=$("#ce-bgv");v.src=b.url;v.muted=b.mudo||!!ED._mPrev;v.currentTime=b.ini||0;
+  v.addEventListener("timeupdate",()=>{if(v.currentTime>=(b.fim||1e9)-.05||v.currentTime<(b.ini||0)-.3)v.currentTime=b.ini||0});v.play().catch(()=>{v.muted=true;ED._mPrev=true;v.play().catch(()=>{})});
+  v.addEventListener("loadedmetadata",()=>edBgPos(),{once:true});edBgPos();
+  el.querySelector("[data-edsalvar]")?.remove();el.querySelector(".ce-dica")?.remove();
+  el.querySelector(".ce-top [data-edtexto]")?.insertAdjacentHTML("beforebegin",`<button type="button" class="ce-b" data-edmudo aria-pressed="${!!b.mudo}" aria-label="${b.mudo?"Ligar o som":"Tirar o som"}">${b.mudo?"🔇":"🔊"}</button><button type="button" class="ce-b ce-trb" data-edtrim aria-label="Cortar o vídeo">✂</button>`);
+  const g=el.querySelector("#ce-galt");if(g)g.remove()};
+  /* 095 */ const edStory$3=function(el){cfpMarcaSts();return edStory$2.apply(this,arguments)};
+  /* 105 */ const edStory$4=function(el){const st=ED&&ED.st;if(st&&st.bg&&st.bg.tipo==="grad")st.bg.g=fc105Sobrio(st.bg.g);const r=edStory$3.apply(this,arguments);
+    try{if(st&&st.bg&&st.bg.fc105){const sp=el.querySelector(".ce-top .sp");if(sp&&!el.querySelector("[data-fc105ed]"))sp.insertAdjacentHTML("beforebegin",`<button type="button" class="ce-chip fc105-edc" data-fc105ed>${fc105Svg(FC105_ICO.ed)}Editar cartão</button>`);
+        el.querySelector("[data-edsemfoto]")?.remove()}
+      fc105Ctx(el)}catch(e){console.error(e)}return r};
+  return edStory$4.apply(this,a)}
 function edEncaixa(){const cv=$("#ce-cv"),pl=$("#layer .ce-palco");if(!cv||!pl)return;const r=pl.getBoundingClientRect();const w=Math.min(r.width,r.height*9/16);cv.style.width=w+"px";cv.style.height=(w*16/9)+"px";cv.style.setProperty("--bw",w+"px");
   const d=$("#ce-draw");if(d){const k=Math.min(2,devicePixelRatio||1);d.width=Math.round(w*k);d.height=Math.round(w*16/9*k)}edBgPos()}
 function edBgPos(...a){
@@ -98,7 +118,19 @@ function edDesenhaFim(...a){
   /* 071 */ const edDesenhaFim$0=function(e){if(e&&e.pointerId!==ED._trp)return;ED._tr=null};
   /* 094 */ const edDesenhaFim$1=function(e){if(!e||e.pointerId===ED._trp){clearTimeout(FG2_SEG.t);FG2_SEG.t=0}return edDesenhaFim$0.apply(this,arguments)};
   return edDesenhaFim$1.apply(this,a)}
-function edCaneta(){}
+function edCaneta(...a){
+  /* 094 */ const edCaneta$1=function(){if(!ED||$("#layer .ce-cn"))return;ED.st.ferr="caneta";const c=ED.st.caneta=ED.st.caneta||{cor:"#ffffff",w:.012,bor:false,neon:false,mk:false};
+  const ov=document.createElement("div");ov.className="ce-cn cn2"+(c.bor?" bor":"")+(fg2Anim()?" anim":"");
+  ov.innerHTML=`<div class="ce-top"><button type="button" class="ce-b" data-edcndesf aria-label="Desfazer">${EDI.desf}</button><span class="sp"></span>
+      <div class="cn2-ferr" role="radiogroup" aria-label="Pincel">${FG2_PEN.map(([k,n,d])=>`<button type="button" class="cn2-f" data-edcnt="${k}" role="radio" aria-checked="${fg2Ferr(c)===k}" aria-label="${n}" title="${n}">${FG2_I(d)}</button>`).join("")}</div>
+      <span class="sp"></span><button type="button" class="ce-ok" data-edcnok>Concluído</button></div>
+    <div class="cn2-tam" id="cn2-tam" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Espessura" aria-valuemin="4" aria-valuemax="40" aria-valuenow="${Math.round(c.w*1000)}"><svg class="cn2-tr" viewBox="0 0 24 200" preserveAspectRatio="none" aria-hidden="true"><path d="M1.5 4a10.5 3 0 0 1 21 0L13.6 196a1.6 1.6 0 0 1-3.2 0z" vector-effect="non-scaling-stroke"/></svg><i class="cn2-pt" id="cn2-pt"></i></div>
+    <i class="cn2-dot" id="cn2-dot" hidden></i>
+    ${ED._cnDica?"":`<p class="cn2-dica" id="cn2-dica">Segure no giro para pintar o fundo</p>`}
+    <div class="ce-cores">${ED_CORES.map(x=>`<button type="button" data-edcncor="${x}" style="background:${x}" aria-label="Cor ${x}" aria-pressed="${x===c.cor}"></button>`).join("")}</div>`;
+  $("#layer .ce").appendChild(ov);$("#layer .ce").classList.add("desenhando");if(!ED._cnDica){ED._cnDica=1;setTimeout(()=>{const d=$("#cn2-dica");if(d)d.classList.add("some")},3200)}
+  fg2TamPos();fg2Tam()};
+  return edCaneta$1.apply(this,a)}
 /* texto */
 function edTexto(...a){
   /* 074 */ const edTexto$1=function(el){if($("#layer .ce-tx"))return;const novo=!el;const e=el||{id:edNid(),t:"texto",tx:"",f:"classico",cor:"#ffffff",al:"c",fd:0,tam:1,an:"",x:.5,y:.42,s:1,r:0};
@@ -129,9 +161,38 @@ function edTxRefaz(...a){
   /* 093 */ const edTxRefaz$2=function(){const r=edTxRefaz$1.apply(this,arguments);edTxIcones(PQ._lbl);PQ._lbl=null;return r};
   return edTxRefaz$2.apply(this,a)}
 /* figurinhas */
-function edFigs(){const ov=document.createElement("div");ov.className="ce-fig";ov.innerHTML=`<div class="ce-figp"><div class="grab"></div><div class="ce-figs"><button type="button" data-edfig="men" class="fg-men">@MENÇÃO</button><button type="button" data-edfig="enq" class="fg-enq">ENQUETE</button><button type="button" data-edfig="nt" class="fg-nt">📰 NOTÍCIA</button><button type="button" data-edfig="hora" class="fg-hora">${esc(hhmm(new Date().toISOString()).replace("h",":"))}</button></div><div class="ce-emos">${ED_EMOJIS.map(x=>`<button type="button" data-edemo="${x}">${x}</button>`).join("")}</div></div>`;
-  $("#layer .ce").appendChild(ov)}
-function edAdd(e){ED.st.els.push({id:edNid(),x:.5,y:.5,s:1,r:0,...e});$("#layer .ce-fig")?.remove();$("#layer .ce-sel")?.remove();edDesenha()}
+function edFigs(...a){
+  /* 094 */ const edFigs$2=function(){if(!ED||$("#layer .ce-fig"))return;const hora=esc(hhmm(new Date().toISOString()).replace("h",":"));
+  const ov=document.createElement("div");ov.className="ce-fig fg2"+(fg2Anim()?" anim":"");
+  ov.innerHTML=`<div class="ce-figp" role="dialog" aria-label="Figurinhas"><div class="grab"></div>
+    <label class="fg2-busca">${FG2_I(FG2_ICO.busca)}<input id="ce-figq" type="search" placeholder="Buscar figurinhas e emojis" autocomplete="off" enterkeyhint="search" aria-label="Buscar figurinhas"></label>
+    <div class="ce-figs fg2-chips">${FG2_FIGS.map(([k,n,b])=>`<button type="button" data-edfig="${k}" class="fg2-c fg2-k-${k}" data-busca="${esc(norm(n+" "+b))}">${FG2_I(FG2_ICO[k])}<span>${k==="hora"?hora:esc(n)}</span></button>`).join("")}</div>
+    <p class="fg2-h" id="fg2-hemo">Emojis</p><div class="ce-emos fg2-emos">${FG2_EMOJIS.map(([x,b])=>`<button type="button" data-edemo="${x}" data-busca="${esc(b)}" aria-label="${esc(b.split(" ")[0])}">${x}</button>`).join("")}</div>
+    <p class="fg2-nada" id="fg2-nada" hidden>Nada encontrado</p></div>`;
+  $("#layer .ce").appendChild(ov);
+  $("#ce-figq").addEventListener("input",e=>{const n=norm(e.target.value).trim();let vc=0,ve=0;
+    ov.querySelectorAll("[data-busca]").forEach(b=>{const v=!n||b.dataset.busca.includes(n);b.hidden=!v;if(v){if(b.dataset.edemo)ve++;else vc++}});
+    $("#fg2-hemo").hidden=!ve;ov.querySelector(".fg2-chips").hidden=!vc;$("#fg2-nada").hidden=!!(vc||ve)})};
+  /* 102 */ const edFigs$3=function(){const r=edFigs$2.apply(this,arguments);try{const box=$("#layer .ce-fig .fg2-chips");if(!box||box.querySelector(".cn102-fh"))return r;
+  if(!box.querySelector('[data-edfig="ind"]')){const nt=box.querySelector('[data-edfig="nt"]');const h=`<button type="button" data-edfig="ind" class="fg2-c fg2-k-ind" data-busca="${esc(norm("Indicador numero grafico dolar selic ipca inflacao juros economia dado"))}">${FG2_I(CN102_ICO.ind)}<span>Indicador</span></button>`;if(nt)nt.insertAdjacentHTML("afterend",h);else box.insertAdjacentHTML("beforeend",h)}
+  const lk=box.querySelector('[data-edfig="link"] span');if(lk)lk.textContent="Fonte / link";const lb=box.querySelector('[data-edfig="link"]');if(lb)lb.dataset.busca+=" fonte origem materia";
+  const nb=box.querySelector('[data-edfig="nt"]');if(nb)nb.classList.add("cn102-fnt");
+  const usados=new Set();CN102_TRAY.forEach(([tit,ks])=>{const bs=ks.map(k=>box.querySelector(`[data-edfig="${k}"]`)).filter(Boolean);if(!bs.length)return;const hd=document.createElement("p");hd.className="cn102-fh";hd.textContent=tit;box.appendChild(hd);bs.forEach(b=>{box.appendChild(b);usados.add(b)})});
+  [...box.querySelectorAll("[data-edfig]")].filter(b=>!usados.has(b)).forEach(b=>box.appendChild(b));
+  const q=$("#ce-figq");if(q)q.addEventListener("input",()=>{const v=!!q.value.trim();box.querySelectorAll(".cn102-fh").forEach(h=>h.hidden=v)})}catch(e){}return r};
+  /* 105 */ const edFigs$4=function(){const r=edFigs$3.apply(this,arguments);try{const q=$("#ce-figq");if(q)q.placeholder="Buscar figurinhas"}catch(e){}return r};
+  return edFigs$4.apply(this,a)}
+function edAdd(...a){
+  /* 071 */ const edAdd$0=function(e){ED.st.els.push({id:edNid(),x:.5,y:.5,s:1,r:0,...e});$("#layer .ce-fig")?.remove();$("#layer .ce-sel")?.remove();edDesenha()};
+  /* 093 */ const edAdd$1=function(e){try{if(ED&&ED.st&&e){const [x,y]=edLivre(e.x==null?.5:e.x,e.y==null?.5:e.y,ED.st.els);e={...e,x:+x.toFixed(4),y:+y.toFixed(4)}}}catch(_){}
+  const n0=ED&&ED.st?ED.st.els.length:0;const r=edAdd$0.call(this,e);try{if(ED&&ED.st&&ED.st.els.length>n0)edPop(ED.st.els[ED.st.els.length-1].id)}catch(_){}return r};
+  /* 094 */ const edAdd$2=function(e){const o={x:.5,y:.5,...e};let n=0;
+  while(n++<6&&ED&&ED.st.els.some(x=>Math.abs((+x.x||0)-o.x)<.14&&Math.abs((+x.y||0)-o.y)<.1)){o.y+=.12;if(o.y>.84)o.y=.2}
+  return edAdd$1.call(this,o)};
+  /* 100 */ const edAdd$3=function(e){const alvo=[e&&e.x!=null&&isFinite(+e.x)?+e.x:.5,e&&e.y!=null&&isFinite(+e.y)?+e.y:.5];const st=ED&&ED.st,n0=st?st.els.length:0;
+  const r=edAdd$2.apply(this,arguments);try{if(ED&&ED.st===st&&st&&st.els.length>n0)ca100Coloca(st.els[st.els.length-1],alvo)}catch(_){}return r};
+  /* 115 */ const edAdd$4=function(e){try{if(e&&typeof e==="object"&&e.y==null&&rb115NoCartao())e={...e,y:RB115_Y_CARTAO}}catch(_){}return edAdd$3.call(this,e)};
+  return edAdd$4.apply(this,a)}
 function edEnquete(el){const e=el||{t:"enq",q:"",o:["Sim","Não"]};const ov=document.createElement("div");ov.className="ce-sel";ov.innerHTML=`<div class="ce-selp"><b>Enquete</b><input class="field" id="ce-eq" maxlength="80" placeholder="Faça uma pergunta…" value="${esc(e.q||"")}"><input class="field" id="ce-e0" maxlength="24" value="${esc(e.o[0]||"Sim")}"><input class="field" id="ce-e1" maxlength="24" value="${esc(e.o[1]||"Não")}"><div class="ce-selb"><button type="button" class="btn ghost" data-edselx>Cancelar</button><button type="button" class="btn" data-edenqok>${el?"Salvar":"Pôr no giro"}</button></div></div>`;
   ED.st.enqEd=el||null;$("#layer .ce-fig")?.remove();$("#layer .ce").appendChild(ov);setTimeout(()=>$("#ce-eq")?.focus(),40)}
 function edLista(...a){
@@ -175,22 +236,54 @@ function edPintaEl(...a){
   const d=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,"fillStyle");try{Object.defineProperty(g,"fillStyle",{configurable:true,get(){return d.get.call(g)},set(v){d.set.call(g,typeof v==="string"&&edPintaEl$T106[v.toLowerCase()]||v)}})}catch(x){return edPintaEl$3.apply(this,arguments)}
   try{return edPintaEl$3.apply(this,arguments)}finally{delete g.fillStyle}};
   return edPintaEl$4.apply(this,a)}
-async function edExportaStory(){const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d"),b=ED.st.bg;
-  try{await Promise.all(ED.st.els.filter(e=>e.t==="texto").map(e=>document.fonts.load(edFonte(e.f,40),e.tx)).concat([document.fonts.load('900 40px "Public Sans"'),document.fonts.load('800 40px "Public Sans"')]));await document.fonts.ready}catch(e){}
-  if(b.tipo==="foto"){g.fillStyle="#000";g.fillRect(0,0,W,H);edCover(g,b.img,W,H,b.z,b.ox,b.oy)}else{const f=PUB_FUNDOS[(+b.g||0)%PUB_FUNDOS.length],gr=g.createLinearGradient(W*.2,0,W*.8,H);gr.addColorStop(0,f[0]);gr.addColorStop(1,f[1]);g.fillStyle=gr;g.fillRect(0,0,W,H)}
-  const d=document.createElement("canvas");d.width=W;d.height=H;edPintaTracos(d.getContext("2d"),W,H);g.drawImage(d,0,0);
-  ED.st.els.filter(e=>e.t!=="enq"&&e.t!=="nt").forEach(e=>edPintaEl(g,e,W,H));
-  return new Promise((ok,no)=>c.toBlob(x=>x?ok(x):no(new Error("img")),"image/jpeg",.86))}
-async function edPublicaStory(){if(!ED||ED.env)return;const st=ED.st;if(!st.els.length&&!st.tracos.length&&st.bg.tipo!=="foto"){toast("Escreva algo, escolha uma foto ou ponha uma figurinha.");return}
-  ED.env=true;const ed0=ED;edDesenha();const fotos=[];try{const blob=await edExportaStory();fotos.push(await pubSobe(blob));const at=Date.now();
-    const itens=st.els.filter(e=>["enq","nt","men"].includes(e.t)).map(e=>{const o={t:e.t,x:+e.x.toFixed(4),y:+e.y.toFixed(4),s:+(e.s||1).toFixed(3),r:Math.round(e.r||0)};if(e.t==="enq"){o.q=e.q;o.o=e.o}if(e.t==="nt")o.pid=e.pid;if(e.t==="men")o.uid=e.uid;return o}).slice(0,8);
-    const nt=st.els.find(e=>e.t==="nt"),texto=st.els.filter(e=>e.t==="texto").map(e=>e.tx).join(" · ").slice(0,300);
-    const row={autor:S.uid,tipo:"story",at,expira:at+86400000,texto,fotos,pid:nt?nt.pid:null,snap:nt?pubSnap(nt.pid):null,estilo:{v:2,itens}};
-    const r=await SB.from("publicacoes").insert(row).select("id");if(r.error)throw r.error;const id=r.data&&r.data[0]&&r.data[0].id;PUB.itens.unshift({...row,id});PUB.urls[fotos[0]]={u:URL.createObjectURL(blob),exp:Date.now()+3600e3};
-    const men=[...new Set(st.els.filter(e=>e.t==="men").map(e=>e.uid).concat(typeof mencionados==="function"?mencionados(texto):[]))].filter(u=>S.amigos.has(u));
-    const aqui=ED===ed0&&$("#layer .ce");ED=null;if(aqui){closeLayer._ok=true;closeLayer()}toast("Giro publicado. Some em 24 horas.");vibrar(10);
-    if(id&&men.length)Promise.all(men.map(u=>dmEnviar(u,{texto:"Mencionou você no giro",pid:"u:"+id,snap:{titulo:"Giro de "+nomeDe(S.uid),upub:id,story:true},tipo:"mencao"},true)));pubRedesenha();setTimeout(pubCarregar,1500)}
-  catch(e){if(fotos.length)try{await SB.storage.from("fotos").remove(fotos)}catch(_){}if(ED===ed0){ED.env=false;edDesenha()}toast("Não deu para publicar. Tente de novo.")}}
+function edExportaStory(...a){
+  /* 074 */ const edExportaStory$1=async function(st0,tudo){const st=st0||ED.st;const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d"),b=st.bg;
+  try{await Promise.all(st.els.filter(e=>e.t==="texto").map(e=>document.fonts.load(edFonte(e.f,40),e.tx)).concat([document.fonts.load('900 40px "Public Sans"'),document.fonts.load('800 40px "Public Sans"')]));await document.fonts.ready}catch(e){}
+  if(b.tipo==="foto"){g.fillStyle="#000";g.fillRect(0,0,W,H);edCover(g,b.img,W,H,b.z,b.ox,b.oy)}
+  else if(b.tipo==="layout"){g.fillStyle="#000";g.fillRect(0,0,W,H);ED_LAYS[b.lay].forEach((r,i)=>{const o=b.cel[i];if(!o)return;g.save();g.beginPath();g.rect(r[0]*W,r[1]*H,r[2]*W,r[3]*H);g.clip();g.translate(r[0]*W,r[1]*H);edCover(g,o.img,r[2]*W,r[3]*H,o.z||1,o.ox||0,o.oy||0);g.restore()});}
+  else{const f=PUB_FUNDOS[(+b.g||0)%PUB_FUNDOS.length],gr=g.createLinearGradient(W*.2,0,W*.8,H);gr.addColorStop(0,f[0]);gr.addColorStop(1,f[1]);g.fillStyle=gr;g.fillRect(0,0,W,H)}
+  if(b.f&&b.f!=="normal"&&b.tipo!=="grad")edFiltra(c,b.f,{});
+  const d=document.createElement("canvas");d.width=W;d.height=H;ED_TRACOS_ST=st;try{edPintaTracos(d.getContext("2d"),W,H)}finally{ED_TRACOS_ST=null}g.drawImage(d,0,0);
+  st.els.filter(e=>tudo?!ED_VIVOS.includes(e.t):edAssa(e)).forEach(e=>edPintaEl(g,e,W,H));
+  return edJpeg(c)};
+  /* 077 */ const edExportaStory$2=async function(st0,tudo){const st=st0||ED.st;if(st.bg.tipo!=="video")return edExportaStory$1.apply(this,arguments);const b=st.bg;
+  try{await Promise.all(st.els.filter(e=>e.t==="texto").map(e=>document.fonts.load(edFonte(e.f,40),e.tx)));await document.fonts.ready}catch(e){}
+  const c=await vidQuadro(b,b.ini||0,1080,1920,b);c.getContext("2d").drawImage(edOverlayCanvas(st,1080,1920,tudo),0,0);return edJpeg(c)};
+  /* 095 */ const edExportaStory$3=async function(st0,tudo){const st=st0||ED.st,b=st&&st.bg;if(!b||b.tipo!=="foto"||!b.cont)return edExportaStory$2.apply(this,arguments);
+  try{await Promise.all(st.els.filter(e=>e.t==="texto").map(e=>document.fonts.load(edFonte(e.f,40),e.tx)).concat([document.fonts.load('900 40px "Public Sans"'),document.fonts.load('800 40px "Public Sans"')]));await document.fonts.ready}catch(e){}
+  const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d"),[a,z]=cfpCores(b),gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,a);gr.addColorStop(1,z);g.fillStyle=gr;g.fillRect(0,0,W,H);
+  let src=b.img;if(b.f&&b.f!=="normal"){const [iw,ih]=edWH(b.img),k=Math.min(1,2400/Math.max(iw,ih)),s=document.createElement("canvas");s.width=Math.round(iw*k);s.height=Math.round(ih*k);s.getContext("2d").drawImage(b.img,0,0,s.width,s.height);edFiltra(s,b.f,{});src=s}
+  cfpDesenhaCont(g,src,W,H,b);g.drawImage(edOverlayCanvas(st,W,H,tudo),0,0);return edJpeg(c)};
+  /* 100 */ const edExportaStory$4=async function(st0,tudo){const st=st0||ED.st,b=st&&st.bg;if(!b||b.tipo!=="foto"||!b.cont||!b.img)return edExportaStory$3.apply(this,arguments);
+  try{await Promise.all(st.els.filter(e=>e.t==="texto").map(e=>document.fonts.load(edFonte(e.f,40),e.tx)).concat([document.fonts.load('900 40px "Public Sans"'),document.fonts.load('800 40px "Public Sans"')]));await document.fonts.ready}catch(e){}
+  const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");ca100Pinta(g,b,W,H);
+  let src=b.img;if(b.f&&b.f!=="normal"){const [iw,ih]=edWH(b.img),k=Math.min(1,2400/Math.max(iw,ih)),s=document.createElement("canvas");s.width=Math.round(iw*k);s.height=Math.round(ih*k);s.getContext("2d").drawImage(b.img,0,0,s.width,s.height);edFiltra(s,b.f,{});src=s}
+  cfpDesenhaCont(g,src,W,H,b);g.drawImage(edOverlayCanvas(st,W,H,tudo),0,0);return edJpeg(c)};
+  /* 105 */ const edExportaStory$5=function(st){FC105_ST=st||(ED&&ED.st)||null;return edExportaStory$4.apply(this,arguments)};
+  return edExportaStory$5.apply(this,a)}
+function edPublicaStory(...a){
+  /* 074 */ const edPublicaStory$1=async function(pub){if(!ED||ED.env)return;const lista=ED.sts.filter(edStTem);if(!lista.length){toast("Tire uma foto, escreva algo ou ponha uma figurinha.");return}
+  if(pub==="proximos"&&!MA.set.size){edMaLista(true);return}
+  if(ED.st.tx)edTextoOk();ED.env=true;ED._pubq=pub==="proximos"?"proximos":"amigos";const ed0=ED;ED.envN=[0,lista.length];edDesenha();const feitos=[];let erro=false;
+  for(const st of lista){const fotos=[];try{const blob=await edExportaStory(st);fotos.push(await pubSobe(blob));const at=Date.now();
+      const nt=st.els.find(e=>e.t==="nt"),texto=st.els.filter(e=>e.t==="texto").map(e=>e.tx).join(" · ").slice(0,300);
+      const row={autor:S.uid,tipo:"story",at,expira:at+86400000,texto,fotos,pid:nt?nt.pid:null,snap:nt?pubSnap(nt.pid):null,estilo:{v:2,itens:edItens(st)}};if(st.bg.tipo==="video")await edVidStory(st,row,fotos);if(MA.on)row.publico=pub==="proximos"?"proximos":"amigos";
+      const r=await SB.from("publicacoes").insert(row).select("id");if(r.error)throw r.error;const id=r.data&&r.data[0]&&r.data[0].id;PUB.itens.unshift({...row,id});PUB.urls[fotos[0]]={u:URL.createObjectURL(blob),exp:Date.now()+3600e3};
+      const men=[...new Set(st.els.filter(e=>e.t==="men").map(e=>e.uid).concat(typeof mencionados==="function"?mencionados(texto):[]))].filter(u=>S.amigos.has(u)&&(pub!=="proximos"||MA.set.has(u)));
+      if(id&&men.length)Promise.all(men.map(u=>dmEnviar(u,{texto:"Mencionou você no giro",pid:"u:"+id,snap:{titulo:"Giro de "+nomeDe(S.uid),upub:id,story:true},tipo:"mencao"},true)));
+      feitos.push(st);ED.envN[0]++;if(ED===ed0&&lista.length>1){const sp=$("#layer [data-edpubst='"+((ED&&ED._pubq)||"amigos")+"'] > span:not(.av)");if(sp)sp.textContent=`Publicando ${Math.min(ED.envN[0]+1,lista.length)}/${lista.length}…`}}
+    catch(e){if(fotos.length)try{await SB.storage.from("fotos").remove(fotos)}catch(_){}if(st._vp){try{await SB.storage.from("videos").remove([st._vp])}catch(_){}st._vp=null}erro=true;break}}
+  pubRedesenha();setTimeout(pubCarregar,1500);
+  if(erro){if(ED===ed0){ED.sts=ED.sts.filter(x=>!feitos.includes(x));if(!ED.sts.length)ED.sts=[edNovoSt()];ED.si=0;ED.st=ED.sts[0];ED.env=false;edDesenha()}toast(feitos.length?`${feitos.length} publicado(s); o resto não foi. Tente de novo.`:"Não deu para publicar. Tente de novo.");return}
+  const aqui=ED===ed0&&$("#layer .ce");ED=null;if(aqui){closeLayer._ok=true;closeLayer()}toast(feitos.length>1?`${feitos.length} stories publicados. Somem em 24 horas.`:pub==="proximos"?"Giro publicado para os Melhores amigos.":"Giro publicado. Some em 24 horas.");vibrar(10)};
+  /* 080 */ const edPublicaStory$2=async function(pub){if(!ED||ED.env)return edPublicaStory$1.apply(this,arguments);if(ED.st.tx)edTextoOk();let aviso=false;
+  for(let i=0;i<ED.sts.length;i++){const r=edCabe(ED.sts[i]);if(r==="demais"){ED.si=i;ED.st=ED.sts[i];edDesenha();toast(ED.st.els.filter(e=>!edAssa(e)||e.t==="men").length>10?"Este giro tem figurinhas demais. Tire algumas (até 10 tocáveis).":"Este giro ficou grande demais para salvar. Tire uma figurinha ou encurte os textos.");return}if(r==="ok-mudou")aviso=true}
+  if(aviso)toast("Algumas animações de texto viraram texto fixo para caber no giro.");return edPublicaStory$1.apply(this,arguments)};
+  /* 105 */ const edPublicaStory$3=async function(){if(!ED||!SB||!(ED.sts||[ED.st]).some(s=>s&&s.bg&&s.bg.fc105))return edPublicaStory$2.apply(this,arguments);
+    const _from=SB.from;SB.from=function(tb){const q=_from.apply(this,arguments);if(tb==="publicacoes"&&q&&typeof q.insert==="function"&&!q._fc105){const ins=q.insert;q._fc105=1;q.insert=function(row){try{const c=FC105_ST&&FC105_ST.bg&&FC105_ST.bg.fc105;
+      if(c)(Array.isArray(row)?row:[row]).forEach(r=>{if(r&&r.tipo==="story"&&!String(r.texto||"").trim())r.texto=fc105Alt(c)})}catch(e){}return ins.apply(this,arguments)}}return q};
+    try{return await edPublicaStory$2.apply(this,arguments)}finally{SB.from=_from}};
+  return edPublicaStory$3.apply(this,a)}
 
 /* ===== POST ===== */
 function edPvPos(){const i=$("#ce-pvi"),f=ED&&ED.po.fotos[ED.po.cur];if(!i||!f)return;edPosImg(i,f,$("#ce-pv"))}

@@ -52,8 +52,6 @@ function fd156Curtidas(pid){try{const el=document.getElementById("p-"+pid);if(!e
   /* só você gostou: fica só o número ao lado do losango (sem a linha "Você gostou"); amigos gostaram: só a linha com o nome */
   el.classList.toggle("fd156-eu",soEu);el.classList.toggle("fd156-lk",!soEu&&!!(lk&&lk.textContent.trim()))}catch(e){}}
 
-if(typeof vn112Social==="function"){const _vs156=vn112Social;vn112Social=function(pid){const r=_vs156.apply(this,arguments);fd156Curtidas(pid);return r}}
-
 /* ---- círculos do topo: a editoria não repete a notícia de Últimas nem a do 1º cartão do Feed; "1 notícia, 1 não vista" ---- */
 var FD156_EXCL=null;
 function fd156Id(id){return String(id||"").split("#")[0]}

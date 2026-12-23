@@ -38,14 +38,8 @@ function cfpFundoCss(...a){
   /* 100 */ const cfpFundoCss$1=function(b){const cv=$("#ce-cv");return ca100Css(b,(cv&&cv.clientWidth)||360,(cv&&cv.clientHeight)||640)};
   return cfpFundoCss$1.apply(this,a)}
 function cfpDesenhaCont(g,img,W,H,f){const [iw,ih]=edWH(img),k=Math.min(W/iw,H/ih)*(f.z||1),w=iw*k,h=ih*k;g.drawImage(img,(W-w)/2+(f.ox||0)*W,(H-h)/2+(f.oy||0)*H,w,h)}
-{const _es95=edStory;edStory=function(el){cfpMarcaSts();return _es95.apply(this,arguments)}}
 /* filtro do story: aparece na hora (CSS); a versão em pixels (igual à foto final) entra quando o dedo para */
 var CFP_ST=0;
-{const _ex95=edExportaStory;edExportaStory=async function(st0,tudo){const st=st0||ED.st,b=st&&st.bg;if(!b||b.tipo!=="foto"||!b.cont)return _ex95.apply(this,arguments);
-  try{await Promise.all(st.els.filter(e=>e.t==="texto").map(e=>document.fonts.load(edFonte(e.f,40),e.tx)).concat([document.fonts.load('900 40px "Public Sans"'),document.fonts.load('800 40px "Public Sans"')]));await document.fonts.ready}catch(e){}
-  const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d"),[a,z]=cfpCores(b),gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,a);gr.addColorStop(1,z);g.fillStyle=gr;g.fillRect(0,0,W,H);
-  let src=b.img;if(b.f&&b.f!=="normal"){const [iw,ih]=edWH(b.img),k=Math.min(1,2400/Math.max(iw,ih)),s=document.createElement("canvas");s.width=Math.round(iw*k);s.height=Math.round(ih*k);s.getContext("2d").drawImage(b.img,0,0,s.width,s.height);edFiltra(s,b.f,{});src=s}
-  cfpDesenhaCont(g,src,W,H,b);g.drawImage(edOverlayCanvas(st,W,H,tudo),0,0);return edJpeg(c)}}
 
 /* ===== 3. post no fluxo do Instagram: galeria → editar (deslizar entre fotos) → legenda e Compartilhar ===== */
 Object.assign(EDI,{ar:'<svg class="ico" viewBox="0 0 24 24"><path d="M7 3v14h14"/><path d="M3 7h14v14"/></svg>',mlt:'<svg class="ico" viewBox="0 0 24 24"><rect x="8" y="3.5" width="12.5" height="12.5" rx="2.5"/><path d="M4 8v10a2.5 2.5 0 0 0 2.5 2.5H16"/></svg>',mais:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'});

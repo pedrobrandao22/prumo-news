@@ -32,8 +32,6 @@ function ca100Lugar(el,alvo){const box=$("#ce-els");if(!box||!ED||!ED.st)return 
   return melhor?[+(melhor[0]/W).toFixed(4),+(melhor[1]/H).toFixed(4),ff<1?+(s0*ff).toFixed(3):null]:null}
 function ca100Coloca(el,alvo){const p=ca100Lugar(el,alvo);if(!p)return;el.x=p[0];el.y=p[1];if(p[2])el.s=p[2];
   if(typeof edPosEl==="function")edPosEl(el);else{const n=document.querySelector(`#ce-els [data-eid="${el.id}"]`);if(n){n.style.left=el.x*100+"%";n.style.top=el.y*100+"%"}}}
-{const _ad100=edAdd;edAdd=function(e){const alvo=[e&&e.x!=null&&isFinite(+e.x)?+e.x:.5,e&&e.y!=null&&isFinite(+e.y)?+e.y:.5];const st=ED&&ED.st,n0=st?st.els.length:0;
-  const r=_ad100.apply(this,arguments);try{if(ED&&ED.st===st&&st&&st.els.length>n0)ca100Coloca(st.els[st.els.length-1],alvo)}catch(_){}return r}}
 
 /* no story publicado: tocar na parte "vazia" de uma figurinha que está por cima passa o toque para o botão da que está por baixo */
 document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;const it=t.closest("#layer .us2-its .us-it");if(!it||t.closest("button,a,input,textarea,select,[role=button],[data-usslid]"))return;
@@ -61,12 +59,6 @@ function ca100Paradas(b,W,H){const rows=ca100Linhas(b);if(!rows||!b.img)return [
 function ca100Css(b,W,H){return `linear-gradient(180deg,${ca100Paradas(b,W,H).map(([p,c])=>`${c} ${(p*100).toFixed(2)}%`).join(",")})`}
 function ca100Pinta(g,b,W,H){const gr=g.createLinearGradient(0,0,0,H);ca100Paradas(b,W,H).forEach(([p,c])=>gr.addColorStop(p,c));g.fillStyle=gr;g.fillRect(0,0,W,H)}
 function ca100FundoEd(){const b=ED&&ED.st&&ED.st.bg,cv=$("#ce-cv"),bg=cv&&cv.querySelector(".ce-bg");if(!b||b.tipo!=="foto"||!b.cont||!bg)return;bg.style.background=ca100Css(b,cv.clientWidth||360,cv.clientHeight||640)}
-
-{const _ex100=edExportaStory;edExportaStory=async function(st0,tudo){const st=st0||ED.st,b=st&&st.bg;if(!b||b.tipo!=="foto"||!b.cont||!b.img)return _ex100.apply(this,arguments);
-  try{await Promise.all(st.els.filter(e=>e.t==="texto").map(e=>document.fonts.load(edFonte(e.f,40),e.tx)).concat([document.fonts.load('900 40px "Public Sans"'),document.fonts.load('800 40px "Public Sans"')]));await document.fonts.ready}catch(e){}
-  const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");ca100Pinta(g,b,W,H);
-  let src=b.img;if(b.f&&b.f!=="normal"){const [iw,ih]=edWH(b.img),k=Math.min(1,2400/Math.max(iw,ih)),s=document.createElement("canvas");s.width=Math.round(iw*k);s.height=Math.round(ih*k);s.getContext("2d").drawImage(b.img,0,0,s.width,s.height);edFiltra(s,b.f,{});src=s}
-  cfpDesenhaCont(g,src,W,H,b);g.drawImage(edOverlayCanvas(st,W,H,tudo),0,0);return edJpeg(c)}}
 
 /* ===== 3. resposta e curtida de story chegam com a miniatura do story =====
    Vai no snap da mensagem: sth={id, p:caminho da 1ª foto do story (pasta do autor)} ou {id, g:fundo}. Quem recebe é o autor,

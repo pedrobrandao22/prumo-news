@@ -13,7 +13,6 @@
 var QB126={db:null,unsub:null,fila:Promise.resolve(),cfgS:"",fut:null};
 
 /* ===== NB01: um item por novo seguidor ===== */
-{const _c126=nt124Cat;nt124Cat=function(x){if(/^sg:/.test(String(x&&x.k||"")))return "seguidores";return _c126.apply(this,arguments)}}
 
 /* ===== NB09: coluna da v9 ===== */
 function qb126TitCol(x){const c=x&&x.estilo&&x.estilo.coluna;return c&&typeof c==="object"&&!Array.isArray(c)?String(c.tit||"").trim():""}
@@ -35,7 +34,6 @@ function qb126Marca(pred){if(!S.uid||!S.membro)return;try{const v=atVisto(),vk=q
 function qb126MarcaDepois(pred){setTimeout(()=>qb126Marca(pred),60)}
 
 function qb126MarcaPub(id){id=String(id||"");if(!id)return;qb126MarcaDepois(x=>x.pub===id||x.vnrp===id||x.k==="nt124p:"+id||x.k==="nt124c:"+id||(x.msg&&x.msg.snap&&x.msg.snap.upub===id))}
-if(typeof vn112AbrePub==="function"){const _va126=vn112AbrePub;vn112AbrePub=function(id){const r=_va126.apply(this,arguments);qb126MarcaPub(id);return r}}
 
 /* ===== NB02/NB03: as preferências seguem o que está no banco ===== */
 function qb126Caminho(){return `data/users/${S.uid}/prefs`}

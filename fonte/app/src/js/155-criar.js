@@ -88,7 +88,6 @@ function cr155Cam(){const ce=$("#layer .ce"),m=$("#cam-msg");if(!ce)return;const
   if(!sem){m.style.top="";return}const rail=ce.querySelector(".ce-rail"),cv=m.offsetParent||m.parentElement;if(!rail||!cv)return;
   const rb=rail.getBoundingClientRect(),cb=cv.getBoundingClientRect(),mb=m.getBoundingClientRect();if(!rb.height)return;
   if(mb.top<rb.bottom+12)m.style.top=Math.round(rb.bottom-cb.top+16)+"px"}
-{const _ct155=edCamTela;edCamTela=function(){const r=_ct155.apply(this,arguments);setTimeout(()=>{try{cr155Cam()}catch(e){}},0);return r}}
 addEventListener("resize",()=>{try{if($("#layer .ce.cr155-semcam"))cr155Cam()}catch(e){}});
 
 /* ===== Coluna: apagar o rascunho pede um 2º toque e dá "Desfazer" ===== */

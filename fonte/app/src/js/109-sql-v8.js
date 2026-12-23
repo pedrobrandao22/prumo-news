@@ -128,6 +128,5 @@ function at8Coment(x){if(x.pub){const c=(PS.cm&&PS.cm[x.pub]||[]).find(c=>c.id==
 
 /* ===== 5. acabamentos ===== */
 /* post arquivado ou mostrado em outro aparelho: o Feed e o perfil se redesenham na próxima leitura */
-{const _pca8=pubCarregar;pubCarregar=async function(){const r=await _pca8.apply(this,arguments);try{const k=PUB.itens.filter(x=>x.arquivado).map(x=>x.id).sort().join();if(k!==PUB.arq8k){const ant=PUB.arq8k;PUB.arq8k=k;if(ant!==undefined){pubRedesenha();if(VIEW==="me")renderMe()}}}catch(e){}return r}}
 /* Administração › Uso: nome da tabela nova */
 try{ESP_NOMES.com_curtidas="Curtidas em comentários"}catch(e){}

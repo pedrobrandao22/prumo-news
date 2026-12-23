@@ -43,7 +43,6 @@ window.addEventListener("click",e=>{if(!ft182Esc("giro"))return;const t=e.target
 /* textos que citavam os formatos escondidos */
 function ft182Tour(t){if(typeof t!=="string")return t;if(ft182Esc("enquete"))t=t.replace(/, vote nas enquetes/g,"").replace("curtir, comentar, votar e conversar","curtir, comentar e conversar");
   if(ft182Esc("deperto"))t=t.replace(": comentários, relatos do que viram e análises.",": comentários e opiniões.");return t}
-{const _tt182=tourTelas;tourTelas=function(){const l=_tt182.apply(this,arguments);try{l.forEach(s=>{s.p=ft182Tour(s.p)})}catch(e){}return l}}
 try{if(ft182Esc("giro")){const c=NT124_TIPOS.find(t=>t[0]==="curtidas");if(c)c[2]="Nos seus posts e comentários (agrupadas)"}}catch(e){}
 
 if(FT182_EM1MIN){

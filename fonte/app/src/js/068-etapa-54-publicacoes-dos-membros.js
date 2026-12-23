@@ -3,7 +3,12 @@ var PUB={on:null,itens:[],urls:{},carregou:false,uid:null};
 var PUB_VISTOS=new Set(lsArr("prumo-pub-vistos")) /* 22/12 (revisão): valor antigo ou estragado no aparelho não derruba mais o app */;
 const PUB_FUNDOS=[["#ff8a5b","#c2185b"],["#5b8cff","#2a2f86"],["#1db58a","#0c5d63"],["#f6c344","#e2572c"],["#8e5bff","#d14fb3"],["#242a38","#0d1119"]];
 const pubSrc=u=>{const t=String(u||"");return /^https:\/\//i.test(t)||/^data:image\//i.test(t)||/^blob:/i.test(t)?esc(t):""};
-function pubFundo(i){const f=PUB_FUNDOS[(+i||0)%PUB_FUNDOS.length];return `linear-gradient(160deg,${f[0]},${f[1]})`}
+function pubFundo(...a){
+  /* 079 */ const pubFundo$1=function(i){const n=PUB_FUNDOS.length,k=((Math.floor(+i)||0)%n+n)%n,f=PUB_FUNDOS[k];return `linear-gradient(160deg,${f[0]},${f[1]})`};
+  /* 105 */ const pubFundo$2=function(i){const n=+i||0;if(FC105_F0>=0&&n>=FC105_F0&&n<PUB_FUNDOS.length){const f=PUB_FUNDOS[n];return `linear-gradient(160deg,${f[0]},${f[1]})`}
+    const f=PUB_FUNDOS[n%(FC105_F0>0?FC105_F0:PUB_FUNDOS.length)];return f?`linear-gradient(160deg,${f[0]},${f[1]})`:pubFundo$1.apply(this,arguments)};
+  /* 106 */ const pubFundo$3=function(i){try{if(FOCO_LIGADO&&FC105_F0>0){const n=Math.floor(+i);if(i==null||i===""||n>=40){const k=FC105_F0+((isFinite(n)?n:0)%FC105_FUNDOS.length);const f=PUB_FUNDOS[k];if(f)return `linear-gradient(160deg,${f[0]},${f[1]})`}}}catch(e){}return pubFundo$2.apply(this,arguments)};
+  return pubFundo$3.apply(this,a)}
 function pubDe(id){return PUB.itens.find(x=>x.id===id)}
 function pubVisiveis(...a){
   /* 068 */ const pubVisiveis$0=function(){const now=Date.now();return PUB.itens.filter(x=>x&&(x.autor===S.uid||S.amigos.has(x.autor))&&(x.tipo==="post"||(x.expira||0)>now))};
@@ -16,11 +21,26 @@ function pubVisiveis(...a){
   return pubVisiveis$4.apply(this,a)}
 /* PUB_SEL: as colunas da lista do Feed; o 146 tira o texto longo das colunas (corpo) */
 var PUB_SEL="*";
-async function pubCarregar(){if(typeof SB==="undefined"||!SB||!S.uid||!S.membro)return;if(PUB.carregando)return;PUB.carregando=true;
+function pubCarregar(...a){
+  /* 068 */ const pubCarregar$0=async function(){if(typeof SB==="undefined"||!SB||!S.uid||!S.membro)return;if(PUB.carregando)return;PUB.carregando=true;
   try{const sel=q=>SB.from("publicacoes").select(q).order("at",{ascending:false}).limit(300);let r=await sel(typeof PUB_SEL==="string"?PUB_SEL:"*");if(r.error&&PUB_SEL!=="*"&&/42703|column/i.test(String(r.error.code||"")+" "+String(r.error.message||""))){PUB_SEL="*";r=await sel("*")}
     if(r.error){if(/publicacoes|does not exist|42P01|schema cache|relation/i.test((r.error.message||"")+(r.error.code||"")))PUB.on=false;return}
     PUB.on=true;PUB.uid=S.uid;const pend=new Set(pubPendLe().filter(p=>p.u===S.uid).map(p=>p.id));const novos=(r.data||[]).filter(x=>!pend.has(x.id)||PUB_APAG[x.id]).map(x=>({...x,fotos:Array.isArray(x.fotos)?x.fotos:[]}));pubPendRefaz(pend);const sig=novos.map(x=>x.id+":"+x.at+":"+(x.editado||"")+":"+(x.fixado||"")+":"+JSON.stringify(x.estilo||"").length).join(",")+"|"+[...S.amigos].sort().join(",");const mudou=sig!==PUB.sig;PUB.sig=sig;novos.forEach(x=>{try{pubLimpa(x)}catch(e){}});try{if(typeof cl146Herda==="function")cl146Herda(novos,PUB.itens)}catch(e){}PUB.itens=novos;await pubAssinar();pubLimparMeus();if(mudou)pubRedesenha()}
-  catch(e){}finally{PUB.carregando=false;PUB.carregou=true}}
+  catch(e){}finally{PUB.carregando=false;PUB.carregou=true}};
+  /* 074 */ const pubCarregar$1=async function(){const r=await pubCarregar$0.apply(this,arguments);if(PUB.on&&(MA.uid!==S.uid||MA.on===null||Date.now()-(MA.t||0)>120000)){MA.t=Date.now();await maCarregar()}return r};
+  /* 082 */ const pubCarregar$2=async function(){const r=await pubCarregar$1.apply(this,arguments);if(PUB.on&&PS.on!==false){psOuvir();if(PS.uid!==S.uid||Date.now()-PS.t>8000)await psCarregar()}return r};
+  /* 102 */ const pubCarregar$3=async function(){const r=await pubCarregar$2.apply(this,arguments);try{cn102Barra()}catch(e){}return r};
+  /* 104 */ const pubCarregar$4=async function(){const antes={};try{(PUB.itens||[]).forEach(x=>{if(x&&x.tipo==="post")antes[x.id]=fd104Sig(x)})}catch(e){}const r=await pubCarregar$3.apply(this,arguments);
+  try{(PUB.itens||[]).forEach(x=>{if(x&&x.tipo==="post"&&antes[x.id]!=null&&antes[x.id]!==fd104Sig(x))fd104Troca(x.id)})}catch(e){}return r};
+  /* 107 */ const pubCarregar$5=async function(){const r=await pubCarregar$4.apply(this,arguments);try{fc107Capa();fc107Barra()}catch(e){}return r};
+  /* 108 */ const pubCarregar$6=async function(){const r=await pubCarregar$5.apply(this,arguments);
+  try{if(PUB.on&&S.uid&&Date.now()-VS108_T>5e3){const ids=pubVisiveis().filter(x=>x.tipo==="story"&&x.autor!==S.uid&&!PUB_VISTOS.has(x.id)&&(x.expira||0)>Date.now()).map(x=>x.id).slice(0,100);
+    if(ids.length){VS108_T=Date.now();const q=await SB.from("pub_vistos").select("pub").eq("uid",S.uid).in("pub",ids);const vs=(q&&q.data||[]).map(x=>x.pub).filter(id=>ids.includes(id));
+      if(vs.length){vs.forEach(id=>PUB_VISTOS.add(id));try{localStorage.setItem("prumo-pub-vistos",JSON.stringify([...PUB_VISTOS].slice(-400)))}catch(e){}pubRedesenha()}}}}catch(e){}return r};
+  /* 109 */ const pubCarregar$7=async function(){const r=await pubCarregar$6.apply(this,arguments);try{const k=PUB.itens.filter(x=>x.arquivado).map(x=>x.id).sort().join();if(k!==PUB.arq8k){const ant=PUB.arq8k;PUB.arq8k=k;if(ant!==undefined){pubRedesenha();if(VIEW==="me")renderMe()}}}catch(e){}return r};
+  /* 132 */ const pubCarregar$8=async function(){const livre=!PUB.carregando;if(livre){ED132.vistos=new Set();ED132.assinou=false}const r=await pubCarregar$7.apply(this,arguments);
+  try{const n=PUB.itens.length;ed132Separa();if(livre&&ED132.assinou)ED132.agend=ED132.agend.filter(x=>ED132.vistos.has(x.id)&&ed132Agendada(x));if(n!==PUB.itens.length)pubRedesenha();ed132HubRedesenha()}catch(e){}return r};
+  return pubCarregar$8.apply(this,a)}
 function pubAssinar(...a){
   /* 068 */ const pubAssinar$0=async function(){const now=Date.now(),falta=[];pubVisiveis().forEach(x=>x.fotos.forEach(p=>{const c=PUB.urls[p];if(!c||c.exp<now+600e3)falta.push(p)}));if(!falta.length)return;
   try{const r=await SB.storage.from("fotos").createSignedUrls(falta,6*3600);(r.data||[]).forEach(d=>{if(d&&d.signedUrl)PUB.urls[d.path]={u:d.signedUrl,exp:now+6*3600e3}})}catch(e){}};

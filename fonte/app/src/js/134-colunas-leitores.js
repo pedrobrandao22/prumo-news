@@ -44,16 +44,8 @@ function lt134Onde(t){if(!t||!t.closest)return "outro";
   return "outro"}
 ["pointerdown","click"].forEach(k=>window.addEventListener(k,e=>{LT134.ctx={o:lt134Onde(e.target),t:Date.now()}},true));
 /* veio de um aviso (Atividade ou celular) */
-if(typeof nt124AbrePub==="function"){const _ap=nt124AbrePub;nt124AbrePub=function(id){LT134.notif={id:String(id||""),t:Date.now()};return _ap.apply(this,arguments)}}
-if(typeof nt124RotaTenta==="function"){const _rt=nt124RotaTenta;nt124RotaTenta=function(n){const nt=NT124.rota;
-  if(nt&&/^coluna:[0-9a-f-]{36}$/i.test(nt)&&nt124Pronto()){NT124.rota=null;const id=nt.slice(7);try{if($("#layer2")?.innerHTML||$("#layer").innerHTML)closeLayer()}catch(e){}
-    setTimeout(async()=>{try{if(!pubDe(id))await pubCarregar()}catch(e){}if(pubDe(id)){LT134.forca="notificacao";cs123Abrir(id)}else abrirAtividade()},60);return}
-  return _rt.apply(this,arguments)}}
 
 /* ===== 2. registrar a leitura (só de quem não é a autora) ===== */
-{const _ab=cs123Abrir;cs123Abrir=function(id){const c=LT134.ctx,nf=LT134.notif;let o=c&&Date.now()-c.t<2500?c.o:"outro";
-  if(nf&&nf.id===id&&Date.now()-nf.t<120e3){o="notificacao";LT134.notif=null}if(LT134.forca){o=LT134.forca;LT134.forca=null}
-  lt134Fim();const r=_ab.apply(this,arguments);try{lt134Comeca(id,o)}catch(e){}return r}}
 const lt134Raiz=()=>document.querySelector("#layer > .cs123-ler:not(.cs123-prev)");
 function lt134Comeca(id,o){if(!CS123.ler||CS123.ler.id!==id||!lt134Raiz())return;const x=pubDe(id)||pubVisiveis().find(y=>y.id===id);if(!x)return;
   if(LT134.v13===true)lt134DestCarrega(id);
@@ -103,7 +95,6 @@ async function lt134AssTroca(autor,serie,b){if(precisaConta()||LT134.v13!==true|
 /* o tipo novo nas Notificações (só com a v13) */
 try{NT124_TIPOS.push(["colunas_seguidas","Séries e colunistas que você assina","Coluna nova de quem você escolheu ser avisado, sem seguir a pessoa","✎",0]);
   NT124_PLURAL.colunas_seguidas=["coluna nova de série assinada","colunas novas de séries assinadas"]}catch(e){}
-{const _nc=nt124Cat;nt124Cat=function(x){return /^lt134c:/.test(String(x&&x.k||""))?"colunas_seguidas":_nc.apply(this,arguments)}}
 
 /* ===== 4. comentários: selo "Autora" e destaques ===== */
 const lt134Au=()=>`<em class="lt134-au">Colunista</em>`;
@@ -171,7 +162,6 @@ function lt134Trecho(x){const t=x&&x.estilo&&x.estilo.trecho;if(!t||typeof t!=="
 const lt134TrNome=tr=>tr.au&&(S.membros[tr.au]||tr.au===S.uid||(CS123.pess||{})[tr.au])?nomeDe(tr.au):(tr.n||"Membro");
 function lt134CitHTML(tr,id){return `<blockquote class="lt134-cit"${id?` data-cs123ler="${esc(id)}"`:""}><p>“${esc(tr.t)}”</p><cite>Coluna de ${esc(lt134TrNome(tr))}</cite></blockquote>`}
 /* a citação com trecho não é "repost simples" (não some nem se junta no Feed) */
-if(typeof dc122Simples==="function"){const _ds=dc122Simples;dc122Simples=function(x){return lt134Trecho(x)?null:_ds.apply(this,arguments)}}
 /* seleção dentro do texto da coluna */
 document.addEventListener("selectionchange",()=>{clearTimeout(LT134.selT);LT134.selT=setTimeout(lt134Sel,120)});
 function lt134Sel(){let t="",id=null;try{const s=getSelection();if(s&&s.rangeCount&&!s.isCollapsed&&CS123.ler){const el=n=>n&&(n.nodeType===1?n:n.parentElement),a=el(s.anchorNode),f=el(s.focusNode),cp=a&&a.closest("#layer > .cs123-ler:not(.cs123-prev) .cs123-corpo");

@@ -43,7 +43,6 @@ const sg181Msg=u=>!!u&&u!==S.uid&&!(S.bloq||[]).includes(u)&&!!S.membros[u]&&!S.
     if(!t||s.has(t)||!sg181Msg(t))return s;const k=t+"|"+s.size;if(SG181.ck!==k||!SG181.cache){SG181.ck=k;SG181.cache=new Set([...s,t])}return SG181.cache},
   set(v){am=v}})}catch(e){}})();
 /* Melhores amigos: desligado */
-if(typeof maCarregar==="function"){const _ma=maCarregar;maCarregar=async function(){if(SG181.on===true){MA.on=false;MA.set=new Set();return}return _ma.apply(this,arguments)}}
 
 function sg181Redesenha(){try{if(typeof PFV!=="undefined"&&PFV&&PFV.modo==="grade"&&$("#layer .pfv"))pfvDesenha()}catch(e){}
   try{if(VIEW==="me")renderMe()}catch(e){}try{if(VIEW==="msgs")renderMsgs()}catch(e){}try{atDot();atRedesenha()}catch(e){}}
@@ -105,7 +104,6 @@ function sg181Pf(root,u){if(!root||!sg181On()||!u)return;
 function sg181PedHTML(){const l=SG181.rec.filter(x=>!(S.bloq||[]).includes(x.uid));if(!l.length)return "";
   return `<div class="card amg sg181-ped"><span class="amg-t">${l.length===1?"Pedido para seguir você":l.length+" pedidos para seguir você"}</span><ul class="amgl">${l.map(x=>`<li><button type="button" class="amg-r cs123-lr" data-cs123perfil="${esc(x.uid)}">${avatar(x.uid)}<span class="amg-n"><b>${esc(nomeDe(x.uid))}</b></span></button><button type="button" class="btn amg-b" data-sg181sim="${esc(x.uid)}">Aprovar</button><button type="button" class="btn ghost amg-b" data-sg181nao="${esc(x.uid)}">Recusar</button></li>`).join("")}</ul></div>`}
 /* "Adicionar amigos" vira "Buscar pessoas" (todos os membros, abertos e fechados) */
-if(typeof abrirAddAmigos==="function"){const _ad=abrirAddAmigos;abrirAddAmigos=function(){if(sg181On())return cs123Descobre();return _ad.apply(this,arguments)}}
 
 /* ===== 3. Atividade: pedidos para seguir ===== */
 
@@ -118,14 +116,7 @@ function sg181ColRotulos(root){if(!root||!sg181On())return;root.querySelectorAll
   const ph=root.matches&&root.matches("[data-ed132pubh]")?root:root.querySelector("[data-ed132pubh]");
   if(ph&&typeof ED132!=="undefined"&&ED132.E&&!ED132.E.pb136){const tx=SG181_COLTX[ED132.E.pub==="seguidores"?"seguidores":"amigos"];if(ph.textContent!==tx)ph.textContent=tx}}
 /* ao publicar a coluna: "todos" (padrão) ou "seguidores"; o link público (136) continua como está */
-if(typeof ed132Publica==="function"){const _p=ed132Publica;ed132Publica=async function(){const E=ED132.E;if(!sg181On()||!E||!SB)return _p.apply(this,arguments);const f=SB.from;
-  SB.from=function(t){const b=f.apply(SB,arguments);if(t==="publicacoes"&&b&&typeof b.insert==="function"){const ins=b.insert;b.insert=function(row){try{if(row&&!Array.isArray(row)&&row.publico!=="publico")row.publico=E.pub==="seguidores"?"seguidores":"todos"}catch(e){}return ins.apply(this,arguments)}}return b};
-  try{return await _p.apply(this,arguments)}finally{SB.from=f}}}
 /* coluna já publicada: "Quem pode ler" (136) com as opções novas */
-if(typeof pb136Quem==="function"){const _q=pb136Quem;pb136Quem=function(id){const x=pubDe(id);if(!sg181On()||!x)return _q.apply(this,arguments);
-  const v=x.publico==="publico"?"publico":x.publico==="seguidores"?"seguidores":"amigos";
-  const op=(k,t,d)=>`<button type="button" role="radio" data-pb136qv="${k}" data-id="${esc(id)}" aria-checked="${v===k}">${t}<span>${d}</span></button>`;
-  sheet("Quem pode ler",`<div class="opt pb136-quem" role="radiogroup" aria-label="Quem pode ler">${op("amigos","Membros do Prumo","Qualquer pessoa com conta no Prumo")}${op("seguidores","Quem me segue","Só os seus seguidores")}${op("publico","Qualquer pessoa (link aberto)","Página aberta, sem conta; liga a newsletter")}</div><p class="hint">${esc(PB136_TX)}</p>`)}}
 
 /* ===== 6. conversas: quem não pode receber mensagem ===== */
 function sg181DmAviso(){const v=$("#v-msgs"),u=typeof THREAD!=="undefined"?THREAD:null;if(!v)return;

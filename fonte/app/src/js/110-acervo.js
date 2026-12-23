@@ -148,7 +148,8 @@ function acvHemi(n){if(ACV_HEMI[n])return ACV_HEMI[n];let rows;
 const ACV_UF={RR:[1,0],AP:[2,0],AM:[1,1],PA:[2,1],MA:[3,1],CE:[4,1],RN:[5,1],AC:[0,2],RO:[1,2],TO:[2,2],PI:[3,2],PE:[4,2],PB:[5,2],
   MT:[1,3],GO:[2,3],BA:[3,3],SE:[4,3],AL:[5,3],MS:[1,4],DF:[2,4],MG:[3,4],ES:[4,4],PR:[1,5],SP:[2,5],RJ:[3,5],SC:[1,6],RS:[1,7]};
 /* linha, área e faixa da meta (com eixo de valores e a faixa sombreada) */
-function acvLinha(v,area,meta){const its=acvItens(v).slice(-90);if(its.length<2)return "";const u=v.unidade||"",vs=its.map(i=>i.v),c=acvCasas(v,vs);
+function acvLinha(...a){
+  /* 110 */ const acvLinha$0=function(v,area,meta){const its=acvItens(v).slice(-90);if(its.length<2)return "";const u=v.unidade||"",vs=its.map(i=>i.v),c=acvCasas(v,vs);
   const W=320,H=190,pl=4,pr=44,pt=16,pb=24,cw=W-pl-pr,ch=H-pt-pb;let mn=Math.min(...vs),mx=Math.max(...vs);
   const mt=meta&&typeof meta==="object"&&["centro","min","max"].every(k=>typeof meta[k]==="number")?meta:null;
   if(mt){mn=Math.min(mn,mt.min);mx=Math.max(mx,mt.max)}
@@ -165,7 +166,9 @@ function acvLinha(v,area,meta){const its=acvItens(v).slice(-90);if(its.length<2)
   [0,Math.round(n/2),n].filter((k,i,a)=>a.indexOf(k)===i).forEach(k=>{h+=`<text x="${X(k).toFixed(1)}" y="${H-6}" text-anchor="${k===0?"start":k===n?"end":"middle"}" class="gr-xl">${esc(its[k].r.slice(0,12))}</text>`});
   const lg=mt?`<p class="acv-meta-l"><i class="acv-faixa-i"></i>${esc(mt.rotulo||"Meta")}: ${esc(gnNum(mt.centro,u,acvCasas({},[mt.centro])))} (de ${esc(gnNum(mt.min,u==="%"?"":u,acvCasas({},[mt.min])))} a ${esc(gnNum(mt.max,u,acvCasas({},[mt.max])))})</p>`:"";
   const al=`${v.titulo||"Gráfico"}: de ${its[0].r} (${gnNum(its[0].v,u,c)}) a ${ult.r} (${gnNum(ult.v,u,c)}); mínimo ${gnNum(Math.min(...vs),u,c)}, máximo ${gnNum(Math.max(...vs),u,c)}`+(mt?`; meta ${gnNum(mt.centro,u,c)}, faixa de ${gnNum(mt.min,u,c)} a ${gnNum(mt.max,u,c)}`:"");
-  return acvBox(v,meta?"faixa_meta":area?"area":"linha",`${lg}<svg class="gn-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(al)}">${h}</svg>`)}
+  return acvBox(v,meta?"faixa_meta":area?"area":"linha",`${lg}<svg class="gn-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(al)}">${h}</svg>`)};
+  /* 144 */ const acvLinha$1=function(){return mc1111Ajusta(acvLinha$0.apply(this,arguments))};
+  return acvLinha$1.apply(this,a)}
 function acvTicks(a,b){const r=b-a,p=Math.pow(10,Math.floor(Math.log10(r/3))),s=[1,2,2.5,5,10].map(x=>x*p).find(x=>r/x<=4)||p*10,out=[];for(let t=Math.ceil(a/s)*s;t<=b+1e-9;t+=s)out.push(+t.toFixed(10));return out}
 function acvCasasTick(tk,c){if(tk.length<2)return c;const s=Math.abs(tk[1]-tk[0]);return s>=1?0:s>=.1?1:2}
 

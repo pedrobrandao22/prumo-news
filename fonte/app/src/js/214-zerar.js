@@ -14,7 +14,6 @@ document.addEventListener("click",e=>{try{if(!e.isTrusted)return;/* só toque de
   if(sc&&e.target===sc&&Date.now()-TD214.aberta<450){e.stopImmediatePropagation();e.preventDefault();return}
   const b=e.target&&e.target.closest&&e.target.closest("button,[role=button]");if(!b||!td214Alterna(b))return;
   const k=td214Chave(b);if(!k)return;const ag=Date.now();if(ag-(TD214.t[k]||0)<450){e.stopImmediatePropagation();e.preventDefault();return}TD214.t[k]=ag}catch(er){}},true);
-if(typeof openComments==="function"){const _oc214=openComments;openComments=function(){TD214.aberta=Date.now();return _oc214.apply(this,arguments)}}
 
 /* ---- Apagar comentário: só um "Apagar mesmo?" armado por vez ---- */
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("button");if(!b)return;
@@ -65,7 +64,6 @@ function bu214Q(q){let s=String(q||"");
   const I=bu214Indice();s=s.replace(/\b([A-Za-zÀ-ú]{2,5})\s+(\d{1,3})\b/g,(m,a,b)=>I.indexOf(bu154N(a+b))>=0&&I.indexOf(bu154N(a+" "+b))<0?a+b:m);return s}
 
 /* Busca, "Na agenda": "Hoje" e "Amanhã" como na Agenda da Capa, em vez de "21 de novembro" */
-if(typeof agDataLonga==="function"){const _dl214=agDataLonga;agDataLonga=function(d){try{const hj=hojeSP();if(d===hj)return "Hoje";if(typeof somaDias==="function"&&d===somaDias(hj,1))return "Amanhã"}catch(e){}return _dl214.apply(this,arguments)}}
 
 /* ---- Coluna: com título e sem texto não abre "Antes de publicar" (coluna-so-com-titulo-vai-para-publicar-agora-com-0-palavras;
    coluna-texto-escrito-na-linha-fina-publica-coluna-vazia: o campo virou "Resumo (opcional)") ---- */
@@ -123,7 +121,6 @@ function cv214Convite(){try{const er=document.getElementById("lerro"),f=document
 try{new MutationObserver(()=>cv214Convite()).observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["hidden"]})}catch(e){}
 
 /* guia "Primeira vez aqui?": aparece uma vez só e não depois que a pessoa já está lendo */
-if(typeof ct210GuiaChip==="function"){const _gc214=ct210GuiaChip;ct210GuiaChip=function(){try{if(CT210.chip214||scrollY>40)return;CT210.chip214=1}catch(e){}return _gc214.apply(this,arguments)}}
 
 /* ---- Feed de madrugada (decisão do Pedro 25/11, caminho C) ----
    Da meia-noite às 7h a manchete continua no topo, mas o "Acabou de sair" aparece em destaque (letra maior, logo
@@ -186,7 +183,6 @@ window.addEventListener("keydown",e=>{if(e.key!=="Enter"||e.shiftKey||e.isCompos
 
 /* ---- Seguidores/Seguindo: abrir um perfil da lista e voltar reabre a lista (na mesma rolagem), não o Perfil sem ela ---- */
 var SG214={ult:null,volta:null,obs:null};
-{const _l=cs123Lista;cs123Lista=function(u,tipo){SG214.ult={u,tipo};return _l.apply(this,arguments)}}
 
 /* ---- Perfil com novidade: a bolinha do Perfil leva a uma linha "Atividade · N novidades" no alto (antes era preciso
    achar a Atividade no fim dos ajustes da engrenagem) ---- */

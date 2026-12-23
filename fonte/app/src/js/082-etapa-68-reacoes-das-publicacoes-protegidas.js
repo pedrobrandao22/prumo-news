@@ -13,7 +13,6 @@ function psCarregar(...a){
   return psCarregar$2.apply(this,a)}
 function psRedesenha(){try{document.querySelectorAll("#posts .upost[data-pid]").forEach(a=>updateSocial(a.dataset.pid));S._reCmt&&S._reCmt();const b=$("#layer .us2-its"),x=ST&&ST.itens&&ST.itens[ST.i];if(b&&x&&x.estilo)b.innerHTML=usItensHTML(x)}catch(e){}}
 function psOuvir(){try{if(!SB.channel||psOuvir.ok)return;psOuvir.ok=1;const ch=SB.channel("reac-"+Math.random().toString(36).slice(2,7));ch.on("postgres_changes",{event:"*",schema:"public",table:"pub_reacoes"},p=>{if(p&&p.table&&p.table!=="pub_reacoes")return;clearTimeout(psOuvir.t);psOuvir.t=setTimeout(psCarregar,500)});ch.subscribe()}catch(e){}}
-{const _pc68=pubCarregar;pubCarregar=async function(){const r=await _pc68.apply(this,arguments);if(PUB.on&&PS.on!==false){psOuvir();if(PS.uid!==S.uid||Date.now()-PS.t>8000)await psCarregar()}return r}}
 /* leitura: junta o que está na tabela */
 {const _so68=socialOf;socialOf=function(pid){const r=_so68.apply(this,arguments);if(!PS.on||String(pid).indexOf("u:")!==0)return r;const id=pid.slice(2);
   const likes=[...new Set([...(r.likes||[]),...[...(PS.lk[id]||[])].filter(u=>ehVisivel(u))])];const ids=new Set((PS.cm[id]||[]).map(c=>c.id));

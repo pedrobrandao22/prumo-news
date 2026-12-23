@@ -52,8 +52,6 @@ function ed132Separa(){if(!PUB||!Array.isArray(PUB.itens))return false;const ag=
   ED132.agend=[...m.values()].sort((a,b)=>Date.parse(a.publicar_em)-Date.parse(b.publicar_em));return true}
 ED132.vistos=new Set();
 /* depois de uma carga completa: ficam em "Agendadas" só as que o banco ainda devolveu como agendadas */
-{const _pc=pubCarregar;pubCarregar=async function(){const livre=!PUB.carregando;if(livre){ED132.vistos=new Set();ED132.assinou=false}const r=await _pc.apply(this,arguments);
-  try{const n=PUB.itens.length;ed132Separa();if(livre&&ED132.assinou)ED132.agend=ED132.agend.filter(x=>ED132.vistos.has(x.id)&&ed132Agendada(x));if(n!==PUB.itens.length)pubRedesenha();ed132HubRedesenha()}catch(e){}return r}}
 const ed132Pub=id=>pubDe(id)||ED132.agend.find(x=>x.id===id)||(typeof COL207!=="undefined"&&COL207.minhas.find(x=>x.id===id))||null;
 const ed132Url=p=>ED132.urls[p]||pubUrl(p)||"";
 async function ed132Assina(ps){const now=Date.now(),falta=[...new Set(ps||[])].filter(p=>p&&ED132_FOTO.test(p)&&!ED132.urls[p]&&!((PUB.urls[p]||{}).exp>now+600e3));
@@ -616,7 +614,8 @@ function ed132Erro(...a){
   /* 135 */ const ed132Erro$1=function(e){const m=String((e&&(e.code||""))+" "+(e&&e.message||""));
   if(/JWT|PGRST30[0-9]|\b401\b|invalid claim|not authenticated|sess[aã]o/i.test(m))return "Sua sessão expirou. Entre de novo para publicar; o texto continua guardado neste aparelho.";return ed132Erro$0.apply(this,arguments)};
   return ed132Erro$1.apply(this,a)}
-async function ed132Publica(){const E=ED132.E;if(!E||E.env||typeof SB==="undefined"||!SB)return;ed132Le();ed132LePainel();const P=ed132Monta(E),er=ed132Valida(E,P);if(er){toast(er);return}
+function ed132Publica(...a){
+  /* 132 */ const ed132Publica$0=async function(){const E=ED132.E;if(!E||E.env||typeof SB==="undefined"||!SB)return;ed132Le();ed132LePainel();const P=ed132Monta(E),er=ed132Valida(E,P);if(er){toast(er);return}
   if(E.modo==="editar")return ed132Salva(P);
   if(!$("#layer > .ed132 .ed132-pp")){ed132Painel();return}
   if(!E.ed){toast("Escolha a editoria da coluna.");try{const s=$("#ed132-eds");if(s)s.scrollIntoView({block:"center"})}catch(e){}return}
@@ -630,7 +629,21 @@ async function ed132Publica(){const E=ED132.E;if(!E||E.env||typeof SB==="undefin
     ed132RascTira(E.rid);ed132Fecha();
     if(q)toast(`Coluna agendada para ${ed132Quando(q)}. Até lá, só você vê.`,"Ver",()=>ed132Hub());else{toast("Coluna publicada");try{vibrar(10)}catch(e){}}
     uso(q?"coluna_agendada":"coluna_publicada");try{pubRedesenha()}catch(e){}setTimeout(()=>{try{pubCarregar()}catch(e){}},400)}
-  catch(e){E.env=false;if(ED132.E===E){ed132Cab();ed132PainelBotao()}toast(ed132Erro(e)||"Não deu para publicar agora. O texto continua aqui.")}}
+  catch(e){E.env=false;if(ED132.E===E){ed132Cab();ed132PainelBotao()}toast(ed132Erro(e)||"Não deu para publicar agora. O texto continua aqui.")}};
+  /* 136 */ const ed132Publica$1=async function(){const E=ED132.E;if(!E||!E.pb136||PB136.v14!==true||E.modo==="editar"||!$("#layer > .ed132 .ed132-pp")||typeof SB==="undefined"||!SB)return ed132Publica$0.apply(this,arguments);
+  const f=SB.from,n0=PUB.itens.length;let foi=false;
+  SB.from=function(t){const b=f.apply(SB,arguments);if(t==="publicacoes"&&b&&typeof b.insert==="function"){const ins=b.insert;b.insert=function(row){if(row&&!Array.isArray(row)&&row.estilo&&row.estilo.coluna){row.publico="publico";foi=true}return ins.call(this,row)}}return b};
+  let r;try{r=await ed132Publica$0.apply(this,arguments)}finally{SB.from=f}
+  try{const x=foi&&PUB.itens.length>n0&&PUB.itens[0]&&PUB.itens[0].autor===S.uid&&PUB.itens[0].publico==="publico"?PUB.itens[0]:null;
+    if(x){PB136.link=pb136Link(x);setTimeout(()=>toast("Coluna publicada com link aberto. A página aberta costuma sair em até 2 horas.","Copiar link",()=>pb136Copia(x.id)),900)}}catch(e){}
+  return r};
+  /* 137 */ const ed132Publica$2=async function(){const E=ED132.E,modo=E&&E.modo,id0=E&&E.pubId,antes=new Set((PUB.itens||[]).map(x=>x.id));const r=await ed132Publica$1.apply(this,arguments);
+  try{if(E&&ED132.E!==E){let id=null;if(modo==="editar")id=id0&&pubDe(id0)?id0:null;else{const x=(PUB.itens||[]).find(x=>x&&x.autor===S.uid&&!antes.has(x.id)&&cs123Col(x));id=x?x.id:null}
+    if(id){cr137BackTira(id0);const tx=(document.querySelector(".toast span")||{}).textContent||(modo==="editar"?"Coluna atualizada":"Coluna publicada");toast(tx,"Ver",()=>cs123Abrir(id))}else if(modo==="editar"&&id0)cr137BackTira(id0)}}catch(e){}return r};
+  /* 181 */ const ed132Publica$3=async function(){const E=ED132.E;if(!sg181On()||!E||!SB)return ed132Publica$2.apply(this,arguments);const f=SB.from;
+  SB.from=function(t){const b=f.apply(SB,arguments);if(t==="publicacoes"&&b&&typeof b.insert==="function"){const ins=b.insert;b.insert=function(row){try{if(row&&!Array.isArray(row)&&row.publico!=="publico")row.publico=E.pub==="seguidores"?"seguidores":"todos"}catch(e){}return ins.apply(this,arguments)}}return b};
+  try{return await ed132Publica$2.apply(this,arguments)}finally{SB.from=f}};
+  return ed132Publica$3.apply(this,a)}
 /* editar a coluna publicada (ou agendada): título, linha fina, texto, fotos (v12), chamada, série, hashtags e assuntos */
 async function ed132Salva(P){const E=ED132.E;if(!E||E.env||!SB)return;const id=E.pubId,x=ed132Pub(id);if(!x){toast("Esta coluna já foi apagada.");return}
   let q;if(E.ag&&ED132.v12.ag===true){if(E.agendar){q=ed132DeSp(E.qd,E.qh);if(!isFinite(q)||q<Date.now()+60e3){toast("Escolha um horário mais à frente (ou “Publicar agora”).");return}}else q=null}

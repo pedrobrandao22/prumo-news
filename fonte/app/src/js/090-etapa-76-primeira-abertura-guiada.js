@@ -6,7 +6,8 @@ const TOUR_IC={capa:'<svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" hei
 /* 19/11 (Pedro): o desenho do post no guia usa os ícones de verdade do Feed (Curtir, Comentar, Repostar, Enviar, Guardar) */
 function tr090Acoes(){const ic=(k,f)=>{try{return (typeof ICON!=="undefined"&&ICON[k])||f}catch(e){return f}};let rp="";try{rp=typeof VN112_IC!=="undefined"&&VN112_IC.rp||""}catch(e){}
   return `<em class="tr-a" title="Curtir">${ic("like","")}</em><em class="tr-a">${ic("cmt","")}<small>Comentar</small></em>${rp?`<em class="tr-a">${rp}<small>Repostar</small></em>`:""}<em class="tr-a tr-dir">${ic("send","")}</em><em class="tr-a">${ic("save","")}</em>`}
-function tourTelas(nome){return [
+function tourTelas(...a){
+  /* 090 */ const tourTelas$0=function(nome){return [
   {ic:"capa",k:"Capa",t:nome?`Bem-vindo, ${nome}`:"As notícias do dia",p:"A Capa traz o que importa hoje, em poucas linhas e sem viés. Toque na manchete para ler ali mesmo. Para ver como a direita ou a esquerda contam, toque na balança, no alto da Capa.",
     demo:`<div class="tr-capa tr214"><span class="tr214-top"><i class="tr-k"></i><span class="tr214-bal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span></span><b></b><b class="c"></b><b class="c"></b></div>`/* 25/11 (testador): o desenho mostra a balança no alto da Capa, como diz o texto (antes, os botões Neutra/Direita/Esquerda sob a manchete, que não existem) */},
   {ic:"feed",k:"Feed e giros",t:"Notícias que dá para curtir",p:"No Feed, as notícias viram posts e giros, junto com o que seus amigos publicam. Curta, comente, vote nas enquetes e mande para quem quiser.",
@@ -14,7 +15,12 @@ function tourTelas(nome){return [
   {ic:"ativ",k:"Amigos e Atividade",t:"Seus amigos estão aqui",p:"Quem te convidou já é seu amigo. O sino no topo mostra quem curtiu, comentou ou te marcou, e quando uma cobertura que você segue ganha novidade.",
     demo:`<div class="tr-ativ"><p><i></i><span><b></b><b class="c"></b></span></p><p><i></i><span><b></b><b class="c"></b></span></p><p><i class="q"></i><span><b></b><b class="c"></b></span></p></div>`},
   {ic:"app",k:"Use como app",t:"Deixe na tela de início",p:/iPhone|iPad|iPod/i.test(navigator.userAgent)?"No Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”. O Prumo abre como um app, mais rápido e em tela cheia.":"No Chrome, toque nos três pontinhos e depois em “Instalar app” ou “Adicionar à tela inicial”. O Prumo abre como um app, mais rápido e em tela cheia.",
-    demo:`<div class="tr-app"><i></i><i></i><i class="p">P</i><i></i></div>`}]}
+    demo:`<div class="tr-app"><i></i><i></i><i class="p">P</i><i></i></div>`}]};
+  /* 106 */ const tourTelas$1=function(nome){const ts=tourTelas$0.apply(this,arguments);
+  try{if(FOCO_LIGADO){if(nome)ts[0].t=`Boas-vindas, ${nome}`;const f=ts.find(x=>x.ic==="feed");
+    if(f){f.t="Notícias para conversar";f.p="No Feed, as notícias da edição viram posts e giros, junto com o que seus amigos publicam: comentários, relatos do que viram e análises. Comente, vote nas enquetes e mande para quem quiser."}}}catch(e){}return ts};
+  /* 182 */ const tourTelas$2=function(){const l=tourTelas$1.apply(this,arguments);try{l.forEach(s=>{s.p=ft182Tour(s.p)})}catch(e){}return l};
+  return tourTelas$2.apply(this,a)}
 function abrirTour(...a){
   /* 090 */ const abrirTour$0=function(nome){const ts=tourTelas(nome);if($("#layer").innerHTML)closeLayer();uso("tour");
   $("#layer").innerHTML=`<div class="tour" role="dialog" aria-modal="true" aria-label="Como usar o Prumo"><button type="button" class="tr-pular" data-tourfim>Pular</button>

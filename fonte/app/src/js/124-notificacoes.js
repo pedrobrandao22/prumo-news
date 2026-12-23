@@ -37,7 +37,8 @@ function nt124PrefMuda(...a){
   return nt124PrefMuda$1.apply(this,a)}
 
 /* ===== 1. categoria de cada item da Atividade ===== */
-function nt124Cat(x){const k=String(x&&x.k||""),a=x&&x.acao||"";
+function nt124Cat(...a){
+  /* 124 */ const nt124Cat$0=function(x){const k=String(x&&x.k||""),a=x&&x.acao||"";
   if(x.ped||/^(p|a):/.test(k))return "amizades";
   if(a==="men"||/^m:/.test(k))return "mencoes";
   if(/^s:/.test(k))return x.ic==="♥"?"curtidas":"comentarios";
@@ -48,7 +49,11 @@ function nt124Cat(x){const k=String(x&&x.k||""),a=x&&x.acao||"";
   if(/^nt124c:/.test(k))return "colunas";
   if(/^nt124p:/.test(k))return "seguindo";
   if(/^(curtida|voto|cc8):/.test(k)||a==="cc8"||a==="pub")return "curtidas";
-  return "outros"}
+  return "outros"};
+  /* 125 */ const nt124Cat$1=function(x){return /^sg:/.test(String(x&&x.k||""))?"seguidores":nt124Cat$0.apply(this,arguments)};
+  /* 126 */ const nt124Cat$2=function(x){if(/^sg:/.test(String(x&&x.k||"")))return "seguidores";return nt124Cat$1.apply(this,arguments)};
+  /* 134 */ const nt124Cat$3=function(x){return /^lt134c:/.test(String(x&&x.k||""))?"colunas_seguidas":nt124Cat$2.apply(this,arguments)};
+  return nt124Cat$3.apply(this,a)}
 function nt124MsgsN(){try{const bl=S.bloq||[];return (S.msgsIn||[]).filter(m=>!m.lida&&!bl.includes(m.de)).length}catch(e){return 0}}
 /* o que é novo desde a última visita (e os pedidos de amizade ainda sem resposta), já com as escolhas "no app" */
 function nt124Contagem(...a){
@@ -83,7 +88,6 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)nt124Pinta
 /* ===== 2. Atividade: faixa "Desde a sua última visita" e filtro por tipo ===== */
 function nt124Rot(c,n){const p=NT124_PLURAL[c]||NT124_PLURAL.outros;return n+" "+(n===1?p[0]:p[1])}
 function nt124Ic(c){const t=NT124_TIPOS.find(x=>x[0]===c);return t?t[3]:"•"}
-{const _ad124b=atDesenha;atDesenha=function(){const r=_ad124b.apply(this,arguments);try{nt124Faixa()}catch(e){}return r}}
 function nt124Faixa(){const el=$("#layer .pfv-at");if(!el)return;const sc=el.querySelector(".pfv-sc");if(!sc)return;const l=AT._l||[],v=AT._visto0||0;
   const por={};l.forEach(x=>{if(!(x.fixo||x.at>v))return;const c=nt124Cat(x);if(c!=="outros"&&!nt124App(c))return;por[c]=(por[c]||0)+1});
   const ordem=NT124_TIPOS.map(t=>t[0]).concat("outros").filter(c=>por[c]);if(NT124.filtro&&!por[NT124.filtro])NT124.filtro="";
@@ -117,7 +121,10 @@ async function nt124CarregaSeg(){if(!SB||!S.uid||!S.membro||NT124.v9===false)ret
     /* desde quando sigo cada um: posts de antes de começar a seguir não contam como novidade (NB19) */
     NT124.segDesde={};rows.filter(x=>x[de]===S.uid).forEach(x=>{NT124.segDesde[x[para]]=nt124Ts(x)||0});
     if(ant!==true&&$("#layer .pfv-nt124"))nt124Desenha();atRedesenha();nt124Pinta()}catch(e){}}
-function nt124AbrePub(id){try{if(typeof vn112AbrePub==="function"){vn112AbrePub(id);return}}catch(e){}try{pubIrPara(id)}catch(e){}}
+function nt124AbrePub(...a){
+  /* 124 */ const nt124AbrePub$0=function(id){try{if(typeof vn112AbrePub==="function"){vn112AbrePub(id);return}}catch(e){}try{pubIrPara(id)}catch(e){}};
+  /* 134 */ const nt124AbrePub$1=function(id){LT134.notif={id:String(id||""),t:Date.now()};return nt124AbrePub$0.apply(this,arguments)};
+  return nt124AbrePub$1.apply(this,a)}
 
 /* ===== detectar a v10 (e a chave pública) e a v9 ===== */
 async function nt124Testa(){if(NT124.v10!==null||typeof SB==="undefined"||!SB||!S.uid||!S.membro)return NT124.v10;
@@ -222,7 +229,8 @@ document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
 /* ===== abrir a tela certa ao tocar no aviso ===== */
 function nt124Pronto(){return !!(S.uid&&S.membro&&S.amigosOk&&typeof FEED!=="undefined"&&FEED)}
 function nt124Rota(nt){nt=String(nt||"");if(!/^[a-z]{3,12}(:[\w.\-]{1,120})?$/.test(nt))return;NT124.rota=nt;nt124RotaTenta(0)}
-function nt124RotaTenta(n){const nt=NT124.rota;if(!nt)return;if(!nt124Pronto()){if(n<40)setTimeout(()=>nt124RotaTenta(n+1),500);return}NT124.rota=null;
+function nt124RotaTenta(...a){
+  /* 124 */ const nt124RotaTenta$0=function(n){const nt=NT124.rota;if(!nt)return;if(!nt124Pronto()){if(n<40)setTimeout(()=>nt124RotaTenta(n+1),500);return}NT124.rota=null;
   const i=nt.indexOf(":"),a=i<0?nt:nt.slice(0,i),v=i<0?"":nt.slice(i+1);
   try{if($("#layer2")?.innerHTML||$("#layer").innerHTML)closeLayer()}catch(e){}
   const pub=async id=>{if(!pubDe(id))try{await pubCarregar()}catch(e){}return pubDe(id)};
@@ -233,7 +241,12 @@ function nt124RotaTenta(n){const nt=NT124.rota;if(!nt)return;if(!nt124Pronto()){
     if(a==="pub"&&v){await pub(v);nt124AbrePub(v);return}
     if(a==="noticia"&&v){if(pautaById(v))openComments(v);else abrirAtividade();return}
     if(a==="cobertura"&&v){abrirPagCob(v);return}
-    abrirAtividade()}catch(e){}},60)}
+    abrirAtividade()}catch(e){}},60)};
+  /* 134 */ const nt124RotaTenta$1=function(n){const nt=NT124.rota;
+  if(nt&&/^coluna:[0-9a-f-]{36}$/i.test(nt)&&nt124Pronto()){NT124.rota=null;const id=nt.slice(7);try{if($("#layer2")?.innerHTML||$("#layer").innerHTML)closeLayer()}catch(e){}
+    setTimeout(async()=>{try{if(!pubDe(id))await pubCarregar()}catch(e){}if(pubDe(id)){LT134.forca="notificacao";cs123Abrir(id)}else abrirAtividade()},60);return}
+  return nt124RotaTenta$0.apply(this,arguments)};
+  return nt124RotaTenta$1.apply(this,a)}
 (function(){try{const q=new URLSearchParams(location.search),nt=q.get("nt");if(!nt)return;q.delete("nt");const s=q.toString();
     history.replaceState(history.state,"",location.pathname+(s?"?"+s:"")+location.hash);nt124Rota(nt)}catch(e){}})();
 if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",e=>{const d=e.data;if(!d||d.prumo!=="nt-abrir")return;

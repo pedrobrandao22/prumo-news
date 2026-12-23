@@ -27,5 +27,4 @@ function pubLimpa(...a){
   /* 136 */ const pubLimpa$3=function(x){const p=x&&x.publico;const r=pubLimpa$2.apply(this,arguments);if(p==="publico"&&x&&x.tipo==="post")x.publico="publico";return r};
   /* 181 */ const pubLimpa$4=function(x){const p=x&&x.publico;const r=pubLimpa$3.apply(this,arguments);if(p==="todos"&&x)x.publico="todos";return r};
   return pubLimpa$4.apply(this,a)}
-pubFundo=function(i){const n=PUB_FUNDOS.length,k=((Math.floor(+i)||0)%n+n)%n,f=PUB_FUNDOS[k];return `linear-gradient(160deg,${f[0]},${f[1]})`};
 

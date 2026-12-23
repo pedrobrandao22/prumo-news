@@ -176,8 +176,6 @@ function bu154Nada(...a){
 /* ===== a busca em si (o "#tag" continua no 111) ===== */
 
 /* "Perfis abertos" (125) chegam depois: não deixar "Nada encontrado" em cima de um perfil achado */
-if(typeof qa125BusPoe==="function"){const _qp=qa125BusPoe;qa125BusPoe=function(){const r=_qp.apply(this,arguments);try{const out=$("#bvres"),b=out&&out.querySelector(".bu154-nada .bu154-nt");
-  if(b&&out.querySelector(".qa125-bus")){const q=(($("#bvq")||{}).value||"").trim();b.textContent=`Nenhuma notícia com “${q}”.`}}catch(e){}return r}}
 
 /* campo: sem conta não há pessoas para achar */
 
@@ -226,12 +224,6 @@ function bu154AmgVazio(){if(!bu154AmgSheet())return;const bx=$("#pbox");if(!bx)r
   const q=(($("#pq")||{}).value||"").trim();if(!q)return;em.classList.add("bu154-amg");
   em.innerHTML=`<b>Nenhuma sugestão com “${esc(q)}”</b><span>Aqui aparecem amigos dos seus amigos. Para achar outra pessoa do Prumo, digite o nome completo dela (nome e sobrenome) e toque em “Procurar”.</span><button type="button" class="btn ghost" data-convidar>Convidar alguém</button>`}
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="pq")bu154AmgVazio()});
-{const _aa=abrirAddAmigos;abrirAddAmigos=function(){const r=_aa.apply(this,arguments);try{const re=S._reAmg;if(typeof re==="function")S._reAmg=function(){const x=re.apply(this,arguments);try{bu154AmgVazio()}catch(e){}return x}}catch(e){}return r}}
-{const _pn=procurarNome;procurarNome=async function(n){const r=await _pn.apply(this,arguments);try{const bx=$("#pbox");if(!bx||!bu154AmgSheet())return r;
-    const h=[...bx.querySelectorAll("p.hint")].find(p=>/nome exato/.test(p.textContent)&&!p.classList.contains("bu154-amgh"));if(!h)return r;
-    const q=String(n||"").trim(),tem=bx.querySelectorAll("ul.amgl li").length;h.classList.add("bu154-amgh");
-    if(tem)h.textContent=`As sugestões com “${q}” estão abaixo. Fora delas, ninguém no Prumo com o nome exato “${q}”: para achar outra pessoa, digite o nome completo dela.`;
-    else{bx.querySelector(".empty")?.remove();h.innerHTML=`Ninguém no Prumo com o nome exato “${esc(q)}”. Confira o nome completo (nome e sobrenome), como a pessoa se cadastrou, ou convide-a. <button type="button" class="btn ghost bu154-conv" data-convidar>Convidar alguém</button>`}}catch(e){}return r}}
 /* 19/11: ao fechar uma folha por cima da busca (ex.: seguir uma cobertura), os botões Seguir dos cartões de cobertura
    mostram o estado novo (antes continuavam dizendo "Seguir" depois de seguir); só os botões, sem redesenhar a busca */
 function bu154SegAtualiza(){try{document.querySelectorAll("#bvres [data-bu154seg]").forEach(b=>{const p=pautaById(b.dataset.bu154seg);if(!p)return;const on=!!seguido(p);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.textContent=on?"Seguindo":"Seguir"});

@@ -115,9 +115,6 @@ function co160Motivo(aba){const el=CO160.el;if(!el||!el.closest||Date.now()-CO16
 
 /* ---------- 5. Conversas, Guardadas e Perfil sem conta ---------- */
 const CO160_COMO="O Prumo é por convite: peça o link a um amigo que já usa o Prumo (em Perfil › Convidar alguém). Enquanto isso, dá para ler tudo sem conta.";
-{const _rs160=renderSaved;renderSaved=function(){const r=_rs160.apply(this,arguments);try{const v=$("#v-saved .empty");if(!v||v.querySelector(".co160-semconta"))return r;
-  if(!S.uid||!S.membro){if(/Nada guardado/.test(v.textContent))v.innerHTML=`<b>Guardar notícias precisa de conta</b>Com a conta, o botão “Guardar” de cada notícia põe ela aqui para ler depois, em qualquer aparelho.<p class="co160-como">${esc(CO160_COMO)}</p><div class="lbtns co160-semconta"><button type="button" class="btn" data-entrar>Entrar</button><button type="button" class="btn ghost" data-entrar="criar">Criar conta com convite</button></div>`}
-  else v.innerHTML=v.innerHTML.replace("Toque no alfinete de um post para guardar a notícia aqui.","Toque em “Guardar” numa notícia para ela aparecer aqui.")}catch(e){}return r}}
 
 /* ---------- 7. Conversas ---------- */
 /* campo de mensagem que cresce (até 5 linhas); Enter manda, como antes */

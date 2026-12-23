@@ -17,14 +17,14 @@ const DC122_DP="De perto";
 try{const r=CN102_KS.find(k=>k[0]==="rel");if(r)r[1]=DC122_DP;CN102_NOME.rel=DC122_DP}catch(e){}
 try{const r=FC105_KS.find(k=>k[0]==="rel");if(r)r[1]=DC122_DP}catch(e){}
 try{const r=FC107_PK.find(k=>k[0]==="rel");if(r)r[1]=DC122_DP}catch(e){}
-{const _ck122=cn102Kick;cn102Kick=function(k,au){return k==="rel"?`${DC122_DP} · ${esc(nomeDe(au))}`:_ck122.apply(this,arguments)}}
-{const _an122=atPubNome;atPubNome=function(){const n=_an122.apply(this,arguments);return typeof n==="string"?n.replace(/^seu relato\b/,"seu post De perto"):n}}
 function dc122Nome(h){return typeof h==="string"&&h.indexOf("Relato")>=0?h.replace(/(class="cn102-lb cn102-lb-rel">)Relato</g,`$1${DC122_DP}<`).replace(/(<span class="vn-q-k">)Relato</g,`$1${DC122_DP}<`):h}
-{const _q122=vn112Quote;vn112Quote=function(){return dc122Nome(_q122.apply(this,arguments))}}
 
 /* ===== 1 e 2. reposts no Feed ===== */
 /* repost sem comentário de uma publicação: o {k,id} citado */
-function dc122Simples(x){const r=x&&typeof vn112Rp==="function"?vn112Rp(x):null;return r&&r.k==="pub"&&!String(x.texto||"").trim()?r:null}
+function dc122Simples(...a){
+  /* 122 */ const dc122Simples$0=function(x){const r=x&&typeof vn112Rp==="function"?vn112Rp(x):null;return r&&r.k==="pub"&&!String(x.texto||"").trim()?r:null};
+  /* 134 */ const dc122Simples$1=function(x){return lt134Trecho(x)?null:dc122Simples$0.apply(this,arguments)};
+  return dc122Simples$1.apply(this,a)}
 /* o original, para quem lê: "ok" (pode ver), "fora" (indisponível) ou "esp" (ainda não se sabe; foi pedido ao banco) */
 var DC122_ESP=new Set();
 function dc122Orig(id){const x=vn112Pub(id);if(x)return {st:"ok",x};if(pubDe(id)||VN112_Q.has(id))return {st:"fora"};DC122_ESP.add(id);vn112Pede(id);return {st:"esp"}}

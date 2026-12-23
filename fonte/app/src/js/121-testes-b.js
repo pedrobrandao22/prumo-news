@@ -52,16 +52,3 @@ function tb121Fonte(h,x){if(typeof h!=="string"||h.indexOf("cn102-fonte")<0||!x|
 
 /* ===== TB07, TB09, TB10: cartão citado ===== */
 function tb121MeuArq(id){try{const x=(typeof pubDe==="function"&&pubDe(id))||(typeof ARQ8!=="undefined"&&ARQ8||[]).find(y=>y.id===id);return !!x&&x.autor===S.uid&&!!x.arquivado}catch(e){return false}}
-if(typeof vn112Quote==="function"){const _q121=vn112Quote;vn112Quote=function(rp){let h=_q121.apply(this,arguments);try{
-    if(!rp||rp.k!=="pub"||typeof h!=="string")return h;
-    if(h.indexOf("vn-q0")>=0&&h.indexOf("data-vnqesp")<0&&tb121MeuArq(rp.id))
-      return `<div class="vn-q vn-q0 tb121-arq" role="note"><b>Você arquivou esta publicação</b><span>Só você vê. Para mostrar de novo: Perfil › Conta › Posts arquivados.</span></div>`;
-    const x=h.indexOf("data-vnqpub")>=0?vn112Pub(rp.id):null;if(!x)return h;
-    /* fio: "Fio · N partes" logo abaixo do nome */
-    const f=typeof f113Fio==="function"&&typeof f113PodeFio==="function"&&f113PodeFio(x)?f113Fio(x):null;
-    let marca="";if(f&&f.length)marca=`<span class="vn-q-k tb121-fio">Fio · ${f.length+1} partes</span>`;
-    /* citação de citação: de quem era a publicação de dentro */
-    const r2=vn112Rp(x);if(r2&&r2.k==="pub"&&String(x.texto||"").trim()){const y=vn112Pub(r2.id),quem=y?"citando "+nomeDe(y.autor):"citando uma publicação";
-      marca+=`<span class="vn-q-k tb121-cit">${VN112_IC.rp}${esc(quem)}</span>`}
-    if(!marca)return h;const tp=document.createElement("template");tp.innerHTML=h;const au=tp.content.querySelector(".vn-q-au");if(!au)return h;
-    au.insertAdjacentHTML("afterend",marca);return tp.innerHTML}catch(e){return h}}}

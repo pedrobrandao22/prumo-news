@@ -240,7 +240,8 @@ function oc204Base(pid){uso("comentarios");
     CPEND[S.uid+"\u0001"+cid]={v,t:Date.now()};S.cmts=montarCmts(S._cmtDocs);S._reCmt&&S._reCmt(true);toEnd();updateSocial(pid);
     try{await gravarMapa("comentarios/"+S.uid,"itens",cid,v)}catch(err){delete CPEND[S.uid+"\u0001"+cid];S.cmts=montarCmts(S._cmtDocs);S._reCmt&&S._reCmt(true);updateSocial(pid);const i=$("#ctext");if(i&&!i.value){i.value=t;const b=$("#cform .sendc");if(b)b.disabled=false}toast("O comentário não foi salvo. O texto voltou para a caixa.")}});
 }
-function openComments(pid){
+function openComments(...a){
+  /* 204 */ const openComments$0=function(pid){
   /* 167, 156 e 067: antes de abrir */
   FD167_RESP=null;FD156_PID=pid;CMT_PID=pid;
   const r=oc204Base.apply(this,arguments);
@@ -263,7 +264,11 @@ function openComments(pid){
   try{oc204Sobre(pid)}catch(e){}
   /* 167 */
   try{fd167Pend();fd167SemMencao();const i=document.getElementById("ctext");if(i&&FD167_TOQUE)i.setAttribute("enterkeyhint","enter")}catch(e){}
-  return r}
+  return r};
+  /* 214 */ const openComments$1=function(){TD214.aberta=Date.now();return openComments$0.apply(this,arguments)};
+  /* 220 */ const openComments$2=function(){const r=openComments$1.apply(this,arguments);
+  try{cm220Enfeita();const f=S._reCmt;if(f&&!f.__cm220){const g=function(){const x=f.apply(this,arguments);cm220Enfeita();return x};g.__cm220=1;S._reCmt=g}}catch(e){}return r};
+  return openComments$2.apply(this,a)}
 
 /* ===== menSugere: sugestões de @menção =====
    Base no 067; remendos: 072, 081, 111, 145, 155. */

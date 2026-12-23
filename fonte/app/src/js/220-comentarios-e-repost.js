@@ -9,8 +9,6 @@
 function cm220Enfeita(){try{const box=document.getElementById("cbox");if(!box)return;
   box.querySelectorAll(".clist > li").forEach(li=>{const i=li.querySelector(":scope > div > i");if(!i||i.querySelector(".cm220-m"))return;
     if(i.querySelector("[data-denc],[data-apagar]"))i.insertAdjacentHTML("beforeend",`<button type="button" class="c-a cm220-m" data-cm220m aria-label="Mais opções" aria-expanded="false">⋯</button>`)})}catch(e){}}
-{const _oc220=openComments;openComments=function(){const r=_oc220.apply(this,arguments);
-  try{cm220Enfeita();const f=S._reCmt;if(f&&!f.__cm220){const g=function(){const x=f.apply(this,arguments);cm220Enfeita();return x};g.__cm220=1;S._reCmt=g}}catch(e){}return r}}
 document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;const b=t.closest("[data-cm220m]");if(!b)return;e.preventDefault();e.stopPropagation();
   const li=b.closest("li"),on=!li.classList.contains("cm220-ab");document.querySelectorAll("#cbox li.cm220-ab").forEach(x=>{x.classList.remove("cm220-ab");x.querySelector("[data-cm220m]")?.setAttribute("aria-expanded","false")});
   if(on){li.classList.add("cm220-ab");b.setAttribute("aria-expanded","true")}},true);

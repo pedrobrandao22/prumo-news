@@ -20,15 +20,25 @@ const anda = (n, fn, pai, chave) => { if (!n || typeof n.type !== 'string') retu
 // usos de um identificador como VARIÁVEL (não como .propriedade nem chave de objeto)
 const usos = (no, nome) => { const out = []; anda(no, (n, pai, ch) => { if (n.type !== 'Identifier' || n.name !== nome) return; if (pai && pai.type === 'MemberExpression' && ch === 'property' && !pai.computed) return; if (pai && pai.type === 'Property' && ch === 'key' && !pai.computed && !pai.shorthand) return; if (pai && (pai.type === 'MethodDefinition' || pai.type === 'PropertyDefinition') && ch === 'key') return; out.push(n) }); return out };
 const nomesDe = (pat, out) => { if (!pat) return; if (pat.type === 'Identifier') out.push(pat.name); else if (pat.type === 'ObjectPattern') pat.properties.forEach(p => nomesDe(p.value || p.argument, out)); else if (pat.type === 'ArrayPattern') pat.elements.forEach(e => nomesDe(e, out)); else if (pat.type === 'AssignmentPattern') nomesDe(pat.left, out); else if (pat.type === 'RestElement') nomesDe(pat.argument, out) };
+const CONST_TRUE = new Set(), FDECL = new Set();
+for (const f of ordem) { if (!A[f]) continue; for (const n of A[f].body) { if (n.type === 'VariableDeclaration' && n.kind === 'const') n.declarations.forEach(d => { if (d.id.type === 'Identifier' && d.init && d.init.type === 'Literal' && d.init.value === true) CONST_TRUE.add(d.id.name) }); if (n.type === 'FunctionDeclaration') FDECL.add(n.id.name) } }
+for (const n of [...CONST_TRUE]) if (ordem.some(f => new RegExp('(?<![\\w$.])' + n + '\\s*=[^=]').test(T[f].replace(new RegExp('const\\s+' + n + '\\s*=\\s*true'), '')))) CONST_TRUE.delete(n);
 // 1. levanta, para cada função-alvo, a declaração e as camadas
 const F = {};
 for (const f of ordem) { if (!A[f]) continue;
-  const topo = (corpo, bloco) => { for (const n of corpo) {
+  // 23/12: também entra em bloco dentro de bloco e em "se" que é sempre verdadeiro: if(CONSTANTE) com const CONSTANTE=true no topo,
+  // e if(typeof f==="function") quando f é função declarada. O que está ali dentro roda ao carregar, como no topo.
+  const sempre = t => (t.type === 'Identifier' && CONST_TRUE.has(t.name)) || (t.type === 'BinaryExpression' && /^===?$/.test(t.operator) && t.left.type === 'UnaryExpression' && t.left.operator === 'typeof' && t.left.argument.type === 'Identifier' && FDECL.has(t.left.argument.name) && t.right.type === 'Literal' && t.right.value === 'function');
+  const topo = (corpo, bloco, blocos) => { blocos = blocos || []; for (const n of corpo) {
     if (n.type === 'FunctionDeclaration' && re.test(n.id.name)) (F[n.id.name] = F[n.id.name] || { v: [] }).v.push({ f, tipo: 'decl', no: n, bloco });
-    else if (n.type === 'BlockStatement' && !bloco) topo(n.body, n);
+    else if (n.type === 'BlockStatement') topo(n.body, n, [...blocos, n]);
+    else if (n.type === 'IfStatement' && !n.alternate && n.consequent.type === 'BlockStatement' && sempre(n.test)) topo(n.consequent.body, n.consequent, [...blocos, n.consequent]);
     else if (n.type === 'ExpressionStatement') { const es = n.expression.type === 'SequenceExpression' ? n.expression.expressions : [n.expression];
-      es.forEach(e => { if (e.type === 'AssignmentExpression' && e.operator === '=' && e.left.type === 'Identifier' && re.test(e.left.name) && /Function/.test(e.right.type)) (F[e.left.name] = F[e.left.name] || { v: [] }).v.push({ f, tipo: 'camada', no: n, e, bloco, so: es.length === 1 }) }) } } };
+      es.forEach(e => { if (e.type === 'AssignmentExpression' && e.operator === '=' && e.left.type === 'Identifier' && re.test(e.left.name) && /Function/.test(e.right.type)) (F[e.left.name] = F[e.left.name] || { v: [] }).v.push({ f, tipo: 'camada', no: n, e, bloco, blocos, so: es.length === 1 }) }) } } };
   topo(A[f].body, null) }
+// --troca-temp: conferido à mão que as trocas de X DENTRO de função são temporárias (guarda, troca, usa e devolve)
+const TEMP = arg.includes('--troca-temp');
+for (const f of ordem) { if (!A[f]) continue; const marca = (n, d) => { if (!n || typeof n.type !== 'string') return; n._dentro = d > 0; const d2 = /Function/.test(n.type) ? d + 1 : d; for (const k in n) { const w = n[k]; if (k === 'type' || k === '_dentro' || !w || typeof w !== 'object') continue; if (Array.isArray(w)) w.forEach(x => marca(x, d2)); else if (typeof w.type === 'string') marca(w, d2) } }; marca(A[f], 0) }
 const TIRA = {}; const edits = {}; const ed = (f, ini, fim, t) => (edits[f] = edits[f] || []).push({ ini, fim, t }); const rel = [];
 for (const [X, o] of Object.entries(F)) { const v = o.v; const pula = m => rel.push(`PULEI ${X}: ${m}`);
   if (v.length < 2) continue; if (v.filter(x => x.tipo === 'decl').length !== 1) { pula('sem declaração ou declarada mais de uma vez'); continue }
@@ -45,12 +55,14 @@ for (const [X, o] of Object.entries(F)) { const v = o.v; const pula = m => rel.p
     c.S = S; c.usaS = S ? usos(fn, S).length > 0 : false;
     if (S) { guardasCadeia.add(dd);
       // o nome guardado não pode ser usado por mais ninguém
-      const onde = c.bloco ? [[c.f, c.bloco]] : ordem.filter(f => A[f]).map(f => [f, A[f]]); let foraN = 0;
+      const local = c.bloco && decl.kind !== 'var'; const onde = local ? [[c.f, c.bloco]] : ordem.filter(f => A[f]).map(f => [f, A[f]]); let foraN = 0;
       for (const [f, raiz] of onde) for (const u of usos(raiz, S)) { if (f === c.f && u.start >= fn.start && u.end <= fn.end) continue; if (f === c.f && u.start === dd.id.start) continue; foraN++ }
-      if (!c.bloco && cego.some(f => new RegExp('(?<![\\w$.])' + S.replace(/\$/g, '\\$') + '(?![\\w$])').test(T[f]))) foraN++;
+      if (!local && cego.some(f => new RegExp('(?<![\\w$.])' + S.replace(/\$/g, '\\$') + '(?![\\w$])').test(T[f]))) foraN++;
       if (foraN) { motivo = `o nome guardado ${S} é usado em outro lugar`; break }
       tira.push({ f: c.f, decl, dd }) }
-    if (c.bloco) { const D = []; for (const s of c.bloco.body) { if (s.type === 'VariableDeclaration') s.declarations.forEach(d => nomesDe(d.id, D)); else if (s.type === 'FunctionDeclaration' || s.type === 'ClassDeclaration') D.push(s.id.name) }
+    if (c.bloco) { const D = [], Dfora = []; for (const b of c.blocos) for (const s of b.body) { const alvo = b === c.bloco ? D : Dfora; if (s.type === 'VariableDeclaration' && s.kind !== 'var') s.declarations.forEach(d => nomesDe(d.id, alvo)); else if (s.type === 'FunctionDeclaration' || s.type === 'ClassDeclaration') alvo.push(s.id.name) }
+      { const df = Dfora.filter(n => n !== S && usos(fn, n).length); if (df.length) { motivo = `camada depende de nome de um bloco de fora (${df.join(', ')})`; break } }
+      if (c.blocos.length > 1 && solta && D.some(n => n !== S && usos(fn, n).length)) { motivo = 'nome preso em bloco dentro de bloco'; break }
       const dep = D.filter(n => n !== S && usos(fn, n).length);
       if (dep.length && !solta) { motivo = `camada depende de outro nome do bloco (${dep.join(', ')})`; break }
       if (dep.length) { const decls = new Set(); let ruim = '';
@@ -69,9 +81,9 @@ for (const [X, o] of Object.entries(F)) { const v = o.v; const pula = m => rel.p
   // ninguém mais troca X, guarda X ou pendura coisa em X
   let outros = 0, guardas = 0, pend = 0;
   for (const f of ordem) { if (!A[f]) continue; anda(A[f], (n, pai) => {
-    if (n.type === 'AssignmentExpression' && n.left.type === 'Identifier' && n.left.name === X && !v.some(c => c.e === n)) outros++;
+    if (n.type === 'AssignmentExpression' && n.left.type === 'Identifier' && n.left.name === X && !v.some(c => c.e === n)) { if (TEMP && n._dentro) return; outros++ }
     if (n.type === 'UpdateExpression' && n.argument.type === 'Identifier' && n.argument.name === X) outros++;
-    if (n.type === 'VariableDeclarator' && n.init && n.init.type === 'Identifier' && n.init.name === X && !guardasCadeia.has(n)) guardas++;
+    if (n.type === 'VariableDeclarator' && n.init && n.init.type === 'Identifier' && n.init.name === X && !guardasCadeia.has(n)) { if (TEMP && n._dentro) return; guardas++ }
     if (n.type === 'AssignmentExpression' && n.left.type === 'MemberExpression' && n.left.object.type === 'Identifier' && n.left.object.name === X) pend++;
     if ((n.type === 'VariableDeclarator' && n.id.type === 'Identifier' && n.id.name === X) || (n.type === 'FunctionDeclaration' && n !== v[0].no && n.id && n.id.name === X)) outros++ }) }
   // X entregue a alguém (botão, temporizador, tabela) com o código ainda carregando, antes da última camada: quem recebeu
@@ -81,7 +93,7 @@ for (const [X, o] of Object.entries(F)) { const v = o.v; const pula = m => rel.p
       const raso = (n, pai, ch) => { if (!n || typeof n.type !== 'string') return; if (/Function/.test(n.type)) return;
         if (n.type === 'Identifier' && n.name === X && !(pai && pai.type === 'MemberExpression' && ch === 'property' && !pai.computed) && !(pai && pai.type === 'Property' && ch === 'key' && !pai.computed && !pai.shorthand)) {
           const cadeia = (pai && pai.type === 'AssignmentExpression' && ch === 'left' && v.some(c => c.e === pai)) || (pai && pai.type === 'VariableDeclarator' && ch === 'init' && guardasCadeia.has(pai));
-          if (!cadeia && (fi < ui || n.start < ult.no.start)) cedo++ }
+          if (!cadeia && !(pai && pai.type === 'UnaryExpression' && pai.operator === 'typeof') && (fi < ui || n.start < ult.no.start)) cedo++ }
         for (const k in n) { const w = n[k]; if (k === 'type' || !w || typeof w !== 'object') continue; if (Array.isArray(w)) w.forEach(x => raso(x, n, k)); else if (typeof w.type === 'string') raso(w, n, k) } };
       raso(A[f], null, null) }
     if (cedo) { pula('é usada ou entregue a alguém ao carregar, antes da última camada'); continue } }
@@ -113,6 +125,6 @@ for (const t of Object.values(TIRA)) { const d = t.decl, s = T[t.f]; const resto
 // 3. aplica (de trás para a frente), tira blocos que ficaram vazios e confere que tudo ainda é código válido
 let n = 0;
 for (const [f, l] of Object.entries(edits)) { let s = T[f]; l.sort((a, b) => b.ini - a.ini); for (let i = 1; i < l.length; i++) if (l[i].fim > l[i - 1].ini) throw new Error('edições sobrepostas em ' + f);
-  for (const x of l) s = s.slice(0, x.ini) + x.t + s.slice(x.fim); s = s.replace(/^\{\s*\}\n?/gm, '').replace(/\n{3,}/g, '\n\n');
+  for (const x of l) s = s.slice(0, x.ini) + x.t + s.slice(x.fim); s = s.replace(/^\s*\{\s*\}\n?/gm, '').replace(/^if\(typeof [\w$]+==="function"\)\{\s*\}\n?/gm, '').replace(/\n{3,}/g, '\n\n');
   acorn.parse(s, { ecmaVersion: 'latest', sourceType: 'script', allowReturnOutsideFunction: true }); if (!ver) fs.writeFileSync(path.join(SRC, 'js', f), s); n++ }
 console.log(rel.sort().join('\n')); console.log(`\njuntadas: ${rel.filter(x => x.startsWith('JUNTEI')).length} · puladas: ${rel.filter(x => x.startsWith('PULEI')).length} · arquivos mexidos: ${n}${ver ? ' (só olhando, nada gravado)' : ''}`);

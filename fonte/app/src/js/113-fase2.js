@@ -116,26 +116,14 @@ if(VN_FASE2){
   /* o comentário logo abaixo da notícia já está junto dela: sem caixa de contexto; prateleira */
   
   /* publicação aberta numa camada (e a página da hashtag): o fio inteiro */
-  {const _hd113=htDesenha;htDesenha=function(){const r=_hd113.apply(this,arguments);try{f113AbreTudo($("#layer .pfv-ht"))}catch(e){}return r}}
   /* hashtags de todas as partes contam (página da hashtag, em alta, seguir) */
-  {const _hp113=htPubs;htPubs=function(){const l=_hp113.apply(this,arguments);try{const ex=pubVisiveis().filter(x=>x&&!x.texto&&f113Fio(x));
-    return l.concat(ex).map(x=>{if(!f113Fio(x))return x;const y=Object.assign(Object.create(Object.getPrototypeOf(x)),x,{texto:f113Tudo(x)});try{Object.defineProperty(y,"__f113o",{value:x})}catch(e){}return y})}catch(e){return l}}}
-  {const _hc113=htPostsCom;htPostsCom=function(){const l=_hc113.apply(this,arguments);return Array.isArray(l)?l.map(x=>x&&x.__f113o||x):l}}
-  {const _hs113=htSeguidaDePost;htSeguidaDePost=function(x){if(x&&f113Fio(x))try{return _hs113.call(this,{texto:f113Tudo(x)})}catch(e){}return _hs113.apply(this,arguments)}}
   /* Feed: prateleiras só na lista principal ("Tudo"), uma vez por desenho; a contagem "faltam N" fica como antes */
   
   {const _ae113=atualizarEmDia;atualizarEmDia=function(){const o=F113_SH_LIGA;F113_SH_LIGA=false;try{return _ae113.apply(this,arguments)}finally{F113_SH_LIGA=o}}}
   
   /* "Ver no Feed" de uma notícia que está numa prateleira: ela volta para a lista */
-  {const _gp113=garantirPost;garantirPost=function(pid){const r=_gp113.apply(this,arguments);if(r||!F113_NAPRAT.has(pid))return r;F113_SOLTA.add(pid);try{renderPosts(true)}catch(e){}return _gp113.apply(this,arguments)}}
   /* criar: "Adicionar parte" no passo do texto */
   /* editar: as partes aparecem embaixo da legenda */
-  {const _pe113=pubEditar;pubEditar=async function(id,txt){const E=F113_ED,x=pubDe(id);F113_ED=null;if(!E||!E.ok||E.id!==id||!x)return _pe113.apply(this,arguments);
-    const parts=f113Limpa(E.parts),ant=f113Fio(x)||[];
-    if(JSON.stringify(parts)!==JSON.stringify(ant)){const es={...x.estilo};if(parts.length)es.fio=parts;else delete es.fio;
-      try{const r=await SB.from("publicacoes").update({estilo:es}).eq("id",id);if(r&&r.error)throw r.error}catch(e){toast("Não deu para salvar o fio agora.");return}
-      if(parts.length)x.estilo.fio=parts;else delete x.estilo.fio;f113AvisaPartes(id,txt,parts.filter(t=>!ant.includes(t)))}
-    return _pe113.apply(this,arguments)}}
 }
 
 /* ===== 6. toques e digitação ===== */

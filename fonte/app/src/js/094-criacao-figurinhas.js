@@ -39,28 +39,17 @@ const fg2CorN=e=>{const n=Math.floor(+(e&&e.cor));return e&&e.t!=="texto"&&n>=1&
 const fg2Pad=n=>String(n).padStart(2,"0");
 
 /* ===== bandeja ===== */
-edFigs=function(){if(!ED||$("#layer .ce-fig"))return;const hora=esc(hhmm(new Date().toISOString()).replace("h",":"));
-  const ov=document.createElement("div");ov.className="ce-fig fg2"+(fg2Anim()?" anim":"");
-  ov.innerHTML=`<div class="ce-figp" role="dialog" aria-label="Figurinhas"><div class="grab"></div>
-    <label class="fg2-busca">${FG2_I(FG2_ICO.busca)}<input id="ce-figq" type="search" placeholder="Buscar figurinhas e emojis" autocomplete="off" enterkeyhint="search" aria-label="Buscar figurinhas"></label>
-    <div class="ce-figs fg2-chips">${FG2_FIGS.map(([k,n,b])=>`<button type="button" data-edfig="${k}" class="fg2-c fg2-k-${k}" data-busca="${esc(norm(n+" "+b))}">${FG2_I(FG2_ICO[k])}<span>${k==="hora"?hora:esc(n)}</span></button>`).join("")}</div>
-    <p class="fg2-h" id="fg2-hemo">Emojis</p><div class="ce-emos fg2-emos">${FG2_EMOJIS.map(([x,b])=>`<button type="button" data-edemo="${x}" data-busca="${esc(b)}" aria-label="${esc(b.split(" ")[0])}">${x}</button>`).join("")}</div>
-    <p class="fg2-nada" id="fg2-nada" hidden>Nada encontrado</p></div>`;
-  $("#layer .ce").appendChild(ov);
-  $("#ce-figq").addEventListener("input",e=>{const n=norm(e.target.value).trim();let vc=0,ve=0;
-    ov.querySelectorAll("[data-busca]").forEach(b=>{const v=!n||b.dataset.busca.includes(n);b.hidden=!v;if(v){if(b.dataset.edemo)ve++;else vc++}});
-    $("#fg2-hemo").hidden=!ve;ov.querySelector(".fg2-chips").hidden=!vc;$("#fg2-nada").hidden=!!(vc||ve)})};
 
 /* ===== novas figurinhas não caem umas em cima das outras ===== */
-{const _ad=edAdd;edAdd=function(e){const o={x:.5,y:.5,...e};let n=0;
-  while(n++<6&&ED&&ED.st.els.some(x=>Math.abs((+x.x||0)-o.x)<.14&&Math.abs((+x.y||0)-o.y)<.1)){o.y+=.12;if(o.y>.84)o.y=.2}
-  return _ad.call(this,o)}}
 
 /* ===== edição no próprio story ===== */
-function fg2Novo(k){const b={id:edNid(),t:k,x:.5,y:.46,s:1,r:0,cor:0};
+function fg2Novo(...a){
+  /* 094 */ const fg2Novo$0=function(k){const b={id:edNid(),t:k,x:.5,y:.46,s:1,r:0,cor:0};
   if(k==="quiz")return {...b,q:"",o:["",""],c:0};if(k==="enq")return {...b,q:"",o:["",""]};
   if(k==="cont"){const d=new Date(Date.now()+864e5);d.setMinutes(0,0,0);d.setHours(d.getHours()+1);return {...b,q:"",ate:d.getTime()}}
-  if(k==="slid")return {...b,q:"",emo:"😍"};if(k==="local"||k==="hash")return {...b,tx:"",y:.3};return {...b,q:""}}
+  if(k==="slid")return {...b,q:"",emo:"😍"};if(k==="local"||k==="hash")return {...b,tx:"",y:.3};return {...b,q:""}};
+  /* 115 */ const fg2Novo$1=function(){const e=fg2Novo$0.apply(this,arguments);try{if(e&&typeof e==="object"&&rb115NoCartao())e.y=RB115_Y_CARTAO}catch(_){}return e};
+  return fg2Novo$1.apply(this,a)}
 const fg2Ta=(id,v,max,ph)=>`<textarea id="${id}" class="fe-q" rows="1" maxlength="${max}" placeholder="${esc(ph)}" enterkeyhint="done">${esc(v||"")}</textarea>`;
 function fg2QuizLinha(e,i){const L="ABCD"[i],certa=i===(+e.c||0);return `<div class="fg-qo fe-qo${certa?" certa":""}" data-i="${i}"><button type="button" data-fqc="${i}" aria-label="Marcar a opção ${L} como certa" aria-pressed="${certa}"><i>${certa?"✓":L}</i></button><input id="fo${i}" maxlength="30" placeholder="Opção ${L}" value="${esc(e.o[i]||"")}" enterkeyhint="next"></div>`}
 function fg2EnqLinha(e,i){return `<span class="fe-eo"><input id="fe-o${i}" maxlength="24" placeholder="${["Sim","Não","Opção 3","Opção 4"][i]}" value="${esc(e.o[i]||"")}" aria-label="Opção ${i+1}">${i>1?`<button type="button" data-fedel="${i}" aria-label="Tirar a opção">✕</button>`:""}</span>`}
@@ -159,17 +148,7 @@ const FG2_PEN=[["caneta","Caneta",'<path d="M4.5 19.5l1-4L15.8 5.2a2 2 0 0 1 2.9
   ["neon","Neon",'<path d="M5 19.5l.9-3.6L14.8 7a1.9 1.9 0 0 1 2.7 2.7L8.6 18.6z"/><path d="M18.5 3v2.6M17.2 4.3h2.6M20.5 9.5v1.6M19.7 10.3h1.6"/>'],
   ["bor","Borracha",'<path d="M9 19.5h11"/><path d="M4.9 14.6l8.5-8.5a2 2 0 0 1 2.8 0l2.7 2.7a2 2 0 0 1 0 2.8l-7.4 7.4H9.4z"/><path d="M8.6 10.9l5.6 5.6"/>']];
 const fg2Ferr=c=>c.bor?"bor":c.mk?"mk":c.neon?"neon":"caneta";
-edCaneta=function(){if(!ED||$("#layer .ce-cn"))return;ED.st.ferr="caneta";const c=ED.st.caneta=ED.st.caneta||{cor:"#ffffff",w:.012,bor:false,neon:false,mk:false};
-  const ov=document.createElement("div");ov.className="ce-cn cn2"+(c.bor?" bor":"")+(fg2Anim()?" anim":"");
-  ov.innerHTML=`<div class="ce-top"><button type="button" class="ce-b" data-edcndesf aria-label="Desfazer">${EDI.desf}</button><span class="sp"></span>
-      <div class="cn2-ferr" role="radiogroup" aria-label="Pincel">${FG2_PEN.map(([k,n,d])=>`<button type="button" class="cn2-f" data-edcnt="${k}" role="radio" aria-checked="${fg2Ferr(c)===k}" aria-label="${n}" title="${n}">${FG2_I(d)}</button>`).join("")}</div>
-      <span class="sp"></span><button type="button" class="ce-ok" data-edcnok>Concluído</button></div>
-    <div class="cn2-tam" id="cn2-tam" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Espessura" aria-valuemin="4" aria-valuemax="40" aria-valuenow="${Math.round(c.w*1000)}"><svg class="cn2-tr" viewBox="0 0 24 200" preserveAspectRatio="none" aria-hidden="true"><path d="M1.5 4a10.5 3 0 0 1 21 0L13.6 196a1.6 1.6 0 0 1-3.2 0z" vector-effect="non-scaling-stroke"/></svg><i class="cn2-pt" id="cn2-pt"></i></div>
-    <i class="cn2-dot" id="cn2-dot" hidden></i>
-    ${ED._cnDica?"":`<p class="cn2-dica" id="cn2-dica">Segure no giro para pintar o fundo</p>`}
-    <div class="ce-cores">${ED_CORES.map(x=>`<button type="button" data-edcncor="${x}" style="background:${x}" aria-label="Cor ${x}" aria-pressed="${x===c.cor}"></button>`).join("")}</div>`;
-  $("#layer .ce").appendChild(ov);$("#layer .ce").classList.add("desenhando");if(!ED._cnDica){ED._cnDica=1;setTimeout(()=>{const d=$("#cn2-dica");if(d)d.classList.add("some")},3200)}
-  fg2TamPos();fg2Tam()};
+
 function fg2TamPos(){const c=ED&&ED.st.caneta,pt=$("#cn2-pt"),sl=$("#cn2-tam");if(!c||!pt)return;const f=(40-Math.round(c.w*1000))/36;pt.style.top=(Math.max(0,Math.min(1,f))*100)+"%";if(sl)sl.setAttribute("aria-valuenow",String(Math.round(c.w*1000)))}
 function fg2Dot(mostra){const d=$("#cn2-dot"),c=ED&&ED.st.caneta,cv=$("#ce-cv");if(!d||!c)return;if(!mostra){d.hidden=true;return}
   const px=Math.max(4,c.w*(cv?cv.clientWidth:360)*(c.mk?1.6:1));d.hidden=false;d.style.setProperty("--d",px+"px");d.className="cn2-dot "+fg2Ferr(c);d.style.setProperty("--c",c.cor)}

@@ -1,7 +1,7 @@
 /* ---------- Etapa 61: figurinhas ---------- */
 ED_VIVOS.push("perg","quiz","cont","slid","link","add");
 const ED_FIGS=[["men","@MENÇÃO"],["perg","PERGUNTAS"],["enq","ENQUETE"],["quiz","QUIZ"],["slid","😍 SLIDER"],["cont","CONTAGEM"],["link","🔗 LINK"],["local","📍 LOCAL"],["hash","#HASHTAG"],["add","ADICIONE O SEU"],["selfie","📸 SELFIE"],["nt","📰 NOTÍCIA"],["hora","HORA"]];
-edFigs=function(){const ov=document.createElement("div");ov.className="ce-fig";ov.innerHTML=`<div class="ce-figp"><div class="grab"></div><div class="ce-figs">${ED_FIGS.map(([k,n])=>`<button type="button" data-edfig="${k}" class="fg-${k}">${k==="hora"?esc(hhmm(new Date().toISOString()).replace("h",":")):n}</button>`).join("")}</div><div class="ce-emos">${ED_EMOJIS.map(x=>`<button type="button" data-edemo="${x}">${x}</button>`).join("")}</div></div>`;$("#layer .ce").appendChild(ov)};
+
 function edCdTxt(ate){const d=Math.max(0,(+ate||0)-Date.now());if(!d)return "Terminou";const dd=Math.floor(d/864e5),h=Math.floor(d%864e5/36e5),m=Math.floor(d%36e5/6e4),sg=Math.floor(d%6e4/1e3);
   return `<span><b>${String(dd).padStart(2,"0")}</b><small>dias</small></span><span><b>${String(h).padStart(2,"0")}</b><small>horas</small></span><span><b>${String(m).padStart(2,"0")}</b><small>min</small></span><span><b>${String(sg).padStart(2,"0")}</b><small>seg</small></span>`}
 function edUrlOk(...a){
@@ -27,7 +27,6 @@ function edFigHTML(...a){
   /* 094 */ const edFigHTML$2=function(e){if(e&&e.t==="img"&&e.ft)return fg2ImgHTML(e);let h=edFigHTML$1.apply(this,arguments);const c=fg2CorN(e);if(c&&h)h=h.replace('class="fg-c ',`class="fg-c fgc-${c} `);return h};
   return edFigHTML$2.apply(this,a)}
 /* imagem: local, hashtag e selfie vão "assados" na foto do story */
-{const _cv61=edCover;}
 
 /* formulários das figurinhas */
 function edForm(...a){
