@@ -51,7 +51,6 @@ function ed132Separa(){if(!PUB||!Array.isArray(PUB.itens))return false;const ag=
   PUB.itens=PUB.itens.filter(x=>!ed132Agendada(x));const m=new Map(ED132.agend.map(x=>[x.id,x]));ag.forEach(x=>{ED132.vistos.add(x.id);if(x.autor===S.uid)m.set(x.id,x)});
   ED132.agend=[...m.values()].sort((a,b)=>Date.parse(a.publicar_em)-Date.parse(b.publicar_em));return true}
 ED132.vistos=new Set();
-{const _pa=pubAssinar;pubAssinar=function(){ED132.assinou=true;try{ed132Separa()}catch(e){}return _pa.apply(this,arguments)}}
 /* depois de uma carga completa: ficam em "Agendadas" só as que o banco ainda devolveu como agendadas */
 {const _pc=pubCarregar;pubCarregar=async function(){const livre=!PUB.carregando;if(livre){ED132.vistos=new Set();ED132.assinou=false}const r=await _pc.apply(this,arguments);
   try{const n=PUB.itens.length;ed132Separa();if(livre&&ED132.assinou)ED132.agend=ED132.agend.filter(x=>ED132.vistos.has(x.id)&&ed132Agendada(x));if(n!==PUB.itens.length)pubRedesenha();ed132HubRedesenha()}catch(e){}return r}}

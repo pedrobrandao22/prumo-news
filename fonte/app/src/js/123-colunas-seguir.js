@@ -57,9 +57,7 @@ async function cs123Perf(u,forca){if(!V9.on||!SB||!u)return null;const p=CS123.p
   return CS123.perf[u]||null}
 
 /* ===== 1. posts para seguidores: leitura ===== */
-{const _pl=pubLimpa;pubLimpa=function(x){const p=x&&x.publico;const r=_pl.apply(this,arguments);if(p==="seguidores"&&x)x.publico="seguidores";return r}}
 const cs123DeSeguido=x=>!!(x&&V9.on&&x.tipo!=="story"&&x.publico==="seguidores"&&!x.arquivado&&x.autor!==S.uid&&CS123.sigo.has(x.autor)&&!(S.bloq||[]).includes(x.autor));
-{const _pv=pubVisiveis;pubVisiveis=function(){const base=_pv.apply(this,arguments);if(!V9.on||!CS123.sigo.size)return base;const b=new Set(base);return PUB.itens.filter(x=>b.has(x)||cs123DeSeguido(x))}}
 /* Guardadas: post de quem você segue também */
 if(typeof vp99ListaSalvos==="function"){const _vl=vp99ListaSalvos;vp99ListaSalvos=function(){const l=_vl.apply(this,arguments);try{if(!V9.on||!CS123.sigo.size)return l;const sv=vp99Sv(),ja=new Set(l.map(x=>x.id));
   const mais=Object.entries(sv).filter(([k,v])=>v&&vp99EhPost(k)).map(([k,v])=>({x:pubDe(k.slice(2)),at:+v.at||0})).filter(o=>o.x&&!ja.has(o.x.id)&&cs123DeSeguido(o.x)).map(o=>o.x);return l.concat(mais)}catch(e){return l}}}

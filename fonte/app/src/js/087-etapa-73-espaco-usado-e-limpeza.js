@@ -1,13 +1,5 @@
 /* ---------- Etapa 73: espaço usado e limpeza ---------- */
 /* cada pessoa apaga os próprios stories com mais de 30 dias (menos os de destaques), no máximo a cada 6 horas */
-{const _lm73=pubLimparMeus;pubLimparMeus=async function(){if(V5.on===null)await v5Testa();if(!V5.on)return _lm73.apply(this,arguments);
-  try{const k="prumo-limpa:"+S.uid,ult=+localStorage.getItem(k)||0;if(Date.now()-ult<6*3600e3)return;localStorage.setItem(k,String(Date.now()))}catch(e){}
-  try{const lim=Date.now()-30*864e5;const r=await SB.from("publicacoes").select("id,fotos,estilo").eq("autor",S.uid).eq("tipo","story").lt("expira",lim).limit(100);if(r.error||!(r.data||[]).length)return;
-    if(!DEST[S.uid])await destCarregar(S.uid);const emDest=new Set((DEST[S.uid]||[]).flatMap(d=>d.itens||[]));const velhos=r.data.filter(x=>!emDest.has(x.id));if(!velhos.length)return;
-    const ids=velhos.map(x=>x.id);const d=await SB.from("publicacoes").delete().in("id",ids);if(d&&d.error)return;
-    const fs=velhos.flatMap(x=>Array.isArray(x.fotos)?x.fotos:[]),vs=velhos.map(x=>x.estilo&&x.estilo.video).filter(v=>typeof v==="string");
-    try{if(fs.length)await SB.storage.from("fotos").remove(fs);if(vs.length)await SB.storage.from("videos").remove(vs)}catch(e){}
-    PUB.itens=PUB.itens.filter(x=>!ids.includes(x.id));if(ARQ)ARQ=ARQ.filter(x=>!ids.includes(x.id))}catch(e){}}}
 /* Admin › Uso: espaço ocupado, limites do plano grátis e botão de limpeza */
 const ESP_LIM={db:500*1048576,arq:1024*1048576};
 function espMB(b){b=+b||0;return b>=1073741824?(b/1073741824).toLocaleString("pt-BR",{maximumFractionDigits:2})+" GB":b>=1048576?(b/1048576).toLocaleString("pt-BR",{maximumFractionDigits:1})+" MB":Math.max(0,Math.round(b/1024))+" KB"}
@@ -33,5 +25,4 @@ async function espLimpar(btn){if(!btn.classList.contains("conf")){btn.classList.
   S.adm.esp=null;espDesenhar();espCarregar()}
 {const _ud73=usoDesenhar;usoDesenhar=function(){const r=_ud73.apply(this,arguments);try{const b=$("#admbox");if(b&&S._admAba==="uso"&&!$("#uso-esp")){b.insertAdjacentHTML("beforeend",`<div id="uso-esp"></div>`);if(S.adm.esp)espDesenhar();else espCarregar()}}catch(e){}return r}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-esplimpar]");if(b){e.stopPropagation();espLimpar(b)}},true);
-
 

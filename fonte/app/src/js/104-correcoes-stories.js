@@ -32,4 +32,3 @@ function ar104Marca(raiz,sel,achar){if(!raiz)return;raiz.querySelectorAll(sel).f
 
 /* 6. apagar story pelo "Mais" (apaga em modo quieto): a bandeja não era redesenhada e o seu anel continuava lá
    (cinza) depois de apagar todos */
-{const _pa104=pubApagar;pubApagar=async function(id,quieto){const x=pubDe(id),st=x&&x.tipo==="story";const r=await _pa104.apply(this,arguments);try{if(r&&quieto&&st)pubRedesenha()}catch(e){}return r}}

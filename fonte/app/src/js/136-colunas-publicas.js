@@ -21,11 +21,8 @@ const pb136Erro=e=>String((e&&(e.code||""))+" "+(e&&e.message||""));
 const PB136_TX="Qualquer pessoa lê pelo link, mesmo sem conta no Prumo (LinkedIn, X, Google). No app, aparece para seus amigos e seguidores. Comentários continuam só no Prumo.";
 
 /* a limpeza dos dados (065/123) só conhece amigos/próximos/seguidores: guarda o "publico" da coluna */
-{const _pl=pubLimpa;pubLimpa=function(x){const p=x&&x.publico;const r=_pl.apply(this,arguments);if(p==="publico"&&x&&x.tipo==="post")x.publico="publico";return r}}
 /* quem só segue a autora (perfil aberto) vê a coluna pública no Feed, como as "para seguidores" */
 const pb136DeSeguido=x=>!!(x&&PB136.v14===true&&typeof V9!=="undefined"&&V9.on&&x.tipo==="post"&&x.publico==="publico"&&!x.arquivado&&x.autor!==S.uid&&CS123.sigo&&CS123.sigo.has(x.autor)&&!(S.bloq||[]).includes(x.autor));
-{const _pv=pubVisiveis;pubVisiveis=function(){const base=_pv.apply(this,arguments);try{if(PB136.v14!==true||!CS123.sigo||!CS123.sigo.size)return base;const b=new Set(base);
-  if(!PUB.itens.some(x=>!b.has(x)&&pb136DeSeguido(x)))return base;return PUB.itens.filter(x=>b.has(x)||pb136DeSeguido(x))}catch(e){return base}}}
 
 /* ===== 0. detectar a v14 (a função newsletter_info só existe com ela) ===== */
 async function pb136Testa(){if(PB136.v14!==null||typeof SB==="undefined"||!SB||!S.uid||!S.membro)return PB136.v14;

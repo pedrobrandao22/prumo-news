@@ -2,7 +2,8 @@
 function nfin(v,d,a,b){v=+v;if(!isFinite(v))v=d;return Math.max(a,Math.min(b,v))}
 const strs=(v,n)=>typeof v==="string"?v.slice(0,n):typeof v==="number"&&isFinite(v)?String(v).slice(0,n):"";
 const PUB_TIPOS_IT=["texto","enq","nt","men","perg","quiz","cont","slid","link","add"];
-function pubLimpa(x){if(!x||typeof x!=="object")return;let es=x.estilo;if(es&&es.__ok)return;if(!es||typeof es!=="object"||Array.isArray(es))es={};
+function pubLimpa(...a){
+  /* 079 */ const pubLimpa$0=function(x){if(!x||typeof x!=="object")return;let es=x.estilo;if(es&&es.__ok)return;if(!es||typeof es!=="object"||Array.isArray(es))es={};
   const au=String(x.autor||"")+"/";
   es.itens=(Array.isArray(es.itens)?es.itens:[]).slice(0,12).map(e=>{if(!e||typeof e!=="object"||!PUB_TIPOS_IT.includes(e.t))return {t:"_",x:.5,y:.5,s:1,r:0};
     const o={t:e.t,x:nfin(e.x,.5,-.2,1.2),y:nfin(e.y,.5,-.2,1.2),s:nfin(e.s,1,.2,6),r:nfin(e.r,0,-3600,3600)};
@@ -19,7 +20,13 @@ function pubLimpa(x){if(!x||typeof x!=="object")return;let es=x.estilo;if(es&&es
   es.semCom=!!es.semCom;es.semCurt=!!es.semCurt;if(es.semIlu!=null)es.semIlu=!!es.semIlu;
   try{Object.defineProperty(es,"__ok",{value:true,enumerable:false})}catch(e){}x.estilo=es;
   x.fotos=(Array.isArray(x.fotos)?x.fotos:[]).filter(p=>typeof p==="string"&&p.startsWith(au)&&!/\.\.|[?#]/.test(p)).slice(0,10);x.texto=strs(x.texto,2200);
-  if(x.publico!=null&&x.publico!=="proximos")x.publico="amigos";if(x.pid!=null)x.pid=strs(x.pid,200)||null;if(x.snap!=null&&(typeof x.snap!=="object"||Array.isArray(x.snap)))x.snap=null}
+  if(x.publico!=null&&x.publico!=="proximos")x.publico="amigos";if(x.pid!=null)x.pid=strs(x.pid,200)||null;if(x.snap!=null&&(typeof x.snap!=="object"||Array.isArray(x.snap)))x.snap=null};
+  /* 094 */ const pubLimpa$1=function(x){const es=x&&x.estilo,cs=es&&!es.__ok&&Array.isArray(es.itens)?es.itens.slice(0,12).map(e=>e&&typeof e==="object"&&e.t!=="texto"?e.cor:null):null;const r=pubLimpa$0.apply(this,arguments);
+  try{if(cs&&x.estilo&&Array.isArray(x.estilo.itens))x.estilo.itens.forEach((e,i)=>{const n=Math.floor(+cs[i]);if(e&&FG2_COM_COR.includes(e.t)&&n>=1&&n<FG2_NCORES)e.cor=n})}catch(e){}return r};
+  /* 123 */ const pubLimpa$2=function(x){const p=x&&x.publico;const r=pubLimpa$1.apply(this,arguments);if(p==="seguidores"&&x)x.publico="seguidores";return r};
+  /* 136 */ const pubLimpa$3=function(x){const p=x&&x.publico;const r=pubLimpa$2.apply(this,arguments);if(p==="publico"&&x&&x.tipo==="post")x.publico="publico";return r};
+  /* 181 */ const pubLimpa$4=function(x){const p=x&&x.publico;const r=pubLimpa$3.apply(this,arguments);if(p==="todos"&&x)x.publico="todos";return r};
+  return pubLimpa$4.apply(this,a)}
 {const _ui65=usItensHTML;usItensHTML=function(x){try{pubLimpa(x)}catch(e){return ""}return _ui65.apply(this,arguments)}}
 {const _du65=igDrawUser;igDrawUser=function(){try{const x=ST.itens&&ST.itens[ST.i];if(x)pubLimpa(x)}catch(e){}return _du65.apply(this,arguments)}}
 pubFundo=function(i){const n=PUB_FUNDOS.length,k=((Math.floor(+i)||0)%n+n)%n,f=PUB_FUNDOS[k];return `linear-gradient(160deg,${f[0]},${f[1]})`};

@@ -1,9 +1,12 @@
 /* ---------- Etapa 72: post no story, "Sua semana", reações de story na Atividade ---------- */
 ED_VIVOS.push("pub");PUB_TIPOS_IT.push("pub");
-function pubFigHTML(e,vivo){const x=pubDe(e.ref),au=e.au||(x&&x.autor)||"";
+function pubFigHTML(...a){
+  /* 086 */ const pubFigHTML$0=function(e,vivo){const x=pubDe(e.ref),au=e.au||(x&&x.autor)||"";
   if(!x)return `<div class="fg-pub fg-pub0"><span class="fg-pa">${au?avatar(au):""}<b>${esc(au?nomeDe(au):"Post")}</b></span><p>Post de ${esc(au?String(nomeDe(au)).split(" ")[0]:"um amigo")}. Só os amigos de quem publicou conseguem abrir.</p></div>`;
   const f=x.fotos[0]&&pubUrl(x.fotos[0]);
-  return `<${vivo?`button type="button" data-uspub="${esc(x.id)}"`:"div"} class="fg-pub"><span class="fg-pa">${avatar(x.autor)}<b>${esc(nomeDe(x.autor))}</b></span>${f?`<img src="${pubSrc(f)}" alt="">`:`<span class="fg-ptx" style="background:${pubFundo(x.estilo&&x.estilo.fundo)}">${esc(String(x.texto||"").slice(0,80))}</span>`}${x.texto&&f?`<small>${esc(String(x.texto).slice(0,70))}</small>`:""}${vivo?`<i>Ver post ›</i>`:""}</${vivo?"button":"div"}>`}
+  return `<${vivo?`button type="button" data-uspub="${esc(x.id)}"`:"div"} class="fg-pub"><span class="fg-pa">${avatar(x.autor)}<b>${esc(nomeDe(x.autor))}</b></span>${f?`<img src="${pubSrc(f)}" alt="">`:`<span class="fg-ptx" style="background:${pubFundo(x.estilo&&x.estilo.fundo)}">${esc(String(x.texto||"").slice(0,80))}</span>`}${x.texto&&f?`<small>${esc(String(x.texto).slice(0,70))}</small>`:""}${vivo?`<i>Ver post ›</i>`:""}</${vivo?"button":"div"}>`};
+  /* 088 */ const pubFigHTML$1=function(e){if(e&&e.ref&&!pubDe(e.ref))pubBuscaUm(e.ref);return pubFigHTML$0.apply(this,arguments)};
+  return pubFigHTML$1.apply(this,a)}
 {const _fh72=edFigHTML;edFigHTML=function(e,vivo){if(e&&e.t==="pub")return pubFigHTML(e,vivo);return _fh72.apply(this,arguments)}}
 {const _ie72=edItemExtra;edItemExtra=(e,o)=>{o=_ie72(e,o);if(e.t==="pub"){o.ref=String(e.ref||"");o.au=String(e.au||"")}return o}}
 function compStory(id){const x=pubDe(id);if(!x)return;if($("#layer").innerHTML)closeLayer();uso("post_no_story");
