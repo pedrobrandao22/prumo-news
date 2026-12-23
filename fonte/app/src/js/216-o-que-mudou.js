@@ -23,12 +23,6 @@ function mu216Novas(p,desde){try{const t0=tms(desde);if(!t0)return [];const cor=
   try{if(typeof mt158Ups==="function"){const d=mt158Ups(l);if(Array.isArray(d)&&d.length)l=d.map(x=>({...x,cor:!!x.cor||cor.has(mu216H(x.texto))}))}}catch(e){}
   return l.sort((a,b)=>tms(b.hora)-tms(a.hora))}catch(e){return []}}
 /* antes de a leitura nova ser registrada: guarda de quando era a leitura anterior e as frases que ela viu */
-{const _ml216=marcarLida;marcarLida=function(pid){let p=null;
-  try{p=pautaById(pid);const t=p&&LIDAS.get(pid);
-    if(p&&t&&!lidaAtual(p)){const ant=MU216[pid];if(!ant||ant.u!==ultimaAtualizacao(p))MU216[pid]={desde:t,u:ultimaAtualizacao(p),fr:Array.isArray(MU216_TX[pid])?new Set(MU216_TX[pid]):null}}}catch(e){}
-  const era=!!(p&&lidaAtual(p));const r=_ml216.apply(this,arguments);
-  try{if(p&&(!era||!MU216_TX[pid]))mu216Guarda(p)}catch(e){}
-  return r}}
 /* sublinha, dentro de um bloco de texto, as frases que não estavam na leitura anterior */
 function mu216Marca(bloco,fr){try{const ps=[...bloco.querySelectorAll("p")];const alvos=[];let tot=0;
   ps.forEach(pe=>{const nos=[];const w=document.createTreeWalker(pe,NodeFilter.SHOW_TEXT);let n;let txt="";while((n=w.nextNode())){nos.push([n,txt.length]);txt+=n.nodeValue}

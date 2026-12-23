@@ -17,27 +17,8 @@ async function dz129Rpc(nome,args){if(DZ129.v11===false||typeof SB==="undefined"
 setInterval(()=>{if(S.uid!==DZ129.uid){DZ129.uid=S.uid;DZ129.rps=[];DZ129.rt=0}},2500);
 
 /* ===== 2. listas de seguir visíveis ===== */
-if(typeof cs123Perf==="function"){const _pf=cs123Perf;cs123Perf=async function(u,forca){
-  if(typeof V9==="undefined"||!V9.on||!u||u===S.uid||DZ129.v11===false)return _pf.apply(this,arguments);
-  const p=CS123.perf[u];if(p&&!forca&&Date.now()-p.t<60e3)return p;
-  const r=await dz129Rpc("seguidores_contagem",{p_uid:u});const d=r&&r.data;
-  if(d&&d.ok){CS123.perf[u]={...d,t:Date.now()};if(d.sigo)CS123.sigo.add(u);else CS123.sigo.delete(u);return CS123.perf[u]}
-  return _pf.apply(this,arguments)}}
 /* números no perfil de um amigo com o perfil fechado (o 123 só punha no perfil aberto) */
-if(typeof cs123PoeNum==="function"){const _pn=cs123PoeNum;cs123PoeNum=function(root,u){const r=_pn.apply(this,arguments);
-  try{if(!root||!u||u===S.uid||root.querySelector(".cs123-num"))return r;const p=CS123.perf[u];if(!p||!p.ok||!p.lista)return r;
-    const vn=root.querySelector(".vn-pf-num");if(vn){vn.insertAdjacentHTML("beforeend",cs123NumHTML(u,p));return r}
-    const nm=root.querySelector(".pf-nome");if(nm)nm.insertAdjacentHTML("afterend",`<p class="cs123-numl">${cs123NumHTML(u,p)}</p>`)}catch(e){}return r}}
 function dz129Linha(x,tipo){try{cs123Pess({uid:x.uid,nome:x.nome,foto:x.foto,aberto:x.aberto})}catch(e){}return cs123Linha({uid:x.uid,aberto:!!x.aberto},false,tipo)}
-if(typeof cs123Lista==="function"){const _cl=cs123Lista;cs123Lista=async function(u,tipo){
-  if(typeof V9==="undefined"||!V9.on||!u||u===S.uid||DZ129.v11===false)return _cl.apply(this,arguments);
-  const tp=tipo==="seguindo"?"seguindo":"seguidores";
-  const r=await dz129Rpc("seguidores_lista",{p_uid:u,p_tipo:tp});if(!r)return _cl.apply(this,arguments);
-  const l=(r.data||[]).filter(x=>x&&x.uid);let h="";
-  try{l.forEach(x=>cs123Pess({uid:x.uid,nome:x.nome,foto:x.foto,aberto:x.aberto}));cs123Nomes()}catch(e){}
-  h=l.length?`<ul class="amgl cs123-l dz129-l">${l.map(x=>dz129Linha(x,tp)).join("")}</ul>`
-    :`<div class="empty" style="padding:14px 0"><b>${tp==="seguindo"?`${esc(cs123Prim(u))} ainda não segue ninguém`:`Ninguém segue ${esc(cs123Prim(u))} ainda`}</b></div>`;
-  sheet(tp==="seguindo"?cs123Prim(u)+" segue":"Seguidores de "+cs123Prim(u),`<div id="cs123-lb">${h}</div>`)}}
 
 /* ===== 3. repost de notícia sem comentário: a notícia uma vez, com "Bia repostou" ===== */
 function dz129Simples(x){const r=x&&typeof vn112Rp==="function"?vn112Rp(x):null;return r&&r.k==="pauta"&&!String(x.texto||"").trim()?r:null}

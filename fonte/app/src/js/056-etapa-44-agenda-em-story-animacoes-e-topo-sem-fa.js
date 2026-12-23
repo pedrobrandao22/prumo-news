@@ -9,7 +9,10 @@ function agPaginas(...a){
   /* 101 */ const agPaginas$1=function(){const l=agPaginas$0.apply(this,arguments);return l.slice(0,2)};
   return agPaginas$1.apply(this,a)}
 function agDiaNome(d){const hoje=hojeSP();if(d===hoje)return "Hoje";if(d===somaDias(hoje,1))return "Amanhã";const x=new Date(d+"T12:00:00Z");const w=x.toLocaleDateString("pt-BR",{weekday:"long",timeZone:"UTC"});return w.charAt(0).toUpperCase()+w.slice(1)}
-function agDataLonga(d){return new Date(d+"T12:00:00Z").toLocaleDateString("pt-BR",{day:"numeric",month:"long",timeZone:"UTC"})}
+function agDataLonga(...a){
+  /* 056 */ const agDataLonga$0=function(d){return new Date(d+"T12:00:00Z").toLocaleDateString("pt-BR",{day:"numeric",month:"long",timeZone:"UTC"})};
+  /* 214 */ const agDataLonga$1=function(d){try{const hj=hojeSP();if(d===hj)return "Hoje";if(typeof somaDias==="function"&&d===somaDias(hj,1))return "Amanhã"}catch(e){}return agDataLonga$0.apply(this,arguments)};
+  return agDataLonga$1.apply(this,a)}
 
 function agEvHTML(a){const pid=agPid(a),hr=agHoraTxt(a),est=a._d===hojeSP()?agEstado(a):"";
   const inner=`<span class="sga-h">${est==="agora"?`<em class="sga-live"><i></i>Agora</em>`:hr?esc(hr):`<em class="sga-dia">Sem horário</em>`}</span><span class="sga-t">${esc(a.texto)}</span>${pid?`<span class="sga-c" aria-hidden="true">›</span>`:""}`;

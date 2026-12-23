@@ -22,26 +22,22 @@ function qa125VeReac(u,x){return !!u&&(ehVisivel(u)||!!(x&&u===x.autor)||qa125Co
 /* ===== 2. repost e citação de quem você segue ===== */
 
 /* ===== 3. hashtag › coluna › Voltar ===== */
-{const _ab=cs123Abrir;cs123Abrir=function(id){let tag=null;try{const pg=$("#layer .pfv-ht");if(pg&&!$("#layer2")?.innerHTML)tag=pg.dataset.tag||null}catch(e){}
-  if(!tag)return _ab.apply(this,arguments);HT_FECHANDO=true;let r;try{r=_ab.apply(this,arguments)}finally{HT_FECHANDO=false}
-  try{if(CS123.ler&&CS123.ler.id===id)CS123.ler.ht=tag;else if(!$("#layer").innerHTML)abrirHashtag(tag,{reabre:true})}catch(e){}return r}}
 
 /* ===== 4. textos ===== */
 const qa125Prim=u=>String(nomeDe(u)||"").split(" ")[0];
 /* De perto (cabeçalho próprio do 117) também mostra "seguidores" quando o post é para seguidores */
 /* Atividade: "sua coluna “título”" no lugar de "seu post" */
-{const _an=atPubNome;atPubNome=function(x){const n=_an.apply(this,arguments);try{const c=x&&cs123Col(x);if(c)return `sua coluna “${esc(c.tit.length>60?c.tit.slice(0,59).trimEnd()+"…":c.tit)}”`}catch(e){}return n}}
 /* coluna citada: "Coluna", título e linha fina (não o texto cru com as hashtags); tocar abre a leitura */
-{const _q=vn112Quote;vn112Quote=function(rp,snap){const h=_q.apply(this,arguments);try{if(!rp||rp.k!=="pub"||typeof h!=="string"||h.indexOf("vn-qp")<0)return h;const x=vn112Pub(rp.id),c=x&&cs123Col(x);if(!c)return h;
-  const a=vn112Tp(h);if(!a)return h;a.querySelectorAll(":scope>p,:scope>.vn-q-k,:scope>.vn-q-t").forEach(e=>e.remove());a.dataset.cs123ler=x.id;a.classList.add("qa125-qcol");
-  const au=a.querySelector(".vn-q-au");const bl=`<span class="vn-q-k">Coluna</span><b class="vn-q-t qa125-qt">${esc(c.tit)}</b>${c.linha?`<p>${esc(c.linha)}</p>`:""}`;
-  if(au)au.insertAdjacentHTML("afterend",bl);else a.insertAdjacentHTML("afterbegin",bl);a.setAttribute("aria-label",`Coluna citada de ${nomeDe(x.autor)}: ${c.tit}`);return a.outerHTML}catch(e){return h}}}
 /* "Bia começou a seguir você" (chave "sg:" do 123) conta como seguidor novo no resumo da Atividade, não como "novidade" */
-if(typeof nt124Cat==="function"){const _nc=nt124Cat;nt124Cat=function(x){return /^sg:/.test(String(x&&x.k||""))?"seguidores":_nc.apply(this,arguments)}}
 
 /* ===== 5. "Perfis abertos" na aba Buscar (a do menu de baixo e da lupa). O 123 só ligava na busca antiga, em folha (#btext) ===== */
-function qa125BusPoe(){const out=$("#bvres"),q=(($("#bvq")||{}).value||"").trim();if(!out)return;out.querySelector(".qa125-bus")?.remove();const B=CS123.bus;
+function qa125BusPoe(...a){
+  /* 125 */ const qa125BusPoe$0=function(){const out=$("#bvres"),q=(($("#bvq")||{}).value||"").trim();if(!out)return;out.querySelector(".qa125-bus")?.remove();const B=CS123.bus;
   if(typeof V9==="undefined"||!V9.on||!B||!B.l||B.q!==q||!B.l.length||q.length<2)return;
-  out.insertAdjacentHTML("afterbegin",`<div class="cs123-bus qa125-bus"><b class="cs123-bh">Perfis abertos</b><ul class="amgl cs123-l">${B.l.slice(0,5).map(cs123LinhaAb).join("")}</ul></div>`)}
+  out.insertAdjacentHTML("afterbegin",`<div class="cs123-bus qa125-bus"><b class="cs123-bh">Perfis abertos</b><ul class="amgl cs123-l">${B.l.slice(0,5).map(cs123LinhaAb).join("")}</ul></div>`)};
+  /* 154 */ const qa125BusPoe$1=function(){const r=qa125BusPoe$0.apply(this,arguments);try{const out=$("#bvres"),b=out&&out.querySelector(".bu154-nada .bu154-nt");
+  if(b&&out.querySelector(".qa125-bus")){const q=(($("#bvq")||{}).value||"").trim();b.textContent=`Nenhuma notícia com “${q}”.`}}catch(e){}return r};
+  /* 168 */ const qa125BusPoe$2=function(){const r=qa125BusPoe$1.apply(this,arguments);try{cm168Pessoas()}catch(e){}return r};
+  return qa125BusPoe$2.apply(this,a)}
 document.addEventListener("input",e=>{const t=e.target;if(!t||t.id!=="bvq"||typeof V9==="undefined"||!V9.on||!S.uid||!S.membro)return;const q=t.value.trim();qa125BusPoe();clearTimeout(qa125BusPoe.t);if(q.length<2)return;
   qa125BusPoe.t=setTimeout(async()=>{const l=await cs123Abertos(q);if(l&&(($("#bvq")||{}).value||"").trim()===q){CS123.bus={q,l};qa125BusPoe()}},300)});

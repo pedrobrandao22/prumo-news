@@ -78,7 +78,6 @@ function av212Novid(){const d=typeof NOVID_AG!=="undefined"&&NOVID_AG,F=typeof F
     const nota=`Agora: «${t}» (${vtx}). O texto abaixo ainda não traz isso.`;
     if(p._av212&&(p._av212.tipo==="placar"||(p._av212.tipo==="novid"&&p._av212.nota===nota)))return;
     if(p._av212s===undefined)p._av212s=p.subtitulo;p._av212={tipo:"novid",nota,t:h};p.subtitulo=`Agora: «${t}» (${vtx}).`})}
-if(typeof atualizarAgora==="function"){const _aa212=atualizarAgora;atualizarAgora=function(){try{av212Novid()}catch(e){}return _aa212.apply(this,arguments)}}
 
 /* matéria: a faixa no alto do texto */
 (function(){const ob=()=>{const L=document.getElementById("layer");if(!L)return false;

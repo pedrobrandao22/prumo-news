@@ -52,16 +52,9 @@ function fd156Curtidas(pid){try{const el=document.getElementById("p-"+pid);if(!e
   /* só você gostou: fica só o número ao lado do losango (sem a linha "Você gostou"); amigos gostaram: só a linha com o nome */
   el.classList.toggle("fd156-eu",soEu);el.classList.toggle("fd156-lk",!soEu&&!!(lk&&lk.textContent.trim()))}catch(e){}}
 
-if(typeof vn112Social==="function"){const _vs156=vn112Social;vn112Social=function(pid){const r=_vs156.apply(this,arguments);fd156Curtidas(pid);return r}}
-
 /* ---- círculos do topo: a editoria não repete a notícia de Últimas nem a do 1º cartão do Feed; "1 notícia, 1 não vista" ---- */
 var FD156_EXCL=null;
 function fd156Id(id){return String(id||"").split("#")[0]}
-{const _vp156=vn112Primeira;vn112Primeira=function(sec){const r=_vp156.apply(this,arguments);try{
-  if(!FD156_EXCL||!sec||sec[0]==="_"||!r||!r.p||!FD156_EXCL.has(fd156Id(r.p.id)))return r;
-  const ps=(igLista(sec).ps||[]).filter(p=>!FD156_EXCL.has(fd156Id(p.id)));const p=ps.find(p=>!SEEN.has(seenKey(p)))||ps[0];
-  /* 21/11: troca também no "sem repetir" do 150, senão o destaque da notícia que ficou no círculo não sumia */
-  if(p){FD156_EXCL.add(fd156Id(p.id));try{if(typeof SR150_USADAS!=="undefined"&&SR150_USADAS){SR150_USADAS.delete(r.p.id);SR150_USADAS.add(p.id)}}catch(e){}return {p,t:versao(p,lente()).titulo}}}catch(e){}return r}}
 function _vp156Ult(...a){
   /* 167 */ const _vp156Ult$1=function(){const i=fd167Ult();return i&&i.pid};
   return _vp156Ult$1.apply(this,a)}
@@ -80,10 +73,6 @@ var FD156_IO=("IntersectionObserver" in window)?new IntersectionObserver(es=>{if
 function fd156Mais(){try{const m=document.getElementById("mais"),ex=document.getElementById("extra");if(ex)ex.classList.toggle("fd156-espera",!!m);
   if(m&&!m.dataset.fd156){m.dataset.fd156="1";m.classList.add("fd156-mais");m.setAttribute("role","status");m.setAttribute("aria-label","Carregando mais notícias…");
     m.innerHTML=`<span class="fd156-vh">Carregando mais notícias…</span><div class="fd156-sk" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>`;if(FD156_IO)FD156_IO.observe(m)}}catch(e){}}
-
-lt148Emenda=function(){if(lt148Emenda.t)return;lt148Emenda.t=1;
-  requestAnimationFrame(()=>setTimeout(()=>{lt148Emenda.t=0;const m=document.getElementById("mais");if(!m)return;const v=document.getElementById("v-feed");if(v&&v.hidden)return;
-    try{if(m.getBoundingClientRect().top<innerHeight*3+600)carregarMais()}catch(e){}},0))};
 
 /* ---- comentários ---- */
 var FD156_FOCO=0;

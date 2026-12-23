@@ -68,12 +68,15 @@ function agoraHTML(){const l=agoraItens();if(!l.length)return "";
   const n=l.reduce((a,x)=>a+x.t.length+12,0);
   const dur=Math.max(18,Math.round(n*.17)),off=((Date.now()-AG226_T0)/1000)%dur;
   return `<div class="cp-agora" data-agsig="${esc(ag226Sig(l))}" role="region" aria-label="Agora: ${esc(l.map(x=>x.t).join("; "))}"><button type="button" class="ag-lbl" data-agora><i></i>Agora</button><div class="ag-vp"><div class="ag-run" style="animation-duration:${dur}s;animation-delay:-${off.toFixed(2)}s">${um}${um}</div></div></div>`}
-function atualizarAgora(){if(VIEW!=="capa")return;const old=$("#v-capa .cp-agora"),nh=agoraHTML(),cp=$("#v-capa .cp");
+function atualizarAgora(...a){
+  /* 035 */ const atualizarAgora$0=function(){if(VIEW!=="capa")return;const old=$("#v-capa .cp-agora"),nh=agoraHTML(),cp=$("#v-capa .cp");
   if(old&&nh){const l=agoraItens();if(old.dataset.agsig===ag226Sig(l)){old.querySelectorAll(".ag-i").forEach(el=>{const x=l[+el.dataset.agi],tm=el.querySelector("time");if(x&&tm){const s=quando(new Date(x.h).toISOString()).replace("há ","");if(tm.textContent!==s)tm.textContent=s}});return}}
   if(old){if(nh&&old.outerHTML===nh)return;if(nh){const w=document.createElement("div");w.innerHTML=nh;old.replaceWith(w.firstElementChild)}else{const h=old.offsetHeight;old.remove();if(scrollY>=40)window.scrollBy(0,-h)}return}
   if(!nh||!cp)return;const w=document.createElement("div");w.innerHTML=nh;const el=w.firstElementChild;const tp=cp.querySelector(":scope>.cp-top");cp.insertBefore(el,tp?tp.nextSibling:cp.firstChild);
   const cs=getComputedStyle(el),alt=el.offsetHeight+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom);
-  if(scrollY>=40||$("#layer").innerHTML)window.scrollBy(0,alt);else if(ANIM_OK())el.classList.add("ag-entra")}
+  if(scrollY>=40||$("#layer").innerHTML)window.scrollBy(0,alt);else if(ANIM_OK())el.classList.add("ag-entra")};
+  /* 212 */ const atualizarAgora$1=function(){try{av212Novid()}catch(e){}return atualizarAgora$0.apply(this,arguments)};
+  return atualizarAgora$1.apply(this,a)}
 setInterval(()=>{if(1)return;const b=null;if(!b)return;const it=[];if(it.length<2)return;AG_ROT=(it.findIndex(x=>x.classList.contains("on"))+1)%it.length;it.forEach((x,i)=>x.classList.toggle("on",i===AG_ROT));const em=b.querySelector("em");if(em)em.textContent=quando(new Date(+it[AG_ROT].dataset.h).toISOString())},5000);
 function abrirAgora(){const l=agoraItens();
   sheet("Agora",`<p class="hint" style="margin:0">Assuntos que acabaram de aparecer nos noticiários. O Prumo confere e traz na próxima atualização.</p><ul class="ag-l">${l.map(x=>`<li>${x.pid?`<button type="button" data-agpid="${esc(x.pid)}"><span>${esc(x.t)}</span><em>${esc(quando(new Date(x.h).toISOString()))} · ler ›</em></button>`:`<div><span>${esc(x.t)}</span><em>${esc(quando(new Date(x.h).toISOString()))}</em></div>`}</li>`).join("")}</ul>`)}

@@ -4,16 +4,12 @@ const edTagF=t=>t.f||(ED&&ED.po.fotos[t.i])||null;
 function pubPodeVer(x){const s=new Set([x.autor]);if(x.autor===S.uid&&x.publico!=="proximos")amigosL().forEach(u=>s.add(u));try{const so=socialOf("u:"+x.id);(so.likes||[]).forEach(u=>s.add(u));(so.cm||[]).forEach(c=>s.add(c.uid))}catch(e){}((x.estilo||{}).marcados||[]).forEach(u=>s.add(u));return s}
 
 /* menção: nome inteiro, não pedaço de outro nome; primeiro nome sozinho vale se for único */
-mencionados=function(t){const n=norm(t||"");const am=amigosL().map(u=>[u,norm(nomeDe(u)).trim()]).filter(x=>x[1]).sort((a,b)=>b[1].length-a[1].length);let resto=n;const out=[];
-  const re=k=>new RegExp("@"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![a-z0-9\\u00c0-\\u024f])","i");
-  am.forEach(([u,nm])=>{const r=re(nm);if(r.test(resto)){out.push(u);resto=resto.replace(r," ")}});
-  const pri={};am.forEach(([u,nm])=>{const p=nm.split(/\s+/)[0];(pri[p]=pri[p]||[]).push(u)});Object.entries(pri).forEach(([p,us])=>{if(us.length===1&&!out.includes(us[0])&&re(p).test(resto)){out.push(us[0]);resto=resto.replace(re(p)," ")}});return out};
+
 /* curtir com dois toques nos posts dos amigos */
 (function(){let ult=0,alvo=null;document.addEventListener("pointerup",e=>{const sl=e.target.closest&&e.target.closest("#posts .upost .up-sl,#layer .pfv .upost .up-sl");if(!sl||e.target.closest("button,a,.up-ntc"))return;const now=Date.now();
   if(alvo===sl&&now-ult<320){ult=0;alvo=null;const a=sl.closest(".upost"),pid=a.dataset.pid;if(!socialOf(pid).likes.includes(S.uid))toggleLike(pid);const h=document.createElement("span");h.className="up-heart";h.textContent="♥";sl.appendChild(h);setTimeout(()=>h.remove(),900);return}ult=now;alvo=sl},true)})();
 /* abrir um post de amigo que está mais abaixo (ou antigo) */
 /* post apagado, amizade desfeita: some do Feed na hora */
-{const _pr67=pubRedesenha;pubRedesenha=function(){const r=_pr67.apply(this,arguments);try{const ok=new Set(pubVisiveis().map(x=>"u:"+x.id));document.querySelectorAll("#posts .upost[data-pid]").forEach(a=>{if(!ok.has(a.dataset.pid))a.remove()})}catch(e){}return r}}
 /* texto do post só de texto: quebras de linha e tamanho conforme o comprimento */
 /* convite aberto por quem já é membro */
 setInterval(()=>{if(window.__convFeito||!CONVITE_URL||!S.uid||!S.membro||!S.amigosOk)return;window.__convFeito=1;(async()=>{try{const r=await S.db.rpc("convite_amizade",{p_codigo:CONVITE_URL});const d=r&&r.data!==undefined?r.data:r;if(r&&r.error)throw r.error;

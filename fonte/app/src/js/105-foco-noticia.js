@@ -101,17 +101,26 @@ function fc105CsHTML(){const c=FC105_C,cit=c.k==="cit";
     <div class="fc105-temas" role="radiogroup" aria-label="Fundo">${FC105_TEMAS.map(t=>`<button type="button" role="radio" data-fc105tema="${t[0]}" aria-checked="${t[0]===c.tema}" style="--a:${t[2]};--b:${t[3]};--c:${t[5]}"><i>Aa</i><span>${t[1]}</span></button>`).join("")}</div>
     <p class="fc105-cr">Aparece como “${esc(fc105Kicker(c))}”.</p>
     <div class="ce-selb"><button type="button" class="btn ghost" data-fc105csx>Cancelar</button><button type="button" class="btn" data-fc105csok>Usar</button></div></div>`}
-function fc105CsAbre(dados){const ce=$("#layer .ce");if(!ce||!ED||ED.modo!=="story")return;$("#layer .ce-sel")?.remove();$("#layer .ce-fig")?.remove();
+function fc105CsAbre(...a){
+  /* 105 */ const fc105CsAbre$0=function(dados){const ce=$("#layer .ce");if(!ce||!ED||ED.modo!=="story")return;$("#layer .ce-sel")?.remove();$("#layer .ce-fig")?.remove();
   FC105_C={...fc105CNovo(),...(dados||{})};
   if(ED.tela==="cam"){FC105_C.deCam=1;ED.st.bg={tipo:"grad",g:FC105_F0};ED.tela="edit";try{camDesliga()}catch(e){}edDesenha()}
   const ov=document.createElement("div");ov.className="ce-sel fc105-cs";ov.innerHTML=fc105CsHTML();ce.appendChild(ov);fc105CsPv();
-  setTimeout(()=>{try{$("#fc105-tit")?.focus({preventScroll:true})}catch(e){}},60)}
-function fc105CsRefaz(){const ov=$("#layer .fc105-cs");if(!ov)return;const a=document.activeElement&&document.activeElement.id;ov.innerHTML=fc105CsHTML();fc105CsPv();if(a)$("#"+a)?.focus()}
+  setTimeout(()=>{try{$("#fc105-tit")?.focus({preventScroll:true})}catch(e){}},60)};
+  /* 107 */ const fc105CsAbre$1=function(){const r=fc105CsAbre$0.apply(this,arguments);requestAnimationFrame(fc107CsEncaixa);return r};
+  return fc105CsAbre$1.apply(this,a)}
+function fc105CsRefaz(...a){
+  /* 105 */ const fc105CsRefaz$0=function(){const ov=$("#layer .fc105-cs");if(!ov)return;const a=document.activeElement&&document.activeElement.id;ov.innerHTML=fc105CsHTML();fc105CsPv();if(a)$("#"+a)?.focus()};
+  /* 107 */ const fc105CsRefaz$1=function(){const r=fc105CsRefaz$0.apply(this,arguments);requestAnimationFrame(fc107CsEncaixa);return r};
+  return fc105CsRefaz$1.apply(this,a)}
 var FC105_PVT=0,FC105_PVN=0;
 function fc105CsPv(){clearTimeout(FC105_PVT);FC105_PVT=setTimeout(async()=>{if(!FC105_C)return;const n=++FC105_PVN,v=await fc105CartaoCanvas(FC105_C,.4);if(n!==FC105_PVN||!FC105_C)return;
   const bg=$("#ce-cv .ce-bg");if(bg){bg.style.background=`url(${v.toDataURL("image/jpeg",.85)}) center/cover no-repeat`;bg.classList.add("fc105-pvbg")}
   const cr=$("#layer .fc105-cr");if(cr)cr.textContent=`Aparece como “${fc105Kicker(FC105_C)}”.`},80)}
-function fc105CsSai(){const c=FC105_C;FC105_C=null;$("#layer .fc105-cs")?.remove();if(!ED)return;if(c&&c.deCam&&!ED.st.bg.fc105){ED.st.bg={tipo:"grad",g:FC105_F0};ED.tela="cam"}edDesenha()}
+function fc105CsSai(...a){
+  /* 105 */ const fc105CsSai$0=function(){const c=FC105_C;FC105_C=null;$("#layer .fc105-cs")?.remove();if(!ED)return;if(c&&c.deCam&&!ED.st.bg.fc105){ED.st.bg={tipo:"grad",g:FC105_F0};ED.tela="cam"}edDesenha()};
+  /* 107 */ const fc105CsSai$1=function(){const r=fc105CsSai$0.apply(this,arguments);fc107CsEncaixa();return r};
+  return fc105CsSai$1.apply(this,a)}
 async function fc105CsOk(){const c=FC105_C;if(!c||!ED)return;if(!String(c.tit||"").trim()&&!String(c.tx||"").trim()){toast(c.k==="cit"?"Escreva a frase.":"Escreva o título ou o texto.");$("#fc105-tit")?.focus();return}
   const b=$("#layer [data-fc105csok]");if(b)b.disabled=true;
   try{const cv=await fc105CartaoCanvas(c),blob=await new Promise(ok=>cv.toBlob(ok,"image/jpeg",.9));const {img,url}=await edImg(blob);if(!ED||ED.modo!=="story")return;
@@ -137,25 +146,10 @@ function fc105CtxAbre(...a){
 if(FOCO_LIGADO){
   document.documentElement.classList.add("foco");
   try{fc105Listas()}catch(e){console.error(e)}
-  {const _pf=pubFundo;pubFundo=function(i){const n=+i||0;if(FC105_F0>=0&&n>=FC105_F0&&n<PUB_FUNDOS.length){const f=PUB_FUNDOS[n];return `linear-gradient(160deg,${f[0]},${f[1]})`}
-    const f=PUB_FUNDOS[n%(FC105_F0>0?FC105_F0:PUB_FUNDOS.length)];return f?`linear-gradient(160deg,${f[0]},${f[1]})`:_pf.apply(this,arguments)}}
-  {const _ns=edNovoSt;edNovoSt=function(){const s=_ns.apply(this,arguments);if(s&&s.bg&&s.bg.tipo==="grad")s.bg.g=FC105_F0;return s}}
-  {const _ct=edCamTela;edCamTela=function(el){const r=_ct.apply(this,arguments);try{fc105Rail(el)}catch(e){console.error(e)}return r}}
-  {const _es=edStory;edStory=function(el){const st=ED&&ED.st;if(st&&st.bg&&st.bg.tipo==="grad")st.bg.g=fc105Sobrio(st.bg.g);const r=_es.apply(this,arguments);
-    try{if(st&&st.bg&&st.bg.fc105){const sp=el.querySelector(".ce-top .sp");if(sp&&!el.querySelector("[data-fc105ed]"))sp.insertAdjacentHTML("beforebegin",`<button type="button" class="ce-chip fc105-edc" data-fc105ed>${fc105Svg(FC105_ICO.ed)}Editar cartão</button>`);
-        el.querySelector("[data-edsemfoto]")?.remove()}
-      fc105Ctx(el)}catch(e){console.error(e)}return r}}
   /* notícia no story: fundo da editoria */
-  {const _sn=cn102StoryComNt;cn102StoryComNt=function(pid){const r=_sn.apply(this,arguments);try{const p=pautaById(pid);if(p&&ED&&ED.st&&ED.st.bg.tipo==="grad"){ED.st.bg.g=fc105FundoSec(secOf(p));edDesenha()}}catch(e){}return r}}
   /* texto do cartão vai junto (acessibilidade, busca e avisos) */
-  {const _ex=edExportaStory;edExportaStory=function(st){FC105_ST=st||(ED&&ED.st)||null;return _ex.apply(this,arguments)}}
-  {const _ps=edPublicaStory;edPublicaStory=async function(){if(!ED||!SB||!(ED.sts||[ED.st]).some(s=>s&&s.bg&&s.bg.fc105))return _ps.apply(this,arguments);
-    const _from=SB.from;SB.from=function(tb){const q=_from.apply(this,arguments);if(tb==="publicacoes"&&q&&typeof q.insert==="function"&&!q._fc105){const ins=q.insert;q._fc105=1;q.insert=function(row){try{const c=FC105_ST&&FC105_ST.bg&&FC105_ST.bg.fc105;
-      if(c)(Array.isArray(row)?row:[row]).forEach(r=>{if(r&&r.tipo==="story"&&!String(r.texto||"").trim())r.texto=fc105Alt(c)})}catch(e){}return ins.apply(this,arguments)}}return q};
-    try{return await _ps.apply(this,arguments)}finally{SB.from=_from}}}
   /* post: aviso com a regra da casa e pedido de fonte na análise */
   /* bandeja: busca só de figurinhas */
-  {const _fg=edFigs;edFigs=function(){const r=_fg.apply(this,arguments);try{const q=$("#ce-figq");if(q)q.placeholder="Buscar figurinhas"}catch(e){}return r}}
 }
 
 /* ===== 7. cliques ===== */

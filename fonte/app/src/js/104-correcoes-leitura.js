@@ -6,7 +6,6 @@ document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
 var VOLTA_DE=null;
 function vbackAjusta(){const n={capa:"Capa",feed:"Feed",busca:"Busca",msgs:"Conversas"}[VOLTA_DE];if(!n)return;
   ["#v-play","#v-saved"].forEach(s=>{const b=document.querySelector(s+" .vback");if(b){b.textContent="‹ "+n;b.dataset.vgo=VOLTA_DE;b.setAttribute("aria-label","Voltar para "+n)}})}
-{const _rs104=renderSaved;renderSaved=function(){const r=_rs104.apply(this,arguments);try{vbackAjusta()}catch(e){}return r}}
 /* Perfil: depois de sair da conta, a tela volta ao topo (onde está o "Entrar") */
 /* foto que não carrega (sem internet): a bolinha do story mostra a ilustração em vez de um círculo vazio */
 document.addEventListener("error",e=>{const im=e.target;if(!im||im.tagName!=="IMG")return;const f=im.closest&&im.closest("#secs .ig-f.paper");if(!f)return;

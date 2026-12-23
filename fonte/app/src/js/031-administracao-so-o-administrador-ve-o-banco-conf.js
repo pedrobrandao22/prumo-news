@@ -505,11 +505,6 @@ var PASTA_G="";
 function pastasSalvas(){const c={};Object.values(S.salvos||{}).forEach(x=>{if(x&&x.pasta)c[x.pasta]=(c[x.pasta]||0)+1});return c}
 async function moverPasta(pid,nome){const x=S.salvos[pid];if(!x||!S.uid)return;nome=String(nome||"").trim().slice(0,30);const val={...x};if(nome)val.pasta=nome;else delete val.pasta;S.salvos[pid]=val;if(VIEW==="saved")renderSaved();uso("pasta");
   try{await gravarMapa(`data/users/${S.uid}/salvos`,"itens",pid,val);toast(nome?"Na pasta "+nome:"Fora das pastas")}catch(e){if(S.salvos[pid]===val){S.salvos[pid]=x;if(VIEW==="saved")renderSaved()}toast("Não deu para mudar a pasta agora.")}}
-(function(){const ant=renderSaved;renderSaved=function(){ant();if(ABA_G!=="minhas")return;const v=$("#v-saved");const ul=v&&v.querySelector(".svl");if(!ul)return;
-  const ps=pastasSalvas(),ks=Object.keys(ps).sort((a,b)=>a.localeCompare(b,"pt-BR"));if(PASTA_G&&!ps[PASTA_G])PASTA_G="";
-  ul.querySelectorAll("[data-open]").forEach(b=>{const x=S.salvos[b.dataset.open];if(x&&x.pasta){const sx=b.querySelector(".svx");if(sx)sx.insertAdjacentHTML("beforeend",`<span class="pst">▸ ${esc(x.pasta)}</span>`)}if(PASTA_G&&(!x||x.pasta!==PASTA_G))b.closest("li").hidden=true});
-  const tot=Object.values(S.salvos).filter(Boolean).length;
-  ul.insertAdjacentHTML("beforebegin",`<div class="sh4-chips" role="group" aria-label="Pastas" style="margin:2px 0 6px">${ks.length?`<button type="button" data-pasta="" aria-pressed="${!PASTA_G}">Todas<em>${tot}</em></button>${ks.map(k=>`<button type="button" data-pasta="${esc(k)}" aria-pressed="${PASTA_G===k}">${esc(k)}<em>${ps[k]}</em></button>`).join("")}`:""}</div>${ks.length?"":`<p class="hint" style="margin:0 0 6px">Dica: segure o dedo numa notícia para pôr numa pasta, como “Ler depois”.</p>`}`)}})();
 /* prévia ao segurar o dedo */
 function abrirPrevia(pid){const p=pautaById(pid),s=p?snapOf(p):snapById(pid);if(!s){openSnap(pid);return}uso("previa");vibrar(12);
   const sv=S.salvos[pid],logado=!!(S.uid&&S.membro),ps=Object.keys(pastasSalvas()).sort((a,b)=>a.localeCompare(b,"pt-BR"));if(!ps.includes("Ler depois"))ps.unshift("Ler depois");

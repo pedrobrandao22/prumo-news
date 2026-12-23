@@ -161,9 +161,6 @@ function cr137Painel(){const pp=document.querySelector("#layer > .ed132 .ed132-p
 window.addEventListener("click",e=>{if(e.target&&e.target.closest&&e.target.closest("#layer > .ed132 .ed132-pp [data-ed132capax]"))setTimeout(()=>{try{ed132CapaDesenha()}catch(_){}},0)},true);
 
 /* ===== CR09: depois de publicar, "Ver"; na coluna aberta, "Editar" ===== */
-{const _p=ed132Publica;ed132Publica=async function(){const E=ED132.E,modo=E&&E.modo,id0=E&&E.pubId,antes=new Set((PUB.itens||[]).map(x=>x.id));const r=await _p.apply(this,arguments);
-  try{if(E&&ED132.E!==E){let id=null;if(modo==="editar")id=id0&&pubDe(id0)?id0:null;else{const x=(PUB.itens||[]).find(x=>x&&x.autor===S.uid&&!antes.has(x.id)&&cs123Col(x));id=x?x.id:null}
-    if(id){cr137BackTira(id0);const tx=(document.querySelector(".toast span")||{}).textContent||(modo==="editar"?"Coluna atualizada":"Coluna publicada");toast(tx,"Ver",()=>cs123Abrir(id))}else if(modo==="editar"&&id0)cr137BackTira(id0)}}catch(e){}return r}}
 window.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;let b;
   if(b=t.closest("[data-cr137ed]")){e.stopPropagation();e.preventDefault();const id=b.dataset.cr137ed;if($("#layer2")?.innerHTML)closeLayer();ed132Edita(id);return}
   if(b=t.closest("[data-cr137ver]")){e.stopPropagation();e.preventDefault();cs123Abrir(b.dataset.cr137ver);return}

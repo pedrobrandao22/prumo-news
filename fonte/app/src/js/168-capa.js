@@ -119,7 +119,6 @@ function cm168Pessoas(){const out=$("#bvres");if(!out)return;const ab=out.queryS
       if(ja.has(u)){const x=pe.querySelector(`[data-bu154pf="${CSS.escape(u)}"] .amg-n>span`);if(x&&!/aberto/.test(x.textContent)&&!S.amigos.has(u))x.textContent+=" · perfil aberto";return}
       li.classList.add("cm168-pa");pe.appendChild(li)});ab.remove();return}
   const h=ab.querySelector(".cs123-bh");if(h)h.textContent="Pessoas";ab.classList.add("cm168-pes")}
-if(typeof qa125BusPoe==="function"){const _qp168=qa125BusPoe;qa125BusPoe=function(){const r=_qp168.apply(this,arguments);try{cm168Pessoas()}catch(e){}return r}}
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="bvq")setTimeout(()=>{try{cm168Pessoas()}catch(er){}},0)});
 
 /* ===== 11. Seguir sem conta ===== */

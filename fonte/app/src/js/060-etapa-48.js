@@ -9,7 +9,8 @@ function igLikeNoLugar(pid){const sa=$("#layer #s-acts");if(!sa||sa.dataset.pid!
 /* desempenho: a fileira de círculos fica escondida atrás do story; redesenha uma vez só, ao fechar */
 var RS_PEND=false;
 
-{const _de48=destaques;let ck="",cv=[];destaques=function(){const k=FEED?(FEED.atualizado_em+"|"+(FEED.pautas||[]).length+"|"+(PREF.ocultas||[]).join()):"";if(k&&k===ck)return cv;cv=_de48.apply(this,arguments);ck=k;return cv}}
+/* ck, cv: saíram do bloco abaixo para a função destaques (em 058) enxergar */
+let destaques$ck="",destaques$cv=[];
 /* rolagem infinita: se a marca de "carregar mais" já passou da tela (feed redesenhado lá embaixo), carrega na hora */
 {const _om48=observarMais;observarMais=function(){const r=_om48.apply(this,arguments);requestAnimationFrame(()=>{const m=$("#mais");if(m&&m.getBoundingClientRect().top<innerHeight+600)carregarMais()});return r}}
 

@@ -36,7 +36,5 @@ function cl146Acerta(id){const x=pubDe(id),c=x&&cs123Col(x);if(!c)return;
 async function cl146Garante(id){let x=pubDe(id);try{if(!x&&typeof ed132Pub==="function")x=ed132Pub(id)}catch(e){}if(!x||!cl146Falta(x))return true;
   if(CL146.busca)try{await CL146.busca}catch(e){}if(!cl146Falta(x))return true;
   const ok=await cl146Busca([id]);if(!ok||cl146Falta(x)){toast("Sem conexão para abrir a coluna agora. Tente de novo em instantes.");return false}return true}
-{const _ab=cs123Abrir;cs123Abrir=function(id){const x=pubDe(id)||(typeof pubVisiveis==="function"?pubVisiveis().find(y=>y.id===id):null);if(!cl146Falta(x))return _ab.apply(this,arguments);
-  const a=arguments,t=this;cl146Garante(id).then(ok=>{if(ok)_ab.apply(t,a)})}}
 window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ex133exp]");if(!b)return;const id=b.dataset.ex133exp,x=(typeof ed132Pub==="function"?ed132Pub(id):pubDe(id));if(!cl146Falta(x))return;
   e.stopPropagation();e.preventDefault();cl146Garante(id).then(ok=>{if(ok)ex133Exportar(ex133DaPub(id))})},true);

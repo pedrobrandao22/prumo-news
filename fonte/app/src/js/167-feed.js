@@ -15,11 +15,6 @@ function fd167Primeiro(){try{const l=(LOTE&&LOTE.lista&&LOTE.lista.length?LOTE.l
 function fd167Ult(){try{const r=igLista("_ult"),pr=fd167Primeiro();const its=r.itens||[];
   const ok=its.filter(x=>fd156Id(x.pid)!==pr);const i=ok.find(x=>!ULT_VISTOS.has(ultKey(x)))||its.find(x=>!ULT_VISTOS.has(ultKey(x)))||ok[0]||its[0];return i||null}catch(e){return null}}
 
-{const _vp167=vn112Primeira;vn112Primeira=function(sec){const r=_vp167.apply(this,arguments);try{
-  if(sec==="_ult"){const i=fd167Ult();if(i)return {p:pautaById(i.pid),t:i.txt||""};return r}
-  /* Em 5 min: a miniatura usa outra notícia quando a primeira já é o 1º cartão ou a das Últimas (só dentro do desenho do topo) */
-  if(sec==="_5min"&&FD156_EXCL&&r&&r.p&&FD156_EXCL.has(fd156Id(r.p.id))){const ps=(igLista("_5min").ps||[]).filter(p=>!FD156_EXCL.has(fd156Id(p.id)));if(ps[0])return {p:ps[0],t:r.t}}}catch(e){}return r}}
-
 /* ---- círculos do topo: a ilustração sem a etiqueta do canto (o círculo já tem o título) ---- */
 function fd167SemEtiqueta(root){try{(root||document).querySelectorAll(".vn-tl svg text.t").forEach(t=>{if(+t.getAttribute("y")>34)return;
   const a=t.previousElementSibling;if(a&&a.tagName.toLowerCase()==="rect"&&+a.getAttribute("y")<=16&&+a.getAttribute("height")<=24)a.remove();t.remove()})}catch(e){}}

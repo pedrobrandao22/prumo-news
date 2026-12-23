@@ -4,5 +4,9 @@
    pintado, o próximo lote vem na tarefa seguinte (o toque e a rolagem passam no meio). carregarMais(true), usado para
    abrir um post específico, continua de 6 em 6 e na hora. Nomes com o prefixo lt148. */
 LOTE_PASSO=3;
-function lt148Emenda(){}
+function lt148Emenda(...a){
+  /* 156 */ const lt148Emenda$1=function(){if(lt148Emenda.t)return;lt148Emenda.t=1;
+  requestAnimationFrame(()=>setTimeout(()=>{lt148Emenda.t=0;const m=document.getElementById("mais");if(!m)return;const v=document.getElementById("v-feed");if(v&&v.hidden)return;
+    try{if(m.getBoundingClientRect().top<innerHeight*3+600)carregarMais()}catch(e){}},0))};
+  return lt148Emenda$1.apply(this,a)}
 

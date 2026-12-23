@@ -37,8 +37,6 @@ function cs123Pess(x){if(!x||!x.uid)return;CS123.pess[x.uid]={nome:cs123S(x.nome
 /* nome de quem não é do seu círculo: entra em S.achados sem aparecer em "Adicionar amigos" (propriedade não enumerável) */
 function cs123Nomes(){if(!S.uid||!S.achados)return;Object.entries(CS123.pess).forEach(([u,p])=>{if(S.membros[u]||Object.prototype.hasOwnProperty.call(S.achados,u))return;
   try{Object.defineProperty(S.achados,u,{value:p.nome,enumerable:false,configurable:true,writable:true})}catch(e){}})}
-{const _pn=procurarNome;procurarNome=async function(){const meus=Object.keys(CS123.pess).filter(u=>S.achados&&Object.prototype.hasOwnProperty.call(S.achados,u)&&!Object.prototype.propertyIsEnumerable.call(S.achados,u));
-  meus.forEach(u=>{try{delete S.achados[u]}catch(e){}});try{return await _pn.apply(this,arguments)}finally{cs123Nomes()}}}
 /* foto de quem só se conhece pelas listas de seguir */
 async function cs123Carregar(){if(!V9.on||!SB||!S.uid||!S.membro||CS123.carregando)return;CS123.carregando=true;const eu=S.uid;
   try{const [c,a,b]=await Promise.all([SB.rpc("seg_contagem",{p_uid:eu}),SB.rpc("seg_lista",{p_uid:eu,p_tipo:"seguindo"}),SB.rpc("seg_lista",{p_uid:eu,p_tipo:"seguidores"})]);
@@ -50,15 +48,21 @@ async function cs123Carregar(){if(!V9.on||!SB||!S.uid||!S.membro||CS123.carregan
     if(antes!==[...CS123.sigo].sort().join()){PUB.sig="";await pubCarregar()}
     if(k0!==JSON.stringify([CS123.aberto,CS123.segs.map(s=>s.uid)])){if(VIEW==="me")renderMe();try{atDot();atRedesenha()}catch(e){}}}
   catch(e){}finally{CS123.carregando=false}}
-async function cs123Perf(u,forca){if(!V9.on||!SB||!u)return null;const p=CS123.perf[u];if(p&&!forca&&Date.now()-p.t<60e3)return p;
+function cs123Perf(...a){
+  /* 123 */ const cs123Perf$0=async function(u,forca){if(!V9.on||!SB||!u)return null;const p=CS123.perf[u];if(p&&!forca&&Date.now()-p.t<60e3)return p;
   try{const r=await SB.rpc("seg_contagem",{p_uid:u});if(r&&!r.error&&r.data){CS123.perf[u]={...r.data,t:Date.now()};if(r.data.ok&&u!==S.uid){if(r.data.sigo)CS123.sigo.add(u);else CS123.sigo.delete(u)}}}catch(e){}
-  return CS123.perf[u]||null}
+  return CS123.perf[u]||null};
+  /* 129 */ const cs123Perf$1=async function(u,forca){
+  if(typeof V9==="undefined"||!V9.on||!u||u===S.uid||DZ129.v11===false)return cs123Perf$0.apply(this,arguments);
+  const p=CS123.perf[u];if(p&&!forca&&Date.now()-p.t<60e3)return p;
+  const r=await dz129Rpc("seguidores_contagem",{p_uid:u});const d=r&&r.data;
+  if(d&&d.ok){CS123.perf[u]={...d,t:Date.now()};if(d.sigo)CS123.sigo.add(u);else CS123.sigo.delete(u);return CS123.perf[u]}
+  return cs123Perf$0.apply(this,arguments)};
+  return cs123Perf$1.apply(this,a)}
 
 /* ===== 1. posts para seguidores: leitura ===== */
 const cs123DeSeguido=x=>!!(x&&V9.on&&x.tipo!=="story"&&x.publico==="seguidores"&&!x.arquivado&&x.autor!==S.uid&&CS123.sigo.has(x.autor)&&!(S.bloq||[]).includes(x.autor));
 /* Guardadas: post de quem você segue também */
-if(typeof vp99ListaSalvos==="function"){const _vl=vp99ListaSalvos;vp99ListaSalvos=function(){const l=_vl.apply(this,arguments);try{if(!V9.on||!CS123.sigo.size)return l;const sv=vp99Sv(),ja=new Set(l.map(x=>x.id));
-  const mais=Object.entries(sv).filter(([k,v])=>v&&vp99EhPost(k)).map(([k,v])=>({x:pubDe(k.slice(2)),at:+v.at||0})).filter(o=>o.x&&!ja.has(o.x.id)&&cs123DeSeguido(o.x)).map(o=>o.x);return l.concat(mais)}catch(e){return l}}}
 
 /* ===== 2. coluna: dados e texto ===== */
 function cs123Col(...a){
@@ -158,12 +162,23 @@ function cs123Progresso(root){const sc=root&&root.querySelector(".cs123-sc"),b=r
   const f=()=>{const m=sc.scrollHeight-sc.clientHeight,fr=m>0?Math.min(1,Math.max(0,sc.scrollTop/m)):1;b.style.width=(fr*100).toFixed(1)+"%";
     /* 207: guarda até onde a pessoa leu, para "Continuar de onde parei" nas colunas guardadas */
     if(!prev&&m>0&&CS123.ler&&typeof col207Marca==="function")col207Marca(CS123.ler.id,fr)};sc.addEventListener("scroll",f,{passive:true});f()}
-function cs123Abrir(id){const x=pubDe(id)||pubVisiveis().find(y=>y.id===id)||(typeof ed132Pub==="function"?ed132Pub(id):null),c=x&&cs123Col(x);if(!c){toast("Esta coluna não está disponível para você (ou já foi apagada).");return}uso("coluna_ler");
+function cs123Abrir(...a){
+  /* 123 */ const cs123Abrir$0=function(id){const x=pubDe(id)||pubVisiveis().find(y=>y.id===id)||(typeof ed132Pub==="function"?ed132Pub(id):null),c=x&&cs123Col(x);if(!c){toast("Esta coluna não está disponível para você (ou já foi apagada).");return}uso("coluna_ler");
   const L=$("#layer");let volta=null;
   if($("#layer2")?.innerHTML)closeLayer();
   if(L.innerHTML){if($("#layer .pfv")&&PFV){const sc=$("#layer .pfv-sc");volta={pfv:{...PFV},sc:sc?sc.scrollTop:0};try{pfIdsVolta()}catch(e){}PFV=null;L.innerHTML=""}else closeLayer()}
   const vazio=!L.innerHTML;L.innerHTML=cs123LerHTML(x,c);CS123.ler={id,volta};const r=L.querySelector(".cs123-ler");cs123Progresso(r);
-  if((vazio||volta)&&pushH())HST++;try{if(typeof htLinka==="function")r.querySelectorAll(".cs123-corpo p").forEach(htLinka)}catch(e){}}
+  if((vazio||volta)&&pushH())HST++;try{if(typeof htLinka==="function")r.querySelectorAll(".cs123-corpo p").forEach(htLinka)}catch(e){}};
+  /* 125 */ const cs123Abrir$1=function(id){let tag=null;try{const pg=$("#layer .pfv-ht");if(pg&&!$("#layer2")?.innerHTML)tag=pg.dataset.tag||null}catch(e){}
+  if(!tag)return cs123Abrir$0.apply(this,arguments);HT_FECHANDO=true;let r;try{r=cs123Abrir$0.apply(this,arguments)}finally{HT_FECHANDO=false}
+  try{if(CS123.ler&&CS123.ler.id===id)CS123.ler.ht=tag;else if(!$("#layer").innerHTML)abrirHashtag(tag,{reabre:true})}catch(e){}return r};
+  /* 134 */ const cs123Abrir$2=function(id){const c=LT134.ctx,nf=LT134.notif;let o=c&&Date.now()-c.t<2500?c.o:"outro";
+  if(nf&&nf.id===id&&Date.now()-nf.t<120e3){o="notificacao";LT134.notif=null}if(LT134.forca){o=LT134.forca;LT134.forca=null}
+  lt134Fim();const r=cs123Abrir$1.apply(this,arguments);try{lt134Comeca(id,o)}catch(e){}return r};
+  /* 136 */ const cs123Abrir$3=function(){const r=cs123Abrir$2.apply(this,arguments);setTimeout(()=>{try{pb136PaginaPoe()}catch(e){}},60);return r};
+  /* 146 */ const cs123Abrir$4=function(id){const x=pubDe(id)||(typeof pubVisiveis==="function"?pubVisiveis().find(y=>y.id===id):null);if(!cl146Falta(x))return cs123Abrir$3.apply(this,arguments);
+  const a=arguments,t=this;cl146Garante(id).then(ok=>{if(ok)cs123Abrir$3.apply(t,a)})};
+  return cs123Abrir$4.apply(this,a)}
 function cs123FimAtualiza(){const L=CS123.ler,el=L&&document.querySelector("#layer .cs123-ler .cs123-fim");if(!el)return;const x=pubDe(L.id);if(x)el.innerHTML=cs123FimHTML(x)}
 
 /* folhas (comentários, enviar) abrem por cima da coluna e do editor, sem fechá-los */
@@ -191,7 +206,8 @@ function cs123PubOpc(){const E=CS123.ed;if(!V9.on||!CS123.aberto){if(E.pub==="se
 function cs123Conta(){const E=CS123.ed;if(!E)return;const lim=cs123Lim(),n=E.corpo.length,min=cs123Min(E.corpo);const el=$("#layer [data-cs123n=\"corpo\"]");
   if(el){el.textContent=`${cs123Num(n)} de ${cs123Num(lim)} caracteres${n?" · "+min+" min de leitura":""}${!V9.on?" (por enquanto, o limite é 6.000)":""}`;el.classList.toggle("cs123-quase",n>lim*.95)}
   ["tit","linha"].forEach(k=>{const s=$(`#layer [data-cs123n="${k}"]`);if(s)s.textContent=`${E[k].length}/${k==="tit"?90:160}`})}
-function cs123EdDesenha(){const el=$("#layer .cs123-ed"),E=CS123.ed;if(!el||!E)return;const rs=E.tit||E.corpo||E.deRasc?[]:cs123RascLe(),lim=cs123Lim();
+function cs123EdDesenha(...a){
+  /* 123 */ const cs123EdDesenha$0=function(){const el=$("#layer .cs123-ed"),E=CS123.ed;if(!el||!E)return;const rs=E.tit||E.corpo||E.deRasc?[]:cs123RascLe(),lim=cs123Lim();
   el.innerHTML=`<div class="cs123-edh"><button type="button" class="icbtn" data-cs123edx aria-label="Fechar">${ICON.close}</button><b>Nova coluna</b><button type="button" class="cs123-pvb" data-cs123prev>Prévia</button></div>
     <div class="cs123-eds">${rs.length?`<div class="cs123-rs"><b>Rascunhos</b>${rs.map(r=>`<span class="cs123-rc"><button type="button" data-cs123rabre="${esc(r.rid)}"><b>${esc(r.tit||"Sem título")}</b><small>${esc(quando(r.at))}</small></button><button type="button" class="cs123-rx" data-cs123rtira="${esc(r.rid)}" aria-label="Apagar o rascunho">${ICON.close}</button></span>`).join("")}</div>`:""}
       <div class="cs123-capaed">${E.capa?`<img src="${pubSrc(E.capa.url)}" alt=""><button type="button" class="cs123-capax" data-cs123capax>Tirar a foto</button>`:`<button type="button" class="cs123-capab" data-cs123capa>${cs123Svg(CS123_IC.foto)}<span>Foto de capa<small>opcional</small></span></button>`}</div>
@@ -205,7 +221,15 @@ function cs123EdDesenha(){const el=$("#layer .cs123-ed"),E=CS123.ed;if(!el||!E)r
       ${cs123PubOpc()}
       <p class="cs123-aviso">Aparece como “Coluna de ${esc(String(nomeDe(S.uid)).split(" ")[0])}”, separada das notícias da edição. ${E.pub==="seguidores"?"Quem segue você e seus amigos podem ler.":"Seus amigos no Prumo podem ler."} Discuta as ideias, com respeito às pessoas.</p></div>
     <div class="cs123-edf"><button type="button" class="btn ghost" data-cs123rasc>Salvar rascunho</button><button type="button" class="btn" data-cs123pub ${E.env?"disabled":""}>${E.env?"Publicando…":"Publicar"}</button></div>`;
-  cs123Conta();el.querySelectorAll("textarea.cs123-tit,textarea.cs123-lin").forEach(cs123Cresce)}
+  cs123Conta();el.querySelectorAll("textarea.cs123-tit,textarea.cs123-lin").forEach(cs123Cresce)};
+  /* 128 */ const cs123EdDesenha$1=function(){const r=cs123EdDesenha$0.apply(this,arguments);try{const E=CS123.ed,el=$("#layer .cs123-ed");if(!E||!E.mc1104||!el)return r;
+  const h=el.querySelector(".cs123-edh b");if(h)h.textContent="Editar coluna";
+  el.querySelectorAll(".cs123-rs,[data-cs123rasc],.cs123-pub").forEach(n=>n.remove());
+  const cp=el.querySelector(".cs123-capaed");if(cp){if(E.mc1104.temFoto&&E.capa)cp.innerHTML=`<img src="${pubSrc(E.capa.url)}" alt=""><p class="hint mc1104-nota" style="margin:6px 0 0">A foto de capa fica como está.</p>`;else cp.remove()}
+  const av=el.querySelector(".cs123-aviso");if(av)av.textContent=`Quem já podia ler continua podendo (${E.pub==="seguidores"?"seguidores e amigos":"seus amigos no Prumo"}). Curtidas e comentários ficam.`;
+  const pb=el.querySelector(".cs123-edf [data-cs123pub]");if(pb)pb.textContent=E.env?"Salvando…":"Salvar";
+  const pv=document.querySelector("#layer .cs123-prev [data-cs123pub]");if(pv)pv.textContent="Salvar"}catch(e){}return r};
+  return cs123EdDesenha$1.apply(this,a)}
 function cs123Cresce(t){if(!t)return;t.style.height="auto";t.style.height=Math.min(170,t.scrollHeight+2)+"px"}
 document.addEventListener("input",e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.cs123f||!CS123.ed||!t.closest("#layer .cs123-ed"))return;const k=t.dataset.cs123f;
   if((k==="tit"||k==="linha")&&/\n/.test(t.value))t.value=t.value.replace(/\n+/g," ");CS123.ed[k]=t.value;if(k!=="corpo")cs123Cresce(t);cs123Conta();clearTimeout(cs123EdDesenha.t);cs123EdDesenha.t=setTimeout(()=>cs123RascGuarda(false),700)},true);
@@ -283,11 +307,17 @@ const cs123Prim=u=>String(nomeDe(u)||"").split(" ")[0];
 function cs123SegBt(u){const sigo=CS123.sigo.has(u);return `<button type="button" class="btn${sigo?" ghost":""} cs123-sg" data-cs123seg="${esc(u)}" aria-pressed="${sigo}">${sigo?"Seguindo":"Seguir"}</button>`}
 /* os números (seguidores · seguindo), depois do perfil montado (no visual novo e no de hoje) */
 function cs123NumHTML(u,p){return `<span class="cs123-num"><button type="button" data-cs123lista="seguidores" data-u="${esc(u)}"><b>${cs123Num(p.seguidores||0)}</b> ${p.seguidores===1?"seguidor":"seguidores"}</button><button type="button" data-cs123lista="seguindo" data-u="${esc(u)}"><b>${cs123Num(p.seguindo||0)}</b> seguindo</button></span>`}
-function cs123PoeNum(root,u){if(!root||!V9.on||!u||root.querySelector(".cs123-num"))return;const p=CS123.perf[u];
+function cs123PoeNum(...a){
+  /* 123 */ const cs123PoeNum$0=function(root,u){if(!root||!V9.on||!u||root.querySelector(".cs123-num"))return;const p=CS123.perf[u];
   if(!p){cs123Perf(u).then(q=>{if(!q)return;/* sem os números (sem rede, erro): não redesenha, senão pede de novo em laço */if(u===S.uid){if(VIEW==="me")renderMe()}else if(PFV&&PFV.u===u&&$("#layer .pfv")&&PFV.modo==="grade")pfvDesenha()});return}
   if(!p.ok||(u!==S.uid&&!p.aberto)||(u===S.uid&&!p.aberto&&!p.seguidores&&!p.seguindo))return;
   const vn=root.querySelector(".vn-pf-num");if(vn){vn.insertAdjacentHTML("beforeend",cs123NumHTML(u,p));return}
-  const nm=root.querySelector(".pf-nome");if(nm)nm.insertAdjacentHTML("afterend",`<p class="cs123-numl">${cs123NumHTML(u,p)}</p>`)}
+  const nm=root.querySelector(".pf-nome");if(nm)nm.insertAdjacentHTML("afterend",`<p class="cs123-numl">${cs123NumHTML(u,p)}</p>`)};
+  /* 129 */ const cs123PoeNum$1=function(root,u){const r=cs123PoeNum$0.apply(this,arguments);
+  try{if(!root||!u||u===S.uid||root.querySelector(".cs123-num"))return r;const p=CS123.perf[u];if(!p||!p.ok||!p.lista)return r;
+    const vn=root.querySelector(".vn-pf-num");if(vn){vn.insertAdjacentHTML("beforeend",cs123NumHTML(u,p));return r}
+    const nm=root.querySelector(".pf-nome");if(nm)nm.insertAdjacentHTML("afterend",`<p class="cs123-numl">${cs123NumHTML(u,p)}</p>`)}catch(e){}return r};
+  return cs123PoeNum$1.apply(this,a)}
 async function cs123Seguir(u,b){if(precisaConta()||!V9.on||!u)return;
   if(CS123.sigo.has(u)){sheet("Seguindo "+nomeDe(u),`<div class="opt"><button type="button" data-cs123deixa="${esc(u)}">Deixar de seguir<span>o que ${esc(cs123Prim(u))} publica para seguidores sai do seu Feed</span></button></div>`);return}
   if(b){b.disabled=true;b.textContent="Seguindo…"}
@@ -299,13 +329,25 @@ async function cs123Deixa(u){try{const r=await SB.rpc("deixar_de_seguir",{p_uid:
 async function cs123Tira(u,b){if(b){b.disabled=true}try{const r=await SB.rpc("tirar_seguidor",{p_uid:u});if(r&&r.error)throw r.error;CS123.segs=CS123.segs.filter(s=>s.uid!==u);const p=CS123.perf[S.uid];if(p)p.seguidores=Math.max(0,(p.seguidores||1)-1);
   const li=b&&b.closest("li");if(li)li.remove();toast(nomeDe(u)+" não segue mais você");if(VIEW==="me")renderMe()}catch(e){if(b)b.disabled=false;toast("Não deu para tirar agora.")}}
 function cs123Redesenha(u){try{if(PFV&&PFV.u===u&&$("#layer .pfv")&&PFV.modo==="grade")pfvDesenha();if(VIEW==="me")renderMe();document.querySelectorAll(`[data-cs123seg="${CSS.escape(u)}"]`).forEach(b=>{if(!b.closest(".pf-bts"))b.outerHTML=cs123SegBt(u)})}catch(e){}}
-async function cs123Lista(u,tipo){if(!V9.on||!u)return;const meu=u===S.uid,tit=tipo==="seguindo"?(meu?"Quem você segue":cs123Prim(u)+" segue"):(meu?"Seus seguidores":"Seguidores de "+cs123Prim(u));
+function cs123Lista(...a){
+  /* 123 */ const cs123Lista$0=async function(u,tipo){if(!V9.on||!u)return;const meu=u===S.uid,tit=tipo==="seguindo"?(meu?"Quem você segue":cs123Prim(u)+" segue"):(meu?"Seus seguidores":"Seguidores de "+cs123Prim(u));
   sheet(tit,`<div id="cs123-lb"><p class="hint">Carregando…</p></div>`);
   try{const r=await SB.rpc("seg_lista",{p_uid:u,p_tipo:tipo==="seguindo"?"seguindo":"seguidores"});if(r&&r.error)throw r.error;const l=(r.data||[]);l.forEach(cs123Pess);cs123Nomes();
     const box=$("#cs123-lb");if(!box)return;const p=CS123.perf[u];const n=p&&(tipo==="seguindo"?p.seguindo:p.seguidores)||l.length;
     box.innerHTML=l.length?`<ul class="amgl cs123-l">${l.map(x=>cs123Linha(x,meu,tipo)).join("")}</ul>${n>l.length?`<p class="hint">${n-l.length===1?"Mais 1 pessoa que você não vê no Prumo.":`Mais ${n-l.length} pessoas que você não vê no Prumo.`}</p>`:""}`
       :`<div class="empty" style="padding:14px 0"><b>${tipo==="seguindo"?(meu?"Você ainda não segue ninguém":"Ninguém por aqui"):(meu?"Ninguém segue você ainda":"Ninguém que você vê")}</b>${meu&&tipo==="seguidores"&&!CS123.aberto?`Ligue “Perfil aberto” em Perfil › Conta para que outras pessoas possam seguir você.`:""}</div>`}
-  catch(e){const box=$("#cs123-lb");if(box)box.innerHTML=`<p class="erro-t">Não deu para carregar agora.</p>`}}
+  catch(e){const box=$("#cs123-lb");if(box)box.innerHTML=`<p class="erro-t">Não deu para carregar agora.</p>`}};
+  /* 129 */ const cs123Lista$1=async function(u,tipo){
+  if(typeof V9==="undefined"||!V9.on||!u||u===S.uid||DZ129.v11===false)return cs123Lista$0.apply(this,arguments);
+  const tp=tipo==="seguindo"?"seguindo":"seguidores";
+  const r=await dz129Rpc("seguidores_lista",{p_uid:u,p_tipo:tp});if(!r)return cs123Lista$0.apply(this,arguments);
+  const l=(r.data||[]).filter(x=>x&&x.uid);let h="";
+  try{l.forEach(x=>cs123Pess({uid:x.uid,nome:x.nome,foto:x.foto,aberto:x.aberto}));cs123Nomes()}catch(e){}
+  h=l.length?`<ul class="amgl cs123-l dz129-l">${l.map(x=>dz129Linha(x,tp)).join("")}</ul>`
+    :`<div class="empty" style="padding:14px 0"><b>${tp==="seguindo"?`${esc(cs123Prim(u))} ainda não segue ninguém`:`Ninguém segue ${esc(cs123Prim(u))} ainda`}</b></div>`;
+  sheet(tp==="seguindo"?cs123Prim(u)+" segue":"Seguidores de "+cs123Prim(u),`<div id="cs123-lb">${h}</div>`)};
+  /* 214 */ const cs123Lista$2=function(u,tipo){SG214.ult={u,tipo};return cs123Lista$1.apply(this,arguments)};
+  return cs123Lista$2.apply(this,a)}
 /* descobrir perfis abertos (Perfil › Conta e Busca) */
 async function cs123Abertos(q){try{const r=await SB.rpc("perfis_abertos",{p_busca:String(q||"").trim().slice(0,40)});if(r&&r.error)return null;const l=r.data||[];
   l.forEach(x=>{cs123Pess({...x,aberto:true});if(x.sigo)CS123.sigo.add(x.uid)});cs123Nomes();return l}catch(e){return null}}

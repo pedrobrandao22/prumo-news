@@ -2,17 +2,10 @@
 var CT210={at:null,alvo:null};
 
 /* ===== 1. Atividade: abrir um post ou um perfil e voltar volta para a Atividade (como a cobertura) ===== */
-{const _aa=atAcao;atAcao=function(x){try{if($("#layer .pfv-at")&&x&&!(x.acao==="cob"||x.acao==="tl142"||x.acao==="debate"))CT210.at={t:Date.now()}}catch(e){}return _aa.apply(this,arguments)}}
 (function(){const vig=()=>{const L=document.getElementById("layer");if(!L)return setTimeout(vig,400);
   new MutationObserver(()=>{try{const el=L.firstElementChild;
     if(CT210.at&&el&&!L.querySelector(".pfv-at")){if(Date.now()-CT210.at.t<2500){CT210.alvo=el;CT210.at=null}else CT210.at=null}
     if(CT210.alvo&&!CT210.alvo.isConnected&&el&&!CT210.at)CT210.alvo=null}catch(e){}}).observe(L,{childList:true})};vig()})();
-{const _cl=closeLayer;closeLayer=function(fromPop){
-  /* voltar do celular com "Local e pessoas na foto" aberto: fecha só a folha (como o "Pronto") */
-  try{if(fromPop===true&&!($("#layer2")||{}).innerHTML){const d=$("#layer > .cp152 .fc164-dsh");if(d){const ok=d.querySelector("[data-fc164detok]");if(ok)ok.click();else d.remove();if(pushH())HST++;return}}}catch(e){}
-  const alvo=CT210.alvo,L=$("#layer"),era=L&&L.firstElementChild;const r=_cl.apply(this,arguments);
-  try{if(alvo&&era===alvo&&L&&!L.innerHTML&&!closeLayer._ok){CT210.alvo=null;setTimeout(()=>{try{if(!$("#layer").innerHTML&&typeof abrirAtividade==="function")abrirAtividade()}catch(e){}},0)}
-    else if(alvo&&!alvo.isConnected)CT210.alvo=null}catch(e){}return r}}
 
 /* ===== 2. link de notícia com o app já aberto (#m=… colado na barra ou tocado num link do Prumo) ===== */
 /* (no Chrome, trocar o # também dispara popstate, que fecha a camada aberta: espera ele passar antes de abrir) */
@@ -70,13 +63,16 @@ document.addEventListener("click",e=>{try{const ab=$("#layer .mat-aap");if(!ab)r
 
 /* ===== 12. rede lenta, primeira visita: a manchete já estava na tela havia mais de 2 s (o 121 desenhou cedo) quando o app ficou pronto:
    quem já está lendo não é interrompido pelo guia em tela cheia; aparece um convite pequeno para ver o guia ===== */
-function ct210GuiaChip(){if(document.getElementById("ct210gc"))return;const d=document.createElement("div");d.id="ct210gc";d.className="ct210-gc";d.setAttribute("role","status");
+function ct210GuiaChip(...a){
+  /* 210 */ const ct210GuiaChip$0=function(){if(document.getElementById("ct210gc"))return;const d=document.createElement("div");d.id="ct210gc";d.className="ct210-gc";d.setAttribute("role","status");
   d.innerHTML=`<button type="button" class="ct210-gcb" data-ct210gv>Primeira vez aqui? Veja como funciona</button><button type="button" class="ct210-gcx" data-ct210gx aria-label="Fechar">×</button>`;
   /* 20/11 (testador): o balão ficava fixo em cima do título da manchete; agora é uma linha no alto da Capa, sem cobrir texto,
      e some ao rolar */
   const capa=document.getElementById("v-capa");if(capa){d.classList.add("ct210-gc-in");capa.prepend(d);
     const some=()=>{if(scrollY>120){try{d.remove()}catch(e){}removeEventListener("scroll",some)}};addEventListener("scroll",some,{passive:true})}else document.body.appendChild(d);
-  setTimeout(()=>{try{d.remove()}catch(e){}},15000)}
+  setTimeout(()=>{try{d.remove()}catch(e){}},15000)};
+  /* 214 */ const ct210GuiaChip$1=function(){try{if(CT210.chip214||scrollY>40)return;CT210.chip214=1}catch(e){}return ct210GuiaChip$0.apply(this,arguments)};
+  return ct210GuiaChip$1.apply(this,a)}
 window.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
   if(t.closest("[data-ct210gv]")){e.preventDefault();e.stopPropagation();document.getElementById("ct210gc")?.remove();CT210.tourSim=1;try{const _tt=tourTelas;tourTelas=()=>sr150TelasVisitante(_tt);try{abrirTour("")}finally{tourTelas=_tt}}catch(_){abrirTour()}finally{CT210.tourSim=0}return}
   if(t.closest("[data-ct210gx]")){e.preventDefault();e.stopPropagation();document.getElementById("ct210gc")?.remove();try{localStorage.setItem("prumo-tour-visto","1")}catch(_){}}},true);

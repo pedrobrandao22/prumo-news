@@ -25,7 +25,6 @@ function mc1111Ajusta(html){if(typeof html!=="string"||html.indexOf("gr-ln")<0||
 const _mc1111GraficoNoticia=graficoNoticia;
 graficoNoticia=function(v){return mc1111Ajusta(_mc1111GraficoNoticia.apply(this,arguments))};
 /* o gráfico do acervo também é redesenhado sem passar por graficoNoticia (série que chega depois, editor de coluna) */
-if(typeof acvLinha==="function"){const _mc1111AcvLinha=acvLinha;acvLinha=function(){return mc1111Ajusta(_mc1111AcvLinha.apply(this,arguments))}}
 
 /* Linha do tempo: em novembro/dezembro, "23/02" sem ano era lido como fevereiro do ano que vem (próximo passo, tracejado),
    mesmo quando os itens seguintes da lista já aconteceram (ex.: 2019 → 23/02 → 09/2026 → 27/10). A linha do tempo vem em ordem:

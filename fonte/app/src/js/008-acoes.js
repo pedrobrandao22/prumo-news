@@ -11,7 +11,15 @@ function montarListas(){const raw=S.raw.listas||{},coms=new Set([...Object.keys(
 const FILA={};
 function emFila(k,fn){const p=(FILA[k]||Promise.resolve()).catch(()=>{}).then(fn);FILA[k]=p;return p}
 /* update() do banco mescla no servidor (null apaga a chave) e cria o documento se não existir */
-async function gravarMapa(path,campo,k,val,corpoPronto){const db=S.db;if(!db)throw new Error("sem conta");const corpo=corpoPronto?{[campo]:corpoPronto}:campo?{[campo]:{[k]:val}}:{[k]:val};return emFila(path,()=>db.doc(path).update(corpo))}
+/* 23/12 (enxugar, à mão): a gravação direta chama-se _gm68base (era o gravarMapa original; a migração de 082 continua chamando por esse nome) e
+   o gravarMapa já nasce com o desvio das reações de publicações protegidas (era uma camada em 082). */
+async function _gm68base(path,campo,k,val,corpoPronto){const db=S.db;if(!db)throw new Error("sem conta");const corpo=corpoPronto?{[campo]:corpoPronto}:campo?{[campo]:{[k]:val}}:{[k]:val};return emFila(path,()=>db.doc(path).update(corpo))}
+function gravarMapa(path,campo,k,val,corpo){const m=/^(curtidas|comentarios|votos)\/(.+)$/.exec(path||"");if(!m||corpo||!PS.on||m[2]!==S.uid)return _gm68base.apply(this,arguments);
+  const col=m[1];
+  if(col==="curtidas"&&String(k).indexOf("u:")===0)return psCurtir(String(k).slice(2),val!=null);
+  if(col==="votos"&&/^us:/.test(String(k)))return psVotar(String(k),val);
+  if(col==="comentarios"){if(val&&String(val.pid||"").indexOf("u:")===0)return psComentar(String(k),String(val.pid).slice(2),val);if(val==null&&PS.cid[k])return psApagarCm(String(k))}
+  return _gm68base.apply(this,arguments)}
 function toggleLike(...a){
   /* 008 */ const toggleLike$0=async function(pid){uso("curtir");vibrar(8);
   if(precisaConta())return;const on=!socialOf(pid).likes.includes(S.uid);const sn=snapById(pid);

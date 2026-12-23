@@ -39,8 +39,22 @@ function arqDesenha(...a){
   /* 104 */ const arqDesenha$1=function(){const r=arqDesenha$0.apply(this,arguments);try{ar104Marca($("#layer .pfv-arq"),"[data-arqi]",b=>(ARQ||[])[+b.dataset.arqi])}catch(e){}return r};
   return arqDesenha$1.apply(this,a)}
 /* editar a legenda, fixar */
-async function pubEditar(id,txt){const x=pubDe(id);if(!x)return;const r=await SB.from("publicacoes").update({texto:txt}).eq("id",id);if(r&&r.error){toast("Não deu para salvar agora.");return}x.texto=txt;x.editado=Date.now();toast("Legenda atualizada");
-  const el=document.getElementById("p-u:"+id);if(el){try{el.outerHTML=pubPostHTML(x);const n=document.getElementById("p-u:"+id);if(n){wireTracks(n);updateSocial("u:"+id)}}catch(e){}}if(typeof avisarMencoes==="function"&&txt)pubAvisarMencoes(id,txt,"post")}
+function pubEditar(...a){
+  /* 088 */ const pubEditar$1=async function(id,txt){const x=pubDe(id);if(!x||x.autor!==S.uid)return;const men=t=>typeof mencionados==="function"?mencionados(t||""):[];const antes=men(x.texto);
+  let r;try{r=await SB.from("publicacoes").update({texto:txt}).eq("id",id).select("id")}catch(e){r={error:e}}
+  if(!r||r.error||!Array.isArray(r.data)||!r.data.length){toast("Não deu para salvar agora.");return}
+  x.texto=txt;x.editado=Date.now();toast((x.fotos||[]).length?"Legenda atualizada":"Texto atualizado");
+  const el=document.getElementById("p-u:"+id);if(el){try{el.outerHTML=pubPostHTML(x);const n=document.getElementById("p-u:"+id);if(n){wireTracks(n);updateSocial("u:"+id)}}catch(e){}}
+  let novos=men(txt).filter(u=>!antes.includes(u));try{const pv=typeof pubPodeVer==="function"?pubPodeVer(x):null;if(pv)novos=novos.filter(u=>pv.has(u))}catch(e){}if(novos.length){const snap={titulo:"Post de "+nomeDe(S.uid)+": "+String(txt).slice(0,90),upub:id};
+    Promise.all(novos.map(u=>dmEnviar(u,{texto:String(txt).slice(0,1000),pid:"u:"+id,snap,tipo:"mencao"},true))).catch(()=>{})}};
+  /* 102 */ const pubEditar$2=function(id,txt){const x=pubDe(id),cn=x&&cn102De(x);if(CN102_EDC===id&&cn&&cn.tit){CN102_EDC=null;txt=cn102Texto(cn,txt)}return pubEditar$1.call(this,id,txt)};
+  /* 113 */ const pubEditar$3=async function(id,txt){const E=F113_ED,x=pubDe(id);F113_ED=null;if(!E||!E.ok||E.id!==id||!x)return pubEditar$2.apply(this,arguments);
+    const parts=f113Limpa(E.parts),ant=f113Fio(x)||[];
+    if(JSON.stringify(parts)!==JSON.stringify(ant)){const es={...x.estilo};if(parts.length)es.fio=parts;else delete es.fio;
+      try{const r=await SB.from("publicacoes").update({estilo:es}).eq("id",id);if(r&&r.error)throw r.error}catch(e){toast("Não deu para salvar o fio agora.");return}
+      if(parts.length)x.estilo.fio=parts;else delete x.estilo.fio;f113AvisaPartes(id,txt,parts.filter(t=>!ant.includes(t)))}
+    return pubEditar$2.apply(this,arguments)};
+  return pubEditar$3.apply(this,a)}
 async function pubFixar(id){const x=pubDe(id);if(!x)return;const on=!x.fixado;if(on&&PUB.itens.filter(y=>y.autor===S.uid&&y.fixado).length>=3){toast("Você já tem 3 posts fixados. Desafixe um antes.");return}
   const r=await SB.from("publicacoes").update({fixado:on?Date.now():null}).eq("id",id);if(r&&r.error){toast("Não deu para fixar agora.");return}x.fixado=on?Date.now():null;toast(on?"Fixado no seu perfil":"Desafixado");if(VIEW==="me")renderMe()}
 /* Conta: Arquivo */

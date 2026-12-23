@@ -51,22 +51,21 @@ window.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target
   E.pb136=b.dataset.ed132pubv==="publico";setTimeout(()=>{try{pb136Painel();if(E.pb136)ed132Agenda()}catch(_){}},0)},true);
 /* o rascunho lembra a escolha */
 /* publicar: a coluna nova vai com publico = 'publico' */
-{const _p=ed132Publica;ed132Publica=async function(){const E=ED132.E;if(!E||!E.pb136||PB136.v14!==true||E.modo==="editar"||!$("#layer > .ed132 .ed132-pp")||typeof SB==="undefined"||!SB)return _p.apply(this,arguments);
-  const f=SB.from,n0=PUB.itens.length;let foi=false;
-  SB.from=function(t){const b=f.apply(SB,arguments);if(t==="publicacoes"&&b&&typeof b.insert==="function"){const ins=b.insert;b.insert=function(row){if(row&&!Array.isArray(row)&&row.estilo&&row.estilo.coluna){row.publico="publico";foi=true}return ins.call(this,row)}}return b};
-  let r;try{r=await _p.apply(this,arguments)}finally{SB.from=f}
-  try{const x=foi&&PUB.itens.length>n0&&PUB.itens[0]&&PUB.itens[0].autor===S.uid&&PUB.itens[0].publico==="publico"?PUB.itens[0]:null;
-    if(x){PB136.link=pb136Link(x);setTimeout(()=>toast("Coluna publicada com link aberto. A página aberta costuma sair em até 2 horas.","Copiar link",()=>pb136Copia(x.id)),900)}}catch(e){}
-  return r}}
 
 /* ===== 2. coluna já publicada: menu "…" › "Quem pode ler" ===== */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-umenu]");if(!b||PB136.v14!==true)return;const x=pubDe(b.dataset.umenu);
   if(!x||x.autor!==S.uid||!cs123Col(x)||PUB.on===false)return;
   setTimeout(()=>{const o=document.querySelector(".sheet .opt");if(!o||o.querySelector("[data-pb136quem]"))return;
     o.insertAdjacentHTML("afterbegin",`${pb136E(x)?`<button type="button" data-pb136link="${esc(x.id)}">Copiar o link aberto<span>${esc(pb136Link(x).replace(/^https:\/\//,""))}</span></button>`:""}<button type="button" data-pb136quem="${esc(x.id)}">Quem pode ler<span>${pb136E(x)?"todos, pelo link público":x.publico==="seguidores"?"seguidores e amigos":"amigos"}</span></button>`)},0)},true);
-function pb136Quem(id){const x=pubDe(id);if(!x)return;const ab=typeof V9!=="undefined"&&V9.on&&CS123.aberto,v=pb136E(x)?"publico":x.publico==="seguidores"&&ab?"seguidores":"amigos";
+function pb136Quem(...a){
+  /* 136 */ const pb136Quem$0=function(id){const x=pubDe(id);if(!x)return;const ab=typeof V9!=="undefined"&&V9.on&&CS123.aberto,v=pb136E(x)?"publico":x.publico==="seguidores"&&ab?"seguidores":"amigos";
   const op=(k,t,d)=>`<button type="button" role="radio" data-pb136qv="${k}" data-id="${esc(id)}" aria-checked="${v===k}">${t}<span>${d}</span></button>`;
-  sheet("Quem pode ler",`<div class="opt pb136-quem" role="radiogroup" aria-label="Quem pode ler">${op("amigos","Amigos","Seus amigos no Prumo")}${ab?op("seguidores","Seguidores e amigos","Quem segue você e seus amigos"):""}${op("publico","Todos (link público)","Página aberta, sem conta")}</div><p class="hint">${esc(PB136_TX)} Ao fechar o link, a página sai do ar na próxima atualização do site (até 15 minutos).</p>`)}
+  sheet("Quem pode ler",`<div class="opt pb136-quem" role="radiogroup" aria-label="Quem pode ler">${op("amigos","Amigos","Seus amigos no Prumo")}${ab?op("seguidores","Seguidores e amigos","Quem segue você e seus amigos"):""}${op("publico","Todos (link público)","Página aberta, sem conta")}</div><p class="hint">${esc(PB136_TX)} Ao fechar o link, a página sai do ar na próxima atualização do site (até 15 minutos).</p>`)};
+  /* 181 */ const pb136Quem$1=function(id){const x=pubDe(id);if(!sg181On()||!x)return pb136Quem$0.apply(this,arguments);
+  const v=x.publico==="publico"?"publico":x.publico==="seguidores"?"seguidores":"amigos";
+  const op=(k,t,d)=>`<button type="button" role="radio" data-pb136qv="${k}" data-id="${esc(id)}" aria-checked="${v===k}">${t}<span>${d}</span></button>`;
+  sheet("Quem pode ler",`<div class="opt pb136-quem" role="radiogroup" aria-label="Quem pode ler">${op("amigos","Membros do Prumo","Qualquer pessoa com conta no Prumo")}${op("seguidores","Quem me segue","Só os seus seguidores")}${op("publico","Qualquer pessoa (link aberto)","Página aberta, sem conta; liga a newsletter")}</div><p class="hint">${esc(PB136_TX)}</p>`)};
+  return pb136Quem$1.apply(this,a)}
 async function pb136Muda(id,v){const x=pubDe(id);if(!x||!SB)return;try{const r=await SB.rpc("coluna_mudar_publico",{p_id:id,p_publico:v});if(r.error)throw r.error;x.publico=String(r.data||v);
     closeLayer();try{PUB.sig="";pubRedesenha()}catch(e){}pb136PaginaPoe();
     if(x.publico==="publico")toast("Coluna aberta. A página aberta costuma sair em até 2 horas.","Copiar link",()=>pb136Copia(id));else toast("Pronto: a coluna ficou só no Prumo. A página aberta sai do ar em até 2 horas.")}
@@ -81,7 +80,6 @@ function pb136PaginaPoe(){const L=typeof CS123!=="undefined"&&CS123.ler,r=$("#la
   const s=r.querySelector(".pb136-selo");if(x.autor===S.uid){if(pb136E(x)&&!s){const tk=r.querySelector(".cs123-top .cs123-tk");if(tk)tk.insertAdjacentHTML("afterend",`<button type="button" class="pb136-selo" data-pb136link="${esc(x.id)}" aria-label="Coluna pública: copiar o link aberto">Pública</button>`)}else if(!pb136E(x)&&s)s.remove();return}
   if(pb136E(x)&&!r.querySelector(".pb136-nlp")){const av=r.querySelector(".cs123-art > .cs123-aviso");if(av)av.insertAdjacentHTML("beforebegin",`<div class="pb136-nlp" data-pb136nlp="${esc(x.autor)}"></div>`)}
   r.querySelectorAll("[data-pb136nlp]").forEach(el=>pb136NlpPinta(el))}
-{const _a=typeof cs123Abrir==="function"?cs123Abrir:null;if(_a)cs123Abrir=function(){const r=_a.apply(this,arguments);setTimeout(()=>{try{pb136PaginaPoe()}catch(e){}},60);return r}}
 async function pb136NlpPinta(el){const u=el.dataset.pb136nlp;const i=await pb136Info(u);if(!el.isConnected)return;if(!i||!i.aberta){el.innerHTML="";return}
   el.innerHTML=`<button type="button" class="pb136-nlb${i.assinando?" on":""}" data-pb136nl="${esc(u)}" aria-pressed="${!!i.assinando}">${i.assinando?"✓ Recebendo por e-mail":"Receber as colunas por e-mail"}<small>${i.assinando?"toque para mudar":`as próximas colunas de ${esc(pb136Prim(u))}, no seu e-mail`}</small></button>`}
 /* "Copiar link" da folha Enviar: na coluna pública, copia o link aberto (antes do 099) */
