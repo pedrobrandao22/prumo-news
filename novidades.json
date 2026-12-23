@@ -1,39 +1,90 @@
 {
- "gerado": "2026-12-23T19:48-03:00",
+ "gerado": "2026-12-23T19:59-03:00",
  "desde": "2026-12-23T18:38-03:00",
  "feed_atualizado_em": "2026-12-23T19:14:00-03:00",
  "resumo": {
-  "manchetes": 131,
-  "assuntos_novos_relevantes": 1,
-  "assuntos_novos": 111,
-  "pautas_com_novidade": 8,
+  "manchetes": 165,
+  "assuntos_novos_relevantes": 2,
+  "assuntos_novos": 132,
+  "pautas_com_novidade": 7,
   "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 13,
-  "acionar_itens": 0,
+  "pautas_com_relatos": 14,
+  "acionar_itens": 1,
   "ja_avaliados": 1
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (111 assuntos fora do feed, 13 pautas com relatos, 1 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 3 veículos em 90 min (politica)",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Câmara do DF aprova em primeiro turno proposta para salvar o BRB",
+   "secao": "politica",
+   "n_fontes": 3,
+   "motivo": "assunto novo: 3 veículos em 90 min (politica)",
+   "chave": [
+    "acordo",
+    "aprova",
+    "assumir",
+    "brb",
+    "camara",
+    "criacao",
+    "estatal",
+    "obrigacoes",
+    "primeiro",
+    "projeto",
+    "proposta",
+    "salvar",
+    "socorrer",
+    "turno",
+    "viabiliza"
+   ],
+   "pid_provavel": "cldf-estatal-depositos-brb-votacao",
+   "acao": "atualiza: cldf-estatal-depositos-brb-votacao (provável; confira que é o mesmo assunto)",
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Câmara do DF aprova em primeiro turno proposta para salvar o BRB",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/23/camara-do-df-aprova-em-1-turno-proposta-para-salvar-o-brb.ghtml",
+     "hora": "23/12 19h28",
+     "lide": "A proposta permite ao governo do DF criar uma empresa pública  para receber ativos e sanear o balanço do banco"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Câmara do DF aprova em 1º turno criação de estatal para assumir obrigações do BRB",
+     "url": "https://valor.globo.com/financas/noticia/2026/12/23/cmara-do-df-aprova-em-1-turno-criao-de-estatal-para-assumir-obrigaes-do-brb.ghtml",
+     "hora": "23/12 19h10",
+     "lide": "Projeto busca implementar o acordo firmado entre o governo do Distrito Federal (GDF) e a União, homologado na última sexta pelo STF"
+    },
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "Câmara do DF aprova em 1º turno projeto que viabiliza acordo para socorrer BRB",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/camara-do-df-aprova-projeto-que-viabiliza-acordo-para-socorrer-brb-em-primeiro-turno.shtml",
+     "hora": "23/12 18h41",
+     "lide": "Proposta foi chancelada em votação inicial e ainda precisa passar por análise em segunda etapa"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Ricardo Nunes exonera secretário de Cultura em meio a crises com decorações",
+   "assunto": "Nunes escolhe reitor da Universidade Zumbi dos Palmares para Secretaria da Cultura",
    "secao": "educacao",
-   "n_fontes": 3,
+   "n_fontes": 4,
    "fontes": [
     "estadao",
+    "jp",
     "met",
-    "oeste"
+    "oglobo"
    ],
    "ja_e_breve": false,
    "relevante": true,
    "manchetes": [
     {
-     "veiculo": "Revista Oeste",
-     "titulo": "Ricardo Nunes exonera secretário de Cultura em meio a crises com decorações",
-     "url": "https://revistaoeste.com/politica/ricardo-nunes-exonera-secretario-de-cultura-em-meio-a-crises-com-decoracoes/",
-     "hora": "23/12 19h32"
+     "veiculo": "Jovem Pan",
+     "titulo": "Nunes escolhe reitor da Universidade Zumbi dos Palmares para Secretaria da Cultura",
+     "url": "https://jovempan.com.br/brasil/nunes-escolhe-reitor-da-universidade-zumbi-dos-palmares-para-secretaria-da-cultura/",
+     "hora": "23/12 19h54"
     },
     {
      "veiculo": "Metrópoles",
@@ -46,10 +97,78 @@
      "titulo": "Ricardo Nunes escolhe reitor José Vicente como novo secretário de Cultura de São Paulo",
      "url": "https://www.estadao.com.br/politica/ricardo-nunes-escolhe-reitor-jose-vicente-como-novo-secretario-de-cultura-de-sao-paulo/",
      "hora": "23/12 19h15"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "José Vicente, fundador do Movimento Todos pela Educação, é nomeado secretário de Cultura de SP",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/12/23/jose-vicente-fundador-do-movimento-todos-pela-educacao-e-nomeado-secretario-de-cultura-de-sp.ghtml",
+     "hora": "23/12 18h46"
+    }
+   ],
+   "n_fontes_90min": 4,
+   "ultima_iso": "2026-12-23T19:54-03:00"
+  },
+  {
+   "assunto": "Câmara do DF aprova em primeiro turno proposta para salvar o BRB",
+   "secao": "politica",
+   "n_fontes": 3,
+   "fontes": [
+    "folha",
+    "oglobo",
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Câmara do DF aprova em primeiro turno proposta para salvar o BRB",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/23/camara-do-df-aprova-em-1-turno-proposta-para-salvar-o-brb.ghtml",
+     "hora": "23/12 19h28"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Câmara do DF aprova em 1º turno criação de estatal para assumir obrigações do BRB",
+     "url": "https://valor.globo.com/financas/noticia/2026/12/23/cmara-do-df-aprova-em-1-turno-criao-de-estatal-para-assumir-obrigaes-do-brb.ghtml",
+     "hora": "23/12 19h10"
+    },
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "Câmara do DF aprova em 1º turno projeto que viabiliza acordo para socorrer BRB",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/camara-do-df-aprova-projeto-que-viabiliza-acordo-para-socorrer-brb-em-primeiro-turno.shtml",
+     "hora": "23/12 18h41"
     }
    ],
    "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-23T19:32-03:00"
+   "ultima_iso": "2026-12-23T19:28-03:00",
+   "pid_provavel": "cldf-estatal-depositos-brb-votacao"
+  },
+  {
+   "assunto": "Bolsonaro pede autorização a Moraes para receber visitas de Malafaia e padre",
+   "secao": "politica",
+   "n_fontes": 2,
+   "fontes": [
+    "cnn",
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Bolsonaro pede autorização a Moraes para receber visitas de Malafaia e padre",
+     "url": "https://www.cnnbrasil.com.br/politica/bolsonaro-pede-autorizacao-a-moraes-para-receber-visitas-de-malafaia-e-padre/",
+     "hora": "23/12 19h26"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Defesa de Bolsonaro pede a Moraes autorização para visitas de Silas Malafaia e padre Paulo Marcelo",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/12/23/defesa-de-bolsonaro-pede-a-moraes-autorizacao-para-visitas-de-silas-malafaia-e-padre-paulo-marcelo.ghtml",
+     "hora": "23/12 19h09"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-23T19:26-03:00"
   },
   {
    "assunto": "Como rastrear o Papai Noel em tempo real no Natal de 2026",
@@ -106,6 +225,33 @@
    "ultima_iso": "2026-12-23T19:39-03:00"
   },
   {
+   "assunto": "Homem é preso suspeito de tentar matar ex-companheira em Mendes",
+   "secao": "brasil",
+   "n_fontes": 2,
+   "fontes": [
+    "g1",
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Homem é preso suspeito de tentar matar ex-companheira em Mendes",
+     "url": "https://g1.globo.com/rj/sul-do-rio-costa-verde/noticia/2026/12/23/homem-e-preso-suspeito-de-tentar-matar-ex-companheira-em-mendes.ghtml",
+     "hora": "23/12 19h52"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Preso por matar montador, suspeito teria mostrado cabeça da vítima à mãe",
+     "url": "https://www.metropoles.com/distrito-federal/na-mira/preso-por-matar-montador-suspeito-teria-mostrado-cabeca-da-vitima-a-mae",
+     "hora": "23/12 18h46"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-23T19:52-03:00"
+  },
+  {
    "assunto": "Marco Aurélio de Carvalho será ministro da Justiça no governo Lula 4",
    "secao": "politica",
    "n_fontes": 2,
@@ -159,6 +305,33 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-23T19:32-03:00"
+  },
+  {
+   "assunto": "Nova ministra da Igualdade Racial promete fortalecer ações afirmativas",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "met",
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Nova ministra da Igualdade Racial promete fortalecer ações afirmativas",
+     "url": "https://www.metropoles.com/brasil/ministra-igualdade-racial-jack-rocha",
+     "hora": "23/12 19h54"
+    },
+    {
+     "veiculo": "Poder360",
+     "titulo": "Saiba quem é Jack Rocha, nova ministra da Igualdade Racial",
+     "url": "https://www.poder360.com.br/poder-governo/saiba-quem-e-jack-rocha-nova-ministra-da-igualdade-racial/",
+     "hora": "23/12 18h44"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-23T19:54-03:00"
   },
   {
    "assunto": "Você pede desculpas por tudo? Entenda o que pode estar por trás desse comportamento",
@@ -408,6 +581,26 @@
    "ultima_iso": "2026-12-23T19:03-03:00"
   },
   {
+   "assunto": "Anvisa manda recolher lotes de flor de sal de cinco marcas",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Anvisa manda recolher lotes de flor de sal de cinco marcas",
+     "url": "https://revistaoeste.com/brasil/anvisa-manda-recolher-lotes-de-flor-de-sal-de-cinco-marcas/",
+     "hora": "23/12 19h51"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-23T19:51-03:00"
+  },
+  {
    "assunto": "Aposentada tem melanoma após mancha na sola do pé mudar de cor e textura",
    "secao": null,
    "n_fontes": 1,
@@ -428,6 +621,26 @@
    "ultima_iso": "2026-12-23T18:40-03:00"
   },
   {
+   "assunto": "Após 11 anos, Bioparque do Rio volta a receber Zebras",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Após 11 anos, Bioparque do Rio volta a receber Zebras",
+     "url": "https://oglobo.globo.com/rio/noticia/2026/12/23/apos-11-anos-bioparque-do-rio-volta-a-receber-zebras.ghtml",
+     "hora": "23/12 18h38"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-23T18:38-03:00"
+  },
+  {
    "assunto": "Aquecedor solar que deixa a água morna no banho pode ter placas sujas, sombra ou ar na tubulação, e ajustes simples de manutenção costumam resolver o problema",
    "secao": null,
    "n_fontes": 1,
@@ -446,6 +659,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-23T19:03-03:00"
+  },
+  {
+   "assunto": "Arch Capital vende torre do Rochaverá e prédio no Rio para Patria",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Arch Capital vende torre do Rochaverá e prédio no Rio para Patria",
+     "url": "https://valor.globo.com/empresas/noticia/2026/12/23/arch-capital-vende-torre-do-rochavera-e-predio-no-rio-para-patria.ghtml",
+     "hora": "23/12 19h49"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-23T19:49-03:00"
   },
   {
    "assunto": "Assista ao Boa Noite Espírito Santo",
@@ -509,193 +742,25 @@
    "n_fontes_90min": 0,
    "ultima_iso": "2026-12-23T19:41-03:00",
    "lixo": true
-  },
-  {
-   "assunto": "Assista aos telejornais da TV Liberal",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Assista aos telejornais da TV Liberal",
-     "url": "https://g1.globo.com/pa/para/ao-vivo/assista-aos-telejornais-da-tv-liberal.ghtml",
-     "hora": "23/12 19h40"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-23T19:40-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Assista aos telejornais da TV Subaé",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Assista aos telejornais da TV Subaé",
-     "url": "https://g1.globo.com/ba/feira-de-santana-regiao/ao-vivo/assista-aos-telejornais-da-tv-subae.ghtml",
-     "hora": "23/12 19h41"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-23T19:41-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Atlético-PI anuncia goleira Michelle Lopes, ex-Botafogo, para a temporada 2027",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Atlético-PI anuncia goleira Michelle Lopes, ex-Botafogo, para a temporada 2027",
-     "url": "https://ge.globo.com/pi/futebol/times/atletico-pi/noticia/2026/12/23/atletico-pi-anuncia-goleira-michelle-lopes-ex-botafogo-para-a-temporada-2027.ghtml",
-     "hora": "23/12 18h54"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-23T18:54-03:00"
-  },
-  {
-   "assunto": "Audo Faleiro é um diplomata de capacidade técnica muito boa, avalia CEO da Arko Internacional",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "cnn"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Audo Faleiro é um diplomata de capacidade técnica muito boa, avalia CEO da Arko Internacional",
-     "url": "https://www.cnnbrasil.com.br/internacional/audo-faleiro-e-um-diplomata-de-capacidade-tecnica-muito-boa-avalia-ceo-da-arko-internacional/",
-     "hora": "23/12 19h02"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-23T19:02-03:00"
-  },
-  {
-   "assunto": "BNDES seleciona instituições para o Restaura Rio Doce",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "ab"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Agência Brasil",
-     "titulo": "BNDES seleciona instituições para o Restaura Rio Doce",
-     "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/bndes-seleciona-instituicoes-para-o-restaura-rio-doce",
-     "hora": "23/12 18h56"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-23T18:56-03:00"
-  },
-  {
-   "assunto": "Bessent anuncia que EUA e China concordaram em estender trégua comercial de Busan",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "im"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Bessent anuncia que EUA e China concordaram em estender trégua comercial de Busan",
-     "url": "https://www.infomoney.com.br/politica/bessent-anuncia-que-eua-e-china-concordaram-em-estender-tregua-comercial-de-busan/",
-     "hora": "23/12 18h53"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-23T18:53-03:00"
-  },
-  {
-   "assunto": "Bolsonaro pede autorização a Moraes para receber visitas de Malafaia e padre",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "cnn"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Bolsonaro pede autorização a Moraes para receber visitas de Malafaia e padre",
-     "url": "https://www.cnnbrasil.com.br/politica/bolsonaro-pede-autorizacao-a-moraes-para-receber-visitas-de-malafaia-e-padre/",
-     "hora": "23/12 19h26"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-23T19:26-03:00"
-  },
-  {
-   "assunto": "Cavaliere diz que show de Alcione, Aragão e Zeca Pagodinho está mantido sábado e terá pontos de hidratação e área de saúde",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Cavaliere diz que show de Alcione, Aragão e Zeca Pagodinho está mantido sábado e terá pontos de hidratação e área de saúde",
-     "url": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/23/cavaliere-diz-que-show-de-alcione-aragao-e-zeca-pagodinho-esta-mantido-sabado-e-tera-pontos-de-hidratacao.ghtml",
-     "hora": "23/12 19h28"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-23T19:28-03:00"
   }
  ],
  "em_pautas": {
-  "cldf-estatal-depositos-brb-votacao": {
-   "secao": "politica",
-   "n_fontes": 1,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Câmara do DF aprova em 1º turno criação de estatal para assumir obrigações do BRB",
-     "url": "https://valor.globo.com/financas/noticia/2026/12/23/cmara-do-df-aprova-em-1-turno-criao-de-estatal-para-assumir-obrigaes-do-brb.ghtml",
-     "hora": "23/12 19h10"
-    },
-    {
-     "veiculo": "Folha Mercado",
-     "titulo": "Câmara do DF aprova em 1º turno projeto que viabiliza acordo para socorrer BRB",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/camara-do-df-aprova-projeto-que-viabiliza-acordo-para-socorrer-brb-em-primeiro-turno.shtml",
-     "hora": "23/12 18h41"
-    }
-   ]
-  },
   "rio-calor-nivel-4-natal": {
    "secao": "brasil",
    "n_fontes": 2,
    "manchetes": [
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Rio de Janeiro registra nível 5 de calor, o mais alto na escala da cidade, pela 1ª vez",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/rio-de-janeiro-registra-nivel-5-de-calor-o-mais-alto-na-escala-da-cidade-pela-1a-vez.shtml",
+     "hora": "23/12 19h46"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Estágio 5 de calor no Rio: veja o que oferecem os pontos de resfriamento e onde encontrá-los em cada região da cidade",
+     "url": "https://oglobo.globo.com/rio/noticia/2026/12/23/estagio-5-de-calor-no-rio-veja-o-que-oferecem-os-pontos-de-resfriamento-e-onde-encontra-los-em-cada-regiao-da-cidade.ghtml",
+     "hora": "23/12 18h40"
+    },
     {
      "veiculo": "Jovem Pan",
      "titulo": "Rio de Janeiro atinge pela 1ª vez nível Calor 5, o mais alto patamar",
@@ -772,8 +837,14 @@
   },
   "neymar-renova-santos-ate-2027": {
    "secao": "esportes",
-   "n_fontes": 1,
+   "n_fontes": 2,
    "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Santos oficializa a renovação de contrato do volante Arthur",
+     "url": "https://www.metropoles.com/esportes/santos-oficializa-a-renovacao-de-contrato-do-volante-arthur",
+     "hora": "23/12 19h52"
+    },
     {
      "veiculo": "ge",
      "titulo": "Santos renova com Arthur",
@@ -796,19 +867,41 @@
   }
  },
  "novos_relatos": {
+  "dolar-volta-acima-5": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "23/12 19h09",
+   "ultima_iso": "2026-12-23T19:09-03:00",
+   "pauta_atualizada_em": "2026-12-23T18:48-03:00",
+   "horas_sem_atualizar": 1.2,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Dólar fecha em R$ 5,64 e Bolsa sobe após Trabuco confirmar equipe econômica",
+     "url": "https://oglobo.globo.com/economia/financas/ao-vivo/ibovespa-hoje-acompanhe-bolsa-e-dolar.ghtml",
+     "hora": "23/12 19h09"
+    }
+   ]
+  },
   "reforma-tributaria-adiamento-pedido": {
-   "n": 4,
-   "n_fontes": 3,
+   "n": 6,
+   "n_fontes": 4,
    "fontes": [
     "ex",
     "gp",
+    "oglobo",
     "valor"
    ],
    "n_fontes_90min": 2,
    "ultima": "23/12 19h03",
    "ultima_iso": "2026-12-23T19:03-03:00",
    "pauta_atualizada_em": "2026-12-23T06:52-03:00",
-   "horas_sem_atualizar": 12.9,
+   "horas_sem_atualizar": 13.1,
    "principal": true,
    "manchetes": [
     {
@@ -816,6 +909,12 @@
      "titulo": "Receita e Comitê Gestor ampliam prazo para empresas se adaptarem à reforma tributária",
      "url": "https://valor.globo.com/brasil/noticia/2026/12/23/receita-e-comit-gestor-ampliam-prazo-para-empresas-se-adaptarem-reforma-tributria.ghtml",
      "hora": "23/12 19h03"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Reforma Tributária: apesar do adiamento para março, notas fiscais terão alíquotas de novos tributos a partir de janeiro",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/23/em-comunicado-receita-e-comite-gestor-do-ibs-detalham-transicao-para-novos-impostos-da-reforma-tributaria-apos-adiamento.ghtml",
+     "hora": "23/12 18h28"
     },
     {
      "veiculo": "Exame",
@@ -828,6 +927,12 @@
      "titulo": "OAB pede adiamento da reforma tributária para 2028 após acordo homologado por Toffoli",
      "url": "https://www.gazetadopovo.com.br/economia/oab-pede-adiamento-da-reforma-tributaria-para-2028-apos-acordo-homologado-por-toffoli/",
      "hora": "23/12 16h42"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Heleno Torres vê insegurança jurídica em adiamento da reforma tributária: 'Parece gambiarra'",
+     "url": "https://oglobo.globo.com/economia/fabio-graner/noticia/2026/12/23/heleno-torres-ve-inseguranca-juridica-em-adiamento-da-reforma-tributaria-parece-gambiarra.ghtml",
+     "hora": "23/12 15h18"
     },
     {
      "veiculo": "Valor Econômico",
@@ -847,7 +952,7 @@
    "ultima": "23/12 19h00",
    "ultima_iso": "2026-12-23T19:00-03:00",
    "pauta_atualizada_em": "2026-12-23T18:48-03:00",
-   "horas_sem_atualizar": 1.0,
+   "horas_sem_atualizar": 1.2,
    "principal": true,
    "manchetes": [
     {
@@ -869,7 +974,7 @@
    "ultima": "23/12 17h18",
    "ultima_iso": "2026-12-23T17:18-03:00",
    "pauta_atualizada_em": "2026-12-22T18:48-03:00",
-   "horas_sem_atualizar": 25.0,
+   "horas_sem_atualizar": 25.2,
    "principal": false,
    "manchetes": [
     {
@@ -896,7 +1001,7 @@
    "ultima": "23/12 16h19",
    "ultima_iso": "2026-12-23T16:19-03:00",
    "pauta_atualizada_em": "2026-12-22T08:50-03:00",
-   "horas_sem_atualizar": 35.0,
+   "horas_sem_atualizar": 35.2,
    "principal": false,
    "manchetes": [
     {
@@ -917,7 +1022,7 @@
    "ultima": "23/12 19h15",
    "ultima_iso": "2026-12-23T19:15-03:00",
    "pauta_atualizada_em": "2026-12-21T21:16-03:00",
-   "horas_sem_atualizar": 46.5,
+   "horas_sem_atualizar": 46.7,
    "principal": false,
    "manchetes": [
     {
@@ -929,19 +1034,26 @@
    ]
   },
   "rio-calor-nivel-4-natal": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 3,
+   "n_fontes": 3,
    "fontes": [
     "antag",
+    "folha",
     "jp"
    ],
-   "n_fontes_90min": 2,
-   "ultima": "23/12 19h35",
-   "ultima_iso": "2026-12-23T19:35-03:00",
+   "n_fontes_90min": 3,
+   "ultima": "23/12 19h46",
+   "ultima_iso": "2026-12-23T19:46-03:00",
    "pauta_atualizada_em": "2026-12-23T18:48-03:00",
-   "horas_sem_atualizar": 1.0,
+   "horas_sem_atualizar": 1.2,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Rio de Janeiro registra nível 5 de calor, o mais alto na escala da cidade, pela 1ª vez",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/rio-de-janeiro-registra-nivel-5-de-calor-o-mais-alto-na-escala-da-cidade-pela-1a-vez.shtml",
+     "hora": "23/12 19h46"
+    },
     {
      "veiculo": "Jovem Pan",
      "titulo": "Rio de Janeiro atinge pela 1ª vez nível Calor 5, o mais alto patamar",
@@ -957,16 +1069,17 @@
    ]
   },
   "trabuco-fazenda-saida-bradesco": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
-    "nexo"
+    "nexo",
+    "oglobo"
    ],
-   "n_fontes_90min": 1,
+   "n_fontes_90min": 2,
    "ultima": "23/12 19h15",
    "ultima_iso": "2026-12-23T19:15-03:00",
    "pauta_atualizada_em": "2026-12-23T18:48-03:00",
-   "horas_sem_atualizar": 1.0,
+   "horas_sem_atualizar": 1.2,
    "principal": true,
    "manchetes": [
     {
@@ -974,6 +1087,12 @@
      "titulo": "Quem estará na equipe do Ministério da Fazenda em 2027",
      "url": "https://www.nexojornal.com.br/expresso/2026/12/23/lula-governo-2027-ministerio-da-fazenda",
      "hora": "23/12 19h15"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Ibovespa sobe e dólar fecha em R$ 5,64 após Trabuco confirmar equipe econômica",
+     "url": "https://oglobo.globo.com/economia/financas/noticia/2026/12/23/ibovespa-sobe-e-dolar-fecha-em-r-564-apos-trabuco-confirmar-equipe-economica.ghtml",
+     "hora": "23/12 19h05"
     }
    ]
   },
@@ -988,7 +1107,7 @@
    "ultima": "23/12 15h32",
    "ultima_iso": "2026-12-23T15:32-03:00",
    "pauta_atualizada_em": "2026-12-22T18:48-03:00",
-   "horas_sem_atualizar": 25.0,
+   "horas_sem_atualizar": 25.2,
    "principal": false,
    "manchetes": [
     {
@@ -1015,7 +1134,7 @@
    "ultima": "23/12 19h37",
    "ultima_iso": "2026-12-23T19:37-03:00",
    "pauta_atualizada_em": "2026-12-22T20:52-03:00",
-   "horas_sem_atualizar": 22.9,
+   "horas_sem_atualizar": 23.1,
    "principal": true,
    "manchetes": [
     {
@@ -1036,7 +1155,7 @@
    "ultima": "23/12 19h10",
    "ultima_iso": "2026-12-23T19:10-03:00",
    "pauta_atualizada_em": "2026-12-23T18:48-03:00",
-   "horas_sem_atualizar": 1.0,
+   "horas_sem_atualizar": 1.2,
    "principal": false,
    "manchetes": [
     {
@@ -1057,7 +1176,7 @@
    "ultima": "23/12 15h13",
    "ultima_iso": "2026-12-23T15:13-03:00",
    "pauta_atualizada_em": "2026-12-23T06:48-03:00",
-   "horas_sem_atualizar": 13.0,
+   "horas_sem_atualizar": 13.2,
    "principal": false,
    "manchetes": [
     {
@@ -1078,7 +1197,7 @@
    "ultima": "23/12 16h35",
    "ultima_iso": "2026-12-23T16:35-03:00",
    "pauta_atualizada_em": "2026-12-23T14:48-03:00",
-   "horas_sem_atualizar": 5.0,
+   "horas_sem_atualizar": 5.2,
    "principal": true,
    "manchetes": [
     {
@@ -1099,7 +1218,7 @@
    "ultima": "23/12 18h57",
    "ultima_iso": "2026-12-23T18:57-03:00",
    "pauta_atualizada_em": "2026-12-23T18:48-03:00",
-   "horas_sem_atualizar": 1.0,
+   "horas_sem_atualizar": 1.2,
    "principal": false,
    "manchetes": [
     {
@@ -1920,15 +2039,15 @@
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
-   "assunto": "Ricardo Nunes exonera secretário de Cultura em meio a crises com decorações",
+   "assunto": "Nunes escolhe reitor da Universidade Zumbi dos Palmares para Secretaria da Cultura",
    "secao": "educacao",
-   "n_fontes": 3,
+   "n_fontes": 4,
    "manchetes": [
     {
-     "veiculo": "Revista Oeste",
-     "titulo": "Ricardo Nunes exonera secretário de Cultura em meio a crises com decorações",
-     "url": "https://revistaoeste.com/politica/ricardo-nunes-exonera-secretario-de-cultura-em-meio-a-crises-com-decoracoes/",
-     "hora": "23/12 19h32"
+     "veiculo": "Jovem Pan",
+     "titulo": "Nunes escolhe reitor da Universidade Zumbi dos Palmares para Secretaria da Cultura",
+     "url": "https://jovempan.com.br/brasil/nunes-escolhe-reitor-da-universidade-zumbi-dos-palmares-para-secretaria-da-cultura/",
+     "hora": "23/12 19h54"
     },
     {
      "veiculo": "Metrópoles",
@@ -1941,6 +2060,31 @@
      "titulo": "Ricardo Nunes escolhe reitor José Vicente como novo secretário de Cultura de São Paulo",
      "url": "https://www.estadao.com.br/politica/ricardo-nunes-escolhe-reitor-jose-vicente-como-novo-secretario-de-cultura-de-sao-paulo/",
      "hora": "23/12 19h15"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "José Vicente, fundador do Movimento Todos pela Educação, é nomeado secretário de Cultura de SP",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/12/23/jose-vicente-fundador-do-movimento-todos-pela-educacao-e-nomeado-secretario-de-cultura-de-sp.ghtml",
+     "hora": "23/12 18h46"
+    }
+   ]
+  },
+  {
+   "assunto": "Bolsonaro pede autorização a Moraes para receber visitas de Malafaia e padre",
+   "secao": "politica",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Bolsonaro pede autorização a Moraes para receber visitas de Malafaia e padre",
+     "url": "https://www.cnnbrasil.com.br/politica/bolsonaro-pede-autorizacao-a-moraes-para-receber-visitas-de-malafaia-e-padre/",
+     "hora": "23/12 19h26"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Defesa de Bolsonaro pede a Moraes autorização para visitas de Silas Malafaia e padre Paulo Marcelo",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/12/23/defesa-de-bolsonaro-pede-a-moraes-autorizacao-para-visitas-de-silas-malafaia-e-padre-paulo-marcelo.ghtml",
+     "hora": "23/12 19h09"
     }
    ]
   },
@@ -1960,6 +2104,25 @@
      "titulo": "Real Madrid parabeniza Cristiano Ronaldo por título da Supercopa Saudita: “Nossa lenda”",
      "url": "https://www.cnnbrasil.com.br/esportes/futebol/futebol-internacional/real-madrid-parabeniza-cristiano-ronaldo-por-titulo-da-supercopa-saudita-nossa-lenda/",
      "hora": "23/12 19h12"
+    }
+   ]
+  },
+  {
+   "assunto": "Homem é preso suspeito de tentar matar ex-companheira em Mendes",
+   "secao": "brasil",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Homem é preso suspeito de tentar matar ex-companheira em Mendes",
+     "url": "https://g1.globo.com/rj/sul-do-rio-costa-verde/noticia/2026/12/23/homem-e-preso-suspeito-de-tentar-matar-ex-companheira-em-mendes.ghtml",
+     "hora": "23/12 19h52"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Preso por matar montador, suspeito teria mostrado cabeça da vítima à mãe",
+     "url": "https://www.metropoles.com/distrito-federal/na-mira/preso-por-matar-montador-suspeito-teria-mostrado-cabeca-da-vitima-a-mae",
+     "hora": "23/12 18h46"
     }
    ]
   },
@@ -1997,26 +2160,26 @@
   "ge": "ok: 100 itens, 100 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 12 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 35 nas últimas 10 h",
-  "Folha Cotidiano": "ok: 100 itens, 18 nas últimas 10 h",
-  "Folha Mundo": "ok: 100 itens, 11 nas últimas 10 h",
+  "Folha Cotidiano": "ok: 100 itens, 19 nas últimas 10 h",
+  "Folha Mundo": "ok: 100 itens, 10 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 9 nas últimas 10 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 10 h",
   "BBC News Brasil": "ok: 31 itens, 7 nas últimas 10 h",
   "Agência Senado": "ok: 15 itens, 13 nas últimas 10 h",
-  "Agência Câmara": "ok: 20 itens, 20 nas últimas 10 h",
+  "Agência Câmara": "ok: 20 itens, 16 nas últimas 10 h",
   "Estadão Política": "ok: 20 itens, 18 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 8 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 5 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 4 nas últimas 10 h",
-  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
+  "O Globo": "ok: 100 itens, 100 nas últimas 10 h",
   "Valor Econômico": "ok: 100 itens, 99 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 10 nas últimas 10 h",
   "DW Brasil": "ok: 62 itens, 9 nas últimas 10 h",
   "Gazeta do Povo República": "ok: 57 itens, 15 nas últimas 10 h",
-  "Gazeta do Povo Economia": "ok: 35 itens, 11 nas últimas 10 h",
+  "Gazeta do Povo Economia": "ok: 36 itens, 12 nas últimas 10 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 10 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 10 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
