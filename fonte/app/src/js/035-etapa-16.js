@@ -20,8 +20,15 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)eventoAbri
 var LINK_PID=(function(){let pid=null;const h=location.hash.match(/^#m=([\w-]{1,80})$/);if(h)pid=h[1];else{const m=location.pathname.match(/\/m\/([\w-]{1,80})\.html$/);if(m)pid=m[1]}
   if(pid){try{history.replaceState(history.state,"",location.pathname.replace(/\/m\/[\w-]+\.html$/,"/")+location.search)}catch(e){}}return pid})(),LINK_T0=Date.now();
 eventoAbrir();
-function linkTentar(){if(!LINK_PID||!FEED)return;const pid=LINK_PID;if(pautaById(pid)){LINK_PID=null;setTimeout(()=>{if(VIEW!=="capa")go("capa");if(!$("#layer").innerHTML)abrirMateria(pid)},60);return}
-  if(Date.now()-LINK_T0>8000){LINK_PID=null;setTimeout(()=>toast("Essa notícia já saiu da edição. Veja as de agora."),300)}}
+function linkTentar(...a){
+  /* 035 */ const linkTentar$0=function(){if(!LINK_PID||!FEED)return;const pid=LINK_PID;if(pautaById(pid)){LINK_PID=null;setTimeout(()=>{if(VIEW!=="capa")go("capa");if(!$("#layer").innerHTML)abrirMateria(pid)},60);return}
+  if(Date.now()-LINK_T0>8000){LINK_PID=null;setTimeout(()=>toast("Essa notícia já saiu da edição. Veja as de agora."),300)}};
+  /* 158 */ const linkTentar$1=function(){const pid=LINK_PID;const r=linkTentar$0.apply(this,arguments);
+  try{if(pid&&LINK_PID===pid&&FEED&&!pautaById(pid)){
+    /* a edição em mãos não tem a notícia: espera um pouco a edição nova (o feed inteiro), depois mostra o cartão */
+    if(!mt158LinkTentar._t)mt158LinkTentar._t=setInterval(mt158LinkTentar,400);mt158Pagina(pid)}
+    else if(pid&&!LINK_PID)MT158_LINK=pid}catch(e){}return r};
+  return linkTentar$1.apply(this,a)}
 /* faixa Agora: assuntos do momento (novidades.json, de hora em hora pelo GitHub) */
 /* 141: a última faixa fica guardada no aparelho (a Capa da volta ao app já sai com ela, em vez de a faixa entrar depois e empurrar
    a Capa) e o primeiro pedido é o da pré-carga do <head> */
@@ -77,7 +84,8 @@ var USO_DIAS=14;
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-usodias]");if(b){USO_DIAS=+b.dataset.usodias||14;S.adm.uso=null;usoDesenhar();usoCarregar()}});
 async function usoCarregar(){const b=$("#admbox");try{S.adm.uso=await S.db.rpc("admin_painel",{p_dias:USO_DIAS})}catch(e){S.adm.uso={erro:String(e&&(e.message||e.code)||"")}}usoDesenhar()}
 function usoBarras(l,rot,val,fmt){const mx=Math.max(1,...l.map(val));return `<ul class="uso-b">${l.map(x=>`<li><span>${esc(rot(x))}</span><i style="width:${(val(x)*100/mx).toFixed(1)}%"></i><b>${esc(fmt?fmt(val(x)):String(val(x)))}</b></li>`).join("")}</ul>`}
-function usoDesenhar(){const b=$("#admbox");if(!b||S._admAba!=="uso")return;const d=S.adm.uso;
+function usoDesenhar(...a){
+  /* 035 */ const usoDesenhar$0=function(){const b=$("#admbox");if(!b||S._admAba!=="uso")return;const d=S.adm.uso;
   if(!d){b.innerHTML=`<p class="hint">Carregando…</p>`;return}
   if(d.erro){b.innerHTML=/admin_painel|PGRST202|42883|function/i.test(d.erro)?`<p class="hint">O painel ainda não está ligado no banco. Rode uma vez o arquivo <b>tools/painel-uso.sql</b> do repositório no Supabase (SQL Editor › New query › colar › Run). Depois disso os números começam a aparecer.</p>`:`<p class="erro-t">Não deu para carregar agora.</p>`;return}
   const dias=Array.isArray(d.dias)?d.dias:[],hj=hojeSP(),dh=dias.find(x=>x.dia===hj)||{aparelhos:0,aberturas:0,materias:0};const u7=dias.filter(x=>x.dia>=somaDias(hj,-6));
@@ -89,5 +97,7 @@ function usoDesenhar(){const b=$("#admbox");if(!b||S._admAba!=="uso")return;cons
   const sc=Array.isArray(d.secoes)?d.secoes:[];if(sc.length)h+=`<b class="cm-h">Matérias lidas por seção</b>${usoBarras(sc,x=>secNome(x.secao||"politica"),x=>+x.n||0)}`;
   const tp=Array.isArray(d.top)?d.top:[];if(tp.length)h+=`<b class="cm-h">Mais lidas</b><ol class="uso-t">${tp.map(x=>{const p=pautaById(x.pid);return `<li><span>${esc(p?(p.neutro||{}).titulo:x.pid)}</span><b>${x.n}</b></li>`}).join("")}</ol>`;
   const org=Array.isArray(d.origem)?d.origem:[];if(org.length)h+=`<p class="hint">Como abrem: ${org.map(x=>`${x.origem==="app"?"app instalado":x.origem==="site"?"navegador":x.origem==="link"?"link compartilhado":esc(x.origem||"?")} ${x.n}`).join(" · ")}. Compartilhamentos no período: ${d.compartilhamentos||0}.</p>`;
-  h+=`<p class="hint">Contagem anônima: o Prumo não guarda quem leu, só um número aleatório por aparelho.</p>`;b.innerHTML=h}
+  h+=`<p class="hint">Contagem anônima: o Prumo não guarda quem leu, só um número aleatório por aparelho.</p>`;b.innerHTML=h};
+  /* 087 */ const usoDesenhar$1=function(){const r=usoDesenhar$0.apply(this,arguments);try{const b=$("#admbox");if(b&&S._admAba==="uso"&&!$("#uso-esp")){b.insertAdjacentHTML("beforeend",`<div id="uso-esp"></div>`);if(S.adm.esp)espDesenhar();else espCarregar()}}catch(e){}return r};
+  return usoDesenhar$1.apply(this,a)}
 

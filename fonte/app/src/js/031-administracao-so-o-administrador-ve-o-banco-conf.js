@@ -7,9 +7,13 @@ function abrirAdmin(...a){
   /* 142 */ const abrirAdmin$1=function(aba){const r=abrirAdmin$0.apply(this,arguments);try{const sg=document.querySelector("#layer .segs[role=tablist]")||document.querySelector(".sheet .segs[role=tablist]");
   if(sg&&!sg.querySelector('[data-admaba="app"]')){sg.classList.add("tl142-segs");const b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.dataset.admaba="app";b.textContent="App";b.setAttribute("aria-selected",String(S._admAba==="app"));sg.appendChild(b)}}catch(e){}return r};
   return abrirAdmin$1.apply(this,a)}
-async function adminCarregar(){const k=S._admAba;if(!k||!S.db)return;if(k==="capa"){await carregarCapaFixa(true);adminDesenhar();return}if(k==="uso"){await usoCarregar();return}const rpc={pessoas:"admin_membros",convites:"admin_convites",denuncias:"admin_denuncias",erros:"admin_erros"}[k];
-  try{S.adm[k]=await S.db.rpc(rpc)||[];if(k==="erros")carregarErrosResp()}catch(e){const b=$("#admbox");if(b)b.innerHTML=`<p class="erro-t">Não deu para carregar agora.</p>`;return}adminDesenhar()}
-function adminDesenhar(){const b=$("#admbox"),k=S._admAba;if(!b||!k)return;if(k==="uso"){usoDesenhar();return}const L=S.adm[k]||[];const nm=u=>u?esc(S.membros[u]?.nome||"?"):"—";let h="";
+function adminCarregar(...a){
+  /* 031 */ const adminCarregar$0=async function(){const k=S._admAba;if(!k||!S.db)return;if(k==="capa"){await carregarCapaFixa(true);adminDesenhar();return}if(k==="uso"){await usoCarregar();return}const rpc={pessoas:"admin_membros",convites:"admin_convites",denuncias:"admin_denuncias",erros:"admin_erros"}[k];
+  try{S.adm[k]=await S.db.rpc(rpc)||[];if(k==="erros")carregarErrosResp()}catch(e){const b=$("#admbox");if(b)b.innerHTML=`<p class="erro-t">Não deu para carregar agora.</p>`;return}adminDesenhar()};
+  /* 142 */ const adminCarregar$1=async function(){if(S._admAba==="app")return tl142Carrega();return adminCarregar$0.apply(this,arguments)};
+  return adminCarregar$1.apply(this,a)}
+function adminDesenhar(...a){
+  /* 031 */ const adminDesenhar$0=function(){const b=$("#admbox"),k=S._admAba;if(!b||!k)return;if(k==="uso"){usoDesenhar();return}const L=S.adm[k]||[];const nm=u=>u?esc(S.membros[u]?.nome||"?"):"—";let h="";
   if(k==="pessoas"){const q=norm($("#admq")?.value||"");const l=L.filter(m=>!q||norm(m.nome+" "+(m.email||"")).includes(q));
     h=`<input class="field" id="admq" type="search" placeholder="Buscar nome ou e-mail" value="${esc($("#admq")?.value||"")}"><p class="hint">${L.filter(m=>!m.excluido_em).length} pessoas no Prumo. Para redefinir a senha de alguém, use o e-mail no painel do Supabase (Authentication › Users).</p><ul class="adml">${l.map(m=>`<li><div><b>${esc(m.nome)}</b>${m.papel==="admin"?` <em class="tag">admin</em>`:""}${m.suspenso_em?` <em class="tag bad">suspensa</em>`:""}${m.excluido_em?` <em class="tag">excluída</em>`:""}<span>${esc(m.email||"")}</span><span>entrou ${fmtD(m.criado_em)}${m.convidado_por?" · convite de "+nm(m.convidado_por):""} · ${m.amigos} ${m.amigos===1?"amigo":"amigos"} · convites ${m.convites_usados}/${m.papel==="admin"?"∞":m.cota_convites}</span></div>${m.excluido_em||m.papel==="admin"?"":`<div class="admb"><button type="button" class="btn ghost amg-b" data-admcota="${esc(m.uid)}">+1 convite</button><button type="button" class="btn ghost amg-b ${m.suspenso_em?"":"perigo"}" data-admsusp="${esc(m.uid)}" data-on="${m.suspenso_em?0:1}">${m.suspenso_em?"Reativar":"Suspender"}</button></div>`}</li>`).join("")}</ul>`}
   if(k==="convites"){const ag=Date.now(),ab=L.filter(c=>!c.usado_em&&Date.parse(c.expira_em)>ag),us=L.filter(c=>c.usado_em).slice(0,30);
@@ -18,14 +22,19 @@ function adminDesenhar(){const b=$("#admbox"),k=S._admAba;if(!b||!k)return;if(k=
   if(k==="denuncias")h=L.length?`<ul class="adml">${L.map(d=>`<li class="${d.status==="aberta"?"":"feito"}"><div><b>${d.tipo==="comentario"?"Comentário":d.tipo==="mensagem"?"Mensagem":"Pessoa"} de ${nm(d.alvo)}</b>${d.status!=="aberta"?` <em class="tag">${esc(d.status)}</em>`:""}${d.texto?`<span class="q">“${esc(d.texto)}”</span>`:""}<span>denunciado por ${nm(d.de)} · ${fmtD(d.criado_em)}${d.motivo?" · "+esc(d.motivo):""}</span></div>${d.status==="aberta"?`<div class="admb">${d.tipo==="comentario"?`<button type="button" class="btn ghost amg-b perigo" data-admapag="${esc(d.alvo)}" data-cid="${esc(d.ref)}" data-id="${esc(d.id)}">Apagar comentário</button>`:""}${d.alvo?`<button type="button" class="btn ghost amg-b perigo" data-admsusp="${esc(d.alvo)}" data-on="1">Suspender</button>`:""}<button type="button" class="btn ghost amg-b" data-admden="${esc(d.id)}" data-st="resolvida">Resolvida</button><button type="button" class="btn ghost amg-b" data-admden="${esc(d.id)}" data-st="descartada">Descartar</button></div>`:""}</li>`).join("")}</ul>`:`<div class="empty" style="padding:14px 0"><b>Nenhuma denúncia</b></div>`;
   if(k==="erros")h=L.length?`<ul class="adml">${L.map(e=>{const r=S.errosResp?.[e.id]||{};const st=r.status||e.status;return `<li><div><b>${esc(e.titulo||e.pid||"")}</b><span class="q">“${esc(e.texto)}”</span><span>${nm(e.uid)} · ${fmtD(e.at)} · ${esc(st==="corrigido"?"corrigido":st==="mantido"?"conferido, sem erro":st==="em_analise"?"em análise":"aguardando a rodada")}${r.resposta?" · "+esc(r.resposta):""}</span></div></li>`}).join("")}</ul>`:`<div class="empty" style="padding:14px 0"><b>Nenhum aviso de erro</b></div>`;
   if(k==="capa")h=capaAdminHTML();
-  b.innerHTML=h;const q=$("#admq");if(q&&!q._w){q._w=1;q.addEventListener("input",()=>{const p=q.selectionStart;adminDesenhar();const n=$("#admq");if(n){n.focus();try{n.setSelectionRange(p,p)}catch(e){}}})}}
+  b.innerHTML=h;const q=$("#admq");if(q&&!q._w){q._w=1;q.addEventListener("input",()=>{const p=q.selectionStart;adminDesenhar();const n=$("#admq");if(n){n.focus();try{n.setSelectionRange(p,p)}catch(e){}}})}};
+  /* 142 */ const adminDesenhar$1=function(){if(S._admAba==="app")return tl142Desenha();return adminDesenhar$0.apply(this,arguments)};
+  return adminDesenhar$1.apply(this,a)}
 async function adminAcao(rpc,args,ok){try{await S.db.rpc(rpc,args);if(ok)toast(ok);adminCarregar()}catch(e){toast("Não deu agora: "+(e&&e.message||"erro"))}}
 async function abrirBloqueados(){if(precisaConta())return;let r=[];try{r=(await S.db.rpc("meus_bloqueios"))||[]}catch(e){toast("Não deu para abrir agora.");return}
   r.forEach(x=>{if(!S.membros[x.uid])S.achados[x.uid]=x.nome});const l=r.map(x=>x.uid);S.bloq=l.slice();
   sheet("Pessoas bloqueadas",l.length?`<ul class="amgl">${l.map(u=>`<li>${avatar(u)}<span class="amg-n"><b>${esc(nomeDe(u))}</b></span><button type="button" class="btn ghost amg-b" data-desbloq="${esc(u)}">Desbloquear</button></li>`).join("")}</ul>`:`<div class="empty" style="padding:14px 0"><b>Ninguém bloqueado</b></div>`)}
 async function desbloquear(u,b){if(b)b.disabled=true;try{await S.db.rpc("desbloquear",{p_uid:u});S.bloq=S.bloq.filter(x=>x!==u);toast(nomeDe(u)+" foi desbloqueado.");abrirBloqueados()}catch(e){if(b)b.disabled=false;toast("Não deu para desbloquear agora.")}}
 function confirmarDesfazer(u){sheet("Desfazer amizade?",`<p style="margin:0;font-size:15px;line-height:1.5">Você e ${esc(nomeDe(u))} deixam de ver as curtidas, os votos e os comentários um do outro, e não dá mais para trocar mensagens. A conversa antiga continua aqui. Dá para pedir amizade de novo depois.</p><button type="button" class="btn perigo" data-desfazerok="${esc(u)}">Desfazer amizade</button><button type="button" class="btn ghost" data-close>Cancelar</button>`)}
-async function desfazerAmizade(u){closeLayer();try{await S.db.rpc("desfazer_amizade",{p_uid:u});S.amigos.delete(u);if(THREAD===u){THREAD=null;if(TST>0){TST--;voltarH(1)}}rerenderAll();toast("Amizade desfeita.")}catch(e){toast("Não deu para desfazer agora.")}}
+function desfazerAmizade(...a){
+  /* 031 */ const desfazerAmizade$0=async function(u){closeLayer();try{await S.db.rpc("desfazer_amizade",{p_uid:u});S.amigos.delete(u);if(THREAD===u){THREAD=null;if(TST>0){TST--;voltarH(1)}}rerenderAll();toast("Amizade desfeita.")}catch(e){toast("Não deu para desfazer agora.")}};
+  /* 081 */ const desfazerAmizade$1=async function(){const r=await desfazerAmizade$0.apply(this,arguments);try{pubRedesenha();setTimeout(pubCarregar,600)}catch(e){}return r};
+  return desfazerAmizade$1.apply(this,a)}
 function abrirConvite(){if(precisaConta())return;
   sheet("Convidar alguém",`<p style="margin:0;font-size:15px;line-height:1.5">Gere um link e mande para a pessoa: ela cria a conta por ali e vocês já entram como amigos.</p><p class="hint" style="margin:0">Cada convite vale para uma pessoa, por 7 dias.</p><div id="cvcota" class="hint"></div><div id="cvbox" style="display:flex;flex-direction:column;gap:8px"><button type="button" class="btn" data-gerarconvite>Gerar convite</button></div><div id="cvmeus"></div>`);
   carregarMeusConvites()}
@@ -42,7 +51,10 @@ async function gerarConvite(){const bx=$("#cvbox");if(bx)bx.innerHTML=`<p class=
   catch(e){const m=String(e&&(e.message+" "+e.code));if($("#cvbox"))$("#cvbox").innerHTML=/sem convites|54001/.test(m)?`<p class="erro-t">Seus convites acabaram. Peça mais ao Pedro.</p>`:`<p class="erro-t">${/demais|54000/.test(m)?"Você já tem muitos convites sem uso. Espere alguém usar um deles.":"Não deu para gerar o convite agora."}</p><button type="button" class="btn" data-gerarconvite>Tentar de novo</button>`;return}
   carregarMeusConvites()}
 async function copiarConvite(){const l=S._cvlink;if(!l)return;try{await navigator.clipboard.writeText(l);toast("Link copiado.")}catch(e){const i=$("#cvurl");if(i){i.focus();i.select()}toast("Selecione e copie o link.")}}
-function enviarConvite(){}
+function enviarConvite(...a){
+  /* 092 */ const enviarConvite$1=async function(){const l=S._cvlink;if(!l)return;
+  abrirEnvioFora({titulo:"Mandar convite",texto:`Entre no *Prumo News* com o meu convite: as notícias do dia, curtas e sem viés, e a gente conversa sobre elas por lá.\n\n${l}`,url:l})};
+  return enviarConvite$1.apply(this,a)}
 function abrirPrivacidade(...a){
   /* 031 */ const abrirPrivacidade$0=function(){sheet("Política de privacidade",`<div class="priv" style="display:flex;flex-direction:column;gap:8px">
   <h4>O que o Prumo guarda</h4><p>Seu nome e e-mail; suas curtidas, votos, comentários e leituras; o quiz; as mensagens; as guardadas e as notas; o histórico de leitura; as preferências do app; e os avisos de erro que você manda.</p>
@@ -59,11 +71,14 @@ function abrirPrivacidade(...a){
   const box=document.querySelector("#layer .priv");if(box){const h=[...box.querySelectorAll("h4")].find(x=>/O que o Prumo não faz/.test(x.textContent));[...el.childNodes].forEach(n=>h?box.insertBefore(n,h):box.appendChild(n))}}catch(e){}return r};
   return abrirPrivacidade$1.apply(this,a)}
 function abrirExcluir(){if(!S.uid)return;sheet("Excluir minha conta",`<p style="margin:0;font-size:15px;line-height:1.5">Isso apaga a sua conta e tudo o que é seu no Prumo: login, curtidas, votos, comentários, quiz, guardadas, notas, histórico e preferências. As mensagens que você trocou continuam com a outra pessoa, com o seu nome trocado por “Conta excluída”.</p><p style="margin:0;font-size:15px"><b>Não tem volta.</b></p><p class="erro-t" id="exerro" role="alert" hidden></p><button type="button" class="btn perigo" data-excluirok>Excluir para sempre</button><button type="button" class="btn ghost" data-close>Cancelar</button>`)}
-async function excluirConta(b){if(!S.db)return;if(b)b.disabled=true;
+function excluirConta(...a){
+  /* 031 */ const excluirConta$0=async function(b){if(!S.db)return;if(b)b.disabled=true;
   try{await S.db.rpc("excluir_conta")}catch(e){if(b)b.disabled=false;mostraErro("#exerro","Não deu para excluir agora. Tente de novo.");return}
   try{S.db&&S.db.fechar()}catch(e){}try{await sbCliente()?.auth.signOut({scope:"local"})}catch(e){}
   limparLocalConta();try{localStorage.removeItem("prumo-auth")}catch(e){}
-  try{sessionStorage.setItem("prumo-excluida","1")}catch(e){}location.reload()}
+  try{sessionStorage.setItem("prumo-excluida","1")}catch(e){}location.reload()};
+  /* 091 */ const excluirConta$1=async function(b){if(!S.db)return;if(b)b.disabled=true;await apagarMeusArquivos();return excluirConta$0.apply(this,arguments)};
+  return excluirConta$1.apply(this,a)}
 function abrirAmigosPost(pid){const at=atividadeAmigos(pid);
   sheet("Amigos nesta notícia",at.length?`<ul class="clist">${at.map(({u,ac})=>`<li>${avatar(u)}<div><span><b>${esc(nomeDe(u))}</b></span><i>${esc(ac.join(" · "))}</i></div><button type="button" class="c-a conv" data-conversa="${esc(u)}">Conversar</button></li>`).join("")}</ul>`:`<div class="empty" style="padding:18px 0"><b>Nenhum amigo por aqui ainda</b></div>`)}
 function abrirEscolhaLista(pid){if(precisaConta())return;const am=amigosL();if(!am.length)return;
@@ -183,7 +198,19 @@ function abrirDormente(...a){
   }catch(e){}return r};
   /* 168 */ const abrirDormente$3=function(){const r=abrirDormente$2.apply(this,arguments);try{cm168AsLink()}catch(e){}return r};
   return abrirDormente$3.apply(this,a)}
-function cobSegue(tema,on){const k=norm(tema);const m=PREF.seguindo||(PREF.seguindo={});if(on)m[k]=tema;else delete m[k];if(on&&PREF.silenciados)delete PREF.silenciados[k];salvarPrefs();uso(on?"seguir_cob":"deixar_cob")}
+function cobSegue(...a){
+  /* 031 */ const cobSegue$0=function(tema,on){const k=norm(tema);const m=PREF.seguindo||(PREF.seguindo={});if(on)m[k]=tema;else delete m[k];if(on&&PREF.silenciados)delete PREF.silenciados[k];salvarPrefs();uso(on?"seguir_cob":"deixar_cob")};
+  /* 158 */ const cobSegue$1=function(){const r=cobSegue$0.apply(this,arguments);try{mt158SegPinta();mt158Salva()}catch(e){}return r};
+  /* 168 */ const cobSegue$2=function(tema,on){const r=cobSegue$1.apply(this,arguments);try{if(on&&!(S.uid&&S.membro)&&Date.now()-CM168_SEGAVISO>1500){CM168_SEGAVISO=Date.now();
+    /* 20/11 (testador): o aviso escuro cobria o título da cobertura e o link "Ver a cobertura"; agora vai em linha,
+       logo abaixo do botão tocado (sem botão por perto, continua o aviso) */
+    setTimeout(()=>{const b=CM168_ULT&&document.contains(CM168_ULT)&&Date.now()-CM168_ULTT<2000?CM168_ULT:null;
+      if(b){const v=b.parentElement&&b.parentElement.querySelector(":scope>.cm168-nota");if(v)v.remove();
+        b.insertAdjacentHTML("afterend",`<p class="cm168-nota hint" role="status">Seguindo neste aparelho. <button type="button" class="link" data-entrar>Entre</button> para levar a qualquer celular e ver em “Coberturas que sigo”.</p>`)}
+      else toast("Seguindo neste aparelho. Entre para levar a qualquer celular e ver em “Coberturas que sigo”.","Entrar",()=>{try{closeLayer()}catch(e){}abrirLogin()})},30)}}catch(e){}return r};
+  /* 183 */ const cobSegue$3=function(tema){const r=cobSegue$2.apply(this,arguments);try{const k=norm(tema),m=PREF.cobSemAviso;
+    if(m&&typeof m==="object")Object.keys(m).forEach(pid=>{const p=pautaById(pid);if(norm(m[pid])===k||(p&&norm(temaDe(p))===k))delete m[pid]})}catch(e){}return r};
+  return cobSegue$3.apply(this,a)}
 function cobSegStrip(){if(FILTRO!=="tudo")return "";const ps=(FEED.pautas||[]).filter(p=>seguido(p)&&!silenciado(p)&&!(PREF.ocultas||[]).includes(secOf(p)));if(!ps.length)return "";
   ps.sort((a,b)=>tms(ultimaAtualizacao(b)||b.hora)-tms(ultimaAtualizacao(a)||a.hora));
   return `<div class="gut"><span class="segs-h">Do que você segue</span><div class="segs">${ps.slice(0,12).map(p=>{const nv=(NOVAS.has(p.id)&&!LIDAS.has(p.id))||ATUALIZADAS.has(p.id);return `<button type="button" class="segc" data-cobpag="${esc(p.id)}"><b>${esc((p.neutro||{}).titulo)}</b><span>${nv?"<i></i>":""}${p.status==="ao_vivo"?"Ao vivo · ":""}${esc(quando(ultimaAtualizacao(p)||p.hora))}</span></button>`}).join("")}</div></div>`}
@@ -201,8 +228,12 @@ function capaFrase(t,n){t=String(t||"").trim();if(t.length<=n)return t;const fr=
 function capaChapeu(p){return (/^Outros/.test(p.subtema||"")?"":p.subtema)||p.tag||secNome(secOf(p))}
 var FOTO_OK=/^https:\/\/([a-z0-9-]+\.)*(ebc\.com\.br|wikimedia\.org|staticflickr\.com|flickr\.com|unsplash\.com|pexels\.com|senado\.leg\.br|camara\.leg\.br|gov\.br|stf\.jus\.br|tse\.jus\.br)\//i;
 function fotoSrc(u){const m=typeof u==="string"&&u.match(/^https:\/\/upload\.wikimedia\.org\/wikipedia\/([a-z]+)\/([0-9a-f])\/([0-9a-f]{2})\/([^/?#]+\.(?:jpe?g|png|webp))$/i);return m?`https://upload.wikimedia.org/wikipedia/${m[1]}/thumb/${m[2]}/${m[3]}/${m[4]}/960px-${m[4]}`:u}
-function fotoErro(img,feed){const o=img.getAttribute("data-orig");if(o&&img.getAttribute("src")!==o){img.removeAttribute("data-orig");img.loading="eager";img.setAttribute("src",o);return}
-  if(!img.dataset.arq){try{const alt=fotoReserva(img);if(alt){img.dataset.arq="1";img.loading="eager";img.alt=alt.alt||"";const c=img.parentNode&&img.parentNode.querySelector("[data-credfull]");if(c){c.dataset.credfull=alt.credito;c.dataset.credcurto=creditoCurto(alt.credito);c.textContent=creditoCurto(alt.credito);c.title=alt.credito}img.setAttribute("src",fotoSrc(alt.url));return}}catch(e){}}const c=img.parentNode;if(c){if(feed)c.classList.remove("fcv");else{c.classList.remove("foto");const cr=c.querySelector(".cred");if(cr)cr.remove()}}img.remove()}
+function fotoErro(...a){
+  /* 031 */ const fotoErro$0=function(img,feed){const o=img.getAttribute("data-orig");if(o&&img.getAttribute("src")!==o){img.removeAttribute("data-orig");img.loading="eager";img.setAttribute("src",o);return}
+  if(!img.dataset.arq){try{const alt=fotoReserva(img);if(alt){img.dataset.arq="1";img.loading="eager";img.alt=alt.alt||"";const c=img.parentNode&&img.parentNode.querySelector("[data-credfull]");if(c){c.dataset.credfull=alt.credito;c.dataset.credcurto=creditoCurto(alt.credito);c.textContent=creditoCurto(alt.credito);c.title=alt.credito}img.setAttribute("src",fotoSrc(alt.url));return}}catch(e){}}const c=img.parentNode;if(c){if(feed)c.classList.remove("fcv");else{c.classList.remove("foto");const cr=c.querySelector(".cred");if(cr)cr.remove()}}img.remove()};
+  /* 131 */ const fotoErro$1=function(img,feed){const c=img&&img.parentNode;const r=fotoErro$0.apply(this,arguments);
+  if(feed&&c&&img.parentNode!==c)mc1106Conserta(c);return r};
+  return fotoErro$1.apply(this,a)}
 function fotoImg(f,cls,feed,cedo){const src=fotoSrc(f.url);return `<img${cls?` class="${cls}"`:""} src="${escU(src)}"${src!==f.url?` data-orig="${escU(f.url)}"`:""} alt="${esc(f.alt||"")}" ${cedo?'loading="eager" fetchpriority="high"':'loading="lazy"'} decoding="async" referrerpolicy="no-referrer" onload="this.classList.add('ok')" onerror="fotoErro(this${feed?",1":""})">`}
 function fotoDe(p){const f=p&&p.foto;if(f&&typeof f==="object"&&typeof f.url==="string"&&FOTO_OK.test(f.url))return f;return fotoArquivo(p)}
 const APP_VERSAO="%%VERSAO%%";
@@ -224,9 +255,20 @@ async function carregarFotosArq(){try{const r=await fetch("fotos-arquivo.json",{
   finally{document.documentElement.classList.remove("ab141-sem-arq")}}  // 141: a manchete volta ao formato dela (ver 000-pre-carga.js)
 function capaArte(p,cls,cred){const f=fotoDe(p);if(!f)return `<span class="${cls} paper" data-sec="${esc(secOf(p))}">${svgOf(p.imagem)}</span>`;
   return `<span class="${cls} paper foto" data-sec="${esc(secOf(p))}"><span class="ill">${svgOf(p.imagem)}</span>${fotoImg(f,"",0,!!cred)}${cred&&f.credito?credHTML(f.credito,"cred"):""}</span>`}
-function indTile(x){const seta={sobe:"▲",desce:"▼",estavel:"▬"};const em=x.variacao||x.dir?`<em class="${esc(x.dir||"estavel")}">${seta[x.dir]||""} ${esc(x.variacao||"")}</em>`:"";
+function indTile(...a){
+  /* 031 */ const indTile$0=function(x){const seta={sobe:"▲",desce:"▼",estavel:"▬"};const em=x.variacao||x.dir?`<em class="${esc(x.dir||"estavel")}">${seta[x.dir]||""} ${esc(x.variacao||"")}</em>`:"";
   const sp=grSpark(x),miolo=`<span>${esc(x.nome)}</span><b>${esc(x.valor)}</b>${em}${sp}`;
-  return x.id?`<button type="button" class="ind-t" data-indg="${esc(x.id)}" aria-label="${esc(x.nome)}: ${esc(x.valor)}. Ver gráfico">${miolo}</button>`:`<div class="ind-t">${miolo}</div>`}
+  return x.id?`<button type="button" class="ind-t" data-indg="${esc(x.id)}" aria-label="${esc(x.nome)}: ${esc(x.valor)}. Ver gráfico">${miolo}</button>`:`<div class="ind-t">${miolo}</div>`};
+  /* 063 */ const indTile$1=function(x){let h=indTile$0.apply(this,arguments);try{const d=x&&x.data&&/^\d{4}-\d{2}-\d{2}/.test(x.data)?x.data.slice(0,10):"";if(d){const w=new Date(d+"T12:00:00Z").toLocaleDateString("pt-BR",{weekday:"short",timeZone:"UTC"}).replace(".","");const dias=Math.round((Date.parse(hojeSP()+"T12:00:00Z")-Date.parse(d+"T12:00:00Z"))/864e5);const lab=d===hojeSP()?"hoje":dias<7?`${w} (${+d.slice(8,10)})`:new Date(d+"T12:00:00Z").toLocaleDateString("pt-BR",{day:"numeric",month:"short",timeZone:"UTC"}).replace(".","").replace(" de "," ");h=h.replace(/<\/(button|div)>$/,`<small class="ind-d">${esc(lab)}</small></$1>`)}}catch(e){}return h};
+  /* 150 */ const indTile$2=function(x){const h=indTile$1.apply(this,arguments);try{const at=IND_AUTO&&IND_AUTO.atualizado;
+  if(x&&/^(dolar|ibovespa|euro)$/.test(x.id||"")&&at&&String(at).slice(0,10)===hojeSP()){const m=String(at).match(/T(\d{2}):(\d{2})/);if(m)return h.replace('<small class="ind-d">hoje</small>',`<small class="ind-d">hoje, ${+m[1]}h${m[2]}</small>`)}}catch(e){}return h};
+  /* 159 */ const indTile$3=function(x){let h=indTile$2.apply(this,arguments);try{if(!x||!GR_PP[x.id])return h;let em=null,dt=null;
+    if(x.id==="selic"){const s=ca159Selic(x);if(s){em=`<em class="${s.dir} ca159-neu">${CA159_SETA[s.dir]} ${esc(s.t)}</em>`;dt="Copom, "+ca159DiaMes(s.d)}}
+    else if(!x.variacao){const m=ca159Mes(x);if(m)em=`<em class="${m.dir} ca159-neu">${CA159_SETA[m.dir]} ${esc(m.t)}${m.mi>=0?` <small>vs ${esc(GR_MES[m.mi])}</small>`:""}</em>`}
+    if(em)h=h.replace(/<em class="[a-z]+">[^<]*<\/em>/,em);else h=h.replace(/<em class="([a-z]+)">/,'<em class="$1 ca159-neu">');
+    if(dt)h=h.replace(/<small class="ind-d">[^<]*<\/small>/,`<small class="ind-d">${esc(dt)}</small>`);
+    if(x.id==="selic"&&em){const s=ca159Selic(x);h=h.replace(/aria-label="([^"]*)\. Ver gráfico"/,`aria-label="$1, ${s.t==="mantida"?"mantida":"mudou ("+s.t+" ponto)"} na reunião do Copom de ${esc(ca159DiaMes(s.d,true))}. Ver gráfico"`)}}catch(e){}return h};
+  return indTile$3.apply(this,a)}
 function lente(){return PREF.lente==="direita"||PREF.lente==="esquerda"?PREF.lente:"neutro"}
 function versao(p,L){L=L||lente();const n=p.neutro||{};const v=L!=="neutro"&&p[L]&&typeof p[L]==="object"&&p[L].titulo?p[L]:null;
   return {titulo:String((v||n).titulo||""),texto:String((v||n).texto||""),lado:v?L:"neutro",tem:!!v}}
@@ -348,7 +390,9 @@ function dataCurta(d){try{return new Date(d+"T12:00:00Z").toLocaleDateString("pt
 function calendarioDe(sec,n){const hj=hojeSP();return (Array.isArray(FEED?.calendario)?FEED.calendario:[]).filter(c=>c&&c.secao===sec&&c.data&&((c.ate||c.data)>=hj)).sort((a,b)=>String(a.data).localeCompare(String(b.data))).slice(0,n||8)}
 function calPeriodo(c){const a=dataCurta(c.data);if(!c.ate||c.ate===c.data)return a;const b=dataCurta(c.ate),ma=a.split(" de "),mb=b.split(" de ");return ma.length===2&&mb.length===2&&ma[1]===mb[1]?ma[0]+" a "+b:a+" a "+b}
 function calHTML(l){return `<ul class="sh4-cal">${l.map(c=>`<li><time>${esc(calPeriodo(c))}</time><span>${esc(c.texto)}${c.tipo?`<em>${esc(c.tipo)}</em>`:""}</span></li>`).join("")}</ul>`}
-function indPainel(){}
+function indPainel(...a){
+  /* 184 */ const indPainel$1=function(){return ""};
+  return indPainel$1.apply(this,a)}
 function secHub(sec){if(!FEED||FILTRO[0]==="_")return "";if(!SECF||SECF.sec!==sec)SECF={sec,sub:"",uf:""};
   const todas=pautasDa(sec);if(!todas.length)return "";const ordem=((FEED.taxonomia||{})[sec]||[]);
   const cont={};todas.forEach(p=>{const k=p.subtema||"Outros";cont[k]=(cont[k]||0)+1});const ks=Object.keys(cont).sort((a,b)=>{const ia=ordem.indexOf(a),ib=ordem.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)});

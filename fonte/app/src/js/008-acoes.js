@@ -12,17 +12,33 @@ const FILA={};
 function emFila(k,fn){const p=(FILA[k]||Promise.resolve()).catch(()=>{}).then(fn);FILA[k]=p;return p}
 /* update() do banco mescla no servidor (null apaga a chave) e cria o documento se não existir */
 async function gravarMapa(path,campo,k,val,corpoPronto){const db=S.db;if(!db)throw new Error("sem conta");const corpo=corpoPronto?{[campo]:corpoPronto}:campo?{[campo]:{[k]:val}}:{[k]:val};return emFila(path,()=>db.doc(path).update(corpo))}
-async function toggleLike(pid){uso("curtir");vibrar(8);
+function toggleLike(...a){
+  /* 008 */ const toggleLike$0=async function(pid){uso("curtir");vibrar(8);
   if(precisaConta())return;const on=!socialOf(pid).likes.includes(S.uid);const sn=snapById(pid);
   const val=on?{at:Date.now(),snap:sn?{id:pid,titulo:sn.titulo||"",secao:sn.secao||""}:{id:pid}}:null;
   pend("curtidas",pid,val);recalcSoc("curtidas");updateSocial(pid);refiltrar();
   try{await gravarMapa("curtidas/"+S.uid,"itens",pid,val)}catch(e){desfazPend("curtidas",pid);updateSocial(pid);refiltrar();toast("Não deu para marcar agora. Tente de novo.")}
-}
+};
+  /* 099 */ const toggleLike$1=function(pid){const antes=!!(S.uid&&socialOf(pid).likes.includes(S.uid));const r=toggleLike$0.apply(this,arguments);try{if(!antes&&S.uid)vp99Pop(document.querySelector(`[id="p-${pid}"] .acts [data-a="like"]`))}catch(e){}return r};
+  /* 156 */ const toggleLike$2=function(pid){let real=null;try{if(S.uid)real=socialOf(pid).likes.includes(S.uid)}catch(e){}
+  if(real!==null&&fd156Offline()){const atual=pid in FD156_GOSTEI?FD156_GOSTEI[pid]:real,quer=!atual;
+    if(quer===real){delete FD156_GOSTEI[pid];toast(quer?"Sem conexão: a curtida continua.":"Curtida desfeita.")}else{FD156_GOSTEI[pid]=quer;toast(quer?"Sem conexão: a curtida vai ser enviada quando a internet voltar.":"Sem conexão: a curtida vai ser tirada quando a internet voltar.")}
+    fd156Grava();fd156Marca(pid,quer);return}
+  return toggleLike$1.apply(this,arguments)};
+  return toggleLike$2.apply(this,a)}
 
-function shareCard(s,attrs=""){return `<button type="button" class="share paper" data-sec="${esc(s?.secao||"politica")}" ${attrs}>${svgOf(s?.imagem)}<div><span>${esc(secNome(s?.secao||"politica"))} · ${esc(s?.tag)}</span><b>${esc(s?.titulo)}</b></div></button>`}
+function shareCard(...a){
+  /* 008 */ const shareCard$0=function(s,attrs=""){return `<button type="button" class="share paper" data-sec="${esc(s?.secao||"politica")}" ${attrs}>${svgOf(s?.imagem)}<div><span>${esc(secNome(s?.secao||"politica"))} · ${esc(s?.tag)}</span><b>${esc(s?.titulo)}</b></div></button>`};
+  /* 211 */ const shareCard$1=function(s,attrs){const h=shareCard$0.apply(this,arguments);try{const p=s&&s.id&&typeof pautaById==="function"?pautaById(s.id):null;
+  const f=p&&typeof fotoDe==="function"?fotoDe(p):null;if(!f||!f.url)return h;
+  const i=h.indexOf("<svg"),j=h.indexOf("</svg>",i);if(i<0||j<0)return h;
+  /* sem a foto (rede, site da foto fora do ar) volta o desenho */
+  return h.slice(0,i)+`<span class="sh211-f"><img src="${esc(f.url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="var s=this.parentNode;s.nextElementSibling&&(s.nextElementSibling.hidden=false);s.remove()"></span><span class="sh211-d" hidden>${h.slice(i,j+6)}</span>`+h.slice(j+6)}catch(e){return h}};
+  return shareCard$1.apply(this,a)}
 function snapLeve(pid){const s=snapById(pid);if(!s)return {id:pid};return {id:s.id||pid,secao:s.secao||"",tag:s.tag||"",titulo:s.titulo||"",texto:String(s.texto||"").slice(0,320),imagem:s.imagem||null,links:arrL(s.links).slice(0,1)}}
 var GD008_T={},GD008_FILA={};
-async function toggleSave(pid,desfazer){uso("guardar");
+function toggleSave(...a){
+  /* 008 */ const toggleSave$0=async function(pid,desfazer){uso("guardar");
   if(precisaConta())return;
   /* 20/11 (testador): dois toques rápidos guardavam e já tiravam ("Removida das guardadas") */
   if(!desfazer&&Date.now()-(GD008_T[pid]||0)<700)return;GD008_T[pid]=Date.now();
@@ -35,7 +51,9 @@ async function toggleSave(pid,desfazer){uso("guardar");
   if(navigator.onLine===false){GD008_FILA[pid]=val;toast(on?"Sem conexão: guardada neste aparelho; vai para a sua conta quando a internet voltar.":"Sem conexão: sai das guardadas quando a internet voltar.");return}
   toast(on?"Guardada":"Removida das guardadas",on?"Desfazer":"",on?()=>toggleSave(pid,true):null);
   try{await gravarMapa(`data/users/${S.uid}/salvos`,"itens",pid,val)}catch(e){if(navigator.onLine===false){GD008_FILA[pid]=val;return}if(on)delete S.salvos[pid];else S.salvos[pid]=antS;updateSocial(pid);if(VIEW==="saved")renderSaved();toast("Não deu para guardar agora. Tente de novo.")}
-}
+};
+  /* 099 */ const toggleSave$1=function(pid){if(!vp99EhPost(pid))return toggleSave$0.apply(this,arguments);return vp99Salvar(pid)};
+  return toggleSave$1.apply(this,a)}
 addEventListener("online",()=>{const f=GD008_FILA;GD008_FILA={};Object.keys(f).forEach(pid=>{try{if(S.uid)gravarMapa(`data/users/${S.uid}/salvos`,"itens",pid,f[pid]).catch(()=>{GD008_FILA[pid]=f[pid]})}catch(e){}})});
 function openLinks(pid){uso("fontes");const p=pautaById(pid)||{links:arrL(snapById(pid)?.links)};sheet("Ler nas fontes",`<ul class="rows">${arrL(p.links).map(l=>`<li><span>${esc(nomeFonte(l.fonte))}</span><a href="${escU(l.url)}" target="_blank" rel="noopener">${esc(l.titulo)}</a></li>`).join("")}</ul>`)}
 function openMenu(pid){uso("menu_post");

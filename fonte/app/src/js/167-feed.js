@@ -14,7 +14,7 @@ function fd167Primeiro(){try{const l=(LOTE&&LOTE.lista&&LOTE.lista.length?LOTE.l
 /* primeiro item não visto das Últimas que não é a notícia do 1º cartão (se só houver ela, fica ela) */
 function fd167Ult(){try{const r=igLista("_ult"),pr=fd167Primeiro();const its=r.itens||[];
   const ok=its.filter(x=>fd156Id(x.pid)!==pr);const i=ok.find(x=>!ULT_VISTOS.has(ultKey(x)))||its.find(x=>!ULT_VISTOS.has(ultKey(x)))||ok[0]||its[0];return i||null}catch(e){return null}}
-_vp156Ult=function(){const i=fd167Ult();return i&&i.pid};
+
 {const _vp167=vn112Primeira;vn112Primeira=function(sec){const r=_vp167.apply(this,arguments);try{
   if(sec==="_ult"){const i=fd167Ult();if(i)return {p:pautaById(i.pid),t:i.txt||""};return r}
   /* Em 5 min: a miniatura usa outra notícia quando a primeira já é o 1º cartão ou a das Últimas (só dentro do desenho do topo) */
@@ -51,8 +51,6 @@ function fd167Rodape(){try{const p=document.querySelector("#extra .foot p");if(!
 /* lista "Outras notícias": a hora da breve, quando a rodada manda (campo "hora") */
 function fd167BreveHora(){try{document.querySelectorAll("#extra .brv-b[data-breve]").forEach(bt=>{const b=(window.BREVES||[])[+bt.dataset.breve];const sp=bt.nextElementSibling;
   if(!b||!sp||sp.querySelector(".fd167-bh")||!tms(b.hora))return;sp.insertAdjacentHTML("beforeend",`<span class="fd167-bh"> · ${esc(quando(b.hora))}</span>`)})}catch(e){}}
-
-{const _cr167=carregarRodadas;carregarRodadas=async function(){const r=await _cr167.apply(this,arguments);fd167Rodape();return r}}
 
 /* ---- comentários: retorno pula linha no celular (só a seta publica); quebras de linha aparecem ---- */
 var FD167_TOQUE=(()=>{try{return matchMedia("(pointer:coarse)").matches}catch(e){return false}})();
@@ -100,11 +98,8 @@ function fd167Cancela(at){const l=fd156CmtLe();const i=l.findIndex(x=>String(x.a
   fd167Pend();toast("Comentário cancelado.")}
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-fd167cx]");if(!b)return;e.stopPropagation();fd167Cancela(b.dataset.fd167cx)},true);
 /* o Cancelar do aviso cancela o último guardado e atualiza a conversa */
-fd156CmtCancela=function(){const l=fd156CmtLe();const x=l[l.length-1];if(x)fd167Cancela(x.at)};
-{const _cg167=fd156CmtGuarda;fd156CmtGuarda=function(){const r=_cg167.apply(this,arguments);if(r)setTimeout(fd167Pend,0);return r}}
-{const _ce167=fd156CmtEnvia;fd156CmtEnvia=async function(){try{return await _ce167.apply(this,arguments)}finally{fd167Pend()}}}
+
 /* a conversa redesenhada (comentário novo, apagado, etc.) recoloca o pendente e tira a menção repetida */
-{const _ag167=fd156Agrupa;fd156Agrupa=function(){const r=_ag167.apply(this,arguments);fd167SemMencao();fd167Pend();return r}}
 
 /* ---- voltar do celular: refaz o caminho das abas ---- */
 var FD167_ABAS=["capa","feed","msgs","busca","me"],FD167_PILHA=[];

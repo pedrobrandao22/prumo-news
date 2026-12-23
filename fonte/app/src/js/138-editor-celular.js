@@ -138,9 +138,6 @@ window.addEventListener("keydown",e=>{if(!e.target||e.target.id!=="ed132-corpo"|
 /* ===== MB05: acentos, ditado e autocorreção ===== */
 window.addEventListener("compositionstart",e=>{if(e.target&&e.target.closest&&e.target.closest("#ed132-corpo"))MB138.comp=true},true);
 window.addEventListener("compositionend",e=>{if(e.target&&e.target.closest&&e.target.closest("#ed132-corpo")){MB138.comp=false;setTimeout(()=>{try{if(!MB138.comp){qx135Norm();cr137Depois();mb138Revela()}}catch(_){}},0)}},true);
-{const _md=cr137Md;cr137Md=function(e){if(MB138.comp||e&&e.isComposing)return false;return _md.apply(this,arguments)}}
-{const _n=qx135Norm;qx135Norm=function(){if(MB138.comp)return;return _n.apply(this,arguments)}}
-{const _d=qx135DivP;qx135DivP=function(){if(MB138.comp)return;return _d.apply(this,arguments)}}
 
 /* ===== MB06: toques que não fecham o teclado ===== */
 ["pointerdown","mousedown"].forEach(k=>document.addEventListener(k,e=>{const t=e.target;if(t&&t.closest&&t.closest("#layer > .ed132 .ed132-bar,#layer > .ed132 .ed132-menu,#layer > .ed132 .cr137-pl")&&!t.closest("input,textarea"))e.preventDefault()},true));

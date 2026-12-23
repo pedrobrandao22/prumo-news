@@ -103,7 +103,6 @@ async function lt134AssTroca(autor,serie,b){if(precisaConta()||LT134.v13!==true|
 /* o tipo novo nas Notificações (só com a v13) */
 try{NT124_TIPOS.push(["colunas_seguidas","Séries e colunistas que você assina","Coluna nova de quem você escolheu ser avisado, sem seguir a pessoa","✎",0]);
   NT124_PLURAL.colunas_seguidas=["coluna nova de série assinada","colunas novas de séries assinadas"]}catch(e){}
-{const _nt=nt124Tipos;nt124Tipos=function(){const l=_nt.apply(this,arguments);return LT134.v13===true?l:l.filter(t=>t[0]!=="colunas_seguidas")}}
 {const _nc=nt124Cat;nt124Cat=function(x){return /^lt134c:/.test(String(x&&x.k||""))?"colunas_seguidas":_nc.apply(this,arguments)}}
 
 /* ===== 4. comentários: selo "Autora" e destaques ===== */

@@ -24,8 +24,6 @@ function fd156NomeCob(p){const et=cobEtapaAtual(p)||"";if(!et)return "";if(!FD15
 try{if(typeof VP99_BM==="string")ICON.save=VP99_BM.replace(' aria-hidden="true"',"")}catch(e){}
 
 /* ---- frases do carrossel e do Em 5 min: sem a que só repete o título ---- */
-{const _fs156=ssFrasesSociais;ssFrasesSociais=function(p,L){const r=_fs156.apply(this,arguments);try{if(!Array.isArray(r)||r.length<2)return r;const tit=versao(p,L).titulo||"";
-  const f=r.filter(t=>!fd156IgualTitulo(t,tit));return f.length?f:r}catch(e){return r}}}
 
 /* ---- carrossel: a tela que só tinha a fonte vira o pé do gráfico anterior; pontinhos do total real ---- */
 function fd156SoFonte(sl){if(!sl||!sl.classList.contains("pag"))return false;const hs=[...sl.querySelectorAll(".hint")];if(!hs.length)return false;
@@ -41,7 +39,6 @@ function fd156Track(t){try{if(!t||!t.closest(".post.vn-cn"))return;let mudou=fal
 /* antes de paginar: num gráfico com selo (ex.: "Aprovado"), a fonte vai para a linha do selo e não ocupa altura a mais */
 function fd156FonteNoSelo(t){try{if(!t||!t.closest(".post.vn-cn"))return;t.querySelectorAll(".acv").forEach(g=>{const r=g.querySelector(":scope>.acv-res"),h=g.querySelector(":scope>.hint:last-child");
   if(r&&h&&/^Fonte/i.test(h.textContent.trim())){const w=document.createElement("span");w.className="fd156-selo";r.before(w);w.appendChild(r);h.classList.add("fd156-fsel");w.appendChild(h)}})}catch(e){}}
-{const _pt156=paginarTrack;paginarTrack=function(t){fd156FonteNoSelo(t);const r=_pt156.apply(this,arguments);fd156Track(t);return r}}
 
 /* ---- topo do cartão: o subtema corta com reticências e a hora fica sempre à vista (não passa por baixo do "•••") ---- */
 function fd156Cartao(el){try{if(!el||el.dataset.fd156)return;el.dataset.fd156="1";const sub=el.querySelector(":scope>.ph .ph-sub");
@@ -65,7 +62,9 @@ function fd156Id(id){return String(id||"").split("#")[0]}
   const ps=(igLista(sec).ps||[]).filter(p=>!FD156_EXCL.has(fd156Id(p.id)));const p=ps.find(p=>!SEEN.has(seenKey(p)))||ps[0];
   /* 21/11: troca também no "sem repetir" do 150, senão o destaque da notícia que ficou no círculo não sumia */
   if(p){FD156_EXCL.add(fd156Id(p.id));try{if(typeof SR150_USADAS!=="undefined"&&SR150_USADAS){SR150_USADAS.delete(r.p.id);SR150_USADAS.add(p.id)}}catch(e){}return {p,t:versao(p,lente()).titulo}}}catch(e){}return r}}
-function _vp156Ult(){}
+function _vp156Ult(...a){
+  /* 167 */ const _vp156Ult$1=function(){const i=fd167Ult();return i&&i.pid};
+  return _vp156Ult$1.apply(this,a)}
 function fd156Rotulos(){try{document.querySelectorAll("#secs [data-sec-story][aria-label]").forEach(b=>{const a=b.getAttribute("aria-label");
   const n=a.replace(/\b1 notícias\b/,"1 notícia").replace(/\b1 não vistas\b/,"1 não vista");if(n!==a)b.setAttribute("aria-label",n)})}catch(e){}}
 
@@ -89,7 +88,8 @@ lt148Emenda=function(){if(lt148Emenda.t)return;lt148Emenda.t=1;
 /* ---- comentários ---- */
 var FD156_FOCO=0;
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest('.acts [data-a="cmt"],.addc,.sg-a[data-a="cmt"]');if(b)FD156_FOCO=Date.now()},true);
-function fd156Agrupa(){try{const ul=document.querySelector("#cbox .clist");if(!ul||ul._fd156)return;ul._fd156=1;
+function fd156Agrupa(...a){
+  /* 156 */ const fd156Agrupa$0=function(){try{const ul=document.querySelector("#cbox .clist");if(!ul||ul._fd156)return;ul._fd156=1;
   const lis=[...ul.children].filter(x=>x.tagName==="LI");const ultimo={};/* nome -> último li de topo desse nome */const fimDe=new Map();
   lis.forEach(li=>{const sp=li.querySelector(":scope>div>span");const b=sp&&sp.querySelector("b");if(!sp||!b)return;const nm=b.textContent.trim();
     const tx=sp.textContent.slice(b.textContent.length).replace(/^\s+/,"");const m=/^@(.+?)\s/.exec(tx+" ");let alvo=null,quem="";
@@ -103,7 +103,9 @@ function fd156Agrupa(){try{const ul=document.querySelector("#cbox .clist");if(!u
       if(!ph){ph=document.createElement("li");ph.className="fd156-apag";ph.innerHTML=`<div><span><i>Comentário apagado</i></span></div>`;li.before(ph);fimDe.set("apag:"+q,ph)}
       const fim=fimDe.get(ph)||ph;if(fim!==li)fim.after(li);fimDe.set(ph,li);li.classList.add("fd156-resp");
       if(!li.querySelector(".fd156-rt")){const i=li.querySelector(":scope>div");if(i)i.insertAdjacentHTML("afterbegin",`<small class="fd156-rt">respondendo a ${esc(q)}</small>`)}}
-    else{ultimo[nm]=li}})}catch(e){}}
+    else{ultimo[nm]=li}})}catch(e){}};
+  /* 167 */ const fd156Agrupa$1=function(){const r=fd156Agrupa$0.apply(this,arguments);fd167SemMencao();fd167Pend();return r};
+  return fd156Agrupa$1.apply(this,a)}
 function fd156Comentarios(){const inp=document.getElementById("ctext");if(!inp)return;
   try{if(innerWidth<360&&/^Escreva um comentário/.test(inp.getAttribute("placeholder")||""))inp.setAttribute("placeholder","Comentar…")}catch(e){}
   if(Date.now()-FD156_FOCO<2000){FD156_FOCO=0;try{inp.focus({preventScroll:true})}catch(e){try{inp.focus()}catch(_){}}}
@@ -121,11 +123,6 @@ function fd156Offline(){return typeof navigator!=="undefined"&&navigator.onLine=
 /* 19/11 (testador): sem internet, o losango marca na hora e o 2º toque desfaz o que está na fila */
 function fd156Marca(pid,on){try{document.querySelectorAll('[data-a="like"]').forEach(b=>{const dono=b.closest('[id^="p-"],.sheet,.story,.sg');if(dono&&dono.id&&dono.id!=="p-"+pid)return;if(!dono||!dono.id){const ss=b.closest("[data-pid]");if(!ss||ss.dataset.pid!==String(pid))return}
   b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")})}catch(e){}}
-{const _tk156=toggleLike;toggleLike=function(pid){let real=null;try{if(S.uid)real=socialOf(pid).likes.includes(S.uid)}catch(e){}
-  if(real!==null&&fd156Offline()){const atual=pid in FD156_GOSTEI?FD156_GOSTEI[pid]:real,quer=!atual;
-    if(quer===real){delete FD156_GOSTEI[pid];toast(quer?"Sem conexão: a curtida continua.":"Curtida desfeita.")}else{FD156_GOSTEI[pid]=quer;toast(quer?"Sem conexão: a curtida vai ser enviada quando a internet voltar.":"Sem conexão: a curtida vai ser tirada quando a internet voltar.")}
-    fd156Grava();fd156Marca(pid,quer);return}
-  return _tk156.apply(this,arguments)}}
 function fd156Envia(){const ps=Object.keys(FD156_GOSTEI);if(!ps.length||fd156Offline())return;/* espera as curtidas do servidor (S.amigosOk vem junto) para comparar */if(!S.amigosOk){clearTimeout(fd156Envia.t);fd156Envia.t=setTimeout(fd156Envia,1000);return}setTimeout(()=>{if(fd156Offline())return;let n=0;ps.forEach(pid=>{if(!(pid in FD156_GOSTEI))return;const q=FD156_GOSTEI[pid];delete FD156_GOSTEI[pid];
   try{if(S.uid&&socialOf(pid).likes.includes(S.uid)!==q){toggleLike(pid);n++}}catch(e){}});fd156Grava();if(n)try{toast(n===1?"Conexão de volta: a curtida foi enviada.":"Conexão de volta: as curtidas foram enviadas.")}catch(e){}},600)}
 addEventListener("online",fd156Envia);
@@ -140,12 +137,18 @@ var FD156_PID=null;
 function fd156CmtLe(){try{return JSON.parse(localStorage.getItem("fd156cq")||"[]")||[]}catch(e){return []}}
 function fd156CmtGrava(l){try{localStorage.setItem("fd156cq",JSON.stringify(l))}catch(e){}}
 /* o texto que voltou para a caixa vai para a fila; a caixa fica vazia */
-function fd156CmtGuarda(){try{const i=document.getElementById("ctext");const t=i&&i.value.trim();if(!t||!FD156_PID||!S.uid)return false;
+function fd156CmtGuarda(...a){
+  /* 156 */ const fd156CmtGuarda$0=function(){try{const i=document.getElementById("ctext");const t=i&&i.value.trim();if(!t||!FD156_PID||!S.uid)return false;
   const l=fd156CmtLe();l.push({pid:FD156_PID,texto:t,uid:S.uid,at:Date.now()});fd156CmtGrava(l);i.value="";
-  const b=document.querySelector("#cform .sendc");if(b)b.disabled=true;try{if(typeof cm106Ajusta==="function")cm106Ajusta(i)}catch(e){}return true}catch(e){return false}}
+  const b=document.querySelector("#cform .sendc");if(b)b.disabled=true;try{if(typeof cm106Ajusta==="function")cm106Ajusta(i)}catch(e){}return true}catch(e){return false}};
+  /* 167 */ const fd156CmtGuarda$1=function(){const r=fd156CmtGuarda$0.apply(this,arguments);if(r)setTimeout(fd167Pend,0);return r};
+  return fd156CmtGuarda$1.apply(this,a)}
 /* Cancelar: tira o último da fila e devolve o texto para a caixa, se ela ainda estiver aberta */
-function fd156CmtCancela(){}
-async function fd156CmtEnvia(){if(fd156Offline()||!S.uid||typeof gravarMapa!=="function")return;const l=fd156CmtLe();if(!l.length)return;
+function fd156CmtCancela(...a){
+  /* 167 */ const fd156CmtCancela$1=function(){const l=fd156CmtLe();const x=l[l.length-1];if(x)fd167Cancela(x.at)};
+  return fd156CmtCancela$1.apply(this,a)}
+function fd156CmtEnvia(...a){
+  /* 156 */ const fd156CmtEnvia$0=async function(){if(fd156Offline()||!S.uid||typeof gravarMapa!=="function")return;const l=fd156CmtLe();if(!l.length)return;
   const fica=[];let n=0;
   for(const x of l){if(x.uid!==S.uid){fica.push(x);continue}
     const cid=Date.now().toString(36)+Math.random().toString(36).slice(2,6);let sn=null;try{sn=snapById(x.pid)}catch(e){}
@@ -153,6 +156,8 @@ async function fd156CmtEnvia(){if(fd156Offline()||!S.uid||typeof gravarMapa!=="f
     try{CPEND[S.uid+"\u0001"+cid]={v,t:Date.now()};S.cmts=montarCmts(S._cmtDocs);S._reCmt&&S._reCmt(true);updateSocial(x.pid)}catch(e){}
     try{await gravarMapa("comentarios/"+S.uid,"itens",cid,v);n++}
     catch(e){try{delete CPEND[S.uid+"\u0001"+cid];S.cmts=montarCmts(S._cmtDocs);S._reCmt&&S._reCmt(true);updateSocial(x.pid)}catch(_){}fica.push(x)}}
-  fd156CmtGrava(fica);if(n)try{toast(n===1?"Conexão de volta: o comentário foi enviado.":"Conexão de volta: "+n+" comentários enviados.")}catch(e){}}
+  fd156CmtGrava(fica);if(n)try{toast(n===1?"Conexão de volta: o comentário foi enviado.":"Conexão de volta: "+n+" comentários enviados.")}catch(e){}};
+  /* 167 */ const fd156CmtEnvia$1=async function(){try{return await fd156CmtEnvia$0.apply(this,arguments)}finally{fd167Pend()}};
+  return fd156CmtEnvia$1.apply(this,a)}
 addEventListener("online",()=>setTimeout(fd156CmtEnvia,900));
 setTimeout(()=>{try{if(fd156CmtLe().length)fd156CmtEnvia()}catch(e){}},4000);

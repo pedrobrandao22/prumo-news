@@ -149,7 +149,9 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;let 
   if(t.closest("[data-crsemnt]")){e.stopPropagation();CR.pid=null;criarDesenha();return}
   if(b=t.closest("[data-crnts]")){e.stopPropagation();if(CR){CR.pid=b.dataset.crnts;closeLayer();setTimeout(criarDesenha,30)}return}
   if(t.closest("[data-crpub]")){e.stopPropagation();criarPublicar();return}},true);
-function criarMenu(){}
+function criarMenu(...a){
+  /* 152 */ const criarMenu$1=function(){if(precisaConta())return;cp152Abre()};
+  return criarMenu$1.apply(this,a)}
 /* fechar o criador com algo escrito: pergunta antes */
 function confirmaDescartar(){const b=$("#layer .cr-x");if(b&&!b.classList.contains("conf")){b.classList.add("conf");b.innerHTML="Descartar?";setTimeout(()=>{if(b.isConnected){b.classList.remove("conf");b.innerHTML=ICON.close}},2500);return false}closeLayer._ok=true;return true}
 /* botão + no topo do Feed */

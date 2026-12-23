@@ -70,9 +70,6 @@ async function votarValor(pid,val){if(precisaConta())return false;pend("votos",p
 function usRespostas(id,k,q){return (S.msgsIn||[]).filter(m=>m.tipo==="resp_story"&&m.pid==="u:"+id&&m.snap&&m.snap.q!=null&&(k==null||(m.snap.k!=null?+m.snap.k===+k:m.snap.q===String(q||"").slice(0,80))))}
 function usAddN(x,k){const ref=x.id+"#"+k;return PUB.itens.filter(y=>y.tipo==="story"&&y.estilo&&(y.estilo.itens||[]).some(i=>i.t==="add"&&i.ref===ref)).length}
 function usLembretes(){try{return JSON.parse(localStorage.getItem("prumo-lembretes")||"[]")}catch(e){return []}}
-{const _ui61=usItensHTML;usItensHTML=function(x){const it=(x.estilo&&x.estilo.itens)||[];const novos=it.map((e,k)=>[e,k]).filter(([e])=>ED_VIVOS.includes(e.t)&&!["enq","nt"].includes(e.t));
-  const h=_ui61.call(this,{...x,estilo:{...x.estilo,itens:it.filter(e=>!novos.some(n=>n[0]===e))}});
-  return h+novos.map(([e,k])=>`<div class="ce-el us-it us-fg" data-k="${k}" style="left:${(+e.x||.5)*100}%;top:${(+e.y||.5)*100}%;transform:translate(-50%,-50%) rotate(${+e.r||0}deg) scale(${Math.max(.3,Math.min(6,+e.s||1))})">${edFigHTML(e,true,x,k)}</div>`).join("")}}
 const usX=b=>pubDe(b.dataset.usperg||b.dataset.usquiz||b.dataset.uslem||b.dataset.usslid||b.dataset.usadd||"");
 const usRefaz=x=>{const box=$("#layer .us2-its");if(box&&x)box.innerHTML=usItensHTML(x)};
 setInterval(()=>{document.querySelectorAll("#layer .fg-cd[data-ate],#layer2 .fg-cd[data-ate]").forEach(d=>{d.innerHTML=edCdTxt(+d.dataset.ate)})},1000);

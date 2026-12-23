@@ -14,8 +14,6 @@ function cb183Avisa(pid){return !cb183Mudas()[pid]}
 function cb183Liga(pid,on){const p=pautaById(pid);const m=PREF.cobSemAviso&&typeof PREF.cobSemAviso==="object"?PREF.cobSemAviso:(PREF.cobSemAviso={});
   if(on)delete m[pid];else m[pid]=(p&&temaDe(p))||pid;salvarPrefs();uso(on?"cob_avisos_on":"cob_avisos_off")}
 /* deixar de seguir (ou voltar a seguir) recomeça com os avisos ligados */
-{const _cs183=cobSegue;cobSegue=function(tema){const r=_cs183.apply(this,arguments);try{const k=norm(tema),m=PREF.cobSemAviso;
-    if(m&&typeof m==="object")Object.keys(m).forEach(pid=>{const p=pautaById(pid);if(norm(m[pid])===k||(p&&norm(temaDe(p))===k))delete m[pid]})}catch(e){}return r}}
 
 /* Atividade e bolinha: sem os avisos das coberturas desligadas */
 
@@ -40,6 +38,3 @@ document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
   const tema=temaDe(p);toast(on?`Avisos de “${tema}” ligados`:`Avisos de “${tema}” desligados. Ela continua no seu feed.`,on?"":"Desfazer",on?null:()=>{cb183Liga(pid,true);cb183Pinta(pid);try{atDot()}catch(er){}})},true);
 
 /* Perfil › "Coberturas que sigo": marca as que estão com avisos desligados (tocar no nome abre a página, com o interruptor) */
-{const _as183=mt158AbreSeguidas;mt158AbreSeguidas=function(){const r=_as183.apply(this,arguments);try{const m=cb183Mudas();
-    document.querySelectorAll(".mt158-cl .mt158-cn[data-cobpag]").forEach(b=>{if(!m[b.dataset.cobpag])return;const s=b.parentNode&&b.parentNode.querySelector("small");
-      if(s&&!s.querySelector(".cb183-mudo"))s.insertAdjacentHTML("beforeend",` · <span class="cb183-mudo">avisos desligados</span>`)})}catch(e){}return r}}

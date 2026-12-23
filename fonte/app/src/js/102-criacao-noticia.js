@@ -24,8 +24,11 @@ const cn102Num=v=>{if(typeof v==="number")return isFinite(v)?v:NaN;let s=String(
   if(/,/.test(s))s=s.replace(/\./g,"").replace(",",".");else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");const n=+s;return isFinite(n)?n:NaN};
 const cn102Fmt=(v,max)=>{try{return (+v).toLocaleString("pt-BR",{maximumFractionDigits:max==null?2:max})}catch(e){return String(v)}};
 /* fonte: link https vira link; o resto é só o nome da fonte */
-function cn102Fonte(fu){fu=cn102S(fu,300).trim();if(!fu)return null;let u=/^www\./i.test(fu)?"https://"+fu:fu;const ok=/^https:\/\//i.test(u)?edUrlOk(u):"";
-  return ok?{u:ok,n:edDom(ok)}:{u:"",n:fu.slice(0,80)}}
+function cn102Fonte(...a){
+  /* 102 */ const cn102Fonte$0=function(fu){fu=cn102S(fu,300).trim();if(!fu)return null;let u=/^www\./i.test(fu)?"https://"+fu:fu;const ok=/^https:\/\//i.test(u)?edUrlOk(u):"";
+  return ok?{u:ok,n:edDom(ok)}:{u:"",n:fu.slice(0,80)}};
+  /* 106 */ const cn102Fonte$1=function(fu){const s=String(fu==null?"":fu).trim();if(s&&!/^[a-z][a-z0-9+.-]*:/i.test(s)&&!/^www\./i.test(s)&&/^[^\s\/@]+\.[a-z]{2,}(?:[\/?#]\S*)?$/i.test(s))return cn102Fonte$0.call(this,"https://"+s);return cn102Fonte$0.apply(this,arguments)};
+  return cn102Fonte$1.apply(this,a)}
 /* tudo o que vem de outro membro passa por aqui */
 function cn102Limpa(c){if(!c||typeof c!=="object"||Array.isArray(c))return null;const k=["nt","rel","ana","enq"].includes(c.k)?c.k:null;if(!k)return null;
   const o={v:1,k,tit:cn102S(c.tit,120).trim(),fu:cn102S(c.fu,300).trim()};
@@ -37,8 +40,11 @@ function cn102Limpa(c){if(!c||typeof c!=="object"||Array.isArray(c))return null;
       if(t==="ind"){dd.ind=cn102S(d.ind,30);dd.val=cn102S(d.val,24);dd.var=cn102S(d.var,16);dd.dir=["sobe","desce","estavel"].includes(d.dir)?d.dir:"";dd.dt=/^\d{4}-\d{2}-\d{2}$/.test(d.dt||"")?d.dt:"";if(!dd.val)dd.val=s.length?cn102Fmt(s[s.length-1]):""}
       if(t==="ind"?dd.val:s.length>=2)o.d=dd}}
   return o}
-function cn102De(x){const es=x&&x.estilo;if(!es||typeof es!=="object")return null;if(es._cn102!==undefined)return es._cn102;const c=cn102Limpa(es.cn);
-  try{Object.defineProperty(es,"_cn102",{value:c,enumerable:false,configurable:true})}catch(e){}return c}
+function cn102De(...a){
+  /* 102 */ const cn102De$0=function(x){const es=x&&x.estilo;if(!es||typeof es!=="object")return null;if(es._cn102!==undefined)return es._cn102;const c=cn102Limpa(es.cn);
+  try{Object.defineProperty(es,"_cn102",{value:c,enumerable:false,configurable:true})}catch(e){}return c};
+  /* 182 */ const cn102De$1=function(){const c=cn102De$0.apply(this,arguments);return c&&FT182_CN[c.k]&&ft182Esc(FT182_CN[c.k])?null:c};
+  return cn102De$1.apply(this,a)}
 /* título + corpo no texto do post */
 function cn102Texto(cn,corpo){const t=String(cn.tit||"").trim(),c=String(corpo||"").trim();return ((t?t+(c?"\n\n":""):"")+c).slice(0,2200)}
 function cn102Corpo(x,cn){const t=String(x.texto||"");if(cn&&cn.tit&&t.indexOf(cn.tit)===0)return t.slice(cn.tit.length).replace(/^\s*\n/,"").replace(/^\n/,"");return t}
@@ -98,8 +104,14 @@ function cn102Novo(k){return {v:1,k,tit:"",corpo:"",q:k==="rel"?cn102Hoje():"",f
 /* lista de notícias com a arte da edição */
 
 /* tela vazia do post: o que publicar vem antes da galeria */
-function cn102InicioHTML(){return `<div class="cn102-ini"><p class="cn102-h">O que você quer publicar?</p><div class="cn102-cards">${CN102_KS.map(([k,,t,d])=>`<button type="button" class="cn102-card cn102-c-${k}" data-cn102ini="${k}"${k==="nt"?" data-edsont":""}>${CN102_SVG(CN102_ICO[k])}<b>${esc(t)}</b><small>${esc(d)}</small></button>`).join("")}</div>
-  <div class="cn102-mais"><button type="button" class="cn102-chip" data-edsotexto>${CN102_SVG(CN102_ICO.tx)}Só texto</button><div id="ce-rascs"></div></div></div>`}
+function cn102InicioHTML(...a){
+  /* 102 */ const cn102InicioHTML$0=function(){return `<div class="cn102-ini"><p class="cn102-h">O que você quer publicar?</p><div class="cn102-cards">${CN102_KS.map(([k,,t,d])=>`<button type="button" class="cn102-card cn102-c-${k}" data-cn102ini="${k}"${k==="nt"?" data-edsont":""}>${CN102_SVG(CN102_ICO[k])}<b>${esc(t)}</b><small>${esc(d)}</small></button>`).join("")}</div>
+  <div class="cn102-mais"><button type="button" class="cn102-chip" data-edsotexto>${CN102_SVG(CN102_ICO.tx)}Só texto</button><div id="ce-rascs"></div></div></div>`};
+  /* 123 */ const cn102InicioHTML$1=function(){let h=cn102InicioHTML$0.apply(this,arguments);try{const n=cs123RascLe().length;
+  h=h.replace(/(<div class="cn102-cards">[\s\S]*?)(<\/div>)/,(m,a,z)=>a+`<button type="button" class="cn102-card cs123-cardc" data-cs123ini>${CN102_SVG(CS123_IC.col)}<b>Escrever coluna</b><small>${n?`${n} ${n===1?"rascunho":"rascunhos"} guardado${n===1?"":"s"}`:"Texto longo com título, como um artigo"}</small></button>`+z)}catch(e){}return h};
+  /* 137 */ const cn102InicioHTML$2=function(){let h=cn102InicioHTML$1.apply(this,arguments);try{const tem=ed132RascLe().length||ED132.agend.length||(PUB.itens||[]).some(x=>x&&x.autor===S.uid&&cs123Col(x));
+  if(tem&&h.indexOf("data-cr137hub")<0)h=h.replace(/(<button type="button" class="cn102-card cs123-cardc"[\s\S]*?<\/button>)/,`$1<button type="button" class="cr137-hubl" data-cr137hub>Minhas colunas <small>rascunhos, agendadas e publicadas</small><i aria-hidden="true">›</i></button>`)}catch(e){}return h};
+  return cn102InicioHTML$2.apply(this,a)}
 
 /* ===== 4. formulário de cada tipo ===== */
 function cn102Fotos(P){return `<div class="cn102-fts" aria-label="Fotos">${P.fotos.map((f,i)=>`<span class="cn102-ft"><button type="button" data-cn102ed="${i}" aria-label="Editar a foto ${i+1}"><canvas data-cfpc="${i}" width="160"></canvas></button><button type="button" class="cn102-ftx" data-cn102tira="${i}" aria-label="Tirar a foto ${i+1}">${CN102_SVG(CN102_ICO.x)}</button></span>`).join("")}
@@ -232,7 +244,10 @@ function cn102StoryComNt(pid,tx){const p=pautaById(pid);if(!p||!ED||ED.modo!=="s
   edDesenha();edAdd({t:"nt",pid,tit:versao(p,lente()).titulo,y:tx?.52:.45,s:1.15});vibrar&&vibrar(6)}
 function cn102StoryNt(pid,tx){if(precisaConta())return;if(PUB.on===false){toast("Publicar ainda não está ligado no Prumo.");return}if($("#layer").innerHTML)closeLayer();uso("noticia_no_story");
   setTimeout(()=>{criarAbrir("story");let n=0;(function w(){if(ED&&ED.modo==="story"&&$("#layer .ce")){cn102StoryComNt(pid,tx);return}if(n++<60)setTimeout(w,50)})()},60)}
-function cn102PostParaStory(){const P=ED&&ED.po;if(!P||!P.pid)return;const pid=P.pid,tx=String(P.cn&&P.cn.corpo||"").trim();ED=null;closeLayer._ok=true;closeLayer();closeLayer._ok=false;cn102StoryNt(pid,tx)}
+function cn102PostParaStory(...a){
+  /* 102 */ const cn102PostParaStory$0=function(){const P=ED&&ED.po;if(!P||!P.pid)return;const pid=P.pid,tx=String(P.cn&&P.cn.corpo||"").trim();ED=null;closeLayer._ok=true;closeLayer();closeLayer._ok=false;cn102StoryNt(pid,tx)};
+  /* 190 */ const cn102PostParaStory$1=function(){if(sg190Esc())return;return cn102PostParaStory$0.apply(this,arguments)};
+  return cn102PostParaStory$1.apply(this,a)}
 document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;let b;
   if(b=t.closest("[data-cn102envp]")){e.stopPropagation();e.preventDefault();const pid=b.dataset.cn102envp;closeLayer();setTimeout(()=>cn102Comeca("nt",{pid}),$("#layer .story")?280:60);return}
   if(b=t.closest("[data-cn102envs]")){e.stopPropagation();e.preventDefault();const pid=b.dataset.cn102envs;closeLayer();setTimeout(()=>cn102StoryNt(pid),60);return}},true);

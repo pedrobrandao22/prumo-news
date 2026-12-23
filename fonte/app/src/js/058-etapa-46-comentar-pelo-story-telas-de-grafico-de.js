@@ -6,7 +6,6 @@ function igVisDe(...a){
   return igVisDe$1.apply(this,a)}
 function igComVis(ps){const out=[];ps.forEach(p=>{out.push(p);if(igVisDe(p))out.push({...p,id:p.id+"#v",__vis:true})});return out}
 
-openSecStory=function(sec){uso("story");ST={sec,ordem:secsStory().map(s=>s.id)};igSet(sec,"novo");drawStory()};
 function igNum(v,c){return Number(v).toLocaleString("pt-BR",{minimumFractionDigits:c,maximumFractionDigits:c})}
 function igVisHTML(...a){
   /* 058 */ const igVisHTML$0=function(v){const t=`<span class="sgv-t">${esc(v.titulo||"")}</span>`;

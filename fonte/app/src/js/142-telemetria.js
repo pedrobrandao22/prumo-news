@@ -93,9 +93,16 @@ function tl142GuardaUso(){try{const o={};Object.entries(TL142.uso).forEach(([k,n
 (function(){try{const o=JSON.parse(tl142Ls(TL142_LS.uso)||"null");if(o&&typeof o==="object")Object.entries(o).forEach(([k,n])=>{if(/^[0-9]{4}-[0-9]{2}-[0-9]{2}\|[a-z][a-z0-9_]{1,39}$/.test(k)&&+n>0)TL142.uso[k]=Math.min(200,+n)})}catch(e){}})();
 {const _u=uso;uso=function(k){const r=_u.apply(this,arguments);try{if(typeof k==="string")tl142Conta(k)}catch(e){}return r}}
 if(typeof reagir==="function"){const _rg=reagir;reagir=function(){try{tl142Conta("reagir_msg")}catch(e){}return _rg.apply(this,arguments)}}
-function tl142ContaIns(t,row){const rs=Array.isArray(row)?row:[row];rs.forEach(x=>{if(!x||typeof x!=="object")return;
+function tl142ContaIns(...a){
+  /* 142 */ const tl142ContaIns$0=function(t,row){const rs=Array.isArray(row)?row:[row];rs.forEach(x=>{if(!x||typeof x!=="object")return;
   if(t==="publicacoes"){const col=x.estilo&&typeof x.estilo==="object"&&x.estilo.coluna&&typeof x.estilo.coluna==="object";const tp=/^[a-z]{2,12}$/.test(String(x.tipo||""))?x.tipo:"post";tl142Conta("publicar_"+(col?"coluna":tp))}
-  else if(t==="pub_reacoes"){const tp=String(x.tipo||"");tl142Conta(tp==="comentario"?"comentar":tp==="curtida"?"curtir_post":"reagir_post")}})}
+  else if(t==="pub_reacoes"){const tp=String(x.tipo||"");tl142Conta(tp==="comentario"?"comentar":tp==="curtida"?"curtir_post":"reagir_post")}})};
+  /* 184 */ const tl142ContaIns$1=function(t,row){if(t!=="publicacoes")return tl142ContaIns$0.apply(this,arguments);
+  const resto=[];(Array.isArray(row)?row:[row]).forEach(x=>{const es=x&&typeof x==="object"&&x.estilo&&typeof x.estilo==="object"?x.estilo:null;
+    const k=es&&es.cn&&typeof es.cn==="object"&&/^[a-z]{2,8}$/.test(String(es.cn.k||""))?String(es.cn.k):"";
+    if(k)tl142Conta("publicar_cn_"+k);else if(es&&es.rp&&typeof es.rp==="object"){/* o repost já conta como vn_repostar/vn_citar (112) */}else resto.push(x)});
+  return resto.length?tl142ContaIns$0.call(this,t,resto):undefined};
+  return tl142ContaIns$1.apply(this,a)}
 function tl142PatchSB(c){try{if(!c||c.__tl142||typeof c.from!=="function")return c;c.__tl142=1;const _f=c.from;
   c.from=function(t){const b=_f.apply(this,arguments);try{if((t==="publicacoes"||t==="pub_reacoes")&&b&&typeof b.insert==="function"){const _i=b.insert;b.insert=function(row){try{tl142ContaIns(t,row)}catch(e){}return _i.apply(this,arguments)}}}catch(e){}return b}}catch(e){}return c}
 {const _s=sbCliente;sbCliente=function(){return tl142PatchSB(_s.apply(this,arguments))}}
@@ -140,7 +147,6 @@ setTimeout(()=>tl142EsperaCapa(0),400);
 function tl142Liga(on){if(on){tl142Ls(TL142_LS.off,null);TL142.v15=null;TL142.iniciado=false;setTimeout(tl142Inicia,300)}
   else{tl142Ls(TL142_LS.off,"1");TL142.fila={};TL142.uso={};TL142.acoes=[];[TL142_LS.ap,TL142_LS.uso,TL142_LS.dia].forEach(k=>tl142Ls(k,null))}}
 function tl142PrivHTML(){const on=!tl142Desligado();return `<div class="card tl142-priv"><b>Privacidade</b><div class="tl142-pl"><p class="hint">O Prumo registra erros e contagens de uso anônimas para melhorar o app. Nunca guarda o que você escreve, nem seu nome ou e-mail.</p><button type="button" class="tl142-sw${on?" on":""}" role="switch" aria-checked="${on}" aria-label="Registrar erros e uso anônimos" data-tl142sw><i></i></button></div></div>`}
-{const _aj=ajustesHTML;ajustesHTML=function(){let h=_aj.apply(this,arguments);try{h+=tl142PrivHTML()}catch(e){}return h}}
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-tl142sw]");if(!b)return;const on=tl142Desligado();tl142Liga(on);
   b.classList.toggle("on",on);b.setAttribute("aria-checked",String(on));toast(on?"Registro anônimo ligado":"Registro anônimo desligado neste aparelho")});
 
@@ -157,8 +163,6 @@ const TL142_PLAT={ios:"iPhone/iPad",android:"Android",desktop:"Computador",outro
 function tl142Nome(k){return TL142_NOMES[k]||k.replace(/_/g," ")}
 function tl142Quando(t){try{return new Date(t).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",timeZone:"America/Sao_Paulo"})}catch(e){return ""}}
 function tl142Erro42(r){const m=String(r&&r.error&&((r.error.message||"")+" "+(r.error.code||""))||"");return /tl142_|PGRST202|42883|Could not find the function|does not exist/i.test(m)}
-{const _c=adminCarregar;adminCarregar=async function(){if(S._admAba==="app")return tl142Carrega();return _c.apply(this,arguments)}}
-{const _d=adminDesenhar;adminDesenhar=function(){if(S._admAba==="app")return tl142Desenha();return _d.apply(this,arguments)}}
 async function tl142Carrega(){const A=TL142.adm;if(typeof SB==="undefined"||!SB){tl142Desenha();return}
   try{if(!A.limpo){A.limpo=true;const l=await SB.rpc("tl142_limpar");if(!l.error)A.limpeza=l.data}}catch(e){}
   try{const[e,u]=await Promise.all([SB.rpc("tl142_admin_erros"),SB.rpc("tl142_admin_uso",{p_dias:A.dias})]);
@@ -189,7 +193,8 @@ function tl142ErrosHTML(){const A=TL142.adm,L=A.erros||[];let v="";try{v=APP_VER
   h+=ab.length?`<ul class="adml tl142-l">${ab.map(li).join("")}</ul>`:`<div class="empty" style="padding:14px 0"><b>Nenhum erro aberto</b></div>`;
   if(rs.length)h+=`<b class="cm-h">Resolvidos (${rs.length})</b><ul class="adml tl142-l">${rs.map(li).join("")}</ul><p class="hint">Resolvidos somem sozinhos 60 dias depois; se o erro voltar numa versão nova, ele reabre.</p>`;
   return h}
-function tl142UsoHTML(){const A=TL142.adm,L=A.uso||[],tot={},plat={},dias={},hj=tl142Dia();
+function tl142UsoHTML(...a){
+  /* 142 */ const tl142UsoHTML$0=function(){const A=TL142.adm,L=A.uso||[],tot={},plat={},dias={},hj=tl142Dia();
   L.forEach(x=>{const n=+x.n||0,d=String(x.dia).slice(0,10);if(!TL142_ESTADO.has(x.evento)){tot[x.evento]=(tot[x.evento]||0)+n;plat[x.plataforma]=(plat[x.plataforma]||0)+n;dias[d]=(dias[d]||0)+n}});
   const ativos={},avisos={};L.forEach(x=>{const d=String(x.dia).slice(0,10);if(x.evento==="aparelho_ativo")ativos[d]=(ativos[d]||0)+(+x.n||0);if(x.evento==="notif_ligadas")avisos[d]=(avisos[d]||0)+(+x.n||0)});
   let h=`<div class="segs uso-per" role="tablist">${[7,30,90].map(n=>`<button type="button" data-tl142dias="${n}" aria-selected="${A.dias===n}">${n} dias</button>`).join("")}</div>`;
@@ -205,7 +210,9 @@ function tl142UsoHTML(){const A=TL142.adm,L=A.uso||[],tot={},plat={},dias={},hj=
   const pouco=[...new Set([...TL142_PRINC.filter(k=>!TL142_ESTADO.has(k)),...lt.map(x=>x[0])])].map(k=>[k,tot[k]||0]).filter(x=>x[1]<=lim).sort((a,b)=>a[1]-b[1]).slice(0,20);
   if(pouco.length)h+=`<b class="cm-h">O que quase ninguém usa</b><ul class="tl142-pouco">${pouco.map(([k,n])=>`<li><span>${esc(tl142Nome(k))}</span><b>${n}</b></li>`).join("")}</ul>`;
   if(A.limpeza&&(A.limpeza.erros||A.limpeza.uso))h+=`<p class="hint">Limpeza de hoje: ${+A.limpeza.erros||0} erros resolvidos antigos e ${+A.limpeza.uso||0} contadores com mais de 180 dias apagados.</p>`;
-  h+=`<p class="hint">Contagem anônima por dia, evento e tipo de aparelho. Ninguém é identificado; quem desliga em Ajustes não entra.</p>`;return h}
+  h+=`<p class="hint">Contagem anônima por dia, evento e tipo de aparelho. Ninguém é identificado; quem desliga em Ajustes não entra.</p>`;return h};
+  /* 184 */ const tl142UsoHTML$1=function(){let h=tl142UsoHTML$0.apply(this,arguments);try{const r=ui184RecursoHTML(),k='<b class="cm-h">Telas e ações</b>';h=h.indexOf(k)>=0?h.replace(k,r+k):h+r}catch(e){}return h};
+  return tl142UsoHTML$1.apply(this,a)}
 document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;const A=TL142.adm;
   const s=t.closest("[data-tl142aba]");if(s){A.sub=s.dataset.tl142aba;tl142Desenha();return}
   const dd=t.closest("[data-tl142dias]");if(dd){A.dias=+dd.dataset.tl142dias||30;tl142Carrega();return}

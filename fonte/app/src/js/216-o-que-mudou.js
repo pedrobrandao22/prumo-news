@@ -56,7 +56,6 @@ function mu216NaMateria(pid){try{const m=$("#layer .mat"),p=pautaById(pid),st=MU
 }catch(e){}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mu216]");if(!b)return;const m=$("#layer .mat"),li=m&&(m.querySelector(".cpx-up li.mu216-li")||m.querySelector(".cpx-up"));
   if(m&&li){const bl=li.closest(".cpx-bl")||li;m.scrollTo({top:m.scrollTop+bl.getBoundingClientRect().top-m.getBoundingClientRect().top-70,behavior:"smooth"})}});
-{const _mm216=mt202Monta;mt202Monta=function(pid,manter){const r=_mm216.apply(this,arguments);try{mu216NaMateria(pid)}catch(e){}return r}}
 
 /* 2. carrossel do Feed: cobertura que mudou depois da leitura abre com "O que mudou" logo depois da capa */
 function mu216DesdeFeed(p){try{if(!p||p.tipo==="pontual")return "";const st=MU216[p.id];if(st&&st.u===ultimaAtualizacao(p))return st.desde;

@@ -22,11 +22,19 @@ const NT124_TIPOS=[
 const NT124_PLURAL={mensagens:["mensagem","mensagens"],amizades:["pedido de amizade","pedidos de amizade"],comentarios:["comentário","comentários"],mencoes:["menção","menções"],
   curtidas:["curtida","curtidas"],reposts:["repost","reposts"],seguidores:["seguidor novo","seguidores novos"],seguindo:["post de quem você segue","posts de quem você segue"],
   coberturas:["cobertura atualizada","coberturas atualizadas"],colunas:["coluna nova","colunas novas"],outros:["novidade","novidades"]};
-function nt124Tipos(){return NT124_TIPOS.filter(t=>!t[4]||NT124.v9===true)}
+function nt124Tipos(...a){
+  /* 124 */ const nt124Tipos$0=function(){return NT124_TIPOS.filter(t=>!t[4]||NT124.v9===true)};
+  /* 134 */ const nt124Tipos$1=function(){const l=nt124Tipos$0.apply(this,arguments);return LT134.v13===true?l:l.filter(t=>t[0]!=="colunas_seguidas")};
+  return nt124Tipos$1.apply(this,a)}
 function nt124Pref(){const n=PREF.notif&&typeof PREF.notif==="object"?PREF.notif:{};return n}
 function nt124App(tipo){const a=nt124Pref().app;return !(a&&a[tipo]===false)}
 function nt124BadgeOn(){return nt124Pref().badge!==false}
-function nt124PrefMuda(){}
+function nt124PrefMuda(...a){
+  /* 126 */ const nt124PrefMuda$1=function(f){const antes=JSON.parse(JSON.stringify(nt124Pref()));PREF.notif={...antes};f(PREF.notif);const dif=qb126Dif(antes,PREF.notif);lsSet("radar-prefs",PREF);
+  if(!S.db||!S.uid||!S.membro){salvarPrefs();return}
+  QB126.fila=QB126.fila.then(async()=>{await qb126Puxa();PREF.notif=qb126Junta(nt124Pref(),dif);salvarPrefs();
+    try{nt124Pinta();if($("#layer .pfv-nt124"))nt124Desenha()}catch(e){}}).catch(()=>{})};
+  return nt124PrefMuda$1.apply(this,a)}
 
 /* ===== 1. categoria de cada item da Atividade ===== */
 function nt124Cat(x){const k=String(x&&x.k||""),a=x&&x.acao||"";
@@ -43,12 +51,14 @@ function nt124Cat(x){const k=String(x&&x.k||""),a=x&&x.acao||"";
   return "outros"}
 function nt124MsgsN(){try{const bl=S.bloq||[];return (S.msgsIn||[]).filter(m=>!m.lida&&!bl.includes(m.de)).length}catch(e){return 0}}
 /* o que é novo desde a última visita (e os pedidos de amizade ainda sem resposta), já com as escolhas "no app" */
-function nt124Contagem(){}
+function nt124Contagem(...a){
+  /* 126 */ const nt124Contagem$1=function(){const out={por:{},ativ:0,msgs:0,total:0};if(!S.uid||!S.membro)return out;
+  let l=[];try{l=atItens()}catch(e){}const v=atVisto(),vk=qb126Vk();
+  l.forEach(x=>{if(!qb126Novo(x,v,vk))return;const c=nt124Cat(x);if(c!=="outros"&&!nt124App(c))return;out.por[c]=(out.por[c]||0)+1;out.ativ++});
+  out.msgs=nt124App("mensagens")?nt124MsgsN():0;out.total=out.ativ+out.msgs;return out};
+  return nt124Contagem$1.apply(this,a)}
 /* o ♥ do topo (atDot) também respeita as escolhas */
-{const _an124=atNovas;atNovas=function(){try{return nt124Contagem().ativ}catch(e){return _an124.apply(this,arguments)}}}
 /* visto: neste aparelho e nas preferências (os outros aparelhos da pessoa também sabem) */
-{const _av124=atVisto;atVisto=function(){const a=_av124.apply(this,arguments);const b=+(nt124Pref().visto||0);return Math.max(a,b>Date.now()+6e4?0:b)}}
-{const _am124=atMarcaVisto;atMarcaVisto=function(){const r=_am124.apply(this,arguments);try{if(S.uid&&S.membro)nt124PrefMuda(n=>{n.visto=Date.now()})}catch(e){}return r}}
 
 /* ===== bolinhas: barra de baixo, Perfil (aba Conta e linhas do menu) e número no ícone ===== */
 function nt124Pinta(){clearTimeout(NT124.pt);NT124.pt=setTimeout(nt124PintaJa,40)}
@@ -61,8 +71,11 @@ function nt124PintaJa(){const c=nt124Contagem();
   nt124PoeBadge(c.total)}
 function nt124Instalado(){try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}}
 function nt124BadgeSuporte(){return typeof navigator.setAppBadge==="function"}
-function nt124PoeBadge(n){if(!nt124BadgeSuporte())return;const quer=nt124BadgeOn()&&nt124Instalado()&&S.uid&&S.membro?Math.min(99,n):0;
-  if(quer===NT124.badgeN)return;NT124.badgeN=quer;try{const p=quer?navigator.setAppBadge(quer):navigator.clearAppBadge();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+function nt124PoeBadge(...a){
+  /* 124 */ const nt124PoeBadge$0=function(n){if(!nt124BadgeSuporte())return;const quer=nt124BadgeOn()&&nt124Instalado()&&S.uid&&S.membro?Math.min(99,n):0;
+  if(quer===NT124.badgeN)return;NT124.badgeN=quer;try{const p=quer?navigator.setAppBadge(quer):navigator.clearAppBadge();if(p&&p.catch)p.catch(()=>{})}catch(e){}};
+  /* 126 */ const nt124PoeBadge$1=function(n){const r=nt124PoeBadge$0.apply(this,arguments);try{qb126BadgeCfg(n)}catch(e){}return r};
+  return nt124PoeBadge$1.apply(this,a)}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)nt124Pinta()});
 
 /* Perfil › Conta: "Atividade" (com o número) e "Notificações" */
@@ -90,7 +103,10 @@ function nt124PrimeiraVez(chaves){let l={};try{l=JSON.parse(localStorage.getItem
   chaves.forEach(k=>{if(!(k in l))l[k]=base?0:ag});Object.keys(l).forEach(k=>{if(!viv.has(k))delete l[k]});try{localStorage.setItem(NT124_LED+":"+S.uid,JSON.stringify(l))}catch(e){}return l}
 const nt124Ts=r=>{for(const k of ["criado_em","created_at","at","em"]){const v=r&&r[k];if(v==null)continue;const t=typeof v==="number"?v:Date.parse(v);if(t)return t}return 0};
 function nt124RpMeu(x){const r=x&&x.estilo&&x.estilo.rp;if(!r||r.k!=="pub")return false;const o=pubDe(String(r.id||""));return !!(o&&o.autor===S.uid)}  /* repost do meu post já aparece como "repostou" */
-function nt124EhColuna(x){const e=x&&x.estilo||{};return x&&(x.tipo==="coluna"||e.coluna===true||e.coluna===1||e.tipo==="coluna"||e.kind==="coluna")}
+function nt124EhColuna(...a){
+  /* 124 */ const nt124EhColuna$0=function(x){const e=x&&x.estilo||{};return x&&(x.tipo==="coluna"||e.coluna===true||e.coluna===1||e.tipo==="coluna"||e.kind==="coluna")};
+  /* 126 */ const nt124EhColuna$1=function(x){const c=x&&x.estilo&&x.estilo.coluna;if(c&&typeof c==="object"&&!Array.isArray(c))return true;return nt124EhColuna$0.apply(this,arguments)};
+  return nt124EhColuna$1.apply(this,a)}
 async function nt124CarregaSeg(){if(!SB||!S.uid||!S.membro||NT124.v9===false)return;NT124.segT=Date.now();
   try{const r=await SB.from("seguidores").select("*").limit(1000);
     if(r.error){if(/does not exist|PGRST205|PGRST106|42P01|Could not find the table|schema cache/i.test(String(r.error.message||"")+" "+String(r.error.code||"")))NT124.v9=false;return}
@@ -145,7 +161,13 @@ async function nt124Desativar(){if(NT124.ocupado)return;NT124.ocupado=true;nt124
     if(ep&&SB)await SB.from("push_inscricoes").delete().eq("endpoint",ep);if(sub)try{await sub.unsubscribe()}catch(e){}
     nt124LocalSalva({ativo:false,endpoint:null});toast("Notificações desativadas neste aparelho")}
   catch(e){toast("Não deu para desativar agora.")}finally{NT124.ocupado=false;nt124Desenha()}}
-function nt124PushTroca(){}
+function nt124PushTroca(...a){
+  /* 126 */ const nt124PushTroca$1=async function(tipo){if(!nt124Ativo()){await nt124Ativar(tipo);return}
+  const L=nt124Local(),prefs=nt124PushPrefs();prefs[tipo]=!prefs[tipo];nt124LocalSalva({prefs});nt124Desenha();
+  try{const r=await SB.from("push_inscricoes").update({prefs}).eq("endpoint",L.endpoint).select("endpoint");if(r&&r.error)throw r.error;
+    if(r&&Array.isArray(r.data)&&!r.data.length){nt124LocalSalva({ativo:false});if(!(await nt124Ativar()))throw new Error("reinscrever")}}
+  catch(e){prefs[tipo]=!prefs[tipo];nt124LocalSalva({prefs});nt124Desenha();toast("Não deu para salvar agora.")}};
+  return nt124PushTroca$1.apply(this,a)}
 /* o aparelho continua inscrito no servidor? (troca de conta, aparelho apagado por expirar…) */
 async function nt124Confere(){const L=nt124Local();if(!L.ativo||!L.endpoint||!SB)return;
   try{const r=await SB.from("push_inscricoes").select("endpoint,prefs").eq("endpoint",L.endpoint);if(r.error)return;
@@ -156,7 +178,8 @@ async function nt124Teste(){try{const reg=await nt124Reg();await reg.showNotific
 
 /* ===== a página Notificações ===== */
 function nt124Sw(on,attrs,lab,dis){return `<button type="button" class="nt124-sw${on?" on":""}" role="switch" aria-checked="${!!on}" aria-label="${esc(lab)}" ${attrs}${dis?" disabled":""}><i></i></button>`}
-function nt124PushCard(){if(NT124.v10!==true)return {h:"",col:false};
+function nt124PushCard(...a){
+  /* 124 */ const nt124PushCard$0=function(){if(NT124.v10!==true)return {h:"",col:false};
   const ios=nt124Ios(),inst=nt124Instalado();
   if(!NT124.chave)return {h:`<div class="card nt124-cel"><b>Avisos no celular</b><p class="hint" data-nt124estado="admin">Ainda não estão disponíveis no Prumo. Por enquanto, as novidades aparecem em Atividade.</p></div>`,col:false};
   if(!nt124Suporte())return {h:`<div class="card nt124-cel"><b>Avisos no celular</b><p class="hint" data-nt124estado="sem">${ios&&!inst?"No iPhone, os avisos só funcionam com o Prumo na Tela de Início (iOS 16.4 ou mais novo): no Safari, toque em Compartilhar › “Adicionar à Tela de Início” e abra o Prumo por lá.":"Este navegador não recebe avisos do Prumo."}</p></div>`,col:false};
@@ -165,7 +188,9 @@ function nt124PushCard(){if(NT124.v10!==true)return {h:"",col:false};
   return {col:true,h:`<div class="card nt124-cel"><b>Avisos no celular</b>${at?`<p class="nt124-ok" data-nt124estado="ativo"><i aria-hidden="true">●</i> Ativados neste aparelho</p><p class="hint">Escolha abaixo, na coluna “Celular”, o que deve chegar. Nada chega sem você ligar.</p>
       <div class="nt124-bts"><button type="button" class="btn ghost" data-nt124teste${oc?" disabled":""}>Mostrar um aviso de teste</button><button type="button" class="btn ghost" data-nt124desativar${oc?" disabled":""}>Desativar neste aparelho</button></div>`
     :`<p class="hint" data-nt124estado="inativo">Receba avisos mesmo com o Prumo fechado. O celular só pergunta se pode quando você tocar no botão.${ios?" No iPhone, precisa estar com o Prumo na Tela de Início (iOS 16.4 ou mais novo).":""}</p>
-      <button type="button" class="btn" data-nt124ativar${oc?" disabled":""}>${oc?"Ativando…":"Ativar notificações neste aparelho"}</button>`}</div>`}}
+      <button type="button" class="btn" data-nt124ativar${oc?" disabled":""}>${oc?"Ativando…":"Ativar notificações neste aparelho"}</button>`}</div>`}};
+  /* 126 */ const nt124PushCard$1=function(){const r=nt124PushCard$0.apply(this,arguments);try{if(r&&r.col&&nt124Ativo())r.h=r.h.replace(/<div class="nt124-bts">/,`<p class="hint qb126-nota">Ao sair da conta, este aparelho deixa de receber os avisos.</p><div class="nt124-bts">`)}catch(e){}return r};
+  return nt124PushCard$1.apply(this,a)}
 function nt124Desenha(){const el=$("#layer .pfv-nt124");if(!el)return;const sc0=el.querySelector(".pfv-sc"),top=sc0?sc0.scrollTop:0;
   const pc=nt124PushCard(),pp=nt124PushPrefs(),at=nt124Ativo(),bs=nt124BadgeSuporte();
   const linhas=nt124Tipos().map(([k,lab,desc])=>`<li class="nt124-li" data-nt124tipo="${k}"><span class="nt124-tx"><b>${esc(lab)}</b><small>${esc(desc)}</small></span>

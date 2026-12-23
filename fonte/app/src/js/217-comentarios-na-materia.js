@@ -18,11 +18,7 @@ function mc217HTML(pid){const t=mc217Topo(pid),id=esc(pid);
   const rep=S.membro&&PUB.on!==false,giro=rep&&!(typeof ft182Esc==="function"&&ft182Esc("giro"));
   if(rep)h+=`<div class="fc105-mcb mc217-b"><button type="button" class="btn ghost" data-cn102envp="${id}">${fc105Svg(CN102_ICO.ana)}Repostar com comentário</button>${giro?`<button type="button" class="btn ghost" data-cn102envs="${id}">${fc105Svg(CN102_ICO.story)}No giro</button>`:""}</div>`;
   return h}
-fc105Mat=function(pid){const m=$("#layer .mat");if(!m||!pautaById(pid))return;let box=m.querySelector(".fc105-mc");
-  if(!box){const ref=m.querySelector(".mat-pe,.mat-prox,.mat-rod");if(!ref)return;ref.insertAdjacentHTML("beforebegin",`<div class="fc105-mc mc217 gut" data-mc217="${esc(pid)}"></div>`);box=m.querySelector(".fc105-mc")}
-  box.innerHTML=mc217HTML(pid);
-  try{const b=box.querySelector("[data-cn102envp] .cn102-i");if(b&&typeof VN112_IC!=="undefined"&&VN112_IC.rp)b.innerHTML=VN112_IC.rp.replace(/^<svg[^>]*>|<\/svg>$/g,"")}catch(e){}
-  try{if(typeof V8!=="undefined"&&V8.on&&Date.now()-CC8.t>60000&&Date.now()-MC217_T>60000){MC217_T=Date.now();cc8Carregar().then(()=>mc217Refaz(pid)).catch(()=>{})}}catch(e){}};
+
 function mc217Refaz(pid){try{const q=$("#layer .mat .mc217");if(q&&q.dataset.mc217===pid)fc105Mat(pid)}catch(e){}}
 {const _us217=updateSocial;updateSocial=function(pid){const r=_us217.apply(this,arguments);mc217Refaz(pid);return r}}
 document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;let b;

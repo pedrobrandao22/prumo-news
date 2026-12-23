@@ -18,11 +18,22 @@ function cartaoResumo(){const its=(FEED&&FEED.resumo_dia&&Array.isArray(FEED.res
 var RES_ARQ=null,RES_P=null;
 function prepararResumo(){if(RES_P)return RES_P;const c=cartaoResumo();if(!c)return Promise.resolve(null);RES_P=new Promise(r=>c.toBlob(b=>{RES_ARQ=b?new File([b],"prumo-1-minuto.png",{type:"image/png"}):null;r(RES_ARQ)},"image/png"));return RES_P}
 document.addEventListener("pointerdown",e=>{if(e.target&&e.target.closest&&e.target.closest("[data-1mshare]"))prepararResumo()},true);
-function mandarResumo(){}
+function mandarResumo(...a){
+  /* 092 */ const mandarResumo$1=async function(){uso("capa_1min_mandar");const its=(FEED&&FEED.resumo_dia&&Array.isArray(FEED.resumo_dia.itens)?FEED.resumo_dia.itens:[]).filter(x=>x&&x.texto).slice(0,6);
+  if(!its.length){toast("Sem resumo nesta edição.");return}
+  const url="https://prumonews.com.br";
+  const texto=`*${resumoTitulo()}* · Prumo News\n_${envLimpa(capaEdicao())}_\n\n${its.map((x,i)=>`${i+1}. ${envLimpa(x.texto)}`).join("\n")}\n\nTodas as notícias, sem viés: ${url}`;
+  abrirEnvioFora({titulo:resumoTitulo(),texto,url,dica:"O link abre o Prumo com todas as notícias do dia.",imagem:async()=>{const file=await prepararResumo();RES_P=null;RES_ARQ=null;if(!file)return;
+    try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});closeLayer();return}}catch(e){if(e&&e.name==="AbortError")return}
+    const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download="prumo-1-minuto.png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast("Imagem salva no aparelho.")}})};
+  return mandarResumo$1.apply(this,a)}
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-1mshare]");if(!b)return;e.stopPropagation();e.preventDefault();mandarResumo()},true);
 
 /* página da pessoa: foto de arquivo, quem é e as notícias em que aparece */
-function pessoaArq(k){const A=FOTOS_ARQ&&FOTOS_ARQ.pessoas;if(!A)return null;if(A[k])return A[k];return Object.values(A).find(x=>x&&Array.isArray(x.chaves)&&x.chaves.includes(k))||null}
+function pessoaArq(...a){
+  /* 046 */ const pessoaArq$0=function(k){const A=FOTOS_ARQ&&FOTOS_ARQ.pessoas;if(!A)return null;if(A[k])return A[k];return Object.values(A).find(x=>x&&Array.isArray(x.chaves)&&x.chaves.includes(k))||null};
+  /* 157 */ const pessoaArq$1=function(){ft157Prep();return pessoaArq$0.apply(this,arguments)};
+  return pessoaArq$1.apply(this,a)}
 function pautasDaPessoa(k){const A=pessoaArq(k),ch=[k,...((A&&A.chaves)||[])].filter(x=>typeof x==="string"&&x.length>=3);
   const pr=p=>typeof p.prioridade==="number"?p.prioridade:0;
   return (FEED.pautas||[]).filter(p=>{const n=p.neutro||{},t=[n.titulo,n.texto,p.subtitulo,...(n.pontos||[])].join(" ");return ch.some(c=>posPalavra(t,c)>=0)}).sort((a,b)=>tms(ultimaAtualizacao(b)||b.hora)-tms(ultimaAtualizacao(a)||a.hora)||pr(b)-pr(a))}

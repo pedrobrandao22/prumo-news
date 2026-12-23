@@ -193,7 +193,8 @@ function cm204Base(sync){
   if(LOTE.pos>=LOTE.lista.length){moreIO?.unobserve(m);m.remove();return}
   if(!sync)requestAnimationFrame(()=>{const r=m.getBoundingClientRect();if(r.top<innerHeight+600)carregarMais()});
 }
-function carregarMais(sync){
+function carregarMais(...a){
+  /* 204 */ const carregarMais$0=function(sync){
   const r=(()=>{
     /* 103: Feed escondido não carrega */
     if(!sync){const v=document.getElementById("v-feed");if(v&&v.hidden)return}
@@ -211,7 +212,9 @@ function carregarMais(sync){
   if(!sync)try{lt148Emenda()}catch(e){}
   /* 156 */
   fd156Mais();
-  return r}
+  return r};
+  /* 223 */ const carregarMais$1=function(){const r=carregarMais$0.apply(this,arguments);ct223Feed();setTimeout(ct223Feed,60);return r};
+  return carregarMais$1.apply(this,a)}
 
 /* ===== openComments: a folha de comentários =====
    Base no 008; remendos: 067, 099, 108, 109, 126, 134, 156 (2×), 167. */
@@ -426,7 +429,8 @@ function storyOrdem(...a){
 
 /* drawStory: desenha a página do story. A base do 007 e a troca do 054 foram trocadas pela do 055 (a que vale aqui);
    remendos: 056, 058, 068, 086, 098, 101. */
-function drawStory(anim){
+function drawStory(...a){
+  /* 204 */ const drawStory$0=function(anim){
   /* 055: notícia (também Em 5 min e Últimas) */
   const c055=()=>{
   const ps=stPs(),p=ps[ST.i];if(!p)return closeLayer();clearTimeout(ST.timer);const vazioS=!$("#layer").innerHTML;
@@ -476,7 +480,9 @@ function drawStory(anim){
       const st=$("#layer .story.sg-ag");if(st){const n5=bt101N5(),b=st.querySelector(".bars");if(b&&n5)b.insertAdjacentHTML("afterbegin",Array.from({length:n5},()=>`<i class="on bt101"></i>`).join(""));
         const w=st.querySelector(".sg-who b");if(w)w.textContent="Em 5 min";const s=st.querySelector(".sg-who span");if(s)s.textContent="Agenda · "+s.textContent;
         const av=st.querySelector(".sg-avag");if(av){av.className="ph-av sg-av sg-av5";av.innerHTML="<i>5</i>"}
-        const nn=st.querySelector(".sga-n");if(nn)nn.textContent="";}}}catch(e){}return r}
+        const nn=st.querySelector(".sga-n");if(nn)nn.textContent="";}}}catch(e){}return r};
+  /* 223 */ const drawStory$1=function(){if(ST&&ST.sec==="_mais"){clearTimeout(ST.timer);return ct223Desenha()}return drawStory$0.apply(this,arguments)};
+  return drawStory$1.apply(this,a)}
 
 /* storyAuto: o story passa sozinho (tempo pela quantidade de palavras; segurar o dedo pausa). A base do 029 era trocada
    inteira pela do 054 (que não chamava a anterior) e saiu; remendos: 058 (pausa enquanto digita um comentário) e 080

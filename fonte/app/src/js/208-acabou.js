@@ -36,5 +36,8 @@ function ac208Feed(){const box=document.getElementById("posts");if(!box)return;b
   while(first&&first.nextElementSibling&&first.nextElementSibling.classList.contains("fc107-junto"))first=first.nextElementSibling;
   if(first&&first.nextSibling)box.insertBefore(t.content.firstChild,first.nextSibling);else box.prepend(t.content.firstChild)}
 /* chegaram manchetes novas: troca os blocos no lugar, sem redesenhar a tela */
-function ac208Atualiza(){try{const c=$("#v-capa .ac208");const h=ac208HTML("capa");if(c){if(h)c.outerHTML=h;else c.remove()}
-  else if(h){const ref=$("#v-capa .cp-rel")||$("#v-capa .cpi-man");if(ref)ref.insertAdjacentHTML("afterend",h)}}catch(e){}try{ac208Feed()}catch(e){}}
+function ac208Atualiza(...a){
+  /* 208 */ const ac208Atualiza$0=function(){try{const c=$("#v-capa .ac208");const h=ac208HTML("capa");if(c){if(h)c.outerHTML=h;else c.remove()}
+  else if(h){const ref=$("#v-capa .cp-rel")||$("#v-capa .cpi-man");if(ref)ref.insertAdjacentHTML("afterend",h)}}catch(e){}try{ac208Feed()}catch(e){}};
+  /* 210 */ const ac208Atualiza$1=function(){const r=ac208Atualiza$0.apply(this,arguments);ct210Topo();try{fd167Rodape()}catch(e){}return r};
+  return ac208Atualiza$1.apply(this,a)}

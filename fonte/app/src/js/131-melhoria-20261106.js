@@ -16,6 +16,4 @@ function mc1106Conserta(c){try{
   const t=document.createElement("template");t.innerHTML=svgOf(p.imagem);const novo=t.content.firstElementChild;if(!novo)return false;
   sv.replaceWith(novo);c.classList.add("info");
   return true}catch(e){return false}}
-const mc1106FotoErro0=fotoErro;
-fotoErro=function(img,feed){const c=img&&img.parentNode;const r=mc1106FotoErro0.apply(this,arguments);
-  if(feed&&c&&img.parentNode!==c)mc1106Conserta(c);return r};
+

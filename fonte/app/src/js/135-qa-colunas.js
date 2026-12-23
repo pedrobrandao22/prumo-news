@@ -31,17 +31,23 @@ addEventListener("storage",e=>{try{const E=ED132.E;if(!E||E.modo==="editar"||E.e
 
 /* ===== QC05: a linha depois de uma lista (Enter duas vezes) vinha como <div>: o "/" não abria o menu de blocos ali =====
    (o Chrome ignora o separador de parágrafo ao sair da lista). A linha vira <p> antes do 132 olhar o "/". */
-function qx135DivP(){const cp=$("#ed132-corpo"),s=getSelection();if(!cp||!s||!s.rangeCount)return;const b=ed132Topo();if(!b||b.tagName!=="DIV"||b.parentNode!==cp)return;
+function qx135DivP(...a){
+  /* 135 */ const qx135DivP$0=function(){const cp=$("#ed132-corpo"),s=getSelection();if(!cp||!s||!s.rangeCount)return;const b=ed132Topo();if(!b||b.tagName!=="DIV"||b.parentNode!==cp)return;
   const an=s.anchorNode,of=s.anchorOffset,p=document.createElement("p");while(b.firstChild)p.appendChild(b.firstChild);if(!p.firstChild)p.innerHTML="<br>";b.replaceWith(p);
-  try{const r=document.createRange();if(an&&an!==b&&p.contains(an))r.setStart(an,Math.min(of,an.nodeType===3?an.length:an.childNodes.length));else r.setStart(p,Math.min(of,p.childNodes.length));r.collapse(true);s.removeAllRanges();s.addRange(r);ED132.rg=r.cloneRange()}catch(e){}}
+  try{const r=document.createRange();if(an&&an!==b&&p.contains(an))r.setStart(an,Math.min(of,an.nodeType===3?an.length:an.childNodes.length));else r.setStart(p,Math.min(of,p.childNodes.length));r.collapse(true);s.removeAllRanges();s.addRange(r);ED132.rg=r.cloneRange()}catch(e){}};
+  /* 138 */ const qx135DivP$1=function(){if(MB138.comp)return;return qx135DivP$0.apply(this,arguments)};
+  return qx135DivP$1.apply(this,a)}
 /* lista criada pelo "/" (ou pela barra) numa linha: o Chrome punha a lista DENTRO do parágrafo (<p><ul>…</ul><p>…</p></p>);
    a linha seguinte ficava presa nele e o "/" não abria o menu. O parágrafo que tem blocos dentro é desfeito. */
 const QX135_BL=/^(?:UL|OL|P|H2|H3|BLOCKQUOTE|DIV|HR|FIGURE)$/;
-function qx135Norm(){const cp=$("#ed132-corpo");if(!cp)return;const ruins=[...cp.children].filter(p=>p.tagName==="P"&&[...p.children].some(c=>QX135_BL.test(c.tagName)));if(!ruins.length)return;
+function qx135Norm(...a){
+  /* 135 */ const qx135Norm$0=function(){const cp=$("#ed132-corpo");if(!cp)return;const ruins=[...cp.children].filter(p=>p.tagName==="P"&&[...p.children].some(c=>QX135_BL.test(c.tagName)));if(!ruins.length)return;
   const s=getSelection(),an=s&&s.rangeCount?s.anchorNode:null,of=s&&s.rangeCount?s.anchorOffset:0;
   ruins.forEach(p=>{const fr=document.createDocumentFragment();let run=null;
     [...p.childNodes].forEach(n=>{if(n.nodeType===1&&QX135_BL.test(n.tagName)){run=null;if(n.tagName==="DIV"){const q=document.createElement("p");while(n.firstChild)q.appendChild(n.firstChild);if(!q.firstChild)q.innerHTML="<br>";fr.appendChild(q)}else fr.appendChild(n);return}
       if(!run){if(n.nodeType===3&&!String(n.nodeValue).trim())return;if(n.nodeType===1&&n.tagName==="BR")return;run=document.createElement("p");fr.appendChild(run)}run.appendChild(n)});
     p.replaceWith(fr)});
-  if(an&&an.isConnected&&cp.contains(an))try{const r=document.createRange();r.setStart(an,Math.min(of,an.nodeType===3?an.length:an.childNodes.length));r.collapse(true);s.removeAllRanges();s.addRange(r);ED132.rg=r.cloneRange()}catch(e){}}
+  if(an&&an.isConnected&&cp.contains(an))try{const r=document.createRange();r.setStart(an,Math.min(of,an.nodeType===3?an.length:an.childNodes.length));r.collapse(true);s.removeAllRanges();s.addRange(r);ED132.rg=r.cloneRange()}catch(e){}};
+  /* 138 */ const qx135Norm$1=function(){if(MB138.comp)return;return qx135Norm$0.apply(this,arguments)};
+  return qx135Norm$1.apply(this,a)}
 window.addEventListener("input",e=>{if(e.target&&e.target.id==="ed132-corpo")try{qx135Norm();qx135DivP()}catch(_){}},true);

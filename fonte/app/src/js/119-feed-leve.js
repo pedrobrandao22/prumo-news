@@ -25,8 +25,13 @@ function fl119Montar(j,d){const meta=j&&j._leve;
         else if(fl119Tem(x.campos,c))q[c]=x.campos[c];else if(fl119Tem(p,c))q[c]=p[c];else throw new Error("fl119 campo")}return q});
     else if(fl119Tem(d.topo,k))out[k]=d.topo[k];else if(fl119Tem(j,k))out[k]=j[k];else throw new Error("fl119 topo")}
   return out}
-async function fl119Juntar(L){const r=await fetch(L.det);if(!r.ok)throw new Error("fl119 det "+r.status);const d=await r.json();
-  const f=fl119Montar(JSON.parse(L.txt),d);FL119.v.set(f,L.v);return f}
+function fl119Juntar(...a){
+  /* 119 */ const fl119Juntar$0=async function(L){const r=await fetch(L.det);if(!r.ok)throw new Error("fl119 det "+r.status);const d=await r.json();
+  const f=fl119Montar(JSON.parse(L.txt),d);FL119.v.set(f,L.v);return f};
+  /* 147 */ const fl119Juntar$1=async function(L){const P=FL147.pre;
+  if(P&&L&&P.det===L.det){FL147.pre=null;try{const d=await Promise.race([P.d,new Promise(ok=>setTimeout(()=>ok(null),8000))]);if(d){const f=fl119Montar(JSON.parse(L.txt),d);FL119.v.set(f,L.v);return f}}catch(e){}}
+  return fl119Juntar$0.apply(this,arguments)};
+  return fl119Juntar$1.apply(this,a)}
 /* a edição que vale agora: {igual} (a mesma que já está na tela), {leve} (desenhar a Capa já) ou {f} (o feed inteiro) */
 async function fl119Obter(atual,podeLeve,L0){
   const L=L0!==undefined?L0:await fl119LevePedido();  // 215: a abertura já leu o leve (para decidir se espera) e passa aqui
@@ -44,22 +49,35 @@ function fl119Decide(atual,L){if(!L)return false;const vAtual=atual&&FL119.v.get
 function fl119Igual(atual,x){if(x.igual)return true;if(!atual)return false;const ig=feedTxt(x.f)===JSON.stringify(atual);
   if(ig){const v=FL119.v.get(x.f);if(v)FL119.v.set(atual,v)}return ig}
 /* guarda a edição no aparelho com a versão dela ("prumo-fl-v" diz de que versão é o "radar-feed") */
-function fl119Guardar(f){try{localStorage.removeItem("prumo-fl-v")}catch(e){}
+function fl119Guardar(...a){
+  /* 119 */ const fl119Guardar$0=function(f){try{localStorage.removeItem("prumo-fl-v")}catch(e){}
   let ok=false;try{localStorage.setItem("radar-feed",JSON.stringify(f));ok=true}catch(e){}
-  const v=FL119.v.get(f);if(ok&&v)try{localStorage.setItem("prumo-fl-v",v)}catch(e){}}
+  const v=FL119.v.get(f);if(ok&&v)try{localStorage.setItem("prumo-fl-v",v)}catch(e){}};
+  /* 147 */ const fl119Guardar$1=function(f){const r=fl119Guardar$0.apply(this,arguments);try{if(localStorage.getItem("radar-feed"))localStorage.removeItem(FL147_K)}catch(e){}return r};
+  return fl119Guardar$1.apply(this,a)}
 function fl119Conhecida(cached){if(!cached||typeof cached!=="object")return;try{const v=localStorage.getItem("prumo-fl-v");if(v&&/^[0-9a-f]{12}$/.test(v))FL119.v.set(cached,v)}catch(e){}}
 function fl119Parcial(){return !!FL119.parcial}
 /* primeira abertura: a Capa só com o leve (o Feed fica para depois do detalhe) */
-function fl119Pintar(x){const f=x.j;delete f._leve;FL119.parcial={L:x.leve,at:f.atualizado_em,ids:(f.pautas||[]).map(p=>p&&p.id).join("|")};
+function fl119Pintar(...a){
+  /* 119 */ const fl119Pintar$0=function(x){const f=x.j;delete f._leve;FL119.parcial={L:x.leve,at:f.atualizado_em,ids:(f.pautas||[]).map(p=>p&&p.id).join("|")};
   const rf=renderFeed;renderFeed=function(){if(VIEW!=="feed"){if(VIEW==="capa"){try{renderCapa()}catch(e){}}if(typeof FEED_ADIADO!=="undefined")FEED_ADIADO=true;return}return rf.apply(this,arguments)};
   try{prepararFeed(f)}finally{renderFeed=rf}
   const ir=()=>requestAnimationFrame(()=>setTimeout(()=>{const f2=()=>fl119Completar();window.requestIdleCallback?requestIdleCallback(f2,{timeout:1200}):setTimeout(f2,200)},0));
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ir,{once:true});else ir()}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ir,{once:true});else ir()};
+  /* 147 */ const fl119Pintar$1=function(x){const L=x&&x.leve;
+  try{if(L&&L.det&&!FL147.pre)FL147.pre={det:L.det,d:fetch(L.det).then(r=>r.ok?r.json():null).catch(()=>null)}}catch(e){}
+  try{if(L&&L.txt)localStorage.setItem(FL147_K,L.txt)}catch(e){}
+  const r=fl119Pintar$0.apply(this,arguments);if(FL147.off){FL147.off=false;try{OFFLINE=true}catch(e){}}return r};
+  return fl119Pintar$1.apply(this,a)}
 /* busca o detalhe (uma vez; de novo se falhou) e encaixa nas pautas da tela */
-function fl119Completar(){if(!FL119.parcial)return Promise.resolve();if(FL119.prom)return FL119.prom;const P=FL119.parcial;
+function fl119Completar(...a){
+  /* 119 */ const fl119Completar$0=function(){if(!FL119.parcial)return Promise.resolve();if(FL119.prom)return FL119.prom;const P=FL119.parcial;
   FL119.prom=(async()=>{let f;try{f=await fl119Juntar(P.L)}catch(e){const r=await fetch("feed.json",{cache:"no-cache"});if(!r.ok)throw 0;f=await r.json()}
     if(FL119.parcial===P)fl119Encaixar(f)})().catch(()=>{}).then(()=>{FL119.prom=null});
-  return FL119.prom}
+  return FL119.prom};
+  /* 120 */ const fl119Completar$1=function(){const pr=fl119Completar$0.apply(this,arguments);
+  if(FL119.parcial&&pr&&pr.then)pr.then(()=>{if(FL119.parcial)ta120Falhou()});return pr};
+  return fl119Completar$1.apply(this,a)}
 function fl119Encaixar(full){const P=FL119.parcial;FL119.parcial=null;const v=FL119.v.get(full);
   const mesma=FEED&&full&&full.atualizado_em===P.at&&Array.isArray(full.pautas)&&full.pautas.map(p=>p&&p.id).join("|")===P.ids;
   if(!mesma){prepararFeed(full);fl119Guardar(full);fl119Depois();return}  // o feed.json já era outra edição: desenha tudo de novo
@@ -71,8 +89,14 @@ function fl119Encaixar(full){const P=FL119.parcial;FL119.parcial=null;const v=FL
     else{FEED_ADIADO=true;const f=()=>{if(FEED_ADIADO&&VIEW!=="feed"){FEED_ADIADO=false;try{RF_REAL()}catch(e){}}};rfQuandoCalmo(f)}}
   fl119Depois()}
 /* o que estava aberto com o leve se completa: matéria e busca */
-function fl119Depois(){try{if(typeof MAT_PID!=="undefined"&&MAT_PID&&document.querySelector("#layer .mat")&&!(($("#layer2")||{}).innerHTML))abrirMateria(MAT_PID,true)}catch(e){}
-  ["bvq","btext"].forEach(id=>{const i=document.getElementById(id);if(i&&i.value.trim().length>=2)i.dispatchEvent(new Event("input"))})}
+function fl119Depois(...a){
+  /* 119 */ const fl119Depois$0=function(){try{if(typeof MAT_PID!=="undefined"&&MAT_PID&&document.querySelector("#layer .mat")&&!(($("#layer2")||{}).innerHTML))abrirMateria(MAT_PID,true)}catch(e){}
+  ["bvq","btext"].forEach(id=>{const i=document.getElementById(id);if(i&&i.value.trim().length>=2)i.dispatchEvent(new Event("input"))})};
+  /* 120 */ const fl119Depois$1=function(){const m=document.querySelector("#layer .mat"),y=m?m.scrollTop:0,pid=typeof MAT_PID!=="undefined"?MAT_PID:null;
+  const r=fl119Depois$0.apply(this,arguments);
+  try{const n=document.querySelector("#layer .mat");if(n&&y>0&&MAT_PID===pid){n.scrollTop=y;requestAnimationFrame(()=>{if(n.isConnected&&n.scrollTop<y-2)n.scrollTop=y})}}catch(e){}
+  setTimeout(ta120Atraso,0);return r};
+  return fl119Depois$1.apply(this,a)}
 /* outras telas que dependem do detalhe (página da cobertura, fontes, seção, explicador…): esperam o detalhe (até 4 s) */
 const FL119_ESPERA="[data-cobpag],[data-cpfontes],[data-cobfontes],[data-capasec],[data-explica],[data-dorm],[data-matshare],[data-sec-story],[data-1mshare]";
 document.addEventListener("click",e=>{if(!FL119.parcial)return;const t=e.target&&e.target.closest&&e.target.closest(FL119_ESPERA);if(!t||FL119.passa===t)return;

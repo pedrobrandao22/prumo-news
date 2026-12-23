@@ -59,7 +59,12 @@ const FC105_TEMAS=[["papel","Papel","#f4efe4","#14213a","#8a5313","#c9822b","#5b
 var FC105_C=null,FC105_ST=null;
 function fc105Alt(c){return [fc105Kicker(c),c.tit,c.k==="cit"&&c.quem?"— "+c.quem:c.tx].map(x=>String(x||"").trim()).filter(Boolean).join(": ").slice(0,300)}
 function fc105CNovo(){return {k:"opi",tit:"",tx:"",quem:"",onde:"",fu:"",tema:"papel",at:Date.now()}}
-function fc105Kicker(c,nome){nome=nome||nomeDe(S.uid)||"";return c.k==="cit"?"Citação":(({opi:"Opinião de ",ana:"Análise de ",rel:"Relato de "})[c.k]||"")+nome}
+function fc105Kicker(...a){
+  /* 105 */ const fc105Kicker$0=function(c,nome){nome=nome||nomeDe(S.uid)||"";return c.k==="cit"?"Citação":(({opi:"Opinião de ",ana:"Análise de ",rel:"Relato de "})[c.k]||"")+nome};
+  /* 106 */ const fc105Kicker$1=function(c,nome){const k=fc105Kicker$0.apply(this,arguments);if(k.length<=40||c.k==="cit")return k;
+  const n=String(nome||nomeDe(S.uid)||"").trim(),p=n.split(/\s+/);if(n.length>=40&&p.length>2)p.pop();/* nome com 40 letras foi cortado no cadastro: a última palavra pode estar pela metade */return fc105Kicker$0.call(this,c,p.length>1?p[0]+" "+p[p.length-1]:p[0])};
+  /* 122 */ const fc105Kicker$2=function(c,nome){return c&&c.k==="rel"?`${DC122_DP} · ${nome||nomeDe(S.uid)||""}`:fc105Kicker$1.apply(this,arguments)};
+  return fc105Kicker$2.apply(this,a)}
 function fc105Quando(at){const d=new Date(at||Date.now());const h=String(d.getHours()),m=String(d.getMinutes()).padStart(2,"0");return `hoje, ${h}h${m!=="00"?m:""}`}
 /* desenha o cartão 1080×1920 (as bordas de cima e de baixo ficam livres para a barra do story) */
 async function fc105CartaoCanvas(c,esc2){try{await Promise.all(['600 80px Newsreader','italic 500 80px Newsreader','400 40px "Public Sans"','800 30px "Public Sans"','600 30px "Public Sans"'].map(f=>document.fonts.load(f)))}catch(e){}
@@ -122,7 +127,11 @@ const FC105_CTX=[["local","Local",FC105_ICO.local],["hora","Hora",FC105_ICO.hora
 function fc105Ctx(el){const st=ED&&ED.st;if(!st||ED.tela==="cam")return;const b=st.bg;el.querySelector(".fc105-ctx")?.remove();
   if(!(b.tipo==="foto"||b.tipo==="video")||b.fc105||st.tx)return;const tem=new Set(st.els.map(e=>e.t)),ks=FC105_CTX.filter(([k])=>!tem.has(k));if(!ks.length)return;
   const bot=el.querySelector(".ce-bot");if(!bot)return;bot.insertAdjacentHTML("beforebegin",`<div class="fc105-ctx" role="group" aria-label="Contexto do que aconteceu">${ks.map(([k,n,d])=>`<button type="button" data-fc105ctx="${k}">${fc105Svg(d)}${n}</button>`).join("")}</div>`)}
-function fc105CtxAbre(k){if(!ED||!$("#layer .ce"))return;edFigs();const b=$(`#layer .ce-fig [data-edfig="${k}"]`);if(b)b.click();else $("#layer .ce-fig")?.remove()}
+function fc105CtxAbre(...a){
+  /* 105 */ const fc105CtxAbre$0=function(k){if(!ED||!$("#layer .ce"))return;edFigs();const b=$(`#layer .ce-fig [data-edfig="${k}"]`);if(b)b.click();else $("#layer .ce-fig")?.remove()};
+  /* 106 */ const fc105CtxAbre$1=function(k){const r=fc105CtxAbre$0.apply(this,arguments);
+  try{if(k==="link"){const p=$("#layer .ce-sel .ce-selp");const t=p&&p.querySelector(":scope>b");if(t)t.textContent="Fonte";const i=$("#layer .ce-sel #fu");if(i)i.placeholder="Endereço do site (ex.: g1.globo.com)"}}catch(e){}return r};
+  return fc105CtxAbre$1.apply(this,a)}
 
 /* ===== 6. instala ===== */
 if(FOCO_LIGADO){

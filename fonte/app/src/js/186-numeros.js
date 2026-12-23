@@ -57,9 +57,17 @@ function nm186Obj(o,M,cont){
   nm186Anda(o,o,"",M,cont)}
 function nm186Assina(f){const M=nm186Mapa(f);return ["dolar","ibovespa","selic","ipca12m","desemprego"].map(id=>{const x=M[id];return x?[x.valor,x.variacao,x.data,x.ref].join("|"):""}).join("#")}
 /* resolve um feed inteiro (no lugar); devolve quantas marcas trocou */
-function nm186Resolver(f){if(!f||typeof f!=="object")return 0;const cont={n:0};
+function nm186Resolver(...a){
+  /* 186 */ const nm186Resolver$0=function(f){if(!f||typeof f!=="object")return 0;const cont={n:0};
   try{nm186Obj(f,nm186Mapa(f),cont);NM186_SIG.set(f,nm186Assina(f))}catch(e){}
-  return cont.n}
+  return cont.n};
+  /* 210 */ const nm186Resolver$1=function(f){const n=nm186Resolver$0.apply(this,arguments);try{const x=nm186Mapa(f).dolar,dd=x&&/^\d{4}-\d{2}-(\d{2})/.exec(String(x.data||""));if(!dd||!x.variacao)return n;const dia=+dd[1];
+  (f.pautas||[]).forEach(p=>{const d=p&&p.imagem&&p.imagem.dados;if(!d||!Array.isArray(d.itens))return;const orig=String(((d._m186||{}).valor)||d.valor||"");if(!/\{dolar\}/.test(orig))return;
+    d.itens=d.itens.map(it=>{if(!Array.isArray(it))return it;const m=/^(alta|queda|varia[çc][ãa]o|subiu|caiu|sobe|cai)\b[^()]*\((\d{1,2})\)/i.exec(String(it[0]||""));
+      /* 20/11 (testador): "Variação de quinta (19)" não cabia e saía "Variação de quinta (19"; vai abreviado, como o original */
+      const ab=String(nm186Valor("dolar","dia",x)||"").replace(/^(seg|ter|qua|qui|sex|s[áa]b|dom)\w*(?:-feira)?/i,(_,a)=>a.toLowerCase()+".");
+      return m&&+m[2]!==dia?["Variação "+ab,String(x.variacao)]:it})})}catch(e){}return n};
+  return nm186Resolver$1.apply(this,a)}
 /* indicadores.json mudou depois que o feed foi resolvido: troca de novo (barato quando nada mudou) */
 function nm186EmDia(){try{if(FEED&&NM186_SIG.get(FEED)!==nm186Assina(FEED)){nm186Resolver(FEED);return true}}catch(e){}return false}
 {const _sa186=sanear;sanear=function(){const r=_sa186.apply(this,arguments);if(r)nm186Resolver(r);return r}}

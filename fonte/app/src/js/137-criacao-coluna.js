@@ -85,7 +85,8 @@ document.addEventListener("focusout",e=>{if(e.target&&e.target.id==="ed132-corpo
 
 /* ===== CR01: atalhos de markdown ===== */
 const CR137_MD=[[/^###[\s ]$/,"h3"],[/^##?[\s ]$/,"h2"],[/^>[\s ]$/,"q"],[/^[-*•][\s ]$/,"ul"],[/^1[.)][\s ]$/,"ol"]];
-function cr137Md(e){const cp=cr137Cp();if(!cp||CR137.ocupado)return false;const it=String(e.inputType||"");if(it&&!/^insert(?:Text|CompositionText|ReplacementText)?$/.test(it))return false;
+function cr137Md(...a){
+  /* 137 */ const cr137Md$0=function(e){const cp=cr137Cp();if(!cp||CR137.ocupado)return false;const it=String(e.inputType||"");if(it&&!/^insert(?:Text|CompositionText|ReplacementText)?$/.test(it))return false;
   const s=getSelection();if(!s||!s.rangeCount||!s.isCollapsed||!cp.contains(s.anchorNode))return false;const b=ed132Topo();if(!b||b.tagName==="FIGURE"||b.tagName==="HR")return false;
   let antes;try{const r=document.createRange();r.selectNodeContents(b);r.setEnd(s.anchorNode,s.anchorOffset);antes=r.toString()}catch(_){return false}
   /* blocos: o prefixo no começo da linha (só em parágrafo) */
@@ -107,7 +108,9 @@ function cr137Md(e){const cp=cr137Cp();if(!cp||CR137.ocupado)return false;const 
     document.execCommand("insertText",false,m[1]);const s2=getSelection(),fim=s2.anchorNode,fo=s2.anchorOffset;
     const r3=document.createRange();r3.setStart(fim,fo-m[1].length);r3.setEnd(fim,fo);s2.removeAllRanges();s2.addRange(r3);document.execCommand(cmd);
     const s3=getSelection();s3.collapseToEnd();try{if(document.queryCommandState(cmd))document.execCommand(cmd)}catch(_){}ED132.rg=s3.rangeCount?s3.getRangeAt(0).cloneRange():null;
-    ed132Mudou();cr137Marca()}finally{CR137.ocupado=false}return true}
+    ed132Mudou();cr137Marca()}finally{CR137.ocupado=false}return true};
+  /* 138 */ const cr137Md$1=function(e){if(MB138.comp||e&&e.isComposing)return false;return cr137Md$0.apply(this,arguments)};
+  return cr137Md$1.apply(this,a)}
 window.addEventListener("input",e=>{const t=e.target;if(!t||t.id!=="ed132-corpo"||!ED132.E)return;if(CR137.ocupado)return;
   if(CR137.E!==ED132.E)cr137Zera();let feito=false;try{feito=cr137Md(e)}catch(_){CR137.ocupado=false}if(!feito)cr137Depois();cr137Caret()},true);
 window.addEventListener("keydown",e=>{const t=e.target;if(!t||t.id!=="ed132-corpo"||!ED132.E)return;
@@ -125,15 +128,21 @@ function cr137Caret(){if(typeof mb138Revela==="function")mb138Revela()}
 document.addEventListener("selectionchange",()=>{clearTimeout(CR137.bt);CR137.bt=setTimeout(()=>{try{if(cr137Cp())cr137BarModo()}catch(e){}},30)});
 
 /* ===== CR06: tela limpa (uma linha de modo; contagem curta; capa discreta) ===== */
-function cr137Arruma(){const el=document.querySelector("#layer > .ed132");if(!el)return;
+function cr137Arruma(...a){
+  /* 137 */ const cr137Arruma$0=function(){const el=document.querySelector("#layer > .ed132");if(!el)return;
   el.querySelectorAll("[data-ed132modo]").forEach(b=>{b.textContent=b.dataset.ed132modo==="ver"?"Prévia":"Escrever"});
   const imp=el.querySelector(".ed132-m [data-ex133imp]");if(imp){imp.setAttribute("aria-label","Importar texto (.docx, .md, .html ou colado)");imp.title="Importar texto"}
   const m=el.querySelector(".ed132-m");if(m&&!m.querySelector(".cr137-ct"))m.insertAdjacentHTML("beforeend",`<span class="cr137-ct" aria-hidden="true"></span>`);cr137CtCopia();
   const cp=cr137Cp();if(cp)cp.setAttribute("data-ph","Comece a escrever. Toque em + para foto, gráfico, citação ou lista, ou use ## título, > citação, - lista.");
-  const t=el.querySelector("#ed132-tit");if(t&&!el.querySelector(".cr137-tl"))t.insertAdjacentHTML("afterend",`<small class="cr137-tl" aria-live="polite" hidden></small>`)}
-function cr137CtCopia(){const el=document.querySelector("#layer > .ed132");if(!el)return;const c=el.querySelector("[data-ed132cont]"),k=el.querySelector(".cr137-ct");if(!c||!k)return;
+  const t=el.querySelector("#ed132-tit");if(t&&!el.querySelector(".cr137-tl"))t.insertAdjacentHTML("afterend",`<small class="cr137-tl" aria-live="polite" hidden></small>`)};
+  /* 166 */ const cr137Arruma$1=function(){const r=cr137Arruma$0.apply(this,arguments);try{const cp=cr137Cp();if(cp)cp.setAttribute("data-ph","Comece a escrever. Toque no texto e depois em + para foto, gráfico, citação ou lista, ou use ## título, > citação, - lista.")}catch(e){}return r};
+  return cr137Arruma$1.apply(this,a)}
+function cr137CtCopia(...a){
+  /* 137 */ const cr137CtCopia$0=function(){const el=document.querySelector("#layer > .ed132");if(!el)return;const c=el.querySelector("[data-ed132cont]"),k=el.querySelector(".cr137-ct");if(!c||!k)return;
   const n=+c.dataset.n||0,lim=/passou do limite/.test(c.textContent),seis=/até 6\.000/.test(c.textContent);
-  k.textContent=`${cs123Num(n)} ${n===1?"palavra":"palavras"} · ${Math.max(1,Math.round(n/200))} min${lim?" · passou do limite":seis?" · até 6.000 caracteres":""}`;k.classList.toggle("cr137-lim",lim)}
+  k.textContent=`${cs123Num(n)} ${n===1?"palavra":"palavras"} · ${Math.max(1,Math.round(n/200))} min${lim?" · passou do limite":seis?" · até 6.000 caracteres":""}`;k.classList.toggle("cr137-lim",lim)};
+  /* 155 */ const cr137CtCopia$1=function(){const r=cr137CtCopia$0.apply(this,arguments);try{cr155Conta()}catch(e){}return r};
+  return cr137CtCopia$1.apply(this,a)}
 /* título: contador perto do limite de 90 */
 function cr137Tit(){const t=document.getElementById("ed132-tit"),l=document.querySelector("#layer > .ed132 .cr137-tl");if(!t||!l)return;const n=t.value.length;l.hidden=n<70;l.textContent=`${n}/90`;l.classList.toggle("cr137-lim",n>=90)}
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="ed132-tit")cr137Tit()});
@@ -181,7 +190,5 @@ window.addEventListener("click",e=>{const t=e.target;if(t&&t.closest&&t.closest(
 
 /* ===== CR11: Minhas colunas ===== */
 /* atalho "Minhas colunas" no "O que você quer publicar?" (para quem já tem rascunho ou coluna) */
-{const _ih=cn102InicioHTML;cn102InicioHTML=function(){let h=_ih.apply(this,arguments);try{const tem=ed132RascLe().length||ED132.agend.length||(PUB.itens||[]).some(x=>x&&x.autor===S.uid&&cs123Col(x));
-  if(tem&&h.indexOf("data-cr137hub")<0)h=h.replace(/(<button type="button" class="cn102-card cs123-cardc"[\s\S]*?<\/button>)/,`$1<button type="button" class="cr137-hubl" data-cr137hub>Minhas colunas <small>rascunhos, agendadas e publicadas</small><i aria-hidden="true">›</i></button>`)}catch(e){}return h}}
 /* o "+" da linha vazia não tira o foco do texto */
 ["pointerdown","mousedown"].forEach(k=>document.addEventListener(k,e=>{if(e.target&&e.target.closest&&e.target.closest("#layer > .ed132 .cr137-pl"))e.preventDefault()},true));

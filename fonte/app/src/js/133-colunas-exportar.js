@@ -227,17 +227,24 @@ function ex133Bl(b,k){/* k: li (LinkedIn), wa (WhatsApp), tx (texto) */
   if(b.t==="hr")return "———";return ""}
 function ex133Cab(F,k){return k==="wa"?[`*${F.tit}*`,F.linha?`_${F.linha}_`:""]:[F.tit,F.linha]}
 /* texto inteiro */
-function ex133Inteiro(F,k){return [...ex133Cab(F,k),...ex133Partes(F.html,k==="wa"?"wa":"tx").map(b=>ex133Bl(b,k)),EX133_ASS(F.nome)].filter(Boolean).join("\n\n")}
+function ex133Inteiro(...a){
+  /* 133 */ const ex133Inteiro$0=function(F,k){return [...ex133Cab(F,k),...ex133Partes(F.html,k==="wa"?"wa":"tx").map(b=>ex133Bl(b,k)),EX133_ASS(F.nome)].filter(Boolean).join("\n\n")};
+  /* 136 */ const ex133Inteiro$1=function(F){return pb136PoeLink(ex133Inteiro$0.apply(this,arguments),F)};
+  return ex133Inteiro$1.apply(this,a)}
 /* chamada + trecho (primeiros parágrafos), cabendo em max */
-function ex133Trecho(F,k,nPar,max){const P=ex133Partes(F.html,k==="wa"?"wa":"tx");const cab=ex133Cab(F,k).filter(Boolean),ch=F.chamX?[k==="wa"?`_${F.chamX}_`:F.chamX]:[];
+function ex133Trecho(...a){
+  /* 133 */ const ex133Trecho$0=function(F,k,nPar,max){const P=ex133Partes(F.html,k==="wa"?"wa":"tx");const cab=ex133Cab(F,k).filter(Boolean),ch=F.chamX?[k==="wa"?`_${F.chamX}_`:F.chamX]:[];
   const fim=[EX133_COMPLETA,EX133_ASS(F.nome)];const ps=P.filter(b=>b.t==="p"||b.t==="q").slice(0,nPar).map(b=>ex133Bl(b,k));
   const base=[...cab,...ch,...fim].join("\n\n").length;let resto=max-base;const usa=[];
   for(const p of ps){const c=p.length+2;if(c<=resto){usa.push(p);resto-=c}else{if(resto>80)usa.push(ex133Corta(p,resto-2));break}}
-  const mais=P.filter(b=>b.t!=="fig").length>usa.length;return [...cab,...ch,...usa,...(mais?fim:fim.slice(1))].join("\n\n")}
+  const mais=P.filter(b=>b.t!=="fig").length>usa.length;return [...cab,...ch,...usa,...(mais?fim:fim.slice(1))].join("\n\n")};
+  /* 136 */ const ex133Trecho$1=function(F,k,nPar,max){if(!F||!F.link)return ex133Trecho$0.apply(this,arguments);return pb136PoeLink(ex133Trecho$0.call(this,F,k,nPar,max-Math.max(0,pb136Ler(F).length-EX133_COMPLETA.length)-4),F)};
+  return ex133Trecho$1.apply(this,a)}
 /* LinkedIn: post (até 3.000) */
 function ex133Li(F){const t=ex133Inteiro(F,"li");if(t.length<=3000)return {t,curta:false,n:t.length};const s=ex133Trecho({...F,chamX:F.chamX||F.linha,linha:F.chamX?F.linha:""},"li",3,3000);return {t:s,curta:true,n:t.length}}
 /* X: fio de posts até 280, quebrados em frase e numerados "1/9" no começo */
-function ex133Fio(F){const P=ex133Partes(F.html,"tx");const un=[{s:F.tit,h:true}];if(F.linha)un.push({s:F.linha});
+function ex133Fio(...a){
+  /* 133 */ const ex133Fio$0=function(F){const P=ex133Partes(F.html,"tx");const un=[{s:F.tit,h:true}];if(F.linha)un.push({s:F.linha});
   P.forEach(b=>{if(b.t==="p")un.push({s:b.s});else if(b.t==="h2"||b.t==="h3")un.push({s:b.s,h:true});else if(b.t==="q")b.ps.forEach(p=>un.push({s:`“${p}”`}));else if(b.t==="ul"||b.t==="ol")un.push({s:ex133Bl(b,"tx"),l:true})});
   un.push({s:EX133_ASS(F.nome),fim:true});
   const monta=B=>{const posts=[];let cur="";const poe=(tx,sep)=>{if(!cur){cur=tx;return}if((cur+sep+tx).length<=B)cur+=sep+tx;else{posts.push(cur);cur=tx}};
@@ -246,14 +253,20 @@ function ex133Fio(F){const P=ex133Partes(F.html,"tx");const un=[{s:F.tit,h:true}
       fr.forEach((f,i)=>pedaco(f).forEach((q,j)=>poe(q,i===0&&j===0?"\n\n":sj)))});
     if(cur)posts.push(cur);return posts};
   let B=280-6,posts=monta(B);for(let k=0;k<3;k++){const lab=`${posts.length}/${posts.length} `.length;if(280-lab>=B)break;B=280-lab;posts=monta(B)}
-  const N=posts.length;return posts.map((p,i)=>`${i+1}/${N} ${p}`)}
+  const N=posts.length;return posts.map((p,i)=>`${i+1}/${N} ${p}`)};
+  /* 136 */ const ex133Fio$1=function(F){const l=ex133Fio$0.apply(this,arguments);if(!F||!F.link)return l;const ps=l.map(p=>p.replace(/^\d+\/\d+ /,""));ps.push(pb136Ler(F));const N=ps.length;return ps.map((p,i)=>`${i+1}/${N} ${p}`)};
+  return ex133Fio$1.apply(this,a)}
 /* Markdown */
-function ex133Md(F){const L=[`# ${F.tit.replace(/\s+/g," ")}`];if(F.linha)L.push(`*${F.linha}*`);L.push(`Por ${F.nome}`);
+function ex133Md(...a){
+  /* 133 */ const ex133Md$0=function(F){const L=[`# ${F.tit.replace(/\s+/g," ")}`];if(F.linha)L.push(`*${F.linha}*`);L.push(`Por ${F.nome}`);
   ex133Partes(F.html,"md").forEach(b=>{if(b.t==="p")L.push(b.s.replace(/\n/g,"  \n"));else if(b.t==="h2")L.push("## "+b.s);else if(b.t==="h3")L.push("### "+b.s);else if(b.t==="q")L.push(b.ps.map(p=>"> "+p).join("\n>\n"));
     else if(b.t==="ul")L.push(b.its.map(i=>"- "+i).join("\n"));else if(b.t==="ol")L.push(b.its.map((i,j)=>`${j+1}. ${i}`).join("\n"));else if(b.t==="hr")L.push("---")});
-  L.push("---",EX133_ASS(F.nome));return L.join("\n\n")+"\n"}
+  L.push("---",EX133_ASS(F.nome));return L.join("\n\n")+"\n"};
+  /* 136 */ const ex133Md$1=function(F){const t=ex133Md$0.apply(this,arguments);if(!F||!F.link)return t;const i=t.lastIndexOf("\n\n---\n\n");return i>0?t.slice(0,i)+`\n\n[Leia a coluna completa](${F.link})`+t.slice(i):t+`\n${pb136Ler(F)}\n`};
+  return ex133Md$1.apply(this,a)}
 /* e-mail: HTML com estilo inline simples (fotos e gráficos ficam no Prumo) */
-function ex133Email(F,doc){const tp=ex133Tpl(F.html),C=tp.content,sty=(sel,s)=>C.querySelectorAll(sel).forEach(e=>e.setAttribute("style",s));
+function ex133Email(...a){
+  /* 133 */ const ex133Email$0=function(F,doc){const tp=ex133Tpl(F.html),C=tp.content,sty=(sel,s)=>C.querySelectorAll(sel).forEach(e=>e.setAttribute("style",s));
   C.querySelectorAll("figure").forEach(f=>f.remove());
   sty("p","margin:0 0 16px;font-size:17px;line-height:1.6;color:#1f2937");
   sty("h2","margin:28px 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:23px;line-height:1.25;color:#14213a");
@@ -264,7 +277,10 @@ function ex133Email(F,doc){const tp=ex133Tpl(F.html),C=tp.content,sty=(sel,s)=>C
   sty("a","color:#24406b;text-decoration:underline");sty("hr","border:0;border-top:1px solid #d1d5db;margin:28px auto;width:40%");
   C.querySelectorAll("*").forEach(e=>{[...e.attributes].forEach(a=>{if(!/^(?:style|href)$/.test(a.name))e.removeAttribute(a.name)})});
   const art=`<div style="max-width:640px;margin:0 auto;font-family:Georgia,'Times New Roman',serif;color:#1f2937"><p style="margin:0 0 6px;font:700 12px Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a5a17">Coluna</p><h1 style="margin:0 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:1.2;color:#14213a">${esc(F.tit)}</h1>${F.linha?`<p style="margin:0 0 14px;font-size:19px;line-height:1.45;color:#4b5563">${esc(F.linha)}</p>`:""}<p style="margin:0 0 24px;font:600 14px Arial,Helvetica,sans-serif;color:#6b7280">Por ${esc(F.nome)}</p>${tp.innerHTML}<p style="margin:28px 0 0;padding-top:14px;border-top:1px solid #e5e7eb;font-style:italic;font-size:16px;color:#4b5563">${esc(EX133_ASS(F.nome))}</p></div>`;
-  return doc?`<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(F.tit)}</title></head><body style="margin:0;padding:24px 16px;background:#ffffff">${art}</body></html>\n`:art}
+  return doc?`<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(F.tit)}</title></head><body style="margin:0;padding:24px 16px;background:#ffffff">${art}</body></html>\n`:art};
+  /* 136 */ const ex133Email$1=function(F,doc){const h=ex133Email$0.apply(this,arguments);if(!F||!F.link)return h;const k='<p style="margin:28px 0 0;padding-top:14px;border-top:1px solid #e5e7eb',i=h.lastIndexOf(k);
+  const p=`<p style="margin:24px 0 0;font-size:17px;line-height:1.6;color:#1f2937">Leia a coluna completa: <a href="${esc(F.link)}" style="color:#24406b;text-decoration:underline">${esc(F.link)}</a></p>`;return i>0?h.slice(0,i)+p+h.slice(i):h};
+  return ex133Email$1.apply(this,a)}
 
 /* ===== 5. Instagram: carrossel 1080×1350 no canvas ===== */
 function ex133Trechos(F){const tp=ex133Tpl(F.html),c=[];let i=0;const tx=s=>String(s||"").replace(/\s+/g," ").trim();
@@ -302,7 +318,10 @@ async function ex133Ig(F){const tr=ex133Trechos(F),n=tr.length+2;
   try{if(document.fonts&&document.fonts.load)await Promise.race([Promise.all([document.fonts.load(`600 64px "Newsreader"`),document.fonts.load(`800 30px "Public Sans"`)]),new Promise(r=>setTimeout(r,1500))])}catch(e){}
   const qs=[ex133Quadro("capa",F,1,n)];tr.forEach((t,k)=>qs.push(ex133Quadro("trecho",F,k+2,n,t)));qs.push(ex133Quadro("fim",F,n,n));return qs}
 const ex133Blob=c=>new Promise(ok=>{try{c.toBlob(b=>ok(b),"image/png")}catch(e){ok(null)}});
-function ex133Legenda(F){return [F.tit,F.cham||F.linha,EX133_COMPLETA,(F.tags||[]).join(" "),EX133_ASS(F.nome)].filter(Boolean).join("\n\n")}
+function ex133Legenda(...a){
+  /* 133 */ const ex133Legenda$0=function(F){return [F.tit,F.cham||F.linha,EX133_COMPLETA,(F.tags||[]).join(" "),EX133_ASS(F.nome)].filter(Boolean).join("\n\n")};
+  /* 136 */ const ex133Legenda$1=function(F){return pb136PoeLink(ex133Legenda$0.apply(this,arguments),F)};
+  return ex133Legenda$1.apply(this,a)}
 
 /* zip simples (sem compressão) para baixar o carrossel de uma vez */
 const EX133_CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
@@ -333,10 +352,16 @@ function ex133Imprime(F){document.getElementById("ex133-print")?.remove();let co
   setTimeout(()=>{try{window.print()}catch(e){toast("Este navegador não imprime daqui.")}setTimeout(fim,1500)},60)}
 
 /* ===== 7. folha "Exportar coluna" ===== */
-function ex133DaPub(id){const x=ed132Pub(id),c=x&&cs123Col(x);if(!x||!c)return null;const html=c.html?ed132Limpa(c.html):ed132DeMarkdown(c.corpo);
-  return {tit:c.tit,linha:c.linha||"",chamX:c.cham||"",cham:c.cham||cs123Teaser(c.corpo)||c.linha||"",html,nome:nomeDe(x.autor),tags:cs123Tags(ed132Tags(x)),serie:c.serie||"",x}}
-function ex133DoEditor(){const E=ed132Le();if(!E)return null;try{ed132LePainel()}catch(e){}const pl=ed132Plano(E.html),ch=String(E.cham||"").trim();
-  return {tit:E.tit.trim(),linha:E.linha.trim(),chamX:ch,cham:ch||cs123Teaser(pl)||E.linha.trim(),html:E.html,nome:nomeDe(S.uid),tags:cs123Tags(E.tags),serie:String(E.serie||"").trim(),x:null}}
+function ex133DaPub(...a){
+  /* 133 */ const ex133DaPub$0=function(id){const x=ed132Pub(id),c=x&&cs123Col(x);if(!x||!c)return null;const html=c.html?ed132Limpa(c.html):ed132DeMarkdown(c.corpo);
+  return {tit:c.tit,linha:c.linha||"",chamX:c.cham||"",cham:c.cham||cs123Teaser(c.corpo)||c.linha||"",html,nome:nomeDe(x.autor),tags:cs123Tags(ed132Tags(x)),serie:c.serie||"",x}};
+  /* 136 */ const ex133DaPub$1=function(id){const F=ex133DaPub$0.apply(this,arguments);try{const x=F&&F.x;if(x&&PB136.v14===true&&pb136E(x))F.link=pb136Link(x)}catch(e){}return F};
+  return ex133DaPub$1.apply(this,a)}
+function ex133DoEditor(...a){
+  /* 133 */ const ex133DoEditor$0=function(){const E=ed132Le();if(!E)return null;try{ed132LePainel()}catch(e){}const pl=ed132Plano(E.html),ch=String(E.cham||"").trim();
+  return {tit:E.tit.trim(),linha:E.linha.trim(),chamX:ch,cham:ch||cs123Teaser(pl)||E.linha.trim(),html:E.html,nome:nomeDe(S.uid),tags:cs123Tags(E.tags),serie:String(E.serie||"").trim(),x:null}};
+  /* 136 */ const ex133DoEditor$1=function(){const F=ex133DoEditor$0.apply(this,arguments);try{const E=ED132.E,x=E&&E.pubId&&(typeof ed132Pub==="function"?ed132Pub(E.pubId):pubDe(E.pubId));if(F&&x&&PB136.v14===true&&pb136E(x))F.link=pb136Link({...x,estilo:{...x.estilo,coluna:{...cs123Col(x),tit:F.tit||cs123Col(x).tit}}})}catch(e){}return F};
+  return ex133DoEditor$1.apply(this,a)}
 function ex133Exportar(F){if(!F)return;if(!F.tit){toast("Dê um título à coluna antes de exportar.");return}if(ed132Vazio(F.html)){toast("Escreva o texto da coluna antes de exportar.");return}
   EX133.F=F;EX133.dest="";EX133.x=[];EX133.ig=[];EX133.igb=[];ex133LimpaIg();ex133Lista();try{uso("coluna_exportar")}catch(e){}}
 function ex133Lista(){EX133.dest="";ex133Folha("Exportar coluna",`<p class="hint ex133-int">Tudo sai pronto para colar, salvar ou compartilhar, com a assinatura “publicado originalmente no Prumo”. As redes não deixam publicar direto daqui.</p>

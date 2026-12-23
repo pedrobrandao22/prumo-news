@@ -45,10 +45,19 @@ async function alternarLista(pid,com){if(precisaConta())return;if(!com){const am
   pend("lista:"+com,pid,val);montarListas();if(VIEW==="saved")renderSaved();
   toast(on?"Na lista com "+nomeDe(com):"Saiu da lista com "+nomeDe(com),on?"Desfazer":"",on?()=>alternarLista(pid,com):null);
   try{await gravarMapa(listaPath(com),"itens",pid,val)}catch(e){delete PEND["lista:"+com+"\u0001"+pid];montarListas();if(VIEW==="saved")renderSaved();toast(S.amigos.has(com)?"Não deu para mudar a lista agora.":"Só dá para mudar a lista de um amigo.")}}
-function linkMateria(pid){const o=/^https?:\/\/(localhost|127\.)/.test(location.origin)?location.origin:"https://prumonews.com.br";return `${o}/m/${encodeURIComponent(pid)}.html`}
-async function compartilhar(pid){uso("compartilhar");evento("compartilhar",pid);const p=pautaById(pid),s=snapById(pid);const tit=(p?(p.neutro||{}).titulo:s&&s.titulo)||"Prumo News";const url=linkMateria(pid);
-  try{if(navigator.share){await navigator.share({title:tit,text:tit,url});return}}catch(e){if(e&&e.name==="AbortError")return}
-  const txt=`${tit}\n${url}`;try{await navigator.clipboard.writeText(txt);toast("Link copiado. É só colar no WhatsApp.")}catch(e){sheet("Compartilhar",`<p class="hint" style="margin:0">Copie e cole onde quiser:</p><textarea class="field" rows="3" readonly style="font-family:var(--f-ui)">${esc(txt)}</textarea>`)}}
+function linkMateria(...a){
+  /* 030 */ const linkMateria$0=function(pid){const o=/^https?:\/\/(localhost|127\.)/.test(location.origin)?location.origin:"https://prumonews.com.br";return `${o}/m/${encodeURIComponent(pid)}.html`};
+  /* 163 */ const linkMateria$1=function(pid){const l=linkMateria$0.apply(this,arguments);try{const s=LK163[pid];
+  if(typeof s==="string"&&/^[a-z0-9-]{8,90}$/.test(s))return l.replace(/\/m\/[^/]+\.html$/,"/m/"+s+".html")}catch(e){}return l};
+  return linkMateria$1.apply(this,a)}
+function compartilhar(...a){
+  /* 092 */ const compartilhar$1=async function(pid){uso("compartilhar");evento("compartilhar",pid);const p=pautaById(pid),s=snapById(pid);
+  const tit=envLimpa((p?(p.neutro||{}).titulo:s&&s.titulo)||"Prumo News");const url=linkMateria(pid);
+  let sub="";try{if(p)sub=envLimpa((typeof p.subtitulo==="string"&&p.subtitulo)||capaFrase((p.neutro||{}).texto||"",170))}catch(e){}
+  const texto=`*${tit}*${sub&&sub!==tit?"\n"+sub:""}\n\nLeia no Prumo News: ${url}`;
+  abrirEnvioFora({titulo:"Mandar notícia",texto,url})};
+  /* 168 */ const compartilhar$2=function(pid){CM168_ENV=pid;return compartilhar$1.apply(this,arguments)};
+  return compartilhar$2.apply(this,a)}
 function sequencia(dias){let n=0;let d=dataSP(FEED?.atualizado_em);if(!dias[d])d=somaDias(d,-1);while(dias[d]){n++;d=somaDias(d,-1)}return n}
 function extraQuiz(u){const d=(S.quizDias||{})[u];if(!d)return "";const n=sequencia(d);let a=0,t=0;for(let i=0;i<7;i++){const x=d[somaDias(dataSP(),-i)];if(x){a+=+x.acertos||0;t+=+x.total||0}}return `${n>1?` · ${n} dias seguidos`:""}${t?` · ${a}/${t} na semana`:""}`}
 /* 25. sugestões de busca */
@@ -115,11 +124,15 @@ function abrirLogin(...a){
       cria.addEventListener("change",co160ConfereCampo);cria.addEventListener("blur",co160ConfereCampo);if(c)co160ConfereCampo()}}}catch(e){}
   return r};
   return abrirLogin$2.apply(this,a)}
-async function entrarConta(){const em=$("#lemail").value.trim(),pw=$("#lsenha").value,b=$("#lform [type=submit]");
+function entrarConta(...a){
+  /* 030 */ const entrarConta$0=async function(){const em=$("#lemail").value.trim(),pw=$("#lsenha").value,b=$("#lform [type=submit]");
   if(!em||!pw)return mostraErro("#lerro","Preencha o e-mail e a senha.");if(!/^\S+@\S+\.\S+$/.test(em))return mostraErro("#lerro","Confira o e-mail: falta algo depois do @.");
   const sb=sbCliente();if(!sb)return mostraErro("#lerro","O login não está disponível neste endereço.");
-  b.disabled=true;try{const r=await sb.auth.signInWithPassword({email:em,password:pw});if(r.error)throw r.error;closeLayer();await trocarSessao(r.data.user||r.data.session?.user);if(S.membro)toast("Olá, "+nomeDe(S.uid)+".")}catch(e){b.disabled=false;mostraErro("#lerro",erroAuth(e))}}
-async function criarConta(){const cod=$("#lcod").value.trim().toUpperCase(),nome=$("#lnome").value.trim(),em=$("#lemail").value.trim(),pw=$("#lsenha").value,b=$("#lform [type=submit]");
+  b.disabled=true;try{const r=await sb.auth.signInWithPassword({email:em,password:pw});if(r.error)throw r.error;closeLayer();await trocarSessao(r.data.user||r.data.session?.user);if(S.membro)toast("Olá, "+nomeDe(S.uid)+".")}catch(e){b.disabled=false;mostraErro("#lerro",erroAuth(e))}};
+  /* 165 */ const entrarConta$1=function(){try{const em=($("#lemail")||{}).value||"",pw=($("#lsenha")||{}).value||"";if(em.trim()&&pw){const m=pf165EmErro(em);if(m)return mostraErro("#lerro",m)}}catch(e){}return entrarConta$0.apply(this,arguments)};
+  return entrarConta$1.apply(this,a)}
+function criarConta(...a){
+  /* 030 */ const criarConta$0=async function(){const cod=$("#lcod").value.trim().toUpperCase(),nome=$("#lnome").value.trim(),em=$("#lemail").value.trim(),pw=$("#lsenha").value,b=$("#lform [type=submit]");
   window.__codVazio=!cod;if(!nome)return mostraErro("#lerro","Escreva seu nome.");if(!em||!/^\S+@\S+\.\S+$/.test(em))return mostraErro("#lerro","Confira o e-mail.");if(pw.length<6)return mostraErro("#lerro","A senha precisa ter pelo menos 6 caracteres.");
   const sb=sbCliente();if(!sb)return mostraErro("#lerro","O login não está disponível neste endereço.");
   b.disabled=true;CRIANDO=true;
@@ -128,11 +141,22 @@ async function criarConta(){const cod=$("#lcod").value.trim().toUpperCase(),nome
     await trocarSessao(user);
     try{await usarConvite(cod,nome,user)}catch(e){CRIANDO=false;abrirFaltaConvite({codigo:cod,nome,erro:erroAuth(e)});return}
     CRIANDO=false;closeLayer();boasVindas(nome)}
-  catch(e){CRIANDO=false;b.disabled=false;mostraErro("#lerro",erroAuth(e))}}
-function boasVindas(nome){setTimeout(()=>{sheet("Bem-vindo ao Prumo, "+nome,`<div class="bv">
+  catch(e){CRIANDO=false;b.disabled=false;mostraErro("#lerro",erroAuth(e))}};
+  /* 160 */ const criarConta$1=async function(){const i=$("#lcod");const cod=i?co160LimpaCod(i.value):"";
+  if(cod&&$("#lnome")&&$("#lnome").value.trim()){const b=$("#lform [type=submit]");if(b)b.disabled=true;let o;try{o=await co160Convite(cod)}finally{if(b)b.disabled=false}
+    if(o&&!o.sem&&!o.vazio&&!o.valido){const st=$("#co160cvst");if(st){st.hidden=false;st.className="co160-cvst no";st.innerHTML=co160CvTexto(o)}mostraErro("#lerro","A conta não foi criada: o convite não vale. "+(o.motivo==="usado"||o.motivo==="expirado"?"Peça outro a quem te convidou.":"Confira o código."));try{i.focus()}catch(e){}return}}
+  return criarConta$0.apply(this,arguments)};
+  /* 165 */ const criarConta$2=function(){try{const v=s=>String(($(s)||{}).value||""),cod=v("#lcod").trim(),nome=v("#lnome").trim(),em=v("#lemail"),pw=v("#lsenha");
+  if(!cod&&(!nome||pf165EmErro(em)||pw.length<6))return mostraErro("#lerro","Falta o código do convite. Não tem? Peça o link a um amigo que já usa o Prumo.");
+  if(nome){const m=pf165EmErro(em);if(m)return mostraErro("#lerro",m)}}catch(e){}return criarConta$1.apply(this,arguments)};
+  return criarConta$2.apply(this,a)}
+function boasVindas(...a){
+  /* 030 */ const boasVindas$0=function(nome){setTimeout(()=>{sheet("Bem-vindo ao Prumo, "+nome,`<div class="bv">
   <div><b>📰 As notícias do dia, num lugar só</b><p>Várias vezes ao dia o Prumo lê vários veículos, junta o que fala do mesmo fato e escreve um resumo próprio, com os ângulos de cada lado.</p></div>
   <div><b>👥 Seus amigos</b><p>Quem te convidou já é seu amigo. Amigos veem o que você curte, vota e comenta. Mensagens ficam só entre vocês dois. Para achar mais gente, vá ao Perfil › Adicionar amigos.</p></div>
-  <div><b>📲 Use como app</b><p>No celular, adicione o Prumo à tela de início. O passo a passo está no fim do Perfil.</p></div></div>`,`<button type="button" class="btn" data-close>Começar a ler</button>`)},280)}
+  <div><b>📲 Use como app</b><p>No celular, adicione o Prumo à tela de início. O passo a passo está no fim do Perfil.</p></div></div>`,`<button type="button" class="btn" data-close>Começar a ler</button>`)},280)};
+  /* 090 */ const boasVindas$1=function(nome){let teste=false;try{teste=navigator.webdriver&&localStorage.getItem("prumo-teste-tour")!=="1"}catch(e){}if(teste)return boasVindas$0.apply(this,arguments);setTimeout(()=>abrirTour(String(nome||"").split(" ")[0]),280)};
+  return boasVindas$1.apply(this,a)}
 async function usarConvite(cod,nome,user){const sb=sbCliente();const u=user||S.user;const r=await sb.rpc("entrar",{p_codigo:cod||null,p_nome:nome});if(r.error)throw r.error;try{localStorage.removeItem("prumo-convite")}catch(_){}await trocarSessao(u,true);return r.data}
 function abrirFaltaConvite(...a){
   /* 030 */ const abrirFaltaConvite$0=function(o){o=o||{};if(!S.uid)return abrirLogin();
@@ -143,14 +167,21 @@ function abrirFaltaConvite(...a){
     b.disabled=true;try{await usarConvite(cod,nome);closeLayer();boasVindas(nome)}catch(err){b.disabled=false;mostraErro("#ferro",erroAuth(err))}})};
   /* 091 */ const abrirFaltaConvite$1=function(){if(S.uid&&!INIT_FIM){toast("Conectando à sua conta… tente de novo em alguns segundos.");return}return abrirFaltaConvite$0.apply(this,arguments)};
   return abrirFaltaConvite$1.apply(this,a)}
-async function sair(){closeLayer();const sb=sbCliente();await trocarSessao(null);try{await sb?.auth.signOut({scope:"local"})}catch(e){}limparLocalConta();toast("Você saiu.")}
+function sair(...a){
+  /* 030 */ const sair$0=async function(){closeLayer();const sb=sbCliente();await trocarSessao(null);try{await sb?.auth.signOut({scope:"local"})}catch(e){}limparLocalConta();toast("Você saiu.")};
+  /* 104 */ const sair$1=async function(){const r=await sair$0.apply(this,arguments);try{if(VIEW==="me")window.scrollTo(0,0)}catch(e){}return r};
+  /* 126 */ const sair$2=async function(){try{await nt124Prazo(qb126TiraAparelho(),4000)}catch(e){}try{qb126BadgeCfg(0,true)}catch(e){}return sair$1.apply(this,arguments)};
+  return sair$2.apply(this,a)}
 /* o que é pessoal e fica no aparelho: some ao sair e quando outra conta entra neste aparelho.
    Fica: radar-feed (edição pública em cache) e a sessão do Supabase (o signOut cuida). */
 const CHAVES_CONTA=["radar-prefs","radar-vistos","radar-lidas2","radar-hist","radar-uso","prumo-abag","prumo-cutuc","prumo-dono","prumo-us-curti","prumo-lembretes","prumo-pub-vistos","prumo-quiz-local"];
-function limparLocalConta(){CHAVES_CONTA.forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});["radar-filtro","prumo-aviso"].forEach(k=>{try{sessionStorage.removeItem(k)}catch(e){}});
+function limparLocalConta(...a){
+  /* 030 */ const limparLocalConta$0=function(){CHAVES_CONTA.forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});["radar-filtro","prumo-aviso"].forEach(k=>{try{sessionStorage.removeItem(k)}catch(e){}});
   Object.keys(PREF).forEach(k=>delete PREF[k]);Object.assign(PREF,{ordem:[],ocultas:[],ajuste:{sec:{},tag:{}},fonte:1,conhecidas:{}});normPrefs();
   SEEN.clear();LIDAS.clear();HIST={};USO={};ABA_G="minhas";FILTRO="tudo";VISITA0=null;NOVAS=new Set();ATUALIZADAS=new Set();NOVID=[];QUIZ_LOCAL=null;RESP=null;THREAD=null;
-  aplicarFonte();if(FEED){calcularNovidades();renderFeed();renderChgBox()}rerenderAll()}
+  aplicarFonte();if(FEED){calcularNovidades();renderFeed();renderChgBox()}rerenderAll()};
+  /* 091 */ const limparLocalConta$1=function(){const r=limparLocalConta$0.apply(this,arguments);try{if(typeof US_CURTI!=="undefined")US_CURTI.clear()}catch(e){}return r};
+  return limparLocalConta$1.apply(this,a)}
 function listaPessoasSheet(tit,intro,ids,linha,vazio,servidor){
   const draw=q=>{const n=norm(q||"").trim(),todos=ids(),l=todos.filter(u=>!n||norm(nomeDe(u)).includes(n));return l.length?`<ul class="amgl">${l.map(linha).join("")}</ul>`:`<div class="empty" style="padding:14px 0"><b>${n?"Ninguém com esse nome":vazio}</b></div>`};
   sheet(tit,`${intro||""}${servidor?`<form id="pform" class="pbusca"><input class="field" id="pq" type="search" autocomplete="off" enterkeyhint="search" placeholder="Nome da pessoa" aria-label="Nome da pessoa"><button type="submit" class="btn ghost" id="pbusca">Procurar</button></form>`:ids().length>5?`<input class="field" id="pq" type="search" autocomplete="off" enterkeyhint="search" placeholder="Buscar pelo nome" aria-label="Buscar pelo nome">`:""}<div id="pbox">${draw("")}</div>`);

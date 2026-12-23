@@ -30,7 +30,6 @@ if(typeof FEED!=="undefined"&&FEED){ft182Limpa(FEED);try{derivaQuiz();updatePlay
 /* a tela "Quiz e enquetes" não abre */
 
 /* ===== 1b. posts antigos de Enquete, Número e De perto: viram post comum ===== */
-{const _de182=cn102De;cn102De=function(){const c=_de182.apply(this,arguments);return c&&FT182_CN[c.k]&&ft182Esc(FT182_CN[c.k])?null:c}}
 
 /* ===== 1c. caixa de criar ===== */
 for(let i=CP152_ANEXOS.length-1;i>=0;i--){const k=FT182_CN[CP152_ANEXOS[i][0]];if(k&&ft182Esc(k))CP152_ANEXOS.splice(i,1)}
@@ -45,8 +44,6 @@ window.addEventListener("click",e=>{if(!ft182Esc("giro"))return;const t=e.target
 function ft182Tour(t){if(typeof t!=="string")return t;if(ft182Esc("enquete"))t=t.replace(/, vote nas enquetes/g,"").replace("curtir, comentar, votar e conversar","curtir, comentar e conversar");
   if(ft182Esc("deperto"))t=t.replace(": comentários, relatos do que viram e análises.",": comentários e opiniões.");return t}
 {const _tt182=tourTelas;tourTelas=function(){const l=_tt182.apply(this,arguments);try{l.forEach(s=>{s.p=ft182Tour(s.p)})}catch(e){}return l}}
-{const _tv182=sr150TelasVisitante;sr150TelasVisitante=function(){const l=_tv182.apply(this,arguments);try{l.forEach(s=>{if(s)s.p=ft182Tour(s.p)})}catch(e){}return l}}
-{const _fb182=fc107Barra;fc107Barra=function(){const r=_fb182.apply(this,arguments);try{const b=$("#cn102-bar .fc107-bmais");if(b)b.setAttribute("aria-label","Nova publicação")}catch(e){}return r}}
 try{if(ft182Esc("giro")){const c=NT124_TIPOS.find(t=>t[0]==="curtidas");if(c)c[2]="Nos seus posts e comentários (agrupadas)"}}catch(e){}
 
 if(FT182_EM1MIN){
@@ -68,4 +65,4 @@ function ft182Linha(p){let l=[];try{l=mt158Lista(p)}catch(e){l=(p.fontes||[]).ma
   /* 19/11 (testador): "só do centro" só quando todos os veículos têm classificação */
   let ff=f;if(f&&es.length<n){const sem=n-es.length;ff=/^só /.test(f)?`${es.length} ${f.replace(/^só /,"")}, ${sem} sem classificação`:`${f}, ${sem} sem classificação`}
   return `Noticiado por ${n} ${n===1?"veículo":"veículos"}${ff?" · "+ff:""}`}
-coberturaTxt=function(p){return ft182Linha(p)||"Quem noticiou"};
+

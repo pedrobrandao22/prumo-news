@@ -19,8 +19,6 @@ function ar104Rotulo(x){try{const it=(x&&x.estilo&&Array.isArray(x.estilo.itens)
   for(const e of it){if(["enq","quiz","perg","slid","cont","add"].includes(e.t)&&e.q)return e.q}}catch(e){}return ""}
 function ar104Marca(raiz,sel,achar){if(!raiz)return;raiz.querySelectorAll(sel).forEach(b=>{if(b.querySelector(".ar104"))return;const x=achar(b);const t=ar104Rotulo(x);if(!t)return;
   b.insertAdjacentHTML("beforeend",`<span class="ar104">${esc(String(t).slice(0,70))}</span>`)})}
-{const _ad104=arqDesenha;arqDesenha=function(){const r=_ad104.apply(this,arguments);try{ar104Marca($("#layer .pfv-arq"),"[data-arqi]",b=>(ARQ||[])[+b.dataset.arqi])}catch(e){}return r}}
-{const _dn104=destNovo;destNovo=async function(){const r=await _dn104.apply(this,arguments);try{ar104Marca(document.querySelector(".sheet .dest-pick")?.closest(".sheet"),"[data-destsel]",b=>(ARQ||[]).find(x=>String(x.id)===b.dataset.destsel))}catch(e){}return r}}
 /* 5. anel verde dos Melhores amigos: aparece quando há um story para os Melhores amigos que você ainda não viu
    (antes só olhava o último story; se o amigo postasse outro depois, o verde sumia mesmo sem você ter visto) */
 

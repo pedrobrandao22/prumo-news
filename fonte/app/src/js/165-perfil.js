@@ -62,9 +62,4 @@ if(typeof abrirAddAmigos==="function"){const _ad165=abrirAddAmigos;abrirAddAmigo
 window.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-pf165conv]");if(!b)return;e.preventDefault();e.stopPropagation();const u=b.dataset.pf165conv;
   closeLayer();setTimeout(()=>{try{go("msgs");abrirConversa(u)}catch(_){}},80)},true);
 
-
 /* ---------- 7. Entrar e criar conta: avisos na ordem da tela ---------- */
-{const _ec165=entrarConta;entrarConta=function(){try{const em=($("#lemail")||{}).value||"",pw=($("#lsenha")||{}).value||"";if(em.trim()&&pw){const m=pf165EmErro(em);if(m)return mostraErro("#lerro",m)}}catch(e){}return _ec165.apply(this,arguments)}}
-{const _cc165=criarConta;criarConta=function(){try{const v=s=>String(($(s)||{}).value||""),cod=v("#lcod").trim(),nome=v("#lnome").trim(),em=v("#lemail"),pw=v("#lsenha");
-  if(!cod&&(!nome||pf165EmErro(em)||pw.length<6))return mostraErro("#lerro","Falta o código do convite. Não tem? Peça o link a um amigo que já usa o Prumo.");
-  if(nome){const m=pf165EmErro(em);if(m)return mostraErro("#lerro",m)}}catch(e){}return _cc165.apply(this,arguments)}}

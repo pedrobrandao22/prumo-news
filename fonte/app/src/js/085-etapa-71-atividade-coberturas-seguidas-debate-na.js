@@ -3,19 +3,36 @@ var AT={rows:[],pubs:{},t:0,carregando:false};
 const AT_LS="prumo-ativ-1v",AT_VISTO="prumo-ativ-visto";
 function atLed(){try{return JSON.parse(localStorage.getItem(AT_LS+":"+S.uid)||"null")}catch(e){return null}}
 function atLedSalva(l){try{localStorage.setItem(AT_LS+":"+S.uid,JSON.stringify(l))}catch(e){}}
-function atVisto(){try{return +localStorage.getItem(AT_VISTO+":"+S.uid)||0}catch(e){return 0}}
-function atMarcaVisto(){try{localStorage.setItem(AT_VISTO+":"+S.uid,String(Date.now()))}catch(e){}}
-async function atCarregar(){if(!SB||!S.uid||!S.membro||AT.carregando)return;AT.carregando=true;
+function atVisto(...a){
+  /* 085 */ const atVisto$0=function(){try{return +localStorage.getItem(AT_VISTO+":"+S.uid)||0}catch(e){return 0}};
+  /* 124 */ const atVisto$1=function(){const a=atVisto$0.apply(this,arguments);const b=+(nt124Pref().visto||0);return Math.max(a,b>Date.now()+6e4?0:b)};
+  return atVisto$1.apply(this,a)}
+function atMarcaVisto(...a){
+  /* 085 */ const atMarcaVisto$0=function(){try{localStorage.setItem(AT_VISTO+":"+S.uid,String(Date.now()))}catch(e){}};
+  /* 124 */ const atMarcaVisto$1=function(){const r=atMarcaVisto$0.apply(this,arguments);try{if(S.uid&&S.membro)nt124PrefMuda(n=>{n.visto=Date.now()})}catch(e){}return r};
+  return atMarcaVisto$1.apply(this,a)}
+function atCarregar(...a){
+  /* 085 */ const atCarregar$0=async function(){if(!SB||!S.uid||!S.membro||AT.carregando)return;AT.carregando=true;
   try{const desde=Date.now()-30*864e5;const r=await SB.from("publicacoes").select("id,autor,tipo,texto,fotos,estilo,at,expira").eq("autor",S.uid).gt("at",desde).order("at",{ascending:false}).limit(300);
     if(r.error){AT.t=Date.now();return}const pubs={};(r.data||[]).forEach(x=>{pubs[x.id]=pubNorm(x)});const ids=Object.keys(pubs);let rows=[];
     for(let i=0;i<ids.length;i+=100){const q=await SB.from("pub_reacoes").select("pub,uid,tipo,chave,valor,at").in("pub",ids.slice(i,i+100)).limit(1500);if(q.error)break;rows=rows.concat(q.data||[])}
     AT.pubs=pubs;AT.rows=rows.filter(x=>x.uid!==S.uid&&+x.at>=desde);AT.t=Date.now();
-    const usadas=[...new Set(AT.rows.map(x=>x.pub))].map(id=>pubs[id]).filter(Boolean);if(usadas.length)await pubAssinaLista(usadas)}catch(e){}finally{AT.carregando=false;atDot();atRedesenha()}}
+    const usadas=[...new Set(AT.rows.map(x=>x.pub))].map(id=>pubs[id]).filter(Boolean);if(usadas.length)await pubAssinaLista(usadas)}catch(e){}finally{AT.carregando=false;atDot();atRedesenha()}};
+  /* 109 */ const atCarregar$1=async function(){const r=await atCarregar$0.apply(this,arguments);if(V8.on){await at8Carregar();atDot();atRedesenha()}return r};
+  /* 129 */ const atCarregar$2=async function(){let r;try{r=await atCarregar$1.apply(this,arguments)}finally{try{await dz129AtCarrega()}catch(e){}}return r};
+  return atCarregar$2.apply(this,a)}
 /* coisas sem horário (pedido, amizade nova, voto diferente) ganham a hora em que o app viu pela primeira vez */
-function atPrimeiraVez(){}
+function atPrimeiraVez(...a){
+  /* 088 */ const atPrimeiraVez$1=function(chaves){let l=atLed();if(!S.amigosOk||!FEED)return l||{};const agora=Date.now();l=l||{_t0:agora};if(!l._t0)l._t0=agora-864e5;const base=agora-l._t0<90e3;
+  chaves.forEach(k=>{if(!(k in l))l[k]=base?0:agora});const ks=Object.keys(l).filter(k=>!/^_/.test(k));if(ks.length>600)ks.sort((a,b)=>l[a]-l[b]).slice(0,ks.length-600).forEach(k=>delete l[k]);
+  l._b=1;atLedSalva(l);return l};
+  return atPrimeiraVez$1.apply(this,a)}
 function atPubNome(x){return !x?"sua publicação":x.tipo==="story"?"seu giro":x.estilo&&x.estilo.reel?"seu reel":"seu post"}
 function atJunta(us){const n=[...new Set(us)].map(nomeDe);if(n.length===1)return n[0];if(n.length===2)return n[0]+" e "+n[1];return n[0]+", "+n[1]+" e mais "+(n.length-2)}
-function atNovas(){const v=atVisto();return atItens().filter(x=>x.at>v).length}
+function atNovas(...a){
+  /* 085 */ const atNovas$0=function(){const v=atVisto();return atItens().filter(x=>x.at>v).length};
+  /* 124 */ const atNovas$1=function(){try{return nt124Contagem().ativ}catch(e){return atNovas$0.apply(this,arguments)}};
+  return atNovas$1.apply(this,a)}
 function atLiHTML(x,i){const av=x.us.length?`<span class="at-av${x.us.length>1?" dois":""}">${x.us.slice(0,2).map(u=>avatar(u)).join("")}</span>`:`<span class="at-av at-ic">${esc(x.ic)}</span>`;
   const dir=x.ped?`<span class="at-bt"><button type="button" class="btn amg-b" data-aceitar="${esc(x.ped)}">Aceitar</button><button type="button" class="btn ghost amg-b" data-recusar="${esc(x.ped)}">Recusar</button></span>`:atThumb(x);
   return `<li><button type="button" class="at-it" data-ati="${i}">${av}<span class="at-tx">${x.txt} <i>${x.at?esc(quando(x.at)):""}</i></span></button>${dir}</li>`}
@@ -44,7 +61,6 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
 /* botão ♥ no topo do Feed e da Capa */
 const AT_BTN=()=>`<button type="button" class="icbtn at-b" data-ativ aria-label="Atividade">${ICON.like}<i class="at-dot" hidden></i></button>`;
 (function(){const bb=$("#b-busca");if(bb&&!$(".top-in .at-b"))bb.insertAdjacentHTML("beforebegin",AT_BTN())})();
-{const _ps71=psCarregar;psCarregar=async function(){const r=await _ps71.apply(this,arguments);clearTimeout(AT._pt);AT._pt=setTimeout(atCarregar,700);return r}}
 setInterval(()=>{if(S.uid&&S.membro&&!document.hidden){atDot();if(Date.now()-AT.t>120e3)atCarregar()}},30e3);
 setTimeout(function at0(){if(S.uid&&S.membro&&S.amigosOk){atCarregar()}else setTimeout(at0,1500)},2500);
 /* debate dos amigos na enquete */

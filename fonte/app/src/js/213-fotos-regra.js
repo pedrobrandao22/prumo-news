@@ -19,9 +19,6 @@ FT213_REGRAS.exige.forEach(r=>{try{r.re=new RegExp(r.titulo)}catch(e){r.re=/$^/}
 function ft213N(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
 function ft213Nome(f){try{return ft213N(typeof ft157Arq==="function"?ft157Arq(f):decodeURIComponent(String(f.url).split("/").pop())).replace(/_/g," ")}catch(e){return ""}}
 function ft213Ok(f,txt){if(!f||typeof f.url!=="string")return true;const n=ft213Nome(f);return FT213_REGRAS.exige.every(r=>n.indexOf(r.nome)<0||r.re.test(txt))}
-{const _fl213=faListas;faListas=function(p,A){const L=_fl213.apply(this,arguments);try{if(!Array.isArray(L)||!p)return L;
-  const txt=ft213N(String((p.neutro||{}).titulo||"")+" "+(typeof p.subtitulo==="string"?p.subtitulo:""));
-  return L.map(l=>{if(!Array.isArray(l))return l;const r=l.filter(f=>ft213Ok(f,txt));if(r.length===l.length)return l;r.ft157o=l.ft157o;return r}).filter(l=>!Array.isArray(l)||l.length)}catch(e){return L}}}
 
 /* 2. a escolha do robô das páginas
    02/12 (Pedro: a morte de Warren Buffett apareceu sem imagem; "melhor uma imagem que não represente 100% do que
@@ -48,16 +45,10 @@ function ft213Carrega(forca){try{if(!forca&&Date.now()-FT213_T<15000)return;FT21
   /* o robô ainda não alcançou a edição aberta (ele roda logo depois de cada edição): tenta de novo, até 8 vezes */
   if(ft213Atrasado()&&FT213_N<8){FT213_N++;setTimeout(()=>ft213Carrega(true),45000)}else if(!ft213Atrasado())FT213_N=0}).catch(()=>{})}catch(e){}}
 function ft213Vale(){return !!(FT213_ESC&&typeof FEED!=="undefined"&&FEED)}
-{const _fm213=faMapa;faMapa=function(){const M=_fm213.apply(this,arguments);try{if(!ft213Vale())return M;
-  const mesma=!ft213Atrasado();if(!mesma)ft213Carrega();
-  const E=FT213_ESC.mapa,R=Object.assign({},M||{});(FEED.pautas||[]).forEach(p=>{if(!p||!p.id||!(p.id in E))return;
-    if(E[p.id])R[p.id]=Object.assign({arquivo:true},E[p.id]);else if(mesma)R[p.id]=undefined});return R}catch(e){return M}}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){FT213_N=0;ft213Carrega()}});
 /* a escolha chegou com uma matéria ou janela aberta: redesenha quando a tela ficar livre */
 setInterval(()=>{if(FT213_PEND&&ft213Livre())ft213Redesenha()},1500);
 /* 26/11: a foto escolhida pelo robô que tem cópia no site (banco por assunto, acervo/c/…) abre a cópia do site, leve, em vez de ir buscar na fonte */
-{const _al213=acvLocais;acvLocais=function(){const m=_al213.apply(this,arguments);try{const E=FT213_ESC&&FT213_ESC.mapa;if(E)for(const k in E){const f=E[k];
-  if(f&&typeof f.url==="string"&&typeof f.local==="string"&&!m.has(f.url)&&/^acervo\/[\w\/.-]+\.(?:webp|jpe?g)$/i.test(f.local)&&!/\.\./.test(f.local)){try{m.set(f.url,new URL(f.local,location.href).href)}catch(e){}}}}catch(e){}return m}}
 /* 27/11 (Pedro, opção 3): post só de texto ganha foto ilustrativa no fundo SÓ quando o assunto casa com clareza com o
    banco por assunto (m/acervo-posts.json, feito pelo robô das Páginas). O autor pode tirar no menu do post. */
 var IP27=null,IP27_T=0;

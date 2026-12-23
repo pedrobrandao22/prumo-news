@@ -110,44 +110,6 @@ function ft187EspAlheio(f,tit){const a=ft157Arq(f).replace(/\.[a-z]+$/,"");if(FT
 /* clubes (assuntos só de esporte, menos F1/Série/Seleção) citados na frase, na ordem: [posição, nome, assunto]. Igual a clubes() em paginas.py */
 function ft187Clubes(fr,A){const out=[];Object.entries(A.assuntos||{}).forEach(([n,x])=>{if(!x||!Array.isArray(x.secoes)||x.secoes.length!==1||x.secoes[0]!=="esportes"||!Array.isArray(x.chaves)||/^(F[óo]rmula|S[ée]rie|Sele)/.test(n))return;
   let pos=-1;x.chaves.forEach(k=>{if(typeof k!=="string"||!k)return;const i=posPalavra(fr,k);if(i>=0&&(pos<0||i<pos))pos=i});if(pos>=0)out.push([pos,n,x])});return out.sort((a,b)=>a[0]-b[0])}
-faListas=function(p,A){const L=[];if(!A||!p)return L;if(A===FOTOS_ARQ)ft157Prep();const n=p.neutro||{},tit=String(n.titulo||""),fr=ft157Frase(tit),
-    sub=typeof p.subtitulo==="string"?p.subtitulo:"",extra=[p.tag,p.tema].filter(x=>typeof x==="string"&&x).join(" · "),sec=secOf(p),T=A.temas||{};
-  let fo=null;const fora=()=>{if(fo===null)fo=!!ft157Fora(p);return fo};
-  const ditos=new Set(),esp=sec==="esportes";const pega=(l,lugar)=>{if(!Array.isArray(l))return;const k=l.map(f=>f&&f.url).sort().join("|");const ok=l.filter(f=>faValida(f)&&!ft157Bloq(f)&&!(lugar&&fora()&&ft157Br(f))&&!(lugar&&ft187OutroLugar(f,ditos))&&!(esp&&ft187JogoAlheio(f,tit)));if(ok.length&&!L.some(x=>x.ft187o===k)){ok.ft187o=k;L.push(ok)}};
-  if(p.foto_arquivo!=="tema"||!FT187_TRAGICO.test(tit)||FT187_OBITO.test(fr)){const pe=ft157Pessoa(ft187SemGoverno(fr),A);if(pe)pega(pe.fotos,false)}
-  ft187Lugares(ft187SemGoverno(fr),A).forEach(([nome,ra,br])=>{if(br&&fora())return;ditos.add(nome);(FT187_DENTRO[nome]||[]).forEach(x=>ditos.add(x));const ok=ft187FotosLugar(A,nome,ra).filter(f=>!(esp&&ft187JogoAlheio(f,tit)));if(ok.length&&!L.some(x=>x.ft187n===nome)){ok.ft187n=nome;L.push(ok)}});
-  const md=ft187Mandante(p,fr,A).filter(f=>!ft187JogoAlheio(f,tit));if(md.length)L.push(md);
-  /* assunto: em Esportes, só assunto de esporte (Japão no jogo da Seleção não é Tóquio) e nunca o clube numa final (campo neutro) */
-  /* corretor 21/11 (causa fotos-2): com dois clubes na frase principal, a foto de um clube só entra se ele é o mandante
-     ("Flamengo visita o Palmeiras": Palmeiras); senão nenhum clube (o Maracanã voltava porque a trava de 20/11 ficou no
-     157, que o 187 substitui) */
-  const cl=esp?ft187Clubes(fr,A):[],dois=cl.length>=2,clN=new Set(cl.map(c=>c[2]));
-  if(dois&&!FT187_FINAL.test(fr)&&!fora()){const vm=cl.find(c=>/visitam?\s+(?:o|a)\s+$/.test(fr.slice(0,c[0])));if(vm)pega(vm[2].fotos,true)}
-  const asOk=x=>x&&!(dois&&clN.has(x))&&(sec!=="esportes"||(Array.isArray(x.secoes)&&x.secoes.includes("esportes")&&!FT187_FINAL.test(fr)));
-  /* corretor 21/11 (causa fotos-2): vista de cidade (skyline) só da cidade que o título ou o subtítulo diz (Shenzhen com Pequim) */
-  const ts=tit+" · "+sub;try{for(const t of [fr,extra,sub]){if(!t)continue;const as=faAssunto(t,A,sec);if(asOk(as)){pega((as.fotos||[]).filter(f=>!ft187SkyAlheio(f,ts)),true);break}}}catch(e){}
-  /* tema e padrão da editoria: foto de lugar com nome (Banco Central, Senado) vai por último, para sobrar para a notícia
-     que diz esse lugar (o tomate fica com o supermercado e o Copom com o Banco Central) */
-  const deLugar=f=>FT187_RE.some(x=>x[2].test(ft157Arq(f)));const fin=sec==="esportes"&&FT187_FINAL.test(fr);
-  /* final (campo neutro): nenhum estádio */const tm=l=>Array.isArray(l)?l.filter(f=>!deLugar(f)).concat(fin?[]:l.filter(deLugar)):l;
-  /* 20/11 noite: notícia trágica com o retrato tirado (internação, morte, prisão) não cai na foto genérica da editoria
-     (Bolsonaro internado com a foto do Congresso): fica a ilustração */
-  const semGen=p.foto_arquivo==="tema"&&FT187_TRAGICO.test(tit)&&!L.length;
-  /* corretor 21/11 (causa fotos-2, a raiz que voltava): tema e padrão são o último recurso e não confirmam nada do fato.
-     Neles, foto de lugar com nome só entra se o título disse o lugar: no padrão da editoria nenhum (Bolsonaro no hospital
-     com o Congresso, COP31 com o Parlamento Europeu, empresa com a Bovespa); no tema do subtema, nenhum lugar de fora do
-     Brasil (Tiananmen na trilateral de Shenzhen). Em Esportes, foto de jogador, jogo ou estádio só se o arquivo cita um
-     time ou nome do título (taça e bola valem). Sem foto que sobre, fica a ilustração. Igual a paginas.py. */
-  const gen=(l,pad)=>Array.isArray(l)?l.filter(f=>!ft187LugarAlheio(f,ditos,pad)&&!ft187EventoAlheio(f,ts)&&!(esp&&ft187EspAlheio(f,tit))&&!ft187SkyAlheio(f,ts)):l;
-  /* corretor 21/11 noite (achado foto-bolsonaro-internado…, voltou com o STF): o tema do subtema também é último recurso e o
-     subtema pode estar errado (internação de Bolsonaro marcada "STF e Judiciário" pegava a fachada do Supremo); nele também
-     nenhum lugar com nome que o título não disse. Internação, UTI, hospital e cirurgia contam como notícia trágica. */
-  if(!semGen){pega(gen(tm(T[sec+"/"+(p.subtema||"")]),true),true);pega(gen(tm(T[(A.padrao||{})[sec]]),true),true)}
-  /* 20/11 (testador): Capitólio só em notícia do Congresso dos EUA (a licença de chips era do Departamento de Comércio);
-     foto em tira (640×174) fica borrada no quadro. Vale para todas as listas (lugar e mandante também), igual a paginas.py */
-  const cong=/Congresso|Capit[óo]lio|Senado (?:americano|dos EUA)|C[âa]mara dos (?:EUA|Representantes)/.test(tit);
-  const ruim=f=>(!cong&&/capitol/i.test(ft157Arq(f)))||!!(f&&f.w&&f.h&&(f.h<280||f.w/f.h>2.3));
-  return L.map(l=>{const o=l.filter(f=>!ruim(f));["ft187o","ft187n"].forEach(k=>{if(l[k])o[k]=l[k]});return o}).filter(l=>l.length)};
 
 /* foto própria: "mostra" precisa partilhar um nome (pessoa, lugar, sigla, código) com o título — igual a confirma() em paginas.py */
 var FT187_STOP=new Set(["a","o","as","os","e","em","no","na","nos","nas","de","do","da","dos","das","um","uma","com","por","para","pelo","pela",
@@ -157,4 +119,3 @@ function ft187Nomes(t){const out=new Set();(String(t||"").match(/[A-Za-zÀ-ÖØ-
 /* 18/11 noite: foto própria sem "mostra" volta a valer (errar para mais); com "mostra", ainda precisa bater com o título */
 function ft187Confirma(p,f){const m=f&&f.mostra;if(typeof m!=="string"||!m.trim())return true;const t=ft187Nomes((p&&p.neutro||{}).titulo);
   for(const n of ft187Nomes(m))if(t.has(n))return true;return false}
-{const _po187=ft157PropriaOk;ft157PropriaOk=function(p,f){return ft187Confirma(p,f)&&_po187.apply(this,arguments)}}

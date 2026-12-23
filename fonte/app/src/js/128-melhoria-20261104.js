@@ -13,7 +13,9 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   setTimeout(()=>{const o=document.querySelector(".sheet .opt");if(!o||o.querySelector("[data-mc1104ed]"))return;
     o.insertAdjacentHTML("afterbegin",`<button type="button" data-mc1104ed="${esc(x.id)}">Editar a coluna<span>título, linha fina, texto e hashtags</span></button>`)},0)},true);
 
-function mc1104Abre(){}
+function mc1104Abre(...a){
+  /* 132 */ const mc1104Abre$1=function(id){ed132Edita(id)};
+  return mc1104Abre$1.apply(this,a)}
 
 /* o editor em modo "editar": sem rascunhos, sem trocar capa nem público, botão "Salvar" */
 {const _ed=cs123EdDesenha;cs123EdDesenha=function(){const r=_ed.apply(this,arguments);try{const E=CS123.ed,el=$("#layer .cs123-ed");if(!E||!E.mc1104||!el)return r;

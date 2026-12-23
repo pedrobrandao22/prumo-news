@@ -27,8 +27,6 @@ function vp99Social(pid){const el=document.getElementById("p-"+pid);if(!el)retur
   const ver=el.querySelector('[data-cmts] > .link[data-a="cmt"]');if(ver)ver.textContent=`Ver todos os ${cm.length} comentários`;
   const sv=el.querySelector('.vp99-sv');if(sv)sv.setAttribute("aria-label",vp99Sv()[pid]?"Tirar dos guardados":"Guardar")}
 
-{const _tl99=toggleLike;toggleLike=function(pid){const antes=!!(S.uid&&socialOf(pid).likes.includes(S.uid));const r=_tl99.apply(this,arguments);try{if(!antes&&S.uid)vp99Pop(document.querySelector(`[id="p-${pid}"] .acts [data-a="like"]`))}catch(e){}return r}}
-
 /* ===== toque na foto: um toque mostra as marcações, dois toques curte (coração grande) ===== */
 (function(){let x0=0,y0=0,t0=0,tm=0;const SEL="#posts .upost .up-sl,#layer .pfv .upost .up-sl";
   document.addEventListener("pointerdown",e=>{x0=e.clientX;y0=e.clientY;t0=Date.now()},true);
@@ -40,7 +38,6 @@ function vp99Social(pid){const el=document.getElementById("p-"+pid);if(!el)retur
     clearTimeout(tm);tm=setTimeout(()=>{tm=0;if(post.isConnected&&post.querySelector(".up-tg"))post.classList.toggle("tags-on")},330)},true)})();
 
 /* ===== salvar posts ===== */
-{const _ts99=toggleSave;toggleSave=function(pid){if(!vp99EhPost(pid))return _ts99.apply(this,arguments);return vp99Salvar(pid)}}
 async function vp99Salvar(pid){uso("salvar_post");if(precisaConta())return;const id=String(pid).slice(2),x=pubDe(id);const on=!S.salvos[pid],ant=S.salvos[pid];
   const val=on?{at:Date.now(),snap:{id:pid,upub:id,autor:x?x.autor:""}}:null;if(on)S.salvos[pid]=val;else delete S.salvos[pid];
   updateSocial(pid);if(on)vp99Pop(document.querySelector(`[id="p-${pid}"] .acts [data-a="save"]`));vibrar(8);

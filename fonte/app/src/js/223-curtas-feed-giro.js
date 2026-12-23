@@ -27,11 +27,7 @@ function ct223Comeco(t){t=String(t||"");const n=Math.max(30,Math.round(t.length*
 function ct223Foto(b){if(!CT223.foto||!b||!b.texto)return null;try{return ct223Fotos()[b.url]||null}catch(e){return null}}
 function ct223Img(f,cls){return `<img class="${cls}" src="${escU(fotoSrc(f.url))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="const p=this.parentElement;this.remove();if(p)p.classList.add('ct223-semf')">`}
 /* 2. Capa: miniatura à direita */
-{const _it223=ct222Item;ct222Item=function(b){const h=_it223.apply(this,arguments);const f=ct223Foto(b);if(!f)return h;
-  return h.replace(/^<li><button type="button" /,'<li class="ct223-cf"><button type="button" ').replace(/<\/button><\/li>$/,`<span class="ct223-th">${ct223Img(f,"")}</span></button></li>`)}}
 /* a folha da curta: foto no alto, com o crédito dentro */
-{const _ab223=ct222Abre;ct222Abre=function(url){const r=_ab223.apply(this,arguments);try{const b=(FEED.breves||[]).find(x=>x&&x.url===url),f=ct223Foto(b),tx=document.querySelector(".sheet .ct222-tx");
-  if(f&&tx&&!document.querySelector(".sheet .ct223-fo")){const h3=tx.previousElementSibling;(h3||tx).insertAdjacentHTML("beforebegin",`<div class="ct223-fo">${ct223Img(f,"")}${credHTML(f.credito||"Foto de arquivo","ct223-cr")}</div>`)}}catch(e){}return r}}
 
 /* 3. Feed: carrosséis */
 function ct223Grupos(){const por={};ct222Lista().filter(b=>b.texto).forEach(b=>{const s=b.secao||"politica";(por[s]=por[s]||[]).push(b)});
@@ -48,7 +44,6 @@ function ct223Feed(){try{if(!CT223.feed)return;const box=document.getElementById
   gs.forEach((g,k)=>{if(tem.has(g.s))return;const alvo=posts[2+4*k];
     if(alvo)alvo.insertAdjacentHTML("afterend",ct223Post(g));else if(fim){const ult=[...box.children].filter(e=>e.matches(".post,.ct223-p")).pop();if(ult)ult.insertAdjacentHTML("afterend",ct223Post(g));else box.insertAdjacentHTML("beforeend",ct223Post(g))}})}catch(e){}}
 {const _rp223=renderPosts;renderPosts=function(){const r=_rp223.apply(this,arguments);ct223Feed();ct223Lista();return r}}
-{const _cm223=carregarMais;carregarMais=function(){const r=_cm223.apply(this,arguments);ct223Feed();setTimeout(ct223Feed,60);return r}}
 /* a lista do fim do Feed fica só com as breves sem texto (as curtas já estão nos carrosséis) */
 function ct223Lista(){try{if(!CT223.feed)return;const x=document.getElementById("extra");if(!x)return;x.querySelectorAll(".brv li").forEach(li=>{if(li.querySelector(".ct222-x"))li.hidden=true});
   const sec=x.querySelector(".brv")&&x.querySelector(".brv").closest(".sec");if(sec)sec.hidden=!x.querySelector(".brv li:not([hidden])")}catch(e){}}
@@ -70,7 +65,6 @@ function ct223Desenha(){const fr=(ST.itens||[])[ST.i];if(!fr)return closeLayer()
     <div class="s-f sg-f ct223-sf" id="s-acts"><a class="ct223-ler" href="${escU(b.url)}" target="_blank" rel="noopener">Ler em ${esc(nf)} ›</a></div>
   </div></div>`;
   try{igWire($("#layer .story"))}catch(e){}if(vazioS&&pushH())HST++;try{storyAuto({neutro:{titulo:b.titulo,texto:b.texto}})}catch(e){}try{igEntra()}catch(e){}try{igCaber()}catch(e){}try{renderSecs()}catch(e){}}
-{const _ds223=drawStory;drawStory=function(){if(ST&&ST.sec==="_mais"){clearTimeout(ST.timer);return ct223Desenha()}return _ds223.apply(this,arguments)}}
 function ct223AbreGiro(){const fr=ct223Quadros();if(!fr.length)return;try{uso("giro_curtas")}catch(e){}if($("#layer").innerHTML&&!$("#layer .story"))closeLayer();const v=ct223Vistos();let i=fr.findIndex(x=>!v.has(x.id));
   ST={sec:"_mais",ids:fr.map(x=>x.id),itens:fr,i:i<0?0:i,ordem:secsStory().map(s=>s.id)};drawStory()}
 function ct223Quadro(){try{const box=document.getElementById("secs");if(!box)return;const velho=box.querySelector("[data-ct223giro]");if(!CT223.giro){if(velho)velho.remove();return}

@@ -17,7 +17,6 @@ var QB126={db:null,unsub:null,fila:Promise.resolve(),cfgS:"",fut:null};
 
 /* ===== NB09: coluna da v9 ===== */
 function qb126TitCol(x){const c=x&&x.estilo&&x.estilo.coluna;return c&&typeof c==="object"&&!Array.isArray(c)?String(c.tit||"").trim():""}
-{const _ec126=nt124EhColuna;nt124EhColuna=function(x){const c=x&&x.estilo&&x.estilo.coluna;if(c&&typeof c==="object"&&!Array.isArray(c))return true;return _ec126.apply(this,arguments)}}
 
 /* ===== NB05/NB08: o que conta como novo ===== */
 function qb126Vk(){const v=nt124Pref().vk;return v&&typeof v==="object"&&!Array.isArray(v)?v:{}}
@@ -27,10 +26,7 @@ function qb126Fut(k){const ch="prumo-qb126-fut:"+(S.uid||"");if(!QB126.fut){try{
     try{localStorage.setItem(ch,JSON.stringify(QB126.fut))}catch(e){}}return QB126.fut[k]}
 function qb126At(x){let at=+(x&&x.at)||0;if(at>Date.now()+6e5)at=qb126Fut(String(x.k||""));return at}
 function qb126Novo(x,v,vk){if(!x)return false;if(x.fixo)return true;const at=qb126At(x);return at>v&&!(+vk[x.k]>=at)}
-nt124Contagem=function(){const out={por:{},ativ:0,msgs:0,total:0};if(!S.uid||!S.membro)return out;
-  let l=[];try{l=atItens()}catch(e){}const v=atVisto(),vk=qb126Vk();
-  l.forEach(x=>{if(!qb126Novo(x,v,vk))return;const c=nt124Cat(x);if(c!=="outros"&&!nt124App(c))return;out.por[c]=(out.por[c]||0)+1;out.ativ++});
-  out.msgs=nt124App("mensagens")?nt124MsgsN():0;out.total=out.ativ+out.msgs;return out};
+
 /* marca como vistos os itens da Atividade que levam ao destino que acabou de abrir */
 function qb126Marca(pred){if(!S.uid||!S.membro)return;try{const v=atVisto(),vk=qb126Vk(),ag=Date.now();
     const ks=atItens().filter(x=>x&&!x.fixo&&x.k&&qb126Novo(x,v,vk)&&pred(x)).map(x=>x.k);if(!ks.length)return;
@@ -71,10 +67,6 @@ function qb126Junta(base,dif){const n={...base};Object.entries(dif).forEach(([k,
     else if(k==="visto")n[k]=Math.max(+n[k]||0,+o.v||0);else n[k]=o.v});return n}
 /* mudar uma escolha das notificações: vale na hora neste aparelho; antes de gravar, relê o banco (se outro aparelho mudou
    algo depois, junta as duas coisas em vez de apagar a do outro aparelho) */
-nt124PrefMuda=function(f){const antes=JSON.parse(JSON.stringify(nt124Pref()));PREF.notif={...antes};f(PREF.notif);const dif=qb126Dif(antes,PREF.notif);lsSet("radar-prefs",PREF);
-  if(!S.db||!S.uid||!S.membro){salvarPrefs();return}
-  QB126.fila=QB126.fila.then(async()=>{await qb126Puxa();PREF.notif=qb126Junta(nt124Pref(),dif);salvarPrefs();
-    try{nt124Pinta();if($("#layer .pfv-nt124"))nt124Desenha()}catch(e){}}).catch(()=>{})};
 
 /* ===== NB04: sair da conta tira este aparelho dos avisos ===== */
 async function qb126TiraAparelho(){if(!S.uid)return;let ep=nt124Local().endpoint||null,sub=null;
@@ -82,20 +74,12 @@ async function qb126TiraAparelho(){if(!S.uid)return;let ep=nt124Local().endpoint
   try{if(ep&&typeof SB!=="undefined"&&SB)await SB.from("push_inscricoes").delete().eq("endpoint",ep)}catch(e){}
   try{if(sub)await sub.unsubscribe()}catch(e){}
   if(ep||nt124Local().ativo)nt124LocalSalva({ativo:false,endpoint:null})}
-{const _sa126=sair;sair=async function(){try{await nt124Prazo(qb126TiraAparelho(),4000)}catch(e){}try{qb126BadgeCfg(0,true)}catch(e){}return _sa126.apply(this,arguments)}}
-{const _pk126=nt124PushCard;nt124PushCard=function(){const r=_pk126.apply(this,arguments);try{if(r&&r.col&&nt124Ativo())r.h=r.h.replace(/<div class="nt124-bts">/,`<p class="hint qb126-nota">Ao sair da conta, este aparelho deixa de receber os avisos.</p><div class="nt124-bts">`)}catch(e){}return r}}
 
 /* ===== NB06: ligar um tipo no celular confere se o servidor ainda conhece o aparelho ===== */
-nt124PushTroca=async function(tipo){if(!nt124Ativo()){await nt124Ativar(tipo);return}
-  const L=nt124Local(),prefs=nt124PushPrefs();prefs[tipo]=!prefs[tipo];nt124LocalSalva({prefs});nt124Desenha();
-  try{const r=await SB.from("push_inscricoes").update({prefs}).eq("endpoint",L.endpoint).select("endpoint");if(r&&r.error)throw r.error;
-    if(r&&Array.isArray(r.data)&&!r.data.length){nt124LocalSalva({ativo:false});if(!(await nt124Ativar()))throw new Error("reinscrever")}}
-  catch(e){prefs[tipo]=!prefs[tipo];nt124LocalSalva({prefs});nt124Desenha();toast("Não deu para salvar agora.")}};
 
 /* ===== NB07: o service worker sabe o que o app mostra (para o número no ícone que chega com o aviso) ===== */
 function qb126BadgeCfg(n,saiu){const on=!saiu&&!!(S.uid&&S.membro&&nt124BadgeOn());
   const cfg={on,n:on?Math.max(0,Math.min(99,+n||0)):0,off:on?NT124_TIPOS.map(t=>t[0]).filter(k=>!nt124App(k)):[]};const s=JSON.stringify(cfg);if(s===QB126.cfgS)return;QB126.cfgS=s;
   try{if(typeof caches==="undefined"||!caches.open)return;caches.open("prumo-v1").then(c=>c.put("./__nt-badge",new Response(JSON.stringify({...cfg,t:Date.now()}),{headers:{"Content-Type":"application/json"}}))).catch(()=>{})}catch(e){}}
-{const _pb126=nt124PoeBadge;nt124PoeBadge=function(n){const r=_pb126.apply(this,arguments);try{qb126BadgeCfg(n)}catch(e){}return r}}
 if("serviceWorker" in navigator&&navigator.serviceWorker&&navigator.serviceWorker.addEventListener)navigator.serviceWorker.addEventListener("message",e=>{const d=e&&e.data;if(!d||d.prumo!=="nt-push")return;
   if(document.hidden)return;NT124.badgeN=null;QB126.cfgS="";nt124Pinta()});

@@ -14,7 +14,6 @@ document.addEventListener("click",e=>{try{if(!e.isTrusted)return;/* só toque de
   if(sc&&e.target===sc&&Date.now()-TD214.aberta<450){e.stopImmediatePropagation();e.preventDefault();return}
   const b=e.target&&e.target.closest&&e.target.closest("button,[role=button]");if(!b||!td214Alterna(b))return;
   const k=td214Chave(b);if(!k)return;const ag=Date.now();if(ag-(TD214.t[k]||0)<450){e.stopImmediatePropagation();e.preventDefault();return}TD214.t[k]=ag}catch(er){}},true);
-{const _sh214=sheet;sheet=function(){TD214.aberta=Date.now();return _sh214.apply(this,arguments)}}
 if(typeof openComments==="function"){const _oc214=openComments;openComments=function(){TD214.aberta=Date.now();return _oc214.apply(this,arguments)}}
 
 /* ---- Apagar comentário: só um "Apagar mesmo?" armado por vez ---- */
@@ -41,8 +40,6 @@ function tx214Passa(el){try{if(!el)return;if(el.nodeType===3){tx214Troca(el);ret
 try{new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(tx214Passa))}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
 
 /* ---- Guardar para depois (post): o aviso diz que fica neste aparelho ---- */
-{const _to214=toast;toast=function(m){try{if(typeof m==="string"){if(/^Texto guardado\. Toque em \+/.test(m))arguments[0]=m.replace("Texto guardado.","Texto guardado neste aparelho.");
-  if(/^Removido dos guardados$/.test(m))arguments[0]="Removida das guardadas"}}catch(e){}return _to214.apply(this,arguments)}}
 
 /* ---- Placar oficial: abre na votação que o texto cita (45 a 32), não sempre na última ---- */
 function po214Escolhe(m){try{const sec=m.querySelector(".po118[data-po118]");if(!sec||sec.dataset.po214)return;sec.dataset.po214="1";
@@ -66,24 +63,6 @@ function bu214Indice(){const F=typeof FEED!=="undefined"&&FEED;if(!F)return "";i
 function bu214Q(q){let s=String(q||"");
   s=s.replace(/\bd[eé]cimo[\s-]+terceiro\b/gi,"13").replace(/\b(\d{1,2})\s*[oºª°](?=\s|$)/gi,"$1");
   const I=bu214Indice();s=s.replace(/\b([A-Za-zÀ-ú]{2,5})\s+(\d{1,3})\b/g,(m,a,b)=>I.indexOf(bu154N(a+b))>=0&&I.indexOf(bu154N(a+" "+b))<0?a+b:m);return s}
-{const _co214=bu154Coleta;bu154Coleta=function(q){const q2=bu214Q(q);let R=_co214.call(this,q2);if(!R)return R;
-  try{const n=bu154N(q2).trim(),L=lente();
-    /* sinônimos: só quando a palavra sozinha acha pouco */
-    if(BU214_SIN[n]&&R.not.length<3){const ja=new Set(R.not.map(x=>x.id||x.url));BU214_SIN[n].forEach(w=>{const r=_co214.call(this,w);if(!r)return;
-      r.not.forEach(x=>{const k=x.id||x.url;if(!ja.has(k)){ja.add(k);R.not.push(Object.assign({},x,{pt:(x.pt||0)-.5}))}});
-      r.cob.forEach(c=>{if(!R.cob.some(y=>(y.p||y.d)===(c.p||c.d))&&R.cob.length<3)R.cob.push(c)})})}
-    /* nome da editoria: as notícias dela primeiro */
-    const sec=(FEED.secoes||[]).find(s=>s&&(bu154N(s.nome)===n||s.id===n||bu154N(s.nome)+"s"===n));
-    if(sec){const ja=new Set(R.not.filter(x=>x.k==="p").map(x=>x.id));
-      R.not=R.not.map(x=>x.k==="p"&&(pautaById(x.id)||{}).secao===sec.id?Object.assign({},x,{pt:(x.pt||0)+20}):x);
-      (FEED.pautas||[]).filter(p=>p&&p.id&&secOf(p)===sec.id&&!ja.has(p.id)).forEach(p=>R.not.push({k:"p",id:p.id,pt:18,h:bu154Hora(ultimaAtualizacao(p)||p.hora),t:versao(p,L).titulo,tr:"",m:bu154J([secNome(secOf(p)),p.subtema,"esta edição"])}))}
-    /* Calendário econômico e de provas: entra em "Na agenda" com a data */
-    const hj=hojeSP(),ts=R.ts||bu154Termos(q2);(FEED.calendario||[]).forEach((c,i)=>{if(!c||!c.texto||(c.ate||c.data)<hj)return;
-      if(R.agd.some(x=>bu154N(x.a.texto)===bu154N(c.texto)))return;const r=bu154Pontos(ts,{T:bu154J([c.texto,c.tipo])},bu154N(q2));
-      if(r)R.agd.push({a:{texto:c.texto,data:c.data,hora:"",secao:c.secao},i:1000+i,d:c.data,pt:r.pt})});
-    R.agd.sort((x,y)=>String(x.d).localeCompare(String(y.d)));
-    {const K={p:0,d:1,s:1,e:2,b:3};R.not.sort((a,b)=>(K[a.k]??2)-(K[b.k]??2)||b.pt-a.pt||b.h-a.h)}
-    R.n=R.cob.length+R.ent.length+R.ag.length+R.not.length+R.pes.length+R.posts.length+R.cols.length+R.agd.length}catch(e){}return R}}
 
 /* Busca, "Na agenda": "Hoje" e "Amanhã" como na Agenda da Capa, em vez de "21 de novembro" */
 if(typeof agDataLonga==="function"){const _dl214=agDataLonga;agDataLonga=function(d){try{const hj=hojeSP();if(d===hj)return "Hoje";if(typeof somaDias==="function"&&d===somaDias(hj,1))return "Amanhã"}catch(e){}return _dl214.apply(this,arguments)}}
@@ -204,10 +183,6 @@ window.addEventListener("keydown",e=>{if(e.key!=="Enter"||e.shiftKey||e.isCompos
 {const _cf=capaFrase;capaFrase=function(t,n){try{if(typeof dt185Rel==="function"&&t)t=dt185Rel(String(t))}catch(e){}return _cf.call(this,t,n)}}
 
 /* ---- Post com foto logo abaixo da própria notícia ("Seu comentário"): sem o 2º quadro que repete a notícia de cima ---- */
-{const _j=fc107Junto;fc107Junto=function(h,p){let r=_j.apply(this,arguments);try{if(!((p.__pub||{}).fotos||[]).length)return r;const tp=document.createElement("template");tp.innerHTML=r.trim();const a=tp.content.firstElementChild;
-  const nt=a&&a.querySelector(".track > .up-nt");if(!nt)return r;nt.remove();const n=a.querySelectorAll(".track > .sl").length;const pd=a.querySelector(".pdots");
-  if(pd){if(n<=1)pd.remove();else{const is=pd.querySelectorAll("i");if(is.length>n)is[is.length-1].remove();const pg=pd.querySelector(".pg");if(pg)pg.textContent="1/"+n}}
-  r=a.outerHTML}catch(e){}return r}}
 
 /* ---- Seguidores/Seguindo: abrir um perfil da lista e voltar reabre a lista (na mesma rolagem), não o Perfil sem ela ---- */
 var SG214={ult:null,volta:null,obs:null};
@@ -219,24 +194,13 @@ function pf214Ativ(){try{const m=document.querySelector("#v-me .pf-me");if(!m)re
   if(!n){if(b)b.remove();return}const tx=`${ICON.like}<span>Atividade · ${n===1?"1 novidade":(n>9?"9+":n)+" novidades"}</span><i aria-hidden="true">›</i>`;
   if(!b){m.insertAdjacentHTML("afterbegin",`<button type="button" class="pf214-at" data-ativ>${tx}</button>`)}else if(b.dataset.n!=String(n))b.innerHTML=tx;m.querySelector(".pf214-at").dataset.n=n}catch(e){}}
 {const _r=renderMe;renderMe=function(){const r=_r.apply(this,arguments);pf214Ativ();return r}}
-{const _d=atDot;atDot=function(){const r=_d.apply(this,arguments);pf214Ativ();return r}}
 
 /* ---- Nova publicação › Foto: a tela antiga "Novo post" não aparece por trás da galeria; desistir volta para a caixa ---- */
-{const _an=cp206Anexo0;cp206Anexo0=function(k){if(k!=="foto")return _an.apply(this,arguments);const tx=CP152.txt,de=document.documentElement;de.classList.add("cp214-gal");
-  const tira=()=>de.classList.remove("cp214-gal");let feito=false;
-  const r=_an.apply(this,arguments);
-  try{const f=document.getElementById("ce-pfile");if(!f){tira();return r}
-    f.addEventListener("change",()=>{feito=true;setTimeout(tira,60)},{once:true});f.addEventListener("cancel",()=>{feito=true;setTimeout(tira,60)},{once:true});
-    const fo=()=>{removeEventListener("focus",fo);setTimeout(()=>{if(feito)return;const E=typeof ED!=="undefined"&&ED;
-      if(E&&E.po&&!(E.po.fotos||[]).length&&!(E.po.rolo&&E.po.rolo.length)){try{CP152.txt=tx;ED=null;cp152Abre({manter:true,aba:"post",semFoco:true})}catch(e){}}tira()},1500)};
-    setTimeout(()=>addEventListener("focus",fo),300);setTimeout(()=>{if(!feito)tira()},120000)}catch(e){tira()}
-  return r}}
 /* publicar pela caixa: a tela antiga do editor não pisca por cima do Feed enquanto sai */
 document.addEventListener("click",e=>{if(!(e.target&&e.target.closest&&e.target.closest("#layer [data-cp152pub],#layer [data-edpub]")))return;const de=document.documentElement;de.classList.add("cp214-pub");setTimeout(()=>de.classList.remove("cp214-pub"),1400)},true);
 
 /* ---- Link de post sem conta › abrir a notícia › Voltar: reabre a folha "Publicação de …" (antes caía na Capa sem ela) ---- */
 var PP214={id:null,volta:null};
-{const _pp=co160PostPrevia;co160PostPrevia=function(id){PP214.id=id;return _pp.apply(this,arguments)}}
 window.addEventListener("click",e=>{if(!(e.target&&e.target.closest&&e.target.closest("[data-co160lern]"))||!PP214.id)return;const pid=PP214.id;
   setTimeout(()=>{const L=document.getElementById("layer");let viu=false;const ob=new MutationObserver(()=>{const tem=!!L.querySelector(".mat,.mat-top,[data-mat]");if(tem){viu=true;return}
     if(viu&&!L.innerHTML.trim()){ob.disconnect();setTimeout(()=>{try{if(S.uid||document.getElementById("layer").innerHTML.trim())return;VP99_LINK=pid;PC106={k:"post_link",t:Date.now()};abrirLogin()}catch(er){}},150)}});
@@ -263,18 +227,9 @@ new MutationObserver(md214Cot).observe(document.getElementById("layer"),{childLi
 
 /* ---- Voltar para a matéria anterior: volta onde a pessoa parou, mesmo quando a matéria termina de montar depois
    (fotos, placar e quadros chegam depois dos 120 ms e a página voltava ao topo) ---- */
-{const _cv=cm168Volta;cm168Volta=function(a){const r=_cv.apply(this,arguments);try{const y=a&&a.y;if(!(y>40))return r;let ult=y;
-  const vai=()=>{const mm=document.querySelector("#layer .mat");if(!mm)return;const cur=mm.scrollTop;if(Math.abs(cur-ult)>30&&Math.abs(cur-y)>30&&cur>40)return;/* a pessoa já rolou: não puxa */
-    mm.scrollTop=y;ult=mm.scrollTop};[250,500,900,1500,2400].forEach(t=>setTimeout(vai,t))}catch(e){}return r}}
 
 /* ---- Depois de publicar (texto ou foto): o post fica no alto do Feed, acima da 1ª notícia, e a tela para no nome de quem
    publicou (a foto carregando empurrava o post e a tela parava no meio dele) ---- */
-{const _fm=fc107Mistura;fc107Mistura=function(out,lista){const r=_fm.apply(this,arguments);try{if(!Array.isArray(r)||!S||!S.uid)return r;const ag=Date.now();
-  let j=-1,at=0;r.forEach((p,i)=>{const x=p&&p.__pub;if(x&&!p.__fc107&&x.autor===S.uid&&ag-(x.at||0)<PC162_JANELA&&(x.at||0)>at){j=i;at=x.at||0}});
-  if(j>0){const c=r===lista?r.slice():r;const [b]=c.splice(j,1);c.unshift(b);return c}return r}catch(e){return r}}}
-{const _mo=cp152Mostra;cp152Mostra=function(id){const r=_mo.apply(this,arguments);
-  const acerta=()=>{try{const el=document.getElementById("p-u:"+id);if(!el||!el.getClientRects().length)return;const top=el.getBoundingClientRect().top+scrollY-((document.querySelector(".top")||{}).offsetHeight||56)-28;
-    if(Math.abs(top-scrollY)>24)scrollTo({top:Math.max(0,top),behavior:"auto"})}catch(e){}};[1300,2200,3400].forEach(t=>setTimeout(acerta,t));return r}}
 
 /* ---- Nova conversa › Procurar pessoas: cada pessoa ganha "Conversar" (antes só "Seguir"; quem veio mandar mensagem
    tinha de seguir, fechar e voltar ao lápis) ---- */

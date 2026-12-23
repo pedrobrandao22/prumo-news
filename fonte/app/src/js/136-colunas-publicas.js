@@ -90,17 +90,8 @@ window.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target
 
 /* ===== 4. Exportar: "Leia a coluna completa: <link>" ===== */
 const pb136Ler=F=>`Leia a coluna completa: ${F.link}`;
-{const _d=ex133DaPub;ex133DaPub=function(id){const F=_d.apply(this,arguments);try{const x=F&&F.x;if(x&&PB136.v14===true&&pb136E(x))F.link=pb136Link(x)}catch(e){}return F}}
-{const _d=ex133DoEditor;ex133DoEditor=function(){const F=_d.apply(this,arguments);try{const E=ED132.E,x=E&&E.pubId&&(typeof ed132Pub==="function"?ed132Pub(E.pubId):pubDe(E.pubId));if(F&&x&&PB136.v14===true&&pb136E(x))F.link=pb136Link({...x,estilo:{...x.estilo,coluna:{...cs123Col(x),tit:F.tit||cs123Col(x).tit}}})}catch(e){}return F}}
 function pb136PoeLink(t,F){t=String(t);if(!F||!F.link||t.indexOf(F.link)>=0)return t;const L=pb136Ler(F);if(t.indexOf(EX133_COMPLETA)>=0)return t.replace(EX133_COMPLETA,L);
   const i=t.lastIndexOf("\n\n");return i>0?t.slice(0,i)+"\n\n"+L+t.slice(i):t+"\n\n"+L}
-{const _i=ex133Inteiro;ex133Inteiro=function(F){return pb136PoeLink(_i.apply(this,arguments),F)}}
-{const _t=ex133Trecho;ex133Trecho=function(F,k,nPar,max){if(!F||!F.link)return _t.apply(this,arguments);return pb136PoeLink(_t.call(this,F,k,nPar,max-Math.max(0,pb136Ler(F).length-EX133_COMPLETA.length)-4),F)}}
-{const _g=ex133Legenda;ex133Legenda=function(F){return pb136PoeLink(_g.apply(this,arguments),F)}}
-{const _m=ex133Md;ex133Md=function(F){const t=_m.apply(this,arguments);if(!F||!F.link)return t;const i=t.lastIndexOf("\n\n---\n\n");return i>0?t.slice(0,i)+`\n\n[Leia a coluna completa](${F.link})`+t.slice(i):t+`\n${pb136Ler(F)}\n`}}
-{const _f=ex133Fio;ex133Fio=function(F){const l=_f.apply(this,arguments);if(!F||!F.link)return l;const ps=l.map(p=>p.replace(/^\d+\/\d+ /,""));ps.push(pb136Ler(F));const N=ps.length;return ps.map((p,i)=>`${i+1}/${N} ${p}`)}}
-{const _e=ex133Email;ex133Email=function(F,doc){const h=_e.apply(this,arguments);if(!F||!F.link)return h;const k='<p style="margin:28px 0 0;padding-top:14px;border-top:1px solid #e5e7eb',i=h.lastIndexOf(k);
-  const p=`<p style="margin:24px 0 0;font-size:17px;line-height:1.6;color:#1f2937">Leia a coluna completa: <a href="${esc(F.link)}" style="color:#24406b;text-decoration:underline">${esc(F.link)}</a></p>`;return i>0?h.slice(0,i)+p+h.slice(i):h}}
 
 /* ===== 5. newsletter: perfil da autora (membro assina com 1 toque) ===== */
 function pb136NlFolha(u){if(precisaConta())return;const i=PB136.info[u]||{},n=esc(nomeDe(u)),em=esc(S.email||"o e-mail da sua conta");

@@ -32,7 +32,9 @@ function slides(p){
   if((p.enquadramentos||[]).length||(p.links||[]).length||p.checagem)out.push(`<div class="sl txs"><button type="button" class="lermais" data-lermais>Continuar lendo</button><span class="lbl">Os veículos</span><div class="cobx" data-a="cob" role="button" tabindex="0">${selo(p,true)}${espectroHTML(p)}<span class="cob-mais">${esc(coberturaTxt(p))} ›</span></div>${(p.enquadramentos||[]).length?`<ul class="enq">${p.enquadramentos.map(e=>`<li><b>${esc(nomeFonte(e.fonte))}</b>${esc(e.descricao)}</li>`).join("")}</ul>`:""}${(p.links||[]).length?`<button type="button" class="link" data-a="links">Ler as matérias originais (${p.links.length} ${p.links.length===1?"link":"links"})</button>`:""}</div>`);
   return out.slice(0,5);
 }
-function coberturaTxt(p){const n=(p.fontes||[]).length,r=(p.fontes||[]).filter(k=>REGUA().includes(k)).length;return `${n} ${n===1?"veículo noticiou":"veículos noticiaram"}${r&&r<n?` · ${r} dos ${REGUA().length} principais`:""}`}
+function coberturaTxt(...a){
+  /* 182 */ const coberturaTxt$1=function(p){return ft182Linha(p)||"Quem noticiou"};
+  return coberturaTxt$1.apply(this,a)}
 
 function postHTML(p){
   const sec=secOf(p),ss=slidesSociais(p),nv=NOVAS.has(p.id)&&!LIDAS.has(p.id),at=ATUALIZADAS.has(p.id);
@@ -56,11 +58,17 @@ function socialOf(pid){const likes=Object.entries(S.soc.curtidas||{}).filter(([u
 function todosComentarios(){const out=[];Object.values(S.cmts).forEach(l=>l.forEach(c=>{if(ehVisivel(c.uid))out.push(c)}));return out}
 function snapSocial(id){for(const m of Object.values(S.soc.curtidas||{})){const x=m&&m[id];if(x&&x.snap&&x.snap.titulo)return x.snap}return null}
 function votosDe(pid){const o={};Object.entries(S.soc.votos||{}).forEach(([u,m])=>{if(ehVisivel(u)&&m&&m[pid]!=null)o[u]=m[pid]});return o}
-function meuVoto(pid){const m=S.uid?(S.soc.votos||{})[S.uid]:null;return m?m[pid]:undefined}
+function meuVoto(...a){
+  /* 006 */ const meuVoto$0=function(pid){const m=S.uid?(S.soc.votos||{})[S.uid]:null;return m?m[pid]:undefined};
+  /* 082 */ const meuVoto$1=function(k){if(PS.on&&psPub(k)&&PS.vt[k]&&PS.vt[k][S.uid]!==undefined)return PS.vt[k][S.uid];return meuVoto$0.apply(this,arguments)};
+  return meuVoto$1.apply(this,a)}
 function atividadeAmigos(pid){const {likes,cm}=socialOf(pid);return amigosL().map(u=>({u,ac:[likes.includes(u)?"curtiu":"",cm.some(c=>c.uid===u)?"comentou":""].filter(Boolean)})).filter(x=>x.ac.length)}
 const CPEND={};
-function montarCmts(docs){const by={};docs.forEach(([uid,dd])=>Object.entries((dd&&dd.itens)||{}).forEach(([cid,c])=>{const k=uid+"\u0001"+cid,p=CPEND[k];if(p){if(Date.now()-p.t>30000||(p.v?!!c:!c))delete CPEND[k]}if(c&&c.texto&&!(p&&p.v===null))(by[c.pid]=by[c.pid]||[]).push({...c,id:cid,uid})}));
-  Object.entries(CPEND).forEach(([k,p])=>{if(Date.now()-p.t>90000){delete CPEND[k];return}if(!p.v)return;const [uid,cid]=k.split("\u0001");const l=(by[p.v.pid]=by[p.v.pid]||[]);if(!l.some(c=>c.id===cid))l.push({...p.v,id:cid,uid})});return by}
+function montarCmts(...a){
+  /* 006 */ const montarCmts$0=function(docs){const by={};docs.forEach(([uid,dd])=>Object.entries((dd&&dd.itens)||{}).forEach(([cid,c])=>{const k=uid+"\u0001"+cid,p=CPEND[k];if(p){if(Date.now()-p.t>30000||(p.v?!!c:!c))delete CPEND[k]}if(c&&c.texto&&!(p&&p.v===null))(by[c.pid]=by[c.pid]||[]).push({...c,id:cid,uid})}));
+  Object.entries(CPEND).forEach(([k,p])=>{if(Date.now()-p.t>90000){delete CPEND[k];return}if(!p.v)return;const [uid,cid]=k.split("\u0001");const l=(by[p.v.pid]=by[p.v.pid]||[]);if(!l.some(c=>c.id===cid))l.push({...p.v,id:cid,uid})});return by};
+  /* 079 */ const montarCmts$1=function(){const by=montarCmts$0.apply(this,arguments);try{Object.values(by).forEach(l=>Array.isArray(l)&&l.forEach(c=>{if(c&&typeof c.texto!=="string")c.texto=strs(c.texto,2000)}))}catch(e){}return by};
+  return montarCmts$1.apply(this,a)}
 
 var FIT_IO=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)fitTrack(e.target)}),{rootMargin:"900px 0px"}):null;
 /* cartão de notícia do visual novo (112, .vn-cn): mídia mais baixa; a altura já sai certa aqui para as páginas de texto (052) serem cortadas nela */

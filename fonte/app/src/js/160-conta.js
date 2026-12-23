@@ -39,21 +39,20 @@ async function co160ConfereCampo(){const i=$("#lcod");if(!i)return;const cod=co1
   const bv=$("#layer .co160-bv b");if(bv&&o.valido&&o.de)bv.textContent=o.de+" te convidou para o Prumo";
   /* 19/11: convite que não vale: o quadro de cima diz isso (não "Você recebeu um convite") e Criar conta só volta com um código válido */
   try{const box=$("#layer .co160-bv");if(box){box.classList.toggle("co160-inv",!o.valido);if(!o.valido){/* 19/11 tarde: um aviso só (o do campo); a caixa do topo some */box.hidden=true}else box.hidden=false}}catch(e){}}
-{const _cc160=criarConta;criarConta=async function(){const i=$("#lcod");const cod=i?co160LimpaCod(i.value):"";
-  if(cod&&$("#lnome")&&$("#lnome").value.trim()){const b=$("#lform [type=submit]");if(b)b.disabled=true;let o;try{o=await co160Convite(cod)}finally{if(b)b.disabled=false}
-    if(o&&!o.sem&&!o.vazio&&!o.valido){const st=$("#co160cvst");if(st){st.hidden=false;st.className="co160-cvst no";st.innerHTML=co160CvTexto(o)}mostraErro("#lerro","A conta não foi criada: o convite não vale. "+(o.motivo==="usado"||o.motivo==="expirado"?"Peça outro a quem te convidou.":"Confira o código."));try{i.focus()}catch(e){}return}}
-  return _cc160.apply(this,arguments)}}
 
 /* ---------- 2. link de post sem conta ---------- */
 PC106_TX.post_link="Esse post é de alguém do Prumo e só aparece para quem tem conta. Entre na sua conta ou, se ainda não tem, peça um convite a quem te mandou o link.";
-async function co160PostPrevia(id){const box=$("#layer .co160-pp");if(!box||!id)return;const r=await co160Rpc("post_previa",{p_id:id});const b=$("#layer .co160-pp");if(!b)return;
+function co160PostPrevia(...a){
+  /* 160 */ const co160PostPrevia$0=async function(id){const box=$("#layer .co160-pp");if(!box||!id)return;const r=await co160Rpc("post_previa",{p_id:id});const b=$("#layer .co160-pp");if(!b)return;
   if(r.sem||r.erro||!r.data){b.remove();return}const d=r.data;
   if(!d.existe){b.innerHTML=`<b>Este post não está mais disponível.</b><span>Pode ter sido apagado ou arquivado por quem publicou.</span>`;b.classList.add("no");const p=$("#layer .pc106");if(p)p.textContent="Dá para ler as notícias do Prumo sem conta.";
     /* 19/11 tarde: post que não existe não pede para entrar: a folha de entrar dá lugar a uma folha só com o aviso e "Ver as notícias de hoje" */
     try{if($("#layer .sheet #lform")){closeLayer._ok=true;try{closeLayer()}finally{closeLayer._ok=false}}
       sheet("Post indisponível",`<div class="ct210-pnx"><p><b>Este post não está mais disponível.</b></p><p>Pode ter sido apagado ou arquivado por quem publicou. Dá para ler as notícias do Prumo sem conta.</p><button type="button" class="btn ct210-hoje" data-ct210hoje>Ver as notícias de hoje</button></div>`)}catch(_){}return}
   const nt=d.pid&&typeof pautaById==="function"&&pautaById(d.pid);const tit=nt?versao(nt,lente()).titulo:"";
-  b.innerHTML=`<b>Post de ${esc(String(d.autor||"alguém do Prumo"))}</b>${nt?`<span>sobre a notícia:</span><button type="button" class="co160-ppn" data-co160lern="${esc(nt.id)}">${esc(tit)}<i aria-hidden="true">›</i></button>`:`<span>Para ver o que ${esc(String(d.autor||"a pessoa"))} escreveu, entre com a sua conta.</span>`}`}
+  b.innerHTML=`<b>Post de ${esc(String(d.autor||"alguém do Prumo"))}</b>${nt?`<span>sobre a notícia:</span><button type="button" class="co160-ppn" data-co160lern="${esc(nt.id)}">${esc(tit)}<i aria-hidden="true">›</i></button>`:`<span>Para ver o que ${esc(String(d.autor||"a pessoa"))} escreveu, entre com a sua conta.</span>`}`};
+  /* 214 */ const co160PostPrevia$1=function(id){PP214.id=id;return co160PostPrevia$0.apply(this,arguments)};
+  return co160PostPrevia$1.apply(this,a)}
 
 window.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-co160lern]");if(!b)return;e.preventDefault();e.stopPropagation();const id=b.dataset.co160lern;
   try{if(typeof VP99_LINK!=="undefined")VP99_LINK=null}catch(_){}closeLayer();setTimeout(()=>{try{abrirMateria(id)}catch(_){}},60)},true);
@@ -148,7 +147,6 @@ function co160Pf(root,u){if(!root||!u)return;
   if(!S.amigos.has(u))num.querySelector(".co160-am")?.remove()}
 
 /* ---------- 9. Melhores amigos, nome, Salvos ---------- */
-{const _md160=ra114MaDesenha;ra114MaDesenha=function(){const r=_md160.apply(this,arguments);try{const box=$("#ra114ma");if(box&&box.querySelector("[data-ra114ma]")&&!$("#layer .co160-madica"))box.insertAdjacentHTML("beforebegin",`<p class="co160-madica">Toque em quem você quer pôr na lista. Toque de novo para tirar.</p>`)}catch(e){}return r}}
 
 /* ---------- 6. guia da primeira visita: antes das notícias, não por cima delas ---------- */
 (function co160GuiaCedo(){try{if(typeof abrirTour!=="function"||typeof sr150TelasVisitante!=="function")return;

@@ -13,13 +13,16 @@
 
 /* ===== 1. normalização ===== */
 function bu154N(s){return norm(String(s==null?"":s).replace(/[×✕✖]/g,"x"))}
-function bu154Termos(q){
+function bu154Termos(...a){
+  /* 154 */ const bu154Termos$0=function(q){
   /* 20/11 (testador): "6 x 1" virava "6", "x" e "1" e achava "Flamengo abre 6 pontos"; número x número vira um termo só */
   q=String(q||"").replace(/[×✕✖]/g,"x").replace(/\b(\d{1,2})\s*x\s*(\d{1,2})\b/gi,"$1x$2");
-  return rc116Termos(q.replace(/[“”"'‘’«»]/g," ")).filter(t=>!(t&&t.n&&t.n.length===1&&!t.re&&!/\d/.test(t.n)))}
+  return rc116Termos(q.replace(/[“”"'‘’«»]/g," ")).filter(t=>!(t&&t.n&&t.n.length===1&&!t.re&&!/\d/.test(t.n)))};
+  /* 168 */ const bu154Termos$1=function(q){const ts=bu154Termos$0.apply(this,arguments);try{const cheias=ts.filter(t=>!CM168_VAZIAS.has(t.n));const l=cheias.length?cheias:ts;
+    return l.map(t=>t.re||!/^[a-z0-9]+$/.test(t.n)?t:{n:t.n,re:new RegExp("(^|[^a-z0-9])"+t.n)})}catch(e){return ts}};
+  return bu154Termos$1.apply(this,a)}
 function bu154Casa(t,s){return t.re?t.re.test(s):s.indexOf(t.n)>=0}
 /* rc116Hit (usado na busca antiga e no "#tag") passa a tratar × como x */
-{const _h=rc116Hit;rc116Hit=function(q){const h=_h.call(this,String(q||"").replace(/[×✕✖]/g,"x"));return t=>h(String(t==null?"":t).replace(/[×✕✖]/g,"x"))}}
 
 /* texto normalizado com o mapa de posições do original (para achar e marcar o trecho) */
 function bu154Mapa(s){s=String(s||"");let n="";const m=[];for(let i=0;i<s.length;i++){const c=bu154N(s[i]);for(let j=0;j<c.length;j++){n+=c[j];m.push(i)}}return {n,m,s}}
@@ -43,7 +46,8 @@ const bu154J=a=>a.filter(x=>typeof x==="string"&&x).join(" · ");
 function bu154Hash(p){const h=p&&p.hashtags;return Array.isArray(h)?h.filter(x=>typeof x==="string").join(" "):""}
 function bu154Hora(iso){const t=Date.parse(iso||"");return isNaN(t)?0:t}
 
-function bu154Coleta(q){const ts=bu154Termos(q);if(!ts.length||!FEED)return null;const frase=bu154N(q).replace(/\s+/g," ").trim();
+function bu154Coleta(...a){
+  /* 154 */ const bu154Coleta$0=function(q){const ts=bu154Termos(q);if(!ts.length||!FEED)return null;const frase=bu154N(q).replace(/\s+/g," ").trim();
   const R={ts,cob:[],ent:[],ag:[],not:[],pes:[],posts:[],cols:[]};const L=lente();
   /* notícias da edição */
   (FEED.pautas||[]).forEach(p=>{if(!p||!p.id)return;const n=p.neutro||{};const v=versao(p,L)||{};
@@ -92,7 +96,26 @@ function bu154Coleta(q){const ts=bu154Termos(q);if(!ts.length||!FEED)return null
   /* agenda (20/11, testador: "pnad" dizia "Nada encontrado" com a Pnad marcada na agenda) */
   R.agd=[];try{const hj=hojeSP();(FEED.agenda||[]).forEach((a,i)=>{if(!a||!a.texto)return;const d=typeof agData==="function"?agData(a,hj):a.data;if(d&&d<hj)return;
     const r=bu154Pontos(ts,{T:String(a.texto)},frase);if(r)R.agd.push({a,i,d,pt:r.pt})});R.agd.sort((x,y)=>String(x.d).localeCompare(String(y.d)))}catch(e){}
-  R.n=R.cob.length+R.ent.length+R.ag.length+R.not.length+R.pes.length+R.posts.length+R.cols.length+R.agd.length;return R}
+  R.n=R.cob.length+R.ent.length+R.ag.length+R.not.length+R.pes.length+R.posts.length+R.cols.length+R.agd.length;return R};
+  /* 214 */ const bu154Coleta$1=function(q){const q2=bu214Q(q);let R=bu154Coleta$0.call(this,q2);if(!R)return R;
+  try{const n=bu154N(q2).trim(),L=lente();
+    /* sinônimos: só quando a palavra sozinha acha pouco */
+    if(BU214_SIN[n]&&R.not.length<3){const ja=new Set(R.not.map(x=>x.id||x.url));BU214_SIN[n].forEach(w=>{const r=bu154Coleta$0.call(this,w);if(!r)return;
+      r.not.forEach(x=>{const k=x.id||x.url;if(!ja.has(k)){ja.add(k);R.not.push(Object.assign({},x,{pt:(x.pt||0)-.5}))}});
+      r.cob.forEach(c=>{if(!R.cob.some(y=>(y.p||y.d)===(c.p||c.d))&&R.cob.length<3)R.cob.push(c)})})}
+    /* nome da editoria: as notícias dela primeiro */
+    const sec=(FEED.secoes||[]).find(s=>s&&(bu154N(s.nome)===n||s.id===n||bu154N(s.nome)+"s"===n));
+    if(sec){const ja=new Set(R.not.filter(x=>x.k==="p").map(x=>x.id));
+      R.not=R.not.map(x=>x.k==="p"&&(pautaById(x.id)||{}).secao===sec.id?Object.assign({},x,{pt:(x.pt||0)+20}):x);
+      (FEED.pautas||[]).filter(p=>p&&p.id&&secOf(p)===sec.id&&!ja.has(p.id)).forEach(p=>R.not.push({k:"p",id:p.id,pt:18,h:bu154Hora(ultimaAtualizacao(p)||p.hora),t:versao(p,L).titulo,tr:"",m:bu154J([secNome(secOf(p)),p.subtema,"esta edição"])}))}
+    /* Calendário econômico e de provas: entra em "Na agenda" com a data */
+    const hj=hojeSP(),ts=R.ts||bu154Termos(q2);(FEED.calendario||[]).forEach((c,i)=>{if(!c||!c.texto||(c.ate||c.data)<hj)return;
+      if(R.agd.some(x=>bu154N(x.a.texto)===bu154N(c.texto)))return;const r=bu154Pontos(ts,{T:bu154J([c.texto,c.tipo])},bu154N(q2));
+      if(r)R.agd.push({a:{texto:c.texto,data:c.data,hora:"",secao:c.secao},i:1000+i,d:c.data,pt:r.pt})});
+    R.agd.sort((x,y)=>String(x.d).localeCompare(String(y.d)));
+    {const K={p:0,d:1,s:1,e:2,b:3};R.not.sort((a,b)=>(K[a.k]??2)-(K[b.k]??2)||b.pt-a.pt||b.h-a.h)}
+    R.n=R.cob.length+R.ent.length+R.ag.length+R.not.length+R.pes.length+R.posts.length+R.cols.length+R.agd.length}catch(e){}return R};
+  return bu154Coleta$1.apply(this,a)}
 
 /* ===== 3. desenho dos resultados ===== */
 function bu154CobCard(o){if(o.d){const d=o.d,tm=d.tema||d.tag,seg=!!(PREF.seguindo||{})[norm(tm)];
@@ -137,11 +160,18 @@ function bu154QuisDizer(q){if(!FEED)return "";const ws=String(q||"").trim().spli
     V.forEach((f,v)=>{if(Math.abs(v.length-n.length)>mx)return;const d=bu154Lev(n,v,mx);if(d<=mx&&(d<bd||(d===bd&&f>bf))){best=v;bd=d;bf=f}});
     if(best){mudou=true;return best}return w});
   return mudou?out.join(" "):""}
-function bu154Nada(q){const qd=bu154QuisDizer(q);const sug=(typeof sugestoes==="function"?sugestoes():[]).slice(0,8);
+function bu154Nada(...a){
+  /* 154 */ const bu154Nada$0=function(q){const qd=bu154QuisDizer(q);const sug=(typeof sugestoes==="function"?sugestoes():[]).slice(0,8);
   const onde=S.uid?"as notícias desta edição, as coberturas anteriores, o Entenda, o Agora, os amigos e os posts deles":"as notícias desta edição, as coberturas anteriores, o Entenda e o Agora";
   return `<div class="bu154-nada"><p class="hint"><b class="bu154-nt">Nada encontrado para “${esc(q)}”.</b> A busca olha ${onde}. Confira a grafia ou tente uma palavra só.</p>
     ${qd&&qd!==q?`<p class="bu154-qd">Você quis dizer <button type="button" data-bu154q="${esc(qd)}">${esc(qd)}</button>?</p>`:""}
-    ${sug.length?`<p class="bu154-sh">Assuntos desta edição</p><div class="bv-chips bu154-sug">${sug.map(t=>`<button type="button" class="chipb" data-bu154q="${esc(t)}">${esc(t)}</button>`).join("")}</div>`:""}</div>`}
+    ${sug.length?`<p class="bu154-sh">Assuntos desta edição</p><div class="bv-chips bu154-sug">${sug.map(t=>`<button type="button" class="chipb" data-bu154q="${esc(t)}">${esc(t)}</button>`).join("")}</div>`:""}</div>`};
+  /* 168 */ const bu154Nada$1=function(q){let h=bu154Nada$0.apply(this,arguments);try{const sug=cm168Sugestoes();const i=h.indexOf('<p class="bu154-sh">');
+    if(i<0)return h;
+    /* poucas coberturas no ar: ficam as sugestões antigas, com um rótulo que não promete "desta edição" */
+    if(sug.length<2)return h.replace('<p class="bu154-sh">Assuntos desta edição</p>','<p class="bu154-sh">Assuntos para explorar</p>');
+    const j=h.indexOf("</div>",h.indexOf('class="bv-chips',i))+6;h=h.slice(0,i)+`<p class="bu154-sh">Coberturas desta edição</p><div class="bv-chips bu154-sug">${sug.map(t=>`<button type="button" class="chipb" data-bu154q="${esc(t)}">${esc(t)}</button>`).join("")}</div>`+h.slice(j)}catch(e){}return h};
+  return bu154Nada$1.apply(this,a)}
 
 /* ===== a busca em si (o "#tag" continua no 111) ===== */
 

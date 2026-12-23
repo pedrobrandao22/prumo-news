@@ -10,7 +10,7 @@
       app já na Capa, que acontecia antes de a telemetria ligar). */
 
 /* sem página própria nem outros atalhos: Economia e Busca sem indicadores; qualquer toque antigo em indicador explica */
-indPainel=function(){return ""};
+
 if(typeof cm168IndBusca==="function")cm168IndBusca=function(){return ""};
 addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;const b=t.closest("[data-ui184],[data-indg]");if(!b)return;
   e.stopPropagation();e.preventDefault();
@@ -20,11 +20,6 @@ addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;const b=t
 
 /* ===== 2. contagens que faltavam ===== */
 /* notícia comentada (e os outros formatos) e repost eram todos "publicar_post": cada um ganha o seu nome */
-{const _ci184=tl142ContaIns;tl142ContaIns=function(t,row){if(t!=="publicacoes")return _ci184.apply(this,arguments);
-  const resto=[];(Array.isArray(row)?row:[row]).forEach(x=>{const es=x&&typeof x==="object"&&x.estilo&&typeof x.estilo==="object"?x.estilo:null;
-    const k=es&&es.cn&&typeof es.cn==="object"&&/^[a-z]{2,8}$/.test(String(es.cn.k||""))?String(es.cn.k):"";
-    if(k)tl142Conta("publicar_cn_"+k);else if(es&&es.rp&&typeof es.rp==="object"){/* o repost já conta como vn_repostar/vn_citar (112) */}else resto.push(x)});
-  return resto.length?_ci184.call(this,t,resto):undefined}}
 /* abertura do app já na Capa: o go("capa") da abertura roda antes de a telemetria existir */
 {let _ui184c=false;const conta=()=>{if(_ui184c)return;_ui184c=true;try{if(VIEW==="capa")tl142Conta("capa")}catch(e){}};
   if(typeof VIEW==="string"&&VIEW==="capa")conta();else setTimeout(conta,0)}
@@ -67,6 +62,5 @@ function ui184RecursoHTML(){const A=TL142.adm,l=ui184PorRecurso(A.uso);const mx=
   const txt=[zero.length?"Sem uso: "+zero.join(", ")+".":"",baixo.length?"Menos usados: "+baixo.join(", ")+".":""].filter(Boolean).join(" ");
   return `<b class="cm-h">Por recurso</b><p class="hint ui184-ph">Últimos ${A.dias} dias. ${esc(txt)}</p>`+
     `<ul class="uso-b ui184-rec">${l.map(([n,v,e])=>`<li class="${pouco.has(n)?"ui184-pouco":""}" title="${esc(e.join(", ")||"sem registro")}"><span>${esc(n)}</span><i style="width:${(v*100/mx).toFixed(1)}%"></i><b>${v.toLocaleString("pt-BR")}</b></li>`).join("")}</ul>`}
-{const _uh184=tl142UsoHTML;tl142UsoHTML=function(){let h=_uh184.apply(this,arguments);try{const r=ui184RecursoHTML(),k='<b class="cm-h">Telas e ações</b>';h=h.indexOf(k)>=0?h.replace(k,r+k):h+r}catch(e){}return h}}
 try{Object.assign(TL142_NOMES,{indicadores:"Indicadores: explicação",indicadores_visto:"Indicadores: card visto",capa:"Capa",publicar_cn_nt:"Publicar notícia comentada",
   vn_repostar:"Repostar",vn_citar:"Repostar com comentário",cobertura:"Quem noticiou",pag_cobertura:"Coberturas: página",lente_menu:"Balança"})}catch(e){}
