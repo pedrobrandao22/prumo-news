@@ -1,65 +1,40 @@
 {
- "gerado": "2026-12-22T22:15-03:00",
+ "gerado": "2026-12-22T22:27-03:00",
  "desde": "2026-12-22T21:38-03:00",
  "feed_atualizado_em": "2026-12-22T22:15:00-03:00",
  "resumo": {
-  "manchetes": 33,
-  "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 27,
+  "manchetes": 40,
+  "assuntos_novos_relevantes": 1,
+  "assuntos_novos": 33,
   "pautas_com_novidade": 3,
   "pautas_com_novidade_3_fontes": 0,
   "pautas_com_relatos": 13,
-  "acionar_itens": 1,
-  "ja_avaliados": 1
+  "acionar_itens": 0,
+  "ja_avaliados": 2
  },
- "acionar": true,
- "acionar_motivo": "pauta tse-acao-flavio-cassacao-lula-alckmin: 3 veículos em 90 min depois da última atualização",
- "acionar_itens": [
-  {
-   "tipo": "pauta",
-   "pid": "tse-acao-flavio-cassacao-lula-alckmin",
-   "titulo": "TSE admite ação de Flávio contra Lula e Alckmin por abuso de poder",
-   "n_fontes": 3,
-   "motivo": "pauta tse-acao-flavio-cassacao-lula-alckmin: 3 veículos em 90 min depois da última atualização",
-   "acao": "atualiza: tse-acao-flavio-cassacao-lula-alckmin",
-   "manchetes": [
-    {
-     "veiculo": "Poder360",
-     "titulo": "TSE admite ação de Flávio contra Lula e Alckmin por abuso de poder",
-     "url": "https://www.poder360.com.br/poder-eleicoes-2026/tse-admite-acao-de-flavio-contra-lula-e-alckmin-por-abuso-de-poder/",
-     "hora": "22/12 22h11",
-     "lide": "Senador questiona perdão de dívidas de MEIs, gratuidade do gás e descontos na conta de luz. Leia no Poder360."
-    },
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Lula e Alckmin querem suspender ação de Flávio no TSE",
-     "url": "https://revistaoeste.com/politica/lula-e-alckmin-querem-suspender-acao-de-flavio-no-tse/",
-     "hora": "22/12 21h54",
-     "lide": "Defesa alega que acusações sobre uso da máquina pública em eleição já são investigadas em outros processos"
-    },
-    {
-     "veiculo": "Gazeta do Povo República",
-     "titulo": "TSE admite ação de Flávio contra Lula e Alckmin por uso eleitoral de benefícios sociais",
-     "url": "https://www.gazetadopovo.com.br/republica/tse-admite-acao-de-flavio-contra-lula-e-alckmin-por-uso-eleitoral-de-beneficios-sociais/",
-     "hora": "22/12 20h52",
-     "lide": "Flávio Bolsonaro pede a cassação dos diplomas de Lula e Alckmin e a inelegibilidade de ambos por oito anos. TSE dá cinco dias para defesa."
-    }
-   ]
-  }
- ],
+ "acionar": false,
+ "acionar_motivo": "nada novo que acione (33 assuntos fora do feed, 13 pautas com relatos, 2 já vistos por uma rodada)",
+ "acionar_itens": [],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Trump e Eisenkot descartam plano imediato de ação militar contra Irã",
+   "assunto": "Trump se encontra com Eisenkot e diz que os EUA não têm plano imediato em relação ao Irã",
    "secao": "mundo",
-   "n_fontes": 2,
+   "n_fontes": 3,
    "fontes": [
     "bdf",
+    "folha",
     "jp"
    ],
    "ja_e_breve": true,
-   "relevante": false,
+   "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "Folha Mundo",
+     "titulo": "Trump se encontra com Eisenkot e diz que os EUA não têm plano imediato em relação ao Irã",
+     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/trump-se-encontra-com-eisenkot-e-diz-que-os-eua-nao-tem-plano-imediato-em-relacao-ao-ira.shtml",
+     "hora": "22/12 22h17"
+    },
     {
      "veiculo": "Jovem Pan",
      "titulo": "Trump e Eisenkot descartam plano imediato de ação militar contra Irã",
@@ -73,8 +48,9 @@
      "hora": "22/12 21h51"
     }
    ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-22T21:59-03:00"
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-22T22:17-03:00",
+   "pid_provavel": "ira-ataque-patriot-base-kuwait"
   },
   {
    "assunto": "A primeira cidade do Brasil a ganhar título de Capital Nacional por lei federal é gaúcha e espalhou letras gigantes e túneis de livros pelas avenidas",
@@ -135,6 +111,46 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-22T21:47-03:00"
+  },
+  {
+   "assunto": "Aquecedor a gás no banheiro fechado: entenda por que o aparelho precisa de ventilação para evitar intoxicação por monóxido",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Aquecedor a gás no banheiro fechado: entenda por que o aparelho precisa de ventilação para evitar intoxicação por monóxido",
+     "url": "https://oantagonista.com.br/ladooa/entretenimento/familia-instala-aquecedor-a-gas-no-banheiro-fechado-e-descobre-por-que-o-aparelho-precisa-de-ventilacao-para-evitar-intoxicacao-por-monoxido/",
+     "hora": "22/12 22h23"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-22T22:23-03:00"
+  },
+  {
+   "assunto": "As famílias não devem mais. Pagam mais caro",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "estadao"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Economia",
+     "titulo": "As famílias não devem mais. Pagam mais caro",
+     "url": "https://www.estadao.com.br/economia/familias-nao-devem-mais-pagam-mais-caro/",
+     "hora": "22/12 22h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-22T22:00-03:00"
   },
   {
    "assunto": "Associações cobram agilidade para definição do leilão do Tecon-10",
@@ -215,6 +231,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-22T22:03-03:00"
+  },
+  {
+   "assunto": "Chuva provoca estragos em mais de 80% das cidades do Mato Grosso do Sul; duas pessoas estão desaparecidas",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Chuva provoca estragos em mais de 80% das cidades do Mato Grosso do Sul; duas pessoas estão desaparecidas",
+     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/22/chuva-provoca-estragos-em-mais-de-80percent-das-cidades-do-mato-grosso-do-sul-duas-pessoas-estao-desaparecidas.ghtml",
+     "hora": "22/12 22h16"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-22T22:16-03:00"
   },
   {
    "assunto": "Cliente leva o celular ao conserto sem pedir orçamento, recebe uma conta alta e descobre que a oficina deveria ter apresentado o valor por escrito antes",
@@ -398,6 +434,26 @@
    "ultima_iso": "2026-12-22T21:44-03:00"
   },
   {
+   "assunto": "Goleiros potiguares são convocados para a seleção brasileira sub-20 de beach soccer",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Goleiros potiguares são convocados para a seleção brasileira sub-20 de beach soccer",
+     "url": "https://ge.globo.com/rn/noticia/2026/12/22/goleiros-potiguares-sao-convocados-para-a-selecao-brasileira-sub-20-de-beach-soccer.ghtml",
+     "hora": "22/12 22h14"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-22T22:14-03:00"
+  },
+  {
    "assunto": "Governo manda excluir 2.486 anúncios, de bacalhau a azeite e vinho",
    "secao": "politica",
    "n_fontes": 1,
@@ -498,6 +554,26 @@
    "ultima_iso": "2026-12-22T21:53-03:00"
   },
   {
+   "assunto": "Perseguição na Urca, no Rio, tem helicópteros, blindado, lancha e confronto armado",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "estadao"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Brasil",
+     "titulo": "Perseguição na Urca, no Rio, tem helicópteros, blindado, lancha e confronto armado",
+     "url": "https://www.estadao.com.br/brasil/perseguicao-na-urca-no-rio-tem-helicopteros-blindado-lancha-e-confronto-armado/",
+     "hora": "22/12 21h51"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-22T21:51-03:00"
+  },
+  {
    "assunto": "Recorde nas importações de fertilizantes acende alerta no agro",
    "secao": null,
    "n_fontes": 1,
@@ -556,46 +632,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-22T21:47-03:00"
-  },
-  {
-   "assunto": "Tiroteio no Leme, no Rio, deixa um morto e nove suspeitos presos",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "folha"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Cotidiano",
-     "titulo": "Tiroteio no Leme, no Rio, deixa um morto e nove suspeitos presos",
-     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/tiroteio-no-leme-no-rio-deixa-um-morto-e-nove-suspeitos-presos.shtml",
-     "hora": "22/12 21h44"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T21:44-03:00"
-  },
-  {
-   "assunto": "Uberlândia e URT empatam em amistoso no Parque do Sabiá",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Uberlândia e URT empatam em amistoso no Parque do Sabiá",
-     "url": "https://ge.globo.com/mg/triangulo-mineiro/futebol/noticia/2026/12/22/uberlandia-e-urt-empatam-em-amistoso-no-parque-do-sabia.ghtml",
-     "hora": "22/12 22h08"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T22:08-03:00"
   }
  ],
  "em_pautas": {
@@ -653,7 +689,7 @@
    "ultima": "22/12 19h13",
    "ultima_iso": "2026-12-22T19:13-03:00",
    "pauta_atualizada_em": "2026-12-22T06:52-03:00",
-   "horas_sem_atualizar": 15.4,
+   "horas_sem_atualizar": 15.6,
    "principal": true,
    "manchetes": [
     {
@@ -674,7 +710,7 @@
    "ultima": "22/12 18h06",
    "ultima_iso": "2026-12-22T18:06-03:00",
    "pauta_atualizada_em": "2026-12-21T18:48-03:00",
-   "horas_sem_atualizar": 27.5,
+   "horas_sem_atualizar": 27.7,
    "principal": true,
    "manchetes": [
     {
@@ -695,7 +731,7 @@
    "ultima": "22/12 16h46",
    "ultima_iso": "2026-12-22T16:46-03:00",
    "pauta_atualizada_em": "2026-12-22T10:48-03:00",
-   "horas_sem_atualizar": 11.5,
+   "horas_sem_atualizar": 11.7,
    "principal": false,
    "manchetes": [
     {
@@ -717,7 +753,7 @@
    "ultima": "22/12 18h53",
    "ultima_iso": "2026-12-22T18:53-03:00",
    "pauta_atualizada_em": "2026-12-22T06:52-03:00",
-   "horas_sem_atualizar": 15.4,
+   "horas_sem_atualizar": 15.6,
    "principal": false,
    "manchetes": [
     {
@@ -745,7 +781,7 @@
    "ultima": "22/12 19h34",
    "ultima_iso": "2026-12-22T19:34-03:00",
    "pauta_atualizada_em": "2026-12-22T18:48-03:00",
-   "horas_sem_atualizar": 3.5,
+   "horas_sem_atualizar": 3.7,
    "principal": false,
    "manchetes": [
     {
@@ -772,7 +808,7 @@
    "ultima": "22/12 16h36",
    "ultima_iso": "2026-12-22T16:36-03:00",
    "pauta_atualizada_em": "2026-12-22T08:50-03:00",
-   "horas_sem_atualizar": 13.4,
+   "horas_sem_atualizar": 13.6,
    "principal": false,
    "manchetes": [
     {
@@ -784,21 +820,28 @@
    ]
   },
   "ira-ataque-patriot-base-kuwait": {
-   "n": 5,
-   "n_fontes": 4,
+   "n": 6,
+   "n_fontes": 5,
    "fontes": [
     "bdf",
     "cc",
+    "folha",
     "g1",
     "oglobo"
    ],
    "n_fontes_90min": 3,
-   "ultima": "22/12 21h09",
-   "ultima_iso": "2026-12-22T21:09-03:00",
+   "ultima": "22/12 22h17",
+   "ultima_iso": "2026-12-22T22:17-03:00",
    "pauta_atualizada_em": "2026-12-22T02:57-03:00",
-   "horas_sem_atualizar": 19.3,
+   "horas_sem_atualizar": 19.5,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "Folha Mundo",
+     "titulo": "Trump se encontra com Eisenkot e diz que os EUA não têm plano imediato em relação ao Irã",
+     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/trump-se-encontra-com-eisenkot-e-diz-que-os-eua-nao-tem-plano-imediato-em-relacao-ao-ira.shtml",
+     "hora": "22/12 22h17"
+    },
     {
      "veiculo": "O Globo",
      "titulo": "Chips da Nvidia foram usados em drones do Irã que atacaram militares dos EUA no Oriente Médio",
@@ -841,7 +884,7 @@
    "ultima": "22/12 21h55",
    "ultima_iso": "2026-12-22T21:55-03:00",
    "pauta_atualizada_em": "2026-12-22T10:15-03:00",
-   "horas_sem_atualizar": 12.0,
+   "horas_sem_atualizar": 12.2,
    "principal": false,
    "manchetes": [
     {
@@ -864,7 +907,7 @@
    "ultima": "22/12 21h27",
    "ultima_iso": "2026-12-22T21:27-03:00",
    "pauta_atualizada_em": "2026-12-22T14:35-03:00",
-   "horas_sem_atualizar": 7.7,
+   "horas_sem_atualizar": 7.9,
    "principal": false,
    "manchetes": [
     {
@@ -899,7 +942,7 @@
    "ultima": "22/12 20h11",
    "ultima_iso": "2026-12-22T20:11-03:00",
    "pauta_atualizada_em": "2026-12-22T14:24-03:00",
-   "horas_sem_atualizar": 7.9,
+   "horas_sem_atualizar": 8.1,
    "principal": false,
    "manchetes": [
     {
@@ -933,7 +976,7 @@
    "ultima": "22/12 19h05",
    "ultima_iso": "2026-12-22T19:05-03:00",
    "pauta_atualizada_em": "2026-12-22T18:48-03:00",
-   "horas_sem_atualizar": 3.5,
+   "horas_sem_atualizar": 3.7,
    "principal": true,
    "manchetes": [
     {
@@ -962,7 +1005,7 @@
    "ultima": "22/12 22h11",
    "ultima_iso": "2026-12-22T22:11-03:00",
    "pauta_atualizada_em": "2026-12-22T20:52-03:00",
-   "horas_sem_atualizar": 1.4,
+   "horas_sem_atualizar": 1.6,
    "principal": true,
    "manchetes": [
     {
@@ -995,7 +1038,7 @@
    "ultima": "22/12 21h51",
    "ultima_iso": "2026-12-22T21:51-03:00",
    "pauta_atualizada_em": "2026-12-22T21:19-03:00",
-   "horas_sem_atualizar": 0.9,
+   "horas_sem_atualizar": 1.1,
    "principal": false,
    "manchetes": [
     {
@@ -1683,6 +1726,14 @@
    ],
    "n_fontes": 4,
    "em": "2026-12-22T21:51-03:00"
+  },
+  {
+   "tipo": "pauta",
+   "pid": "tse-acao-flavio-cassacao-lula-alckmin",
+   "id": null,
+   "chave": null,
+   "n_fontes": 3,
+   "em": "2026-12-22T22:15-03:00"
   }
  ],
  "breves_no_feed": 35,
@@ -1700,26 +1751,26 @@
   "g1 Mundo": "ok: 100 itens, 8 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "ge": "ok: 100 itens, 100 nas últimas 10 h",
-  "Folha Poder": "ok: 100 itens, 15 nas últimas 10 h",
-  "Folha Mercado": "ok: 100 itens, 27 nas últimas 10 h",
+  "Folha Poder": "ok: 100 itens, 14 nas últimas 10 h",
+  "Folha Mercado": "ok: 100 itens, 26 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 18 nas últimas 10 h",
-  "Folha Mundo": "ok: 100 itens, 6 nas últimas 10 h",
+  "Folha Mundo": "ok: 100 itens, 7 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 4 nas últimas 10 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 10 h",
   "BBC News Brasil": "ok: 32 itens, 11 nas últimas 10 h",
   "Agência Senado": "falhou: URLError(TimeoutError('timed out'))",
   "Agência Câmara": "falhou: URLError(TimeoutError('timed out'))",
-  "Estadão Política": "ok: 20 itens, 19 nas últimas 10 h",
+  "Estadão Política": "ok: 20 itens, 18 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 10 nas últimas 10 h",
-  "Estadão Brasil": "ok: 20 itens, 5 nas últimas 10 h",
+  "Estadão Brasil": "ok: 20 itens, 6 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 6 nas últimas 10 h",
-  "O Globo": "ok: 100 itens, 88 nas últimas 10 h",
+  "O Globo": "ok: 100 itens, 85 nas últimas 10 h",
   "Valor Econômico": "ok: 100 itens, 100 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 5 nas últimas 10 h",
-  "DW Brasil": "ok: 63 itens, 12 nas últimas 10 h",
+  "DW Brasil": "ok: 63 itens, 11 nas últimas 10 h",
   "Gazeta do Povo República": "ok: 54 itens, 18 nas últimas 10 h",
   "Gazeta do Povo Economia": "ok: 34 itens, 12 nas últimas 10 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 10 h",
