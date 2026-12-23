@@ -150,7 +150,8 @@ function edFonte(...a){
   /* 105 */ const edFonte$1=function(f,px){return f==="jornal"?`600 ${px}px Newsreader, Georgia, serif`:edFonte$0.apply(this,arguments)};
   return edFonte$1.apply(this,a)}
 function edRR(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
-function edPintaEl(g,e,W,H){g.save();g.translate(e.x*W,e.y*H);g.rotate((e.r||0)*Math.PI/180);g.scale(e.s||1,e.s||1);
+function edPintaEl(...a){
+  /* 071 */ const edPintaEl$0=function(g,e,W,H){g.save();g.translate(e.x*W,e.y*H);g.rotate((e.r||0)*Math.PI/180);g.scale(e.s||1,e.s||1);
   if(e.t==="texto"){const px=W*.075,tx=e.f==="forte"?String(e.tx).toUpperCase():e.tx;g.font=edFonte(e.f,px);const ls=edLinhas(g,tx,W*.8-px*.25),lh=px*1.25,h=ls.length*lh;g.textBaseline="middle";
     const al=e.al==="e"?"left":e.al==="d"?"right":"center";g.textAlign=al;const mw=Math.max(...ls.map(l=>g.measureText(l).width));const x0=al==="left"?-mw/2:al==="right"?mw/2:0;
     ls.forEach((l,i)=>{const y=-h/2+lh*(i+.5),w=g.measureText(l).width;if(e.fd){const bx=al==="left"?x0:al==="right"?x0-w:-w/2;g.fillStyle=e.fd===1?e.cor:"rgba(0,0,0,.55)";edRR(g,bx-px*.25,y-lh/2,w+px*.5,lh,px*.22);g.fill()}
@@ -158,7 +159,22 @@ function edPintaEl(g,e,W,H){g.save();g.translate(e.x*W,e.y*H);g.rotate((e.r||0)*
   else if(e.t==="emoji"){g.font=`${W*.16}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;g.textAlign="center";g.textBaseline="middle";g.fillText(e.tx,0,0)}
   else if(e.t==="hora"){const px=W*.07;g.font=`800 ${px}px "Public Sans", sans-serif`;const w=g.measureText(e.tx).width;g.fillStyle="#ffffff";edRR(g,-w/2-px*.45,-px*.75,w+px*.9,px*1.5,px*.35);g.fill();g.fillStyle="#111";g.textAlign="center";g.textBaseline="middle";g.fillText(e.tx,0,px*.04)}
   else if(e.t==="men"){const px=W*.06,t="@"+String(nomeDe(e.uid)).toUpperCase();g.font=`900 ${px}px "Public Sans", sans-serif`;const w=g.measureText(t).width;g.fillStyle="#ffffff";edRR(g,-w/2-px*.45,-px*.8,w+px*.9,px*1.6,px*.35);g.fill();g.fillStyle="#c2185b";g.textAlign="center";g.textBaseline="middle";g.fillText(t,0,px*.04)}
-  g.restore()}
+  g.restore()};
+  /* 074 */ const edPintaEl$1=function(g,e,W,H){if(e.t==="texto")return edPintaTexto(g,e,W,H);return edPintaEl$0.apply(this,arguments)};
+  /* 075 */ const edPintaEl$2=function(g,e,W,H){if(!["local","hash","img"].includes(e.t))return edPintaEl$1.apply(this,arguments);g.save();g.translate(e.x*W,e.y*H);g.rotate((e.r||0)*Math.PI/180);g.scale(e.s||1,e.s||1);
+  if(e.t==="img"&&e._img){const d=W*.36;if(e.forma==="circ"){g.beginPath();g.arc(0,0,d/2,0,Math.PI*2);g.closePath();g.save();g.clip();edCover(g,e._img,d,d,1,0,0,-d/2,-d/2);g.restore();g.lineWidth=W*.012;g.strokeStyle="#fff";g.stroke()}}
+  else{const px=W*.055,t=e.t==="local"?"📍 "+String(e.tx).toUpperCase():"#"+String(e.tx).replace(/^#/,"").toUpperCase();g.font=`900 ${px}px "Public Sans", sans-serif`;const w=g.measureText(t).width;g.fillStyle="#ffffff";edRR(g,-w/2-px*.45,-px*.8,w+px*.9,px*1.6,px*.35);g.fill();
+    if(e.t==="local"){g.fillStyle="#8338ec"}else{const gr=g.createLinearGradient(-w/2,0,w/2,0);gr.addColorStop(0,"#ff9f1c");gr.addColorStop(1,"#ff3d77");g.fillStyle=gr}g.textAlign="center";g.textBaseline="middle";g.fillText(t,0,px*.04)}
+  g.restore()};
+  /* 094 */ const edPintaEl$3=function(g,e,W,H){if(!(e&&e.t==="img"&&e.ft))return edPintaEl$2.apply(this,arguments);if(!e._img)return;
+  const [w0,h0]=fg2ImgTam(e),w=w0*W,h=h0*W,f=FG2_FORMAS.includes(e.forma)?e.forma:"rr",p=fg2ImgPath(f,w,h);
+  g.save();g.translate(e.x*W,e.y*H);g.rotate((e.r||0)*Math.PI/180);g.scale(e.s||1,e.s||1);
+  g.save();g.shadowColor="rgba(0,0,0,.32)";g.shadowBlur=W*.03;g.shadowOffsetY=W*.008;g.fillStyle="#000";g.fill(p);g.restore();
+  g.save();g.clip(p);const iw=e._img.naturalWidth||e._img.width,ih=e._img.naturalHeight||e._img.height,k=Math.max(w/iw,h/ih);g.drawImage(e._img,-iw*k/2,-ih*k/2,iw*k,ih*k);g.restore();g.restore()};
+  /* 106 */ const edPintaEl$4=function(g,e){if(!FOCO_LIGADO||!g||!e||!["local","men"].includes(e.t))return edPintaEl$3.apply(this,arguments);
+  const d=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,"fillStyle");try{Object.defineProperty(g,"fillStyle",{configurable:true,get(){return d.get.call(g)},set(v){d.set.call(g,typeof v==="string"&&edPintaEl$T106[v.toLowerCase()]||v)}})}catch(x){return edPintaEl$3.apply(this,arguments)}
+  try{return edPintaEl$3.apply(this,arguments)}finally{delete g.fillStyle}};
+  return edPintaEl$4.apply(this,a)}
 async function edExportaStory(){const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d"),b=ED.st.bg;
   try{await Promise.all(ED.st.els.filter(e=>e.t==="texto").map(e=>document.fonts.load(edFonte(e.f,40),e.tx)).concat([document.fonts.load('900 40px "Public Sans"'),document.fonts.load('800 40px "Public Sans"')]));await document.fonts.ready}catch(e){}
   if(b.tipo==="foto"){g.fillStyle="#000";g.fillRect(0,0,W,H);edCover(g,b.img,W,H,b.z,b.ox,b.oy)}else{const f=PUB_FUNDOS[(+b.g||0)%PUB_FUNDOS.length],gr=g.createLinearGradient(W*.2,0,W*.8,H);gr.addColorStop(0,f[0]);gr.addColorStop(1,f[1]);g.fillStyle=gr;g.fillRect(0,0,W,H)}

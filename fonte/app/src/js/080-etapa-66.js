@@ -13,7 +13,7 @@ function edCabe(st){let it=edItens(st);const tam=()=>JSON.stringify({v:2,itens:i
 
 /* não retomar o story enquanto o dedo segura */
 var IG_DEDO=false;document.addEventListener("pointerdown",e=>{if(e.target.closest&&e.target.closest("#layer .story"))IG_DEDO=true},true);["pointerup","pointercancel"].forEach(k=>document.addEventListener(k,()=>{IG_DEDO=false},true));
-{const _sr66=storyRetoma;storyRetoma=function(){if(IG_DEDO)return;return _sr66.apply(this,arguments)}}
+
 /* 8. sair do Layout com fotos pede confirmação */
 window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#layer [data-edlaysai]");if(!b||!ED||ED.tela!=="lay")return;if(!ED.st.bg.cel.some(Boolean))return;if(Date.now()-(ED._laysai||0)<3000)return;
   e.stopPropagation();e.stopImmediatePropagation();e.preventDefault();ED._laysai=Date.now();toast("Toque de novo para sair do Layout. As fotos serão descartadas.")},true);

@@ -13,7 +13,6 @@ mencionados=function(t){const n=norm(t||"");const am=amigosL().map(u=>[u,norm(no
   if(alvo===sl&&now-ult<320){ult=0;alvo=null;const a=sl.closest(".upost"),pid=a.dataset.pid;if(!socialOf(pid).likes.includes(S.uid))toggleLike(pid);const h=document.createElement("span");h.className="up-heart";h.textContent="♥";sl.appendChild(h);setTimeout(()=>h.remove(),900);return}ult=now;alvo=sl},true)})();
 /* abrir um post de amigo que está mais abaixo (ou antigo) */
 /* post apagado, amizade desfeita: some do Feed na hora */
-{const _pr67=pubRedesenha;pubRedesenha=function(){const r=_pr67.apply(this,arguments);try{const ok=new Set(pubVisiveis().map(x=>"u:"+x.id));document.querySelectorAll("#posts .upost[data-pid]").forEach(a=>{if(!ok.has(a.dataset.pid))a.remove()})}catch(e){}return r}}
 /* texto do post só de texto: quebras de linha e tamanho conforme o comprimento */
 /* convite aberto por quem já é membro */
 setInterval(()=>{if(window.__convFeito||!CONVITE_URL||!S.uid||!S.membro||!S.amigosOk)return;window.__convFeito=1;(async()=>{try{const r=await S.db.rpc("convite_amizade",{p_codigo:CONVITE_URL});const d=r&&r.data!==undefined?r.data:r;if(r&&r.error)throw r.error;

@@ -191,7 +191,8 @@ function cs123PubOpc(){const E=CS123.ed;if(!V9.on||!CS123.aberto){if(E.pub==="se
 function cs123Conta(){const E=CS123.ed;if(!E)return;const lim=cs123Lim(),n=E.corpo.length,min=cs123Min(E.corpo);const el=$("#layer [data-cs123n=\"corpo\"]");
   if(el){el.textContent=`${cs123Num(n)} de ${cs123Num(lim)} caracteres${n?" · "+min+" min de leitura":""}${!V9.on?" (por enquanto, o limite é 6.000)":""}`;el.classList.toggle("cs123-quase",n>lim*.95)}
   ["tit","linha"].forEach(k=>{const s=$(`#layer [data-cs123n="${k}"]`);if(s)s.textContent=`${E[k].length}/${k==="tit"?90:160}`})}
-function cs123EdDesenha(){const el=$("#layer .cs123-ed"),E=CS123.ed;if(!el||!E)return;const rs=E.tit||E.corpo||E.deRasc?[]:cs123RascLe(),lim=cs123Lim();
+function cs123EdDesenha(...a){
+  /* 123 */ const cs123EdDesenha$0=function(){const el=$("#layer .cs123-ed"),E=CS123.ed;if(!el||!E)return;const rs=E.tit||E.corpo||E.deRasc?[]:cs123RascLe(),lim=cs123Lim();
   el.innerHTML=`<div class="cs123-edh"><button type="button" class="icbtn" data-cs123edx aria-label="Fechar">${ICON.close}</button><b>Nova coluna</b><button type="button" class="cs123-pvb" data-cs123prev>Prévia</button></div>
     <div class="cs123-eds">${rs.length?`<div class="cs123-rs"><b>Rascunhos</b>${rs.map(r=>`<span class="cs123-rc"><button type="button" data-cs123rabre="${esc(r.rid)}"><b>${esc(r.tit||"Sem título")}</b><small>${esc(quando(r.at))}</small></button><button type="button" class="cs123-rx" data-cs123rtira="${esc(r.rid)}" aria-label="Apagar o rascunho">${ICON.close}</button></span>`).join("")}</div>`:""}
       <div class="cs123-capaed">${E.capa?`<img src="${pubSrc(E.capa.url)}" alt=""><button type="button" class="cs123-capax" data-cs123capax>Tirar a foto</button>`:`<button type="button" class="cs123-capab" data-cs123capa>${cs123Svg(CS123_IC.foto)}<span>Foto de capa<small>opcional</small></span></button>`}</div>
@@ -205,7 +206,15 @@ function cs123EdDesenha(){const el=$("#layer .cs123-ed"),E=CS123.ed;if(!el||!E)r
       ${cs123PubOpc()}
       <p class="cs123-aviso">Aparece como “Coluna de ${esc(String(nomeDe(S.uid)).split(" ")[0])}”, separada das notícias da edição. ${E.pub==="seguidores"?"Quem segue você e seus amigos podem ler.":"Seus amigos no Prumo podem ler."} Discuta as ideias, com respeito às pessoas.</p></div>
     <div class="cs123-edf"><button type="button" class="btn ghost" data-cs123rasc>Salvar rascunho</button><button type="button" class="btn" data-cs123pub ${E.env?"disabled":""}>${E.env?"Publicando…":"Publicar"}</button></div>`;
-  cs123Conta();el.querySelectorAll("textarea.cs123-tit,textarea.cs123-lin").forEach(cs123Cresce)}
+  cs123Conta();el.querySelectorAll("textarea.cs123-tit,textarea.cs123-lin").forEach(cs123Cresce)};
+  /* 128 */ const cs123EdDesenha$1=function(){const r=cs123EdDesenha$0.apply(this,arguments);try{const E=CS123.ed,el=$("#layer .cs123-ed");if(!E||!E.mc1104||!el)return r;
+  const h=el.querySelector(".cs123-edh b");if(h)h.textContent="Editar coluna";
+  el.querySelectorAll(".cs123-rs,[data-cs123rasc],.cs123-pub").forEach(n=>n.remove());
+  const cp=el.querySelector(".cs123-capaed");if(cp){if(E.mc1104.temFoto&&E.capa)cp.innerHTML=`<img src="${pubSrc(E.capa.url)}" alt=""><p class="hint mc1104-nota" style="margin:6px 0 0">A foto de capa fica como está.</p>`;else cp.remove()}
+  const av=el.querySelector(".cs123-aviso");if(av)av.textContent=`Quem já podia ler continua podendo (${E.pub==="seguidores"?"seguidores e amigos":"seus amigos no Prumo"}). Curtidas e comentários ficam.`;
+  const pb=el.querySelector(".cs123-edf [data-cs123pub]");if(pb)pb.textContent=E.env?"Salvando…":"Salvar";
+  const pv=document.querySelector("#layer .cs123-prev [data-cs123pub]");if(pv)pv.textContent="Salvar"}catch(e){}return r};
+  return cs123EdDesenha$1.apply(this,a)}
 function cs123Cresce(t){if(!t)return;t.style.height="auto";t.style.height=Math.min(170,t.scrollHeight+2)+"px"}
 document.addEventListener("input",e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.cs123f||!CS123.ed||!t.closest("#layer .cs123-ed"))return;const k=t.dataset.cs123f;
   if((k==="tit"||k==="linha")&&/\n/.test(t.value))t.value=t.value.replace(/\n+/g," ");CS123.ed[k]=t.value;if(k!=="corpo")cs123Cresce(t);cs123Conta();clearTimeout(cs123EdDesenha.t);cs123EdDesenha.t=setTimeout(()=>cs123RascGuarda(false),700)},true);

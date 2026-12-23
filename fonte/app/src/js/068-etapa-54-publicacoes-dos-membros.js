@@ -87,7 +87,11 @@ function pubApagar(...a){
   return pubApagar$2.apply(this,arguments)};
   /* 104 */ const pubApagar$4=async function(id,quieto){const x=pubDe(id),st=x&&x.tipo==="story";const r=await pubApagar$3.apply(this,arguments);try{if(r&&quieto&&st)pubRedesenha()}catch(e){}return r};
   return pubApagar$4.apply(this,a)}
-let PUB_T=0,PUB_FEED_PEND=false;function pubRedesenha(){clearTimeout(PUB_T);PUB_T=setTimeout(()=>{try{renderSecs();if(VIEW==="feed"&&!$("#layer").innerHTML&&scrollY<300){PUB_FEED_PEND=false;renderPosts(true)}else PUB_FEED_PEND=true}catch(e){}},30)}
+let PUB_T=0,PUB_FEED_PEND=false;function pubRedesenha(...a){
+  /* 068 */ const pubRedesenha$0=function(){clearTimeout(PUB_T);PUB_T=setTimeout(()=>{try{renderSecs();if(VIEW==="feed"&&!$("#layer").innerHTML&&scrollY<300){PUB_FEED_PEND=false;renderPosts(true)}else PUB_FEED_PEND=true}catch(e){}},30)};
+  /* 081 */ const pubRedesenha$1=function(){const r=pubRedesenha$0.apply(this,arguments);try{const ok=new Set(pubVisiveis().map(x=>"u:"+x.id));document.querySelectorAll("#posts .upost[data-pid]").forEach(a=>{if(!ok.has(a.dataset.pid))a.remove()})}catch(e){}return r};
+  /* 104 */ const pubRedesenha$2=function(){const r=pubRedesenha$1.apply(this,arguments);clearTimeout(pubRedesenha.t104);pubRedesenha.t104=setTimeout(()=>{try{fd104Me()}catch(e){}},60);return r};
+  return pubRedesenha$2.apply(this,a)}
 addEventListener("scroll",()=>{if(PUB_FEED_PEND&&VIEW==="feed"&&scrollY<300&&!$("#layer").innerHTML){PUB_FEED_PEND=false;setTimeout(()=>{try{renderPosts(true)}catch(e){}},200)}},{passive:true});
 (function(){let uid=null;setInterval(()=>{if(S.uid&&S.membro&&SB&&uid!==S.uid){uid=S.uid;PUB.itens=[];pubCarregar();pubOuvir()}if(!S.uid&&uid){uid=null;PUB.itens=[];PUB.on=null}},1500);
   setInterval(()=>{if(!document.hidden&&S.uid&&S.membro)pubCarregar()},180000);document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.uid&&S.membro)setTimeout(pubCarregar,800)})})();

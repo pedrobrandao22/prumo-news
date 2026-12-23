@@ -5,8 +5,8 @@
     if(f){f.t="Notícias para conversar";f.p="No Feed, as notícias da edição viram posts e giros, junto com o que seus amigos publicam: comentários, relatos do que viram e análises. Comente, vote nas enquetes e mande para quem quiser."}}}catch(e){}return ts}}
 /* 2. endereço sem "https://" (ex.: g1.globo.com) vale como link; o atalho "Fonte" da foto abre a folha com o nome "Fonte" */
 /* 3. eixo dos gráficos de indicador: séries mensais ("2024-12") viram "dez/24", como as diárias viram "2/11" */
-{const _dc106=cn102DiaCurto;const M106=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
-  cn102DiaCurto=function(s){const m=/^(\d{4})-(\d{2})$/.exec(String(s||"").trim());if(m&&+m[2]>=1&&+m[2]<=12)return `${M106[+m[2]-1]}/${m[1].slice(2)}`;return _dc106.apply(this,arguments)}}
+/* M106: saíram do bloco abaixo para a função cn102DiaCurto (em 102) enxergar */
+const cn102DiaCurto$M106=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
 /* 4. ♥ da Atividade na Capa: aparecia só se a Capa fosse desenhada depois de a conta carregar (logo após entrar, faltava) */
 function cp106Coracao(){try{const h=$("#v-capa .cp-top");if(h&&!h.querySelector(".at-b")&&S.uid&&S.membro)h.insertAdjacentHTML("beforeend",AT_BTN())}catch(e){}}
 /* 5. cartão de texto: nome comprido não é cortado no meio ("…DE ALBUQUERQUE CA"); usa o primeiro e o último nome */
@@ -18,9 +18,8 @@ window.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;co
   if(t.closest("[data-edpubpo],[data-edpubst]")&&MC106)MC106.pub=1},true);
 /* 7. análise: o texto do campo de fonte cabia só pela metade em telas de 360px */
 /* 8. Local e Menção vão "assados" na foto do story com roxo e rosa fixos; no foco, saem com os tons de jornal (como na tela) */
-{const _pe106=edPintaEl;const T106={"#8338ec":"#1d3a63","#c2185b":"#6e2633"};edPintaEl=function(g,e){if(!FOCO_LIGADO||!g||!e||!["local","men"].includes(e.t))return _pe106.apply(this,arguments);
-  const d=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,"fillStyle");try{Object.defineProperty(g,"fillStyle",{configurable:true,get(){return d.get.call(g)},set(v){d.set.call(g,typeof v==="string"&&T106[v.toLowerCase()]||v)}})}catch(x){return _pe106.apply(this,arguments)}
-  try{return _pe106.apply(this,arguments)}finally{delete g.fillStyle}}}
+/* T106: saíram do bloco abaixo para a função edPintaEl (em 071) enxergar */
+const edPintaEl$T106={"#8338ec":"#1d3a63","#c2185b":"#6e2633"};
 /* 9. fundos sorteados pelo id da publicação (post "só texto", miniaturas do perfil, dos Salvos e da Atividade) saíam roxo/rosa;
    no foco, viram os fundos sóbrios. Fundos escolhidos (índices baixos, 0–11) não mudam. */
 {const _pf106=pubFundo;pubFundo=function(i){try{if(FOCO_LIGADO&&FC105_F0>0){const n=Math.floor(+i);if(i==null||i===""||n>=40){const k=FC105_F0+((isFinite(n)?n:0)%FC105_FUNDOS.length);const f=PUB_FUNDOS[k];if(f)return `linear-gradient(160deg,${f[0]},${f[1]})`}}}catch(e){}return _pf106.apply(this,arguments)}}

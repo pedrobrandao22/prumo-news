@@ -94,8 +94,23 @@ function vn112NomesAttr(root){try{const pode=el=>!(el.closest&&el.closest(VN112_
 
 /* ===== 4. topo: cartões verticais no lugar das bolinhas ===== */
 function vn112Visto(sec){try{const r=igLista(sec);if(sec==="_ult")return r.itens.every(x=>ULT_VISTOS.has(ultKey(x)));return r.ps.length&&r.ps.every(p=>SEEN.has(seenKey(p)))}catch(e){return false}}
-function vn112Primeira(sec){try{const r=igLista(sec);if(sec==="_ult"){const i=r.itens.find(x=>!ULT_VISTOS.has(ultKey(x)))||r.itens[0];return i?{p:pautaById(i.pid),t:i.txt||""}:null}
-  const p=r.ps.find(p=>!SEEN.has(seenKey(p)))||r.ps[0];return p?{p,t:versao(p,lente()).titulo}:null}catch(e){return null}}
+function vn112Primeira(...a){
+  /* 112 */ const vn112Primeira$0=function(sec){try{const r=igLista(sec);if(sec==="_ult"){const i=r.itens.find(x=>!ULT_VISTOS.has(ultKey(x)))||r.itens[0];return i?{p:pautaById(i.pid),t:i.txt||""}:null}
+  const p=r.ps.find(p=>!SEEN.has(seenKey(p)))||r.ps[0];return p?{p,t:versao(p,lente()).titulo}:null}catch(e){return null}};
+  /* 150 */ const vn112Primeira$1=function(sec){const a=vn112Primeira$fixa(sec,vn112Primeira$0.apply(this,arguments));if(!SR150_USADAS||!a||!a.p)return vn112Primeira$grava(sec,a);
+  if(sec&&sec[0]!=="_"&&SR150_USADAS.has(a.p.id)){try{const r=igLista(sec),q=(r.ps||[]).find(p=>!SR150_USADAS.has(p.id)&&!SEEN.has(seenKey(p)))||(r.ps||[]).find(p=>!SR150_USADAS.has(p.id));
+    if(q){SR150_USADAS.add(q.id);return vn112Primeira$grava(sec,{p:q,t:versao(q,lente()).titulo})}}catch(e){}}
+  SR150_USADAS.add(a.p.id);return vn112Primeira$grava(sec,a)};
+  /* 156 */ const vn112Primeira$2=function(sec){const r=vn112Primeira$1.apply(this,arguments);try{
+  if(!FD156_EXCL||!sec||sec[0]==="_"||!r||!r.p||!FD156_EXCL.has(fd156Id(r.p.id)))return r;
+  const ps=(igLista(sec).ps||[]).filter(p=>!FD156_EXCL.has(fd156Id(p.id)));const p=ps.find(p=>!SEEN.has(seenKey(p)))||ps[0];
+  /* 21/11: troca também no "sem repetir" do 150, senão o destaque da notícia que ficou no círculo não sumia */
+  if(p){FD156_EXCL.add(fd156Id(p.id));try{if(typeof SR150_USADAS!=="undefined"&&SR150_USADAS){SR150_USADAS.delete(r.p.id);SR150_USADAS.add(p.id)}}catch(e){}return {p,t:versao(p,lente()).titulo}}}catch(e){}return r};
+  /* 167 */ const vn112Primeira$3=function(sec){const r=vn112Primeira$2.apply(this,arguments);try{
+  if(sec==="_ult"){const i=fd167Ult();if(i)return {p:pautaById(i.pid),t:i.txt||""};return r}
+  /* Em 5 min: a miniatura usa outra notícia quando a primeira já é o 1º cartão ou a das Últimas (só dentro do desenho do topo) */
+  if(sec==="_5min"&&FD156_EXCL&&r&&r.p&&FD156_EXCL.has(fd156Id(r.p.id))){const ps=(igLista("_5min").ps||[]).filter(p=>!FD156_EXCL.has(fd156Id(p.id)));if(ps[0])return {p:ps[0],t:r.t}}}catch(e){}return r};
+  return vn112Primeira$3.apply(this,a)}
 function vn112Tiles(...a){
   /* 112 */ const vn112Tiles$0=function(){const box=$("#secs");if(!box)return;box.classList.add("vn-tiles");
   box.querySelectorAll(":scope>.sb.ig-s").forEach(b=>{if(b.querySelector(".vn-tl"))return;const r=b.querySelector(".ig-r");if(!r)return;let art="",tit="",kick=(b.querySelector(":scope>b")||{}).textContent||"",visto=r.classList.contains("visto"),cls="";

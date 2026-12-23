@@ -130,7 +130,7 @@ function fg2Hora(f){const d=new Date();try{if(f===1)return d.toLocaleDateString(
   if(f===2)return d.toLocaleDateString("pt-BR",{weekday:"long",timeZone:"America/Sao_Paulo"}).split("-")[0].toUpperCase()}catch(e){}return hhmm(d.toISOString()).replace("h",":")}
 
 /* ===== cor das figurinhas: no editor, no story publicado e no que vai para o servidor ===== */
-{const _ie=edItemExtra;edItemExtra=(e,o)=>{o=_ie(e,o);const c=fg2CorN(e);if(c&&FG2_COM_COR.includes(e.t))o.cor=c;if(e.t==="enq"){o.q=String(e.q||"").slice(0,80);o.o=(e.o||[]).slice(0,4).map(x=>String(x).slice(0,24))}return o}}
+
 /* enquete no story publicado: até 4 opções e com cor (as chaves dos votos são as mesmas de antes) */
 function fg2EnqVivo(x,e,n){const key=n?"us:"+x.id+"#e"+n:"us:"+x.id,vs=votosDe(key),mv=meuVoto(key),os=(Array.isArray(e.o)?e.o:[]).slice(0,4),fora=mv!=null&&!(S.uid in vs);
   const tot=Object.keys(vs).length+(fora?1:0),cont=os.map((_,i)=>Object.values(vs).filter(v=>v===i).length+(fora&&mv===i?1:0)),res=mv!=null||x.autor===S.uid,c=fg2CorN(e);
@@ -148,11 +148,6 @@ function fg2ImgPath(f,w,h){const p=new Path2D();
   if(f==="circ")p.arc(0,0,w/2,0,Math.PI*2);
   else if(FG2_PATHS[f])p.addPath(new Path2D(FG2_PATHS[f]),new DOMMatrix().translate(-w/2,-h/2).scale(w/100,h/100));
   else{const r=Math.min(w,h)*.087,x=-w/2,y=-h/2;p.moveTo(x+r,y);p.arcTo(x+w,y,x+w,y+h,r);p.arcTo(x+w,y+h,x,y+h,r);p.arcTo(x,y+h,x,y,r);p.arcTo(x,y,x+w,y,r);p.closePath()}return p}
-{const _pe=edPintaEl;edPintaEl=function(g,e,W,H){if(!(e&&e.t==="img"&&e.ft))return _pe.apply(this,arguments);if(!e._img)return;
-  const [w0,h0]=fg2ImgTam(e),w=w0*W,h=h0*W,f=FG2_FORMAS.includes(e.forma)?e.forma:"rr",p=fg2ImgPath(f,w,h);
-  g.save();g.translate(e.x*W,e.y*H);g.rotate((e.r||0)*Math.PI/180);g.scale(e.s||1,e.s||1);
-  g.save();g.shadowColor="rgba(0,0,0,.32)";g.shadowBlur=W*.03;g.shadowOffsetY=W*.008;g.fillStyle="#000";g.fill(p);g.restore();
-  g.save();g.clip(p);const iw=e._img.naturalWidth||e._img.width,ih=e._img.naturalHeight||e._img.height,k=Math.max(w/iw,h/ih);g.drawImage(e._img,-iw*k/2,-ih*k/2,iw*k,ih*k);g.restore();g.restore()}}
 function fg2Foto(){const ce=$("#layer .ce");if(!ce)return;$("#ce-figfoto")?.remove();const inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.id="ce-figfoto";inp.hidden=true;ce.appendChild(inp);
   inp.addEventListener("change",async()=>{const f=inp.files&&inp.files[0];inp.remove();if(!f||!ED)return;try{const r=await edCarrega(f,1080);if(!ED)return;const iw=r.img.naturalWidth,ih=r.img.naturalHeight;
     edAdd({t:"img",ft:1,forma:"rr",src:r.url,_img:r.img,ar:+(iw/ih).toFixed(3),y:.42,s:1});vibrar(8)}catch(e){toast("Não deu para abrir essa foto.")}});

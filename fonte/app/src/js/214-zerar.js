@@ -193,7 +193,6 @@ var SG214={ult:null,volta:null,obs:null};
 function pf214Ativ(){try{const m=document.querySelector("#v-me .pf-me");if(!m)return;let b=m.querySelector(".pf214-at");const n=S.uid&&S.membro&&typeof atNovas==="function"?atNovas():0;
   if(!n){if(b)b.remove();return}const tx=`${ICON.like}<span>Atividade · ${n===1?"1 novidade":(n>9?"9+":n)+" novidades"}</span><i aria-hidden="true">›</i>`;
   if(!b){m.insertAdjacentHTML("afterbegin",`<button type="button" class="pf214-at" data-ativ>${tx}</button>`)}else if(b.dataset.n!=String(n))b.innerHTML=tx;m.querySelector(".pf214-at").dataset.n=n}catch(e){}}
-{const _r=renderMe;renderMe=function(){const r=_r.apply(this,arguments);pf214Ativ();return r}}
 
 /* ---- Nova publicação › Foto: a tela antiga "Novo post" não aparece por trás da galeria; desistir volta para a caixa ---- */
 /* publicar pela caixa: a tela antiga do editor não pisca por cima do Feed enquanto sai */

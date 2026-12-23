@@ -10,6 +10,9 @@ const fs = require('fs'), path = require('path'), acorn = require('acorn');
 const SRC = path.join(__dirname, '..', 'app', 'src');
 const ordem = [...fs.readFileSync(path.join(SRC, 'pagina.html'), 'utf8').matchAll(/js\/([\w.-]+\.js)/g)].map(m => m[1]);
 const arg = process.argv.slice(2); const re = new RegExp('^(?:' + arg[0] + ')$'); const ver = arg.includes('--ver');
+// --solta: quando a camada usa um nome que só existe dentro do bloco dela (uma tabela, um guardado), esse nome sai do bloco
+// com um nome único (funcao$nome) para a função juntada poder enxergá-lo. Reescrita à mão assistida (23/12).
+const solta = arg.includes('--solta'); const TODO = ordem.map(f => '').join('');
 const boot = new Set(arg.includes('--boot') ? JSON.parse(fs.readFileSync(arg[arg.indexOf('--boot') + 1], 'utf8')) : []);
 const T = {}, A = {}, cego = [];
 for (const f of ordem) { T[f] = fs.readFileSync(path.join(SRC, 'js', f), 'utf8'); try { A[f] = acorn.parse(T[f], { ecmaVersion: 'latest', sourceType: 'script', allowReturnOutsideFunction: true }) } catch (e) { cego.push(f) } }
@@ -28,7 +31,9 @@ for (const f of ordem) { if (!A[f]) continue;
   topo(A[f].body, null) }
 const TIRA = {}; const edits = {}; const ed = (f, ini, fim, t) => (edits[f] = edits[f] || []).push({ ini, fim, t }); const rel = [];
 for (const [X, o] of Object.entries(F)) { const v = o.v; const pula = m => rel.push(`PULEI ${X}: ${m}`);
-  if (v.length < 2) continue; if (v[0].tipo !== 'decl' || v.filter(x => x.tipo === 'decl').length !== 1) { pula('declaração fora do começo ou repetida'); continue }
+  if (v.length < 2) continue; if (v.filter(x => x.tipo === 'decl').length !== 1) { pula('sem declaração ou declarada mais de uma vez'); continue }
+  // declaração de função vale desde o começo do carregamento, mesmo escrita num arquivo que carrega depois das camadas (23/12)
+  if (v[0].tipo !== 'decl') { const d = v.find(x => x.tipo === 'decl'); v.splice(v.indexOf(d), 1); v.unshift(d) }
   if (v[0].bloco) { pula('declarada dentro de bloco'); continue } if (boot.has(X)) { pula('é chamada na abertura antes da última camada'); continue }
   if (cego.some(f => new RegExp('(?<![\\w$.])' + X.replace(/\$/g, '\\$') + '\\s*=[^=]').test(T[f]))) { pula('mexida em arquivo que não consegui ler'); continue }
   let motivo = ''; const camadas = v.slice(1); const guardasCadeia = new Set(); const tira = [];
@@ -46,7 +51,20 @@ for (const [X, o] of Object.entries(F)) { const v = o.v; const pula = m => rel.p
       if (foraN) { motivo = `o nome guardado ${S} é usado em outro lugar`; break }
       tira.push({ f: c.f, decl, dd }) }
     if (c.bloco) { const D = []; for (const s of c.bloco.body) { if (s.type === 'VariableDeclaration') s.declarations.forEach(d => nomesDe(d.id, D)); else if (s.type === 'FunctionDeclaration' || s.type === 'ClassDeclaration') D.push(s.id.name) }
-      const dep = D.filter(n => n !== S && usos(fn, n).length); if (dep.length) { motivo = `camada depende de outro nome do bloco (${dep.join(', ')})`; break } } }
+      const dep = D.filter(n => n !== S && usos(fn, n).length);
+      if (dep.length && !solta) { motivo = `camada depende de outro nome do bloco (${dep.join(', ')})`; break }
+      if (dep.length) { const decls = new Set(); let ruim = '';
+        for (const N of dep) { const d = c.bloco.body.find(s => (s.type === 'VariableDeclaration' && s.declarations.some(x => { const o = []; nomesDe(x.id, o); return o.includes(N) })) || (s.type === 'FunctionDeclaration' && s.id.name === N)); if (!d) { ruim = N; break } decls.add(d) }
+        if (ruim) { motivo = `não achei onde ${ruim} é criado no bloco`; break }
+        const nomes = []; for (const d of decls) { if (d.type === 'FunctionDeclaration') nomes.push(d.id.name); else d.declarations.forEach(x => { if (x.id.type !== 'Identifier') ruim = 'desestruturação'; nomesDe(x.id, nomes) }) }
+        if (ruim) { motivo = 'nome do bloco criado por ' + ruim; break }
+        // nenhum desses nomes pode ser recriado por dentro (parâmetro ou variável de mesmo nome), e o valor inicial não pode depender de outro nome do bloco
+        let sombra = 0; anda(c.bloco, (n, pai, ch) => { if (n.type === 'Identifier' && nomes.includes(n.name) && pai && ((pai.type === 'VariableDeclarator' && ch === 'id' && ![...decls].some(d => d.type === 'VariableDeclaration' && d.declarations.includes(pai))) || (/Function/.test(pai.type) && ch === 'params') || (pai.type === 'FunctionDeclaration' && ch === 'id' && !decls.has(pai)) || pai.type === 'CatchClause')) sombra++ });
+        if (sombra) { motivo = 'um nome do bloco é recriado por dentro (' + nomes.join(', ') + ')'; break }
+        const outros2 = D.filter(n => !nomes.includes(n)); let depIni = 0; for (const d of decls) if (d.type === 'VariableDeclaration') d.declarations.forEach(x => { if (x.init && !/Function/.test(x.init.type)) outros2.forEach(n => { if (usos(x.init, n).length) depIni++ }) });
+        if (depIni) { motivo = 'o valor inicial de um nome do bloco depende de outro nome do bloco'; break }
+        if (nomes.some(N => new RegExp('(?<![\\w$])' + (X + '$' + N).replace(/\$/g, '\\$') + '(?![\\w$])').test(ordem.map(f => T[f]).join('\n')))) { motivo = 'nome solto já existe'; break }
+        c.soltos = { nomes, decls: [...decls] } } } }
   if (motivo) { pula(motivo); continue }
   // ninguém mais troca X, guarda X ou pendura coisa em X
   let outros = 0, guardas = 0, pend = 0;
@@ -67,17 +85,26 @@ for (const [X, o] of Object.entries(F)) { const v = o.v; const pula = m => rel.p
         for (const k in n) { const w = n[k]; if (k === 'type' || !w || typeof w !== 'object') continue; if (Array.isArray(w)) w.forEach(x => raso(x, n, k)); else if (typeof w.type === 'string') raso(w, n, k) } };
       raso(A[f], null, null) }
     if (cedo) { pula('é usada ou entregue a alguém ao carregar, antes da última camada'); continue } }
-  if (outros) { pula('trocada ou redeclarada em outro ponto do código'); continue } if (guardas) { pula('alguém guarda a função para chamar depois'); continue } if (pend) { pula('tem propriedades penduradas na função'); continue }
+  if (outros) { pula('trocada ou redeclarada em outro ponto do código'); continue } if (guardas) { pula('alguém guarda a função para chamar depois'); continue } if (pend && !arg.includes('--props')) { pula('tem propriedades penduradas na função'); continue }  /* --props: conferido à mão que a propriedade é só um guardado da própria função (um temporizador) */
   // 2. monta a função única. Camada que não chama a anterior descarta tudo o que veio antes.
   let ini = 0; camadas.forEach((c, i) => { if (!c.usaS) ini = i + 1 });
   const txtFn = (c, k) => { if (c.tipo === 'decl') { const n = c.no, s = T[c.f]; return (n.async ? 'async ' : '') + 'function' + (n.generator ? '*' : '') + s.slice(n.id.end, n.end) }
-    const fn = c.e.right; let s = T[c.f].slice(fn.start, fn.end); if (c.S && c.usaS) { const us = usos(fn, c.S).sort((a, b) => b.start - a.start); for (const u of us) s = s.slice(0, u.start - fn.start) + X + '$' + (k - 1) + s.slice(u.end - fn.start) } return s };
+    const fn = c.e.right; let s = T[c.f].slice(fn.start, fn.end); const tr = [];
+    if (c.S && c.usaS) usos(fn, c.S).forEach(u => tr.push([u, X + '$' + (k - 1)]));
+    if (c.soltos) c.soltos.nomes.forEach(N => usos(fn, N).forEach(u => tr.push([u, X + '$' + N])));
+    for (const [u, novo] of tr.sort((a, b) => b[0].start - a[0].start)) { const sh = u.parent_sh ? novo : novo; s = s.slice(0, u.start - fn.start) + sh + s.slice(u.end - fn.start) } return s };
   if (v[0].no.generator) { pula('função geradora'); continue }
   const linhas = []; for (let k = ini; k < v.length; k++) linhas.push(`  /* ${v[k].f.slice(0, 3)} */ const ${X}$${k}=${txtFn(v[k], k)};`);
   const novo = `function ${X}(...a){\n${linhas.join('\n')}\n  return ${X}$${v.length - 1}.apply(this,a)}`;
   if (new RegExp('(?<![\\w$])' + X.replace(/\$/g, '\\$') + '\\$\\d').test(ordem.map(f => T[f]).join('\n'))) { pula('já existe um nome ' + X + '$n no código'); continue }
   ed(v[0].f, v[0].no.start, v[0].no.end, novo);
   for (const c of camadas) { let fim = c.no.end; const s = T[c.f]; if (s[fim] === ';') fim++; ed(c.f, c.no.start, fim, '') }
+  for (const c of camadas) if (c.soltos) { const s = T[c.f], { nomes, decls } = c.soltos; const dentro = (p, n) => p >= n.start && p < n.end; let sobe = '';
+    const troca = (ini, fim) => { let t = s.slice(ini, fim); const us = []; nomes.forEach(N => usos(c.bloco, N).forEach(u => { if (u.start >= ini && u.end <= fim) us.push([u, X + '$' + N]) })); for (const [u, novo] of us.sort((a, b) => b[0].start - a[0].start)) t = t.slice(0, u.start - ini) + novo + t.slice(u.end - ini); return t };
+    for (const d of decls) { let fim = d.end; if (s[fim] === ';') fim++; sobe += troca(d.start, d.end) + (d.type === 'VariableDeclaration' && s[d.end - 1] !== ';' ? ';' : '') + '\n'; ed(c.f, d.start, fim, '') }
+    ed(c.f, c.bloco.start, c.bloco.start, `/* ${nomes.join(', ')}: saíram do bloco abaixo para a função ${X} (em ${v[0].f.slice(0, 3)}) enxergar */\n` + sobe);
+    nomes.forEach(N => usos(c.bloco, N).forEach(u => { if (decls.some(d => dentro(u.start, d)) || dentro(u.start, c.no)) return; ed(c.f, u.start, u.end, X + '$' + N) }));
+    rel.push(`  (soltei do bloco em ${c.f.slice(0, 3)}: ${nomes.join(', ')})`) }
   for (const t of tira) { const k = t.f + ':' + t.decl.start; (TIRA[k] = TIRA[k] || { f: t.f, decl: t.decl, dds: new Set() }).dds.add(t.dd) }
   rel.push(`JUNTEI ${X}: ${v.length} versões (${v.map(c => c.f.slice(0, 3)).join(', ')})` + (ini ? `; as ${ini} primeiras saíram (uma camada posterior não chama as anteriores)` : '')) }
 // uma mesma linha "const _a=x,_b=y" pode guardar duas funções juntadas: sai de uma vez só

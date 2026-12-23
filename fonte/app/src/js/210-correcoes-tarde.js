@@ -2,17 +2,10 @@
 var CT210={at:null,alvo:null};
 
 /* ===== 1. Atividade: abrir um post ou um perfil e voltar volta para a Atividade (como a cobertura) ===== */
-{const _aa=atAcao;atAcao=function(x){try{if($("#layer .pfv-at")&&x&&!(x.acao==="cob"||x.acao==="tl142"||x.acao==="debate"))CT210.at={t:Date.now()}}catch(e){}return _aa.apply(this,arguments)}}
 (function(){const vig=()=>{const L=document.getElementById("layer");if(!L)return setTimeout(vig,400);
   new MutationObserver(()=>{try{const el=L.firstElementChild;
     if(CT210.at&&el&&!L.querySelector(".pfv-at")){if(Date.now()-CT210.at.t<2500){CT210.alvo=el;CT210.at=null}else CT210.at=null}
     if(CT210.alvo&&!CT210.alvo.isConnected&&el&&!CT210.at)CT210.alvo=null}catch(e){}}).observe(L,{childList:true})};vig()})();
-{const _cl=closeLayer;closeLayer=function(fromPop){
-  /* voltar do celular com "Local e pessoas na foto" aberto: fecha só a folha (como o "Pronto") */
-  try{if(fromPop===true&&!($("#layer2")||{}).innerHTML){const d=$("#layer > .cp152 .fc164-dsh");if(d){const ok=d.querySelector("[data-fc164detok]");if(ok)ok.click();else d.remove();if(pushH())HST++;return}}}catch(e){}
-  const alvo=CT210.alvo,L=$("#layer"),era=L&&L.firstElementChild;const r=_cl.apply(this,arguments);
-  try{if(alvo&&era===alvo&&L&&!L.innerHTML&&!closeLayer._ok){CT210.alvo=null;setTimeout(()=>{try{if(!$("#layer").innerHTML&&typeof abrirAtividade==="function")abrirAtividade()}catch(e){}},0)}
-    else if(alvo&&!alvo.isConnected)CT210.alvo=null}catch(e){}return r}}
 
 /* ===== 2. link de notícia com o app já aberto (#m=… colado na barra ou tocado num link do Prumo) ===== */
 /* (no Chrome, trocar o # também dispara popstate, que fecha a camada aberta: espera ele passar antes de abrir) */

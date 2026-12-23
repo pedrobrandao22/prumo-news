@@ -41,7 +41,10 @@ function destMarcos(p){const tl=(p.visuais||[]).find(v=>v.tipo==="linha_do_tempo
   if(tl)return tl.itens.slice(-8).map(i=>({quando:i.quando,texto:i.texto}));
   const up=(p.atualizacoes||[]).filter(u=>u&&u.texto&&u.hora).slice().sort((a,b)=>String(a.hora).localeCompare(String(b.hora)));
   if(up.length>=3)return up.slice(-8).map(u=>{const d=new Date(u.hora);return {quando:isNaN(d)?"":d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",timeZone:"America/Sao_Paulo"})+" · "+hhmm(u.hora),texto:u.texto}});return null}
-function destaques(){if(!FEED)return [];return ordenadas(visiveis()).filter(p=>destMarcos(p)).slice(0,6)}
+function destaques(...a){
+  /* 058 */ const destaques$0=function(){if(!FEED)return [];return ordenadas(visiveis()).filter(p=>destMarcos(p)).slice(0,6)};
+  /* 060 */ const destaques$1=function(){const k=FEED?(FEED.atualizado_em+"|"+(FEED.pautas||[]).length+"|"+(PREF.ocultas||[]).join()):"";if(k&&k===destaques$ck)return destaques$cv;destaques$cv=destaques$0.apply(this,arguments);destaques$ck=k;return destaques$cv};
+  return destaques$1.apply(this,a)}
 function destChave(p){const m=destMarcos(p)||[];return p.id+"|"+m.length+"|"+((m[m.length-1]||{}).texto||"").slice(0,30)}
 function destNome(p){const t=temaDe(p)||capaChapeu(p);return t.length>14?t.slice(0,13).trim()+"…":t}
 

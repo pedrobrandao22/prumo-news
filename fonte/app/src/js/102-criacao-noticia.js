@@ -57,7 +57,10 @@ const cn102Primeiro=u=>String(nomeDe(u)||"").split(" ")[0];
 /* ===== 2. gráfico (SVG no Feed e no formulário; canvas na figurinha do story) ===== */
 function cn102Serie(d){if(d.tipo==="ind")return (d.s||[]).map((v,i)=>[d.r&&d.r[i]||"",v]);return (d.s||[]).map((v,i)=>[(d.r&&d.r[i])||"",v])}
 function cn102Amostra(a,n){if(a.length<=n)return a.slice();const o=[];for(let i=0;i<n;i++)o.push(a[Math.round(i*(a.length-1)/(n-1))]);return o}
-function cn102DiaCurto(s){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||"");if(!m)return s||"";return `${+m[3]}/${+m[2]}`}
+function cn102DiaCurto(...a){
+  /* 102 */ const cn102DiaCurto$0=function(s){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||"");if(!m)return s||"";return `${+m[3]}/${+m[2]}`};
+  /* 106 */ const cn102DiaCurto$1=function(s){const m=/^(\d{4})-(\d{2})$/.exec(String(s||"").trim());if(m&&+m[2]>=1&&+m[2]<=12)return `${cn102DiaCurto$M106[+m[2]-1]}/${m[1].slice(2)}`;return cn102DiaCurto$0.apply(this,arguments)};
+  return cn102DiaCurto$1.apply(this,a)}
 function cn102Svg(d){const W=320,H=d.tipo==="ind"?150:190,pts=cn102Serie(d),vs=pts.map(p=>p[1]);let g="";
   const un=d.un?esc(d.un):"";
   if(d.tipo==="ind"){const setas={sobe:"▲",desce:"▼",estavel:"▬"};
