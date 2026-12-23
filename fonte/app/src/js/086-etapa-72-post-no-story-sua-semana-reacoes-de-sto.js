@@ -33,8 +33,6 @@ function semMostra(){if(!FEED)return false;let dia;try{dia=new Date().toLocaleDa
 function semFrames(){const d=semDados();const fr=[{id:"w0",tipo:"capa",d}];if(d.temas.length)fr.push({id:"w1",tipo:"temas",d});if(d.l.length)fr.push({id:"w2",tipo:"lidas",d});
   if(d.cm||d.enq||d.amg.length)fr.push({id:"w3",tipo:"amigos",d});fr.push({id:"w4",tipo:"fim",d});return fr}
 
-{const _sp72=stPs;stPs=function(){if(ST&&ST.sec==="_sem")return ST.itens||[];return _sp72.apply(this,arguments)}}
-
 function semAbrir(){const fr=semFrames();if(!fr.length)return;uso("sua_semana");if($("#layer").innerHTML&&!$("#layer .story"))closeLayer();ST={sec:"_sem",ids:fr.map(f=>f.id),itens:fr,i:0,ordem:[]};drawStory()}
 function semFmt(ts){return new Date(ts).toLocaleDateString("pt-BR",{day:"numeric",month:"short",timeZone:"America/Sao_Paulo"}).replace(".","")}
 function semCorpo(fr){const d=fr.d;

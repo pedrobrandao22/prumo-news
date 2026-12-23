@@ -194,15 +194,18 @@ function pubStoriesDe(...a){
 function pubAutoresStory(){const now=Date.now(),m={};pubVisiveis().forEach(x=>{if(x.tipo==="story"&&(x.expira||0)>now&&x.autor!==S.uid)(m[x.autor]=m[x.autor]||[]).push(x)});
   return Object.keys(m).map(u=>({u,ult:Math.max(...m[u].map(x=>x.at)),novo:m[u].some(x=>!PUB_VISTOS.has(x.id))})).sort((a,b)=>(b.novo-a.novo)||(b.ult-a.ult))}
 
-{const _sp54=stPs;stPs=function(){if(ST&&String(ST.sec||"").indexOf("_u:")===0)return ST.itens||[];return _sp54.apply(this,arguments)}}
-
-{const _is54=igSet;igSet=function(sec,pos){if(String(sec).indexOf("_u:")===0){const fr=pubStoriesDe(sec.slice(3));let i=pos==="fim"?fr.length-1:pos==="novo"?Math.max(0,fr.findIndex(x=>!PUB_VISTOS.has(x.id))):pos||0;ST={...(ST||{}),sec,ids:fr.map(x=>"us:"+x.id),itens:fr,i:Math.max(0,i)};return fr.length}return _is54.apply(this,arguments)}}
-async function igAbrirUser(u,id){await pubAssinar();const fr=pubStoriesDe(u);if(!fr.length){if(u===S.uid)criarAbrir("story");return}if($("#layer").innerHTML&&!$("#layer .story"))closeLayer();uso("story_amigo");
-  let i=id?fr.findIndex(x=>x.id===id):fr.findIndex(x=>!PUB_VISTOS.has(x.id));ST={sec:"_u:"+u,ids:fr.map(x=>"us:"+x.id),itens:fr,i:Math.max(0,i),ordem:secsStory().map(s=>s.id)};drawStory()}
+function igAbrirUser(...a){
+  /* 068 */ const igAbrirUser$0=async function(u,id){await pubAssinar();const fr=pubStoriesDe(u);if(!fr.length){if(u===S.uid)criarAbrir("story");return}if($("#layer").innerHTML&&!$("#layer .story"))closeLayer();uso("story_amigo");
+  let i=id?fr.findIndex(x=>x.id===id):fr.findIndex(x=>!PUB_VISTOS.has(x.id));ST={sec:"_u:"+u,ids:fr.map(x=>"us:"+x.id),itens:fr,i:Math.max(0,i),ordem:secsStory().map(s=>s.id)};drawStory()};
+  /* 104 */ const igAbrirUser$1=async function(){const p=RET104P&&Date.now()-RET104P.t<2500?RET104P:null;RET104P=null;if(ST)ST._ret104=null;
+  const r=await igAbrirUser$0.apply(this,arguments);if(p&&ST&&$("#layer .story"))ST._ret104=p.abre;return r};
+  /* 108 */ const igAbrirUser$2=function(u){try{if(u&&u!==S.uid&&String(u).charAt(0)!=="~"&&typeof PUB!=="undefined"&&PUB.on&&!pubStoriesDe(u).length){pubRedesenha();toast("Esse giro não está mais disponível.");return Promise.resolve()}}catch(e){}return igAbrirUser$1.apply(this,arguments)};
+  return igAbrirUser$2.apply(this,a)}
 window.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;if(t.closest("#secs [data-criarde]")){e.stopPropagation();criarAbrir("story");return}
   const b=t.closest("#secs [data-meustory],#secs [data-ustory]");if(!b)return;e.stopPropagation();const u=b.matches("[data-meustory]")?S.uid:b.dataset.ustory;
   if(u===S.uid&&!pubStoriesDe(u).length){criarAbrir("story");return}(window.comTransicao||((o,f)=>f()))(b.querySelector(".ig-r")||b,()=>igAbrirUser(u),".story-in")},true);
-function igDrawUser(){const x=ST.itens[ST.i];if(!x)return closeLayer();const u=x.autor,eu=u===S.uid,vazioS=!$("#layer").innerHTML,f=x.fotos[0]&&pubUrl(x.fotos[0]),es=x.estilo||{},nt=x.pid&&pautaById(x.pid);
+function igDrawUser(...a){
+  /* 068 */ const igDrawUser$0=function(){const x=ST.itens[ST.i];if(!x)return closeLayer();const u=x.autor,eu=u===S.uid,vazioS=!$("#layer").innerHTML,f=x.fotos[0]&&pubUrl(x.fotos[0]),es=x.estilo||{},nt=x.pid&&pautaById(x.pid);
   if(!IG_PREVIA&&!PUB_VISTOS.has(x.id)){PUB_VISTOS.add(x.id);try{localStorage.setItem("prumo-pub-vistos",JSON.stringify([...PUB_VISTOS].slice(-400)))}catch(e){}if(!eu)SB.from("pub_vistos").insert({pub:x.id,uid:S.uid}).then(()=>{},()=>{})}
   ST.palavras=Math.max(10,String(x.texto||"").split(/\s+/).length+(f?8:4)+(x.pid?8:0));
   const ntHTML=x.pid?`<button type="button" class="us-nt" data-stmat="${esc(x.pid)}"><small style="color:${secCor(nt?secOf(nt):"politica")}">${esc(nt?secNome(secOf(nt)):(x.snap&&x.snap.secao?secNome(x.snap.secao):"Notícia"))}</small><b>${esc(nt?versao(nt,lente()).titulo:(x.snap&&x.snap.titulo)||"Notícia")}</b><span>Ler a matéria ›</span></button>`:"";
@@ -217,7 +220,29 @@ function igDrawUser(){const x=ST.itens[ST.i];if(!x)return closeLayer();const u=x
       :`<form class="sg-rp us-rp" autocomplete="off"><input type="text" maxlength="600" enterkeyhint="send" placeholder="Responder a ${esc(String(nomeDe(u)).split(" ")[0])}…" aria-label="Responder ao giro"><button type="submit" class="sg-rp-b">Enviar</button></form><button type="button" class="sg-a" data-uscurtir="${esc(x.id)}" aria-label="Curtir o giro">${ICON.like}</button>`}</div>
   </div></div>`;
   igWire($("#layer .story"));if(vazioS&&pushH())HST++;storyAuto(null);igEntra();
-  if(eu)pubContaVistos(x.id);igPreCarrega()}
+  if(eu)pubContaVistos(x.id);igPreCarrega()};
+  /* 070 */ const igDrawUser$1=function(){const r=igDrawUser$0.apply(this,arguments);try{const x=ST.itens[ST.i];const b=$("#layer [data-uscurtir]");if(b&&x&&usCurtiu(x.id))b.classList.add("on")}catch(e){}return r};
+  /* 071 */ const igDrawUser$2=function(){const r=igDrawUser$1.apply(this,arguments);try{const x=ST.itens[ST.i];if(!x||!x.estilo||x.estilo.v!==2)return r;const st=$("#layer .story.sg-user"),si=st&&st.querySelector(".story-in");if(!si)return r;
+    st.classList.add("us2");const u=x.fotos[0]&&pubUrl(x.fotos[0]);si.querySelector(".us-body")?.remove();si.querySelector(".us-sh")?.remove();
+    const bg=si.querySelector(".sg-bg");bg.removeAttribute("style");bg.innerHTML=u?`<img class="us2-blur" src="${pubSrc(u)}" alt="">`:"";
+    const rr=si.getBoundingClientRect(),w=Math.min(rr.width,rr.height*9/16),h=w*16/9;
+    bg.insertAdjacentHTML("afterend",`<div class="us2-box" style="width:${w}px;height:${h}px">${u?`<img class="us2-img" src="${pubSrc(u)}" alt="${esc(x.texto||"Giro")}">`:""}</div><div class="us2-box us2-ov" style="width:${w}px;height:${h}px;--bw:${w}px"><div class="us2-its">${usItensHTML(x)}</div></div>`)}catch(e){}return r};
+  /* 074 */ const igDrawUser$3=function(){const r=igDrawUser$2.apply(this,arguments);try{const x=ST.itens[ST.i];if(x&&x.publico==="proximos"){const w=$("#layer .story .sg-who span");if(w&&!w.querySelector(".us-ma"))w.insertAdjacentHTML("beforeend",` <i class="us-ma">★ Melhores amigos</i>`)}}catch(e){}return r};
+  /* 077 */ const igDrawUser$4=function(){const r=igDrawUser$3.apply(this,arguments);try{const x=ST.itens[ST.i];const es=x&&x.estilo;if(!es||!es.video)return r;const box=$("#layer .us2-box:not(.us2-ov)"),si=$("#layer .story-in");if(!box||!si)return r;
+    const vu=pubUrl(es.video);box.innerHTML=`<video class="us2-vid" playsinline autoplay preload="auto" poster="${pubSrc(pubUrl(x.fotos[0]))}" src="${vidSrc(vu)}"></video>${es.ov&&x.fotos[1]?`<img class="us2-ovi" src="${pubSrc(pubUrl(x.fotos[1]))}" alt="">`:""}`;
+    const v=box.querySelector("video");v.muted=US_MUDO||!!es.mudo;if(es.ini)v.currentTime=es.ini;if(es.fim)v.addEventListener("timeupdate",()=>{if(v.currentTime>=es.fim)v.pause()});
+    v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});const sb=$("#layer [data-usom]");if(sb)sb.textContent="🔇"});
+    if(!es.mudo)si.insertAdjacentHTML("beforeend",`<button type="button" class="us-som" data-usom aria-label="Som">${v.muted?"🔇":"🔊"}</button>`);
+    ST.palavras=Math.round((es.dur||8)*3.4)}catch(e){}return r};
+  /* 079 */ const igDrawUser$5=function(){try{const x=ST.itens&&ST.itens[ST.i];if(x)pubLimpa(x)}catch(e){}return igDrawUser$4.apply(this,arguments)};
+  /* 084 */ const igDrawUser$6=function(){const r=igDrawUser$5.apply(this,arguments);try{if(ST&&String(ST.sec||"").indexOf("_u:~")===0){const w=$("#layer .story .sg-who b");if(w&&ST._nome)w.textContent=ST._nome;const t=$("#layer .story .sg-who span");const x=ST.itens[ST.i];if(t&&x)t.textContent=new Date(x.at).toLocaleDateString("pt-BR",{day:"numeric",month:"short"})}
+  const x=ST.itens&&ST.itens[ST.i];if(x&&x.autor===S.uid&&V5.on){const f=$("#layer .story .us-f");if(f&&!f.querySelector("[data-usdest]"))f.querySelector(".sp")?.insertAdjacentHTML("afterend",`<button type="button" class="sg-ler" data-usdest="${esc(x.id)}">♥ Destacar</button>`)}}catch(e){}return r};
+  /* 098 */ const igDrawUser$7=function(){
+  try{if(ST&&!ST._uord&&String(ST.sec||"").indexOf("_u:")===0&&String(ST.sec).indexOf("_u:~")!==0)storyOrdem()}catch(e){}
+  const r=igDrawUser$6.apply(this,arguments);
+  try{vs98Rodape()}catch(e){}try{vs98Gestos()}catch(e){}try{vs98Selo();requestAnimationFrame(vs98Selo);setTimeout(vs98Selo,250)}catch(e){}
+  return r};
+  return igDrawUser$7.apply(this,a)}
 function pubContaVistos(...a){
   /* 098 */ const pubContaVistos$1=async function(id){try{const r=await SB.from("pub_vistos").select("uid,at").eq("pub",id);if(r.error)return;
   VS98_VIS[id]=(r.data||[]).filter(v=>v.uid!==S.uid).sort((a,b)=>+b.at-+a.at);const b=$(`#layer [data-usvistos="${CSS.escape(id)}"]`);if(!b)return;

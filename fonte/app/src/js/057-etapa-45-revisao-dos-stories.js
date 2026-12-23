@@ -1,5 +1,4 @@
 /* ---------- Etapa 45: revisão dos stories ---------- */
-{const _sg45=storyGo;storyGo=function(){if(VIRANDO)return;return _sg45.apply(this,arguments)}}
 /* segurar: pausa, esconde a interface e não avança ao soltar */
 var IG_DOWN=0,IG_HOLD_T=0;
 document.addEventListener("pointerdown",e=>{const st=e.target.closest&&e.target.closest("#layer .story.sg");if(!st||e.target.closest(".s-f,.s-h,.us-it"))return;IG_DOWN=Date.now();clearTimeout(IG_HOLD_T);IG_HOLD_T=setTimeout(()=>{if(IG_DOWN)st.classList.add("segurando")},220)},true);
@@ -18,6 +17,5 @@ var C5=null;
 {const _ia45=igAbrir;igAbrir=function(sec){C5=null;if(sec==="_5min")C5=null;const r=_ia45.apply(this,arguments);if(sec==="_5min"&&ST&&ST.sec==="_5min")C5=ST.ids.slice();return r}}
 /* matéria aberta pelo story: ao fechar, volta ao mesmo story */
 var IG_VOLTA=null,IG_XMAT=0;
-{const _lm=igLerMateria;igLerMateria=function(pid){if(ST&&$("#layer .story"))IG_VOLTA={...ST,timer:0};return _lm.apply(this,arguments)}}
 document.addEventListener("click",e=>{if(e.target&&e.target.closest&&e.target.closest("#layer .mat [data-close],#layer .mat .mat-x,#layer .mat [data-voltar]"))IG_XMAT=Date.now()},true);
 

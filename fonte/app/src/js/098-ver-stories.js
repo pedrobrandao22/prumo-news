@@ -12,11 +12,6 @@ const vs98Atual=()=>ST&&String(ST.sec||"").indexOf("_u:")===0&&ST.itens?ST.itens
 const vs98Nome1=u=>String(nomeDe(u)).split(" ")[0];
 
 /* Bug 1: a ordem dos amigos é congelada ANTES de marcar o primeiro story como visto */
-{const _du98=igDrawUser;igDrawUser=function(){
-  try{if(ST&&!ST._uord&&String(ST.sec||"").indexOf("_u:")===0&&String(ST.sec).indexOf("_u:~")!==0)storyOrdem()}catch(e){}
-  const r=_du98.apply(this,arguments);
-  try{vs98Rodape()}catch(e){}try{vs98Gestos()}catch(e){}try{vs98Selo();requestAnimationFrame(vs98Selo);setTimeout(vs98Selo,250)}catch(e){}
-  return r}}
 
 /* Cabeçalho: sai o botão de pausar/continuar; entra o ⋯ (segurar continua pausando) */
 

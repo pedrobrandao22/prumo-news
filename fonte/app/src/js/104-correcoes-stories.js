@@ -6,18 +6,12 @@
    a partir do "Em 5 min" vai para "Últimas" (antes caía na Agenda, que parece o mesmo story) */
 let SS104_GRUPO=false;
 
-{const _ss104=storySec;storySec=function(){SS104_GRUPO=true;try{return _ss104.apply(this,arguments)}finally{SS104_GRUPO=false}}}
-{const _di104=igDragIni;igDragIni=function(){SS104_GRUPO=true;try{return _di104.apply(this,arguments)}finally{SS104_GRUPO=false}}}
 /* 3. story aberto pelo Arquivo ou pelo perfil de um amigo: fechar (✕, deslizar ou voltar do celular) volta para o
    Arquivo / o perfil, e não para o Feed (o story ocupa a mesma camada e antes apagava a tela de onde veio) */
 let RET104P=null;
 window.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
   const b=t.closest("#layer [data-pfstory]");if(b){const u=b.dataset.pfstory;RET104P={t:Date.now(),abre:()=>abrirPerfil(u)};return}
   if(t.closest("#secs [data-ustory],#secs [data-meustory]")){RET104P=null;if(ST)ST._ret104=null}},true);
-{const _ia104=igAbrirUser;igAbrirUser=async function(){const p=RET104P&&Date.now()-RET104P.t<2500?RET104P:null;RET104P=null;if(ST)ST._ret104=null;
-  const r=await _ia104.apply(this,arguments);if(p&&ST&&$("#layer .story"))ST._ret104=p.abre;return r}}
-{const _sl104=stLista;stLista=function(lista,i,nome,chave){const doArq=chave==="a"&&!!$("#layer .pfv-arq");const r=_sl104.apply(this,arguments);
-  if(ST)ST._ret104=doArq&&ST.sec==="_u:~a"?()=>abrirArquivo():null;return r}}
 /* 4. miniaturas do Arquivo e do "Novo destaque": as figurinhas "vivas" (notícia, post compartilhado, enquete, pergunta…)
    não estão na imagem do story, então a miniatura ficava só com o fundo. Agora mostra um cartãozinho com o que é. */
 function ar104Rotulo(x){try{const it=(x&&x.estilo&&Array.isArray(x.estilo.itens)?x.estilo.itens:[]);

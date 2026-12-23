@@ -174,6 +174,4 @@ function acvCasasTick(tk,c){if(tk.length<2)return c;const s=Math.abs(tk[1]-tk[0]
 /* ligação com o app: matéria, Feed (carrossel) e stories usam visualHTML → graficoNoticia */
 const _acvGraficoNoticia=graficoNoticia;
 graficoNoticia=function(v){if(acvTrata(v)){try{const h=acvGrafico(v);if(h!=null)return h}catch(e){return ""}}return _acvGraficoNoticia.apply(this,arguments)};
-const _acvIgVisDe=igVisDe,_acvIgVisHTML=igVisHTML;
-igVisDe=function(p){try{const g=((p&&p.visuais)||[]).find(v=>v&&v.tipo==="grafico"&&acvTrata(v)&&acvGrafico(v));if(g)return g}catch(e){}return _acvIgVisDe.apply(this,arguments)};
-igVisHTML=function(v){if(v&&v.tipo==="grafico"&&acvTrata(v)){const h=acvGrafico(v);return h?`<div class="sgv-acv">${h}</div>`:""}return _acvIgVisHTML.apply(this,arguments)};
+

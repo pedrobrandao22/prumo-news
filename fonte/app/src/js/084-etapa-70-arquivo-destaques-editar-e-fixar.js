@@ -13,10 +13,12 @@ async function destCarregar(u){if(!(await v5Testa()))return [];try{const r=await
 function destCapa(){}
 /* lista especial no visualizador de stories ("_u:~…") */
 
-function stLista(lista,i,nome,chave){if(!lista.length)return;if($("#layer").innerHTML)closeLayer();ST={sec:"_u:~"+chave,ids:lista.map(x=>"us:"+x.id),itens:lista,i:Math.max(0,i||0),ordem:[],_lista:lista,_nome:nome,_chave:chave};drawStory()}
+function stLista(...a){
+  /* 084 */ const stLista$0=function(lista,i,nome,chave){if(!lista.length)return;if($("#layer").innerHTML)closeLayer();ST={sec:"_u:~"+chave,ids:lista.map(x=>"us:"+x.id),itens:lista,i:Math.max(0,i||0),ordem:[],_lista:lista,_nome:nome,_chave:chave};drawStory()};
+  /* 104 */ const stLista$1=function(lista,i,nome,chave){const doArq=chave==="a"&&!!$("#layer .pfv-arq");const r=stLista$0.apply(this,arguments);
+  if(ST)ST._ret104=doArq&&ST.sec==="_u:~a"?()=>abrirArquivo():null;return r};
+  return stLista$1.apply(this,a)}
 async function abrirDestaque(id,u){const d=(DEST[u]||[]).find(x=>x.id===id);if(!d||!d.stories.length){if(d&&u===S.uid)toast("Este destaque está vazio.");return}uso("destaque_perfil");stLista(d.stories,0,d.nome,"d"+id)}
-{const _du70=igDrawUser;igDrawUser=function(){const r=_du70.apply(this,arguments);try{if(ST&&String(ST.sec||"").indexOf("_u:~")===0){const w=$("#layer .story .sg-who b");if(w&&ST._nome)w.textContent=ST._nome;const t=$("#layer .story .sg-who span");const x=ST.itens[ST.i];if(t&&x)t.textContent=new Date(x.at).toLocaleDateString("pt-BR",{day:"numeric",month:"short"})}
-  const x=ST.itens&&ST.itens[ST.i];if(x&&x.autor===S.uid&&V5.on){const f=$("#layer .story .us-f");if(f&&!f.querySelector("[data-usdest]"))f.querySelector(".sp")?.insertAdjacentHTML("afterend",`<button type="button" class="sg-ler" data-usdest="${esc(x.id)}">♥ Destacar</button>`)}}catch(e){}return r}}
 /* arquivo dos seus stories */
 async function arqCarregar(){try{const r=await SB.from("publicacoes").select("*").eq("autor",S.uid).eq("tipo","story").order("at",{ascending:false}).limit(200);if(r.error)return ARQ||[];ARQ=(r.data||[]).map(pubNorm);await pubAssinaLista(ARQ);return ARQ}catch(e){return ARQ||[]}}
 async function abrirArquivo(){if($("#layer").innerHTML)closeLayer();PFV={u:S.uid,modo:"arq"};$("#layer").innerHTML=`<div class="pfv pfv-arq" role="dialog" aria-modal="true" aria-label="Arquivo de giros"></div>`;if(pushH())HST++;arqDesenha();await arqCarregar();arqDesenha()}

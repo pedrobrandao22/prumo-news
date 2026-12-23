@@ -363,7 +363,8 @@ function il204Base(sec){
   if(sec==="_5min"){const ps=cincoLista();return {ps,itens:null}}
   if(sec==="_ult"){const it=ult204Giro();return {ps:it.map(i=>pautaById(i.pid)),itens:it}}
   return {ps:pautasDa(sec),itens:null}}
-function igLista(sec){
+function igLista(...a){
+  /* 204 */ const igLista$0=function(sec){
   /* 086: Sua semana */
   if(sec==="_sem"){const fr=semFrames();return {ps:fr,itens:fr}}
   /* 068: giro de um membro */
@@ -374,20 +375,26 @@ function igLista(sec){
   /* 056: Agenda; base */
   const r=(()=>{if(sec==="_ag"){const pg=agPaginas();return {ps:pg,itens:pg}}return il204Base(sec)})();
   /* 058: telas de gráfico no meio das notícias */
-  if(sec==="_ult"||sec==="_ag"||String(sec).indexOf("_h:")===0)return r;return {ps:igComVis(r.ps),itens:r.itens}}
+  if(sec==="_ult"||sec==="_ag"||String(sec).indexOf("_h:")===0)return r;return {ps:igComVis(r.ps),itens:r.itens}};
+  /* 223 */ const igLista$1=function(sec){if(sec==="_mais"){const fr=CT223.giro?ct223Quadros():[];return {ps:fr,itens:fr}}return igLista$0.apply(this,arguments)};
+  return igLista$1.apply(this,a)}
 
 /* igNomeSt: o nome no alto do story. Base no 055; remendos: 056, 058, 068, 084, 086. */
 function in204Base(sec){return sec==="_5min"?"Em 5 min":sec==="_ult"?"Últimas":secNome(sec)}
-function igNomeSt(sec){
+function igNomeSt(...a){
+  /* 204 */ const igNomeSt$0=function(sec){
   /* 086 */ if(sec==="_sem")return "Sua semana";
   /* 084: destaque de giro */ if(String(sec).indexOf("_u:~")===0)return (ST&&ST._nome)||"Giro";
   /* 068 */ if(String(sec).indexOf("_u:")===0){const u=sec.slice(3);return u===S.uid?"Seu giro":nomeDe(u)}
   /* 058 */ if(String(sec).indexOf("_h:")===0){const p=pautaById(sec.slice(3));return p?temaDe(p)||capaChapeu(p):"Destaque"}
-  /* 056 */ return sec==="_ag"?"Agenda":in204Base(sec)}
+  /* 056 */ return sec==="_ag"?"Agenda":in204Base(sec)};
+  /* 223 */ const igNomeSt$1=function(sec){return sec==="_mais"?"Mais notícias":igNomeSt$0.apply(this,arguments)};
+  return igNomeSt$1.apply(this,a)}
 
 /* storyOrdem: a ordem dos círculos ao passar de um para o outro. A base do 007 e a troca do 055 foram trocadas pela do 056
    (que é a que vale aqui); remendos: 058, 068, 080, 084, 086, 104-correcoes-stories (2×). */
-function storyOrdem(){
+function storyOrdem(...a){
+  /* 204 */ const storyOrdem$0=function(){
   /* 056: Em 5 min, Agenda, Últimas e as seções */
   const c056=()=>{const base=(ST&&ST.ordem&&ST.ordem.length?ST.ordem:secsStory().map(s=>s.id)).filter(id=>pautasDa(id).length);
   const v=[];if(cincoLista().length)v.push("_5min");if(agPaginas().length)v.push("_ag");try{if(tickerItens(15).length)v.push("_ult")}catch(e){}return v.concat(base)};
@@ -412,7 +419,10 @@ function storyOrdem(){
       ST._uord=u;return c086()}}}catch(e){}return L};
   /* 104: Em 5 min e Agenda juntos */
   const L=c104();
-  try{if(SS104_GRUPO&&ST&&L.includes("_5min")&&L.includes("_ag")&&typeof bt101Cinco==="function"&&bt101Cinco())return L.filter(x=>x!==(ST.sec==="_ag"?"_5min":"_ag"))}catch(e){}return L}
+  try{if(SS104_GRUPO&&ST&&L.includes("_5min")&&L.includes("_ag")&&typeof bt101Cinco==="function"&&bt101Cinco())return L.filter(x=>x!==(ST.sec==="_ag"?"_5min":"_ag"))}catch(e){}return L};
+  /* 223 */ const storyOrdem$1=function(){const L=storyOrdem$0.apply(this,arguments);try{if(CT223.giro&&L.length>1&&!L.includes("_mais")&&ct223Quadros().length)return L.concat(["_mais"])}catch(e){}
+  if(ST&&ST.sec==="_mais"&&!L.includes("_mais"))return L.concat(["_mais"]);return L};
+  return storyOrdem$1.apply(this,a)}
 
 /* drawStory: desenha a página do story. A base do 007 e a troca do 054 foram trocadas pela do 055 (a que vale aqui);
    remendos: 056, 058, 068, 086, 098, 101. */
