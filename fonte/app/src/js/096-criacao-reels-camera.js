@@ -13,35 +13,6 @@ async function rcQuadros(url,ts,W,H,cada,k){const um=async idx=>{const v=documen
 function rcTira(box,url,ts,W,H){box.innerHTML=ts.map(()=>`<canvas class="ce-trq" width="${W}" height="${H}"></canvas>`).join("");const cs=[...box.children];
   return rcQuadros(url,ts,W,H,(c,i)=>{if(!box.isConnected)return false;const d=cs[i];if(d){d.getContext("2d").drawImage(c,0,0);d.classList.add("ok")}})}
 /* ===== 1) cortar: tira de quadros com alças, janela e cursor ===== */
-edTrim=function(o,max,vSel){$("#layer .ce-sel")?.remove();const d=Math.max(.5,o.dur||(o.vd&&o.vd.dur)||o.fim||1),url=o.url||(o.vd&&o.vd.url);
-  if(o.ini==null)o.ini=0;if(o.fim==null||o.fim>d)o.fim=Math.min(d,max);
-  const ov=document.createElement("div");ov.className="ce-sel ce-trim rc-trim";
-  ov.innerHTML=`<div class="ce-selp"><div class="rc-tt"><b>Cortar</b><span class="ce-trd" id="ce-trd"></span></div>
-    <div class="rc-fs" id="rc-fs"><div class="ce-trs" id="ce-trs"></div><i class="rc-dim rc-dl"></i><i class="rc-dim rc-dr"></i><div class="rc-win"><i class="rc-h rc-hl" data-h="i"></i><i class="rc-h rc-hr" data-h="f"></i></div><i class="rc-ph"></i></div>
-    <div class="rc-tms"><span id="rc-ti"></span><span id="rc-tf"></span></div>
-    <div class="rc-sr"><label>Início do trecho <input type="range" min="0" max="${d.toFixed(2)}" step="0.1" value="${(+o.ini).toFixed(2)}" data-trini></label><label>Fim do trecho <input type="range" min="0" max="${d.toFixed(2)}" step="0.1" value="${(+o.fim).toFixed(2)}" data-trfim></label></div>
-    <p class="ce-selh">Arraste as bordas para escolher o trecho. Até ${max} segundos.</p><div class="ce-selb"><button type="button" class="btn" data-trok>Concluir</button></div></div>`;
-  $("#layer .ce").appendChild(ov);
-  const fs=ov.querySelector("#rc-fs"),win=ov.querySelector(".rc-win"),dl=ov.querySelector(".rc-dl"),dr=ov.querySelector(".rc-dr"),ph=ov.querySelector(".rc-ph"),ri=ov.querySelector("[data-trini]"),rf=ov.querySelector("[data-trfim]");
-  const vid=()=>$(vSel)||$("#ce-bgv");
-  const pinta=()=>{const a=o.ini/d*100,b=o.fim/d*100;win.style.left=a+"%";win.style.width=(b-a)+"%";dl.style.width=a+"%";dr.style.left=b+"%";
-    $("#ce-trd").textContent=rcSeg(o.fim-o.ini);$("#rc-ti").textContent=rcTempo(o.ini);$("#rc-tf").textContent=rcTempo(o.fim);ri.value=o.ini;rf.value=o.fim;ri.setAttribute("aria-valuetext",rcTempo(o.ini));rf.setAttribute("aria-valuetext",rcTempo(o.fim))};
-  const aj=(a,b,k)=>{if(k==="m"){const len=o.fim-o.ini;a=Math.max(0,Math.min(d-len,a));b=a+len}
-    else{if(b-a<.5){if(k==="i")a=b-.5;else b=a+.5}if(b-a>max){if(k==="i")b=a+max;else a=b-max}a=Math.max(0,a);b=Math.min(d,b)}
-    o.ini=Math.round(a*100)/100;o.fim=Math.round(b*100)/100;pinta()};
-  const vai=(t,toca)=>{const v=vid();if(!v)return;if(!toca)v.pause();try{v.currentTime=Math.max(0,t)}catch(e){}if(toca)v.play().catch(()=>{})};
-  ri.addEventListener("input",()=>{aj(+ri.value,+rf.value,"i");vai(o.ini,true)});rf.addEventListener("input",()=>{aj(+ri.value,+rf.value,"f");vai(Math.max(o.ini,o.fim-1),true)});
-  let G=null;const tx=e=>{const r=fs.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*d};const q=x=>Math.round(x*10)/10;
-  const mexe=t=>{if(!G)return;if(G.k==="i")aj(q(t),o.fim,"i");else if(G.k==="f")aj(o.ini,q(t),"f");else aj(q(G.a+t-G.t0),0,"m");vai(G.k==="f"?o.fim:o.ini)};
-  fs.addEventListener("pointerdown",e=>{e.preventDefault();const t=tx(e),px=d/Math.max(1,fs.getBoundingClientRect().width),h=e.target.closest(".rc-h");
-    const k=h?h.dataset.h:Math.abs(t-o.ini)<20*px?"i":Math.abs(t-o.fim)<20*px?"f":(t>o.ini&&t<o.fim)?"m":t<o.ini?"i":"f";
-    G={k,t0:t,a:o.ini,id:e.pointerId};try{fs.setPointerCapture(e.pointerId)}catch(_){}fs.classList.add("arr");if(k!=="m")mexe(t);else vai(o.ini)});
-  fs.addEventListener("pointermove",e=>{if(G&&e.pointerId===G.id)mexe(tx(e))});
-  const solta=()=>{if(!G)return;G=null;fs.classList.remove("arr");vai(o.ini,true);vibrar(5)};fs.addEventListener("pointerup",solta);fs.addEventListener("pointercancel",solta);
-  const laco=()=>{if(!ov.isConnected)return;const v=vid();if(v){if(!G&&!v.paused&&(v.currentTime>=o.fim-.03||v.currentTime<o.ini-.25))try{v.currentTime=o.ini}catch(e){}ph.style.left=Math.max(0,Math.min(100,v.currentTime/d*100))+"%";ph.hidden=!!G}requestAnimationFrame(laco)};
-  pinta();laco();const v0=vid();if(v0&&v0.paused)v0.play().catch(()=>{});
-  const box=$("#ce-trs");if(box&&url){const n=10;rcTira(box,url,[...Array(n)].map((_,i)=>d*(i+.5)/n),54,96)}};
-
 
 /* ===== 2) publicar mais rápido: sem refazer o vídeo quando não precisa ===== */
 function rcPodePular(vd,o){try{if(!vd||!vd.blob||o.mudo||vd.boomF)return false;const dur=+vd.dur||0;if(!dur||!isFinite(dur))return false;
@@ -59,7 +30,6 @@ function rcAnelFim(){document.querySelectorAll("#layer .rc-ring").forEach(x=>x.r
 {const _gf96=camGravaFim;camGravaFim=function(){rcAnelFim();$("#layer .ce")?.classList.remove("rc-gravando");return _gf96.apply(this,arguments)}}
 /* aviso curto dentro da câmera (não cobre o botão como o toast) */
 /* "Abrindo o vídeo…" some quando o vídeo abre */
-{const _vp96=edVidPronto;edVidPronto=async function(){const r=await _vp96.apply(this,arguments);document.querySelectorAll(".toast").forEach(x=>{if(/Abrindo o vídeo/.test(x.textContent))x.remove()});return r}}
 /* toque duplo vira a câmera; pinça faz zoom quando o aparelho deixa */
 function rcVira(){if(CAM.rec||RC.ocupado)return;const b=$("#layer [data-edvira]");if(!b)return;const v=$("#ce-video");if(v&&rcAnim()){v.classList.remove("rc-gira");void v.offsetWidth;v.classList.add("rc-gira");setTimeout(()=>v.classList.remove("rc-gira"),450)}vibrar(6);b.click()}
 function rcGestosCam(cv){if(!cv||cv._rc)return;cv._rc=1;let ult=0,px=0,py=0;const pts=new Map();let z0=null,d0=0;

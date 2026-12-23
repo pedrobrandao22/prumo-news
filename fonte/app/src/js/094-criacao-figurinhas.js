@@ -125,15 +125,8 @@ function fg2Ok(){const F=FG2;if(!F||!ED)return fg2Fecha();fg2Le();const e=F.e,k=
 const FG2_FORMAS=["rr","circ","coracao","estrela"];
 function fg2Hora(f){const d=new Date();try{if(f===1)return d.toLocaleDateString("pt-BR",{day:"numeric",month:"short",timeZone:"America/Sao_Paulo"}).replace(/\./g,"").replace(" de "," ").toUpperCase();
   if(f===2)return d.toLocaleDateString("pt-BR",{weekday:"long",timeZone:"America/Sao_Paulo"}).split("-")[0].toUpperCase()}catch(e){}return hhmm(d.toISOString()).replace("h",":")}
-{const _te=edToqueEl;edToqueEl=function(el){if($("#layer .ce-fe"))return;
-  if(el&&FG2_EDITA.includes(el.t)){if(el.t==="add"&&el.ref)return;return fg2Abre(el.t,el)}
-  if(el&&el.t==="img"&&el.ft){el.forma=FG2_FORMAS[(FG2_FORMAS.indexOf(el.forma)+1)%FG2_FORMAS.length];edEls();vibrar(6);return}
-  if(el&&el.t==="hora"){el.fmt=((+el.fmt||0)+1)%3;el.tx=fg2Hora(el.fmt);edEls();vibrar(6);return}
-  return _te.apply(this,arguments)}}
 
 /* ===== cor das figurinhas: no editor, no story publicado e no que vai para o servidor ===== */
-{const _fh=edFigHTML;edFigHTML=function(e){if(e&&e.t==="img"&&e.ft)return fg2ImgHTML(e);let h=_fh.apply(this,arguments);const c=fg2CorN(e);if(c&&h)h=h.replace('class="fg-c ',`class="fg-c fgc-${c} `);return h}}
-{const _eh=edElHTML;edElHTML=function(e){let h=_eh.apply(this,arguments);const c=fg2CorN(e);if(c&&e.t==="enq")h=h.replace('class="ce-enq"',`class="ce-enq fgc-${c}"`);return h}}
 {const _ie=edItemExtra;edItemExtra=(e,o)=>{o=_ie(e,o);const c=fg2CorN(e);if(c&&FG2_COM_COR.includes(e.t))o.cor=c;if(e.t==="enq"){o.q=String(e.q||"").slice(0,80);o.o=(e.o||[]).slice(0,4).map(x=>String(x).slice(0,24))}return o}}
 /* enquete no story publicado: até 4 opções e com cor (as chaves dos votos são as mesmas de antes) */
 function fg2EnqVivo(x,e,n){const key=n?"us:"+x.id+"#e"+n:"us:"+x.id,vs=votosDe(key),mv=meuVoto(key),os=(Array.isArray(e.o)?e.o:[]).slice(0,4),fora=mv!=null&&!(S.uid in vs);
@@ -196,11 +189,6 @@ function fg2CnUI(){const c=ED&&ED.st.caneta,ov=$("#layer .ce-cn");if(!c||!ov)ret
   ov.querySelectorAll("[data-edcnt]").forEach(b=>b.setAttribute("aria-checked",String(b.dataset.edcnt===k)));ov.querySelectorAll("[data-edcncor]").forEach(b=>b.setAttribute("aria-pressed",String(!c.bor&&b.dataset.edcncor===c.cor)))}
 /* segurar parado no story pinta o fundo inteiro (com o marcador fica translúcido; com a borracha, apaga tudo) */
 var FG2_SEG={t:0};
-{const _di=edDesenhaIni,_dm=edDesenhaMove,_df=edDesenhaFim;
-  edDesenhaIni=function(e){const r=_di.apply(this,arguments);clearTimeout(FG2_SEG.t);const tr=ED&&ED._tr;if(!tr)return r;FG2_SEG={x:e.clientX,y:e.clientY,tr,
-      t:setTimeout(()=>{if(!ED||ED._tr!==tr)return;if(tr.bor){ED.st.tracos=[]}else{tr.pts=[[.5,.5]];tr.w=3;tr.neon=false}ED._tr=null;edTracos();vibrar(15)},600)};return r};
-  edDesenhaMove=function(e){if(FG2_SEG.t&&Math.hypot(e.clientX-FG2_SEG.x,e.clientY-FG2_SEG.y)>10){clearTimeout(FG2_SEG.t);FG2_SEG.t=0}return _dm.apply(this,arguments)};
-  edDesenhaFim=function(e){if(!e||e.pointerId===ED._trp){clearTimeout(FG2_SEG.t);FG2_SEG.t=0}return _df.apply(this,arguments)}}
 
 /* ===== cliques (na janela, antes dos cliques antigos do documento) ===== */
 window.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest||!ED||!$("#layer .ce")||t.closest("#layer2"))return;let b;const pare=()=>{e.stopPropagation();e.stopImmediatePropagation()};
@@ -224,5 +212,3 @@ window.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest||!ED||!$(
   if(b=t.closest("#layer .ce-cn [data-edcncor]")){pare();e.preventDefault();const c=ED.st.caneta;c.cor=b.dataset.edcncor;if(c.bor)c.bor=false;fg2CnUI();return}},true);
 /* voltar do celular com a figurinha aberta: conclui e fica no editor */
 /* folhas que continuam (link, menção, notícia): mesmo visual da bandeja */
-{const _fo=edForm;edForm=function(){const r=_fo.apply(this,arguments);$("#layer .ce-sel")?.classList.add("fg2-sel");return r}}
-{const _li=edLista;edLista=function(){const r=_li.apply(this,arguments);$("#layer .ce-sel")?.classList.add("fg2-sel");return r}}

@@ -91,7 +91,6 @@ function cr155Cam(){const ce=$("#layer .ce"),m=$("#cam-msg");if(!ce)return;const
 addEventListener("resize",()=>{try{if($("#layer .ce.cr155-semcam"))cr155Cam()}catch(e){}});
 
 /* ===== Coluna: apagar o rascunho pede um 2º toque e dá "Desfazer" ===== */
-{const _mx155=ed132Mais;ed132Mais=function(){const r=_mx155.apply(this,arguments);try{document.querySelectorAll("[data-ed132rapaga]").forEach(b=>{b.removeAttribute("data-ed132rapaga");b.setAttribute("data-cr155rapaga","")})}catch(e){}return r}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cr155rapaga]");if(!b)return;e.stopPropagation();e.preventDefault();const E=ED132.E;
   if(!b.classList.contains("cr155-conf")){b.classList.add("cr155-conf");const t=String(E&&E.tit||"").trim();
     b.textContent=`Apagar ${t?"“"+cp152Corta(t,40)+"”":"este rascunho"}? Toque de novo`;setTimeout(()=>{if(b.isConnected){b.classList.remove("cr155-conf");b.textContent="Apagar este rascunho"}},4000);return}
@@ -101,7 +100,6 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   if(copia)setTimeout(()=>{toast("Rascunho apagado","Desfazer",()=>{const n={...copia,at:Date.now(),sync:false};ed132RascPoe(n);try{ed132RemPoe(n)}catch(_){}toast("Rascunho de volta em Minhas colunas","Abrir",()=>{try{ed132Abre(ed132DoRasc(n))}catch(_){}})})},30)},true);
 /* barra do editor: o nome embaixo de cada botão */
 const CR155_BN={b:"Negrito",i:"Itálico",a:"Link",h2:"Título",h3:"Subtítulo",q:"Citação",ul:"Lista",ol:"Numerada",hr:"Linha",foto:"Foto",graf:"Gráfico",mvup:"Subir",mvdn:"Descer"};
-{const _bh155=ed132BarHTML;ed132BarHTML=function(){const h=_bh155.apply(this,arguments);try{return h.replace(/data-ed132cmd="([a-z0-9]+)"/g,(s,k)=>CR155_BN[k]?`${s} data-cr155n="${CR155_BN[k]}"`:s)}catch(e){return h}}}
 /* contagem: "0 palavras" sem "1 min" */
 function cr155Conta(){const k=$("#layer > .ed132 .cr137-ct");if(k&&/^0 palavras/.test(k.textContent))k.textContent=k.textContent.replace(/ · 1 min( de leitura)?/,"")}
 {const _cc155=cr137CtCopia;cr137CtCopia=function(){const r=_cc155.apply(this,arguments);try{cr155Conta()}catch(e){}return r}}

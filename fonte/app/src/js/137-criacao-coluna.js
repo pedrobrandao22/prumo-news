@@ -62,22 +62,11 @@ function cr137Move(d,el){const cp=cr137Cp();if(!cp)return;const b=el||ed132Topo(
   if(dentro!==null)cr137CaretPoe(cp,{i:[...cp.childNodes].indexOf(b),o:dentro});
   ed132Mudou();cr137Marca();try{b.scrollIntoView({block:"nearest"})}catch(e){}cr137BarModo()}
 /* foto e gráfico: "Subir" e "Descer" na folha que abre ao tocar */
-{const _fe=ed132FigEdita;ed132FigEdita=function(fig){const r=_fe.apply(this,arguments);try{const sh=document.querySelector("#layer2 .sheet");const f=ED132.fig;
-  if(sh&&f&&f.isConnected&&!sh.querySelector("[data-cr137fmv]")){const alvo=sh.querySelector(".ed132-lab")||sh.querySelector(".hint");const h=`<div class="cr137-fmv"><button type="button" class="chip" data-cr137fmv="-1"${f.previousElementSibling?"":" disabled"}>${ed132Svg(CR137_IC.up)}Subir</button><button type="button" class="chip" data-cr137fmv="1"${f.nextElementSibling?"":" disabled"}>${ed132Svg(CR137_IC.dn)}Descer</button></div>`;
-    if(alvo)alvo.insertAdjacentHTML("beforebegin",h)}}catch(e){}return r}}
 window.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-cr137fmv]");if(!b)return;e.stopPropagation();e.preventDefault();const f=ED132.fig,d=+b.dataset.cr137fmv;closeLayer();if(f&&f.isConnected)cr137Move(d,f)},true);
 
 /* ===== CR03: barra contextual ===== */
 /* modos: t = no meio do texto, s = texto selecionado, v = linha vazia */
 const CR137_MODOS={b:"t s",i:"t s",a:"t s",h2:"t s v",h3:"t s v",q:"t s v",ul:"t v",ol:"t v",hr:"v",foto:"v",graf:"v",mvup:"t v",mvdn:"t v"};
-{const _bh=ed132BarHTML;ed132BarHTML=function(){const tp=document.createElement("template");tp.innerHTML=_bh.apply(this,arguments);
-  const bt=(k,ic,lb)=>`<button type="button" data-ed132cmd="${k}" aria-label="${lb}" title="${lb}">${ed132Svg(ic)}</button>`;
-  const mais=tp.content.querySelector('[data-ed132cmd="mais"]');const meio=[...tp.content.querySelectorAll("[data-ed132cmd]")].filter(b=>b!==mais);
-  const ordem=["b","i","a","foto","graf","h2","h3","q","ul","ol","hr"];meio.sort((a,b)=>ordem.indexOf(a.dataset.ed132cmd)-ordem.indexOf(b.dataset.ed132cmd));
-  meio.forEach(b=>b.setAttribute("data-cr137m",CR137_MODOS[b.dataset.ed132cmd]||"t s v"));
-  const d=document.createElement("div");meio.forEach(b=>d.appendChild(b));
-  return `${mais?mais.outerHTML.replace("<button",'<button class="cr137-bmais"'):""}<div class="cr137-bm">${d.innerHTML}${bt("mvup",CR137_IC.up,"Subir o bloco").replace("<button",'<button data-cr137m="t v"')}${bt("mvdn",CR137_IC.dn,"Descer o bloco").replace("<button",'<button data-cr137m="t v"')}</div>`
-    +`<span class="cr137-bd">${bt("undo",CR137_IC.undo,"Desfazer (Ctrl+Z)")}${bt("redo",CR137_IC.redo,"Refazer (Ctrl+Shift+Z)")}</span>`}}
 function cr137BarModo(){const el=document.querySelector("#layer > .ed132"),bar=el&&el.querySelector(".ed132-bar"),cp=cr137Cp();if(!bar||!cp)return;
   const a=document.activeElement,fora=!!(a&&(a.id==="ed132-tit"||a.id==="ed132-lin"));el.classList.toggle("cr137-sembar",fora);
   const s=getSelection();let m="t";const dentro=s&&s.rangeCount&&cp.contains(s.anchorNode);
@@ -89,14 +78,10 @@ function cr137Mais(b){const ins=document.querySelector("#layer > .ed132 .ed132-s
   if(!b||ED132.E&&ED132.E.ver){if(p)p.hidden=true;return}
   if(!p){ins.insertAdjacentHTML("beforeend",`<button type="button" class="cr137-pl" data-ed132cmd="mais" aria-label="Inserir foto, gráfico, citação, lista…" hidden>${ed132Svg(ED132_IC.mais)}</button>`);p=ins.querySelector(".cr137-pl")}
   const ri=ins.getBoundingClientRect(),rb=b.getBoundingClientRect();p.style.top=Math.round(rb.top-ri.top+rb.height/2-17)+"px";p.hidden=false}
-{const _be=ed132BarEstado;ed132BarEstado=function(){const r=_be.apply(this,arguments);try{cr137BarModo()}catch(e){}return r}}
 document.addEventListener("focusin",e=>{if(e.target&&e.target.closest&&e.target.closest("#layer > .ed132"))setTimeout(()=>{try{cr137BarModo()}catch(_){}},0)});
 document.addEventListener("focusout",e=>{if(e.target&&e.target.id==="ed132-corpo")setTimeout(()=>{try{cr137BarModo()}catch(_){}},0)});
 
 /* comandos novos: desfazer, refazer, mover; e marca o desfazer antes e depois de cada comando */
-{const _c=ed132Cmd;ed132Cmd=function(k){if(k==="undo"||k==="redo"){cr137Vai(k==="undo"?-1:1);return}if(k==="mvup"||k==="mvdn"){cr137Move(k==="mvup"?-1:1);return}
-  const est=k==="mais"||k==="foto"||k==="graf"||k==="a";if(!est&&!CR137.ocupado)cr137Marca();const r=_c.apply(this,arguments);if(!est){cr137Marca();cr137Caret()}return r}}
-{const _pb=ed132PoeBloco;ed132PoeBloco=function(){if(!CR137.ocupado)cr137Marca();const r=_pb.apply(this,arguments);cr137Marca();cr137Caret();return r}}
 
 /* ===== CR01: atalhos de markdown ===== */
 const CR137_MD=[[/^###[\s ]$/,"h3"],[/^##?[\s ]$/,"h2"],[/^>[\s ]$/,"q"],[/^[-*•][\s ]$/,"ul"],[/^1[.)][\s ]$/,"ol"]];
@@ -135,12 +120,11 @@ document.addEventListener("paste",e=>{if(e.target&&e.target.closest&&e.target.cl
 /* ===== CR07: teclado do celular — refeito no 138 (js/138-editor-celular.js: mb138Vv dimensiona o editor pela área
    visível e mb138Revela mantém a linha do cursor acima da barra). Os nomes ficam porque o resto do 137 os chama. ===== */
 function cr137Vv(){if(typeof mb138Vv==="function")mb138Vv()}
-ed132Kb=function(){cr137Vv()};
+
 function cr137Caret(){if(typeof mb138Revela==="function")mb138Revela()}
 document.addEventListener("selectionchange",()=>{clearTimeout(CR137.bt);CR137.bt=setTimeout(()=>{try{if(cr137Cp())cr137BarModo()}catch(e){}},30)});
 
 /* ===== CR06: tela limpa (uma linha de modo; contagem curta; capa discreta) ===== */
-{const _d=ed132Desenha;ed132Desenha=function(){const novo=CR137.E!==ED132.E;const r=_d.apply(this,arguments);try{cr137Arruma();if(novo)cr137Zera();else cr137Marca();cr137Vv();cr137BarModo();cr137Tit()}catch(e){}return r}}
 function cr137Arruma(){const el=document.querySelector("#layer > .ed132");if(!el)return;
   el.querySelectorAll("[data-ed132modo]").forEach(b=>{b.textContent=b.dataset.ed132modo==="ver"?"Prévia":"Escrever"});
   const imp=el.querySelector(".ed132-m [data-ex133imp]");if(imp){imp.setAttribute("aria-label","Importar texto (.docx, .md, .html ou colado)");imp.title="Importar texto"}
@@ -150,13 +134,11 @@ function cr137Arruma(){const el=document.querySelector("#layer > .ed132");if(!el
 function cr137CtCopia(){const el=document.querySelector("#layer > .ed132");if(!el)return;const c=el.querySelector("[data-ed132cont]"),k=el.querySelector(".cr137-ct");if(!c||!k)return;
   const n=+c.dataset.n||0,lim=/passou do limite/.test(c.textContent),seis=/até 6\.000/.test(c.textContent);
   k.textContent=`${cs123Num(n)} ${n===1?"palavra":"palavras"} · ${Math.max(1,Math.round(n/200))} min${lim?" · passou do limite":seis?" · até 6.000 caracteres":""}`;k.classList.toggle("cr137-lim",lim)}
-{const _ct=ed132Conta;ed132Conta=function(){const r=_ct.apply(this,arguments);clearTimeout(CR137.ct);CR137.ct=setTimeout(cr137CtCopia,260);return r}}
 /* título: contador perto do limite de 90 */
 function cr137Tit(){const t=document.getElementById("ed132-tit"),l=document.querySelector("#layer > .ed132 .cr137-tl");if(!t||!l)return;const n=t.value.length;l.hidden=n<70;l.textContent=`${n}/90`;l.classList.toggle("cr137-lim",n>=90)}
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="ed132-tit")cr137Tit()});
 
 /* ===== CR08: "Antes de publicar" na ordem do Substack, com a capa ===== */
-{const _pn=ed132Painel;ed132Painel=function(){const r=_pn.apply(this,arguments);try{cr137Painel()}catch(e){}return r}}
 function cr137Painel(){const pp=document.querySelector("#layer > .ed132 .ed132-pp"),ins=pp&&pp.querySelector(".ed132-pps .ed132-in"),E=ED132.E;if(!ins||!E)return;
   const sec=q=>{const x=ins.querySelector(q);return x&&x.closest(".ed132-ps")};
   const prev=sec(".ed132-pvf"),pub=sec("[data-ed132pubv]"),qd=sec(".ed132-qv"),ch=sec("#ed132-cham"),se=sec("#ed132-ser"),tg=sec("#ed132-tags"),as=sec("[data-ed132pt]"),ed=ins.querySelector("#ed132-eds");
@@ -166,7 +148,6 @@ function cr137Painel(){const pp=document.querySelector("#layer > .ed132 .ed132-p
   /* 207: a editoria é obrigatória: fica antes dos detalhes opcionais */
   [prev,cp,pub,qd,ed,ph,ch,se,tg,as].filter(Boolean).forEach(s=>ins.appendChild(s));if(prev){const h=prev.querySelector("h3");if(h)h.textContent="Como vai aparecer no Feed"}
   ph.hidden=![ch,se,tg,as].some(Boolean)}
-{const _cd=ed132CapaDesenha;ed132CapaDesenha=function(){const r=_cd.apply(this,arguments);try{const c=document.querySelector("#layer > .ed132 .ed132-pp .cr137-pci");if(c){c.innerHTML=ed132CapaHTML();ed132PainelCard()}}catch(e){}return r}}
 /* a capa no painel: "Tirar" também atualiza a prévia do cartão */
 window.addEventListener("click",e=>{if(e.target&&e.target.closest&&e.target.closest("#layer > .ed132 .ed132-pp [data-ed132capax]"))setTimeout(()=>{try{ed132CapaDesenha()}catch(_){}},0)},true);
 
@@ -190,13 +171,9 @@ function cr137BackTira(id){if(!id)return;const o=cr137BackLe();if(o[id]){delete 
 function cr137BackPoe(){const E=ED132.E;if(!E||E.modo!=="editar"||!E.pubId||E.env)return;let suj=false;try{suj=ed132Sujo(E)}catch(e){}const o=cr137BackLe();
   if(!suj){if(o[E.pubId]){delete o[E.pubId];cr137BackGrava(o)}}else{try{ed132LePainel()}catch(e){}o[E.pubId]={at:Date.now(),tit:E.tit,linha:E.linha,cham:E.cham,html:E.html,tags:E.tags,serie:E.serie,n:E.n,pautas:E.pautas};cr137BackGrava(o)}
   E.cr137suj=suj;ed132St()}
-{const _st=ed132StTx;ed132StTx=function(){const E=ED132.E;if(E&&E.modo==="editar"&&!E.ag&&E.cr137suj)return "Publicada · alterações não salvas";return _st.apply(this,arguments)}}
 document.addEventListener("input",e=>{if(!ED132.E||ED132.E.modo!=="editar"||!e.target.closest||!e.target.closest("#layer > .ed132"))return;clearTimeout(CR137.et);CR137.et=setTimeout(cr137BackPoe,900)});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&ED132.E&&ED132.E.modo==="editar")try{cr137BackPoe()}catch(e){}});
 addEventListener("pagehide",()=>{if(ED132.E&&ED132.E.modo==="editar")try{cr137BackPoe()}catch(e){}});
-{const _ed=ed132Edita;ed132Edita=function(id){const r=_ed.apply(this,arguments);try{const E=ED132.E,k=cr137BackLe()[id],x=ed132Pub(id);
-  if(E&&E.modo==="editar"&&E.pubId===id&&k&&(+k.at||0)>Math.max(+(x&&x.editado)||0,+(x&&x.at)||0)&&(k.html!==E.html||k.tit!==E.tit||k.linha!==E.linha)){CR137.rec={id,k};
-    setTimeout(()=>{if(ED132.E===E)toast("Você tinha alterações não salvas nesta coluna.","Recuperar",cr137Recupera)},250)}}catch(e){}return r}}
 function cr137Recupera(){const E=ED132.E,R=CR137.rec;if(!E||!R||E.pubId!==R.id)return;const k=R.k;CR137.rec=null;
   Object.assign(E,{tit:cs123S(k.tit,90),linha:cs123S(k.linha,160),cham:cs123S(k.cham,240),html:ed132Limpa(k.html,{dono:S.uid}),tags:cs123S(k.tags,120),serie:cs123S(k.serie,60),n:Math.max(0,Math.floor(+k.n)||0),pautas:Array.isArray(k.pautas)?k.pautas.slice(0,3):E.pautas});
   E.ver=false;ed132Desenha();ed132EdFotos();cr137BackPoe();toast("Alterações recuperadas. Toque em Salvar para publicar.")}
@@ -205,16 +182,6 @@ function cr137Recupera(){const E=ED132.E,R=CR137.rec;if(!E||!R||E.pubId!==R.id)r
 window.addEventListener("click",e=>{const t=e.target;if(t&&t.closest&&t.closest("[data-ed132desc]")){const id=(ED132.E&&ED132.E.pubId)||CR137.desc;if(id)cr137BackTira(id);CR137.desc=null}},true);
 
 /* ===== CR11: Minhas colunas ===== */
-{const _hh=ed132HubHTML;ed132HubHTML=function(){let h=_hh.apply(this,arguments);try{const tp=document.createElement("template");tp.innerHTML=h;const rs=ed132RascLe();
-  tp.content.querySelectorAll("button.ed132-hi[data-ed132rabre]").forEach(b=>{const d=rs.find(r=>r.rid===b.dataset.ed132rabre);if(!d)return;const pl=ed132Plano(ed132Limpa(d.html||"")).replace(/^(?:## |> )/gm,"").replace(/\s+/g," ").trim();
-    if(pl){const s=document.createElement("span");s.className="cr137-tr";s.textContent=pl.length>110?pl.slice(0,108).replace(/\s+\S*$/,"")+"…":pl;b.querySelector("small")?.before(s)}});
-  const minhas=(PUB.itens||[]).filter(x=>x&&x.autor===S.uid&&!ed132Agendada(x)&&cs123Col(x)).sort((a,b)=>(+b.at||0)-(+a.at||0));
-  tp.content.querySelectorAll(".lt134-hub li").forEach(li=>{const b=li.querySelector("[data-lt134num]");const hb=li.querySelector(".ed132-hb");if(b&&hb&&!hb.querySelector("[data-cr137ed]"))hb.insertAdjacentHTML("afterbegin",`<button type="button" class="btn ghost" data-cr137ed="${esc(b.dataset.lt134num)}">Editar</button>`)});
-  /* 19/11: a lista "Publicadas" agora é a do 207 (com números e agrupamento); a antiga não aparece mais junto */
-  if(minhas.length&&!tp.content.querySelector(".lt134-hub")&&typeof col207PubHTML!=="function"){const ins=tp.content.querySelector(".ed132-in");if(ins){const pos=tp.content.querySelector(".pb136-hub");
-    const html=`<h3 class="ed132-hh">Publicadas <small>${minhas.length} ${minhas.length===1?"coluna":"colunas"}</small></h3><ul class="ed132-hl cr137-pubs">${minhas.slice(0,10).map(x=>{const c=cs123Col(x);return `<li><button type="button" class="ed132-hi" data-cr137ver="${esc(x.id)}"><b>${esc(c.tit)}</b><small>${esc(quando(+x.at||Date.now()))}${c.serie?" · "+esc(c.serie):""}</small></button><span class="ed132-hb"><button type="button" class="btn ghost" data-cr137ver="${esc(x.id)}">Abrir</button><button type="button" class="btn ghost" data-cr137ed="${esc(x.id)}">Editar</button></span></li>`}).join("")}</ul>`;
-    if(pos)pos.insertAdjacentHTML("beforebegin",html);else ins.insertAdjacentHTML("beforeend",html)}}
-  const d=document.createElement("div");d.appendChild(tp.content);h=d.innerHTML}catch(e){}return h}}
 /* atalho "Minhas colunas" no "O que você quer publicar?" (para quem já tem rascunho ou coluna) */
 {const _ih=cn102InicioHTML;cn102InicioHTML=function(){let h=_ih.apply(this,arguments);try{const tem=ed132RascLe().length||ED132.agend.length||(PUB.itens||[]).some(x=>x&&x.autor===S.uid&&cs123Col(x));
   if(tem&&h.indexOf("data-cr137hub")<0)h=h.replace(/(<button type="button" class="cn102-card cs123-cardc"[\s\S]*?<\/button>)/,`$1<button type="button" class="cr137-hubl" data-cr137hub>Minhas colunas <small>rascunhos, agendadas e publicadas</small><i aria-hidden="true">›</i></button>`)}catch(e){}return h}}

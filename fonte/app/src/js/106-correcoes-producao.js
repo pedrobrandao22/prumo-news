@@ -4,7 +4,6 @@
   try{if(FOCO_LIGADO){if(nome)ts[0].t=`Boas-vindas, ${nome}`;const f=ts.find(x=>x.ic==="feed");
     if(f){f.t="Notícias para conversar";f.p="No Feed, as notícias da edição viram posts e giros, junto com o que seus amigos publicam: comentários, relatos do que viram e análises. Comente, vote nas enquetes e mande para quem quiser."}}}catch(e){}return ts}}
 /* 2. endereço sem "https://" (ex.: g1.globo.com) vale como link; o atalho "Fonte" da foto abre a folha com o nome "Fonte" */
-{const _uo106=edUrlOk;edUrlOk=function(u){let s=String(u==null?"":u).trim();if(s&&!/^[a-z][a-z0-9+.-]*:/i.test(s)&&/^[^\s\/@]+\.[a-z]{2,}(?:[\/?#]\S*)?$/i.test(s))s="https://"+s;return _uo106.call(this,s)}}
 {const _ca106=fc105CtxAbre;fc105CtxAbre=function(k){const r=_ca106.apply(this,arguments);
   try{if(k==="link"){const p=$("#layer .ce-sel .ce-selp");const t=p&&p.querySelector(":scope>b");if(t)t.textContent="Fonte";const i=$("#layer .ce-sel #fu");if(i)i.placeholder="Endereço do site (ex.: g1.globo.com)"}}catch(e){}return r}}
 /* 3. eixo dos gráficos de indicador: séries mensais ("2024-12") viram "dez/24", como as diárias viram "2/11" */
