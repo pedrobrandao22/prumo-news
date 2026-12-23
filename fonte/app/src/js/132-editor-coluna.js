@@ -231,7 +231,7 @@ function ed132Edita(...a){
     setTimeout(()=>{if(ED132.E===E)toast("Você tinha alterações não salvas nesta coluna.","Recuperar",cr137Recupera)},250)}}catch(e){}return r};
   /* 146 */ const ed132Edita$2=function(id){const x=ed132Pub(id);if(!cl146Falta(x))return ed132Edita$1.apply(this,arguments);const a=arguments,t=this;cl146Garante(id).then(ok=>{if(ok)ed132Edita$1.apply(t,a)})};
   return ed132Edita$2.apply(this,a)}
-mc1104Abre=function(id){ed132Edita(id)};
+
 const ed132Assin=E=>JSON.stringify([E.tit,E.linha,E.cham,E.html,E.tags,E.serie,E.n,(E.pautas||[]).map(p=>p.id),E.capa&&E.capa.p,E.agendar,E.qd,E.qh]);
 const ed132Sujo=E=>!!(E&&E.modo==="editar"&&(ed132Le(),ed132Assin(E)!==E.orig));
 

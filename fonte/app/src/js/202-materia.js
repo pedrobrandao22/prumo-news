@@ -78,7 +78,8 @@ function mt227Corpo(p,v,L){const base=String(v&&v.texto||"");try{if(!MT227.on)re
 var MT226={on:true,max:3};
 function mt226Curta(p,v){try{if(!MT226.on||!p||p.status==="encerrada")return "";const tx=String(v&&v.texto||"").trim();if(!tx||frases(tx).length>MT226.max)return "";
   return `<p class="mt226">Esta notícia ainda está no começo. Qualquer nova atualização será incorporada aqui.</p>`}catch(e){return ""}}
-function mt202Monta(pid,manter){const p=pautaById(pid);if(!p)return;const L=lente(),v=versao(p,L),n=p.neutro||{},id=esc(p.id);
+function mt202Monta(...a){
+  /* 202 */ const mt202Monta$0=function(pid,manter){const p=pautaById(pid);if(!p)return;const L=lente(),v=versao(p,L),n=p.neutro||{},id=esc(p.id);
   const Ly=$("#layer");const vazio=!Ly.innerHTML;MAT_PID=pid;if(!manter){uso("materia");evento("materia",pid,secOf(p));try{marcarLida(pid)}catch(e){}}
   const u=ultimaAtualizacao(p)||p.hora,sv=!!(S.salvos||{})[p.id],f=fotoDe(p);
   let h=`<div class="mat" role="dialog" aria-modal="true" aria-label="${esc(v.titulo)}"><div class="mat-top"><button type="button" class="mat-v" data-close aria-label="Voltar para a Capa">‹ Capa</button><span class="mat-k" style="color:${secCor(secOf(p))}">${esc(capaChapeu(p))}</span><button type="button" class="mat-aa" data-mataa aria-label="Tamanho da letra" aria-expanded="false">Aa</button><button type="button" class="mat-sh" data-matshare="${id}" aria-label="Compartilhar">${ICON.send}</button><button type="button" class="mat-g" data-matsalvar="${id}" aria-pressed="${sv}">${sv?"Guardada":"Guardar"}</button></div><article class="mat-c">`;
@@ -109,7 +110,10 @@ function mt202Monta(pid,manter){const p=pautaById(pid);if(!p)return;const L=lent
   Ly.innerHTML=h;const m=Ly.querySelector(".mat");if(!manter&&m)m.scrollTop=0;
   if(vazio&&pushH())HST++
   /* 19/11: a arte espera a foto (ver mt202Espera, no fim) */
-  try{mt202Espera()}catch(e){}}
+  try{mt202Espera()}catch(e){}};
+  /* 216 */ const mt202Monta$1=function(pid,manter){const r=mt202Monta$0.apply(this,arguments);try{mu216NaMateria(pid)}catch(e){}return r};
+  /* 221 */ const mt202Monta$2=function(pid){const r=mt202Monta$1.apply(this,arguments);rs221Materia();setTimeout(rs221Materia,0);return r};
+  return mt202Monta$2.apply(this,a)}
 
 /* ===== Próxima / deslizar ===== */
 function matIr(pid){
@@ -206,9 +210,25 @@ function mc143NomeTl(){const m=$("#layer .mat");if(!m)return;const tl=m.querySel
   const bt=m.querySelector(`.fs2-cap-b[aria-controls="${tl.id}"]`);if(!bt)return;
   const b=tl.querySelector(":scope > b"),nome=((b&&b.textContent)||"").replace(/\s+/g," ").trim();
   const t=[...bt.childNodes].filter(n=>n.nodeType===3).pop();if(t&&nome.length>=3&&nome.length<=32)t.textContent=nome}
-function f113CapVai(){}
+function f113CapVai(...a){
+  /* 218 */ const f113CapVai$1=function(i){const m=$("#layer .mat"),el=m&&m.querySelector("#fs2c-"+i),nav=m&&m.querySelector(".fs2-cap");if(!el)return;try{uso("fase2_capitulo")}catch(e){}
+  F113_CAPFIXO=0;try{MT158_CAPTAP=null}catch(e){}
+  const y=Math.max(0,Math.min(Math.round(el.getBoundingClientRect().top-m.getBoundingClientRect().top+m.scrollTop-f113Off(m)),m.scrollHeight-m.clientHeight));
+  CP218.alvo={m,i:+i,y,t:Date.now(),chegou:false,solto:false,s:0};CP218.toque=0;CP218.ult=-1;if(nav)cp218Marca(nav,+i);
+  try{m.scrollTo({top:y,behavior:f113Reduz()?"auto":"smooth"})}catch(e){m.scrollTop=y}
+  try{el.focus({preventScroll:true})}catch(e){}};
+  return f113CapVai$1.apply(this,a)}
 /* 168: linha de leitura no terço de cima; na última tela ela desce até o fim */
-function f113CapAtual(){}
+function f113CapAtual(...a){
+  /* 218 */ const f113CapAtual$1=function(){const m=$("#layer .mat");if(!m)return;const nav=m.querySelector(".fs2-cap");if(!nav)return;
+  const a=CP218.alvo;
+  if(a){if(a.m!==m||a.solto||!nav.querySelector(`[data-f113cap="${a.i}"]`))CP218.alvo=null;
+    else if(!a.chegou){if(Math.abs(m.scrollTop-a.y)<=3||Date.now()-a.t>1500){a.chegou=true;a.s=m.scrollTop}cp218Marca(nav,a.i);return}
+    else if(Math.abs(m.scrollTop-a.s)<8){cp218Marca(nav,a.i);return}
+    else CP218.alvo=null}
+  const top=m.getBoundingClientRect().top,lim=cp218Linha(m),els=m.querySelectorAll(".fs2-alvo[id^='fs2c-']");if(!els.length)return;
+  let i=0;els.forEach((e,k)=>{if(e.getBoundingClientRect().top-top<=lim)i=k});cp218Marca(nav,i)};
+  return f113CapAtual$1.apply(this,a)}
 /* 158: rola a faixa pela posição real da aba */
 function f113CapMarca(nav,i){nav.querySelectorAll("[data-f113cap]").forEach(b=>{if(+b.dataset.f113cap===i)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
   const b=nav.querySelector(`[data-f113cap="${i}"]`),l=nav.querySelector(".fs2-cap-l");if(!b||!l)return;
@@ -225,13 +245,19 @@ function f113CapMarca(nav,i){nav.querySelectorAll("[data-f113cap]").forEach(b=>{
 /* 21/11 (corretor, causa celular-pequeno-2): no fim da faixa o navegador não consegue parar no começo de uma aba (a rolagem
    máxima cai no meio da aba anterior) e sobrava pedaço de palavra colado ao "NESTA MATÉRIA" ("as" de "Perguntas").
    Aba cortada pela borda esquerda some inteira; volta quando a faixa rola de novo. Vale em qualquer largura e letra. */
-function f113CapCorta(){}
+function f113CapCorta(...a){
+  /* 218 */ const f113CapCorta$1=function(){};
+  return f113CapCorta$1.apply(this,a)}
 
 /* ===== convite para comentar no fim ===== */
-function fc105Mat(pid){(()=>{const m=$("#layer .mat");if(!m||m.querySelector(".fc105-mc")||!S.membro||PUB.on===false||!pautaById(pid))return;const ref=m.querySelector(".mat-pe,.mat-prox,.mat-rod");if(!ref)return;
-  ref.insertAdjacentHTML("beforebegin",`<div class="fc105-mc gut"><p><b>O que você acha?</b> Comente esta notícia com seus amigos.</p><div class="fc105-mcb"><button type="button" class="btn" data-cn102envp="${esc(pid)}">${fc105Svg(CN102_ICO.ana)}Publicar comentário</button><button type="button" class="btn ghost" data-cn102envs="${esc(pid)}">${fc105Svg(CN102_ICO.story)}No giro</button></div></div>`)})();
-  /* 106: o ícone de comentar */
-  try{const b=$("#layer .fc105-mc [data-cn102envp] .cn102-i");if(b)b.innerHTML=ICON.cmt.replace(/^<svg[^>]*>|<\/svg>$/g,"")}catch(e){}}
+function fc105Mat(...a){
+  /* 217 */ const fc105Mat$1=function(pid){const m=$("#layer .mat");if(!m||!pautaById(pid))return;let box=m.querySelector(".fc105-mc");
+  if(!box){const ref=m.querySelector(".mat-pe,.mat-prox,.mat-rod");if(!ref)return;ref.insertAdjacentHTML("beforebegin",`<div class="fc105-mc mc217 gut" data-mc217="${esc(pid)}"></div>`);box=m.querySelector(".fc105-mc")}
+  box.innerHTML=mc217HTML(pid);
+  try{const b=box.querySelector("[data-cn102envp] .cn102-i");if(b&&typeof VN112_IC!=="undefined"&&VN112_IC.rp)b.innerHTML=VN112_IC.rp.replace(/^<svg[^>]*>|<\/svg>$/g,"")}catch(e){}
+  try{if(typeof V8!=="undefined"&&V8.on&&Date.now()-CC8.t>60000&&Date.now()-MC217_T>60000){MC217_T=Date.now();cc8Carregar().then(()=>mc217Refaz(pid)).catch(()=>{})}}catch(e){}};
+  /* 221 */ const fc105Mat$2=function(){const r=fc105Mat$1.apply(this,arguments);rs221Materia();return r};
+  return fc105Mat$2.apply(this,a)}
 
 /* ===== "Quem noticiou" (a folha da linha "Noticiado por") =====
    Antes: 008 (anulada pela troca do 158), 158, 168 e 182. */

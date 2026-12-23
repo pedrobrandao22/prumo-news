@@ -39,7 +39,8 @@ function relatorioHTML(){
     ${false?`<p class="hint" style="margin-top:6px">Na semana do Prumo: ${st.divergencias!=null?`${esc(st.divergencias)} divergências de números entre veículos`:""}${(st.veiculos||[]).length?`; veículos que mais pautaram: ${st.veiculos.slice(0,3).map(v=>esc(nomeFonte(v.fonte))+" ("+esc(v.n)+")").join(", ")}`:""}.</p>`:""}</div>`;
 }
 
-function ajustesHTML(){
+function ajustesHTML(...a){
+  /* 023 */ const ajustesHTML$0=function(){
   const all=ALLSECS(),ord=[...all].sort((a,b)=>{const o=PREF.ordem2||[];const ia=o.indexOf(a.id),ib=o.indexOf(b.id);return (ia<0?99+all.indexOf(a):ia)-(ib<0?99+all.indexOf(b):ib)});
   const aj=[...Object.entries(PREF.ajuste.sec||{}).map(([k,d])=>({t:"sec",k,d,n:secNome(k)})),...Object.entries(PREF.ajuste.tag||{}).map(([k,d])=>({t:"tag",k,d,n:"“"+k+"”"}))];
   const seg=Object.values(PREF.seguindo||{}),sil=Object.values(PREF.silenciados||{});
@@ -54,7 +55,14 @@ function ajustesHTML(){
     <div class="card"><b>Temas que eu sigo</b>${seg.length?`<ul class="secpref">${seg.map(t=>`<li><b>${esc(t)}</b><button type="button" data-tema="${esc(t)}" data-acao="seguindo" style="width:auto;padding:0 10px;font-size:13px">Deixar de seguir</button></li>`).join("")}</ul>`:`<p class="hint">Use os três pontinhos de um post para seguir um tema. Ele sobe no feed e marca quando houver atualização.</p>`}</div>
     ${sil.length?`<div class="card"><b>Temas silenciados</b><ul class="secpref">${sil.map(t=>`<li><b>${esc(t)}</b><button type="button" data-tema="${esc(t)}" data-acao="silenciados" style="width:auto;padding:0 10px;font-size:13px">Mostrar de novo</button></li>`).join("")}</ul></div>`:""}
     `;
-}
+};
+  /* 142 */ const ajustesHTML$1=function(){let h=ajustesHTML$0.apply(this,arguments);try{h+=tl142PrivHTML()}catch(e){}return h};
+  /* 158 */ const ajustesHTML$2=function(){let h=ajustesHTML$1.apply(this,arguments);try{h=h.replace("<b>Temas que eu sigo</b>","<b>Coberturas que eu sigo</b>").replace("Use os três pontinhos de um post para seguir um tema. Ele sobe no feed e marca quando houver atualização.","Toque em “Seguir a cobertura” numa notícia (ou nos três pontinhos de um post). Ela sobe no feed e marca quando houver atualização.").replace("<b>Temas silenciados</b>","<b>Assuntos silenciados</b>")}catch(e){}return h};
+  /* 181 */ const ajustesHTML$3=function(){let h=ajustesHTML$2.apply(this,arguments);try{if(!sg181On())return h;const f=!SG181.aberto;
+  const row=`<div class="sg181-pf"><span><b>Perfil fechado</b><small>${f?"Quem quiser seguir você pede e você aprova. Quem não segue vê só o seu nome, a foto e os números.":"Desligado: qualquer membro pode seguir você e ver o que você publica."} Colunas “Para todos” continuam abertas.</small></span><button type="button" class="tl142-sw${f?" on":""}" role="switch" aria-checked="${f}" aria-label="Perfil fechado" data-sg181fech><i></i></button></div>`;
+  if(h.indexOf('<div class="card tl142-priv"><b>Privacidade</b>')>=0)h=h.replace('<div class="card tl142-priv"><b>Privacidade</b>','<div class="card tl142-priv"><b>Privacidade</b>'+row);
+  else h+=`<div class="card tl142-priv"><b>Privacidade</b>${row}</div>`}catch(e){}return h};
+  return ajustesHTML$3.apply(this,a)}
 function abrirAjustes(){sheet("Ajustes do app",`<div id="ajbox" style="display:flex;flex-direction:column;gap:12px">${ajustesHTML()}</div>`);uso("ajustes")}
 function refreshAjustes(){const b=$("#ajbox");if(b)b.innerHTML=ajustesHTML();if(VIEW==="me")renderMe()}
 

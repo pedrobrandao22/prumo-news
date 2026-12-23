@@ -13,7 +13,8 @@ function vidSeek(v,t){return new Promise(r=>{const f=()=>{v.removeEventListener(
 async function vidQuadro(vd,t,W,H,f){const v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="auto";v.src=vd.url;await new Promise(r=>{v.onloadeddata=r;v.onerror=r;setTimeout(r,5000)});await vidSeek(v,(t||0)+.02);
   const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");g.fillStyle="#000";g.fillRect(0,0,W,H);try{edCover(g,v,W,H,(f&&f.z)||1,(f&&f.ox)||0,(f&&f.oy)||0)}catch(e){}v.removeAttribute("src");try{v.load()}catch(e){}return c}
 /* refaz o vídeo no aparelho: recorte 9:16, trecho, com ou sem som */
-async function vidFinal(vd,o){const mime=vidMime();const fim0=Math.min(o.fim,vd.dur||o.fim);const orig=()=>({blob:vd.blob,mime:(vd.blob.type||"video/mp4").split(";")[0],ini:o.ini,fim:fim0,orig:true});
+function vidFinal(...a){
+  /* 077 */ const vidFinal$0=async function(vd,o){const mime=vidMime();const fim0=Math.min(o.fim,vd.dur||o.fim);const orig=()=>({blob:vd.blob,mime:(vd.blob.type||"video/mp4").split(";")[0],ini:o.ini,fim:fim0,orig:true});
   if(!mime||!HTMLCanvasElement.prototype.captureStream)return orig();
   let ms=null;try{const v=o.v||document.createElement("video");v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";if(v.src!==vd.url)v.src=vd.url;v.muted=!!o.mudo;v.volume=1;
     await new Promise((ok,no)=>{if(v.readyState>=2)return ok();v.onloadeddata=ok;v.onerror=()=>no(new Error("v"));setTimeout(ok,6000)});
@@ -26,17 +27,29 @@ async function vidFinal(vd,o){const mime=vidMime();const fim0=Math.min(o.fim,vd.
     await new Promise(res=>{let ok=false;const fimJa=()=>{if(!ok){ok=true;res()}};const passo=()=>{if(ok)return;desenha();if(o.prog)o.prog(Math.min(1,(v.currentTime-o.ini)/Math.max(.1,fim0-o.ini)));if(v.currentTime>=fim0-.04||v.ended){fimJa();return}requestAnimationFrame(passo)};passo();v.addEventListener("ended",fimJa,{once:true});setTimeout(fimJa,(fim0-o.ini)*1000+5000)});
     v.pause();rec.stop();await parou;ms.getTracks().forEach(t=>t.stop());
     const blob=new Blob(parts,{type:mime.split(";")[0]});if(blob.size<15000)throw new Error("vazio");return {blob,mime:mime.split(";")[0],ini:0,fim:fim0-o.ini}}
-  catch(e){try{ms&&ms.getTracks().forEach(t=>t.stop())}catch(_){}return orig()}}
-async function vidSobe(blob,mime){const p=`${S.uid}/${(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2))}.${vidExt(mime)}`;
-  const ct=/^video\/(mp4|webm|quicktime)$/.test(mime)?mime:"video/mp4";const r=await SB.storage.from("videos").upload(p,blob,{contentType:ct,upsert:false});if(r.error){const m=String(r.error.message||r.error.error||r.error);if(/bucket/i.test(m)&&/not.?found/i.test(m))throw new Error("SEM_VIDEOS");throw r.error}return p}
+  catch(e){try{ms&&ms.getTracks().forEach(t=>t.stop())}catch(_){}return orig()}};
+  /* 093 */ const vidFinal$1=function(vd,o){const j=PQ.atual;if(j&&o){const p0=o.prog;o=Object.assign({},o,{prog:p=>{try{p0&&p0(p)}catch(e){}j.sub=Math.max(0,Math.min(1,+p||0))*2.5}})}return vidFinal$0.call(this,vd,o)};
+  /* 096 */ const vidFinal$2=async function(vd,o){if(rcPodePular(vd,o))return {blob:vd.blob,mime:String(vd.blob.type||"video/mp4").split(";")[0],ini:0,fim:+vd.dur,orig:true};return vidFinal$1.apply(this,arguments)};
+  return vidFinal$2.apply(this,a)}
+function vidSobe(...a){
+  /* 077 */ const vidSobe$0=async function(blob,mime){const p=`${S.uid}/${(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2))}.${vidExt(mime)}`;
+  const ct=/^video\/(mp4|webm|quicktime)$/.test(mime)?mime:"video/mp4";const r=await SB.storage.from("videos").upload(p,blob,{contentType:ct,upsert:false});if(r.error){const m=String(r.error.message||r.error.error||r.error);if(/bucket/i.test(m)&&/not.?found/i.test(m))throw new Error("SEM_VIDEOS");throw r.error}return p};
+  /* 093 */ const vidSobe$1=async function(){const j=PQ.atual;const r=await vidSobe$0.apply(this,arguments);if(j&&PQ.atual===j){j.feito+=3;j.sub=0}return r};
+  return vidSobe$1.apply(this,a)}
 async function pubSobePng(blob){const p=`${S.uid}/${(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2))}.png`;const r=await SB.storage.from("fotos").upload(p,blob,{contentType:"image/png",upsert:false});if(r.error)throw r.error;return p}
 /* gravar com a câmera */
-function camGravaIni(max,pronto){if(!CAM.s)return false;const mime=vidMime();if(!mime){toast("Este navegador não grava vídeo. Escolha um da galeria.");return false}
+function camGravaIni(...a){
+  /* 077 */ const camGravaIni$0=function(max,pronto){if(!CAM.s)return false;const mime=vidMime();if(!mime){toast("Este navegador não grava vídeo. Escolha um da galeria.");return false}
   const parts=[];let rec;try{rec=new MediaRecorder(CAM.s,{mimeType:mime,videoBitsPerSecond:4000000})}catch(e){return false}rec.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};
   rec.onstop=()=>{CAM.rec=null;clearInterval(CAM.recI);const b=new Blob(parts,{type:mime.split(";")[0]});if(b.size>2000)pronto(b)};rec.start(250);CAM.rec=rec;CAM.recT0=Date.now();
   const sh=$("#layer .ce-shut");if(sh){sh.classList.add("grava");sh.style.setProperty("--dur",max+"s")}const tm=$("#rl-tempo");if(tm)tm.hidden=false;
-  CAM.recI=setInterval(()=>{const s=(Date.now()-CAM.recT0)/1000;const tm=$("#rl-tempo");if(tm)tm.textContent=`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;if(s>=max)camGravaFim()},200);vibrar(15);return true}
-function camGravaFim(){clearInterval(CAM.recI);if(CAM.rec&&CAM.rec.state!=="inactive")try{CAM.rec.stop()}catch(e){}$("#layer .ce-shut")?.classList.remove("grava")}
+  CAM.recI=setInterval(()=>{const s=(Date.now()-CAM.recT0)/1000;const tm=$("#rl-tempo");if(tm)tm.textContent=`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;if(s>=max)camGravaFim()},200);vibrar(15);return true};
+  /* 096 */ const camGravaIni$1=function(max){const r=camGravaIni$0.apply(this,arguments);if(r){rcAnel(max);$("#layer .ce")?.classList.add("rc-gravando")}return r};
+  return camGravaIni$1.apply(this,a)}
+function camGravaFim(...a){
+  /* 077 */ const camGravaFim$0=function(){clearInterval(CAM.recI);if(CAM.rec&&CAM.rec.state!=="inactive")try{CAM.rec.stop()}catch(e){}$("#layer .ce-shut")?.classList.remove("grava")};
+  /* 096 */ const camGravaFim$1=function(){rcAnelFim();$("#layer .ce")?.classList.remove("rc-gravando");return camGravaFim$0.apply(this,arguments)};
+  return camGravaFim$1.apply(this,a)}
 function edVidPronto(...a){
   /* 077 */ const edVidPronto$0=async function(blob,modo){if(!ED)return;toast("Abrindo o vídeo…");let vd;try{vd=await vidCarrega(blob)}catch(e){toast("Não deu para abrir esse vídeo.");return}if(!ED)return;
   if(!vidMime()&&blob.size>vidMB){toast("Vídeo grande demais para este aparelho. Escolha um mais curto.");return}camDesliga();

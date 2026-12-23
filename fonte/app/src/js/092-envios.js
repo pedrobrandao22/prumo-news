@@ -30,19 +30,8 @@ document.addEventListener("click",async e=>{const t=e.target;if(!t||!t.closest)r
   if(t.closest("[data-envcopia]")&&o){e.preventDefault();if(await envCopiar(o.texto))closeLayer();else{const b=$(".sheet .env-bolha");if(b){const r=document.createRange();r.selectNodeContents(b);const s=getSelection();s.removeAllRanges();s.addRange(r)}toast("Selecionei o texto: toque em Copiar.")}return}
   if(t.closest("[data-envimg]")&&o&&o.imagem){e.preventDefault();try{await o.imagem()}catch(err){}return}},true);
 /* notícia: título, subtítulo e o link (a página do link mostra a foto e o título na prévia do WhatsApp) */
-compartilhar=async function(pid){uso("compartilhar");evento("compartilhar",pid);const p=pautaById(pid),s=snapById(pid);
-  const tit=envLimpa((p?(p.neutro||{}).titulo:s&&s.titulo)||"Prumo News");const url=linkMateria(pid);
-  let sub="";try{if(p)sub=envLimpa((typeof p.subtitulo==="string"&&p.subtitulo)||capaFrase((p.neutro||{}).texto||"",170))}catch(e){}
-  const texto=`*${tit}*${sub&&sub!==tit?"\n"+sub:""}\n\nLeia no Prumo News: ${url}`;
-  abrirEnvioFora({titulo:"Mandar notícia",texto,url})};
+
 /* O dia em 1 minuto: em texto, numerado, com o link do Prumo (a imagem continua como opção) */
-mandarResumo=async function(){uso("capa_1min_mandar");const its=(FEED&&FEED.resumo_dia&&Array.isArray(FEED.resumo_dia.itens)?FEED.resumo_dia.itens:[]).filter(x=>x&&x.texto).slice(0,6);
-  if(!its.length){toast("Sem resumo nesta edição.");return}
-  const url="https://prumonews.com.br";
-  const texto=`*${resumoTitulo()}* · Prumo News\n_${envLimpa(capaEdicao())}_\n\n${its.map((x,i)=>`${i+1}. ${envLimpa(x.texto)}`).join("\n")}\n\nTodas as notícias, sem viés: ${url}`;
-  abrirEnvioFora({titulo:resumoTitulo(),texto,url,dica:"O link abre o Prumo com todas as notícias do dia.",imagem:async()=>{const file=await prepararResumo();RES_P=null;RES_ARQ=null;if(!file)return;
-    try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});closeLayer();return}}catch(e){if(e&&e.name==="AbortError")return}
-    const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download="prumo-1-minuto.png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast("Imagem salva no aparelho.")}})};
+
 /* convite: mesmo painel, com o texto do convite */
-enviarConvite=async function(){const l=S._cvlink;if(!l)return;
-  abrirEnvioFora({titulo:"Mandar convite",texto:`Entre no *Prumo News* com o meu convite: as notícias do dia, curtas e sem viés, e a gente conversa sobre elas por lá.\n\n${l}`,url:l})};
+

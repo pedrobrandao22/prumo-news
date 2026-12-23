@@ -26,8 +26,6 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;let 
     sheet(nomeDe(u),`<div class="opt"><button type="button" data-desfazer="${esc(u)}">Desfazer amizade<span>vocês deixam de se ver</span></button><button type="button" data-bloquear="${esc(u)}">Bloquear ${n}<span>não pode mais te achar nem pedir amizade</span></button><button type="button" data-denp="${esc(u)}">Denunciar ${n}<span>o Pedro recebe e analisa</span></button></div>`);return}},true);
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest&&e.target.closest("[data-fd104am]")){e.preventDefault();abrirTodosAmigos()}});
 /* comentário que eu fiz num post e o dono apagou: a cópia "pendente" (até 90 s) não o traz de volta */
-{const _ps104=psCarregar;psCarregar=async function(){const r=await _ps104.apply(this,arguments);try{if(PS.on){let m=0;Object.entries(CPEND).forEach(([k,p])=>{const v=p&&p.v,cid=k.split("\u0001")[1];
-  if(v&&String(v.pid||"").indexOf("u:")===0&&Date.now()-p.t>5000&&!(PS.cm[String(v.pid).slice(2)]||[]).some(c=>c.id===cid)){delete CPEND[k];m=1}});if(m){S.cmts=montarCmts(S._cmtDocs);psRedesenha()}}}catch(e){}return r}}
 /* post só para os Melhores amigos: selo verde no cabeçalho (como nos stories) */
 /* publicou (ou apagou) com o Perfil aberto: a grade e o número de publicações acompanham */
 var FD104_ME=false;function fd104Me(){if(VIEW!=="me"||PF_ABA==="conta")return;if($("#layer").innerHTML){FD104_ME=true;return}FD104_ME=false;const y=scrollY;renderMe();scrollTo(0,y)}

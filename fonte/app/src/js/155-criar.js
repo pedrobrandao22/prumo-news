@@ -20,7 +20,10 @@ const cr155K=()=>"prumo-cr155-caixa:"+(S.uid||"");
 function cr155Le(){try{const o=JSON.parse(localStorage.getItem(cr155K())||"null");if(o&&typeof o.tx==="string"&&Date.now()-(+o.at||0)<14*864e5)return o}catch(e){}return null}
 function cr155Guarda(){try{const tx=String(CP152.txt||"");if(tx.trim()||CR155.pid)localStorage.setItem(cr155K(),JSON.stringify({tx:tx.slice(0,2200),pid:CR155.pid||null,at:Date.now()}));else localStorage.removeItem(cr155K())}catch(e){}try{fc107Barra()}catch(e){}}
 /* 22/11: a caixa do Feed acompanha o rascunho na hora ("Continuar rascunho" ↔ "O que você acha?") */
-function cr155Limpa(){CP152.txt="";CR155.pid=null;try{localStorage.removeItem(cr155K())}catch(e){}try{fc107Barra()}catch(e){}}
+function cr155Limpa(...a){
+  /* 155 */ const cr155Limpa$0=function(){CP152.txt="";CR155.pid=null;try{localStorage.removeItem(cr155K())}catch(e){}try{fc107Barra()}catch(e){}};
+  /* 210 */ const cr155Limpa$1=function(){if(CT210.guarda){CP152.txt="";return}return cr155Limpa$0.apply(this,arguments)};
+  return cr155Limpa$1.apply(this,a)}
 var CR155_GT=0;
 document.addEventListener("input",e=>{const t=e.target;if(!t||t.id!=="cp152-tx")return;CP152.txt=t.value;clearTimeout(CR155_GT);CR155_GT=setTimeout(cr155Guarda,250);
   try{if(typeof menSugere==="function")menSugere(t)}catch(_){}});
@@ -85,8 +88,6 @@ function cr155Cam(){const ce=$("#layer .ce"),m=$("#cam-msg");if(!ce)return;const
   if(!sem){m.style.top="";return}const rail=ce.querySelector(".ce-rail"),cv=m.offsetParent||m.parentElement;if(!rail||!cv)return;
   const rb=rail.getBoundingClientRect(),cb=cv.getBoundingClientRect(),mb=m.getBoundingClientRect();if(!rb.height)return;
   if(mb.top<rb.bottom+12)m.style.top=Math.round(rb.bottom-cb.top+16)+"px"}
-{const _ce155=camErro;camErro=function(){const r=_ce155.apply(this,arguments);try{cr155Cam()}catch(e){}return r}}
-{const _cg155=camLiga;camLiga=async function(){const r=await _cg155.apply(this,arguments);try{cr155Cam()}catch(e){}return r}}
 {const _ct155=edCamTela;edCamTela=function(){const r=_ct155.apply(this,arguments);setTimeout(()=>{try{cr155Cam()}catch(e){}},0);return r}}
 addEventListener("resize",()=>{try{if($("#layer .ce.cr155-semcam"))cr155Cam()}catch(e){}});
 
@@ -102,9 +103,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 const CR155_BN={b:"Negrito",i:"Itálico",a:"Link",h2:"Título",h3:"Subtítulo",q:"Citação",ul:"Lista",ol:"Numerada",hr:"Linha",foto:"Foto",graf:"Gráfico",mvup:"Subir",mvdn:"Descer"};
 /* contagem: "0 palavras" sem "1 min" */
 function cr155Conta(){const k=$("#layer > .ed132 .cr137-ct");if(k&&/^0 palavras/.test(k.textContent))k.textContent=k.textContent.replace(/ · 1 min( de leitura)?/,"")}
-{const _cc155=cr137CtCopia;cr137CtCopia=function(){const r=_cc155.apply(this,arguments);try{cr155Conta()}catch(e){}return r}}
 
 /* ===== post só de texto: "Editar texto"; "Adicionar parte" explicado ===== */
-{const _fh155=f113EdHTML;f113EdHTML=function(parts){let h=_fh155.apply(this,arguments);try{h=h.replace("Adicionar parte</button>","Continuar em outra parte</button>");if(!(parts||[]).length&&h.indexOf("fs2-ed-add")>=0)h+=`<p class="fs2-ed-d cr155-fio">Para um texto longo: divida em partes, como um fio. Seus amigos veem a primeira e tocam em “Ler o fio”.</p>`}catch(e){}return h}}
 
 /* ===== Feed: cartão do tamanho do conteúdo quando o post não tem foto ===== */

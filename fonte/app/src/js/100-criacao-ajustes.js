@@ -61,7 +61,7 @@ function ca100Paradas(b,W,H){const rows=ca100Linhas(b);if(!rows||!b.img)return [
 function ca100Css(b,W,H){return `linear-gradient(180deg,${ca100Paradas(b,W,H).map(([p,c])=>`${c} ${(p*100).toFixed(2)}%`).join(",")})`}
 function ca100Pinta(g,b,W,H){const gr=g.createLinearGradient(0,0,0,H);ca100Paradas(b,W,H).forEach(([p,c])=>gr.addColorStop(p,c));g.fillStyle=gr;g.fillRect(0,0,W,H)}
 function ca100FundoEd(){const b=ED&&ED.st&&ED.st.bg,cv=$("#ce-cv"),bg=cv&&cv.querySelector(".ce-bg");if(!b||b.tipo!=="foto"||!b.cont||!bg)return;bg.style.background=ca100Css(b,cv.clientWidth||360,cv.clientHeight||640)}
-cfpFundoCss=function(b){const cv=$("#ce-cv");return ca100Css(b,(cv&&cv.clientWidth)||360,(cv&&cv.clientHeight)||640)};
+
 {const _ex100=edExportaStory;edExportaStory=async function(st0,tudo){const st=st0||ED.st,b=st&&st.bg;if(!b||b.tipo!=="foto"||!b.cont||!b.img)return _ex100.apply(this,arguments);
   try{await Promise.all(st.els.filter(e=>e.t==="texto").map(e=>document.fonts.load(edFonte(e.f,40),e.tx)).concat([document.fonts.load('900 40px "Public Sans"'),document.fonts.load('800 40px "Public Sans"')]));await document.fonts.ready}catch(e){}
   const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");ca100Pinta(g,b,W,H);
@@ -96,7 +96,8 @@ function ca100MenSug(q){const n=norm(String(q||"").replace(/^@+/,"")).trim(),am=
 function ca100MenLista(){const ov=$("#layer .ca100-men");if(!ov||!CA100_MEN)return;const i=ov.querySelector("#ca100-mq"),l=ca100MenSug(i.value),box=ov.querySelector(".ca100-sug");CA100_MEN.l=l;
   box.innerHTML=l.length?l.map((u,k)=>`<button type="button" role="option" data-ca100mu="${esc(u)}" data-edmensel="${esc(u)}" class="${k===0&&i.value.trim()?"on":""}">${avatar(u)}<span>${esc(nomeDe(u))}</span></button>`).join(""):`<p class="ca100-nada">Nenhum amigo com esse nome</p>`;
   const w=ov.querySelector(".ca100-mw");if(w)w.dataset.v=i.value?"":"1"}
-function ca100MenAbre(el){if(!ED||!$("#layer .ce"))return;if(!amigosL().length){toast("Você ainda não tem amigos no Prumo.");return}
+function ca100MenAbre(...a){
+  /* 100 */ const ca100MenAbre$0=function(el){if(!ED||!$("#layer .ce"))return;if(!amigosL().length){toast("Você ainda não tem amigos no Prumo.");return}
   $("#layer .ce-fig")?.remove();$("#layer .ce-sel")?.remove();$("#layer .ca100-men")?.remove();CA100_MEN={el:el||null,l:[]};
   const cvw=$("#ce-cv")?.clientWidth||Math.min(innerWidth,innerHeight*9/16),ov=document.createElement("div");
   ov.className="ca100-men"+(ANIM_OK()?" anim":"");ov.setAttribute("role","dialog");ov.setAttribute("aria-label","Mencionar um amigo");ov.style.setProperty("--bw",cvw+"px");
@@ -109,7 +110,9 @@ function ca100MenAbre(el){if(!ED||!$("#layer .ce"))return;if(!amigosL().length){
   i.addEventListener("input",()=>{if(/^@/.test(i.value))i.value=i.value.replace(/^@+/,"");ca100MenLista()});
   i.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();ca100MenOk()}});
   ov.addEventListener("mousedown",e=>{if(e.target.closest("button"))e.preventDefault()});
-  setTimeout(()=>{try{i.focus();i.setSelectionRange(i.value.length,i.value.length)}catch(_){}},40)}
+  setTimeout(()=>{try{i.focus();i.setSelectionRange(i.value.length,i.value.length)}catch(_){}},40)};
+  /* 100 */ const ca100MenAbre$1=function(){const r=ca100MenAbre$0.apply(this,arguments);ca100Larg($("#ca100-mq"));return r};
+  return ca100MenAbre$1.apply(this,a)}
 function ca100MenFecha(){$("#layer .ca100-men")?.remove();if(!$("#layer .ce-fe"))$("#layer .ce")?.classList.remove("fe-on");document.querySelectorAll("#ce-els .editando").forEach(x=>x.classList.remove("editando"));CA100_MEN=null}
 function ca100MenEscolhe(u){const M=CA100_MEN;ca100MenFecha();if(!M||!ED)return;if(!u||!S.amigos.has(u))return;
   if(M.el){M.el.uid=u;edDesenha()}else edAdd({t:"men",uid:u,y:.25});vibrar&&vibrar(6)}
@@ -134,8 +137,6 @@ function ca100Larg(i){if(!i||!i.isConnected)return;try{const box=i.closest(".fe-
   /* texto comprido: a pílula inteira diminui a letra (como no Instagram) em vez de rolar */
   if(w>max){const k=Math.max(.5,max/w);box.style.fontSize=(parseFloat(getComputedStyle(box).fontSize)*k).toFixed(2)+"px";i.style.width=Math.ceil(w*k)+"px"}else i.style.width=Math.ceil(w)+"px"}catch(e){}}
 document.addEventListener("input",e=>{const t=e.target;if(t&&t.matches&&t.matches("#layer .fe-pill input,#ca100-mq"))ca100Larg(t)},true);
-{const _ab100=fg2Abre;fg2Abre=function(){const r=_ab100.apply(this,arguments);try{document.querySelectorAll("#layer .ce-fe .fe-pill input").forEach(ca100Larg)}catch(e){}return r}}
-{const _ma100=ca100MenAbre;ca100MenAbre=function(){const r=_ma100.apply(this,arguments);ca100Larg($("#ca100-mq"));return r}}
 /* legenda do post: cresce com o texto (até 8 linhas) e, passando disso, rola com a última linha esmaecida (nada de linha cortada ao meio) */
 function ca100Leg(){const t=$("#layer #ce-leg");if(!t)return;const cs=getComputedStyle(t),lh=parseFloat(cs.lineHeight)||23,max=Math.round(lh*8+parseFloat(cs.paddingTop||0)+parseFloat(cs.paddingBottom||0));
   t.style.height="auto";const h=t.scrollHeight;t.style.height=Math.min(h,max)+"px";t.classList.toggle("ca100-mais",h>max+2)}

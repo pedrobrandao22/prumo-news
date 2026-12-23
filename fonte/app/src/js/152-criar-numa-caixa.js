@@ -24,7 +24,6 @@ function cp152Editor(){if($("#layer").innerHTML){closeLayer._ok=true;try{closeLa
 /* o texto do formulário volta para a caixa */
 
 /* entradas: o "+" e "Nova publicação" abrem a caixa */
-{const _cm152=criarMenu;criarMenu=function(){if(precisaConta())return;cp152Abre()}}
 /* "Nova publicação" (Perfil) e outros botões data-criarde="post"; criarAbrir("post") chamado pelo código (rascunhos, testes) continua abrindo o editor */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-criarde="post"]');if(!b)return;e.stopPropagation();e.stopImmediatePropagation();e.preventDefault();
   if($("#layer").innerHTML&&!$("#layer > .cp152")){closeLayer._ok=true;try{closeLayer()}finally{closeLayer._ok=false}}setTimeout(()=>cp152Abre(),40)},true);
@@ -56,8 +55,20 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cp152cols]");if(!b)return;e.preventDefault();e.stopPropagation();ed132Hub()},true);
 
 /* ===== depois de publicar, o post aparece na tela (14/11, testador: "Já está no Feed", mas ficava abaixo da notícia em destaque) ===== */
-function cp152Mostra(id){let n=0;const tenta=()=>{const el=document.getElementById("p-u:"+id);if(el&&el.getClientRects().length){try{const top=el.getBoundingClientRect().top+scrollY-((document.querySelector(".top")||{}).offsetHeight||56)-28;/* 20/11 (testador): o nome do autor ficava cortado na borda */scrollTo({top:Math.max(0,top),behavior:"smooth"});el.classList.add("cp152-novo");setTimeout(()=>el.classList.remove("cp152-novo"),2200)}catch(e){}return}
-  if(++n<12)setTimeout(tenta,250)};setTimeout(tenta,300)}
+function cp152Mostra(...a){
+  /* 210 */ const cp152Mostra$1=function(id){let n=0;const tenta=()=>{const el=document.getElementById("p-u:"+id);if(el&&el.getClientRects().length){try{
+    const hd=((document.querySelector(".top")||{}).offsetHeight||56)+8;let alvo=el;
+    if(el.classList.contains("fc107-junto")){const x=typeof pubDe==="function"?pubDe(id):null;const nt=x&&x.pid&&document.getElementById("p-"+x.pid);if(nt&&nt.getClientRects().length)alvo=nt}
+    let top=alvo.getBoundingClientRect().top+scrollY-hd;const fim=el.getBoundingClientRect().bottom+scrollY;
+    if(alvo!==el&&fim-top>innerHeight-90)top=Math.max(top,fim-innerHeight+90);
+    scrollTo({top:Math.max(0,top),behavior:"smooth"});el.classList.add("cp152-novo");setTimeout(()=>el.classList.remove("cp152-novo"),2200)}catch(e){}return}
+  if(++n<12)setTimeout(tenta,250)};setTimeout(tenta,300)};
+  /* 210 */ const cp152Mostra$2=function(id){cp152Mostra$1.apply(this,arguments);setTimeout(()=>{try{if(document.getElementById("p-u:"+id))return;const x=pubDe(id),nt=x&&x.pid&&document.getElementById("p-"+x.pid);
+  if(nt)scrollTo({top:Math.max(0,nt.getBoundingClientRect().top+scrollY-(((document.querySelector(".top")||{}).offsetHeight||56)+8)),behavior:"smooth"})}catch(e){}},3400)};
+  /* 214 */ const cp152Mostra$3=function(id){const r=cp152Mostra$2.apply(this,arguments);
+  const acerta=()=>{try{const el=document.getElementById("p-u:"+id);if(!el||!el.getClientRects().length)return;const top=el.getBoundingClientRect().top+scrollY-((document.querySelector(".top")||{}).offsetHeight||56)-28;
+    if(Math.abs(top-scrollY)>24)scrollTo({top:Math.max(0,top),behavior:"auto"})}catch(e){}};[1300,2200,3400].forEach(t=>setTimeout(acerta,t));return r};
+  return cp152Mostra$3.apply(this,a)}
 
 /* trechos citados (Atividade, conversas): corta na palavra e põe "…" (14/11, testador: "a estimativa do Executivo ” há 1 d") */
 function cp152Corta(s,n){s=String(s==null?"":s).replace(/\s+/g," ").trim();if(s.length<=n)return s;const c=s.slice(0,n-1),i=c.lastIndexOf(" ");return (i>n*.6?c.slice(0,i):c).replace(/[\s,;:.\-–—]+$/,"")+"…"}

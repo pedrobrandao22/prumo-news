@@ -80,14 +80,17 @@ function fg2Card(e){const c=fg2CorN(e),cc=c?" fgc-"+c:"";
 function fg2Extra(e){if(e.t==="quiz")return `<p class="fe-dica">Toque na letra da resposta certa</p>`;
   if(e.t==="slid")return `<div class="fe-emos" role="radiogroup" aria-label="Emoji do slider">${FG2_SLID.map(x=>`<button type="button" data-femo="${x}" role="radio" aria-checked="${x===(e.emo||"😍")}" class="${x===(e.emo||"😍")?"on":""}">${x}</button>`).join("")}</div>`;
   if(e.t==="cont")return `<p class="fe-dica">Escolha o dia e a hora em que a contagem acaba</p>`;return ""}
-function fg2Abre(k,el){if(!ED||!$("#layer .ce"))return;$("#layer .ce-fig")?.remove();$("#layer .ce-sel")?.remove();$("#layer .ce-fe")?.remove();
+function fg2Abre(...a){
+  /* 094 */ const fg2Abre$0=function(k,el){if(!ED||!$("#layer .ce"))return;$("#layer .ce-fig")?.remove();$("#layer .ce-sel")?.remove();$("#layer .ce-fe")?.remove();
   const e=el?{...el,o:Array.isArray(el.o)?el.o.slice():el.o}:fg2Novo(k);if(e.t==="quiz"||e.t==="enq"){e.o=(e.o||[]).slice(0,4);while(e.o.length<2)e.o.push("")}
   FG2={e,el:el||null};const cvw=$("#ce-cv")?.clientWidth||Math.min(innerWidth,innerHeight*9/16);
   const ov=document.createElement("div");ov.className="ce-fe"+(fg2Anim()?" anim":"");ov.setAttribute("role","dialog");ov.setAttribute("aria-label","Editar figurinha");ov.style.setProperty("--bw",Math.min(cvw*1.15,innerWidth*.98)+"px");
   ov.innerHTML=`<div class="ce-top fe-top">${FG2_COM_COR.includes(e.t)?`<button type="button" class="fe-cor" data-fecor aria-label="Trocar a cor da figurinha"><i></i></button>`:""}<span class="sp"></span><button type="button" class="ce-ok" data-edfok>Concluído</button></div>
     <div class="fe-box"><div class="fe-card">${fg2Card(e)}</div>${fg2Extra(e)}</div>`;
   $("#layer .ce").appendChild(ov);$("#layer .ce").classList.add("fe-on");if(el)$(`#ce-els [data-eid="${el.id}"]`)?.classList.add("editando");
-  fg2Liga(ov);setTimeout(()=>{const f=ov.querySelector("#fq,#ce-eq");if(f){f.focus();try{f.setSelectionRange(f.value.length,f.value.length)}catch(_){}}},40)}
+  fg2Liga(ov);setTimeout(()=>{const f=ov.querySelector("#fq,#ce-eq");if(f){f.focus();try{f.setSelectionRange(f.value.length,f.value.length)}catch(_){}}},40)};
+  /* 100 */ const fg2Abre$1=function(){const r=fg2Abre$0.apply(this,arguments);try{document.querySelectorAll("#layer .ce-fe .fe-pill input").forEach(ca100Larg)}catch(e){}return r};
+  return fg2Abre$1.apply(this,a)}
 function fg2Auto(ta){if(ta&&ta.tagName==="TEXTAREA"){ta.style.height="auto";ta.style.height=ta.scrollHeight+"px"}}
 function fg2Liga(ov){ov.querySelectorAll("textarea.fe-q").forEach(fg2Auto);
   /* botões não tiram o foco do campo (o teclado não fecha) */
@@ -133,9 +136,6 @@ function fg2EnqVivo(x,e,n){const key=n?"us:"+x.id+"#e"+n:"us:"+x.id,vs=votosDe(k
   const tot=Object.keys(vs).length+(fora?1:0),cont=os.map((_,i)=>Object.values(vs).filter(v=>v===i).length+(fora&&mv===i?1:0)),res=mv!=null||x.autor===S.uid,c=fg2CorN(e);
   const tr=`left:${(+e.x||0)*100}%;top:${(+e.y||0)*100}%;transform:translate(-50%,-50%) rotate(${+e.r||0}deg) scale(${Math.max(.2,Math.min(6,+e.s||1))})`;
   return `<div class="ce-el us-it" style="${tr}"><div class="ce-enq us-enq${res?" res":""}${c?" fgc-"+c:""}"><b>${esc(e.q||"")}</b><div class="ce-eo">${os.map((o,i)=>{const p=tot?Math.round(cont[i]/tot*100):0;return `<button type="button" data-usvoto="${esc(x.id)}" data-n="${n}" data-i="${i}" class="${mv===i?"meu":""}" style="--p:${p}%"><span>${esc(o)}</span>${res?`<i>${p}%</i>`:""}</button>`}).join("")}</div>${x.autor===S.uid?`<small>${tot} ${tot===1?"voto":"votos"}</small>`:""}</div></div>`}
-{const _ui=usItensHTML;usItensHTML=function(x){const it=(x&&x.estilo&&x.estilo.itens)||[];if(!it.some(e=>e&&e.t==="enq"&&((Array.isArray(e.o)&&e.o.length>2)||fg2CorN(e))))return _ui.apply(this,arguments);
-  let ne=0;const meus=[];const it2=it.map(e=>{if(e&&e.t==="enq"){meus.push([e,ne++]);return {t:"_enq",x:.5,y:.5,s:1,r:0}}return e});
-  const h=_ui.call(this,{...x,estilo:{...x.estilo,itens:it2}});return h+meus.map(([e,n])=>fg2EnqVivo(x,e,n)).join("")}}
 
 /* ===== figurinha de foto (fica gravada na imagem do story) ===== */
 const FG2_PATHS={coracao:"M50 90C22 70 4 53 4 32 4 16 16 6 29 6c9 0 16 5 21 13C55 11 62 6 71 6c13 0 25 10 25 26 0 21-18 38-46 58z",

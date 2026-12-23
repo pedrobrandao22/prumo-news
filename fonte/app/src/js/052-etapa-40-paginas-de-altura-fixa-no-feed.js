@@ -17,7 +17,8 @@ function pgEncher(src,dst,pg,H){
     const cl=n.cloneNode(false);dst.appendChild(cl);const tudo=pgEncher(n,cl,pg,H);if(!cl.firstChild||!cl.textContent.trim())cl.remove();
     if(!tudo){src.insertBefore(n,src.firstChild);return false}}
   return true}
-function paginarTrack(t){try{const H=parseInt(getComputedStyle(t).getPropertyValue("--slh"));if(!H||t.dataset.pag===String(H))return;
+function paginarTrack(...a){
+  /* 052 */ const paginarTrack$0=function(t){try{const H=parseInt(getComputedStyle(t).getPropertyValue("--slh"));if(!H||t.dataset.pag===String(H))return;
   let mudou=false;
   [...t.children].forEach(sl=>{if(!sl.classList.contains("txs")||sl.classList.contains("pag"))return;
     sl.classList.remove("aberto");const nat=(()=>{sl.style.maxHeight="none";sl.style.minHeight="0";const h=sl.scrollHeight;sl.style.maxHeight="";sl.style.minHeight="";return h})();
@@ -34,7 +35,9 @@ function paginarTrack(t){try{const H=parseInt(getComputedStyle(t).getPropertyVal
   if(mudou){const post=t.closest(".post");if(post){const k=t.children.length;let d=post.querySelector(".pdots");
     if(!d&&k>1){const sv=post.querySelector('.acts [data-a="save"]');if(sv){sv.insertAdjacentHTML("beforebegin",`<div class="prog pdots" aria-hidden="true"></div>`);d=post.querySelector(".pdots")}}
     if(d){const i=Math.round(t.scrollLeft/Math.max(1,t.clientWidth));d.innerHTML=Array.from({length:k},(_,j)=>`<i class="${j<=i?"on":""}"></i>`).join("")+`<span class="pg">${i+1}/${k}</span>`;pgDots(t)}}
-    const i=Math.round(t.scrollLeft/Math.max(1,t.clientWidth)),s0=t.children[i];if(s0&&s0.offsetHeight)t.style.height=s0.offsetHeight+"px"}}catch(e){}}
+    const i=Math.round(t.scrollLeft/Math.max(1,t.clientWidth)),s0=t.children[i];if(s0&&s0.offsetHeight)t.style.height=s0.offsetHeight+"px"}}catch(e){}};
+  /* 156 */ const paginarTrack$1=function(t){fd156FonteNoSelo(t);const r=paginarTrack$0.apply(this,arguments);fd156Track(t);return r};
+  return paginarTrack$1.apply(this,a)}
 /* pontinhos no estilo Instagram: no máximo 5 à vista, os da ponta menores */
 function pgDots(t){const post=t.closest(".post");const d=post&&post.querySelector(".pdots");if(!d)return;const ds=[...d.querySelectorAll("i")],k=ds.length;d.classList.toggle("muitos",k>5);if(k<=5)return;
   const i=Math.round(t.scrollLeft/Math.max(1,t.clientWidth));let a=Math.max(0,Math.min(i-2,k-5));ds.forEach((x,j)=>{const v=j>=a&&j<a+5;x.classList.toggle("dv",v);x.classList.toggle("dpq",v&&((j===a&&a>0)||(j===a+4&&a+5<k)))})}

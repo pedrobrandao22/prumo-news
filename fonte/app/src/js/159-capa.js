@@ -45,12 +45,6 @@ function ca159Mes(x){const s=(Array.isArray(x&&x.serie)?x.serie:[]).map(Number),
   const c=x.id==="desemprego"?1:2,dd=s[s.length-1]-s[s.length-2],m=/^\d{4}-(\d{2})/.exec(String(r[r.length-2]||""));const mi=m?+m[1]-1:-1;
   if(Math.abs(dd)<Math.pow(10,-c)/2)return {dir:"estavel",t:"igual",mi};return {dir:dd>0?"sobe":"desce",t:(dd>0?"+":"−")+grNum(Math.abs(dd),c),mi}}
 var CA159_SETA={sobe:"▲",desce:"▼",estavel:"="};
-{const _it159=indTile;indTile=function(x){let h=_it159.apply(this,arguments);try{if(!x||!GR_PP[x.id])return h;let em=null,dt=null;
-    if(x.id==="selic"){const s=ca159Selic(x);if(s){em=`<em class="${s.dir} ca159-neu">${CA159_SETA[s.dir]} ${esc(s.t)}</em>`;dt="Copom, "+ca159DiaMes(s.d)}}
-    else if(!x.variacao){const m=ca159Mes(x);if(m)em=`<em class="${m.dir} ca159-neu">${CA159_SETA[m.dir]} ${esc(m.t)}${m.mi>=0?` <small>vs ${esc(GR_MES[m.mi])}</small>`:""}</em>`}
-    if(em)h=h.replace(/<em class="[a-z]+">[^<]*<\/em>/,em);else h=h.replace(/<em class="([a-z]+)">/,'<em class="$1 ca159-neu">');
-    if(dt)h=h.replace(/<small class="ind-d">[^<]*<\/small>/,`<small class="ind-d">${esc(dt)}</small>`);
-    if(x.id==="selic"&&em){const s=ca159Selic(x);h=h.replace(/aria-label="([^"]*)\. Ver gráfico"/,`aria-label="$1, ${s.t==="mantida"?"mantida":"mudou ("+s.t+" ponto)"} na reunião do Copom de ${esc(ca159DiaMes(s.d,true))}. Ver gráfico"`)}}catch(e){}return h}}
 
 /* ===== 4. botão da balança no cabeçalho enquanto a Capa está no alto ===== */
 function ca159Lp(){const no=VIEW==="capa"&&scrollY<40&&!!document.querySelector("#v-capa .cp-top");if(document.getElementById("lpm"))return;document.documentElement.classList.toggle("ca159-lp-topo",no)}

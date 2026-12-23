@@ -283,7 +283,8 @@ function goMostra(v,fromPop){
 /* ===== sheet: folha que sobe de baixo (título, corpo, rodapé) =====
    Antes: definida no 007 e remendada em 106, 108, 112, 123, 132, 155 e 160 (7 remendos).
    Camadas de fora para dentro: 160 → 155 → 132 → 123 → 112 → 108 → 106 → 007. */
-function sheet(title,body,foot="",opt={}){
+function sheet(...a){
+  /* 201 */ const sheet$0=function(title,body,foot="",opt={}){
   /* [160] denúncia: textos curtos e sem "Denunciar" para o administrador */
   try{if(typeof body==="string"&&/data-denp="/.test(body)){const m=body.match(/data-denp="([^"]+)"/),u=m&&m[1];
     let x=body.replace(/(data-bloquear="[^"]+">)Bloquear [^<]*</,"$1Bloquear<").replace(/(data-denp="[^"]+">)Denunciar [^<]*</,"$1Denunciar<");if(!co160Admin(S.uid))x=x.replace("<span>o Pedro recebe e analisa</span>","<span>o administrador do Prumo analisa</span>");
@@ -309,12 +310,15 @@ function sheet(title,body,foot="",opt={}){
       try{vn112Nomes($("#layer2")&&$("#layer2").innerHTML?$("#layer2"):$("#layer"))}catch(e){}
     }finally{if(c123)r123.classList.remove("cria")}
   }finally{if(c132)r132.classList.remove("cria")}
-}
+};
+  /* 214 */ const sheet$1=function(){TD214.aberta=Date.now();return sheet$0.apply(this,arguments)};
+  return sheet$1.apply(this,a)}
 
 /* ===== toast: aviso curto embaixo da tela (com botão opcional) =====
    Antes: definida no 001 e remendada em 077, 099, 106, 112, 156, 161, 166 e 167 (8 remendos).
    Camadas de fora para dentro: 167 → 166 → 161 → 156 → 112 → 106 → 099 → 077 → 001. */
-function toast(t,acao,fn){
+function toast(...a){
+  /* 201 */ const toast$0=function(t,acao,fn){
   /* [167] "Gostei" vira "curtida" nos avisos */
   try{if(typeof t==="string")t=t.replace("o Gostei vai ser enviado","a curtida vai ser enviada").replace("o Gostei foi enviado","a curtida foi enviada").replace("os Gostei foram enviados","as curtidas foram enviadas")}catch(e){}
   /* [166] sem internet com publicação na fila: não avisa que falhou */
@@ -340,7 +344,10 @@ function toast(t,acao,fn){
   }
   /* [106] marca a hora do aviso (a folha que abre logo depois não o apaga) */
   const el=[...document.querySelectorAll(".toast")].pop();if(el)el._t106=Date.now();
-}
+};
+  /* 214 */ const toast$1=function(m){try{if(typeof m==="string"){if(/^Texto guardado\. Toque em \+/.test(m))arguments[0]=m.replace("Texto guardado.","Texto guardado neste aparelho.");
+  if(/^Removido dos guardados$/.test(m))arguments[0]="Removida das guardadas"}}catch(e){}return toast$0.apply(this,arguments)};
+  return toast$1.apply(this,a)}
 
 /* ===== pubPostHTML: o cartão de um post de membro (Feed, Perfil, Criar) =====
    Antes: definida no 068 e remendada em 071, 076, 077, 078, 079, 081, 084, 099, 102, 104-feed, 107, 112 (2×), 113, 117,
@@ -628,7 +635,8 @@ function atThumb(x){
 function atThumb086(x){if(x.acao==="vstory"){const pb=AT.pubs[x.pub];if(pb)return atThumbBase({...x,pub:x.pub})}return atThumbBase(x)}
 
 /* bolinha da Atividade. Camadas: 159 → 124 → 106 → 085 */
-function atDot(){
+function atDot(...a){
+  /* 201 */ const atDot$0=function(){
   /* [106] coração da Capa */
   cp106Coracao();
   /* [085] */
@@ -637,7 +645,9 @@ function atDot(){
   nt124Pinta();
   /* [159] sino da Capa */
   try{ca159Sino()}catch(e){}
-}
+};
+  /* 214 */ const atDot$1=function(){const r=atDot$0.apply(this,arguments);pf214Ativ();return r};
+  return atDot$1.apply(this,a)}
 
 /* contador de conversas não lidas. Camadas: 162 → 124 → 091 → 085 → 011 */
 function updateBadge(){

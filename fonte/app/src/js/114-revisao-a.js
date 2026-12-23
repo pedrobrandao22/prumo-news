@@ -29,10 +29,13 @@ function ra114Fora(u){return !!u&&u!==S.uid&&!S.amigos.has(u)}
 function ra114SoAmigos(u){return `<div class="pf-vz"><b>Perfil só para amigos</b><span>Quando vocês forem amigos, as publicações de ${esc(String(nomeDe(u)).split(" ")[0])} aparecem aqui.</span></div>`}
 
 /* ===== A02: Melhores amigos no Perfil › Conta ===== */
-function ra114MaDesenha(){const box=$("#ra114ma");if(!box)return;const am=amigosL();
+function ra114MaDesenha(...a){
+  /* 114 */ const ra114MaDesenha$0=function(){const box=$("#ra114ma");if(!box)return;const am=amigosL();
   box.innerHTML=am.length?`<div class="pick dm-pick ra114-ma">${am.map(u=>`<button type="button" data-ra114ma="${esc(u)}" aria-pressed="${MA.set.has(u)}">${avatar(u)}<span>${esc(nomeDe(u))}</span><i class="dm-ck" aria-hidden="true"></i></button>`).join("")}</div>`
     :`<div class="empty" style="padding:14px 0"><b>Você ainda não tem amigos no Prumo</b></div>`;
-  const n=am.filter(u=>MA.set.has(u)).length,c=$("#ra114man");if(c)c.textContent=n?(n===1?"1 pessoa na lista":n+" pessoas na lista"):"Ninguém na lista ainda"}
+  const n=am.filter(u=>MA.set.has(u)).length,c=$("#ra114man");if(c)c.textContent=n?(n===1?"1 pessoa na lista":n+" pessoas na lista"):"Ninguém na lista ainda"};
+  /* 160 */ const ra114MaDesenha$1=function(){const r=ra114MaDesenha$0.apply(this,arguments);try{const box=$("#ra114ma");if(box&&box.querySelector("[data-ra114ma]")&&!$("#layer .co160-madica"))box.insertAdjacentHTML("beforebegin",`<p class="co160-madica">Toque em quem você quer pôr na lista. Toque de novo para tirar.</p>`)}catch(e){}return r};
+  return ra114MaDesenha$1.apply(this,a)}
 async function ra114MaAbrir(){if(precisaConta())return;
   sheet("Melhores amigos",`<p class="hint" style="margin:0 0 4px">Só eles veem os giros e posts que você manda para os Melhores amigos. Ninguém é avisado quando entra ou sai.</p><p class="ra114-man" id="ra114man" aria-live="polite"></p><div id="ra114ma"><div class="empty" style="padding:14px 0"><b>Carregando…</b></div></div>`);
   if(MA.uid!==S.uid||MA.on!==true){MA.t=Date.now();try{await maCarregar()}catch(e){}}

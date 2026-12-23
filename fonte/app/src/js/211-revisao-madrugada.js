@@ -21,11 +21,6 @@ addEventListener("resize",()=>{try{if(typeof CM168_ANC==="undefined"||!CM168_ANC
 
 /* varredura 21/11: no Enviar e nas conversas a notícia aparecia com a ilustração genérica de jornal enquanto o Feed e a
    matéria mostram a foto (6×1 com a foto de Lula). O cartão usa a mesma foto quando a notícia ainda está na edição */
-{const _sc211=shareCard;shareCard=function(s,attrs){const h=_sc211.apply(this,arguments);try{const p=s&&s.id&&typeof pautaById==="function"?pautaById(s.id):null;
-  const f=p&&typeof fotoDe==="function"?fotoDe(p):null;if(!f||!f.url)return h;
-  const i=h.indexOf("<svg"),j=h.indexOf("</svg>",i);if(i<0||j<0)return h;
-  /* sem a foto (rede, site da foto fora do ar) volta o desenho */
-  return h.slice(0,i)+`<span class="sh211-f"><img src="${esc(f.url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="var s=this.parentNode;s.nextElementSibling&&(s.nextElementSibling.hidden=false);s.remove()"></span><span class="sh211-d" hidden>${h.slice(i,j+6)}</span>`+h.slice(j+6)}catch(e){return h}}}
 
 /* testador (folha-agora-lista-os-assuntos-fora-da-ordem-de-hora): "há 44 min, há 1 h, há 13 min" parecia bagunça; o peso
    continua escolhendo quais entram, mas a lista (folha e faixa) sai da mais nova para a mais antiga */
@@ -40,5 +35,4 @@ addEventListener("pageshow",e=>{try{if(e.persisted)return;const vai=()=>{if(!$("
    a primeira rolada não fechava o "Aa". A altura passa a ser marcada ao abrir e depois de cada toque em A−/A+ (a letra
    nova muda a altura do texto sem a pessoa rolar) */
 function mt211AaMarca(){try{const ab=$("#layer .mat-aap"),m=$("#layer .mat");if(ab&&m)ab.dataset.ct210y=m.scrollTop}catch(e){}}
-{const _ml211=matLetra;matLetra=function(){const r=_ml211.apply(this,arguments);mt211AaMarca();return r}}
 document.addEventListener("click",e=>{try{if(e.target&&e.target.closest&&e.target.closest("#layer .mat-aap [data-matfz]"))[60,250].forEach(t=>setTimeout(mt211AaMarca,t))}catch(er){}},true);

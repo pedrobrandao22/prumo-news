@@ -59,8 +59,6 @@ var SR150_USADAS=null;
 
 /* 9. dólar e Ibovespa do dia mostram a hora da cotação ("hoje, 18h56"): o indicador é a última cotação e a notícia pode
       trazer o fechamento, então os dois números podem diferir no centavo */
-{const _it150=indTile;indTile=function(x){const h=_it150.apply(this,arguments);try{const at=IND_AUTO&&IND_AUTO.atualizado;
-  if(x&&/^(dolar|ibovespa|euro)$/.test(x.id||"")&&at&&String(at).slice(0,10)===hojeSP()){const m=String(at).match(/T(\d{2}):(\d{2})/);if(m)return h.replace('<small class="ind-d">hoje</small>',`<small class="ind-d">hoje, ${+m[1]}h${m[2]}</small>`)}}catch(e){}return h}}
 
 /* 10. botão "Instalar o Prumo" (Android/Chrome): o navegador avisa que dá para instalar (beforeinstallprompt) e o Perfil
        ganha o botão na parte "Usar como app no celular"; no iPhone continua o passo a passo */
@@ -75,7 +73,10 @@ document.addEventListener("click",async e=>{const b=e.target&&e.target.closest&&
 
 /* 11. primeira visita sem conta: um guia curto (Capa e lentes, Feed, usar como app) — antes só quem criava conta via.
        Não aparece para quem chega por link de notícia, de post ou de convite, nem nos testes automáticos. */
-function sr150TelasVisitante(orig){const t=(orig||tourTelas)("");return [t[0],Object.assign({},t[1],{p:"No Feed, as notícias viram posts e giros. Para curtir, comentar, votar e conversar com amigos, entre com o convite de alguém do Prumo."}),t[3]]}
+function sr150TelasVisitante(...a){
+  /* 150 */ const sr150TelasVisitante$0=function(orig){const t=(orig||tourTelas)("");return [t[0],Object.assign({},t[1],{p:"No Feed, as notícias viram posts e giros. Para curtir, comentar, votar e conversar com amigos, entre com o convite de alguém do Prumo."}),t[3]]};
+  /* 182 */ const sr150TelasVisitante$1=function(){const l=sr150TelasVisitante$0.apply(this,arguments);try{l.forEach(s=>{if(s)s.p=ft182Tour(s.p)})}catch(e){}return l};
+  return sr150TelasVisitante$1.apply(this,a)}
 (function sr150Guia(n){try{if(!INIT_FIM||!FEED){if(n<80)setTimeout(()=>sr150Guia(n+1),250);return}
   if(S.uid||LINK_PID||VP99_LINK||CONVITE_URL)return;let visto=false,teste=false;try{visto=!!localStorage.getItem("prumo-tour-visto");teste=navigator.webdriver&&localStorage.getItem("prumo-teste-tourvis")!=="1"}catch(_){return}
   if(visto||teste)return;setTimeout(()=>{try{if(S.uid||$("#layer").innerHTML||document.visibilityState!=="visible"||(typeof MEXEU_CEDO!=="undefined"&&MEXEU_CEDO))return;const _tt=tourTelas;tourTelas=()=>sr150TelasVisitante(_tt);try{abrirTour("")}finally{tourTelas=_tt}}catch(_){}},1500)}catch(e){}})(0);

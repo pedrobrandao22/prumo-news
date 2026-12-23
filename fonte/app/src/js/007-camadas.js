@@ -15,7 +15,9 @@ function stPs(...a){
   /* 086 */ const stPs$4=function(){if(ST&&ST.sec==="_sem")return ST.itens||[];return stPs$3.apply(this,arguments)};
   /* 223 */ const stPs$5=function(){if(ST&&ST.sec==="_mais")return ST.itens||[];return stPs$4.apply(this,arguments)};
   return stPs$5.apply(this,a)}
-function openSecStory(){}
+function openSecStory(...a){
+  /* 058 */ const openSecStory$1=function(sec){uso("story");ST={sec,ordem:secsStory().map(s=>s.id)};igSet(sec,"novo");drawStory()};
+  return openSecStory$1.apply(this,a)}
 function storyActs(...a){
   /* 058 */ const storyActs$1=function(pid){const {likes}=socialOf(pid),mine=!!(S.uid&&likes.includes(S.uid));
   return `<button type="button" class="sg-a ${mine?"on":""}" data-a="like" aria-pressed="${mine}" aria-label="Curtir">${ICON.like}${likes.length?`<span>${likes.length}</span>`:""}</button><button type="button" class="sg-a" data-a="send" aria-label="Enviar para alguém">${ICON.send}</button>`};

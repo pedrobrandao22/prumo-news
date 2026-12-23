@@ -75,7 +75,6 @@ function mt158Titulo(t){const s=document.querySelector("#layer2 .sheet .sh-h")||
   const sh=s.closest(".sheet");if(sh)sh.setAttribute("aria-label",t)}
 function mt158Periodo(d){const a=d.inicio?cobSP(d.inicio):"",b=d.ultima?cobSP(d.ultima):"";if(a&&b&&a!==b)return a+" a "+b;return (b||a)?"de "+(b||a):""}
 /* Ajustes do app: "Coberturas que eu sigo" */
-{const _aj158=ajustesHTML;ajustesHTML=function(){let h=_aj158.apply(this,arguments);try{h=h.replace("<b>Temas que eu sigo</b>","<b>Coberturas que eu sigo</b>").replace("Use os três pontinhos de um post para seguir um tema. Ele sobe no feed e marca quando houver atualização.","Toque em “Seguir a cobertura” numa notícia (ou nos três pontinhos de um post). Ela sobe no feed e marca quando houver atualização.").replace("<b>Temas silenciados</b>","<b>Assuntos silenciados</b>")}catch(e){}return h}}
 
 /* ===== 3. Fim da matéria: seguir com um toque ===== */
 function mt158SegBt(p){const tema=temaDe(p),on=seguido(p);
@@ -91,17 +90,21 @@ document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
   const p=pautaById(b.dataset.mt158seg);if(!p)return;const on=!seguido(p);cobSegue(temaDe(p),on);mt158SegPinta();toast(on?"Seguindo “"+temaDe(p)+"”: ela sobe no feed":"Deixou de seguir “"+temaDe(p)+"”");
   try{if(VIEW==="feed"){const y=scrollY;renderPosts(true);window.scrollTo(0,y)}}catch(er){}},true);
 /* seguir pela folha também atualiza o botão da matéria por trás */
-{const _cs158=cobSegue;cobSegue=function(){const r=_cs158.apply(this,arguments);try{mt158SegPinta();mt158Salva()}catch(e){}return r}}
 
 /* ===== 3b. Perfil: "Coberturas que sigo" ===== */
 function mt158Seguidas(){return Object.keys(PREF.seguindo||{}).map(k=>({k,nome:PREF.seguindo[k]}))}
 function mt158SegLinha(){const n=mt158Seguidas().length;if(!n)return "";
   return `<button type="button" class="pf-cols mt158-pf" data-mt158cobs><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span><b>Coberturas que sigo</b><small>${n} ${n===1?"cobertura":"coberturas"} · sobem no feed</small></span><i aria-hidden="true">›</i></button>`}
 /* sem conta: o Perfil não tem cabeçalho, então a linha entra no alto da tela */
-function mt158AbreSeguidas(){const l=mt158Seguidas();uso("coberturas_seguidas");
+function mt158AbreSeguidas(...a){
+  /* 158 */ const mt158AbreSeguidas$0=function(){const l=mt158Seguidas();uso("coberturas_seguidas");
   const ps=FEED&&FEED.pautas||[],dm=FEED&&FEED.dormentes||[];
   sheet("Coberturas que sigo",l.length?`<ul class="mt158-cl">${l.map(x=>{const p=ps.find(q=>norm(temaDe(q))===x.k),d=!p&&dm.find(q=>norm(q.tema||q.tag||"")===x.k);
-    return `<li><span>${p?`<button type="button" class="mt158-cn" data-cobpag="${esc(p.id)}">${esc(x.nome)}</button><small>no ar · ${esc(quando(ultimaAtualizacao(p)||p.hora))}</small>`:d?`<button type="button" class="mt158-cn" data-dorm="${esc(d.id)}">${esc(x.nome)}</button><small>fora da edição: avisamos se voltar</small>`:`<b>${esc(x.nome)}</b><small>fora da edição: avisamos se voltar</small>`}</span><button type="button" class="btn ghost" data-mt158des="${esc(x.k)}">Deixar de seguir</button></li>`}).join("")}</ul><p class="hint">As coberturas que você segue sobem no feed e aparecem em “Do que você segue”.</p>`:`<p class="hint">Você ainda não segue nenhuma cobertura. No fim de uma notícia, toque em “Seguir a cobertura”.</p>`)}
+    return `<li><span>${p?`<button type="button" class="mt158-cn" data-cobpag="${esc(p.id)}">${esc(x.nome)}</button><small>no ar · ${esc(quando(ultimaAtualizacao(p)||p.hora))}</small>`:d?`<button type="button" class="mt158-cn" data-dorm="${esc(d.id)}">${esc(x.nome)}</button><small>fora da edição: avisamos se voltar</small>`:`<b>${esc(x.nome)}</b><small>fora da edição: avisamos se voltar</small>`}</span><button type="button" class="btn ghost" data-mt158des="${esc(x.k)}">Deixar de seguir</button></li>`}).join("")}</ul><p class="hint">As coberturas que você segue sobem no feed e aparecem em “Do que você segue”.</p>`:`<p class="hint">Você ainda não segue nenhuma cobertura. No fim de uma notícia, toque em “Seguir a cobertura”.</p>`)};
+  /* 183 */ const mt158AbreSeguidas$1=function(){const r=mt158AbreSeguidas$0.apply(this,arguments);try{const m=cb183Mudas();
+    document.querySelectorAll(".mt158-cl .mt158-cn[data-cobpag]").forEach(b=>{if(!m[b.dataset.cobpag])return;const s=b.parentNode&&b.parentNode.querySelector("small");
+      if(s&&!s.querySelector(".cb183-mudo"))s.insertAdjacentHTML("beforeend",` · <span class="cb183-mudo">avisos desligados</span>`)})}catch(e){}return r};
+  return mt158AbreSeguidas$1.apply(this,a)}
 document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
   if(t.closest("[data-mt158cobs]")){e.preventDefault();e.stopPropagation();mt158AbreSeguidas();return}
   const d=t.closest("[data-mt158des]");if(d){e.stopPropagation();const k=d.dataset.mt158des,nome=(PREF.seguindo||{})[k];if(PREF.seguindo)delete PREF.seguindo[k];salvarPrefs();mt158Salva();uso("deixar_cob");
@@ -110,7 +113,6 @@ document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
 
 /* ===== 4. Preferências vão para a conta na hora ===== */
 var MT158_PEND=false;
-{const _sp158=salvarPrefs;salvarPrefs=function(){const r=_sp158.apply(this,arguments);try{MT158_PEND=!!(S.db&&S.uid&&S.membro)}catch(e){}return r}}
 /* grava agora o que estava esperando os 1,5 s do salvarPrefs */
 function mt158Salva(){if(!MT158_PEND)return Promise.resolve(false);MT158_PEND=false;try{clearTimeout(prefTimer)}catch(e){}
   if(!S.db||!S.uid||!S.membro)return Promise.resolve(false);
@@ -123,12 +125,16 @@ window.addEventListener("pagehide",()=>{mt158Salva()});
 /* ===== 5. Link de notícia que saiu da edição ===== */
 const MT158_PAG={};
 /* título, resumo e foto da página /m/<id>.html (a mesma da prévia do WhatsApp); null se não existe */
-function mt158Pagina(id){if(!/^[\w-]{1,80}$/.test(String(id||"")))return Promise.resolve(null);if(MT158_PAG[id])return MT158_PAG[id];
+function mt158Pagina(...a){
+  /* 158 */ const mt158Pagina$0=function(id){if(!/^[\w-]{1,80}$/.test(String(id||"")))return Promise.resolve(null);if(MT158_PAG[id])return MT158_PAG[id];
   MT158_PAG[id]=fetch("m/"+id+".html",{cache:"no-cache"}).then(r=>r.ok?r.text():null).then(tx=>{if(!tx||!/og:title/.test(tx))return null;
     const d=new DOMParser().parseFromString(tx,"text/html"),mt=n=>((d.querySelector(`meta[property="${n}"]`)||{}).content||"").trim();
     const desc=mt("og:description").replace(/\s*\((?:Foto|Imagem)[^)]*\)\s*$/i,"").replace(/\s*\((?:Foto|Imagem)[^()]*\([^)]*\)\)\s*$/i,"").trim();
     const img=mt("og:image"),tq=(d.querySelector('meta[name="prumo:tema"]')||{}).content||"";return {quando:mt("article:modified_time"),tema:tq.trim(),titulo:mt("og:title"),desc,img:/^https:\/\//.test(img)&&!/og-padrao|\/m\/og\//.test(img)?img:""/* 25/11: a arte de compartilhar (título + marca) repetia o título logo abaixo */}}).catch(()=>null);
-  return MT158_PAG[id]}
+  return MT158_PAG[id]};
+  /* 169 */ const mt158Pagina$1=function(id){const r=mt158Pagina$0.apply(this,arguments);try{return Promise.resolve(r).then(pg=>{
+  if(pg&&pg.img&&(ft157Bloq({url:pg.img})||/[Ii]nc[eê]ndio/.test(pg.titulo||"")&&!ft169IncOk({url:pg.img,alt:""},String(pg.titulo||""))))pg.img="";return pg})}catch(e){return r}};
+  return mt158Pagina$1.apply(this,a)}
 var MT158_LINK=null;
 function mt158Fora(pid){if(MT158_LINK===pid)return;MT158_LINK=pid;
   const dm=(FEED&&FEED.dormentes||[]).find(x=>x.id===pid);
@@ -137,11 +143,6 @@ function mt158Fora(pid){if(MT158_LINK===pid)return;MT158_LINK=pid;
     sheet(pg?"Notícia de outra edição":"Notícia não encontrada",pg?`<div class="mt158-fora">${pg.img?`<img class="mt158-foto" src="${escU(pg.img)}" alt="" onerror="this.remove()">`:""}<h3>${esc(pg.titulo)}</h3>${pg.desc?`<p class="lead">${esc(pg.desc)}</p>`:""}${pg.quando&&typeof dataSP==="function"?`<p class="hint" style="margin:0 0 4px"><b>Notícia de ${esc(dataSP(pg.quando).split("-").reverse().slice(0,2).join("/"))}</b></p>`:""}<p class="hint">Esta notícia é de uma edição anterior e saiu da Capa. Procure o assunto na Busca para ver o que saiu depois.</p></div>`
       :`<p class="hint" style="margin:0">Não encontramos a notícia deste link. Ela pode ser antiga ou o link pode estar incompleto.</p>`,
       `<button type="button" class="btn" data-mt158hoje>Ver as notícias de hoje</button>${pg?`<button type="button" class="btn ghost" data-mt158busca="${esc(pg.tema||pg.titulo)}">Buscar o assunto</button>`:""}`)})}
-{const _lt158=linkTentar;linkTentar=function(){const pid=LINK_PID;const r=_lt158.apply(this,arguments);
-  try{if(pid&&LINK_PID===pid&&FEED&&!pautaById(pid)){
-    /* a edição em mãos não tem a notícia: espera um pouco a edição nova (o feed inteiro), depois mostra o cartão */
-    if(!mt158LinkTentar._t)mt158LinkTentar._t=setInterval(mt158LinkTentar,400);mt158Pagina(pid)}
-    else if(pid&&!LINK_PID)MT158_LINK=pid}catch(e){}return r}}
 function mt158LinkTentar(){const pid=LINK_PID;if(!pid){clearInterval(mt158LinkTentar._t);mt158LinkTentar._t=0;return}
   if(FEED&&pautaById(pid)){linkTentar();return}
   const espera=(typeof FL119!=="undefined"&&FL119&&FL119.parcial)?5000:2500;

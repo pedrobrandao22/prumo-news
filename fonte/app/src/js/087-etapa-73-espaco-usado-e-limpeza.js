@@ -23,6 +23,5 @@ async function espLimpar(btn){if(!btn.classList.contains("conf")){btn.classList.
       for(const bk of ["fotos","videos"]){const ns=l.filter(x=>x.bucket===bk).map(x=>x.nome);for(let i=0;i<ns.length;i+=100){const r=await SB.storage.from(bk).remove(ns.slice(i,i+100));if(r&&r.error)throw r.error;const k=Array.isArray(r&&r.data)?r.data.length:0;arqs+=k;if(!k)throw new Error("nada apagado")}}if(l.length<300)break}
     toast(`Limpeza feita: ${n} ${n===1?"story":"stories"} e ${arqs} ${arqs===1?"arquivo":"arquivos"}.`)}catch(e){toast(arqs||n?`Limpeza parcial: ${n} ${n===1?"story":"stories"} e ${arqs} ${arqs===1?"arquivo":"arquivos"}. O resto não saiu; confira se o SQL v6 está atualizado.`:"Nenhum arquivo foi apagado. Confira se o SQL v6 está atualizado e tente de novo.")}
   S.adm.esp=null;espDesenhar();espCarregar()}
-{const _ud73=usoDesenhar;usoDesenhar=function(){const r=_ud73.apply(this,arguments);try{const b=$("#admbox");if(b&&S._admAba==="uso"&&!$("#uso-esp")){b.insertAdjacentHTML("beforeend",`<div id="uso-esp"></div>`);if(S.adm.esp)espDesenhar();else espCarregar()}}catch(e){}return r}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-esplimpar]");if(b){e.stopPropagation();espLimpar(b)}},true);
 

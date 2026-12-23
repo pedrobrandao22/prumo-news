@@ -27,18 +27,36 @@ function fc107Abre(pid){const p=pautaById(pid),l=fc107Takes(pid,30);if(!p||!l.le
 
 /* ===== 2. Feed: o comentário vem logo depois da notícia ===== */
 function fc107Agrupa(){return typeof FILTRO!=="undefined"&&FILTRO==="tudo"&&!!(PUB&&PUB.on)}
-function fc107Mistura(out,lista){if(out===lista||!Array.isArray(out))return out;const ids=new Set(out.filter(p=>p&&!p.__pub).map(p=>p.id));
+function fc107Mistura(...a){
+  /* 107 */ const fc107Mistura$0=function(out,lista){if(out===lista||!Array.isArray(out))return out;const ids=new Set(out.filter(p=>p&&!p.__pub).map(p=>p.id));
   const tk=out.filter(p=>p&&p.__pub&&ids.has(p.__pub.pid)&&fc107EhTake(p.__pub));if(!tk.length)return out;const fora=new Set(tk),r=out.filter(p=>!fora.has(p)),por={};
   tk.forEach(p=>{(por[p.__pub.pid]=por[p.__pub.pid]||[]).push(p)});
   Object.keys(por).forEach(pid=>{const i=r.findIndex(p=>!p.__pub&&p.id===pid);if(i<0)return;const g=por[pid].sort((a,b)=>b.__pub.at-a.__pub.at);
-    r.splice(i+1,0,...g.map((p,k)=>({id:p.id,__pub:p.__pub,__fc107:{k,n:g.length}})))});return r}
+    r.splice(i+1,0,...g.map((p,k)=>({id:p.id,__pub:p.__pub,__fc107:{k,n:g.length}})))});return r};
+  /* 162 */ const fc107Mistura$1=function(out,lista){const r=fc107Mistura$0.apply(this,arguments);
+  try{if(!Array.isArray(r)||!S||!S.uid)return r;const ag=Date.now();let meu=null;
+    r.forEach(p=>{const x=p&&p.__fc107&&p.__pub;if(x&&x.autor===S.uid&&ag-(x.at||0)<PC162_JANELA&&(!meu||x.at>meu.at))meu=x});
+    if(!meu)return r;const j=r.findIndex(p=>p&&!p.__pub&&p.id===meu.pid);if(j<=0)return r;
+    let k=j+1;while(k<r.length&&r[k]&&r[k].__fc107&&r[k].__pub&&r[k].__pub.pid===meu.pid)k++;
+    const bloco=r.splice(j,k-j);r.unshift(...bloco);return r}catch(e){return r}};
+  /* 214 */ const fc107Mistura$2=function(out,lista){const r=fc107Mistura$1.apply(this,arguments);try{if(!Array.isArray(r)||!S||!S.uid)return r;const ag=Date.now();
+  let j=-1,at=0;r.forEach((p,i)=>{const x=p&&p.__pub;if(x&&!p.__fc107&&x.autor===S.uid&&ag-(x.at||0)<PC162_JANELA&&(x.at||0)>at){j=i;at=x.at||0}});
+  if(j>0){const c=r===lista?r.slice():r;const [b]=c.splice(j,1);c.unshift(b);return c}return r}catch(e){return r}};
+  return fc107Mistura$2.apply(this,a)}
 /* post de comentário logo abaixo da notícia: compacto, sem repetir a arte da notícia */
-function fc107Junto(h,p){const tp=document.createElement("template");tp.innerHTML=h.trim();const a=tp.content.firstElementChild;if(!a)return h;const x=p.__pub;
+function fc107Junto(...a){
+  /* 107 */ const fc107Junto$0=function(h,p){const tp=document.createElement("template");tp.innerHTML=h.trim();const a=tp.content.firstElementChild;if(!a)return h;const x=p.__pub;
   a.classList.add("fc107-junto");if(p.__fc107.k===0)a.classList.add("fc107-j1");if(p.__fc107.k===p.__fc107.n-1)a.classList.add("fc107-jl");
   if(!(x.fotos||[]).length){a.classList.add("fc107-semcar");const sub=a.querySelector(".ph-sub");if(sub&&!sub.querySelector(".fc107-c"))sub.insertAdjacentHTML("afterbegin",`<span class="fc107-c">comentou · </span>`);
     const leg=a.querySelector(".up-leg"),g=leg&&leg.parentElement,ac=g&&g.querySelector(":scope>.acts");if(leg&&ac){const nb=leg.querySelector(":scope>b:first-child");if(nb){const t=nb.nextSibling;nb.remove();if(t&&t.nodeType===3)t.textContent=t.textContent.replace(/^\s+/,"")}g.insertBefore(leg,ac)}}
   if(p.__fc107.k===0)a.insertAdjacentHTML("afterbegin",`<p class="fc107-gh">${p.__fc107.n>1?"O que seus amigos acham":x.autor===S.uid?"Seu comentário":`O que ${esc(fc107Prim(x.autor))} acha`}</p>`);
-  return a.outerHTML}
+  return a.outerHTML};
+  /* 210 */ const fc107Junto$1=function(h,p){try{const x=p&&p.__pub;if(x&&!String(x.texto||"").trim()&&!(x.fotos||[]).length)return ""}catch(e){}return fc107Junto$0.apply(this,arguments)};
+  /* 214 */ const fc107Junto$2=function(h,p){let r=fc107Junto$1.apply(this,arguments);try{if(!((p.__pub||{}).fotos||[]).length)return r;const tp=document.createElement("template");tp.innerHTML=r.trim();const a=tp.content.firstElementChild;
+  const nt=a&&a.querySelector(".track > .up-nt");if(!nt)return r;nt.remove();const n=a.querySelectorAll(".track > .sl").length;const pd=a.querySelector(".pdots");
+  if(pd){if(n<=1)pd.remove();else{const is=pd.querySelectorAll("i");if(is.length>n)is[is.length-1].remove();const pg=pd.querySelector(".pg");if(pg)pg.textContent="1/"+n}}
+  r=a.outerHTML}catch(e){}return r};
+  return fc107Junto$2.apply(this,a)}
 function fc107NoPost(h,pid){if(fc107Agrupa()&&!/^_/.test(FILTRO))return h;const ln=fc107Linha(pid);if(!ln)return h;
   const tp=document.createElement("template");tp.innerHTML=h.trim();const a=tp.content.firstElementChild;if(!a)return h;const ref=a.querySelector(".cmt-area")||a.querySelector("[data-likes]");if(!ref)return h;
   ref.insertAdjacentHTML("beforebegin",ln.replace('class="fc107-amg','class="fc107-amg fc107-fd'));return a.outerHTML}
@@ -46,7 +64,8 @@ function fc107NoPost(h,pid){if(fc107Agrupa()&&!/^_/.test(FILTRO))return h;const 
 /* ===== 3. barra de publicar: sugere a manchete (ou o próximo destaque que a pessoa ainda não comentou) ===== */
 function fc107Sugestao(){try{if(!FEED)return null;const {man,dest}=capaEscolha();const meus=new Set(pubVisiveis().filter(x=>x.autor===S.uid&&x.pid).map(x=>x.pid));
   return [man,...(dest||[])].filter(Boolean).find(p=>!meus.has(p.id))||null}catch(e){return null}}
-function fc107Barra(){const b=$("#cn102-bar");if(!b||b.hidden)return;
+function fc107Barra(...a){
+  /* 107 */ const fc107Barra$0=function(){const b=$("#cn102-bar");if(!b||b.hidden)return;
   /* 22/11 (corretor): com rascunho guardado, a caixa oferece continuar o rascunho (o toque abre o rascunho como foi guardado) */
   let g=null;try{g=typeof cr155Le==="function"?cr155Le():null;if(g&&!String(g.tx||"").trim())g=null}catch(e){g=null}
   if(g){const kr="r|"+(g.at||0);if(b.dataset.fc107===kr&&b.querySelector(".fc107-rasc"))return;b.dataset.fc107=kr;
@@ -55,7 +74,10 @@ function fc107Barra(){const b=$("#cn102-bar");if(!b||b.hidden)return;
   const p=fc107Sugestao(),k=p?p.id+"|"+lente():"";if(b.dataset.fc107===k&&(!p||b.querySelector(".fc107-barb")))return;b.dataset.fc107=k;
   const av=b.querySelector(".av")?b.querySelector(".av").outerHTML:avatar(S.uid);
   if(!p){b.innerHTML=`${av}<button type="button" class="cn102-barb" data-cn102bar>Comente uma notícia ou conte o que viu…</button>`;return}
-  b.innerHTML=`${av}<button type="button" class="cn102-barb fc107-barb" data-fc107sug="${esc(p.id)}"><small>O que você acha?</small><b>${esc(versao(p,lente()).titulo)}</b></button><button type="button" class="fc107-bmais" data-cn102bar aria-label="Publicar outra coisa: notícia, relato, análise ou pergunta">${CN102_SVG(CN102_ICO.mais)}</button>`}
+  b.innerHTML=`${av}<button type="button" class="cn102-barb fc107-barb" data-fc107sug="${esc(p.id)}"><small>O que você acha?</small><b>${esc(versao(p,lente()).titulo)}</b></button><button type="button" class="fc107-bmais" data-cn102bar aria-label="Publicar outra coisa: notícia, relato, análise ou pergunta">${CN102_SVG(CN102_ICO.mais)}</button>`};
+  /* 122 */ const fc107Barra$1=function(){const r=fc107Barra$0.apply(this,arguments);try{const b=$("#cn102-bar .fc107-bmais");if(b)b.setAttribute("aria-label","Publicar outra coisa: notícia, De perto, análise ou pergunta")}catch(e){}return r};
+  /* 182 */ const fc107Barra$2=function(){const r=fc107Barra$1.apply(this,arguments);try{const b=$("#cn102-bar .fc107-bmais");if(b)b.setAttribute("aria-label","Nova publicação")}catch(e){}return r};
+  return fc107Barra$2.apply(this,a)}
 
 /* ===== 4. Capa: linha discreta na manchete e nos destaques (só se houver comentários de amigos) ===== */
 function fc107Capa(){try{const v=$("#v-capa");if(!v)return;v.querySelectorAll(".cpi-man,.cp-dest .cpi").forEach(a=>{const pid=String(a.id||"").replace(/^cpi-/,"");const h=S.membro?fc107Linha(pid,"fc107-cpa"):"";const o=a.querySelector(":scope>.fc107-cpa");
@@ -69,8 +91,11 @@ function fc107PfChips(u){if(!FC107_PL)return "";const l=FC107_PL(u,"posts");if(!
   const ks=FC107_PK.filter(([k])=>c[k]);if(!ks.length||(ks.length===1&&!c.outro))return "";const at=FC107_PF.u===u?FC107_PF.k:"";
   return `<div class="fc107-pk" role="group" aria-label="Contribuições"><button type="button" data-fc107pk="" aria-pressed="${!at}">Tudo <b>${l.length}</b></button>${ks.map(([k,n])=>`<button type="button" data-fc107pk="${k}" aria-pressed="${at===k}">${n} <b>${c[k]}</b></button>`).join("")}</div>`}
 /* miniatura de análise, relato e pergunta sem foto: tipo + título, no papel da edição (antes: o texto cru sobre um fundo) */
-function fc107PfTile(x){const cn=cn102De(x);if(!cn||cn.k==="nt"||(x.fotos||[]).length)return "";const t=cn.tit||cn102Corpo(x,cn);
-  return `<span class="pf-tx fc107-pt fc107-pt-${cn.k}"><small>${esc({rel:"Relato",ana:"Análise",enq:"Pergunta"}[cn.k])}</small><b>${esc(fc107Curto(t,90))}</b></span>`}
+function fc107PfTile(...a){
+  /* 107 */ const fc107PfTile$0=function(x){const cn=cn102De(x);if(!cn||cn.k==="nt"||(x.fotos||[]).length)return "";const t=cn.tit||cn102Corpo(x,cn);
+  return `<span class="pf-tx fc107-pt fc107-pt-${cn.k}"><small>${esc({rel:"Relato",ana:"Análise",enq:"Pergunta"}[cn.k])}</small><b>${esc(fc107Curto(t,90))}</b></span>`};
+  /* 122 */ const fc107PfTile$1=function(){const h=fc107PfTile$0.apply(this,arguments);return typeof h==="string"?h.replace("<small>Relato</small>",`<small>${DC122_DP}</small>`):h};
+  return fc107PfTile$1.apply(this,a)}
 
 /* ===== 6. Atividade: o que é da mesma notícia fica junto ===== */
 function fc107AtPid(x){if(!x)return "";if(x.acao==="fc107"||x.acao==="debate"||x.acao==="cob")return x.pid||"";if(x.pub){const pb=pubDe(x.pub)||AT.pubs[x.pub];if(pb&&pb.pid&&pautaById(pb.pid))return pb.pid}return ""}
@@ -84,7 +109,10 @@ function fc107CsEncaixa(){const cv=$("#layer #ce-cv");if(!cv)return;const p=$("#
   if(k<.2||!r.height)return;cv.style.transformOrigin="50% 0";cv.style.transform=`translateY(${Math.round(topo-r.top)}px) scale(${k.toFixed(3)})`;cv.classList.add("fc107-mini")}
 
 /* ===== 8. stories: notícias primeiro, depois os amigos; selo discreto em quem publicou notícia ou cartão ===== */
-function fc107StNoticia(x){const es=x&&x.estilo||{};return !!(x.pid||(es.itens||[]).some(e=>e&&e.t==="nt")||/^(Opinião|Análise|Relato) de |^Citação:/.test(String(x.texto||"")))}
+function fc107StNoticia(...a){
+  /* 107 */ const fc107StNoticia$0=function(x){const es=x&&x.estilo||{};return !!(x.pid||(es.itens||[]).some(e=>e&&e.t==="nt")||/^(Opinião|Análise|Relato) de |^Citação:/.test(String(x.texto||"")))};
+  /* 122 */ const fc107StNoticia$1=function(x){return fc107StNoticia$0.apply(this,arguments)||/^De perto · /.test(String((x&&x.texto)||""))};
+  return fc107StNoticia$1.apply(this,a)}
 function fc107Tray(){const box=$("#secs");if(!box)return;const us=[...box.querySelectorAll(":scope>[data-ustory]")];if(!us.length)return;
   const ref=box.querySelector(":scope>[data-ultimas]")||box.querySelector(":scope>[data-5min]");if(ref&&ref.compareDocumentPosition(us[0])&Node.DOCUMENT_POSITION_PRECEDING){let a=ref;us.forEach(b=>{a.after(b);a=b})}
   us.forEach(b=>{const u=b.dataset.ustory,tem=pubStoriesDe(u).some(fc107StNoticia),r=b.querySelector(".ig-r");if(!r)return;const s=r.querySelector(".fc107-stn");

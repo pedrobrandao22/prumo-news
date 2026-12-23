@@ -10,12 +10,14 @@ function rc116Termos(q){return String(q||"").trim().split(/\s+/).filter(Boolean)
      o resto (e o que tem pontuação, como "13,75%" ou "R$") em qualquer lugar, como antes */
   if(!/^[a-z0-9]+$/.test(n))return {n,re:null};const sig=n.length>=2&&n.length<=5&&/^[A-ZÀ-Ý0-9]+$/.test(w)&&/[A-ZÀ-Ý]/.test(w);
   return {n,re:sig||n.length<=3?new RegExp("(^|[^a-z0-9])"+n+(sig?"(?![a-z0-9])":"")):null}}).filter(t=>t.n)}
-function rc116Hit(q){const ts=rc116Termos(q);return t=>{const s=norm(t);return ts.every(x=>x.re?x.re.test(s):s.includes(x.n))}}
+function rc116Hit(...a){
+  /* 116 */ const rc116Hit$0=function(q){const ts=rc116Termos(q);return t=>{const s=norm(t);return ts.every(x=>x.re?x.re.test(s):s.includes(x.n))}};
+  /* 154 */ const rc116Hit$1=function(q){const h=rc116Hit$0.call(this,String(q||"").replace(/[×✕✖]/g,"x"));return t=>h(String(t==null?"":t).replace(/[×✕✖]/g,"x"))};
+  return rc116Hit$1.apply(this,a)}
 
 /* ===== C01: aviso de atraso da Capa some quando o rodadas.json mostra rodada recente ===== */
 function rc116AvisoCapa(){try{const c=document.getElementById("v-capa");if(!c)return;const av=c.querySelectorAll(".late:not(.offl)");if(!av.length)return;
   if(estadoRadar().ok)av.forEach(e=>e.remove())}catch(e){}}
-{const _cr116=carregarRodadas;carregarRodadas=async function(){const r=await _cr116.apply(this,arguments);rc116AvisoCapa();return r}}
 
 /* ===== C05: datas da linha do tempo ===== */
 function rc116Data(q,hoje){const s=String(q||"");const m=s.match(/(?:^|[^\d])(\d{1,2})º?\/(\d{1,2})(?:\/(\d{4}))?(?!\d)/);if(!m)return null;const d=+m[1],mm=+m[2];if(!d||d>31||!mm||mm>12)return null;

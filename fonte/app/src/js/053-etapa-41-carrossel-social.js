@@ -4,8 +4,12 @@ var SS_NUM=/(R\$\s?\d[\d.,]*(?:\s?(?:milhões|milhão|mil|mi|bilhões|bilhão|bi
 function ssNumero(t){const m=SS_NUM.exec(t||"");if(!m||m.index>70)return null;const resto=String(t).slice(m.index+m[0].length);
   /* faixa ou número composto ("30% a 34%", "17 anos, 1 mês", "1.700 a 2.000"): não separa, senão o destaque engana */
   if(/^\s*(?:[,–—-]|(?:a|até|e|ou)\s+(?:R\$\s?|US\$\s?)?\d)/i.test(resto))return null;return m[1].trim().replace(/[.,;:]+$/,"")}
-function ssFrasesSociais(p,L){const so=L==="neutro"&&Array.isArray(p.social)?p.social.map(x=>typeof x==="string"?x:(x&&x.texto)||"").filter(x=>x.trim()&&!(p.proximo&&/^\s*e agora\b/i.test(x))):[];  /* 20/11: "E agora?" já vem no cartão do proximo */
-  return (so.length>=2?so:pontosDe(p,L)).slice(0,5)}
+function ssFrasesSociais(...a){
+  /* 053 */ const ssFrasesSociais$0=function(p,L){const so=L==="neutro"&&Array.isArray(p.social)?p.social.map(x=>typeof x==="string"?x:(x&&x.texto)||"").filter(x=>x.trim()&&!(p.proximo&&/^\s*e agora\b/i.test(x))):[];  /* 20/11: "E agora?" já vem no cartão do proximo */
+  return (so.length>=2?so:pontosDe(p,L)).slice(0,5)};
+  /* 156 */ const ssFrasesSociais$1=function(p,L){const r=ssFrasesSociais$0.apply(this,arguments);try{if(!Array.isArray(r)||r.length<2)return r;const tit=versao(p,L).titulo||"";
+  const f=r.filter(t=>!fd156IgualTitulo(t,tit));return f.length?f:r}catch(e){return r}};
+  return ssFrasesSociais$1.apply(this,a)}
 function ssFotoAssunto(p,usadas){const A=FOTOS_ARQ;if(!A)return null;try{for(const l of faListas(p,A))for(const f of l)if(faValida(f)&&!usadas.has(faNome(f.url))){usadas.add(faNome(f.url));return f}}catch(e){}return null}
 /* ===== 26/11 (Pedro): carrossel sob medida =====
    Antes: um molde só, com um quadro por frase ("O essencial", depois vários "E mais" de uma linha), 7,7 quadros por notícia em

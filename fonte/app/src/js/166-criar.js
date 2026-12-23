@@ -37,7 +37,6 @@ addEventListener("offline",()=>{try{if(PQ.jobs.some(j=>j.estado==="erro"))pqDese
 addEventListener("online",()=>{try{if(PQ.jobs.some(j=>j.estado==="erro"))pqDesenha()}catch(e){}});
 
 /* ===== 4. coluna ===== */
-{const _ar166=cr137Arruma;cr137Arruma=function(){const r=_ar166.apply(this,arguments);try{const cp=cr137Cp();if(cp)cp.setAttribute("data-ph","Comece a escrever. Toque no texto e depois em + para foto, gráfico, citação ou lista, ou use ## título, > citação, - lista.")}catch(e){}return r}}
 function cr166ColTit(){const t=$("#layer > .ed132 #ed132-tit");if(!t)return;$("#layer > .ed132 .ed132-pp")?.remove();t.classList.add("cr166-erc");
   let p=$("#layer > .ed132 .cr166-er");if(!p){p=document.createElement("p");p.className="cr166-er";p.setAttribute("role","alert");p.textContent="Dê um título à coluna para publicar.";(t.parentElement.querySelector(".cr137-tl")||t).insertAdjacentElement("afterend",p)}
   try{t.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}setTimeout(()=>{try{t.focus({preventScroll:true})}catch(e){}},60)}

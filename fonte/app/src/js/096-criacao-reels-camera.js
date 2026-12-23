@@ -19,15 +19,12 @@ function rcPodePular(vd,o){try{if(!vd||!vd.blob||o.mudo||vd.boomF)return false;c
   if((o.ini||0)>.05||(o.fim||0)<dur-.15)return false;if(Math.abs((o.z||1)-1)>.01||Math.abs(o.ox||0)>.004||Math.abs(o.oy||0)>.004)return false;
   const t=String(vd.blob.type||"").split(";")[0],alvo=vidMime().split(";")[0];if(!(t==="video/mp4"||(t&&t===alvo)))return false;
   if(vd.blob.size>vidMB*.9||vd.blob.size/dur>700000)return false;return true}catch(e){return false}}
-{const _vf96=vidFinal;vidFinal=async function(vd,o){if(rcPodePular(vd,o))return {blob:vd.blob,mime:String(vd.blob.type||"video/mp4").split(";")[0],ini:0,fim:+vd.dur,orig:true};return _vf96.apply(this,arguments)}}
 
 /* ===== 3) câmera: anel de progresso ao gravar, toque duplo para virar e zoom ===== */
 function rcAnel(max){rcAnelFim();const sh=$("#layer .ce-shut");if(!sh)return;const n=max<=1.5?1:Math.min(15,Math.round(max)),Rr=46,C=2*Math.PI*Rr,seg=C/n,gap=n>1?2:0;
   sh.classList.add("rc-anel");sh.insertAdjacentHTML("beforeend",`<svg class="rc-ring" viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="rc-mk" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><circle cx="50" cy="50" r="${Rr}" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="${(seg-gap).toFixed(2)} ${gap}"/></mask></defs><circle class="rc-rt" cx="50" cy="50" r="${Rr}" mask="url(#rc-mk)"/><circle class="rc-rp" cx="50" cy="50" r="${Rr}" mask="url(#rc-mk)" stroke-dasharray="0 ${C.toFixed(1)}"/></svg>`);
   const p=sh.querySelector(".rc-rp"),t0=Date.now();const laco=()=>{if(!p.isConnected)return;const f=Math.min(1,(Date.now()-t0)/(max*1000));p.setAttribute("stroke-dasharray",`${(f*C).toFixed(1)} ${C.toFixed(1)}`);sh.style.setProperty("--rcp",f);if(f<1)requestAnimationFrame(laco)};laco()}
 function rcAnelFim(){document.querySelectorAll("#layer .rc-ring").forEach(x=>x.remove());document.querySelectorAll("#layer .ce-shut.rc-anel").forEach(x=>x.classList.remove("rc-anel"))}
-{const _gi96=camGravaIni;camGravaIni=function(max){const r=_gi96.apply(this,arguments);if(r){rcAnel(max);$("#layer .ce")?.classList.add("rc-gravando")}return r}}
-{const _gf96=camGravaFim;camGravaFim=function(){rcAnelFim();$("#layer .ce")?.classList.remove("rc-gravando");return _gf96.apply(this,arguments)}}
 /* aviso curto dentro da câmera (não cobre o botão como o toast) */
 /* "Abrindo o vídeo…" some quando o vídeo abre */
 /* toque duplo vira a câmera; pinça faz zoom quando o aparelho deixa */
@@ -45,7 +42,6 @@ function rcZoomUI(){const box=$("#rc-zoom");let tr=null,cap=null;try{tr=CAM.s&&C
 function rcZoomRotulo(){const l=$("#rc-zl");if(l&&RC.zoom)l.textContent=(RC.zoom.v/(RC.zoom.min||1)).toFixed(1).replace(".",",").replace(",0","")+"×"}
 function rcZoomPoe(z){const Z=RC.zoom;if(!Z)return;Z.v=Math.max(Z.min,Math.min(Z.max,z));const r=$("#rc-zoom input");if(r)r.value=Z.v;rcZoomRotulo();if(Z.pend)return;Z.pend=true;
   requestAnimationFrame(()=>{Z.pend=false;try{Z.tr.applyConstraints({advanced:[{zoom:Z.v}]}).catch(()=>{})}catch(e){}})}
-{const _cl96=camLiga;camLiga=async function(){const r=await _cl96.apply(this,arguments);try{rcZoomUI()}catch(e){}return r}}
 function rcCamExtra(el){let rail=el.querySelector(".ce-rail");if(!rail){el.insertAdjacentHTML("beforeend",`<div class="ce-rail rc-rail"></div>`);rail=el.querySelector(".ce-rail")}
   el.insertAdjacentHTML("beforeend",`<div class="rc-zoom" id="rc-zoom" hidden><input type="range" min="1" max="2" step="0.1" value="1" aria-label="Zoom"><b id="rc-zl">1×</b></div>`);
   el.querySelector("#rc-zoom input").addEventListener("input",e=>rcZoomPoe(+e.target.value));rcGestosCam(el.querySelector("#ce-cv"));rcZoomUI()}

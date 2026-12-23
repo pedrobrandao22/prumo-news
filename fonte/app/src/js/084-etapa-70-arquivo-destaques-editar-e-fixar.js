@@ -1,6 +1,9 @@
 /* ---------- Etapa 70: arquivo, destaques, editar e fixar ---------- */
 var V5={on:null},DEST={},ARQ=null;
-function v5Testa(){}
+function v5Testa(...a){
+  /* 088 */ const v5Testa$1=async function(){if(V5.on!==null||!SB||!S.uid)return V5.on;try{const r=await SB.from("destaques").select("id").limit(1);
+  if(!r.error)V5.on=true;else if(/does not exist|PGRST205|PGRST106|42P01|Could not find the table|schema cache/i.test(String(r.error.message||"")+" "+String(r.error.code||"")))V5.on=false}catch(e){}return V5.on};
+  return v5Testa$1.apply(this,a)}
 async function pubAssinaLista(l){const now=Date.now(),fs=[],vs=[];l.forEach(x=>{(x.fotos||[]).forEach(p=>{const c=PUB.urls[p];if(!c||c.exp<now+600e3)fs.push(p)});const v=x.estilo&&x.estilo.video;if(v){const c=PUB.urls[v];if(!c||c.exp<now+600e3)vs.push(v)}});
   try{if(fs.length){const r=await SB.storage.from("fotos").createSignedUrls(fs,6*3600);(r.data||[]).forEach(d=>{if(d&&d.signedUrl)PUB.urls[d.path]={u:d.signedUrl,exp:now+6*3600e3}})}
     if(vs.length){const r=await SB.storage.from("videos").createSignedUrls(vs,6*3600);(r.data||[]).forEach(d=>{if(d&&d.signedUrl)PUB.urls[d.path]={u:d.signedUrl,exp:now+6*3600e3}})}}catch(e){}}
@@ -10,7 +13,9 @@ async function destCarregar(u){if(!(await v5Testa()))return [];try{const r=await
   const ds=(r.data||[]).filter(d=>Array.isArray(d.itens));const ids=[...new Set(ds.flatMap(d=>d.itens))];let st=[];
   if(ids.length){const q=await SB.from("publicacoes").select("*").in("id",ids);st=(q.data||[]).map(pubNorm)}const by={};st.forEach(x=>by[x.id]=x);
   ds.forEach(d=>{d.stories=d.itens.map(i=>by[i]).filter(Boolean)});DEST[u]=ds.filter(d=>d.stories.length||d.dono===S.uid);await pubAssinaLista(st);return DEST[u]}catch(e){return DEST[u]||[]}}
-function destCapa(){}
+function destCapa(...a){
+  /* 088 */ const destCapa$1=function(d){const x=(d.capa&&d.stories.find(s=>s.id===d.capa))||d.stories[0];const f=x&&x.fotos[0]&&pubUrl(x.fotos[0]);return f?`<img src="${pubSrc(f)}" alt="">`:`<span style="background:${pubFundo(x&&x.estilo&&x.estilo.fundo)}"></span>`};
+  return destCapa$1.apply(this,a)}
 /* lista especial no visualizador de stories ("_u:~…") */
 
 function stLista(...a){
@@ -26,10 +31,13 @@ function abrirDestaque(...a){
 /* arquivo dos seus stories */
 async function arqCarregar(){try{const r=await SB.from("publicacoes").select("*").eq("autor",S.uid).eq("tipo","story").order("at",{ascending:false}).limit(200);if(r.error)return ARQ||[];ARQ=(r.data||[]).map(pubNorm);await pubAssinaLista(ARQ);return ARQ}catch(e){return ARQ||[]}}
 async function abrirArquivo(){if($("#layer").innerHTML)closeLayer();PFV={u:S.uid,modo:"arq"};$("#layer").innerHTML=`<div class="pfv pfv-arq" role="dialog" aria-modal="true" aria-label="Arquivo de giros"></div>`;if(pushH())HST++;arqDesenha();await arqCarregar();arqDesenha()}
-function arqDesenha(){const el=$("#layer .pfv-arq");if(!el)return;const l=ARQ||[];let dia="";
+function arqDesenha(...a){
+  /* 084 */ const arqDesenha$0=function(){const el=$("#layer .pfv-arq");if(!el)return;const l=ARQ||[];let dia="";
   el.innerHTML=`<div class="pfv-h"><button type="button" class="icbtn" data-pfvolta aria-label="Voltar"><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b>Arquivo de giros<small>só você vê</small></b><span class="sp"></span></div>
     <div class="pfv-sc">${ARQ===null?`<p class="hint" style="padding:20px">Carregando…</p>`:!l.length?`<div class="pf-vz"><b>Nenhum giro ainda</b><span>Seus giros ficam guardados aqui depois das 24 horas (por 30 dias, ou para sempre se estiverem num destaque).</span></div>`:`<div class="pf-grade arq-grade">${l.map((x,i)=>{const f=x.fotos[0]&&pubUrl(x.fotos[0]);const d=new Date(x.at);const lab=d.toLocaleDateString("pt-BR",{day:"numeric",month:"short"});const novo=lab!==dia;dia=lab;
-      return `<button type="button" class="pf-t arq-t" data-arqi="${i}">${f?`<img src="${pubSrc(f)}" alt="" loading="lazy">`:`<span class="pf-tx" style="background:${pubFundo(x.estilo&&x.estilo.fundo)}">${esc(String(x.texto||"").slice(0,60))}</span>`}${novo?`<i class="arq-d"><b>${d.getDate()}</b>${esc(d.toLocaleDateString("pt-BR",{month:"short"}).replace(".",""))}</i>`:""}${x.estilo&&x.estilo.video?`<i class="pf-ic">▶</i>`:""}${(x.expira||0)>Date.now()?`<i class="arq-ativo">no ar</i>`:""}</button>`}).join("")}</div>`}</div>`}
+      return `<button type="button" class="pf-t arq-t" data-arqi="${i}">${f?`<img src="${pubSrc(f)}" alt="" loading="lazy">`:`<span class="pf-tx" style="background:${pubFundo(x.estilo&&x.estilo.fundo)}">${esc(String(x.texto||"").slice(0,60))}</span>`}${novo?`<i class="arq-d"><b>${d.getDate()}</b>${esc(d.toLocaleDateString("pt-BR",{month:"short"}).replace(".",""))}</i>`:""}${x.estilo&&x.estilo.video?`<i class="pf-ic">▶</i>`:""}${(x.expira||0)>Date.now()?`<i class="arq-ativo">no ar</i>`:""}</button>`}).join("")}</div>`}</div>`};
+  /* 104 */ const arqDesenha$1=function(){const r=arqDesenha$0.apply(this,arguments);try{ar104Marca($("#layer .pfv-arq"),"[data-arqi]",b=>(ARQ||[])[+b.dataset.arqi])}catch(e){}return r};
+  return arqDesenha$1.apply(this,a)}
 /* editar a legenda, fixar */
 async function pubEditar(id,txt){const x=pubDe(id);if(!x)return;const r=await SB.from("publicacoes").update({texto:txt}).eq("id",id);if(r&&r.error){toast("Não deu para salvar agora.");return}x.texto=txt;x.editado=Date.now();toast("Legenda atualizada");
   const el=document.getElementById("p-u:"+id);if(el){try{el.outerHTML=pubPostHTML(x);const n=document.getElementById("p-u:"+id);if(n){wireTracks(n);updateSocial("u:"+id)}}catch(e){}}if(typeof avisarMencoes==="function"&&txt)pubAvisarMencoes(id,txt,"post")}
@@ -38,8 +46,11 @@ async function pubFixar(id){const x=pubDe(id);if(!x)return;const on=!x.fixado;if
 /* Conta: Arquivo */
 /* folhas: destacar, novo destaque, editar destaque */
 function destEscolher(storyId){const ds=DEST[S.uid]||[];sheet("Destacar",`<div class="opt">${ds.map(d=>`<button type="button" data-destpor="${esc(d.id)}" data-st="${esc(storyId)}">${esc(d.nome)}<span>${(d.itens||[]).includes(storyId)?"já está aqui · toque para tirar":d.itens.length+" "+(d.itens.length===1?"story":"stories")}</span></button>`).join("")}<button type="button" data-destnovo data-st="${esc(storyId)}">＋ Novo destaque</button></div>`)}
-async function destNovo(pre){const l=await arqCarregar();if(!l.length){toast("Publique um giro primeiro.");return}const sel=new Set(pre?[pre]:[]);
-  sheet("Novo destaque",`<input class="field" id="dest-nome" maxlength="30" placeholder="Nome do destaque" value="Destaque"><p class="hint">Escolha os giros:</p><div class="dest-pick">${l.map(x=>{const f=x.fotos[0]&&pubUrl(x.fotos[0]);return `<button type="button" class="dest-o" data-destsel="${esc(x.id)}" aria-pressed="${sel.has(x.id)}">${f?`<img src="${pubSrc(f)}" alt="">`:`<span style="background:${pubFundo(x.estilo&&x.estilo.fundo)}"></span>`}<i></i></button>`}).join("")}</div>`,`<button type="button" class="btn" data-destcriar>Criar destaque</button>`)}
+function destNovo(...a){
+  /* 084 */ const destNovo$0=async function(pre){const l=await arqCarregar();if(!l.length){toast("Publique um giro primeiro.");return}const sel=new Set(pre?[pre]:[]);
+  sheet("Novo destaque",`<input class="field" id="dest-nome" maxlength="30" placeholder="Nome do destaque" value="Destaque"><p class="hint">Escolha os giros:</p><div class="dest-pick">${l.map(x=>{const f=x.fotos[0]&&pubUrl(x.fotos[0]);return `<button type="button" class="dest-o" data-destsel="${esc(x.id)}" aria-pressed="${sel.has(x.id)}">${f?`<img src="${pubSrc(f)}" alt="">`:`<span style="background:${pubFundo(x.estilo&&x.estilo.fundo)}"></span>`}<i></i></button>`}).join("")}</div>`,`<button type="button" class="btn" data-destcriar>Criar destaque</button>`)};
+  /* 104 */ const destNovo$1=async function(){const r=await destNovo$0.apply(this,arguments);try{ar104Marca(document.querySelector(".sheet .dest-pick")?.closest(".sheet"),"[data-destsel]",b=>(ARQ||[]).find(x=>String(x.id)===b.dataset.destsel))}catch(e){}return r};
+  return destNovo$1.apply(this,a)}
 async function destSalvar(d,mud){const r=await SB.from("destaques").update(mud).eq("id",d.id);if(r&&r.error){toast("Não deu para salvar o destaque.");return false}Object.assign(d,mud);await destCarregar(S.uid);if(VIEW==="me")renderMe();return true}
 document.addEventListener("click",async e=>{const t=e.target;if(!t.closest)return;let b;const pare=()=>{e.stopPropagation();e.preventDefault()};
   if(b=t.closest("[data-pfdest]")){pare();abrirDestaque(b.dataset.pfdest,b.dataset.dono);return}

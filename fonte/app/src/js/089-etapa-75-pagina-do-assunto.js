@@ -1,6 +1,7 @@
 /* ---------- Etapa 75: página do assunto ---------- */
 function asNorm(x){return norm(String(x||""))}
-function asDados(sub){const k=asNorm(sub);if(!FEED||!k)return null;
+function asDados(...a){
+  /* 089 */ const asDados$0=function(sub){const k=asNorm(sub);if(!FEED||!k)return null;
   const agora=(FEED.pautas||[]).filter(p=>asNorm(p.subtema)===k).sort((a,b)=>tms(ultimaAtualizacao(b)||b.hora)-tms(ultimaAtualizacao(a)||a.hora));
   const ids=new Set(agora.map(p=>p.id));const antes=(FEED.dormentes||[]).filter(d=>asNorm(d.subtema)===k&&!ids.has(d.id)).sort((a,b)=>tms(b.ultima)-tms(a.ultima));
   const sec=(agora[0]&&secOf(agora[0]))||(antes[0]&&antes[0].secao)||"politica";
@@ -12,7 +13,13 @@ function asDados(sub){const k=asNorm(sub);if(!FEED||!k)return null;
   /* manchete da mesma história: só a mais recente de cada dia (as atualizações ficam todas) */
   {const ja=new Set();for(let i=0;i<ev.length;i++){const x=ev[i];if(!x.tit)continue;const k=x.ref+"|"+_FDSP.format(new Date(x.t));if(ja.has(k)){ev.splice(i,1);i--}else ja.add(k)}}
   const lidas=Object.values(HIST||{}).filter(h=>h&&h.tema&&(agora.some(p=>temaDe(p)===h.tema)||antes.some(d=>d.tema===h.tema))).length;
-  return {sub,sec,agora,antes,ev:ev.slice(0,40),lidas}}
+  return {sub,sec,agora,antes,ev:ev.slice(0,40),lidas}};
+  /* 168 */ const asDados$1=function(){const d=asDados$0.apply(this,arguments);try{if(!d||!Array.isArray(d.ev))return d;const fica=[];
+    /* da mais nova para a mais antiga (já vem assim): some a que conta o mesmo fato de uma que ficou; se o valor em reais mudou, a que ficou leva "número corrigido" */
+    d.ev.forEach(x=>{const igual=fica.find(f=>cm168Mesmo(f,x));
+      if(igual){const ra=cm168Tk(igual.txt,CM168_RS).map(v=>v.replace(/\s/g,"")),rb=cm168Tk(x.txt,CM168_RS).map(v=>v.replace(/\s/g,""));if(ra.length&&rb.length&&!rb.every(v=>ra.includes(v)))igual.cm168c=1;return}fica.push(x)});
+    fica.forEach(x=>{if(x.cm168c&&String(x.tema).indexOf("número corrigido")<0)x.tema=(x.tema?x.tema+" · ":"")+"número corrigido"});d.ev=fica}catch(e){}return d};
+  return asDados$1.apply(this,a)}
 function asDia(t){const s=new Date(t).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"short",timeZone:"America/Sao_Paulo"}).replace(".","");return s.charAt(0).toUpperCase()+s.slice(1)}
 function asDesenha(){const el=$("#layer .pfv-as");if(!el)return;const d=asDados(el.dataset.sub);
   if(!d){el.innerHTML="";return}let dia="";const cor=secCor(d.sec);

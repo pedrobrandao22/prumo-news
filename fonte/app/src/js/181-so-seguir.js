@@ -110,10 +110,6 @@ if(typeof abrirAddAmigos==="function"){const _ad=abrirAddAmigos;abrirAddAmigos=f
 /* ===== 3. Atividade: pedidos para seguir ===== */
 
 /* ===== 4. Ajustes do app › Privacidade: "Perfil fechado" ===== */
-{const _aj=ajustesHTML;ajustesHTML=function(){let h=_aj.apply(this,arguments);try{if(!sg181On())return h;const f=!SG181.aberto;
-  const row=`<div class="sg181-pf"><span><b>Perfil fechado</b><small>${f?"Quem quiser seguir você pede e você aprova. Quem não segue vê só o seu nome, a foto e os números.":"Desligado: qualquer membro pode seguir você e ver o que você publica."} Colunas “Para todos” continuam abertas.</small></span><button type="button" class="tl142-sw${f?" on":""}" role="switch" aria-checked="${f}" aria-label="Perfil fechado" data-sg181fech><i></i></button></div>`;
-  if(h.indexOf('<div class="card tl142-priv"><b>Privacidade</b>')>=0)h=h.replace('<div class="card tl142-priv"><b>Privacidade</b>','<div class="card tl142-priv"><b>Privacidade</b>'+row);
-  else h+=`<div class="card tl142-priv"><b>Privacidade</b>${row}</div>`}catch(e){}return h}}
 
 /* ===== 5. criar: sem escolha de público no post; coluna "Para todos" ou "Só para quem me segue" ===== */
 const SG181_COLTX={amigos:"Qualquer membro do Prumo pode ler, curtir e comentar, mesmo com o perfil fechado.",seguidores:"Só quem segue você pode ler e comentar."};

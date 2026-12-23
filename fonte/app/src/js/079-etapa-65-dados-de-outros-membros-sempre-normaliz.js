@@ -27,7 +27,5 @@ function pubLimpa(...a){
   /* 136 */ const pubLimpa$3=function(x){const p=x&&x.publico;const r=pubLimpa$2.apply(this,arguments);if(p==="publico"&&x&&x.tipo==="post")x.publico="publico";return r};
   /* 181 */ const pubLimpa$4=function(x){const p=x&&x.publico;const r=pubLimpa$3.apply(this,arguments);if(p==="todos"&&x)x.publico="todos";return r};
   return pubLimpa$4.apply(this,a)}
-{const _ui65=usItensHTML;usItensHTML=function(x){try{pubLimpa(x)}catch(e){return ""}return _ui65.apply(this,arguments)}}
 pubFundo=function(i){const n=PUB_FUNDOS.length,k=((Math.floor(+i)||0)%n+n)%n,f=PUB_FUNDOS[k];return `linear-gradient(160deg,${f[0]},${f[1]})`};
-{const _mc65=montarCmts;montarCmts=function(){const by=_mc65.apply(this,arguments);try{Object.values(by).forEach(l=>Array.isArray(l)&&l.forEach(c=>{if(c&&typeof c.texto!=="string")c.texto=strs(c.texto,2000)}))}catch(e){}return by}}
 

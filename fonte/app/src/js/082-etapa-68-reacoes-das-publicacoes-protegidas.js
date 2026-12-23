@@ -1,11 +1,16 @@
 /* ---------- Etapa 68: reações das publicações protegidas ---------- */
 var _gm68base;var PS={on:null,lk:{},cm:{},vt:{},cid:{},t:0,uid:null,migrou:false};
 const psPub=k=>{const m=/^us?:([0-9a-f-]{36})/i.exec(String(k||""));return m?m[1]:null};
-async function psCarregar(){if(!SB||!S.uid||!S.membro)return;try{const r=await SB.from("pub_reacoes").select("pub,uid,tipo,chave,valor,at").limit(5000);if(r.error){PS.on=false;return}
+function psCarregar(...a){
+  /* 082 */ const psCarregar$0=async function(){if(!SB||!S.uid||!S.membro)return;try{const r=await SB.from("pub_reacoes").select("pub,uid,tipo,chave,valor,at").limit(5000);if(r.error){PS.on=false;return}
   const lk={},cm={},vt={},cid={};(r.data||[]).forEach(x=>{if(x.tipo==="curtida")(lk[x.pub]=lk[x.pub]||new Set()).add(x.uid);
     else if(x.tipo==="comentario"){const v=x.valor||{};(cm[x.pub]=cm[x.pub]||[]).push({id:x.chave,uid:x.uid,pid:"u:"+x.pub,texto:typeof v.texto==="string"?v.texto.slice(0,2000):"",at:+x.at||0,_ps:1});cid[x.chave]=x.pub}
     else if(x.tipo==="voto"){(vt[x.chave]=vt[x.chave]||{})[x.uid]=x.valor&&x.valor.v!==undefined?x.valor.v:x.valor}});
-  Object.assign(PS,{on:true,lk,cm,vt,cid,uid:S.uid,t:Date.now()});psMigra();psRedesenha()}catch(e){PS.on=false}}
+  Object.assign(PS,{on:true,lk,cm,vt,cid,uid:S.uid,t:Date.now()});psMigra();psRedesenha()}catch(e){PS.on=false}};
+  /* 085 */ const psCarregar$1=async function(){const r=await psCarregar$0.apply(this,arguments);clearTimeout(AT._pt);AT._pt=setTimeout(atCarregar,700);return r};
+  /* 104 */ const psCarregar$2=async function(){const r=await psCarregar$1.apply(this,arguments);try{if(PS.on){let m=0;Object.entries(CPEND).forEach(([k,p])=>{const v=p&&p.v,cid=k.split("\u0001")[1];
+  if(v&&String(v.pid||"").indexOf("u:")===0&&Date.now()-p.t>5000&&!(PS.cm[String(v.pid).slice(2)]||[]).some(c=>c.id===cid)){delete CPEND[k];m=1}});if(m){S.cmts=montarCmts(S._cmtDocs);psRedesenha()}}}catch(e){}return r};
+  return psCarregar$2.apply(this,a)}
 function psRedesenha(){try{document.querySelectorAll("#posts .upost[data-pid]").forEach(a=>updateSocial(a.dataset.pid));S._reCmt&&S._reCmt();const b=$("#layer .us2-its"),x=ST&&ST.itens&&ST.itens[ST.i];if(b&&x&&x.estilo)b.innerHTML=usItensHTML(x)}catch(e){}}
 function psOuvir(){try{if(!SB.channel||psOuvir.ok)return;psOuvir.ok=1;const ch=SB.channel("reac-"+Math.random().toString(36).slice(2,7));ch.on("postgres_changes",{event:"*",schema:"public",table:"pub_reacoes"},p=>{if(p&&p.table&&p.table!=="pub_reacoes")return;clearTimeout(psOuvir.t);psOuvir.t=setTimeout(psCarregar,500)});ch.subscribe()}catch(e){}}
 {const _pc68=pubCarregar;pubCarregar=async function(){const r=await _pc68.apply(this,arguments);if(PUB.on&&PS.on!==false){psOuvir();if(PS.uid!==S.uid||Date.now()-PS.t>8000)await psCarregar()}return r}}
@@ -14,7 +19,6 @@ function psOuvir(){try{if(!SB.channel||psOuvir.ok)return;psOuvir.ok=1;const ch=S
   const likes=[...new Set([...(r.likes||[]),...[...(PS.lk[id]||[])].filter(u=>ehVisivel(u))])];const ids=new Set((PS.cm[id]||[]).map(c=>c.id));
   const cm=(r.cm||[]).filter(c=>!ids.has(c.id)).concat((PS.cm[id]||[]).filter(c=>ehVisivel(c.uid)&&!(CPEND[c.uid+"\u0001"+c.id]&&CPEND[c.uid+"\u0001"+c.id].v===null))).sort((a,b)=>a.at-b.at);return {likes,cm}}}
 {const _vd68=votosDe;votosDe=function(k){const r=_vd68.apply(this,arguments);if(!PS.on||!psPub(k))return r;const o={...r};Object.entries(PS.vt[k]||{}).forEach(([u,v])=>{if(ehVisivel(u))o[u]=v});return o}}
-{const _mv68=meuVoto;meuVoto=function(k){if(PS.on&&psPub(k)&&PS.vt[k]&&PS.vt[k][S.uid]!==undefined)return PS.vt[k][S.uid];return _mv68.apply(this,arguments)}}
 /* escrita: vai para a tabela */
 {const _gm68=gravarMapa;_gm68base=_gm68;gravarMapa=function(path,campo,k,val,corpo){const m=/^(curtidas|comentarios|votos)\/(.+)$/.exec(path||"");if(!m||corpo||!PS.on||m[2]!==S.uid)return _gm68.apply(this,arguments);
   const col=m[1];

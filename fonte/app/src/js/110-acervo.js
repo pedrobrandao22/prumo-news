@@ -3,24 +3,22 @@
 
 /* ===== 1) fotos do acervo guardadas no próprio site (acervo/…webp): mesma foto, arquivo leve e local ===== */
 var ACV_LOC=null,ACV_LOCK="";
-function acvLocais(){const A=FOTOS_ARQ,k=(A&&A.gerado)||"";if(ACV_LOC&&ACV_LOCK===k)return ACV_LOC;const m=new Map();
+function acvLocais(...a){
+  /* 110 */ const acvLocais$0=function(){const A=FOTOS_ARQ,k=(A&&A.gerado)||"";if(ACV_LOC&&ACV_LOCK===k)return ACV_LOC;const m=new Map();
   const add=f=>{if(f&&typeof f.url==="string"&&typeof f.local==="string"&&/^acervo\/[\w\/.-]+\.(?:webp|jpe?g)$/i.test(f.local)&&!/\.\./.test(f.local)){try{m.set(f.url,new URL(f.local,location.href).href)}catch(e){}}};
   try{if(A){Object.values(A.pessoas||{}).forEach(x=>(x&&Array.isArray(x.fotos)?x.fotos:[]).forEach(add));Object.values(A.assuntos||{}).forEach(x=>(x&&Array.isArray(x.fotos)?x.fotos:[]).forEach(add));Object.values(A.temas||{}).forEach(l=>Array.isArray(l)&&l.forEach(add))}}catch(e){}
-  ACV_LOC=m;ACV_LOCK=k;return m}
-const _acvFotoSrc=fotoSrc,_acvFotoMini=fotoMini,_acvFotoImg=fotoImg;
+  ACV_LOC=m;ACV_LOCK=k;return m};
+  /* 213 */ const acvLocais$1=function(){const m=acvLocais$0.apply(this,arguments);try{const E=FT213_ESC&&FT213_ESC.mapa;if(E)for(const k in E){const f=E[k];
+  if(f&&typeof f.url==="string"&&typeof f.local==="string"&&!m.has(f.url)&&/^acervo\/[\w\/.-]+\.(?:webp|jpe?g)$/i.test(f.local)&&!/\.\./.test(f.local)){try{m.set(f.url,new URL(f.local,location.href).href)}catch(e){}}}}catch(e){}return m};
+  return acvLocais$1.apply(this,a)}
+const _acvFotoSrc=fotoSrc,_acvFotoImg=fotoImg;
 fotoSrc=function(u){const l=acvLocais().get(u);return l||_acvFotoSrc.apply(this,arguments)};
-fotoMini=function(u){const l=acvLocais().get(u);return l||_acvFotoMini.apply(this,arguments)};
+
 /* se o arquivo local falhar, a reserva é a miniatura da fonte (não o original pesado) */
 fotoImg=function(f){const h=_acvFotoImg.apply(this,arguments);try{if(f&&acvLocais().has(f.url)){const rem=_acvFotoSrc(f.url);return h.replace(`data-orig="${escU(f.url)}"`,`data-orig="${escU(rem)}"`)}}catch(e){}return h};
 
 /* escolha da foto de arquivo: pessoa no título (senão no subtítulo) > assunto no título (senão na tag/tema/subtítulo) > subtema > padrão da seção.
    "foto_arquivo":"tema" continua tirando o retrato (morte, prisão…). Igual a tools/paginas.py (fa_listas). */
-faListas=function(p,A){const L=[],T=A.temas||{},sec=secOf(p),n=p.neutro||{},tit=String(n.titulo||""),sub=typeof p.subtitulo==="string"?p.subtitulo:"",
-    extra=[p.tag,p.tema].filter(x=>typeof x==="string"&&x).join(" · ");
-  const pega=l=>{if(Array.isArray(l)&&l.length&&L.indexOf(l)<0)L.push(l)};
-  if(p.foto_arquivo!=="tema"){const pe=faPessoa(tit,A)||(sub?faPessoa(sub,A):null);if(pe)pega(pe.fotos)}
-  const as=faAssunto(tit,A,sec)||(extra?faAssunto(extra,A,sec):null)||(sub?faAssunto(sub,A,sec):null);if(as)pega(as.fotos);
-  pega(T[sec+"/"+(p.subtema||"")]);pega(T[(A.padrao||{})[sec]]);return L};
 
 /* ===== 2) séries históricas (series/<id>.json, gravadas pelo robô dos indicadores) ===== */
 var ACV_SER=(function(){try{const x=JSON.parse(localStorage.getItem("prumo-series")||"{}");return x&&typeof x==="object"?x:{}}catch(e){return {}}})(),ACV_SERT={};

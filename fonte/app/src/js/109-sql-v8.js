@@ -14,10 +14,14 @@ const v8Erro=r=>{const e=r&&r.error;return e?String(e.code||"")+" "+String(e.mes
 /* ===== 1. foto de perfil ===== */
 /* avatar() (js/001) pergunta aqui primeiro: com foto, a foto; sem foto, as iniciais de sempre */
 var AV8={pede:new Set(),falhou:{},t:0};
-function av8(uid){try{const m=S.membros&&S.membros[uid],f=m&&typeof m.foto==="string"?m.foto:"";if(!f)return "";
+function av8(...a){
+  /* 109 */ const av8$0=function(uid){try{const m=S.membros&&S.membros[uid],f=m&&typeof m.foto==="string"?m.foto:"";if(!f)return "";
     const ini=esc((nomeDe(uid)[0]||"?").toUpperCase()),u=pubUrl(f);
     if(!u){av8Pede(f);return `<span class="av" data-avf="${esc(f)}" style="background:${corDe(uid)}">${ini}</span>`}
-    return `<span class="av av8" data-avf="${esc(f)}" style="background:${corDe(uid)}"><img src="${pubSrc(u)}" alt="" decoding="async"></span>`}catch(e){return ""}}
+    return `<span class="av av8" data-avf="${esc(f)}" style="background:${corDe(uid)}"><img src="${pubSrc(u)}" alt="" decoding="async"></span>`}catch(e){return ""}};
+  /* 123 */ const av8$1=function(uid){let r=av8$0.apply(this,arguments);if(r||!uid||S.membros[uid])return r;const p=CS123.pess[uid];if(!p||!p.foto)return r;
+  S.membros[uid]={nome:p.nome,foto:p.foto};try{r=av8$0.call(this,uid)}finally{delete S.membros[uid]}return r};
+  return av8$1.apply(this,a)}
 function av8Pede(f){if((AV8.falhou[f]||0)>Date.now()-300e3)return;AV8.pede.add(f);clearTimeout(AV8.t);AV8.t=setTimeout(av8Assina,60)}
 async function av8Assina(){const l=[...AV8.pede];AV8.pede.clear();if(!l.length||!SB)return;const now=Date.now();
   try{const r=await SB.storage.from("fotos").createSignedUrls(l,6*3600);(r.data||[]).forEach(d=>{if(d&&d.signedUrl)PUB.urls[d.path]={u:d.signedUrl,exp:now+6*3600e3}})}catch(e){}
@@ -119,7 +123,6 @@ function cc8Ouvir(){try{if(!SB.channel||cc8Ouvir.ok)return;cc8Ouvir.ok=1;const c
 AT.cc8=[];
 async function at8Carregar(){if(!V8.on||!SB||!S.uid)return;try{const desde=Date.now()-30*864e5;const r=await SB.from("com_curtidas").select("autor,cid,pub,uid,at").eq("autor",S.uid).gt("at",desde).order("at",{ascending:false}).limit(500);
   if(!r.error)AT.cc8=(r.data||[]).filter(x=>x.uid!==S.uid)}catch(e){}}
-{const _ac8=atCarregar;atCarregar=async function(){const r=await _ac8.apply(this,arguments);if(V8.on){await at8Carregar();atDot();atRedesenha()}return r}}
 function at8Coment(x){if(x.pub){const c=(PS.cm&&PS.cm[x.pub]||[]).find(c=>c.id===x.cid&&c.uid===S.uid);return c?{texto:c.texto,pid:"u:"+x.pub}:{texto:"",pid:"u:"+x.pub}}
   const d=(S._cmtDocs||[]).find(([u])=>u===S.uid),v=d&&d[1]&&d[1].itens&&d[1].itens[x.cid];return v&&v.pid?{texto:String(v.texto||""),pid:v.pid}:null}
 

@@ -26,14 +26,9 @@ try{Object.keys(FT169_TEMA).forEach(k=>{if(FT169_TEMA[k])FT157_TEMA[k]=FT169_TEM
 try{FT157_BLOQ.push("brasil barragem de 3 marias","selo postal","postage stamp","stamp of ","francobollo","arbitro futebol apontando estadio")}catch(e){}
 /* jogo fora do Brasil: o resumo diz onde é */
 var FT169_FORA_ESP=/(Col[oô]mbia|Barranquilla|Bogot[aá]|Medell[ií]n|Uruguai|Montevid[eé]u|Paraguai|Assun[cç][aã]o|Chile|Santiago do Chile|Peru\b|Lima\b|Equador|Quito|Guayaquil|Bol[ií]via|La Paz|M[eé]xico|Arábia|Riad|Catar|Doha|Singapura|Jap[aã]o|T[oó]quio|Estados Unidos|\bEUA\b|Espanha|Madri|Portugal|Lisboa|Inglaterra|Londres|It[aá]lia|Fran[cç]a|Alemanha|Argentina|Buenos Aires|Avellaneda|La Bombonera)/;
-{const _fo169=ft157Fora;ft157Fora=function(p){if(_fo169.apply(this,arguments))return true;
-  try{if(secOf(p)!=="esportes")return false;const n=p.neutro||{};return FT169_FORA_ESP.test([n.titulo,p.subtitulo].filter(x=>typeof x==="string").join(" · "))}catch(e){return false}}}
 /* incêndio em fábrica/prédio/casa: sem queimada no mato nem simulação de acidente aéreo */
 var FT169_INC_MATO=/(florest|queimad|wildfire|forest|bush ?fire|cerrado|vegetac|brigadist|crash|hercules|c-130|aircraft)/;
 function ft169IncOk(f,tit){return /([Ff]loresta|[Qq]ueimad|[Mm]ato\b|[Vv]egeta|[Cc]errado|[Pp]antanal|[Aa]maz[oô]nia|[Rr]eserva)/.test(tit)||!FT169_INC_MATO.test(ft157Arq(f)+" "+ft157N(f.alt))}
-{const _fl169=faListas;faListas=function(p,A){const L=_fl169.apply(this,arguments);try{
-  const inc=A&&A.assuntos&&A.assuntos["incêndio"],tit=String(((p&&p.neutro)||{}).titulo||"");if(!inc||!Array.isArray(inc.fotos))return L;
-  return L.map(l=>{if(l.ft157o!==inc.fotos)return l;const r=l.filter(f=>ft169IncOk(f,tit));r.ft157o=l.ft157o;return r}).filter(l=>l.length)}catch(e){return L}}}
 
 /* ===== 5. texto alternativo da própria foto ===== */
 function ft169NomeFoto(u){try{u=String(u||"").split("?")[0];const m=u.match(/\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/([^/]+)\//i);return decodeURIComponent(m?m[1]:u.split("/").pop())}catch(e){return ""}}
@@ -68,8 +63,6 @@ function ft169Curto(r,c){const m=/^(Arquivo · |Foto: )(.*)$/.exec(String(r||"")
 {const _cc169=creditoCurto;creditoCurto=function(c){return ft169Curto(_cc169.apply(this,arguments),c)}}
 
 /* ===== 4. página antiga (/m/…) com foto bloqueada: o cartão "Notícia de outra edição" abre sem ela ===== */
-{const _pg169=mt158Pagina;mt158Pagina=function(id){const r=_pg169.apply(this,arguments);try{return Promise.resolve(r).then(pg=>{
-  if(pg&&pg.img&&(ft157Bloq({url:pg.img})||/[Ii]nc[eê]ndio/.test(pg.titulo||"")&&!ft169IncOk({url:pg.img,alt:""},String(pg.titulo||""))))pg.img="";return pg})}catch(e){return r}}}
 
 /* ===== 7. ilustrações de Esportes por competição; etiqueta em maiúsculas ===== */
 function ft169Esporte(d){const r=ft157N(String((d&&d.rotulo)||"")+" "+String((d&&d._alt)||""));

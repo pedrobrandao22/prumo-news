@@ -1,10 +1,13 @@
 /* ---------- Etapa 44: Agenda em story, animações e topo sem faixas ---------- */
 /* círculos sempre na mesma ordem (o visto fica cinza, não vai para o fim) */
-secsStory=function(){return SECS().filter(s=>pautasDa(s.id).length)};
+
 /* Agenda: um dia por tela (até 5 compromissos por tela) */
 var AG_VISTOS=new Set(lsArr("prumo-ag-vistos")) /* 22/12 (revisão): valor antigo ou estragado no aparelho não derruba mais o app */;
-function agPaginas(){let r;try{r=igAgendaItens()}catch(e){return []}const dias={};[...r.H,...r.P].forEach(a=>{(dias[a._d]=dias[a._d]||[]).push(a)});
-  const out=[];Object.keys(dias).sort().slice(0,7).forEach(d=>{const ev=dias[d];for(let k=0;k<ev.length;k+=5)out.push({id:"ag|"+d+"|"+k,d,ev:ev.slice(k,k+5),parte:k/5,partes:Math.ceil(ev.length/5),chave:d+"|"+ev.map(a=>a.texto).join("|").slice(0,120)})});return out}
+function agPaginas(...a){
+  /* 056 */ const agPaginas$0=function(){let r;try{r=igAgendaItens()}catch(e){return []}const dias={};[...r.H,...r.P].forEach(a=>{(dias[a._d]=dias[a._d]||[]).push(a)});
+  const out=[];Object.keys(dias).sort().slice(0,7).forEach(d=>{const ev=dias[d];for(let k=0;k<ev.length;k+=5)out.push({id:"ag|"+d+"|"+k,d,ev:ev.slice(k,k+5),parte:k/5,partes:Math.ceil(ev.length/5),chave:d+"|"+ev.map(a=>a.texto).join("|").slice(0,120)})});return out};
+  /* 101 */ const agPaginas$1=function(){const l=agPaginas$0.apply(this,arguments);return l.slice(0,2)};
+  return agPaginas$1.apply(this,a)}
 function agDiaNome(d){const hoje=hojeSP();if(d===hoje)return "Hoje";if(d===somaDias(hoje,1))return "Amanhã";const x=new Date(d+"T12:00:00Z");const w=x.toLocaleDateString("pt-BR",{weekday:"long",timeZone:"UTC"});return w.charAt(0).toUpperCase()+w.slice(1)}
 function agDataLonga(d){return new Date(d+"T12:00:00Z").toLocaleDateString("pt-BR",{day:"numeric",month:"long",timeZone:"UTC"})}
 

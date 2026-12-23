@@ -40,8 +40,6 @@ function cs123Nomes(){if(!S.uid||!S.achados)return;Object.entries(CS123.pess).fo
 {const _pn=procurarNome;procurarNome=async function(){const meus=Object.keys(CS123.pess).filter(u=>S.achados&&Object.prototype.hasOwnProperty.call(S.achados,u)&&!Object.prototype.propertyIsEnumerable.call(S.achados,u));
   meus.forEach(u=>{try{delete S.achados[u]}catch(e){}});try{return await _pn.apply(this,arguments)}finally{cs123Nomes()}}}
 /* foto de quem só se conhece pelas listas de seguir */
-{const _av=av8;av8=function(uid){let r=_av.apply(this,arguments);if(r||!uid||S.membros[uid])return r;const p=CS123.pess[uid];if(!p||!p.foto)return r;
-  S.membros[uid]={nome:p.nome,foto:p.foto};try{r=_av.call(this,uid)}finally{delete S.membros[uid]}return r}}
 async function cs123Carregar(){if(!V9.on||!SB||!S.uid||!S.membro||CS123.carregando)return;CS123.carregando=true;const eu=S.uid;
   try{const [c,a,b]=await Promise.all([SB.rpc("seg_contagem",{p_uid:eu}),SB.rpc("seg_lista",{p_uid:eu,p_tipo:"seguindo"}),SB.rpc("seg_lista",{p_uid:eu,p_tipo:"seguidores"})]);
     if(S.uid!==eu)return;const antes=[...CS123.sigo].sort().join(),k0=JSON.stringify([CS123.aberto,CS123.segs.map(s=>s.uid)]);
@@ -177,8 +175,6 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;let 
 
 /* ===== 5. criar a coluna ===== */
 /* no "O que você quer publicar?" e nas abas do formulário */
-{const _ih=cn102InicioHTML;cn102InicioHTML=function(){let h=_ih.apply(this,arguments);try{const n=cs123RascLe().length;
-  h=h.replace(/(<div class="cn102-cards">[\s\S]*?)(<\/div>)/,(m,a,z)=>a+`<button type="button" class="cn102-card cs123-cardc" data-cs123ini>${CN102_SVG(CS123_IC.col)}<b>Escrever coluna</b><small>${n?`${n} ${n===1?"rascunho":"rascunhos"} guardado${n===1?"":"s"}`:"Texto longo com título, como um artigo"}</small></button>`+z)}catch(e){}return h}}
 window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#layer [data-cs123ini]");if(!b)return;e.stopPropagation();e.stopImmediatePropagation();e.preventDefault();
   if(typeof ED!=="undefined"&&ED&&ED.env)return;const P=ED&&ED.po,pre=P&&P.cn?{tit:String(P.cn.tit||"").slice(0,90),corpo:String(P.cn.corpo||"")}:P?{corpo:String(P.texto||"")}:{};cs123Comeca(pre)},true);
 function cs123Comeca(pre){if(precisaConta())return;if(PUB.on===false){toast("Publicar ainda não está ligado no Prumo.");return}uso("criar_coluna");

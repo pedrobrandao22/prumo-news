@@ -3,27 +3,74 @@
 var FA_MAP=null,FA_MAPK="",FA_TICK=null,FA_TICKF=null;
 var FA_NOMES=new Map();function faNome(u){const c=FA_NOMES.get(u);if(c!==undefined)return c;const r=faNome0(u);if(FA_NOMES.size>4000)FA_NOMES.clear();FA_NOMES.set(u,r);return r}
 function faNome0(u){try{u=String(u||"").split("?")[0];const m=u.match(/\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/([^/]+)\//i);return decodeURIComponent(m?m[1]:u.split("/").pop()).toLowerCase()}catch(e){return String(u).split("?")[0].split("/").pop().toLowerCase()}}
-function faPessoa(tit,A){const r=ft157AchaEm(A.pessoas,tit,null);return r?r[0]:null}/* 20/11: busca indexada (157); mesmo resultado */
-function faListas(p,A){const L=[],T=A.temas||{},sec=secOf(p),tit=String((p.neutro||{}).titulo||"");
-  const pe=p.foto_arquivo==="tema"?null:faPessoa(tit,A);if(pe&&Array.isArray(pe.fotos)&&pe.fotos.length)L.push(pe.fotos);
-  const as=faAssunto(tit,A,sec);if(as&&Array.isArray(as.fotos)&&as.fotos.length)L.push(as.fotos);
-  const t=T[sec+"/"+(p.subtema||"")];if(Array.isArray(t)&&t.length)L.push(t);
-  const d=T[(A.padrao||{})[sec]];if(Array.isArray(d)&&d.length&&d!==t)L.push(d);return L}
+function faPessoa(...a){
+  /* 043 */ const faPessoa$0=function(tit,A){const r=ft157AchaEm(A.pessoas,tit,null);return r?r[0]:null};
+  /* 149 */ const faPessoa$1=function(tit,A){if(!A||typeof A!=="object"||typeof tit!=="string")return faPessoa$0.apply(this,arguments);
+  let m=MT149_FA.get(A);if(!m){m=new Map();MT149_FA.set(A,m)}const pes=A.pessoas;if(m.pes!==pes){m.clear();m.pes=pes}
+  if(m.has(tit))return m.get(tit);const r=faPessoa$0.call(this,tit,A);if(m.size>600)m.clear();m.set(tit,r);return r};
+  /* 157 */ const faPessoa$2=function(t,A){if(A&&A===FOTOS_ARQ)ft157Prep();return faPessoa$1.apply(this,arguments)};
+  return faPessoa$2.apply(this,a)}/* 20/11: busca indexada (157); mesmo resultado */
+function faListas(...a){
+  /* 187 */ const faListas$4=function(p,A){const L=[];if(!A||!p)return L;if(A===FOTOS_ARQ)ft157Prep();const n=p.neutro||{},tit=String(n.titulo||""),fr=ft157Frase(tit),
+    sub=typeof p.subtitulo==="string"?p.subtitulo:"",extra=[p.tag,p.tema].filter(x=>typeof x==="string"&&x).join(" · "),sec=secOf(p),T=A.temas||{};
+  let fo=null;const fora=()=>{if(fo===null)fo=!!ft157Fora(p);return fo};
+  const ditos=new Set(),esp=sec==="esportes";const pega=(l,lugar)=>{if(!Array.isArray(l))return;const k=l.map(f=>f&&f.url).sort().join("|");const ok=l.filter(f=>faValida(f)&&!ft157Bloq(f)&&!(lugar&&fora()&&ft157Br(f))&&!(lugar&&ft187OutroLugar(f,ditos))&&!(esp&&ft187JogoAlheio(f,tit)));if(ok.length&&!L.some(x=>x.ft187o===k)){ok.ft187o=k;L.push(ok)}};
+  if(p.foto_arquivo!=="tema"||!FT187_TRAGICO.test(tit)||FT187_OBITO.test(fr)){const pe=ft157Pessoa(ft187SemGoverno(fr),A);if(pe)pega(pe.fotos,false)}
+  ft187Lugares(ft187SemGoverno(fr),A).forEach(([nome,ra,br])=>{if(br&&fora())return;ditos.add(nome);(FT187_DENTRO[nome]||[]).forEach(x=>ditos.add(x));const ok=ft187FotosLugar(A,nome,ra).filter(f=>!(esp&&ft187JogoAlheio(f,tit)));if(ok.length&&!L.some(x=>x.ft187n===nome)){ok.ft187n=nome;L.push(ok)}});
+  const md=ft187Mandante(p,fr,A).filter(f=>!ft187JogoAlheio(f,tit));if(md.length)L.push(md);
+  /* assunto: em Esportes, só assunto de esporte (Japão no jogo da Seleção não é Tóquio) e nunca o clube numa final (campo neutro) */
+  /* corretor 21/11 (causa fotos-2): com dois clubes na frase principal, a foto de um clube só entra se ele é o mandante
+     ("Flamengo visita o Palmeiras": Palmeiras); senão nenhum clube (o Maracanã voltava porque a trava de 20/11 ficou no
+     157, que o 187 substitui) */
+  const cl=esp?ft187Clubes(fr,A):[],dois=cl.length>=2,clN=new Set(cl.map(c=>c[2]));
+  if(dois&&!FT187_FINAL.test(fr)&&!fora()){const vm=cl.find(c=>/visitam?\s+(?:o|a)\s+$/.test(fr.slice(0,c[0])));if(vm)pega(vm[2].fotos,true)}
+  const asOk=x=>x&&!(dois&&clN.has(x))&&(sec!=="esportes"||(Array.isArray(x.secoes)&&x.secoes.includes("esportes")&&!FT187_FINAL.test(fr)));
+  /* corretor 21/11 (causa fotos-2): vista de cidade (skyline) só da cidade que o título ou o subtítulo diz (Shenzhen com Pequim) */
+  const ts=tit+" · "+sub;try{for(const t of [fr,extra,sub]){if(!t)continue;const as=faAssunto(t,A,sec);if(asOk(as)){pega((as.fotos||[]).filter(f=>!ft187SkyAlheio(f,ts)),true);break}}}catch(e){}
+  /* tema e padrão da editoria: foto de lugar com nome (Banco Central, Senado) vai por último, para sobrar para a notícia
+     que diz esse lugar (o tomate fica com o supermercado e o Copom com o Banco Central) */
+  const deLugar=f=>FT187_RE.some(x=>x[2].test(ft157Arq(f)));const fin=sec==="esportes"&&FT187_FINAL.test(fr);
+  /* final (campo neutro): nenhum estádio */const tm=l=>Array.isArray(l)?l.filter(f=>!deLugar(f)).concat(fin?[]:l.filter(deLugar)):l;
+  /* 20/11 noite: notícia trágica com o retrato tirado (internação, morte, prisão) não cai na foto genérica da editoria
+     (Bolsonaro internado com a foto do Congresso): fica a ilustração */
+  const semGen=p.foto_arquivo==="tema"&&FT187_TRAGICO.test(tit)&&!L.length;
+  /* corretor 21/11 (causa fotos-2, a raiz que voltava): tema e padrão são o último recurso e não confirmam nada do fato.
+     Neles, foto de lugar com nome só entra se o título disse o lugar: no padrão da editoria nenhum (Bolsonaro no hospital
+     com o Congresso, COP31 com o Parlamento Europeu, empresa com a Bovespa); no tema do subtema, nenhum lugar de fora do
+     Brasil (Tiananmen na trilateral de Shenzhen). Em Esportes, foto de jogador, jogo ou estádio só se o arquivo cita um
+     time ou nome do título (taça e bola valem). Sem foto que sobre, fica a ilustração. Igual a paginas.py. */
+  const gen=(l,pad)=>Array.isArray(l)?l.filter(f=>!ft187LugarAlheio(f,ditos,pad)&&!ft187EventoAlheio(f,ts)&&!(esp&&ft187EspAlheio(f,tit))&&!ft187SkyAlheio(f,ts)):l;
+  /* corretor 21/11 noite (achado foto-bolsonaro-internado…, voltou com o STF): o tema do subtema também é último recurso e o
+     subtema pode estar errado (internação de Bolsonaro marcada "STF e Judiciário" pegava a fachada do Supremo); nele também
+     nenhum lugar com nome que o título não disse. Internação, UTI, hospital e cirurgia contam como notícia trágica. */
+  if(!semGen){pega(gen(tm(T[sec+"/"+(p.subtema||"")]),true),true);pega(gen(tm(T[(A.padrao||{})[sec]]),true),true)}
+  /* 20/11 (testador): Capitólio só em notícia do Congresso dos EUA (a licença de chips era do Departamento de Comércio);
+     foto em tira (640×174) fica borrada no quadro. Vale para todas as listas (lugar e mandante também), igual a paginas.py */
+  const cong=/Congresso|Capit[óo]lio|Senado (?:americano|dos EUA)|C[âa]mara dos (?:EUA|Representantes)/.test(tit);
+  const ruim=f=>(!cong&&/capitol/i.test(ft157Arq(f)))||!!(f&&f.w&&f.h&&(f.h<280||f.w/f.h>2.3));
+  return L.map(l=>{const o=l.filter(f=>!ruim(f));["ft187o","ft187n"].forEach(k=>{if(l[k])o[k]=l[k]});return o}).filter(l=>l.length)};
+  /* 213 */ const faListas$5=function(p,A){const L=faListas$4.apply(this,arguments);try{if(!Array.isArray(L)||!p)return L;
+  const txt=ft213N(String((p.neutro||{}).titulo||"")+" "+(typeof p.subtitulo==="string"?p.subtitulo:""));
+  return L.map(l=>{if(!Array.isArray(l))return l;const r=l.filter(f=>ft213Ok(f,txt));if(r.length===l.length)return l;r.ft157o=l.ft157o;return r}).filter(l=>!Array.isArray(l)||l.length)}catch(e){return L}};
+  return faListas$5.apply(this,a)}
 function faValida(f){return f&&typeof f.url==="string"&&FOTO_OK.test(f.url)}
-function faMapa(){const A=FOTOS_ARQ;if(!A||!FEED||!Array.isArray(FEED.pautas))return null;
-  if(FA_MAP&&FA_TICK===A&&FA_TICKF===FEED)return FA_MAP;FA_TICK=A;FA_TICKF=FEED;queueMicrotask(()=>{FA_TICK=null});
-  const k=(A.gerado||"")+"|"+(FEED.atualizado_em||"")+"|"+FEED.pautas.map(p=>p.id+":"+(p.prioridade||0)+":"+((p.neutro||{}).titulo||"")).join(",");
+function faMapa(...a){
+  /* 157 */ const faMapa$1=function(){const A=ft157Prep();if(!A||!FEED||!Array.isArray(FEED.pautas))return null;
+  const k="157|"+(A.gerado||"")+"|"+(FEED.atualizado_em||"")+"|"+FEED.pautas.map(p=>p.id+":"+(p.prioridade||0)+":"+((p.neutro||{}).titulo||"")+":"+(p.foto_arquivo||"")+":"+((p.foto&&p.foto.url)||"")).join(",");
   if(FA_MAP&&FA_MAPK===k)return FA_MAP;
   const usados=new Set(),M={},pr=p=>typeof p.prioridade==="number"?p.prioridade:0;
-  const ord=FEED.pautas.map((p,i)=>[p,i]).sort((a,b)=>pr(b[0])-pr(a[0])||a[1]-b[1]).map(x=>x[0]),dup=new Set();
-  ord.forEach(p=>{const f=p&&p.foto;if(f&&faValida(f)){const n=faNome(f.url);if(usados.has(n))dup.add(p.id);else usados.add(n)}});
-  ord.forEach(p=>{if(!p||!p.id||(p.foto&&faValida(p.foto)&&!dup.has(p.id)))return;
-    const L=faListas(p,A),h=hashStr(p.id);let esc=null;
-    for(const l of L){for(let j=0;j<l.length;j++){const f=l[(h+j)%l.length];if(faValida(f)&&!usados.has(faNome(f.url))){esc=f;break}}if(esc)break}
-    if(!esc&&L.length){const f=L[0][h%L[0].length];if(faValida(f))esc=f}
-    if(!esc&&dup.has(p.id))return;
-    if(esc){usados.add(faNome(esc.url));M[p.id]={url:esc.url,credito:esc.credito||"Foto de arquivo: Wikimedia Commons",alt:esc.alt||"Foto de arquivo",arquivo:1}}});
-  FA_MAP=M;FA_MAPK=k;return M}
+  const ord=FEED.pautas.map((p,i)=>[p,i]).sort((a,b)=>pr(b[0])-pr(a[0])||a[1]-b[1]).map(x=>x[0]),dup=new Set(),prop=new Set();
+  ord.forEach(p=>{const f=p&&p.foto;if(f&&ft157PropriaOk(p,f)){const n=faNome(f.url);if(usados.has(n))dup.add(p.id);else{usados.add(n);prop.add(p.id)}}});
+  ord.forEach(p=>{if(!p||!p.id||prop.has(p.id))return;
+    const L=faListas(p,A),h=hashStr(p.id);let e=null;
+    for(const l of L){for(let j=0;j<l.length;j++){const f=l[(h+j)%l.length];if(faValida(f)&&!usados.has(faNome(f.url))){e=f;break}}if(e)break}
+    if(e){usados.add(faNome(e.url));M[p.id]={url:e.url,credito:e.credito||"Foto de arquivo: Wikimedia Commons",alt:e.alt||"Foto de arquivo",arquivo:1}}});
+  FA_MAP=M;FA_MAPK=k;return M};
+  /* 213 */ const faMapa$2=function(){const M=faMapa$1.apply(this,arguments);try{if(!ft213Vale())return M;
+  const mesma=!ft213Atrasado();if(!mesma)ft213Carrega();
+  const E=FT213_ESC.mapa,R=Object.assign({},M||{});(FEED.pautas||[]).forEach(p=>{if(!p||!p.id||!(p.id in E))return;
+    if(E[p.id])R[p.id]=Object.assign({arquivo:true},E[p.id]);else if(mesma)R[p.id]=undefined});return R}catch(e){return M}};
+  return faMapa$2.apply(this,a)}
 const _fotoDe27=fotoDe;
 fotoDe=function(p){const f=p&&p.foto;if(f&&typeof f==="object"&&faValida(f)){const M=faMapa();if(M&&p.id&&M[p.id]&&FEED.pautas.some(q=>q===p))return M[p.id];return f}return fotoArquivo(p)};
 const _fotoArquivo27=fotoArquivo;

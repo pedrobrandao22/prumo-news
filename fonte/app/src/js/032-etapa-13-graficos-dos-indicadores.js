@@ -26,7 +26,10 @@ function grGrande(id,d){const W=340,H=210,pl=50,pr=58,pt=18,pb=26,cw=W-pl-pr,ch=
   h+=`<circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="5" class="gr-dot"/><text x="${(lx+9).toFixed(1)}" y="${(ly+4).toFixed(1)}" class="gr-ult">${esc(grFmt(id,L.v,true))}</text>`;
   if(d[0].r){const xs=[0,Math.round((d.length-1)/2),d.length-1];xs.forEach((i,k)=>{h+=`<text x="${X(i).toFixed(1)}" y="${H-7}" class="gr-xl" text-anchor="${k===0?"start":k===2?"end":"middle"}">${esc(grData(d[i].r))}</text>`})}
   h+=`<g class="gr-x" style="display:none"><line y1="${pt-6}" y2="${base}" class="gr-xh"/><circle r="5.5" class="gr-xd"/></g></svg>`;return h}
-function grRo(i){const d=GR.d,o=d[i];if(!o)return "";const ult=i===d.length-1;return `<b>${esc(grFmt(GR.id,o.v))}</b><span>${o.r?esc(grData(o.r,true)):""}${ult?(o.r?" · ":"")+"último dado":""}</span>`}
+function grRo(...a){
+  /* 032 */ const grRo$0=function(i){const d=GR.d,o=d[i];if(!o)return "";const ult=i===d.length-1;return `<b>${esc(grFmt(GR.id,o.v))}</b><span>${o.r?esc(grData(o.r,true)):""}${ult?(o.r?" · ":"")+"último dado":""}</span>`};
+  /* 168 */ const grRo$1=function(i){let h=grRo$0.apply(this,arguments);try{if(GR&&GR.id==="dolar"&&i===GR.d.length-1){const x=indItens().find(o=>o&&o.id==="dolar");if(x&&x.fonte_serie)h=h.replace("último dado","PTAX · último dado")}}catch(e){}return h};
+  return grRo$1.apply(this,a)}
 function grLigar(){const box=document.querySelector(".gr-box");if(!box)return;const sv=box.querySelector(".gr-svg"),ro=box.querySelector(".gr-ro"),gx=box.querySelector(".gr-x");if(!sv||!gx)return;
   const ln=gx.querySelector("line"),dt=gx.querySelector("circle");let cur=-1;
   const mostra=i=>{const d=GR.d;i=Math.max(0,Math.min(d.length-1,i));if(i===cur)return;cur=i;const x=GR.X(i).toFixed(1);ln.setAttribute("x1",x);ln.setAttribute("x2",x);dt.setAttribute("cx",x);dt.setAttribute("cy",GR.Y(d[i].v).toFixed(1));gx.style.display="";ro.innerHTML=grRo(i)};

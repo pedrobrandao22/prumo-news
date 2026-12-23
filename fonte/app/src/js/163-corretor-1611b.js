@@ -40,9 +40,6 @@ function cr163MostraAberto(el){try{const x=el.querySelector(":scope > .cpx");if(
   const baixo=innerHeight-((nav&&nav.offsetHeight)||0)-16,r=x.getBoundingClientRect(),quer=Math.min(r.height,Math.max(120,(baixo-80)*.6));
   if(r.top+quer<=baixo)return true;
   const dy=Math.max(0,Math.min(r.top+quer-baixo,r.top-80));if(dy>4){window.PULA_SCROLL=Date.now()+600;window.scrollTo({top:scrollY+dy,behavior:"smooth"})}return true}catch(e){return false}}
-{const _mi163=mostrarInteiro;mostrarInteiro=function(el){try{if(el&&el.classList&&el.classList.contains("cpi")&&el.classList.contains("aberto")){
-    const r=el.getBoundingClientRect(),nav=document.querySelector(".nav"),baixo=innerHeight-((nav&&nav.offsetHeight)||0)-24;
-    if(r.bottom>baixo&&cr163MostraAberto(el))return}}catch(e){}return _mi163.apply(this,arguments)}}
 window.addEventListener("click",e=>{try{const b=e.target&&e.target.closest&&e.target.closest(".cpi-b[data-cpx]");if(!b)return;const pid=b.dataset.cpx;
   if(CR163_ABRIU.pid===pid&&Date.now()-CR163_ABRIU.t<800&&typeof CP_AB!=="undefined"&&CP_AB===pid){e.stopImmediatePropagation();e.preventDefault();return}
   if(typeof CP_AB==="undefined"||CP_AB!==pid)CR163_ABRIU={pid,t:Date.now()};else CR163_ABRIU={pid:"",t:0}}catch(_){}},true);

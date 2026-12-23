@@ -30,20 +30,10 @@ addEventListener("hashchange",e=>{/* o endereço novo vem do evento: fechar a ma
   const t0=Date.now(),iv=setInterval(()=>{if($("#layer .mat")||(!LINK_PID&&Date.now()-t0>400)||Date.now()-t0>20000){clearInterval(iv);d.remove()}},150)}catch(e){}})();
 
 /* ===== 4. depois de comentar uma notícia, a tela para na notícia (com o comentário logo abaixo) ===== */
-cp152Mostra=function(id){let n=0;const tenta=()=>{const el=document.getElementById("p-u:"+id);if(el&&el.getClientRects().length){try{
-    const hd=((document.querySelector(".top")||{}).offsetHeight||56)+8;let alvo=el;
-    if(el.classList.contains("fc107-junto")){const x=typeof pubDe==="function"?pubDe(id):null;const nt=x&&x.pid&&document.getElementById("p-"+x.pid);if(nt&&nt.getClientRects().length)alvo=nt}
-    let top=alvo.getBoundingClientRect().top+scrollY-hd;const fim=el.getBoundingClientRect().bottom+scrollY;
-    if(alvo!==el&&fim-top>innerHeight-90)top=Math.max(top,fim-innerHeight+90);
-    scrollTo({top:Math.max(0,top),behavior:"smooth"});el.classList.add("cp152-novo");setTimeout(()=>el.classList.remove("cp152-novo"),2200)}catch(e){}return}
-  if(++n<12)setTimeout(tenta,250)};setTimeout(tenta,300)};
 
 /* ===== 5. "O que você acha?" do Feed abre a mesma caixa do + (Nova publicação), já com a notícia juntada.
    O 107 trata o toque (window, captura, para tudo) e chama uso("barra_sugestao") logo antes do cn102Comeca: é por aí que se sabe ===== */
 {const _u=uso;uso=function(k){if(k==="barra_sugestao")CT210.sug=Date.now();return _u.apply(this,arguments)}}
-{const _cc=cn102Comeca;cn102Comeca=function(k,o){try{if(k==="nt"&&o&&o.pid&&CT210.sug&&Date.now()-CT210.sug<1500&&typeof cp152Abre==="function"){CT210.sug=0;
-    if(typeof precisaConta==="function"&&precisaConta())return;cp152Abre({aba:"post",pid:pautaById(o.pid)?o.pid:undefined});if($("#layer > .cp152"))return}}catch(e){}
-  return _cc.apply(this,arguments)}}
 
 /* ===== 6. link de post que não existe: "Ver as notícias de hoje" fecha e fica na Capa ===== */
 window.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-ct210hoje]");if(!b)return;e.preventDefault();e.stopPropagation();
@@ -54,7 +44,6 @@ window.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target
 function ct210Topo(){try{const e=$("#v-capa .cp-ed");if(!e||!FEED)return;const t=capaEdicao()+(FEED.contagem?" · "+FEED.contagem:"");if(e.textContent!==t)e.textContent=t;
   const f=$("#v-capa .cp-fim-at"),tf="Atualizado "+diaHora(horaEdicaoIso())+".";if(f&&f.textContent!==tf)f.textContent=tf;
   const k=$("#tkhora"),at=new Date(horaEdicaoIso());if(k&&!isNaN(at)){const tk="às "+hhmm(at.toISOString());if(k.textContent!==tk)k.textContent=tk}}catch(e){}}
-{const _aa=ac208Atualiza;ac208Atualiza=function(){const r=_aa.apply(this,arguments);ct210Topo();try{fd167Rodape()}catch(e){}return r}}
 
 /* ===== 8. círculo de uma editoria no topo do Feed: o giro começa pela notícia que o círculo mostra ===== */
 /* só no toque de verdade no círculo (quem chama openSecStory direto continua começando pela primeira não vista) */
@@ -102,12 +91,6 @@ document.addEventListener("input",e=>{if(e.target&&e.target.id==="lemail")ct210E
 document.addEventListener("submit",e=>{if(e.target&&e.target.id==="lform")ct210EsqLimpa()},true);
 
 /* ===== 15. quadro do dólar: "Alta na seg. (16) +2,17%" ao lado do fechamento de terça vira a variação do mesmo dia do valor ===== */
-{const _nr=nm186Resolver;nm186Resolver=function(f){const n=_nr.apply(this,arguments);try{const x=nm186Mapa(f).dolar,dd=x&&/^\d{4}-\d{2}-(\d{2})/.exec(String(x.data||""));if(!dd||!x.variacao)return n;const dia=+dd[1];
-  (f.pautas||[]).forEach(p=>{const d=p&&p.imagem&&p.imagem.dados;if(!d||!Array.isArray(d.itens))return;const orig=String(((d._m186||{}).valor)||d.valor||"");if(!/\{dolar\}/.test(orig))return;
-    d.itens=d.itens.map(it=>{if(!Array.isArray(it))return it;const m=/^(alta|queda|varia[çc][ãa]o|subiu|caiu|sobe|cai)\b[^()]*\((\d{1,2})\)/i.exec(String(it[0]||""));
-      /* 20/11 (testador): "Variação de quinta (19)" não cabia e saía "Variação de quinta (19"; vai abreviado, como o original */
-      const ab=String(nm186Valor("dolar","dia",x)||"").replace(/^(seg|ter|qua|qui|sex|s[áa]b|dom)\w*(?:-feira)?/i,(_,a)=>a.toLowerCase()+".");
-      return m&&+m[2]!==dia?["Variação "+ab,String(x.variacao)]:it})})}catch(e){}return n}}
 
 /* ===== 16. Busca em celular estreito (até 360 px): placeholder curto, sem cortar no meio da palavra ===== */
 
@@ -149,9 +132,6 @@ function ct210LinksEd(){if(ct210LinksEd.f===FEED)return ct210LinksEd.s;const u=n
   return l.filter(x=>!(x.ms||[]).some(m=>(m.url&&u.has(String(m.url).replace(/[?#].*$/,"").replace(/\/$/,"")))||(m.titulo&&t.has(norm(String(m.titulo)).replace(/\s+/g," ").trim()))))}catch(e){return l}}}
 
 /* ===== 22 (noite). post que só junta a notícia, sem texto nem foto: não vira um "Seu comentário" vazio no Feed ===== */
-{const _fj=fc107Junto;fc107Junto=function(h,p){try{const x=p&&p.__pub;if(x&&!String(x.texto||"").trim()&&!(x.fotos||[]).length)return ""}catch(e){}return _fj.apply(this,arguments)}}
-{const _cm=cp152Mostra;cp152Mostra=function(id){_cm.apply(this,arguments);setTimeout(()=>{try{if(document.getElementById("p-u:"+id))return;const x=pubDe(id),nt=x&&x.pid&&document.getElementById("p-"+x.pid);
-  if(nt)scrollTo({top:Math.max(0,nt.getBoundingClientRect().top+scrollY-(((document.querySelector(".top")||{}).offsetHeight||56)+8)),behavior:"smooth"})}catch(e){}},3400)}}
 
 /* ===== 23 (noite). Cancelar a Nova publicação com texto: "Guardar para depois", "Descartar" ou "Continuar escrevendo" ===== */
 window.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;let b;
@@ -162,7 +142,6 @@ window.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;le
   if((b=t.closest("[data-ct210sai]"))){e.stopPropagation();e.preventDefault();const k=b.dataset.ct210sai;$("#layer .ct210-sai")?.remove();if(k==="c")return;
     if(k==="g"){try{cr155Guarda()}catch(_){}CT210.guarda=1;try{closeLayer()}finally{CT210.guarda=0}try{cr155Guarda()}catch(_){}toast("Texto guardado. Toque em + para continuar.");return}
     try{cr155Limpa()}catch(_){}CP152.txt="";closeLayer()}},true);
-{const _cl155=cr155Limpa;cr155Limpa=function(){if(CT210.guarda){CP152.txt="";return}return _cl155.apply(this,arguments)}}
 
 /* ===== 24 (noite, decisão do Pedro). "Como cada lado conta" no fim da matéria: o que muda entre os lados, e a troca
    Direita · Esquerda mostra, ali mesmo, o título, o resumo e os pontos como cada lado conta, com os veículos de cada lado.

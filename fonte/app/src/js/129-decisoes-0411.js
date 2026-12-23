@@ -59,7 +59,6 @@ async function dz129AtCarrega(){if(DZ129.v11===false||DZ129.carregando||typeof S
     DZ129.rps=(r.data||[]).filter(x=>x&&x.id&&x.autor&&x.orig);DZ129.rt=Date.now();
     try{DZ129.rps.forEach(x=>{if(!S.membros[x.autor]&&!CS123.pess[x.autor])cs123Pess({uid:x.autor,nome:x.nome,foto:x.foto,aberto:false})});cs123Nomes()}catch(e){}
     atDot();atRedesenha()}catch(e){}finally{DZ129.carregando=false}}
-{const _ac=atCarregar;atCarregar=async function(){let r;try{r=await _ac.apply(this,arguments)}finally{try{await dz129AtCarrega()}catch(e){}}return r}}
 function dz129AtRp(){const out=[];if(!DZ129.v11||!DZ129.rps.length||!S.uid)return out;const ag=Date.now(),bl=S.bloq||[];
   DZ129.rps.forEach(r=>{const at=+r.at||0;if(!at||ag-at>30*864e5||bl.includes(r.autor))return;const nm=r.nome||nomeDe(r.autor),tr=String(r.trecho||"").trim();
     const abre=r.visivel&&(pubVisiveis().some(y=>y.id===r.id)||(typeof VN112_Q!=="undefined"&&VN112_Q.get(r.id)))?r.id:r.orig;

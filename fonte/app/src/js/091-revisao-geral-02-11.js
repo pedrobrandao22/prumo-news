@@ -5,14 +5,12 @@ document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
     sheet("Notícia",`<p class="hint" style="margin:0">${esc(sn.secao?secNome(sn.secao):"Notícia")}</p><h3 style="margin:4px 0 8px;font:700 19px/1.25 var(--f-display,var(--f-ui))">${esc(sn.titulo||"Notícia")}</h3><p class="hint">Esta notícia já saiu da edição do dia. Procure o assunto na Busca para ver o que saiu depois.</p>`,`<button type="button" class="btn ghost" data-close>Fechar</button>`);return}
   if(t.closest("#layer [data-stfora]")){e.stopPropagation();e.preventDefault();toast("Esta notícia já saiu da edição do dia.");return}},true);
 /* trocar de conta no mesmo aparelho: a curtida de story da conta anterior não fica marcada */
-{const _lc=limparLocalConta;limparLocalConta=function(){const r=_lc.apply(this,arguments);try{if(typeof US_CURTI!=="undefined")US_CURTI.clear()}catch(e){}return r}}
 /* curtidas e comentários apagados em publicações chegam aos outros aparelhos (o tempo real não manda exclusões) */
 setInterval(()=>{try{if(!document.hidden&&S.uid&&S.membro&&typeof psCarregar==="function"&&PS&&PS.on)psCarregar()}catch(e){}},90e3);
 document.addEventListener("visibilitychange",()=>{try{if(!document.hidden&&S.uid&&S.membro&&PS&&PS.on&&Date.now()-(PS.t||0)>30e3)psCarregar()}catch(e){}});
 /* excluir a conta: apaga antes as próprias fotos e vídeos (o banco não consegue apagar os arquivos) */
 async function apagarMeusArquivos(){if(!SB||!S.uid)return;for(const bk of ["fotos","videos"]){try{for(let v=0;v<20;v++){const r=await SB.storage.from(bk).list(S.uid,{limit:100});const l=(r&&r.data)||[];if(!l.length)break;
   const ns=l.filter(f=>f&&f.name&&f.id!==null).map(f=>S.uid+"/"+f.name);if(!ns.length)break;const d=await SB.storage.from(bk).remove(ns);if(d&&d.error)break}}catch(e){}}}
-{const _ex=excluirConta;excluirConta=async function(b){if(!S.db)return;if(b)b.disabled=true;await apagarMeusArquivos();return _ex.apply(this,arguments)}}
 /* acessibilidade: cores do editor com nome, figurinha de link alcançável pelo teclado */
 new MutationObserver(()=>{try{document.querySelectorAll("#layer .ce [data-edtxcor]:not([aria-label]),#layer .ce [data-edcncor]:not([aria-label])").forEach(b=>{b.setAttribute("aria-label","Cor "+(b.dataset.edtxcor||b.dataset.edcncor||""))});
   document.querySelectorAll("#layer [data-uslink]:not([tabindex])").forEach(b=>{b.setAttribute("tabindex","0")})}catch(e){}}).observe(document.getElementById("layer")||document.body,{childList:true,subtree:true});

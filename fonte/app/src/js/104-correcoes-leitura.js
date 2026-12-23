@@ -8,7 +8,6 @@ function vbackAjusta(){const n={capa:"Capa",feed:"Feed",busca:"Busca",msgs:"Conv
   ["#v-play","#v-saved"].forEach(s=>{const b=document.querySelector(s+" .vback");if(b){b.textContent="‹ "+n;b.dataset.vgo=VOLTA_DE;b.setAttribute("aria-label","Voltar para "+n)}})}
 {const _rs104=renderSaved;renderSaved=function(){const r=_rs104.apply(this,arguments);try{vbackAjusta()}catch(e){}return r}}
 /* Perfil: depois de sair da conta, a tela volta ao topo (onde está o "Entrar") */
-{const _sa104=sair;sair=async function(){const r=await _sa104.apply(this,arguments);try{if(VIEW==="me")window.scrollTo(0,0)}catch(e){}return r}}
 /* foto que não carrega (sem internet): a bolinha do story mostra a ilustração em vez de um círculo vazio */
 document.addEventListener("error",e=>{const im=e.target;if(!im||im.tagName!=="IMG")return;const f=im.closest&&im.closest("#secs .ig-f.paper");if(!f)return;
   const sec=(f.closest("[data-sec-story]")||{dataset:{}}).dataset.secStory;try{const p=sec&&(pautasDa(sec).find(x=>!SEEN.has(seenKey(x)))||pautasDa(sec)[0]);if(p&&!f.querySelector("svg"))f.insertAdjacentHTML("beforeend",svgOf(p.imagem))}catch(_){}},true);

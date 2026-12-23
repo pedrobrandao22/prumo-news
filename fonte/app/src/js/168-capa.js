@@ -29,7 +29,6 @@ function cm168Quando(ms){if(!ms)return "";const iso=new Date(ms).toISOString(),d
 function cm168Dia(ms){const d=dataSP(new Date(ms).toISOString()),w=new Date(d+"T12:00:00Z");return CM168_SEM[w.getUTCDay()]+" ("+w.getUTCDate()+")"}
 
 /* ===== 1. Selic e dólar no gráfico ===== */
-{const _gro168=grRo;grRo=function(i){let h=_gro168.apply(this,arguments);try{if(GR&&GR.id==="dolar"&&i===GR.d.length-1){const x=indItens().find(o=>o&&o.id==="dolar");if(x&&x.fonte_serie)h=h.replace("último dado","PTAX · último dado")}}catch(e){}return h}}
 
 /* ===== 3. notícia sem novidade há mais de 40 h ===== */
 /* comparado com a novidade mais recente da edição (não com o relógio: se a rodada atrasar, não vira tudo "velho"):
@@ -56,18 +55,18 @@ var CM168_PCT=/\d+(?:,\d+)?%/g,CM168_RS=/R\$\s?\d+(?:[.,]\d+)*/g;
 function cm168Mesmo(f,x){if(f.ref!==x.ref)return false;const da=cm168Dias(f.txt),db=cm168Dias(x.txt);if(da.length&&db.length&&!da.some(n=>db.includes(n)))return false;
   const pa=cm168Tk(f.txt,CM168_PCT),pb=cm168Tk(x.txt,CM168_PCT),sim=mt158Par(f.txt,x.txt);
   if(pa.length&&pb.length)return pa.some(v=>pb.includes(v))&&sim>=.45;return sim>=.75}
-{const _ad168=asDados;asDados=function(){const d=_ad168.apply(this,arguments);try{if(!d||!Array.isArray(d.ev))return d;const fica=[];
-    /* da mais nova para a mais antiga (já vem assim): some a que conta o mesmo fato de uma que ficou; se o valor em reais mudou, a que ficou leva "número corrigido" */
-    d.ev.forEach(x=>{const igual=fica.find(f=>cm168Mesmo(f,x));
-      if(igual){const ra=cm168Tk(igual.txt,CM168_RS).map(v=>v.replace(/\s/g,"")),rb=cm168Tk(x.txt,CM168_RS).map(v=>v.replace(/\s/g,""));if(ra.length&&rb.length&&!rb.every(v=>ra.includes(v)))igual.cm168c=1;return}fica.push(x)});
-    fica.forEach(x=>{if(x.cm168c&&String(x.tema).indexOf("número corrigido")<0)x.tema=(x.tema?x.tema+" · ":"")+"número corrigido"});d.ev=fica}catch(e){}return d}}
 function cm168AsLink(){document.querySelectorAll(".sheet .as-link[data-assunto]").forEach(b=>{if(b.dataset.cm168)return;b.dataset.cm168="1";const n=(b.querySelector("span")||{}).textContent||"";const k=/(\d+)/.exec(n);
   b.innerHTML=`Mais sobre ${esc(b.dataset.assunto)} <span>${k?k[1]+" ›":"›"}</span>`;b.setAttribute("aria-label",`Ver as notícias do assunto ${b.dataset.assunto}`)})}
 
 /* ===== 7. Matéria: voltar, endereço, recarregar e girar ===== */
 var CM168_PILHA=[];
-function cm168Volta(a){try{MAT_ARRASTO=false}catch(e){}MAT_ORIG=CM168_PILHA.length?MAT_ORIG:null;abrirMateria(a.pid);const m=$("#layer .mat");if(!m)return;m.style.transform="";
-  const vai=()=>{const mm=$("#layer .mat");if(mm)mm.scrollTop=a.y};vai();requestAnimationFrame(vai);setTimeout(vai,120)}
+function cm168Volta(...a){
+  /* 168 */ const cm168Volta$0=function(a){try{MAT_ARRASTO=false}catch(e){}MAT_ORIG=CM168_PILHA.length?MAT_ORIG:null;abrirMateria(a.pid);const m=$("#layer .mat");if(!m)return;m.style.transform="";
+  const vai=()=>{const mm=$("#layer .mat");if(mm)mm.scrollTop=a.y};vai();requestAnimationFrame(vai);setTimeout(vai,120)};
+  /* 214 */ const cm168Volta$1=function(a){const r=cm168Volta$0.apply(this,arguments);try{const y=a&&a.y;if(!(y>40))return r;let ult=y;
+  const vai=()=>{const mm=document.querySelector("#layer .mat");if(!mm)return;const cur=mm.scrollTop;if(Math.abs(cur-ult)>30&&Math.abs(cur-y)>30&&cur>40)return;/* a pessoa já rolou: não puxa */
+    mm.scrollTop=y;ult=mm.scrollTop};[250,500,900,1500,2400].forEach(t=>setTimeout(vai,t))}catch(e){}return r};
+  return cm168Volta$1.apply(this,a)}
 /* endereço da matéria aberta (#m=<id>): copiar a barra manda a notícia, recarregar reabre */
 function cm168Url(pid){try{const base=location.pathname+location.search,h=pid?"#m="+pid:"";if(location.hash===h||(!pid&&!/^#m=/.test(location.hash)))return;history.replaceState(history.state,"",base+h)}catch(e){}}
 /* ponto de leitura: o bloco que está no alto da tela e quanto dele já passou */
@@ -96,7 +95,6 @@ function cm168ResumoVelho(s){const tx=String(s||"");if(!CM168_FUT.test(tx))retur
 
 /* ===== 9. Mandar notícia: copiar link e mandar para um amigo ===== */
 var CM168_ENV=null;
-{const _cp168=compartilhar;compartilhar=function(pid){CM168_ENV=pid;return _cp168.apply(this,arguments)}}
 document.addEventListener("click",async e=>{const t=e.target;if(!t||!t.closest)return;let b;
   if((b=t.closest("[data-cm168link]"))){e.preventDefault();e.stopPropagation();const u=(b.closest(".env-bts")||{dataset:{}}).dataset.cm168url||"";if(!u)return;uso("copiar_link");
     try{await navigator.clipboard.writeText(u);toast("Link copiado");closeLayer()}catch(er){prompt("Copie o link:",u)}return}
@@ -105,8 +103,6 @@ document.addEventListener("click",async e=>{const t=e.target;if(!t||!t.closest)r
 /* ===== 10. Busca ===== */
 var CM168_VAZIAS=new Set(["de","da","do","das","dos","e","a","o","as","os","em","no","na","nos","nas","um","uma","para","por","com","ao","que"]);
 /* palavra só de letras e números casa no começo de uma palavra do texto ("meia" não acha "nomeia"); palavras vazias não contam */
-{const _bt168=bu154Termos;bu154Termos=function(q){const ts=_bt168.apply(this,arguments);try{const cheias=ts.filter(t=>!CM168_VAZIAS.has(t.n));const l=cheias.length?cheias:ts;
-    return l.map(t=>t.re||!/^[a-z0-9]+$/.test(t.n)?t:{n:t.n,re:new RegExp("(^|[^a-z0-9])"+t.n)})}catch(e){return ts}}}
 /* indicador: quem busca "dólar" ou "selic" quer saber quanto está */
 var CM168_IND={dolar:/^(dolar|dolares|cambio|usd)$/,ibovespa:/^(ibovespa|ibov|bolsa|b3)$/,selic:/^(selic|juros|copom)$/,ipca12m:/^(ipca|inflacao)$/,desemprego:/^(desemprego|pnad|desocupacao)$/};
 function cm168IndBusca(q){const ws=bu154N(q).split(/[^a-z0-9]+/).filter(w=>w&&!CM168_VAZIAS.has(w));if(!ws.length||ws.length>2)return "";
@@ -116,11 +112,6 @@ function cm168IndBusca(q){const ws=bu154N(q).split(/[^a-z0-9]+/).filter(w=>w&&!C
 /* sugestões quando nada é achado: só as coberturas desta edição (as de "Para acompanhar") */
 function cm168Sugestoes(){const ps=(FEED&&FEED.pautas||[]).filter(p=>typeof cobTemPagina==="function"&&cobTemPagina(p)&&temaDe(p)&&p.status!=="encerrada");
   return [...new Set(ps.sort((a,b)=>cm168Ult(b)-cm168Ult(a)).map(p=>temaDe(p)))].slice(0,8)}
-{const _bn168=bu154Nada;bu154Nada=function(q){let h=_bn168.apply(this,arguments);try{const sug=cm168Sugestoes();const i=h.indexOf('<p class="bu154-sh">');
-    if(i<0)return h;
-    /* poucas coberturas no ar: ficam as sugestões antigas, com um rótulo que não promete "desta edição" */
-    if(sug.length<2)return h.replace('<p class="bu154-sh">Assuntos desta edição</p>','<p class="bu154-sh">Assuntos para explorar</p>');
-    const j=h.indexOf("</div>",h.indexOf('class="bv-chips',i))+6;h=h.slice(0,i)+`<p class="bu154-sh">Coberturas desta edição</p><div class="bv-chips bu154-sug">${sug.map(t=>`<button type="button" class="chipb" data-bu154q="${esc(t)}">${esc(t)}</button>`).join("")}</div>`+h.slice(j)}catch(e){}return h}}
 /* perfis abertos entram em "Pessoas" sem repetir quem já está lá */
 function cm168Pessoas(){const out=$("#bvres");if(!out)return;const ab=out.querySelector(".qa125-bus");if(!ab)return;const pe=out.querySelector(".bu154-pe");
   if(pe){const ja=new Set([...pe.querySelectorAll("[data-bu154pf]")].map(b=>b.dataset.bu154pf));
@@ -133,12 +124,5 @@ document.addEventListener("input",e=>{if(e.target&&e.target.id==="bvq")setTimeou
 
 /* ===== 11. Seguir sem conta ===== */
 var CM168_SEGAVISO=0;
-{const _cs168=cobSegue;cobSegue=function(tema,on){const r=_cs168.apply(this,arguments);try{if(on&&!(S.uid&&S.membro)&&Date.now()-CM168_SEGAVISO>1500){CM168_SEGAVISO=Date.now();
-    /* 20/11 (testador): o aviso escuro cobria o título da cobertura e o link "Ver a cobertura"; agora vai em linha,
-       logo abaixo do botão tocado (sem botão por perto, continua o aviso) */
-    setTimeout(()=>{const b=CM168_ULT&&document.contains(CM168_ULT)&&Date.now()-CM168_ULTT<2000?CM168_ULT:null;
-      if(b){const v=b.parentElement&&b.parentElement.querySelector(":scope>.cm168-nota");if(v)v.remove();
-        b.insertAdjacentHTML("afterend",`<p class="cm168-nota hint" role="status">Seguindo neste aparelho. <button type="button" class="link" data-entrar>Entre</button> para levar a qualquer celular e ver em “Coberturas que sigo”.</p>`)}
-      else toast("Seguindo neste aparelho. Entre para levar a qualquer celular e ver em “Coberturas que sigo”.","Entrar",()=>{try{closeLayer()}catch(e){}abrirLogin()})},30)}}catch(e){}return r}}
 var CM168_ULT=null,CM168_ULTT=0;
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("button");if(b){CM168_ULT=b;CM168_ULTT=Date.now()}},true);

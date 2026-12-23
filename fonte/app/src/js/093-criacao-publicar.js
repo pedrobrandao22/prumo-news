@@ -43,8 +43,6 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;let 
   if(b=t.closest("#pq [data-pqtenta]")){e.stopPropagation();e.preventDefault();pqTenta(b.dataset.pqtenta);return}
   if(b=t.closest("#pq [data-pqdesc]")){e.stopPropagation();e.preventDefault();pqDescarta(b.dataset.pqdesc);return}},true);
 /* contadores de progresso */
-{const _v93=vidSobe;vidSobe=async function(){const j=PQ.atual;const r=await _v93.apply(this,arguments);if(j&&PQ.atual===j){j.feito+=3;j.sub=0}return r}}
-{const _f93=vidFinal;vidFinal=function(vd,o){const j=PQ.atual;if(j&&o){const p0=o.prog;o=Object.assign({},o,{prog:p=>{try{p0&&p0(p)}catch(e){}j.sub=Math.max(0,Math.min(1,+p||0))*2.5}})}return _f93.call(this,vd,o)}}
 /* enquanto um envio roda, o editor não abre de novo (o envio usa o estado dele) */
 window.addEventListener("click",e=>{if(!PQ.atual||!e.target.closest)return;if(e.target.closest("[data-pfreel],#layer [data-usadd],[data-upstory],[data-criarde],#b-criar")){e.stopPropagation();e.stopImmediatePropagation();e.preventDefault();toast("Espere terminar de publicar.")}},true);
 addEventListener("beforeunload",e=>{if(PQ.atual&&!navigator.webdriver){e.preventDefault();e.returnValue=""}});
