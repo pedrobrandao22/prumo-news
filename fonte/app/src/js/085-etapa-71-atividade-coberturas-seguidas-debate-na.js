@@ -31,9 +31,12 @@ function atDesenha(){const el=$("#layer .pfv-at");if(!el)return;const l=atItens(
       let d=null;try{d=(FEED&&FEED.dormentes||[]).find(q=>q&&norm(q.tema||q.tag||"")===norm(t))}catch(e){}
       return d?`<button type="button" class="at-chip at-chipb at-chip-fora" data-dorm="${esc(d.id)}">${esc(t)} <small>· fora da edição</small> ›</button>`:`<span class="at-chip at-chip-fora">${esc(t)} <small>· fora da edição: avisamos se voltar</small></span>`}).join("")}</p><span class="hint">Quando uma delas for atualizada, você vê aqui.</span>`:`<span class="hint">Nenhuma ainda. Na página de uma cobertura, toque em “Seguir cobertura” para ser avisado das atualizações.</span>`}</div></div>`}
 function atRedesenha(){if($("#layer .pfv-at"))atDesenha()}
-async function abrirAtividade(){if(precisaConta())return;if($("#layer").innerHTML)closeLayer();AT._visto0=atVisto();
+function abrirAtividade(...a){
+  /* 085 */ const abrirAtividade$0=async function(){if(precisaConta())return;if($("#layer").innerHTML)closeLayer();AT._visto0=atVisto();
   $("#layer").innerHTML=`<div class="pfv pfv-at" role="dialog" aria-modal="true" aria-label="Atividade"></div>`;if(pushH())HST++;atDesenha();atMarcaVisto();atDot();uso("atividade");
-  if(Date.now()-AT.t>20e3)atCarregar()}
+  if(Date.now()-AT.t>20e3)atCarregar()};
+  /* 124 */ const abrirAtividade$1=function(){NT124.filtro="";const r=abrirAtividade$0.apply(this,arguments);nt124Pinta();return r};
+  return abrirAtividade$1.apply(this,a)}
 document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
   if(t.closest("[data-ativ]")){e.stopPropagation();abrirAtividade();return}
   const b=t.closest("#layer .pfv-at [data-ati]");if(b){const x=(AT._l||[])[+b.dataset.ati];if(x)atAcao(x);return}
@@ -59,5 +62,4 @@ function debVotoChip(pid,u){const p=pautaById(pid);if(!p||!p.enquete||meuVoto(pi
   const n=socialOf(p.id).cm.length,vs=votosDe(p.id),meu=meuVoto(p.id),dif=Object.entries(vs).filter(([u,v])=>u!==S.uid&&v!==meu).length;
   const lab=n?`Ver o debate · ${n} ${n===1?"comentário":"comentários"}`:dif?`${dif===1?"1 amigo votou":dif+" amigos votaram"} diferente. Debater`:"Comentar seu voto";
   h=h.replace(/<\/div>$/,`<button type="button" class="deb-b" data-debate="${esc(p.id)}">💬 ${esc(lab)}</button></div>`)}catch(e){}return h}}
-
 

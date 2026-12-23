@@ -159,12 +159,20 @@ async function pfCarregar(u){const r=await pf205Carregar.apply(this,arguments);i
 function pf205Abrir(u){if(!u||!S.uid)return;if(u===S.uid){if($("#layer").innerHTML)closeLayer();setTimeout(()=>{go("me");PF_ABA="posts";renderMe();scrollTo(0,0)},60);return}
   if($("#layer").innerHTML)closeLayer();PFV={u,aba:"posts",modo:"grade"};$("#layer").innerHTML=`<div class="pfv" role="dialog" aria-modal="true" aria-label="Perfil de ${esc(nomeDe(u))}"></div>`;if(pushH())HST++;uso("perfil");
   pfvDesenha();pfCarregar(u).then(()=>{if(PFV&&PFV.u===u&&PFV.modo==="grade")pfvDesenha()})}
-function abrirPerfil(u){
+function abrirPerfil(...a){
+  /* 205 */ const abrirPerfil$0=function(u){
   /* 112 */ if(u===S.uid)VN112_PF.me="posts";
   /* 107 */ FC107_PF={u:null,k:""};
   const r=pf205Abrir.apply(this,arguments);
   /* 126 */ try{if(u&&u!==S.uid)qb126MarcaDepois(x=>x.k==="a:"+u||(nt124Cat(x)==="seguidores"&&(x.us||[]).includes(u)))}catch(e){}
-  return r}
+  return r};
+  /* 214 */ const abrirPerfil$1=function(u){try{const lb=document.getElementById("cs123-lb");if(lb&&SG214.ult&&u!==SG214.ult.u){const sc=lb.closest(".sheet");SG214.volta={...SG214.ult,y:sc?sc.scrollTop:0}}else if(!lb)SG214.volta=null}catch(e){}
+  const r=abrirPerfil$0.apply(this,arguments);
+  try{if(SG214.volta&&!SG214.obs){const L=document.getElementById("layer");SG214.obs=new MutationObserver(()=>{if(L.querySelector(".pfv"))return;SG214.obs.disconnect();SG214.obs=null;const v=SG214.volta;SG214.volta=null;
+      if(!v||L.innerHTML.trim())return;setTimeout(()=>{try{if(document.getElementById("layer").innerHTML.trim())return;cs123Lista(v.u,v.tipo).then(()=>{const sc=document.querySelector("#cs123-lb")?.closest(".sheet");if(sc)sc.scrollTop=v.y})}catch(e){}},120)});
+    setTimeout(()=>{try{if(SG214.obs)SG214.obs.observe(L,{childList:true})}catch(e){}},400)}}catch(e){}
+  return r};
+  return abrirPerfil$1.apply(this,a)}
 
 /* ===== pfvDesenha: desenha a camada do perfil (grade ou lista de publicações) =====
    Base no 083; remendos (de dentro para fora): 104, 109, 112, 113, 123, 160, 165, 181. */

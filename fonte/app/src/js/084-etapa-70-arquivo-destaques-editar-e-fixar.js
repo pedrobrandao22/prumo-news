@@ -18,7 +18,11 @@ function stLista(...a){
   /* 104 */ const stLista$1=function(lista,i,nome,chave){const doArq=chave==="a"&&!!$("#layer .pfv-arq");const r=stLista$0.apply(this,arguments);
   if(ST)ST._ret104=doArq&&ST.sec==="_u:~a"?()=>abrirArquivo():null;return r};
   return stLista$1.apply(this,a)}
-async function abrirDestaque(id,u){const d=(DEST[u]||[]).find(x=>x.id===id);if(!d||!d.stories.length){if(d&&u===S.uid)toast("Este destaque está vazio.");return}uso("destaque_perfil");stLista(d.stories,0,d.nome,"d"+id)}
+function abrirDestaque(...a){
+  /* 084 */ const abrirDestaque$0=async function(id,u){const d=(DEST[u]||[]).find(x=>x.id===id);if(!d||!d.stories.length){if(d&&u===S.uid)toast("Este destaque está vazio.");return}uso("destaque_perfil");stLista(d.stories,0,d.nome,"d"+id)};
+  /* 108 */ const abrirDestaque$1=async function(id,u){const doPerfil=!!$("#layer .pfv:not(.pfv-arq):not(.pfv-at)")&&u!==S.uid;const r=await abrirDestaque$0.apply(this,arguments);
+  try{if(doPerfil&&ST&&$("#layer .story")&&typeof abrirPerfil==="function")ST._ret104=()=>abrirPerfil(u)}catch(e){}return r};
+  return abrirDestaque$1.apply(this,a)}
 /* arquivo dos seus stories */
 async function arqCarregar(){try{const r=await SB.from("publicacoes").select("*").eq("autor",S.uid).eq("tipo","story").order("at",{ascending:false}).limit(200);if(r.error)return ARQ||[];ARQ=(r.data||[]).map(pubNorm);await pubAssinaLista(ARQ);return ARQ}catch(e){return ARQ||[]}}
 async function abrirArquivo(){if($("#layer").innerHTML)closeLayer();PFV={u:S.uid,modo:"arq"};$("#layer").innerHTML=`<div class="pfv pfv-arq" role="dialog" aria-modal="true" aria-label="Arquivo de giros"></div>`;if(pushH())HST++;arqDesenha();await arqCarregar();arqDesenha()}

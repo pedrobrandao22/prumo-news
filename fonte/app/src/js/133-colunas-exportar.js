@@ -379,7 +379,6 @@ async function ex133IgDesenha(){const F=EX133.F,T=++EX133.igT;let qs=EX133.ig;if
 function ex133IgArqs(){const s=ex133Slug(EX133.F&&EX133.F.tit);return EX133.igb.map((b,i)=>b?{nome:`${s}-${String(i+1).padStart(2,"0")}.png`,blob:b}:null).filter(Boolean)}
 
 /* ===== 8. botões: na página da coluna (só a autora), no editor e na folha ===== */
-{const _l=cs123LerHTML;cs123LerHTML=function(x,c,o){const h=_l.apply(this,arguments);try{if(!(o&&o.prev)&&x&&S.uid&&x.autor===S.uid&&c)return h.replace(/(<span class="cs123-tk">[^<]*<\/span>)/,`$1<button type="button" class="ex133-eb" data-ex133exp="${esc(x.id)}" aria-label="Exportar a coluna">${ed132Svg(EX133_IC.exp)}<span>Exportar</span></button>`)}catch(e){}return h}}
 window.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;let b;const pare=()=>{e.stopPropagation();e.preventDefault()};
   if(b=t.closest("[data-ex133exp]")){pare();ex133Exportar(ex133DaPub(b.dataset.ex133exp));return}
   if(t.closest("[data-ex133imp]")){pare();if(!ED132.E)return;if($("#layer2")?.innerHTML){closeLayer();setTimeout(ex133Importar,60)}else ex133Importar();return}

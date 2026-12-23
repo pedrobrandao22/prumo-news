@@ -21,11 +21,21 @@ var VN112_Q=new Map(),VN112_BUSCA=new Set();
 function vn112Rp(x){const r=x&&x.tipo==="post"&&x.estilo&&x.estilo.rp;if(!r||typeof r!=="object")return null;const k=r.k==="pauta"||r.k==="pub"?r.k:"",id=String(r.id||"");
   if(!k||!id||id.length>200||(k==="pub"&&!/^[0-9a-f-]{36}$/i.test(id)))return null;return {k,id}}
 /* a publicação citada, só se quem lê pode vê-la (pubVisiveis ou o que o banco devolveu) e se ela for para "amigos" */
-function vn112Pub(id){const x=pubVisiveis().find(y=>y.id===id)||VN112_Q.get(id);if(!x||x.tipo!=="post"||x.arquivado||x.publico==="proximos")return null;if(x.autor!==S.uid&&!S.amigos.has(x.autor))return null;return x}
-async function vn112Busca(){const ids=[...VN112_BUSCA].filter(id=>!VN112_Q.has(id));if(!ids.length||typeof SB==="undefined"||!SB||!S.uid)return;
+function vn112Pub(...a){
+  /* 112 */ const vn112Pub$0=function(id){const x=pubVisiveis().find(y=>y.id===id)||VN112_Q.get(id);if(!x||x.tipo!=="post"||x.arquivado||x.publico==="proximos")return null;if(x.autor!==S.uid&&!S.amigos.has(x.autor))return null;return x};
+  /* 125 */ const vn112Pub$1=function(id){const r=vn112Pub$0.apply(this,arguments);if(r)return r;try{const x=pubVisiveis().find(y=>y.id===id)||VN112_Q.get(id);
+  if(x&&x.tipo==="post"&&!x.arquivado&&typeof cs123DeSeguido==="function"&&cs123DeSeguido(x))return x}catch(e){}return r};
+  return vn112Pub$1.apply(this,a)}
+function vn112Busca(...a){
+  /* 112 */ const vn112Busca$0=async function(){const ids=[...VN112_BUSCA].filter(id=>!VN112_Q.has(id));if(!ids.length||typeof SB==="undefined"||!SB||!S.uid)return;
   try{const r=await SB.from("publicacoes").select("*").in("id",ids);(r.data||[]).forEach(x=>{x.fotos=Array.isArray(x.fotos)?x.fotos:[];try{pubLimpa(x)}catch(e){}VN112_Q.set(x.id,x)});
     ids.forEach(id=>{if(!VN112_Q.has(id))VN112_Q.set(id,null)});await pubAssinar()}catch(e){ids.forEach(id=>VN112_Q.set(id,null))}
-  document.querySelectorAll(".vn-q[data-vnqesp]").forEach(q=>{const id=q.dataset.vnqesp;q.outerHTML=vn112Quote({k:"pub",id})})}
+  document.querySelectorAll(".vn-q[data-vnqesp]").forEach(q=>{const id=q.dataset.vnqesp;q.outerHTML=vn112Quote({k:"pub",id})})};
+  /* 122 */ const vn112Busca$1=async function(){const r=await vn112Busca$0.apply(this,arguments);try{
+    const ok=[...DC122_ESP].filter(id=>VN112_Q.has(id));ok.forEach(id=>DC122_ESP.delete(id));
+    if(ok.some(id=>vn112Pub(id)))pubRedesenha();
+    document.querySelectorAll(".upost.vn-rp-so").forEach(a=>{const x=pubDe(String(a.id).replace(/^p-u:/,""));if(x&&dc122Some(x))a.remove()})}catch(e){}return r};
+  return vn112Busca$1.apply(this,a)}
 var VN112_BT=0;function vn112Pede(id){if(VN112_Q.has(id))return;VN112_BUSCA.add(id);clearTimeout(VN112_BT);VN112_BT=setTimeout(vn112Busca,120)}
 const vn112Corta=h=>String(h||"").replace(/<svg(?![^>]*preserveAspectRatio)/g,'<svg preserveAspectRatio="xMidYMid slice"');
 const vn112Curto=(s,n)=>{s=String(s||"").trim();return s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,"")+"…":s};
@@ -86,7 +96,8 @@ function vn112NomesAttr(root){try{const pode=el=>!(el.closest&&el.closest(VN112_
 function vn112Visto(sec){try{const r=igLista(sec);if(sec==="_ult")return r.itens.every(x=>ULT_VISTOS.has(ultKey(x)));return r.ps.length&&r.ps.every(p=>SEEN.has(seenKey(p)))}catch(e){return false}}
 function vn112Primeira(sec){try{const r=igLista(sec);if(sec==="_ult"){const i=r.itens.find(x=>!ULT_VISTOS.has(ultKey(x)))||r.itens[0];return i?{p:pautaById(i.pid),t:i.txt||""}:null}
   const p=r.ps.find(p=>!SEEN.has(seenKey(p)))||r.ps[0];return p?{p,t:versao(p,lente()).titulo}:null}catch(e){return null}}
-function vn112Tiles(){const box=$("#secs");if(!box)return;box.classList.add("vn-tiles");
+function vn112Tiles(...a){
+  /* 112 */ const vn112Tiles$0=function(){const box=$("#secs");if(!box)return;box.classList.add("vn-tiles");
   box.querySelectorAll(":scope>.sb.ig-s").forEach(b=>{if(b.querySelector(".vn-tl"))return;const r=b.querySelector(".ig-r");if(!r)return;let art="",tit="",kick=(b.querySelector(":scope>b")||{}).textContent||"",visto=r.classList.contains("visto"),cls="";
     if(b.hasAttribute("data-meustory")){cls="vn-tl-eu";const st=pubStoriesDe(S.uid);const x=st[st.length-1];if(x){const f=x.fotos[0]&&pubUrl(x.fotos[0]);art=f?`<img src="${pubSrc(f)}" alt="" loading="lazy">`:`<i class="vn-tl-fd" style="background:${pubFundo(x.estilo&&x.estilo.fundo)}"></i>`}tit=st.length?"":"Conte o que viu"}
     else if(b.dataset.ustory){cls="vn-tl-u";const st=pubStoriesDe(b.dataset.ustory);const x=st.find(y=>!PUB_VISTOS.has(y.id))||st[st.length-1];visto=st.length&&st.every(y=>PUB_VISTOS.has(y.id));
@@ -101,7 +112,13 @@ function vn112Tiles(){const box=$("#secs");if(!box)return;box.classList.add("vn-
     const av=cls==="vn-tl-u"||cls==="vn-tl-eu"?(b.querySelector(".av")||{}).outerHTML||"":"";
     r.insertAdjacentHTML("beforeend",`<span class="vn-tl ${cls}" aria-hidden="true"><span class="vn-tl-bg">${vn112Corta(art)}</span>${av?`<span class="vn-tl-av">${av}</span>`:""}<span class="vn-tl-tx"><small>${esc(kick)}</small>${tit?`<b>${esc(tit)}</b>`:""}</span></span>`);
     b.classList.add("vn-tb");b.classList.toggle("vn-visto",!!visto)});
-  vn112Nomes(box)}
+  vn112Nomes(box)};
+  /* 150 */ const vn112Tiles$1=function(){SR150_USADAS=new Set();try{const r=vn112Tiles$0.apply(this,arguments);
+  try{const box=$("#secs");if(box){const usadas=SR150_USADAS;box.querySelectorAll(":scope>.sb[data-dest]").forEach(b=>{b.classList.toggle("sr150-rep",usadas.has(b.dataset.dest))})}}catch(e){}return r}finally{SR150_USADAS=null}};
+  /* 156 */ const vn112Tiles$2=function(){FD156_EXCL=new Set();try{const u=_vp156Ult();if(u)FD156_EXCL.add(fd156Id(u));if(VIEW==="feed"||!document.getElementById("v-feed")?.hidden){const l=(LOTE&&LOTE.lista&&LOTE.lista.length?LOTE.lista:listaFeed())||[];const f=l.find(x=>x&&x.id&&pautaById(x.id));if(f)FD156_EXCL.add(fd156Id(f.id))}}catch(e){}
+  try{return vn112Tiles$1.apply(this,arguments)}finally{FD156_EXCL=null}};
+  /* 167 */ const vn112Tiles$3=function(){const r=vn112Tiles$2.apply(this,arguments);fd167SemEtiqueta(document.getElementById("secs"));return r};
+  return vn112Tiles$3.apply(this,a)}
 
 /* ===== 5. cartões de notícia e de post =====
    Padrão (com o visual novo ligado): a direção A (Jornal) — chapéu da editoria e hora, manchete em serifa (menor no Feed que na
@@ -122,7 +139,8 @@ function vn112Dots(a){const pr=a.querySelector(".acts>.prog"),car=a.querySelecto
 /* rótulos visíveis nas ações (a direção A mostra as ações como texto) */
 function vn112Rotulos(a){a.querySelectorAll(".acts>.act").forEach(b=>{if(b.querySelector(":scope>span"))return;const k=b.dataset.a||(b.hasAttribute("data-usend")?"send":"");if(VN112_ROT[k])b.insertAdjacentHTML("beforeend",`<span>${VN112_ROT[k]}</span>`)})}
 /* aceita o HTML ou o elemento já lido (o postSeguro abaixo já leu o cartão para pôr o Repostar: uma leitura a menos por notícia) */
-function vn112CtNt(h,p){const a=typeof h==="string"?vn112Tp(h):h;if(!a)return h;const ct=VN112_CT;a.classList.add("vn-c","vn-cn","vn-c"+ct);a.style.setProperty("--vn-sec",secCor(secOf(p)));
+function vn112CtNt(...a){
+  /* 112 */ const vn112CtNt$0=function(h,p){const a=typeof h==="string"?vn112Tp(h):h;if(!a)return h;const ct=VN112_CT;a.classList.add("vn-c","vn-cn","vn-c"+ct);a.style.setProperty("--vn-sec",secCor(secOf(p)));
   const ph=a.querySelector(":scope>.ph"),car=a.querySelector(":scope>.car"),cap=a.querySelector(".pt-cap"),hr=a.querySelector(".pt-hora"),sub=ph&&ph.querySelector(".ph-sub");
   const sec=secOf(p),tit=versao(p,lente()).titulo,hora=hr?hr.textContent.trim():"";
   if(sub&&hora){let rec=false;try{rec=Date.now()-tms(ultimaAtualizacao(p)||p.hora)<2*3600e3}catch(e){}/* notícia nova ou atualizada nas últimas 2 h: a hora fica em destaque (150) */
@@ -130,7 +148,11 @@ function vn112CtNt(h,p){const a=typeof h==="string"?vn112Tp(h):h;if(!a)return h;
   const h3=vn112Tp(`<h3 class="vn-tit"><button type="button" data-capmat="${esc(p.id)}">${esc(tit)}</button></h3>`);
   vn112Dots(a);vn112Rotulos(a);
   if(car){car.before(h3);if(cap)car.before(cap)}
-  return a.outerHTML}
+  return a.outerHTML};
+  /* 210 */ const vn112CtNt$1=function(h,p){const r=vn112CtNt$0.apply(this,arguments);try{const v=versao(p,lente());if(!v||!v.tem)return r;
+  const a=typeof r==="string"?vn112Tp(r):r;const t=a&&a.querySelector(":scope>.vn-tit button");if(t&&!t.querySelector(".cp-lado"))t.insertAdjacentHTML("afterbegin",`<em class="cp-lado ${v.lado}" role="img" aria-label="Versão da ${v.lado}"></em>`);
+  return typeof r==="string"?a.outerHTML:a}catch(e){return r}};
+  return vn112CtNt$1.apply(this,a)}
 function vn112CtPub(h,x){const a=vn112Tp(h);if(!a||!x)return h;const ct=VN112_CT;a.classList.add("vn-c","vn-cp","vn-c"+ct);
   const ph=a.querySelector(":scope>.ph"),car=a.querySelector(":scope>.car");let leg=a.querySelector(":scope>.gut>.up-leg");
   if(leg){const nb=leg.querySelector(":scope>b:first-child");if(nb){const t=nb.nextSibling;nb.remove();if(t&&t.nodeType===3)t.textContent=t.textContent.replace(/^\s+/,"")}leg.classList.add("vn-txt")}
@@ -166,11 +188,15 @@ if(VN112_CT==="a")addEventListener("resize",()=>{clearTimeout(VN112_RZ);VN112_RZ
 function vn112Alvo(k,id){if(k==="pub"){let x=pubDe(id)||vn112Pub(id);if(!x)return null;const r=vn112Rp(x);if(r&&!String(x.texto||"").trim()){k=r.k;id=r.id;x=k==="pub"?vn112Pub(id):null;if(k==="pub"&&!x)return null}
     if(k==="pub"&&(x.publico==="proximos"||x.tipo!=="post"))return {k,id,x,bloq:true};return {k,id,x}}
   return pautaById(id)?{k,id}:null}
-function vn112Menu(k,id){if(precisaConta())return;if(PUB.on===false){toast("Publicar ainda não está ligado no Prumo.");return}const a=vn112Alvo(k,id);
+function vn112Menu(...a){
+  /* 112 */ const vn112Menu$0=function(k,id){if(precisaConta())return;if(PUB.on===false){toast("Publicar ainda não está ligado no Prumo.");return}const a=vn112Alvo(k,id);
   if(!a){toast("Esta publicação não está disponível para repostar.");return}
   if(a.bloq){toast(`Este post é só para os Melhores amigos de ${String(nomeDe(a.x.autor)).split(" ")[0]}: não dá para repostar.`);return}
   const meu=vn112MeuRp(a.k,a.id),ref=esc(a.k+":"+a.id);
-  sheet("Repostar",`<div class="opt vn-rpo">${meu?`<button type="button" data-vnrpdes="${esc(meu.id)}">Desfazer repost<span>Sai do seu perfil e do Feed dos seus amigos</span></button>`:`<button type="button" data-vnrpja="${ref}">${VN112_IC.rp}Repostar<span>Seus amigos veem no Feed, com o seu nome</span></button>`}<button type="button" data-vnrpcom="${ref}">Repostar com comentário<span>${a.k==="pauta"?"Escreva o que você acha da notícia":"A publicação aparece dentro do seu post"}</span></button></div>`)}
+  sheet("Repostar",`<div class="opt vn-rpo">${meu?`<button type="button" data-vnrpdes="${esc(meu.id)}">Desfazer repost<span>Sai do seu perfil e do Feed dos seus amigos</span></button>`:`<button type="button" data-vnrpja="${ref}">${VN112_IC.rp}Repostar<span>Seus amigos veem no Feed, com o seu nome</span></button>`}<button type="button" data-vnrpcom="${ref}">Repostar com comentário<span>${a.k==="pauta"?"Escreva o que você acha da notícia":"A publicação aparece dentro do seu post"}</span></button></div>`)};
+  /* 125 */ const vn112Menu$1=function(k,id){const r=vn112Menu$0.apply(this,arguments);try{const a=vn112Alvo(k,id);if(a&&a.x&&a.x.publico==="seguidores"&&a.x.autor!==S.uid){
+  const s=document.querySelector("[data-vnrpja] span");if(s)s.textContent=`Só aparece para quem também pode ver o post de ${qa125Prim(a.x.autor)} (amigos ou seguidores)`}}catch(e){}return r};
+  return vn112Menu$1.apply(this,a)}
 async function vn112Publica(k,id,texto){const row={autor:S.uid,tipo:"post",at:Date.now(),texto:String(texto||"").slice(0,2200),fotos:[],pid:null,snap:k==="pauta"?pubSnap(id):null,estilo:{v:2,rp:{k,id}}};
   try{const r=await SB.from("publicacoes").insert(row).select("id");if(r.error)throw r.error;uso(texto?"vn_citar":"vn_repostar");await pubCarregar();try{pubRedesenha()}catch(e){}return true}
   catch(e){toast("Não deu para repostar agora.");return false}}

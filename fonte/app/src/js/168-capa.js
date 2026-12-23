@@ -29,15 +29,6 @@ function cm168Quando(ms){if(!ms)return "";const iso=new Date(ms).toISOString(),d
 function cm168Dia(ms){const d=dataSP(new Date(ms).toISOString()),w=new Date(d+"T12:00:00Z");return CM168_SEM[w.getUTCDay()]+" ("+w.getUTCDate()+")"}
 
 /* ===== 1. Selic e dólar no gráfico ===== */
-{const _ag168=abrirGrafico;abrirGrafico=function(id){const r=_ag168.apply(this,arguments);try{const g=document.querySelector(".gr"),x=indItens().find(o=>o&&o.id===id);if(!g||!x)return r;
-    const f=g.querySelector(".gr-fonte");
-    if(id==="selic"&&f&&!f.dataset.cm168){const s=ca159Selic(x),d=String(x.data||"").slice(0,10);
-      if(s&&/^\d{4}-\d{2}-\d{2}$/.test(d)){f.dataset.cm168="1";const ano=d.slice(0,4);
-        f.textContent=`Fonte: Copom/Banco Central · taxa em vigor desde ${ca159DiaMes(d)} de ${ano}; ${s.t==="mantida"?"mantida":"mudou"} na reunião de ${ca159DiaMes(s.d,true)}`}}
-    if(id==="dolar"&&typeof x.fonte_serie==="string"&&x.fonte_serie&&!g.querySelector(".cm168-agora")){const hd=g.querySelector(".gr-hd");
-      const at=IND_AUTO&&IND_AUTO.atualizado,dd=String(x.data||"").slice(0,10);let qd="";
-      if(dd===hojeSP()&&at&&String(at).slice(0,10)===dd){const m=/T(\d{2}):(\d{2})/.exec(String(at));if(m)qd="hoje às "+(+m[1])+"h"+m[2]}else if(dd)qd=cm168Quando(Date.parse(dd+"T18:00:00-03:00"));
-      if(hd)hd.insertAdjacentHTML("afterend",`<p class="cm168-agora">${esc(x.valor)} é a cotação comercial${qd?" de "+esc(qd):""}. A linha do gráfico é a PTAX do Banco Central, um valor por dia útil.</p>`)}}catch(e){}return r}}
 {const _gro168=grRo;grRo=function(i){let h=_gro168.apply(this,arguments);try{if(GR&&GR.id==="dolar"&&i===GR.d.length-1){const x=indItens().find(o=>o&&o.id==="dolar");if(x&&x.fonte_serie)h=h.replace("último dado","PTAX · último dado")}}catch(e){}return h}}
 
 /* ===== 3. notícia sem novidade há mais de 40 h ===== */
@@ -72,7 +63,6 @@ function cm168Mesmo(f,x){if(f.ref!==x.ref)return false;const da=cm168Dias(f.txt)
     fica.forEach(x=>{if(x.cm168c&&String(x.tema).indexOf("número corrigido")<0)x.tema=(x.tema?x.tema+" · ":"")+"número corrigido"});d.ev=fica}catch(e){}return d}}
 function cm168AsLink(){document.querySelectorAll(".sheet .as-link[data-assunto]").forEach(b=>{if(b.dataset.cm168)return;b.dataset.cm168="1";const n=(b.querySelector("span")||{}).textContent||"";const k=/(\d+)/.exec(n);
   b.innerHTML=`Mais sobre ${esc(b.dataset.assunto)} <span>${k?k[1]+" ›":"›"}</span>`;b.setAttribute("aria-label",`Ver as notícias do assunto ${b.dataset.assunto}`)})}
-{const _ado168=abrirDormente;abrirDormente=function(){const r=_ado168.apply(this,arguments);try{cm168AsLink()}catch(e){}return r}}
 
 /* ===== 7. Matéria: voltar, endereço, recarregar e girar ===== */
 var CM168_PILHA=[];
@@ -107,12 +97,6 @@ function cm168ResumoVelho(s){const tx=String(s||"");if(!CM168_FUT.test(tx))retur
 /* ===== 9. Mandar notícia: copiar link e mandar para um amigo ===== */
 var CM168_ENV=null;
 {const _cp168=compartilhar;compartilhar=function(pid){CM168_ENV=pid;return _cp168.apply(this,arguments)}}
-{const _ef168=abrirEnvioFora;abrirEnvioFora=function(o){const r=_ef168.apply(this,arguments);try{const bts=document.querySelector(".sheet .env .env-bts");
-    if(bts&&o&&o.url&&o.titulo==="Mandar notícia"&&!bts.querySelector("[data-cm168link]")){const pid=CM168_ENV;
-      const cp=bts.querySelector("[data-envcopia]");const lk=`<button type="button" class="env-b" data-cm168link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Copiar link</span></button>`;
-      if(cp)cp.insertAdjacentHTML("beforebegin",lk);else bts.insertAdjacentHTML("beforeend",lk);
-      if(pid&&pautaById(pid)&&S.uid&&S.membro)bts.insertAdjacentHTML("afterbegin",`<button type="button" class="env-b cm168-amg" data-cm168amg="${esc(pid)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Para um amigo</span></button>`);
-      bts.dataset.cm168url=o.url}}catch(e){}CM168_ENV=null;return r}}
 document.addEventListener("click",async e=>{const t=e.target;if(!t||!t.closest)return;let b;
   if((b=t.closest("[data-cm168link]"))){e.preventDefault();e.stopPropagation();const u=(b.closest(".env-bts")||{dataset:{}}).dataset.cm168url||"";if(!u)return;uso("copiar_link");
     try{await navigator.clipboard.writeText(u);toast("Link copiado");closeLayer()}catch(er){prompt("Copie o link:",u)}return}
@@ -129,8 +113,6 @@ function cm168IndBusca(q){const ws=bu154N(q).split(/[^a-z0-9]+/).filter(w=>w&&!C
   const its=indItens().filter(x=>x&&x.id&&x.nome&&x.valor);const ids=Object.keys(CM168_IND).filter(id=>ws.some(w=>CM168_IND[id].test(w)));
   const l=ids.map(id=>its.find(x=>x.id===id)).filter(Boolean);if(!l.length)return "";
   return `<div class="cm168-ind">${l.map(x=>`<div class="cm168-indc"><small>Indicador</small>${indTile(x)}<button type="button" class="cm168-indg" data-indg="${esc(x.id)}">Ver gráfico ›</button></div>`).join("")}</div>`}
-{const _br168=buscaRes;buscaRes=function(q){let h=_br168.apply(this,arguments);try{const s=String(q||"").trim();if(s.charAt(0)!=="#"&&FEED){const ind=cm168IndBusca(s);
-    if(ind){if(/class="bu154-nada"/.test(h))h=h.replace(/<b class="bu154-nt">[^<]*<\/b>/,`<b class="bu154-nt">Nenhuma notícia com “${esc(s)}”.</b>`);h=ind+h}}}catch(e){}return h}}
 /* sugestões quando nada é achado: só as coberturas desta edição (as de "Para acompanhar") */
 function cm168Sugestoes(){const ps=(FEED&&FEED.pautas||[]).filter(p=>typeof cobTemPagina==="function"&&cobTemPagina(p)&&temaDe(p)&&p.status!=="encerrada");
   return [...new Set(ps.sort((a,b)=>cm168Ult(b)-cm168Ult(a)).map(p=>temaDe(p)))].slice(0,8)}

@@ -10,7 +10,8 @@
    pagina.html não importa para quem chama (içadas). Prefixo de nomes novos: mt202. */
 
 /* ===== abrir a matéria ===== */
-function abrirMateria(pid,manter){
+function abrirMateria(...a){
+  /* 202 */ const abrirMateria$0=function(pid,manter){
   /* 186: números dos indicadores em dia antes de desenhar */
   nm186EmDia();
   /* 158: atualizações com o mesmo texto juntam (só durante o desenho) */
@@ -54,7 +55,10 @@ function abrirMateria(pid,manter){
     if(p&&m){const b30=m.querySelector(".mat-30>b");if(b30&&FT182_EM1MIN&&/^Em 30 segundos$/.test(b30.textContent))b30.textContent="Resumo";
       m.querySelectorAll(".mat-rod [data-cpfontes]").forEach(b=>b.remove());const tx=ft182Linha(p),meta=m.querySelector(".mat-meta");
       if(tx&&meta&&!m.querySelector(".ft182-qn"))meta.insertAdjacentHTML("afterend",`<button type="button" class="ft182-qn" data-cpfontes="${esc(p.id)}" aria-haspopup="dialog">${esc(tx)}<i aria-hidden="true">›</i></button>`)}}catch(e){}}
-}
+};
+  /* 214 */ const abrirMateria$1=function(pid){MD214_PID=pid;return abrirMateria$0.apply(this,arguments)};
+  /* 221 */ const abrirMateria$2=function(){const r=abrirMateria$1.apply(this,arguments);rs221Materia();setTimeout(rs221Materia,0);setTimeout(rs221Materia,250);return r};
+  return abrirMateria$2.apply(this,a)}
 
 /* ===== o desenho (o que o 031 fazia) ===== */
 /* 226 (21/12, Pedro): notícia relevante pode ficar no alto com duas frases; o que não pode é parecer acabada. Enquanto o

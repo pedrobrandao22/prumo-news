@@ -50,8 +50,6 @@ function at106Aceitos(){try{if(!S.uid||!S.membro||!S.amigosOk)return;const k="pr
 var PC106={k:"",t:0};
 const PC106_TX={guardar:"Para guardar notícias e ler depois, entre na sua conta.",salvar_post:"Para guardar posts, entre na sua conta.",curtir:"Para curtir, entre na sua conta.",enviar:"Para mandar notícias aos amigos, entre na sua conta."};
 {const _u106=uso;uso=function(k){PC106={k,t:Date.now()};return _u106.apply(this,arguments)}}
-{const _al106=abrirLogin;abrirLogin=function(){const ja=$(".sheet .pc106");const tx=Date.now()-PC106.t<400&&PC106_TX[PC106.k]?PC106_TX[PC106.k]:ja?ja.textContent:"";
-  const r=_al106.apply(this,arguments);try{if(tx){const b=$("#layer .sheet .sh-b")||$("#layer2 .sheet .sh-b");if(b&&!b.querySelector(".pc106"))b.insertAdjacentHTML("afterbegin",`<p class="pc106">${esc(tx)}</p>`)}}catch(e){}return r}}
 
 /* 7. Pergunta aos amigos: as opções têm até 40 letras; mostra quantas faltam quando chega perto */
 document.addEventListener("input",e=>{const i=e.target;if(!i||!i.matches||!i.matches("[data-cn102o]"))return;const sp=i.closest(".cn102-op");if(!sp)return;const f=40-i.value.length;if(f<=10)sp.dataset.falta=String(Math.max(0,f));else delete sp.dataset.falta});

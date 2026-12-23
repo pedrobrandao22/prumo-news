@@ -76,9 +76,6 @@ async function pb136Muda(id,v){const x=pubDe(id);if(!x||!SB)return;try{const r=a
 async function pb136Copia(id){const x=pubDe(id)||(typeof ed132Pub==="function"?ed132Pub(id):null);if(!x||!pb136E(x))return;const l=pb136Link(x);let ok=false;
   try{await navigator.clipboard.writeText(l);ok=true}catch(e){}
   if(ok)toast("Link aberto copiado: qualquer pessoa abre, mesmo sem conta.");else{try{window.prompt("Copie o link da coluna:",l)}catch(e){}}try{uso("coluna_link_publico")}catch(e){}}
-{const _l=cs123LerHTML;cs123LerHTML=function(x,c,o){let h=_l.apply(this,arguments);try{if(o&&o.prev||!x||!c||PB136.v14!==true)return h;
-  if(x.autor===S.uid&&pb136E(x))h=h.replace(/(<span class="cs123-tk">[^<]*<\/span>)/,`$1<button type="button" class="pb136-selo" data-pb136link="${esc(x.id)}" aria-label="Coluna pública: copiar o link aberto">Pública</button>`);
-  else if(x.autor!==S.uid&&pb136E(x))h=h.replace(/(<p class="cs123-aviso">)/,`<div class="pb136-nlp" data-pb136nlp="${esc(x.autor)}"></div>$1`)}catch(e){}return h}}
 /* a página da coluna já aberta quando a v14 é detectada (ou quando muda o público) */
 function pb136PaginaPoe(){const L=typeof CS123!=="undefined"&&CS123.ler,r=$("#layer .cs123-ler");if(!L||!r)return;const x=pubDe(L.id);if(!x)return;
   const s=r.querySelector(".pb136-selo");if(x.autor===S.uid){if(pb136E(x)&&!s){const tk=r.querySelector(".cs123-top .cs123-tk");if(tk)tk.insertAdjacentHTML("afterend",`<button type="button" class="pb136-selo" data-pb136link="${esc(x.id)}" aria-label="Coluna pública: copiar o link aberto">Pública</button>`)}else if(!pb136E(x)&&s)s.remove();return}

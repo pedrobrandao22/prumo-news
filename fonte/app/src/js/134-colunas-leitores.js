@@ -75,9 +75,6 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden&&LT134.ses)
 addEventListener("pagehide",()=>{if(LT134.ses)lt134Envia(LT134.ses,true)});
 
 /* ===== 3. a página da coluna: "Leitores" (autora), seguir série/autora (leitor), destaques ===== */
-{const _lh=cs123LerHTML;cs123LerHTML=function(x,c,o){let h=_lh.apply(this,arguments);try{if(o&&o.prev||!x||!c||LT134.v13!==true||!S.uid)return h;
-  if(x.autor===S.uid)h=h.replace(/(<span class="cs123-tk">[^<]*<\/span>(?:<button type="button" class="ex133-eb"[^>]*>[\s\S]*?<\/button>)?)/,`$1<button type="button" class="lt134-lb" data-lt134num="${esc(x.id)}" aria-label="Leitores e números da coluna">${lt134Svg(LT134_IC.num)}<span>Leitores</span></button>`);
-  else h=h.replace(/(<p class="cs123-aviso">)/,`<div class="lt134-ass" data-lt134ass="${esc(x.id)}">${lt134AssHTML(x,c)}</div>$1`)}catch(e){}return h}}
 function lt134PaginaRedesenha(){try{const L=CS123.ler,r=lt134Raiz();if(!L||!r||r.querySelector(".lt134-lb,.lt134-ass"))return;const x=pubDe(L.id),c=x&&cs123Col(x);if(!c)return;
   const tp=document.createElement("template");tp.innerHTML=cs123LerHTML(x,c);const n=tp.content.firstElementChild;if(!n)return;
   const lb=n.querySelector(".lt134-lb"),as=n.querySelector(".lt134-ass");if(lb){const ref=r.querySelector(".cs123-top .ex133-eb")||r.querySelector(".cs123-top .cs123-tk");if(ref)ref.after(lb)}
@@ -119,10 +116,6 @@ const lt134Nome=d=>S.membros[d.cautor]||d.cautor===S.uid?nomeDe(d.cautor):(d.nom
 function lt134DestHTML(x){const l=LT134.v13===true&&LT134.dest[x.id];if(!l||!l.length)return "";const eu=x.autor===S.uid;
   return `<section class="lt134-dest" aria-label="Destaque da coluna"><p class="lt134-dk">${lt134Svg(LT134_IC.pin)}Destaque da coluna</p><ul>${l.map(d=>`<li>${avatar(d.cautor)}<div><p><b>${esc(lt134Nome(d))}</b>${d.cautor===x.autor?lt134Au():""} ${esc(d.txt)}</p>
     <span class="lt134-da"><button type="button" data-lt134resp="${esc(x.id)}" data-n="${esc(lt134Nome(d))}">Responder</button>${eu?`<button type="button" data-lt134fix="${esc(x.id)}" data-au="${esc(d.cautor)}" data-cid="${esc(d.cid)}">Desafixar</button>`:""}</span></div></li>`).join("")}</ul></section>`}
-{const _fh=cs123FimHTML;cs123FimHTML=function(x){let h=_fh.apply(this,arguments);try{if(!x)return h;
-  if(h.indexOf('class="cs123-cms"')>=0){const ult=socialOf("u:"+x.id).cm.slice(-2),tp=document.createElement("template");tp.innerHTML=h;
-    tp.content.querySelectorAll(".cs123-cms > li").forEach((li,i)=>{const c=ult[i];if(c&&c.uid===x.autor){const b=li.querySelector("span > b");if(b)b.insertAdjacentHTML("afterend",lt134Au())}});h=tp.innerHTML}
-  h=lt134DestHTML(x)+h}catch(e){}return h}}
 /* na folha de comentários da coluna: "Autora", "Fixar"/"Desafixar" e o selo "Fixado" */
 function lt134CmDo(li){const a=li.querySelector("[data-apagar]"),d=li.querySelector("[data-denc]");if(a)return {cid:a.dataset.apagar,autor:a.dataset.au||S.uid};if(d)return {cid:d.dataset.denc,autor:d.dataset.du};return null}
 function lt134CmDecora(){const pid=LT134.cpid,m=/^u:(.+)$/.exec(String(pid||"")),x=m&&pubDe(m[1]),box=$("#cbox");if(!x||!box||!cs123Col(x)||typeof CMT_PID!=="undefined"&&CMT_PID!==pid)return;

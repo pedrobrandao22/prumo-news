@@ -36,7 +36,8 @@ function grLigar(){const box=document.querySelector(".gr-box");if(!box)return;co
   sv.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")solta()});
   sv.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();mostra((cur<0?GR.d.length-1:cur)+(e.key==="ArrowLeft"?-1:1))}else if(e.key==="Escape"&&cur>=0){e.stopPropagation();solta()}});
   sv.addEventListener("blur",solta)}
-function abrirGrafico(id,per){const it=indItens().filter(x=>x&&x.nome&&x.valor),x=it.find(o=>o.id===id);if(!x)return;const tudo=grDados(x);
+function abrirGrafico(...a){
+  /* 032 */ const abrirGrafico$0=function(id,per){const it=indItens().filter(x=>x&&x.nome&&x.valor),x=it.find(o=>o.id===id);if(!x)return;const tudo=grDados(x);
   const diario=id==="dolar"||id==="ibovespa"||/^\d{4}-\d{2}-\d{2}$/.test((tudo[0]||{}).r||"");
   const ops=(diario?[[22,"1 mês"],[66,"3 meses"]]:[[13,"12 meses"],[25,"2 anos"]]).filter((o,k)=>k===0||tudo.length>ops0(diario)+2);
   function ops0(dd){return dd?22:13}
@@ -53,5 +54,25 @@ function abrirGrafico(id,per){const it=indItens().filter(x=>x&&x.nome&&x.valor),
   const outros=it.filter(o=>o.id&&o.id!==id);if(outros.length)h+=`<div class="gr-outros">${outros.map(indTile).join("")}</div>`;
   h+=`<p class="gr-fonte">Fonte: ${esc(x.fonte||"—")}${x.data?` · dado de ${esc(grData(x.data,true))}`:""}</p></div>`;
   const aberto=document.querySelector(".gr"),cx=aberto&&aberto.closest(".sh-b"),y=cx?cx.scrollTop:0;
-  sheet(x.nome,h);grLigar();if(aberto&&per!==undefined){const b=document.querySelector(".gr")?.closest(".sh-b");if(b)b.scrollTop=y}uso("grafico")}
+  sheet(x.nome,h);grLigar();if(aberto&&per!==undefined){const b=document.querySelector(".gr")?.closest(".sh-b");if(b)b.scrollTop=y}uso("grafico")};
+  /* 159 */ const abrirGrafico$1=function(id){const r=abrirGrafico$0.apply(this,arguments);try{const g=document.querySelector(".gr");if(g&&GR.id===id){
+    if(GR_PP[id]){g.querySelectorAll(".gr-per-t em").forEach(e=>e.classList.add("ca159-neu"));
+      const hd=g.querySelector(".gr-hd"),x=indItens().find(o=>o&&o.id===id);
+      if(hd&&x&&!hd.querySelector("em")){let em="";
+        if(id==="selic"){const s=ca159Selic(x);if(s)em=`<em class="${s.dir} ca159-neu">${CA159_SETA[s.dir]} ${s.t==="mantida"?"mantida":esc(s.t)+" ponto"} <small>na reunião do Copom de ${esc(ca159DiaMes(s.d,true))}</small></em>`}
+        else{const m=ca159Mes(x);if(m)em=`<em class="${m.dir} ca159-neu">${CA159_SETA[m.dir]} ${m.t==="igual"?"igual":esc(m.t)+" ponto"} <small>${m.mi>=0?(m.t==="igual"?"a ":"vs ")+esc(CA159_MESL[m.mi]):"vs o mês anterior"}</small></em>`}
+        if(em)hd.insertAdjacentHTML("beforeend",em)}}
+    else{ca159MarcaSaltos(id);const x=indItens().find(o=>o&&o.id===id),f=g.querySelector(".gr-fonte");
+      /* dólar: valor do dia = cotação comercial; linha do gráfico = PTAX (uma fonte só, ver tools/indicadores.py) */
+      if(x&&f&&typeof x.fonte_serie==="string"&&x.fonte_serie&&!f.dataset.ca159){f.dataset.ca159="1";f.textContent=f.textContent.replace(/^Fonte: ([^·]+?)( ·|$)/,(m0,a,b)=>`Fonte: ${a} (valor do dia); gráfico: ${x.fonte_serie}${b}`)}}}}catch(e){}return r};
+  /* 168 */ const abrirGrafico$2=function(id){const r=abrirGrafico$1.apply(this,arguments);try{const g=document.querySelector(".gr"),x=indItens().find(o=>o&&o.id===id);if(!g||!x)return r;
+    const f=g.querySelector(".gr-fonte");
+    if(id==="selic"&&f&&!f.dataset.cm168){const s=ca159Selic(x),d=String(x.data||"").slice(0,10);
+      if(s&&/^\d{4}-\d{2}-\d{2}$/.test(d)){f.dataset.cm168="1";const ano=d.slice(0,4);
+        f.textContent=`Fonte: Copom/Banco Central · taxa em vigor desde ${ca159DiaMes(d)} de ${ano}; ${s.t==="mantida"?"mantida":"mudou"} na reunião de ${ca159DiaMes(s.d,true)}`}}
+    if(id==="dolar"&&typeof x.fonte_serie==="string"&&x.fonte_serie&&!g.querySelector(".cm168-agora")){const hd=g.querySelector(".gr-hd");
+      const at=IND_AUTO&&IND_AUTO.atualizado,dd=String(x.data||"").slice(0,10);let qd="";
+      if(dd===hojeSP()&&at&&String(at).slice(0,10)===dd){const m=/T(\d{2}):(\d{2})/.exec(String(at));if(m)qd="hoje às "+(+m[1])+"h"+m[2]}else if(dd)qd=cm168Quando(Date.parse(dd+"T18:00:00-03:00"));
+      if(hd)hd.insertAdjacentHTML("afterend",`<p class="cm168-agora">${esc(x.valor)} é a cotação comercial${qd?" de "+esc(qd):""}. A linha do gráfico é a PTAX do Banco Central, um valor por dia útil.</p>`)}}catch(e){}return r};
+  return abrirGrafico$2.apply(this,a)}
 

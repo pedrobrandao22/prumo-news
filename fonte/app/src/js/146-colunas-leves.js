@@ -32,12 +32,6 @@ async function cl146Completa(){if(CL146.busca)return;const m=cl146Le(),falta=[];
 function cl146Acerta(id){const x=pubDe(id),c=x&&cs123Col(x);if(!c)return;
   document.querySelectorAll(`.cs123-card[data-cs123ler="${CSS.escape(id)}"]`).forEach(el=>{try{const tp=document.createElement("template");tp.innerHTML=cs123CardHTML(x,c).trim();const n=tp.content.firstElementChild;if(n)el.replaceWith(n)}catch(e){}})}
 /* cartão sem o corpo: chamada e minutos guardados (ou só a linha fina, até o corpo chegar) */
-{const _ch=cs123CardHTML;cs123CardHTML=function(x,c){if(!cl146Falta(x))return _ch.apply(this,arguments);
-  const o=cl146Le()[x.id],ok=o&&o.v===cl146Ver(x);let h=_ch.call(this,x,{...c,corpo:"",html:x.estilo.coluna.f==="h"?"<p></p>":c.html});
-  try{const tp=document.createElement("template");tp.innerHTML=String(h).trim();const a=tp.content.firstElementChild;if(!a)return h;
-    const mi=a.querySelector(".cs123-min");if(mi){if(ok)mi.textContent=o.min+" min de leitura";else mi.textContent=""}
-    if(ok&&o.tz&&!c.cham&&!a.querySelector(".cs123-x")){const r=a.querySelector(".cs123-r"),p=document.createElement("p");p.className="cs123-x";p.textContent=o.tz;if(r)r.before(p)}
-    return a.outerHTML}catch(e){return h}}}
 /* abrir, editar, exportar e cancelar o agendamento precisam do texto */
 async function cl146Garante(id){let x=pubDe(id);try{if(!x&&typeof ed132Pub==="function")x=ed132Pub(id)}catch(e){}if(!x||!cl146Falta(x))return true;
   if(CL146.busca)try{await CL146.busca}catch(e){}if(!cl146Falta(x))return true;

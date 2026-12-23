@@ -48,8 +48,6 @@ var SR150_USADAS=null;
     if(q){SR150_USADAS.add(q.id);return grava(sec,{p:q,t:versao(q,lente()).titulo})}}catch(e){}}
   SR150_USADAS.add(a.p.id);return grava(sec,a)}}
 /* os círculos de destaque (data-dest) que repetem a notícia de um círculo de editoria somem (o carrossel mostrava a mesma notícia duas vezes) */
-{const _vt150=vn112Tiles;vn112Tiles=function(){SR150_USADAS=new Set();try{const r=_vt150.apply(this,arguments);
-  try{const box=$("#secs");if(box){const usadas=SR150_USADAS;box.querySelectorAll(":scope>.sb[data-dest]").forEach(b=>{b.classList.toggle("sr150-rep",usadas.has(b.dataset.dest))})}}catch(e){}return r}finally{SR150_USADAS=null}}}
 
 /* 7. miniaturas (Capa e círculos do topo, ~90–110 px na tela) pediam a foto da Wikimedia com 960 px (até 250 KB cada);
       agora pedem a de 330 px (nítida em tela 3×) */
@@ -83,5 +81,3 @@ function sr150TelasVisitante(orig){const t=(orig||tourTelas)("");return [t[0],Ob
   if(visto||teste)return;setTimeout(()=>{try{if(S.uid||$("#layer").innerHTML||document.visibilityState!=="visible"||(typeof MEXEU_CEDO!=="undefined"&&MEXEU_CEDO))return;const _tt=tourTelas;tourTelas=()=>sr150TelasVisitante(_tt);try{abrirTour("")}finally{tourTelas=_tt}}catch(_){}},1500)}catch(e){}})(0);
 
 /* 13. no guia, a tela "Deixe na tela de início" ganha o botão Instalar quando o navegador oferece (Android/Chrome) */
-{const _at150=abrirTour;abrirTour=function(){const r=_at150.apply(this,arguments);try{if(SR150_INST){const t=[...document.querySelectorAll("#layer .tr-t")].pop();
-  if(t&&!t.querySelector(".sr150-inst"))t.insertAdjacentHTML("beforeend",`<button type="button" class="btn sr150-inst" data-sr150inst>Instalar o Prumo neste celular</button>`)}}catch(e){}return r}}

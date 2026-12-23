@@ -51,16 +51,6 @@ var CA159_SETA={sobe:"▲",desce:"▼",estavel:"="};
     if(em)h=h.replace(/<em class="[a-z]+">[^<]*<\/em>/,em);else h=h.replace(/<em class="([a-z]+)">/,'<em class="$1 ca159-neu">');
     if(dt)h=h.replace(/<small class="ind-d">[^<]*<\/small>/,`<small class="ind-d">${esc(dt)}</small>`);
     if(x.id==="selic"&&em){const s=ca159Selic(x);h=h.replace(/aria-label="([^"]*)\. Ver gráfico"/,`aria-label="$1, ${s.t==="mantida"?"mantida":"mudou ("+s.t+" ponto)"} na reunião do Copom de ${esc(ca159DiaMes(s.d,true))}. Ver gráfico"`)}}catch(e){}return h}}
-{const _ag159=abrirGrafico;abrirGrafico=function(id){const r=_ag159.apply(this,arguments);try{const g=document.querySelector(".gr");if(g&&GR.id===id){
-    if(GR_PP[id]){g.querySelectorAll(".gr-per-t em").forEach(e=>e.classList.add("ca159-neu"));
-      const hd=g.querySelector(".gr-hd"),x=indItens().find(o=>o&&o.id===id);
-      if(hd&&x&&!hd.querySelector("em")){let em="";
-        if(id==="selic"){const s=ca159Selic(x);if(s)em=`<em class="${s.dir} ca159-neu">${CA159_SETA[s.dir]} ${s.t==="mantida"?"mantida":esc(s.t)+" ponto"} <small>na reunião do Copom de ${esc(ca159DiaMes(s.d,true))}</small></em>`}
-        else{const m=ca159Mes(x);if(m)em=`<em class="${m.dir} ca159-neu">${CA159_SETA[m.dir]} ${m.t==="igual"?"igual":esc(m.t)+" ponto"} <small>${m.mi>=0?(m.t==="igual"?"a ":"vs ")+esc(CA159_MESL[m.mi]):"vs o mês anterior"}</small></em>`}
-        if(em)hd.insertAdjacentHTML("beforeend",em)}}
-    else{ca159MarcaSaltos(id);const x=indItens().find(o=>o&&o.id===id),f=g.querySelector(".gr-fonte");
-      /* dólar: valor do dia = cotação comercial; linha do gráfico = PTAX (uma fonte só, ver tools/indicadores.py) */
-      if(x&&f&&typeof x.fonte_serie==="string"&&x.fonte_serie&&!f.dataset.ca159){f.dataset.ca159="1";f.textContent=f.textContent.replace(/^Fonte: ([^·]+?)( ·|$)/,(m0,a,b)=>`Fonte: ${a} (valor do dia); gráfico: ${x.fonte_serie}${b}`)}}}}catch(e){}return r}}
 
 /* ===== 4. botão da balança no cabeçalho enquanto a Capa está no alto ===== */
 function ca159Lp(){const no=VIEW==="capa"&&scrollY<40&&!!document.querySelector("#v-capa .cp-top");if(document.getElementById("lpm"))return;document.documentElement.classList.toggle("ca159-lp-topo",no)}

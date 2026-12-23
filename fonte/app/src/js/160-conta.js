@@ -113,18 +113,6 @@ function co160Motivo(aba){const el=CO160.el;if(!el||!el.closest||Date.now()-CO16
   /* corretor 19/11: na aba Criar conta o aviso genérico dizia "entre na sua conta" a quem ainda não tem */
   if(aba==="criar"||/criar conta|entrar/.test(a))return "";
   return "Para curtir, comentar e conversar com os amigos, entre na sua conta."}
-{const _al160=abrirLogin;abrirLogin=function(aba,cod){const mot=co160Motivo(aba),postLink=PC106&&PC106.k==="post_link"&&Date.now()-PC106.t<400,pid=postLink?(typeof VP99_LINK!=="undefined"&&VP99_LINK):null;
-  const r=_al160.apply(this,arguments);
-  try{const body=$("#layer .sheet .sh-b")||$("#layer2 .sheet .sh-b");if(body){
-    if(mot&&!body.querySelector(".pc106"))body.insertAdjacentHTML("afterbegin",`<p class="pc106">${esc(mot)}</p>`);
-    if(postLink&&pid&&!body.querySelector(".co160-pp")){const pc=body.querySelector(".pc106");(pc||body.firstElementChild).insertAdjacentHTML("afterend",`<div class="co160-pp" aria-live="polite"><span>Procurando o post…</span></div>`);co160PostPrevia(pid)}
-    const cria=$("#lcod");
-    if(cria){const c=co160LimpaCod(cria.value);
-      if(c&&!body.querySelector(".co160-bv,.pc106"))body.insertAdjacentHTML("afterbegin",`<div class="co160-bv"><b>Você recebeu um convite para o Prumo</b><p>As notícias do dia de Política e Economia em resumos curtos e neutros, sempre atualizados, e um lugar para comentar e conversar com os amigos.</p></div>`);
-      if(c&&body.querySelector(".co160-bv")){const h=$("#lform > p.hint");if(h)h.hidden=true}
-      cria.closest("label").insertAdjacentHTML("afterend",`<p class="co160-cvst" id="co160cvst" role="status" hidden></p>`);
-      cria.addEventListener("change",co160ConfereCampo);cria.addEventListener("blur",co160ConfereCampo);if(c)co160ConfereCampo()}}}catch(e){}
-  return r}}
 
 /* ---------- 5. Conversas, Guardadas e Perfil sem conta ---------- */
 const CO160_COMO="O Prumo é por convite: peça o link a um amigo que já usa o Prumo (em Perfil › Convidar alguém). Enquanto isso, dá para ler tudo sem conta.";
@@ -161,11 +149,6 @@ function co160Pf(root,u){if(!root||!u)return;
 
 /* ---------- 9. Melhores amigos, nome, Salvos ---------- */
 {const _md160=ra114MaDesenha;ra114MaDesenha=function(){const r=_md160.apply(this,arguments);try{const box=$("#ra114ma");if(box&&box.querySelector("[data-ra114ma]")&&!$("#layer .co160-madica"))box.insertAdjacentHTML("beforebegin",`<p class="co160-madica">Toque em quem você quer pôr na lista. Toque de novo para tirar.</p>`)}catch(e){}return r}}
-{const _an160=abrirNome;abrirNome=function(){const r=_an160.apply(this,arguments);try{const f=$("#nform"),i=$("#ntext"),b=f&&f.querySelector("[type=submit]");if(!f||!i)return r;
-  const h=$("#layer .sheet .sh-b .hint");if(h)h.textContent=h.textContent.replace('no "gostei"',"nas curtidas");
-  f.insertAdjacentHTML("afterend",`<p class="erro-t co160-nerr" id="co160nerr" role="alert" hidden></p>`);
-  const vale=()=>{const ok=!!i.value.trim();if(b)b.disabled=!ok;if(ok){const e=$("#co160nerr");if(e)e.hidden=true}};i.addEventListener("input",vale);vale();
-  f.addEventListener("submit",e=>{if(!i.value.trim()){e.preventDefault();e.stopImmediatePropagation();mostraErro("#co160nerr","Escreva seu nome.");try{i.focus()}catch(_){}}},true)}catch(e){}return r}}
 
 /* ---------- 6. guia da primeira visita: antes das notícias, não por cima delas ---------- */
 (function co160GuiaCedo(){try{if(typeof abrirTour!=="function"||typeof sr150TelasVisitante!=="function")return;
@@ -175,7 +158,6 @@ function co160Pf(root,u){if(!root||!u)return;
   const abre=()=>{try{if($("#layer").innerHTML||S.uid||(typeof MEXEU_CEDO!=="undefined"&&MEXEU_CEDO))return;const _tt=tourTelas;tourTelas=()=>sr150TelasVisitante(_tt);try{abrirTour("")}finally{tourTelas=_tt}}catch(e){}};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",abre,{once:true});else abre()})();
 /* quem chegou para criar a senha nova não vê o guia por cima */
-{const _at160=abrirTour;abrirTour=function(){if(CO160.rec)return;return _at160.apply(this,arguments)}}
 
 /* ---------- 10. folha aberta: barra de baixo escondida ---------- */
 function co160Folha(){try{const l=$("#layer"),l2=$("#layer2");document.body.classList.toggle("co160-folha",!!((l&&l.querySelector(".sheet"))||(l2&&l2.querySelector(".sheet"))))}catch(e){}}

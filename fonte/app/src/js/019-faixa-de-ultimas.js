@@ -14,7 +14,9 @@ function tickerItens(lim=10){
   if(out.length<3)porPrio.forEach(add);   /* edição velha: mostra mesmo assim (com o dia na hora) */
   return out.slice(0,lim).sort((a,b)=>tms(b.hora)-tms(a.hora));
 }
-function abrirUltimas(){}
+function abrirUltimas(...a){
+  /* 055 */ const abrirUltimas$1=function(){igAbrir("_ult")};
+  return abrirUltimas$1.apply(this,a)}
 function renderTicker(){
   const tk=$("#ticker"),run=$("#tkrun");if(!tk||!run)return;const it=tickerItens();
   if(!it.length){tk.hidden=true;return}tk.hidden=false;

@@ -1,8 +1,12 @@
 /* ---------- administração (só o administrador vê; o banco confere) ---------- */
 const fmtD=t=>t?new Date(t).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",timeZone:"America/Sao_Paulo"}):"";
-function abrirAdmin(aba){S._admAba=aba||S._admAba||"pessoas";S.adm=S.adm||{};
+function abrirAdmin(...a){
+  /* 031 */ const abrirAdmin$0=function(aba){S._admAba=aba||S._admAba||"pessoas";S.adm=S.adm||{};
   sheet("Administração",`<div class="segs" role="tablist">${[["uso","Uso"],["pessoas","Pessoas"],["convites","Convites"],["capa","Capa"],["denuncias","Denúncias"],["erros","Erros"]].map(([k,l])=>`<button type="button" role="tab" data-admaba="${k}" aria-selected="${S._admAba===k}">${l}</button>`).join("")}</div><div id="admbox"><p class="hint">Carregando…</p></div>`);
-  onClose=()=>{S._admAba=null};adminCarregar()}
+  onClose=()=>{S._admAba=null};adminCarregar()};
+  /* 142 */ const abrirAdmin$1=function(aba){const r=abrirAdmin$0.apply(this,arguments);try{const sg=document.querySelector("#layer .segs[role=tablist]")||document.querySelector(".sheet .segs[role=tablist]");
+  if(sg&&!sg.querySelector('[data-admaba="app"]')){sg.classList.add("tl142-segs");const b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.dataset.admaba="app";b.textContent="App";b.setAttribute("aria-selected",String(S._admAba==="app"));sg.appendChild(b)}}catch(e){}return r};
+  return abrirAdmin$1.apply(this,a)}
 async function adminCarregar(){const k=S._admAba;if(!k||!S.db)return;if(k==="capa"){await carregarCapaFixa(true);adminDesenhar();return}if(k==="uso"){await usoCarregar();return}const rpc={pessoas:"admin_membros",convites:"admin_convites",denuncias:"admin_denuncias",erros:"admin_erros"}[k];
   try{S.adm[k]=await S.db.rpc(rpc)||[];if(k==="erros")carregarErrosResp()}catch(e){const b=$("#admbox");if(b)b.innerHTML=`<p class="erro-t">Não deu para carregar agora.</p>`;return}adminDesenhar()}
 function adminDesenhar(){const b=$("#admbox"),k=S._admAba;if(!b||!k)return;if(k==="uso"){usoDesenhar();return}const L=S.adm[k]||[];const nm=u=>u?esc(S.membros[u]?.nome||"?"):"—";let h="";
@@ -39,7 +43,8 @@ async function gerarConvite(){const bx=$("#cvbox");if(bx)bx.innerHTML=`<p class=
   carregarMeusConvites()}
 async function copiarConvite(){const l=S._cvlink;if(!l)return;try{await navigator.clipboard.writeText(l);toast("Link copiado.")}catch(e){const i=$("#cvurl");if(i){i.focus();i.select()}toast("Selecione e copie o link.")}}
 function enviarConvite(){}
-function abrirPrivacidade(){sheet("Política de privacidade",`<div class="priv" style="display:flex;flex-direction:column;gap:8px">
+function abrirPrivacidade(...a){
+  /* 031 */ const abrirPrivacidade$0=function(){sheet("Política de privacidade",`<div class="priv" style="display:flex;flex-direction:column;gap:8px">
   <h4>O que o Prumo guarda</h4><p>Seu nome e e-mail; suas curtidas, votos, comentários e leituras; o quiz; as mensagens; as guardadas e as notas; o histórico de leitura; as preferências do app; e os avisos de erro que você manda.</p>
   <h4>Quem vê</h4><p>Quem segue você vê suas curtidas, votos e comentários. Mensagens, só quem mandou e quem recebeu. Guardadas, notas, leituras, quiz, histórico e preferências, só você. Seu nome aparece para os seus amigos e para os amigos deles; outras pessoas só te acham digitando o seu nome completo.</p>
   <h4>Administração</h4><p>O Pedro administra o Prumo: ele vê a lista de pessoas (nome, e-mail, quem convidou quem), os avisos de erro e as denúncias, e pode apagar um comentário denunciado ou suspender uma conta. Ele não vê as suas mensagens, a não ser uma que você mesmo denunciar.</p>
@@ -48,7 +53,11 @@ function abrirPrivacidade(){sheet("Política de privacidade",`<div class="priv" 
   <h4>Onde fica</h4><p>No Supabase, com servidores em São Paulo.</p>
   <h4>O que o Prumo não faz</h4><p>Não tem anúncios e não vende nem repassa dados.</p>
   <h4>Apagar</h4><p>Excluir a conta apaga tudo o que é seu, na hora e sem volta.</p>
-  <p class="hint">Dúvidas: fale com o Pedro.</p></div>`)}
+  <p class="hint">Dúvidas: fale com o Pedro.</p></div>`)};
+  /* 142 */ const abrirPrivacidade$1=function(){const r=abrirPrivacidade$0.apply(this,arguments);try{const el=document.createElement("div");
+  el.innerHTML=`<h4>Registro de erros e uso</h4><p>O Prumo registra erros e contagens de uso anônimas para melhorar o app: o tipo de aparelho e navegador, a tela e os botões tocados logo antes de um erro, e quantas vezes cada parte do app é aberta por dia. Nunca o que você escreve, posts, mensagens, nome, e-mail ou a sua conta. Dá para desligar em Ajustes do app › Privacidade.</p>`;
+  const box=document.querySelector("#layer .priv");if(box){const h=[...box.querySelectorAll("h4")].find(x=>/O que o Prumo não faz/.test(x.textContent));[...el.childNodes].forEach(n=>h?box.insertBefore(n,h):box.appendChild(n))}}catch(e){}return r};
+  return abrirPrivacidade$1.apply(this,a)}
 function abrirExcluir(){if(!S.uid)return;sheet("Excluir minha conta",`<p style="margin:0;font-size:15px;line-height:1.5">Isso apaga a sua conta e tudo o que é seu no Prumo: login, curtidas, votos, comentários, quiz, guardadas, notas, histórico e preferências. As mensagens que você trocou continuam com a outra pessoa, com o seu nome trocado por “Conta excluída”.</p><p style="margin:0;font-size:15px"><b>Não tem volta.</b></p><p class="erro-t" id="exerro" role="alert" hidden></p><button type="button" class="btn perigo" data-excluirok>Excluir para sempre</button><button type="button" class="btn ghost" data-close>Cancelar</button>`)}
 async function excluirConta(b){if(!S.db)return;if(b)b.disabled=true;
   try{await S.db.rpc("excluir_conta")}catch(e){if(b)b.disabled=false;mostraErro("#exerro","Não deu para excluir agora. Tente de novo.");return}
@@ -150,14 +159,30 @@ function cobLinha(p){const it=[];const tt=p.titulos||[];
   return it.length?`<ol class="pct">${it.map(i=>`<li class="${i.c}" data-dt185-ref="${esc(dataSP(i.h))}"><small>${esc(i.k)} · ${esc(cobDH(i.h))}</small>${i.b?`<b>${esc(i.x)}</b>`:`<span>${esc(i.x)}</span>`}</li>`).join("")}</ol>`:""}
 function cobEtapas(p){const e=p.etapa;if(!e||!Array.isArray(e.passos)||e.passos.length<2)return "";const a=Math.max(0,Math.min(e.passos.length-1,e.atual|0));
   return `<ol class="etp" aria-label="Etapas">${e.passos.map((x,i)=>`<li class="${i<a?"ok":i===a?"ok at":""}"${i===a?' aria-current="step"':""}>${esc(x)}</li>`).join("")}</ol>`}
-function abrirDormente(id){const d=(FEED.dormentes||[]).find(x=>x.id===id);if(!d){toast("Esta cobertura não está mais disponível.");return}uso("dormente");
+function abrirDormente(...a){
+  /* 031 */ const abrirDormente$0=function(id){const d=(FEED.dormentes||[]).find(x=>x.id===id);if(!d){toast("Esta cobertura não está mais disponível.");return}uso("dormente");
   const tk=norm(d.tema||d.tag||""),seg=!!(PREF.seguindo||{})[tk];const tt=Array.isArray(d.titulos)?d.titulos:[];
   sheet("Cobertura anterior",`<div class="pc"><div class="pc-k"><span class="secdot" style="background:${secCor(d.secao||"politica")}"></span>${esc(secNome(d.secao||"politica"))}${d.subtema?" · "+esc(d.subtema):""}</div>
     <h2>${esc(d.titulo)}</h2><div class="pc-m"><span class="cst enc">Fora da edição</span><span>${d.inicio?esc(cobSP(d.inicio))+" a ":""}${esc(cobSP(d.ultima))}</span></div>
     ${d.resumo?`<p class="lead">${esc(d.resumo)}</p>`:""}
     ${tt.length>1?`<h4>Manchetes</h4><ol class="pct">${tt.slice().reverse().map((t,i)=>`<li class="tt"><small>${esc(cobDH(t.hora))}</small><b>${esc(t.titulo)}</b></li>`).join("")}</ol>`:""}
     ${tk?`<div class="pc-a"><button type="button" class="btn${seg?" ghost":""}" data-dormseg="${esc(id)}">${seg?"Vou avisar se voltar ✓":"Avisar se voltar"}</button></div>`:""}
-    <p class="hint" style="margin:0">Esta cobertura saiu da edição. Se o assunto voltar, ela reaparece no feed com o histórico.</p></div>`)}
+    <p class="hint" style="margin:0">Esta cobertura saiu da edição. Se o assunto voltar, ela reaparece no feed com o histórico.</p></div>`)};
+  /* 089 */ const abrirDormente$1=function(id){const r=abrirDormente$0.apply(this,arguments);try{const d=(FEED.dormentes||[]).find(x=>x.id===id);const b=document.querySelector(".sheet .sh-b");
+  if(d&&d.subtema&&b&&!b.querySelector("[data-assunto]")&&asNorm(($("#layer .pfv-as")||{dataset:{}}).dataset.sub)!==asNorm(d.subtema)){const n=asDados(d.subtema);const tot=n?n.agora.length+n.antes.length:0;
+    if(tot>1)b.insertAdjacentHTML("afterbegin",`<button type="button" class="as-link" data-assunto="${esc(d.subtema)}">Tudo sobre ${esc(d.subtema)} <span>${tot} histórias ›</span></button>`)}}catch(e){}return r};
+  /* 158 */ const abrirDormente$2=function(id){const r=abrirDormente$1.apply(this,arguments);try{const d=(FEED.dormentes||[]).find(x=>x.id===id);const box=document.querySelector(".sheet .pc");if(!d||!box)return r;
+    mt158Titulo(d.tema||d.tag||"Cobertura anterior");
+    const m=box.querySelector(".pc-m");if(m){const s=[...m.querySelectorAll("span")].find(x=>!x.classList.contains("cst"));if(s)s.textContent=mt158Periodo(d)}
+    const st=box.querySelector(".pc-m .cst.enc");if(st)st.textContent="Cobertura anterior";
+    const h=box.querySelector(".hint:last-child");if(h)h.textContent=`${(x=>x?"Esta cobertura foi "+(/^de /.test(x)?x:"de "+x):"Esta cobertura é de outra edição")(mt158Periodo(d))} e saiu da edição. O resumo fica aqui; se o assunto voltar, ela reaparece no feed com o histórico.`;
+    /* foto e resumo da página da notícia (/m/), quando ela existe */
+    mt158Pagina(id).then(pg=>{const b=document.querySelector(".sheet .pc");if(!pg||!b||b.dataset.mt158===id)return;b.dataset.mt158=id;
+      if(pg.img&&!b.querySelector(".mt158-foto"))b.insertAdjacentHTML("afterbegin",`<img class="mt158-foto" src="${escU(pg.img)}" alt="" loading="lazy" onerror="this.remove()">`);
+      if(pg.desc&&(!d.resumo||pg.desc.length>d.resumo.length+20)&&norm(pg.desc)!==norm(d.resumo||"")){const l=b.querySelector(".lead");if(l)l.textContent=pg.desc;else b.querySelector("h2")?.insertAdjacentHTML("afterend",`<p class="lead">${esc(pg.desc)}</p>`)}}).catch(()=>{})
+  }catch(e){}return r};
+  /* 168 */ const abrirDormente$3=function(){const r=abrirDormente$2.apply(this,arguments);try{cm168AsLink()}catch(e){}return r};
+  return abrirDormente$3.apply(this,a)}
 function cobSegue(tema,on){const k=norm(tema);const m=PREF.seguindo||(PREF.seguindo={});if(on)m[k]=tema;else delete m[k];if(on&&PREF.silenciados)delete PREF.silenciados[k];salvarPrefs();uso(on?"seguir_cob":"deixar_cob")}
 function cobSegStrip(){if(FILTRO!=="tudo")return "";const ps=(FEED.pautas||[]).filter(p=>seguido(p)&&!silenciado(p)&&!(PREF.ocultas||[]).includes(secOf(p)));if(!ps.length)return "";
   ps.sort((a,b)=>tms(ultimaAtualizacao(b)||b.hora)-tms(ultimaAtualizacao(a)||a.hora));
@@ -211,20 +236,47 @@ function pontosDe(p,L){L=L||lente();const n=p.neutro||{};const v=L!=="neutro"&&p
 function capaSub(p,L,extra){const v=versao(p,L);if(v.tem)return capaFrase(v.texto,170);return extra||(typeof p.subtitulo==="string"&&p.subtitulo)||p.por_que||capaFrase(p.neutro?.texto,170)}
 var MAT_PID=null;
 /* aba Buscar */
-function buscaRes(q){const hit=rc116Hit(q);const res=[];
+function buscaRes(...a){
+  /* 031 */ const buscaRes$0=function(q){const hit=rc116Hit(q);const res=[];
   (FEED?.pautas||[]).map(p=>[p,hit(p.neutro?.titulo)?2:hit([p.tag,p.tema,p.subtema].join(" "))?1:0]).sort((a,b)=>b[1]-a[1]).forEach(([p])=>{if(hit([p.neutro?.titulo,p.neutro?.texto,p.tag,p.tema,p.subtema,p.contexto,p.por_que].join(" ")))res.push(`<li><button type="button" data-busca="${esc(p.id)}"><b>${esc(p.neutro?.titulo)}</b><span>${esc(secNome(secOf(p)))}${p.subtema?" · "+esc(p.subtema):""} · esta edição</span></button></li>`)});
   (FEED?.breves||[]).forEach(b=>{if(hit(b.titulo))res.push(`<li><a href="${escU(b.url)}" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none"><b>${esc(b.titulo)}</b><span>${esc(secNome(b.secao||"politica"))} · ${esc(nomeFonte(b.fonte))}</span></a></li>`)});
   (Array.isArray(FEED?.dormentes)?FEED.dormentes:[]).forEach(d=>{if(d&&d.id&&!pautaById(d.id)&&hit([d.titulo,d.resumo,d.tema,d.tag,d.subtema].join(" ")))res.push(`<li class="dorm"><button type="button" data-dorm="${esc(d.id)}"><b>${esc(d.titulo)}</b><span>${esc(secNome(d.secao||"politica"))} · cobertura anterior · ${esc(cobSP(d.ultima))}</span></button></li>`)});
   Object.entries(S.salvos||{}).forEach(([pid,x])=>{if(!pautaById(pid)&&x?.snap&&hit([x.snap.titulo,x.snap.texto].join(" ")))res.push(`<li><button type="button" data-busca="${esc(pid)}"><b>${esc(x.snap.titulo)}</b><span>Guardada</span></button></li>`)});
-  return res.length?`<ul class="sres">${res.slice(0,40).join("")}</ul>`:`<p class="hint">Nada encontrado para “${esc(q)}”.</p>`}
-function buscaTemas(){if(!FEED)return `<p class="hint">As notícias ainda não carregaram.</p>`;let h="";const ps=visiveis();
+  return res.length?`<ul class="sres">${res.slice(0,40).join("")}</ul>`:`<p class="hint">Nada encontrado para “${esc(q)}”.</p>`};
+  /* 111 */ const buscaRes$1=function(q){const s=String(q||"").trim();if(s.charAt(0)!=="#")return buscaRes$0.apply(this,arguments);
+  const n=htChave(s),I=htIndice();let l=[...I.values()].filter(o=>!n||o.k.startsWith(n)).map(o=>htResultado(o,I));
+  const exato=htLimpa(s);if(exato&&!l.some(x=>x.k===n))l.push(htResultado({tag:exato,k:n},I));
+  l.sort((a,b)=>(b.k===n)-(a.k===n)||b.n-a.n).splice(12);
+  let h=l.length?`<h3 class="ht-gh">Hashtags</h3><ul class="sres ht-res">${l.map(x=>`<li><button type="button" data-ht="${esc(x.tag)}"><b>${esc(x.tag)}</b><span>${esc(x.d)}</span></button></li>`).join("")}</ul>`:"";
+  if(n.length>=2){const r=buscaRes$0.call(this,n);if(r.indexOf('class="hint"')<0)h+=`<h3 class="ht-gh">Notícias</h3>`+r}
+  return h||`<p class="hint">Nada encontrado para “${esc(s)}”.</p>`};
+  /* 154 */ const buscaRes$2=function(q){const s=String(q||"").trim();if(s.charAt(0)==="#")return buscaRes$1.apply(this,arguments);
+  if(!FEED)return `<p class="hint">As notícias ainda não carregaram. Verifique a conexão.</p>`;
+  try{const R=bu154Coleta(s);if(R&&R.n)return bu154Html(R,s);
+    /* nada: se a palavra mais parecida acha algo, mostra já o resultado dela */
+    const qd=bu154QuisDizer(s);if(qd&&qd!==s){const R2=bu154Coleta(qd);if(R2&&R2.n)return `<p class="bu154-corr">Nada para “${esc(s)}”. Mostrando resultados para <b>“${esc(qd)}”</b>.</p>`+bu154Html(R2,qd)}
+    return bu154Nada(s)}catch(e){return buscaRes$1.apply(this,arguments)}};
+  /* 168 */ const buscaRes$3=function(q){let h=buscaRes$2.apply(this,arguments);try{const s=String(q||"").trim();if(s.charAt(0)!=="#"&&FEED){const ind=cm168IndBusca(s);
+    if(ind){if(/class="bu154-nada"/.test(h))h=h.replace(/<b class="bu154-nt">[^<]*<\/b>/,`<b class="bu154-nt">Nenhuma notícia com “${esc(s)}”.</b>`);h=ind+h}}}catch(e){}return h};
+  return buscaRes$3.apply(this,a)}
+function buscaTemas(...a){
+  /* 031 */ const buscaTemas$0=function(){if(!FEED)return `<p class="hint">As notícias ainda não carregaram.</p>`;let h="";const ps=visiveis();
   const grupos=SECS().map(s=>{const l=ps.filter(p=>secOf(p)===s.id);if(!l.length)return "";const subs={};l.forEach(p=>{const k=p.subtema||"Outros";(subs[k]=subs[k]||[]).push(p)});
     const ordem=((FEED.taxonomia||{})[s.id]||[]);const ks=Object.keys(subs).sort((a,b)=>{const ia=ordem.indexOf(a),ib=ordem.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)});
     return `<div class="bv-g"><b><i style="background:${secCor(s.id)}"></i>${esc(s.nome)}</b>${ks.map(k=>`<span class="bv-sub">${esc(k)}</span>${subs[k].map(p=>`<button type="button" class="bv-it" ${cobTemPagina(p)?`data-cobpag`:`data-busca`}="${esc(p.id)}"><span>${esc(temaDe(p)&&temaDe(p)!==p.subtema?temaDe(p)+": ":"")}${esc(p.neutro?.titulo)}</span><span class="chev" aria-hidden="true">›</span></button>`).join("")}`).join("")}</div>`}).join("");
   h+=`<div class="bv-sec"><h3>Assuntos desta edição</h3>${grupos}</div>`;
   const ex=Object.keys(FEED.explicadores||{});if(ex.length)h+=`<div class="bv-sec"><h3>Entenda</h3><div class="bv-chips">${ex.map(t=>`<button type="button" class="chipb" data-explica="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>`;
   const dr=(Array.isArray(FEED.dormentes)?FEED.dormentes:[]).slice(0,10);if(dr.length)h+=`<div class="bv-sec"><h3>Coberturas anteriores</h3>${dr.map(d=>`<button type="button" class="bv-it" data-dorm="${esc(d.id)}"><span>${esc(d.titulo)}</span><span class="chev" aria-hidden="true">›</span></button>`).join("")}</div>`;
-  return h}
+  return h};
+  /* 111 */ const buscaTemas$1=function(){const r=buscaTemas$0.apply(this,arguments);try{if(!FEED)return r;let h="";const seg=Object.values(htSeguidas()).map(htLimpa).filter(Boolean);
+    if(seg.length)h+=`<div class="bv-sec ht-bv"><h3>Hashtags que você segue</h3><div class="bv-chips">${seg.map(t=>`<button type="button" class="chipb ht-chip" data-ht="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>`;
+    const al=htEmAlta();if(al.length)h+=`<div class="bv-sec ht-bv"><h3>Em alta entre amigos</h3><ol class="ht-alta">${al.map(o=>`<li><button type="button" data-ht="${esc(o.tag)}"><b>${esc(o.tag)}</b><span>${esc(htPl(o.alta,"uso","usos"))} · ${esc(htPl(o.quem.size,"amigo","amigos"))}</span></button></li>`).join("")}</ol><p class="hint">Nas últimas 48 horas.</p></div>`;
+    return h+r}catch(e){return r}};
+  /* 154 */ const buscaTemas$2=function(){const r=buscaTemas$1.apply(this,arguments);try{if(!FEED)return r;const tp=document.createElement("template");tp.innerHTML=r;
+    const h=[...tp.content.querySelectorAll(".bv-sec>h3")].find(x=>x.textContent==="Assuntos desta edição");if(!h)return r;
+    const novo=document.createElement("template");novo.innerHTML=`<div class="bv-sec"><h3>Assuntos desta edição</h3>${bu154Assuntos()}</div>`;h.parentElement.replaceWith(novo.content);
+    const d=document.createElement("div");d.appendChild(tp.content);return d.innerHTML}catch(e){return r}};
+  return buscaTemas$2.apply(this,a)}
 var BV_DE=null;
 /* Cancelar da busca: limpa, fecha o teclado e volta para a tela e o ponto de onde a pessoa veio */
 function bvCancelar(){const i=$("#bvq");if(i){i.value="";try{i.blur()}catch(e){}}const BV_TEM=!!BV_DE,d=BV_DE||{v:RAIZ||"capa",y:0};BV_DE=null;
@@ -232,9 +284,14 @@ function bvCancelar(){const i=$("#bvq");if(i){i.value="";try{i.blur()}catch(e){}
   if(VIEW==="busca"&&BV_TEM){let feito=false;const ok=()=>{if(feito)return;feito=true;setTimeout(volta,30)};
     window.addEventListener("popstate",ok,{once:true});history.back();setTimeout(ok,350)}else volta()}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-bvcancel]");if(b){e.preventDefault();e.stopPropagation();bvCancelar()}},true);
-function renderBuscaView(){const v=$("#v-busca");if(!v)return;const q0=$("#bvq")?.value||"";
+function renderBuscaView(...a){
+  /* 031 */ const renderBuscaView$0=function(){const v=$("#v-busca");if(!v)return;const q0=$("#bvq")?.value||"";
   v.innerHTML=`<div class="gut"><form class="bv-f" onsubmit="return false"><input class="field" id="bvq" type="search" autocomplete="off" enterkeyhint="search" placeholder="Buscar notícia, nome ou assunto" aria-label="Buscar" value="${esc(q0)}"><button type="button" class="bv-x" data-bvcancel>Cancelar</button></form><div id="bvres"></div></div>`;
-  const inp=$("#bvq");try{if(innerWidth<400)inp.placeholder="Buscar notícia ou nome"}catch(e){}const run=()=>{const q=inp.value.trim();$("#bvres").innerHTML=q.length<2?buscaTemas():buscaRes(q)};inp.addEventListener("input",run);run()}
+  const inp=$("#bvq");try{if(innerWidth<400)inp.placeholder="Buscar notícia ou nome"}catch(e){}const run=()=>{const q=inp.value.trim();$("#bvres").innerHTML=q.length<2?buscaTemas():buscaRes(q)};inp.addEventListener("input",run);run()};
+  /* 125 */ const renderBuscaView$1=function(){const r=renderBuscaView$0.apply(this,arguments);try{qa125BusPoe()}catch(e){}return r};
+  /* 154 */ const renderBuscaView$2=function(){const r=renderBuscaView$1.apply(this,arguments);try{const i=$("#bvq");if(i&&!S.uid)i.placeholder=innerWidth<400?"Buscar notícias":"Buscar notícia ou assunto"}catch(e){}return r};
+  /* 210 */ const renderBuscaView$3=function(){const r=renderBuscaView$2.apply(this,arguments);try{const i=$("#bvq");if(i&&innerWidth<=360)i.placeholder="Buscar"}catch(e){}return r};
+  return renderBuscaView$3.apply(this,a)}
 /* menu, aba inicial e eventos */
 (function(){
   let teste=false;try{teste=localStorage.getItem("prumo-teste-capa")==="1"}catch(e){}
