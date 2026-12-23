@@ -1,34 +1,135 @@
 {
- "gerado": "2026-12-23T15:01-03:00",
+ "gerado": "2026-12-23T15:12-03:00",
  "desde": "2026-12-23T14:38-03:00",
  "feed_atualizado_em": "2026-12-23T14:52:00-03:00",
  "resumo": {
-  "manchetes": 65,
-  "assuntos_novos_relevantes": 1,
-  "assuntos_novos": 57,
+  "manchetes": 102,
+  "assuntos_novos_relevantes": 3,
+  "assuntos_novos": 85,
   "pautas_com_novidade": 3,
   "pautas_com_novidade_3_fontes": 0,
   "pautas_com_relatos": 16,
-  "acionar_itens": 0,
-  "ja_avaliados": 0
+  "acionar_itens": 1,
+  "ja_avaliados": 1
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (57 assuntos fora do feed, 16 pautas com relatos)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 4 veículos em 90 min (politica)",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Lula publica indulto de Natal e exclui condenados pelo 8 de Janeiro",
+   "secao": "politica",
+   "n_fontes": 4,
+   "motivo": "assunto novo: 4 veículos em 90 min (politica)",
+   "chave": [
+    "assina",
+    "atos",
+    "bolsonaro",
+    "condenados",
+    "crimes",
+    "decreto",
+    "deixa",
+    "demais",
+    "exclui",
+    "faccoes",
+    "financeiro",
+    "fora",
+    "golpistas",
+    "indulto",
+    "ligados",
+    "lula",
+    "natal",
+    "natalino",
+    "organizado",
+    "publica"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Lula publica indulto de Natal e exclui condenados pelo 8 de Janeiro",
+     "url": "https://veja.abril.com.br/politica/lula-publica-indulto-de-natal-e-exclui-condenados-pelo-8-de-janeiro/",
+     "hora": "23/12 15h11",
+     "lide": "Não será perdoado quem cometeu crime contra o Estado Democrático de Direito"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Lula publica indulto natalino, e exclui condenados ligados a facções e atos golpistas",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/12/23/lula-publica-indulto-natalino-e-exclui-condenados-ligados-a-faccoes-e-atos-golpistas.ghtml",
+     "hora": "23/12 14h59",
+     "lide": "Decreto preserva restrições a condenados por crimes contra a democracia e amplia lista de impedimentos com a inclusão de delitos previstos na Lei Antifacção"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Lula publica indulto que exclui Bolsonaro e demais condenados pelo 8/1",
+     "url": "https://www.metropoles.com/brasil/lula-publica-indulto-que-exclui-bolsonaro-e-demais-condenados-pelo-8-1",
+     "hora": "23/12 14h51"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Onda de calor atinge 15 Estados e o DF e pode bater recordes",
+   "assunto": "Lula publica indulto de Natal e exclui condenados pelo 8 de Janeiro",
+   "secao": "politica",
+   "n_fontes": 4,
+   "fontes": [
+    "g1",
+    "met",
+    "oglobo",
+    "veja"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Lula publica indulto de Natal e exclui condenados pelo 8 de Janeiro",
+     "url": "https://veja.abril.com.br/politica/lula-publica-indulto-de-natal-e-exclui-condenados-pelo-8-de-janeiro/",
+     "hora": "23/12 15h11"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Lula publica indulto natalino, e exclui condenados ligados a facções e atos golpistas",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/12/23/lula-publica-indulto-natalino-e-exclui-condenados-ligados-a-faccoes-e-atos-golpistas.ghtml",
+     "hora": "23/12 14h59"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Lula publica indulto que exclui Bolsonaro e demais condenados pelo 8/1",
+     "url": "https://www.metropoles.com/brasil/lula-publica-indulto-que-exclui-bolsonaro-e-demais-condenados-pelo-8-1",
+     "hora": "23/12 14h51"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Lula assina decreto de indulto e deixa de fora condenados por crimes organizado e financeiro e por atos golpistas",
+     "url": "https://g1.globo.com/politica/noticia/2026/12/23/lula-concede-indulto-e-deixa-de-fora-lideres-de-faccoes-e-condenados-por-atos-golpistas.ghtml",
+     "hora": "23/12 14h42"
+    }
+   ],
+   "n_fontes_90min": 4,
+   "ultima_iso": "2026-12-23T15:11-03:00"
+  },
+  {
+   "assunto": "Onda de calor classificada como ‘grande perigo’ pode atingir 24 municípios de Pernambuco, diz Inmet",
    "secao": null,
-   "n_fontes": 3,
+   "n_fontes": 4,
    "fontes": [
     "estadao",
+    "g1",
     "p360",
     "veja"
    ],
    "ja_e_breve": false,
    "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Onda de calor classificada como ‘grande perigo’ pode atingir 24 municípios de Pernambuco, diz Inmet",
+     "url": "https://g1.globo.com/pe/caruaru-regiao/noticia/2026/12/23/onda-de-calor-classificada-como-grande-perigo-pode-atingir-24-municipios-de-pernambuco-diz-inmet.ghtml",
+     "hora": "23/12 15h07"
+    },
     {
      "veiculo": "Poder360",
      "titulo": "Onda de calor atinge 15 Estados e o DF e pode bater recordes",
@@ -48,35 +149,103 @@
      "hora": "23/12 14h45"
     }
    ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-23T14:59-03:00"
+   "n_fontes_90min": 4,
+   "ultima_iso": "2026-12-23T15:07-03:00"
   },
   {
-   "assunto": "Lula publica indulto que exclui Bolsonaro e demais condenados pelo 8/1",
+   "assunto": "Wellington Dias deixará Ministério do Desenvolvimento Social e assumirá liderança do governo no Senado",
    "secao": "politica",
+   "n_fontes": 3,
+   "fontes": [
+    "folha",
+    "met",
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Folha Poder",
+     "titulo": "Wellington Dias deixará Ministério do Desenvolvimento Social e assumirá liderança do governo no Senado",
+     "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/blogs/brasilia-hoje/2026/12/wellington-dias-deixara-ministerio-do-desenvolvimento-social-e-assumira-lideranca-do-governo-no-senado.shtml",
+     "hora": "23/12 15h06"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Wellington Dias aceita convite de Lula para ser líder do governo no Senado",
+     "url": "https://www.metropoles.com/brasil/wellington-dias-aceita-convite-de-lula-para-ser-lider-do-governo-no-senado",
+     "hora": "23/12 15h05"
+    },
+    {
+     "veiculo": "Poder360",
+     "titulo": "Wellington Dias será novo líder do governo Lula no Senado",
+     "url": "https://www.poder360.com.br/poder-congresso/wellington-dias-sera-novo-lider-do-governo-lula-no-senado/",
+     "hora": "23/12 14h56"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-23T15:06-03:00",
+   "pid_provavel": "marcos-pereira-recusa-ministerio-lula"
+  },
+  {
+   "assunto": "Congresso promulga norma que dificulta aborto legal em crianças vítimas de violência sexual",
+   "secao": null,
    "n_fontes": 2,
    "fontes": [
-    "g1",
-    "met"
+    "cnn",
+    "icl"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Metrópoles",
-     "titulo": "Lula publica indulto que exclui Bolsonaro e demais condenados pelo 8/1",
-     "url": "https://www.metropoles.com/brasil/lula-publica-indulto-que-exclui-bolsonaro-e-demais-condenados-pelo-8-1",
-     "hora": "23/12 14h51"
+     "veiculo": "CNN Brasil",
+     "titulo": "Congresso promulga norma que dificulta aborto legal em crianças vítimas de violência sexual",
+     "url": "https://www.cnnbrasil.com.br/noticias/congresso-promulga-noma-que-dificulta-aborto-legal-em-criancas-vitimas-de-violencia-sexual/",
+     "hora": "23/12 14h53"
     },
     {
-     "veiculo": "g1",
-     "titulo": "Lula assina decreto de indulto e deixa de fora condenados por crimes organizado e financeiro e por atos golpistas",
-     "url": "https://g1.globo.com/politica/noticia/2026/12/23/lula-concede-indulto-e-deixa-de-fora-lideres-de-faccoes-e-condenados-por-atos-golpistas.ghtml",
+     "veiculo": "ICL Notícias",
+     "titulo": "Congresso promulga norma que dificulta aborto legal em crianças vítimas de violência sexual",
+     "url": "https://iclnoticias.com.br/congresso-promulga-norma-que-dificulta-aborto/",
      "hora": "23/12 14h42"
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-23T14:51-03:00"
+   "ultima_iso": "2026-12-23T14:53-03:00"
+  },
+  {
+   "assunto": "Cristiano Ronaldo anota gol 992, sai lesionado e Al-Nassr é campeão da Supercopa Saudita",
+   "secao": "esportes",
+   "n_fontes": 2,
+   "fontes": [
+    "cnn",
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Cristiano Ronaldo anota gol 992, sai lesionado e Al-Nassr é campeão da Supercopa Saudita",
+     "url": "https://www.cnnbrasil.com.br/esportes/futebol/futebol-internacional/futebol-saudita/cristiano-ronaldo-anota-gol-992-sai-lesionado-e-al-nassr-e-campeao-da-supercopa-saudita/",
+     "hora": "23/12 15h04"
+    },
+    {
+     "veiculo": "ge",
+     "titulo": "Cristiano Ronaldo marca, e Al-Nassr conquista a Supercopa saudita em cima do Al-Ahli",
+     "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-saudita/jogo/23-12-2026/ah-ahli-arabia-al-nassr-sau.ghtml",
+     "hora": "23/12 15h03"
+    },
+    {
+     "veiculo": "ge",
+     "titulo": "Cristiano Ronaldo marca 992º gol e sai sentindo dores na coxa esquerda",
+     "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-saudita/noticia/2026/12/23/cristiano-ronaldo-marca-992o-gol-e-sai-sentindo-dores-na-coxa-esquerda.ghtml",
+     "hora": "23/12 14h44"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-23T15:04-03:00"
   },
   {
    "assunto": "13º salário pode ajudar quase 10 milhões de brasileiros a tirar protesto do nome",
@@ -97,6 +266,66 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-23T15:01-03:00"
+  },
+  {
+   "assunto": "A armadilha da decisão perfeita: por que quem busca sempre a melhor opção sofre mais",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "ex"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "A armadilha da decisão perfeita: por que quem busca sempre a melhor opção sofre mais",
+     "url": "https://exame.com/carreira/a-armadilha-da-decisao-perfeita-por-que-quem-busca-sempre-a-melhor-opcao-sofre-mais/",
+     "hora": "23/12 15h07"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-23T15:07-03:00"
+  },
+  {
+   "assunto": "A posição estratégica do Brasil nos planos da Fundação Rockefeller, segundo vice-presidente",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "veja"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "A posição estratégica do Brasil nos planos da Fundação Rockefeller, segundo vice-presidente",
+     "url": "https://veja.abril.com.br/mundo/a-posicao-estrategica-do-brasil-nos-planos-da-fundacao-rockefeller-segundo-vice-presidente/",
+     "hora": "23/12 15h07"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-23T15:07-03:00"
+  },
+  {
+   "assunto": "ALE-RO aprova projeto que prevê 13º salário, férias e indenização para governador e deputados estaduais",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "ALE-RO aprova projeto que prevê 13º salário, férias e indenização para governador e deputados estaduais",
+     "url": "https://g1.globo.com/ro/rondonia/noticia/2026/12/23/projeto-preve-13o-salario-ferias-e-indenizacao-para-governador-e-deputados-estaduais.ghtml",
+     "hora": "23/12 15h06"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-23T15:06-03:00"
   },
   {
    "assunto": "Alcione será a primeira atração do Pré-Carnaval de Fortaleza em 2027, com show em janeiro",
@@ -159,6 +388,26 @@
    "ultima_iso": "2026-12-23T14:42-03:00"
   },
   {
+   "assunto": "Apoiadores do Hezbollah bloqueiam ruas de Beirute enquanto protestos se intensificam",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Apoiadores do Hezbollah bloqueiam ruas de Beirute enquanto protestos se intensificam",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/23/apoiadores-do-hezbollah-bloqueiam-ruas-de-beirute-enquanto-protestos-se-intensificam.ghtml",
+     "hora": "23/12 14h57"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-23T14:57-03:00"
+  },
+  {
    "assunto": "Após Moraes, críticas à Lava Jato perderam qualquer sentido",
    "secao": "politica",
    "n_fontes": 1,
@@ -199,6 +448,46 @@
    "ultima_iso": "2026-12-23T14:45-03:00"
   },
   {
+   "assunto": "Bracell abre vagas para o Programa Jovem Aprendiz em Lençóis Paulista",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Bracell abre vagas para o Programa Jovem Aprendiz em Lençóis Paulista",
+     "url": "https://g1.globo.com/sp/bauru-marilia/especial-publicitario/bracell-fazer-a-diferenca-em-cada-detalhe/noticia/2026/12/23/bracell-abre-vagas-para-o-programa-jovem-aprendiz-em-lencois-paulista.ghtml",
+     "hora": "23/12 15h05"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-23T15:05-03:00"
+  },
+  {
+   "assunto": "Brinquedos com IA ganham espaço na China apesar de riscos à segurança",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "folha"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "Brinquedos com IA ganham espaço na China apesar de riscos à segurança",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/ia/2026/12/brinquedos-com-ia-ganham-espaco-na-china-apesar-de-riscos-a-seguranca.shtml",
+     "hora": "23/12 15h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-23T15:00-03:00"
+  },
+  {
    "assunto": "Cachorro-vinagre é o canídeo brasileiro de patas curtas e membranas entre os dedos que vive em matilhas de até 12 animais e raramente é visto na natureza",
    "secao": null,
    "n_fontes": 1,
@@ -217,6 +506,27 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-23T14:53-03:00"
+  },
+  {
+   "assunto": "Calor e possibilidade de chuvas isoladas: veja como fica a previsão do tempo para o Natal em Goiás",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Calor e possibilidade de chuvas isoladas: veja como fica a previsão do tempo para o Natal em Goiás",
+     "url": "https://g1.globo.com/go/goias/noticia/2026/12/23/calor-e-possibilidade-de-chuvas-isoladas-veja-como-fica-a-previsao-do-tempo-para-o-natal-em-goias.ghtml",
+     "hora": "23/12 15h06"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-23T15:06-03:00",
+   "lixo": true
   },
   {
    "assunto": "Cinco ferramentas de IA para testar no recesso e voltar ao trabalho com novas ideias em 2027",
@@ -299,26 +609,6 @@
    "ultima_iso": "2026-12-23T14:43-03:00"
   },
   {
-   "assunto": "Congresso promulga norma que dificulta aborto legal em crianças vítimas de violência sexual",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "icl"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ICL Notícias",
-     "titulo": "Congresso promulga norma que dificulta aborto legal em crianças vítimas de violência sexual",
-     "url": "https://iclnoticias.com.br/congresso-promulga-norma-que-dificulta-aborto/",
-     "hora": "23/12 14h42"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-23T14:42-03:00"
-  },
-  {
    "assunto": "Corinthians: um ano inútil e que poderia ser trágico",
    "secao": "esportes",
    "n_fontes": 1,
@@ -337,46 +627,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-23T14:45-03:00"
-  },
-  {
-   "assunto": "Cristiano Ronaldo marca 992º gol e sai sentindo dores na coxa esquerda",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Cristiano Ronaldo marca 992º gol e sai sentindo dores na coxa esquerda",
-     "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-saudita/noticia/2026/12/23/cristiano-ronaldo-marca-992o-gol-e-sai-sentindo-dores-na-coxa-esquerda.ghtml",
-     "hora": "23/12 14h44"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-23T14:44-03:00"
-  },
-  {
-   "assunto": "Cristiano Ronaldo vira o jogo, e Al-Nassr conquista a Supercopa saudita em cima do Al-Ahli",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Cristiano Ronaldo vira o jogo, e Al-Nassr conquista a Supercopa saudita em cima do Al-Ahli",
-     "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-saudita/jogo/23-12-2026/ah-ahli-arabia-al-nassr-sau.ghtml",
-     "hora": "23/12 14h57"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-23T14:57-03:00"
   },
   {
    "assunto": "Demência: apenas 2 minutos de exercício intenso por dia estão ligados a risco 28% menor",
@@ -439,204 +689,64 @@
    "ultima_iso": "2026-12-23T14:55-03:00"
   },
   {
-   "assunto": "Ex-atacante da seleção holandesa é condenado a oito anos de prisão por tráfico de drogas e por esfaquear primo",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Ex-atacante da seleção holandesa é condenado a oito anos de prisão por tráfico de drogas e por esfaquear primo",
-     "url": "https://oglobo.globo.com/esportes/noticia/2026/12/23/ex-atacante-da-selecao-holandesa-e-condenado-a-oito-anos-de-prisao-por-trafico-de-drogas-e-por-esfaquear-primo.ghtml",
-     "hora": "23/12 14h41"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-23T14:41-03:00"
-  },
-  {
-   "assunto": "Funcionários da Saúde de Teresópolis estão às vésperas do Natal esperando o salário de novembro: 'é angustiante'",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Funcionários da Saúde de Teresópolis estão às vésperas do Natal esperando o salário de novembro: 'é angustiante'",
-     "url": "https://g1.globo.com/rj/regiao-serrana/noticia/2026/12/23/funcionarios-da-saude-de-teresopolis-estao-as-vesperas-do-natal-esperando-o-salario-de-novembro-e-angustiante.ghtml",
-     "hora": "23/12 14h50"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-23T14:50-03:00"
-  },
-  {
-   "assunto": "Fóssil de baleia gigante no Peru revela ecossistema mais antigo conhecido",
+   "assunto": "Empresários esperam melhora no diálogo com EUA após acordo sobre embaixadores",
    "secao": "mundo",
    "n_fontes": 1,
    "fontes": [
-    "met"
+    "cnn"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Metrópoles",
-     "titulo": "Fóssil de baleia gigante no Peru revela ecossistema mais antigo conhecido",
-     "url": "https://www.metropoles.com/ciencia/fossil-de-baleia-gigante-no-peru-revela-ecossistema-mais-antigo-conhecido",
-     "hora": "23/12 14h55"
+     "veiculo": "CNN Brasil",
+     "titulo": "Empresários esperam melhora no diálogo com EUA após acordo sobre embaixadores",
+     "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/empresarios-esperam-melhora-no-dialogo-com-eua-apos-acordo-sobre-embaixadores/",
+     "hora": "23/12 14h58"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-23T14:55-03:00"
+   "ultima_iso": "2026-12-23T14:58-03:00"
   },
   {
-   "assunto": "Ibama doa 500 kg de leite ao Zoo Unama para alimentar peixes-bois em Santarém",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Ibama doa 500 kg de leite ao Zoo Unama para alimentar peixes-bois em Santarém",
-     "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/23/ibama-doa-500-kg-de-leite-ao-zoo-unama-para-alimentar-peixes-bois-em-santarem.ghtml",
-     "hora": "23/12 14h55"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-23T14:55-03:00"
-  },
-  {
-   "assunto": "Intermediário entre Ibaneis e Vorcaro lucrou 2.100% com terreno público no DF",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oeste"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Intermediário entre Ibaneis e Vorcaro lucrou 2.100% com terreno público no DF",
-     "url": "https://revistaoeste.com/politica/intermediario-entre-ibaneis-e-vorcaro-lucrou-2-100-com-terreno-publico-no-df/",
-     "hora": "23/12 14h45"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-23T14:45-03:00"
-  },
-  {
-   "assunto": "Lei do Ex define jogo-treino entre Guarani e Inter de Limeira",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Lei do Ex define jogo-treino entre Guarani e Inter de Limeira",
-     "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/noticia/2026/12/23/lei-do-ex-define-jogo-treino-entre-guarani-e-inter-de-limeira.ghtml",
-     "hora": "23/12 14h40"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-23T14:40-03:00"
-  },
-  {
-   "assunto": "Lombadas eletrônicas da BR-232 e PE-060 não vão multar durante feriadão de Natal",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Lombadas eletrônicas da BR-232 e PE-060 não vão multar durante feriadão de Natal",
-     "url": "https://g1.globo.com/pe/caruaru-regiao/noticia/2026/12/23/lombadas-eletronicas-da-br-232-e-pe-060-nao-vao-multar-durante-feriadao-de-natal.ghtml",
-     "hora": "23/12 14h40"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-23T14:40-03:00"
-  },
-  {
-   "assunto": "Maria Clara Pacheco entra na lista da Forbes Under 30 após temporada histórica no taekwondo",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Maria Clara Pacheco entra na lista da Forbes Under 30 após temporada histórica no taekwondo",
-     "url": "https://ge.globo.com/sp/santos-e-regiao/taekwondo/noticia/2026/12/23/maria-clara-pacheco-entra-na-lista-da-forbes-under-30-apos-temporada-historica-no-taekwondo.ghtml",
-     "hora": "23/12 14h39"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-23T14:39-03:00"
-  },
-  {
-   "assunto": "Moradores de 10 cidades de MS podem sacar até R$ 6,2 mil do FGTS após enchentes; veja passo a passo",
+   "assunto": "Escolha de Trabuco para Fazenda é ótima ou boa para 34%, aponta DataFolha",
    "secao": "economia",
    "n_fontes": 1,
    "fontes": [
-    "g1"
+    "estadao"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "g1",
-     "titulo": "Moradores de 10 cidades de MS podem sacar até R$ 6,2 mil do FGTS após enchentes; veja passo a passo",
-     "url": "https://g1.globo.com/ms/mato-grosso-do-sul/noticia/2026/12/23/moradores-de-10-cidades-de-ms-podem-sacar-ate-r-62-mil-do-fgts-apos-enchentes-veja-passo-a-passo.ghtml",
-     "hora": "23/12 14h48"
+     "veiculo": "Estadão Política",
+     "titulo": "Escolha de Trabuco para Fazenda é ótima ou boa para 34%, aponta DataFolha",
+     "url": "https://www.estadao.com.br/politica/escolha-de-trabuco-para-fazenda-e-otima-ou-boa-para-34-aponta-datafolha/",
+     "hora": "23/12 14h55"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-23T14:48-03:00"
+   "ultima_iso": "2026-12-23T14:55-03:00"
   },
   {
-   "assunto": "Motociclista bate em veículo, cai na pista e morre atropelado por caminhão na Marginal Tietê, em SP",
+   "assunto": "Escritórios de advocacia AI Native: como funciona o novo modelo?",
    "secao": null,
    "n_fontes": 1,
    "fontes": [
-    "g1"
+    "ex"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "g1",
-     "titulo": "Motociclista bate em veículo, cai na pista e morre atropelado por caminhão na Marginal Tietê, em SP",
-     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/23/motociclista-bate-em-veiculo-cai-na-pista-e-morre-atropelado-por-caminhao-na-marginal-tiete-em-sp.ghtml",
-     "hora": "23/12 14h43"
+     "veiculo": "Exame",
+     "titulo": "Escritórios de advocacia AI Native: como funciona o novo modelo?",
+     "url": "https://exame.com/bussola/o-que-sao-escritorios-de-advocacia-ai-native-e-como-a-oab-regula-o-novo-modelo/",
+     "hora": "23/12 15h00"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-23T14:43-03:00"
+   "ultima_iso": "2026-12-23T15:00-03:00"
   }
  ],
  "em_pautas": {
@@ -678,8 +788,14 @@
   },
   "morre-clint-eastwood-96-anos": {
    "secao": "mundo",
-   "n_fontes": 1,
+   "n_fontes": 2,
    "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Filho de Clint Eastwood revela como foram os últimos meses de vida do ator: 'Estava feliz'",
+     "url": "https://oglobo.globo.com/cultura/noticia/2026/12/23/filho-de-clint-eastwood-revela-como-foram-os-ultimos-meses-de-vida-do-ator-estava-feliz.ghtml",
+     "hora": "23/12 14h56"
+    },
     {
      "veiculo": "Metrópoles",
      "titulo": "Viúva de Erasmo Carlos homenageia Clint Eastwood após morte do ator",
@@ -701,7 +817,7 @@
    "ultima": "23/12 14h43",
    "ultima_iso": "2026-12-23T14:43-03:00",
    "pauta_atualizada_em": "2026-12-22T18:48-03:00",
-   "horas_sem_atualizar": 20.2,
+   "horas_sem_atualizar": 20.4,
    "principal": false,
    "manchetes": [
     {
@@ -728,7 +844,7 @@
    "ultima": "23/12 14h06",
    "ultima_iso": "2026-12-23T14:06-03:00",
    "pauta_atualizada_em": "2026-12-23T06:52-03:00",
-   "horas_sem_atualizar": 8.2,
+   "horas_sem_atualizar": 8.3,
    "principal": true,
    "manchetes": [
     {
@@ -740,18 +856,25 @@
    ]
   },
   "lula-troca-chanceler-itamaraty": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
+    "folha",
     "gp"
    ],
-   "n_fontes_90min": 1,
-   "ultima": "23/12 14h55",
-   "ultima_iso": "2026-12-23T14:55-03:00",
+   "n_fontes_90min": 2,
+   "ultima": "23/12 15h06",
+   "ultima_iso": "2026-12-23T15:06-03:00",
    "pauta_atualizada_em": "2026-12-23T14:48-03:00",
-   "horas_sem_atualizar": 0.2,
+   "horas_sem_atualizar": 0.4,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "Folha Poder",
+     "titulo": "Wellington Dias deixará Ministério do Desenvolvimento Social e assumirá liderança do governo no Senado",
+     "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/blogs/brasilia-hoje/2026/12/wellington-dias-deixara-ministerio-do-desenvolvimento-social-e-assumira-lideranca-do-governo-no-senado.shtml",
+     "hora": "23/12 15h06"
+    },
     {
      "veiculo": "Gazeta do Povo República",
      "titulo": "Lula cede ao PT da Bahia e confirma Rui Costa em Minas e Energia no quarto mandato",
@@ -772,7 +895,7 @@
    "ultima": "23/12 13h00",
    "ultima_iso": "2026-12-23T13:00-03:00",
    "pauta_atualizada_em": "2026-12-22T18:48-03:00",
-   "horas_sem_atualizar": 20.2,
+   "horas_sem_atualizar": 20.4,
    "principal": false,
    "manchetes": [
     {
@@ -806,7 +929,7 @@
    "ultima": "23/12 09h22",
    "ultima_iso": "2026-12-23T09:22-03:00",
    "pauta_atualizada_em": "2026-12-22T10:48-03:00",
-   "horas_sem_atualizar": 28.2,
+   "horas_sem_atualizar": 28.4,
    "principal": false,
    "manchetes": [
     {
@@ -833,7 +956,7 @@
    "ultima": "23/12 13h05",
    "ultima_iso": "2026-12-23T13:05-03:00",
    "pauta_atualizada_em": "2026-12-22T18:48-03:00",
-   "horas_sem_atualizar": 20.2,
+   "horas_sem_atualizar": 20.4,
    "principal": false,
    "manchetes": [
     {
@@ -854,7 +977,7 @@
    "ultima": "23/12 10h18",
    "ultima_iso": "2026-12-23T10:18-03:00",
    "pauta_atualizada_em": "2026-12-22T14:48-03:00",
-   "horas_sem_atualizar": 24.2,
+   "horas_sem_atualizar": 24.4,
    "principal": false,
    "manchetes": [
     {
@@ -876,7 +999,7 @@
    "ultima": "23/12 12h57",
    "ultima_iso": "2026-12-23T12:57-03:00",
    "pauta_atualizada_em": "2026-12-22T06:11-03:00",
-   "horas_sem_atualizar": 32.8,
+   "horas_sem_atualizar": 33.0,
    "principal": false,
    "manchetes": [
     {
@@ -909,7 +1032,7 @@
    "ultima": "23/12 12h00",
    "ultima_iso": "2026-12-23T12:00-03:00",
    "pauta_atualizada_em": "2026-12-21T21:16-03:00",
-   "horas_sem_atualizar": 41.8,
+   "horas_sem_atualizar": 41.9,
    "principal": false,
    "manchetes": [
     {
@@ -930,7 +1053,7 @@
    "ultima": "23/12 11h46",
    "ultima_iso": "2026-12-23T11:46-03:00",
    "pauta_atualizada_em": "2026-12-22T18:48-03:00",
-   "horas_sem_atualizar": 20.2,
+   "horas_sem_atualizar": 20.4,
    "principal": false,
    "manchetes": [
     {
@@ -951,7 +1074,7 @@
    "ultima": "23/12 10h51",
    "ultima_iso": "2026-12-23T10:51-03:00",
    "pauta_atualizada_em": "2026-12-23T06:52-03:00",
-   "horas_sem_atualizar": 8.2,
+   "horas_sem_atualizar": 8.3,
    "principal": false,
    "manchetes": [
     {
@@ -973,7 +1096,7 @@
    "ultima": "23/12 14h49",
    "ultima_iso": "2026-12-23T14:49-03:00",
    "pauta_atualizada_em": "2026-12-23T06:48-03:00",
-   "horas_sem_atualizar": 8.2,
+   "horas_sem_atualizar": 8.4,
    "principal": false,
    "manchetes": [
     {
@@ -1006,7 +1129,7 @@
    "ultima": "23/12 11h12",
    "ultima_iso": "2026-12-23T11:12-03:00",
    "pauta_atualizada_em": "2026-12-23T05:19-03:00",
-   "horas_sem_atualizar": 9.7,
+   "horas_sem_atualizar": 9.9,
    "principal": false,
    "manchetes": [
     {
@@ -1027,7 +1150,7 @@
    "ultima": "23/12 11h57",
    "ultima_iso": "2026-12-23T11:57-03:00",
    "pauta_atualizada_em": "2026-12-23T10:48-03:00",
-   "horas_sem_atualizar": 4.2,
+   "horas_sem_atualizar": 4.4,
    "principal": false,
    "manchetes": [
     {
@@ -1051,7 +1174,7 @@
    "ultima": "23/12 14h15",
    "ultima_iso": "2026-12-23T14:15-03:00",
    "pauta_atualizada_em": "2026-12-23T08:30-03:00",
-   "horas_sem_atualizar": 6.5,
+   "horas_sem_atualizar": 6.7,
    "principal": false,
    "manchetes": [
     {
@@ -1090,7 +1213,7 @@
    "ultima": "23/12 11h34",
    "ultima_iso": "2026-12-23T11:34-03:00",
    "pauta_atualizada_em": "2026-12-23T10:48-03:00",
-   "horas_sem_atualizar": 4.2,
+   "horas_sem_atualizar": 4.4,
    "principal": true,
    "manchetes": [
     {
@@ -1766,21 +1889,27 @@
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
-   "assunto": "Lula publica indulto que exclui Bolsonaro e demais condenados pelo 8/1",
-   "secao": "politica",
+   "assunto": "Cristiano Ronaldo anota gol 992, sai lesionado e Al-Nassr é campeão da Supercopa Saudita",
+   "secao": "esportes",
    "n_fontes": 2,
    "manchetes": [
     {
-     "veiculo": "Metrópoles",
-     "titulo": "Lula publica indulto que exclui Bolsonaro e demais condenados pelo 8/1",
-     "url": "https://www.metropoles.com/brasil/lula-publica-indulto-que-exclui-bolsonaro-e-demais-condenados-pelo-8-1",
-     "hora": "23/12 14h51"
+     "veiculo": "CNN Brasil",
+     "titulo": "Cristiano Ronaldo anota gol 992, sai lesionado e Al-Nassr é campeão da Supercopa Saudita",
+     "url": "https://www.cnnbrasil.com.br/esportes/futebol/futebol-internacional/futebol-saudita/cristiano-ronaldo-anota-gol-992-sai-lesionado-e-al-nassr-e-campeao-da-supercopa-saudita/",
+     "hora": "23/12 15h04"
     },
     {
-     "veiculo": "g1",
-     "titulo": "Lula assina decreto de indulto e deixa de fora condenados por crimes organizado e financeiro e por atos golpistas",
-     "url": "https://g1.globo.com/politica/noticia/2026/12/23/lula-concede-indulto-e-deixa-de-fora-lideres-de-faccoes-e-condenados-por-atos-golpistas.ghtml",
-     "hora": "23/12 14h42"
+     "veiculo": "ge",
+     "titulo": "Cristiano Ronaldo marca, e Al-Nassr conquista a Supercopa saudita em cima do Al-Ahli",
+     "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-saudita/jogo/23-12-2026/ah-ahli-arabia-al-nassr-sau.ghtml",
+     "hora": "23/12 15h03"
+    },
+    {
+     "veiculo": "ge",
+     "titulo": "Cristiano Ronaldo marca 992º gol e sai sentindo dores na coxa esquerda",
+     "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-saudita/noticia/2026/12/23/cristiano-ronaldo-marca-992o-gol-e-sai-sentindo-dores-na-coxa-esquerda.ghtml",
+     "hora": "23/12 14h44"
     }
    ]
   }
@@ -1795,11 +1924,11 @@
   "g1 Política": "ok: 100 itens, 15 nas últimas 10 h",
   "g1 Economia": "ok: 100 itens, 14 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 9 nas últimas 10 h",
-  "g1 Educação": "ok: 100 itens, 1 nas últimas 10 h",
+  "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "ge": "ok: 100 itens, 100 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 6 nas últimas 10 h",
-  "Folha Mercado": "ok: 100 itens, 27 nas últimas 10 h",
-  "Folha Cotidiano": "ok: 100 itens, 19 nas últimas 10 h",
+  "Folha Mercado": "ok: 100 itens, 28 nas últimas 10 h",
+  "Folha Cotidiano": "ok: 100 itens, 18 nas últimas 10 h",
   "Folha Mundo": "ok: 100 itens, 8 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 2 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 3 nas últimas 10 h",
@@ -1807,12 +1936,12 @@
   "BBC News Brasil": "ok: 31 itens, 7 nas últimas 10 h",
   "Agência Senado": "ok: 15 itens, 7 nas últimas 10 h",
   "Agência Câmara": "ok: 20 itens, 20 nas últimas 10 h",
-  "Estadão Política": "ok: 20 itens, 14 nas últimas 10 h",
+  "Estadão Política": "ok: 20 itens, 16 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 5 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 4 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 3 nas últimas 10 h",
   "O Globo": "ok: 100 itens, 100 nas últimas 10 h",
-  "Valor Econômico": "ok: 100 itens, 100 nas últimas 10 h",
+  "Valor Econômico": "ok: 100 itens, 92 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 1 nas últimas 10 h",
