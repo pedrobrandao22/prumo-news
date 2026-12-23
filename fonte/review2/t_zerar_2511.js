@@ -12,7 +12,7 @@ const PORTA = 9431, BASE = `http://localhost:${PORTA}/index.html`;
   const r1 = await P.evaluate(() => { const p = FEED.pautas[0]; p.atualizacoes = []; p.correcoes = []; p.titulos = []; p.hora = new Date(Date.now() - 6 * 3600e3).toISOString();
     const d = new Date(Date.now() - 30 * 60e3), hh = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', hour12: false }).format(d);
     p.faq = [{ p: 'Quando é o jogo?', r: 'Às 20h' }, { p: 'O que está em jogo?', r: 'O título' }];
-    FEED.agenda = [{ data: hojeSP(), hora: (+hh) + 'h', texto: 'Brasileirão: A x B', pid: p.id }]; av212Passa(FEED);
+    /* 23/12: entre 0h e 0h30 a hora de 30 min atrás é de ONTEM; a data vem do mesmo instante */ FEED.agenda = [{ data: new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(d), hora: (+hh) + 'h', texto: 'Brasileirão: A x B', pid: p.id }]; av212Passa(FEED);
     return { sub: p.subtitulo, tipo: p._av212 && p._av212.tipo, faq: p.faq.length } });
   ok(/^O jogo começou às \d+h; o resultado entra na próxima atualização\./.test(r1.sub || '') && r1.tipo === 'hora' && r1.faq === 1, '1: jogo com a hora vencida ganha a nota e perde o "Quando é…?"', r1);
   // 2. Acabou de sair: mesmo fato junta, beleza sai, palavra dobrada, país estrangeiro em Mundo
