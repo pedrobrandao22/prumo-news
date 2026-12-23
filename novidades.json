@@ -1,22 +1,113 @@
 {
- "gerado": "2026-12-22T22:51-03:00",
+ "gerado": "2026-12-22T23:03-03:00",
  "desde": "2026-12-22T21:38-03:00",
  "feed_atualizado_em": "2026-12-22T22:15:00-03:00",
  "resumo": {
-  "manchetes": 51,
-  "assuntos_novos_relevantes": 1,
-  "assuntos_novos": 42,
+  "manchetes": 61,
+  "assuntos_novos_relevantes": 2,
+  "assuntos_novos": 48,
   "pautas_com_novidade": 3,
   "pautas_com_novidade_3_fontes": 1,
   "pautas_com_relatos": 11,
-  "acionar_itens": 0,
+  "acionar_itens": 1,
   "ja_avaliados": 2
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (42 assuntos fora do feed, 11 pautas com relatos, 2 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 6 veículos em 90 min (sem seção)",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Clint Eatswood morre aos 96 anos",
+   "secao": null,
+   "n_fontes": 6,
+   "motivo": "assunto novo: 6 veículos em 90 min (sem seção)",
+   "chave": [
+    "ator",
+    "clint",
+    "diretor",
+    "eastwood",
+    "eatswood",
+    "faroeste",
+    "hollywood",
+    "icone",
+    "lendario",
+    "morre",
+    "nyt",
+    "oscars",
+    "quatro",
+    "vencedor"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Clint Eatswood morre aos 96 anos",
+     "url": "https://www.poder360.com.br/poder-cultura/clint-eatswood-morre-aos-96-anos/",
+     "hora": "22/12 23h01",
+     "lide": "Clint Eatswood morre aos 96 anos |"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Clint Eastwood, lendário ator e diretor, morre aos 96 anos",
+     "url": "https://www.cnnbrasil.com.br/pop/cinema/clint-eastwood-astro-de-hollywood-e-diretor-de-cinema-morre-aos-96-anos/",
+     "hora": "22/12 22h55",
+     "lide": "Astro ficou conhecido por filmes como “Gran Torino”, “Menina de Ouro” e “Os Imperdoáveis”; carreira no cinema atravessou mais de sete décadas"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Clint Eastwood morre aos 96 anos",
+     "url": "https://oglobo.globo.com/cultura/noticia/2026/12/22/clint-eastwood-morre-aos-96-anos.ghtml",
+     "hora": "22/12 22h53",
+     "lide": "Clint Eastwood morre aos 96 anos"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
+  {
+   "assunto": "Clint Eatswood morre aos 96 anos",
+   "secao": null,
+   "n_fontes": 6,
+   "fontes": [
+    "cnn",
+    "g1",
+    "jp",
+    "oglobo",
+    "p360",
+    "veja"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Clint Eatswood morre aos 96 anos",
+     "url": "https://www.poder360.com.br/poder-cultura/clint-eatswood-morre-aos-96-anos/",
+     "hora": "22/12 23h01"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Clint Eastwood, lendário ator e diretor, morre aos 96 anos",
+     "url": "https://www.cnnbrasil.com.br/pop/cinema/clint-eastwood-astro-de-hollywood-e-diretor-de-cinema-morre-aos-96-anos/",
+     "hora": "22/12 22h55"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Clint Eastwood morre aos 96 anos",
+     "url": "https://oglobo.globo.com/cultura/noticia/2026/12/22/clint-eastwood-morre-aos-96-anos.ghtml",
+     "hora": "22/12 22h53"
+    },
+    {
+     "veiculo": "Veja",
+     "titulo": "Morre Clint Eastwood, ícone do faroeste em Hollywood, aos 96 anos",
+     "url": "https://veja.abril.com.br/cultura/morre-clint-eastwood-icone-do-faroeste-em-hollywood-aos-96-anos/",
+     "hora": "22/12 22h52"
+    }
+   ],
+   "n_fontes_90min": 6,
+   "ultima_iso": "2026-12-22T23:01-03:00"
+  },
   {
    "assunto": "Trump se encontra com Eisenkot e diz que os EUA não têm plano imediato em relação ao Irã",
    "secao": "mundo",
@@ -51,33 +142,6 @@
    "n_fontes_90min": 3,
    "ultima_iso": "2026-12-22T22:17-03:00",
    "pid_provavel": "ira-ataque-patriot-base-kuwait"
-  },
-  {
-   "assunto": "Morre Clint Eastwood, ícone do faroeste em Hollywood, aos 96 anos",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "jp",
-    "veja"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Veja",
-     "titulo": "Morre Clint Eastwood, ícone do faroeste em Hollywood, aos 96 anos",
-     "url": "https://veja.abril.com.br/cultura/morre-clint-eastwood-icone-do-faroeste-em-hollywood-aos-96-anos/",
-     "hora": "22/12 22h52"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Clint Eastwood, ator e diretor vencedor de quatro Oscars, morre aos 96 anos, diz NYT",
-     "url": "https://jovempan.com.br/entretenimento/famosos/clint-eastwood-ator-e-diretor-vencedor-de-quatro-oscars-morre-aos-96-anos-diz-nyt/",
-     "hora": "22/12 22h48"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-22T22:52-03:00"
   },
   {
    "assunto": "A primeira cidade do Brasil a ganhar título de Capital Nacional por lei federal é gaúcha e espalhou letras gigantes e túneis de livros pelas avenidas",
@@ -501,6 +565,26 @@
    "ultima_iso": "2026-12-22T21:44-03:00"
   },
   {
+   "assunto": "Gilmar diz que Deltan faz “discurso farsesco de perseguição”",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Gilmar diz que Deltan faz “discurso farsesco de perseguição”",
+     "url": "https://www.poder360.com.br/poder-justica/gilmar-diz-que-deltan-faz-discurso-farsesco-de-perseguicao/",
+     "hora": "22/12 22h56"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-22T22:56-03:00"
+  },
+  {
    "assunto": "Goleiros potiguares são convocados para a seleção brasileira sub-20 de beach soccer",
    "secao": "esportes",
    "n_fontes": 1,
@@ -619,26 +703,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-22T21:41-03:00"
-  },
-  {
-   "assunto": "Mais de 5 toneladas de resíduos de óleo são recolhidas em praias da Paraíba",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Mais de 5 toneladas de resíduos de óleo são recolhidas em praias da Paraíba",
-     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/22/mais-de-5-toneladas-de-residuos-de-oleo-sao-recolhidas-em-praias-da-paraiba.ghtml",
-     "hora": "22/12 22h24"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-22T22:24-03:00"
   }
  ],
  "em_pautas": {
@@ -702,7 +766,7 @@
    "ultima": "22/12 19h13",
    "ultima_iso": "2026-12-22T19:13-03:00",
    "pauta_atualizada_em": "2026-12-22T06:52-03:00",
-   "horas_sem_atualizar": 16.0,
+   "horas_sem_atualizar": 16.2,
    "principal": true,
    "manchetes": [
     {
@@ -713,24 +777,24 @@
     }
    ]
   },
-  "senado-eua-restricoes-chips-china": {
+  "reforma-tributaria-adiamento-pedido": {
    "n": 1,
    "n_fontes": 1,
    "fontes": [
-    "folha"
+    "oglobo"
    ],
    "n_fontes_90min": 1,
-   "ultima": "22/12 16h46",
-   "ultima_iso": "2026-12-22T16:46-03:00",
-   "pauta_atualizada_em": "2026-12-22T10:48-03:00",
-   "horas_sem_atualizar": 12.1,
-   "principal": false,
+   "ultima": "22/12 18h06",
+   "ultima_iso": "2026-12-22T18:06-03:00",
+   "pauta_atualizada_em": "2026-12-21T18:48-03:00",
+   "horas_sem_atualizar": 28.3,
+   "principal": true,
    "manchetes": [
     {
-     "veiculo": "Folha Mercado",
-     "titulo": "Nvidia tem nota rebaixada e ações caem com avanço de lei dos EUA que limita chips à China",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/ia/2026/12/wall-street-recua-com-restricoes-a-exportacao-de-chips-e-nvidia-amplia-perdas-apos-rebaixamento-de-nota-da-sp.shtml",
-     "hora": "22/12 16h46"
+     "veiculo": "O Globo",
+     "titulo": "Reforma Tributária: adiamento autorizado pelo STF levanta debate sobre o papel dos Poderes. Entenda",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/22/reforma-tributaria-adiamento-autorizado-pelo-stf-levanta-debate-sobre-o-papel-dos-poderes-entenda.ghtml",
+     "hora": "22/12 18h06"
     }
    ]
   },
@@ -738,20 +802,20 @@
    "n": 1,
    "n_fontes": 1,
    "fontes": [
-    "g1"
+    "oglobo"
    ],
    "n_fontes_90min": 1,
-   "ultima": "22/12 16h51",
-   "ultima_iso": "2026-12-22T16:51-03:00",
+   "ultima": "22/12 18h53",
+   "ultima_iso": "2026-12-22T18:53-03:00",
    "pauta_atualizada_em": "2026-12-22T06:52-03:00",
-   "horas_sem_atualizar": 16.0,
+   "horas_sem_atualizar": 16.2,
    "principal": false,
    "manchetes": [
     {
-     "veiculo": "g1 Mundo",
-     "titulo": "Starship, da Space X, pousa no Texas em 1ª recuperação completa de um foguete orbital",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/22/starship-space-x-texas-1a-recuperacao-completa-foguete-orbital.ghtml",
-     "hora": "22/12 16h51"
+     "veiculo": "O Globo",
+     "titulo": "SpaceX traz Starship de volta à Terra e recupera foguete completo pela 1ª vez; vídeo",
+     "url": "https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/22/spacex-traz-starship-de-volta-a-terra-e-recupera-foguete-completo-pela-1a-vez-video.ghtml",
+     "hora": "22/12 18h53"
     }
    ]
   },
@@ -765,7 +829,7 @@
    "ultima": "22/12 19h33",
    "ultima_iso": "2026-12-22T19:33-03:00",
    "pauta_atualizada_em": "2026-12-22T18:48-03:00",
-   "horas_sem_atualizar": 4.1,
+   "horas_sem_atualizar": 4.3,
    "principal": false,
    "manchetes": [
     {
@@ -777,18 +841,19 @@
    ]
   },
   "ira-ataque-patriot-base-kuwait": {
-   "n": 4,
-   "n_fontes": 3,
+   "n": 5,
+   "n_fontes": 4,
    "fontes": [
     "cc",
     "folha",
-    "g1"
+    "g1",
+    "oglobo"
    ],
    "n_fontes_90min": 2,
    "ultima": "22/12 22h17",
    "ultima_iso": "2026-12-22T22:17-03:00",
    "pauta_atualizada_em": "2026-12-22T02:57-03:00",
-   "horas_sem_atualizar": 19.9,
+   "horas_sem_atualizar": 20.1,
    "principal": false,
    "manchetes": [
     {
@@ -796,6 +861,12 @@
      "titulo": "Trump se encontra com Eisenkot e diz que os EUA não têm plano imediato em relação ao Irã",
      "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/trump-se-encontra-com-eisenkot-e-diz-que-os-eua-nao-tem-plano-imediato-em-relacao-ao-ira.shtml",
      "hora": "22/12 22h17"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Chips da Nvidia foram usados em drones do Irã que atacaram militares dos EUA no Oriente Médio",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/22/chips-da-nvidia-foram-usados-em-drones-do-ira-que-atacaram-militares-dos-eua-no-oriente-medio.ghtml",
+     "hora": "22/12 21h09"
     },
     {
      "veiculo": "g1",
@@ -827,7 +898,7 @@
    "ultima": "22/12 21h55",
    "ultima_iso": "2026-12-22T21:55-03:00",
    "pauta_atualizada_em": "2026-12-22T10:15-03:00",
-   "horas_sem_atualizar": 12.6,
+   "horas_sem_atualizar": 12.8,
    "principal": false,
    "manchetes": [
     {
@@ -850,7 +921,7 @@
    "ultima": "22/12 21h27",
    "ultima_iso": "2026-12-22T21:27-03:00",
    "pauta_atualizada_em": "2026-12-22T14:35-03:00",
-   "horas_sem_atualizar": 8.3,
+   "horas_sem_atualizar": 8.5,
    "principal": false,
    "manchetes": [
     {
@@ -885,7 +956,7 @@
    "ultima": "22/12 20h11",
    "ultima_iso": "2026-12-22T20:11-03:00",
    "pauta_atualizada_em": "2026-12-22T14:24-03:00",
-   "horas_sem_atualizar": 8.5,
+   "horas_sem_atualizar": 8.7,
    "principal": false,
    "manchetes": [
     {
@@ -919,7 +990,7 @@
    "ultima": "22/12 19h05",
    "ultima_iso": "2026-12-22T19:05-03:00",
    "pauta_atualizada_em": "2026-12-22T18:48-03:00",
-   "horas_sem_atualizar": 4.1,
+   "horas_sem_atualizar": 4.3,
    "principal": true,
    "manchetes": [
     {
@@ -949,7 +1020,7 @@
    "ultima": "22/12 22h20",
    "ultima_iso": "2026-12-22T22:20-03:00",
    "pauta_atualizada_em": "2026-12-22T20:52-03:00",
-   "horas_sem_atualizar": 2.0,
+   "horas_sem_atualizar": 2.2,
    "principal": true,
    "manchetes": [
     {
@@ -988,7 +1059,7 @@
    "ultima": "22/12 21h51",
    "ultima_iso": "2026-12-22T21:51-03:00",
    "pauta_atualizada_em": "2026-12-22T21:19-03:00",
-   "horas_sem_atualizar": 1.5,
+   "horas_sem_atualizar": 1.7,
    "principal": false,
    "manchetes": [
     {
@@ -1560,26 +1631,26 @@
   "Agência Brasil": "ok: 10 itens, 10 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
-  "g1 Política": "ok: 100 itens, 4 nas últimas 10 h",
+  "g1 Política": "ok: 100 itens, 3 nas últimas 10 h",
   "g1 Economia": "ok: 100 itens, 6 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 7 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "ge": "ok: 100 itens, 100 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 14 nas últimas 10 h",
-  "Folha Mercado": "ok: 100 itens, 27 nas últimas 10 h",
-  "Folha Cotidiano": "ok: 100 itens, 18 nas últimas 10 h",
+  "Folha Mercado": "ok: 100 itens, 25 nas últimas 10 h",
+  "Folha Cotidiano": "ok: 100 itens, 17 nas últimas 10 h",
   "Folha Mundo": "ok: 100 itens, 7 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
-  "Folha Esporte": "ok: 100 itens, 4 nas últimas 10 h",
+  "Folha Esporte": "ok: 100 itens, 3 nas últimas 10 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 10 h",
-  "BBC News Brasil": "ok: 32 itens, 11 nas últimas 10 h",
+  "BBC News Brasil": "ok: 32 itens, 10 nas últimas 10 h",
   "Agência Senado": "falhou: URLError(TimeoutError('timed out'))",
   "Agência Câmara": "falhou: URLError(TimeoutError('timed out'))",
   "Estadão Política": "ok: 20 itens, 18 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 10 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 5 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 5 nas últimas 10 h",
-  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
+  "O Globo": "ok: 100 itens, 79 nas últimas 10 h",
   "Valor Econômico": "ok: 100 itens, 100 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
@@ -1591,7 +1662,7 @@
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 10 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
   "CartaCapital": "ok: 20 itens, 20 nas últimas 10 h",
-  "Brasil de Fato": "ok: 99 itens, 18 nas últimas 10 h",
+  "Brasil de Fato": "ok: 99 itens, 17 nas últimas 10 h",
   "ICL Notícias": "ok: 10 itens, 10 nas últimas 10 h"
  }
 }
