@@ -57,8 +57,6 @@ const ED_CASCATA=[[0,0]].concat(...[1,2,3,4,5,6,7,8].map(k=>[[0,.07*k],[0,-.07*k
 function edLivre(...a){
   /* 100 */ const edLivre$1=function(x,y){return [x,y]};
   return edLivre$1.apply(this,a)}
-{const _ad93=edAdd;edAdd=function(e){try{if(ED&&ED.st&&e){const [x,y]=edLivre(e.x==null?.5:e.x,e.y==null?.5:e.y,ED.st.els);e={...e,x:+x.toFixed(4),y:+y.toFixed(4)}}}catch(_){}
-  const n0=ED&&ED.st?ED.st.els.length:0;const r=_ad93.call(this,e);try{if(ED&&ED.st&&ED.st.els.length>n0)edPop(ED.st.els[ED.st.els.length-1].id)}catch(_){}return r}}
 
 /* ===== tela mais limpa ===== */
 /* depois de tirar ou escolher a foto, some o seletor POST/STORY/REELS */

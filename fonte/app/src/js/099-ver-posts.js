@@ -46,8 +46,12 @@ async function vp99Salvar(pid){uso("salvar_post");if(precisaConta())return;const
 function vp99VerSalvos(){if($("#layer").innerHTML)closeLayer();setTimeout(()=>{go("me");PF_ABA="salvos";renderMe();scrollTo(0,0)},60)}
 /* aba Salvos no seu perfil (só você vê) */
 {const ic='<svg class="ico" viewBox="0 0 24 24"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.7-6.5 4.7v-16a1 1 0 0 1 1-1z"/></svg>';const i=PF_ABAS.findIndex(a=>a[0]==="conta");PF_ABAS.splice(i<0?PF_ABAS.length:i,0,["salvos","Guardados",ic])}
-function vp99ListaSalvos(){const sv=vp99Sv();return Object.entries(sv).filter(([k,v])=>v&&vp99EhPost(k)).map(([k,v])=>({x:pubDe(k.slice(2)),at:+v.at||0}))
-  .filter(o=>o.x&&o.x.tipo==="post"&&(o.x.autor===S.uid||S.amigos.has(o.x.autor))).sort((a,b)=>b.at-a.at).map(o=>o.x)}
+function vp99ListaSalvos(...a){
+  /* 099 */ const vp99ListaSalvos$0=function(){const sv=vp99Sv();return Object.entries(sv).filter(([k,v])=>v&&vp99EhPost(k)).map(([k,v])=>({x:pubDe(k.slice(2)),at:+v.at||0}))
+  .filter(o=>o.x&&o.x.tipo==="post"&&(o.x.autor===S.uid||S.amigos.has(o.x.autor))).sort((a,b)=>b.at-a.at).map(o=>o.x)};
+  /* 123 */ const vp99ListaSalvos$1=function(){const l=vp99ListaSalvos$0.apply(this,arguments);try{if(!V9.on||!CS123.sigo.size)return l;const sv=vp99Sv(),ja=new Set(l.map(x=>x.id));
+  const mais=Object.entries(sv).filter(([k,v])=>v&&vp99EhPost(k)).map(([k,v])=>({x:pubDe(k.slice(2)),at:+v.at||0})).filter(o=>o.x&&!ja.has(o.x.id)&&cs123DeSeguido(o.x)).map(o=>o.x);return l.concat(mais)}catch(e){return l}};
+  return vp99ListaSalvos$1.apply(this,a)}
 async function vp99CarregaSalvos(){const sv=vp99Sv();const falta=Object.keys(sv).filter(k=>sv[k]&&vp99EhPost(k)&&!pubDe(k.slice(2))).map(k=>k.slice(2)).filter(id=>/^[0-9a-f-]{36}$/i.test(id));
   if(!falta.length||typeof SB==="undefined"||!SB||Date.now()-(vp99CarregaSalvos.t||0)<60000)return false;vp99CarregaSalvos.t=Date.now();
   try{const r=await SB.from("publicacoes").select("*").in("id",falta.slice(0,100));if(r.error)return false;let n=0;(r.data||[]).forEach(x=>{x.fotos=Array.isArray(x.fotos)?x.fotos:[];try{pubLimpa(x)}catch(e){}if(!pubDe(x.id)){PUB.itens.push(x);n++}});if(n)await pubAssinar();return n>0}catch(e){return false}}
@@ -55,7 +59,6 @@ async function vp99CarregaSalvos(){const sv=vp99Sv();const falta=Object.keys(sv)
 function vp99SemPosts(fn,ctx,args){const real=S.salvos;if(!real)return fn.apply(ctx,args);const f={};Object.entries(real).forEach(([k,v])=>{if(!vp99EhPost(k))f[k]=v});window.__vp99sv=real;S.salvos=f;
   try{return fn.apply(ctx,args)}finally{if(S.salvos===f)S.salvos=real;window.__vp99sv=null}}
 let vp99RM=0;
-{const _rs99=renderSaved;renderSaved=function(){return vp99SemPosts(_rs99,this,arguments)}}
 
 /* ===== comentários: folha alta, sem botão "Fechar" à vista, emojis rápidos ===== */
 

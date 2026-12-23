@@ -63,7 +63,3 @@ function st108Aneis(){try{document.querySelectorAll("#secs [data-ustory]").forEa
 /* 11. dois aparelhos: story visto no celular aparecia como não visto no computador (o "visto" só ficava no aparelho).
        Ao reler as publicações, confere no servidor quais stories ainda "não vistos" aqui já foram vistos noutro aparelho. */
 let VS108_T=0;
-{const _pc108=pubCarregar;pubCarregar=async function(){const r=await _pc108.apply(this,arguments);
-  try{if(PUB.on&&S.uid&&Date.now()-VS108_T>5e3){const ids=pubVisiveis().filter(x=>x.tipo==="story"&&x.autor!==S.uid&&!PUB_VISTOS.has(x.id)&&(x.expira||0)>Date.now()).map(x=>x.id).slice(0,100);
-    if(ids.length){VS108_T=Date.now();const q=await SB.from("pub_vistos").select("pub").eq("uid",S.uid).in("pub",ids);const vs=(q&&q.data||[]).map(x=>x.pub).filter(id=>ids.includes(id));
-      if(vs.length){vs.forEach(id=>PUB_VISTOS.add(id));try{localStorage.setItem("prumo-pub-vistos",JSON.stringify([...PUB_VISTOS].slice(-400)))}catch(e){}pubRedesenha()}}}}catch(e){}return r}}

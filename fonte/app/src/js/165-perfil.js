@@ -57,8 +57,6 @@ function pf165Amg(){const bx=$("#pbox");if(!bx||!$("#pform #pbusca"))return;cons
   /* com o amigo na tela, "nenhuma sugestão" e "ninguém com esse nome" não fazem sentido */
   bx.querySelectorAll(".empty,p.hint").forEach(x=>{if(/Nenhuma sugestão|Ninguém no Prumo/.test(x.textContent))x.remove()})}
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="pq")setTimeout(pf165Amg,0)});
-if(typeof procurarNome==="function"){const _pn165=procurarNome;procurarNome=async function(){const r=await _pn165.apply(this,arguments);try{pf165Amg()}catch(e){}return r}}
-if(typeof abrirAddAmigos==="function"){const _ad165=abrirAddAmigos;abrirAddAmigos=function(){const r=_ad165.apply(this,arguments);try{const re=S._reAmg;if(typeof re==="function")S._reAmg=function(){const x=re.apply(this,arguments);try{pf165Amg()}catch(e){}return x}}catch(e){}return r}}
 window.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-pf165conv]");if(!b)return;e.preventDefault();e.stopPropagation();const u=b.dataset.pf165conv;
   closeLayer();setTimeout(()=>{try{go("msgs");abrirConversa(u)}catch(_){}},80)},true);
 

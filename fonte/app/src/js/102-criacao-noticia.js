@@ -57,7 +57,10 @@ const cn102Primeiro=u=>String(nomeDe(u)||"").split(" ")[0];
 /* ===== 2. gráfico (SVG no Feed e no formulário; canvas na figurinha do story) ===== */
 function cn102Serie(d){if(d.tipo==="ind")return (d.s||[]).map((v,i)=>[d.r&&d.r[i]||"",v]);return (d.s||[]).map((v,i)=>[(d.r&&d.r[i])||"",v])}
 function cn102Amostra(a,n){if(a.length<=n)return a.slice();const o=[];for(let i=0;i<n;i++)o.push(a[Math.round(i*(a.length-1)/(n-1))]);return o}
-function cn102DiaCurto(s){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||"");if(!m)return s||"";return `${+m[3]}/${+m[2]}`}
+function cn102DiaCurto(...a){
+  /* 102 */ const cn102DiaCurto$0=function(s){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||"");if(!m)return s||"";return `${+m[3]}/${+m[2]}`};
+  /* 106 */ const cn102DiaCurto$1=function(s){const m=/^(\d{4})-(\d{2})$/.exec(String(s||"").trim());if(m&&+m[2]>=1&&+m[2]<=12)return `${cn102DiaCurto$M106[+m[2]-1]}/${m[1].slice(2)}`;return cn102DiaCurto$0.apply(this,arguments)};
+  return cn102DiaCurto$1.apply(this,a)}
 function cn102Svg(d){const W=320,H=d.tipo==="ind"?150:190,pts=cn102Serie(d),vs=pts.map(p=>p[1]);let g="";
   const un=d.un?esc(d.un):"";
   if(d.tipo==="ind"){const setas={sobe:"▲",desce:"▼",estavel:"▬"};
@@ -210,7 +213,11 @@ const CN102_RK="prumo-cn102-rasc";
 function cn102RLe(){try{return JSON.parse(localStorage.getItem(CN102_RK)||"{}")||{}}catch(e){return {}}}
 
 /* ===== 8. no Feed ===== */
-function cn102Kick(k,au){return {rel:`Relato de ${esc(nomeDe(au))}`,ana:`Opinião de ${esc(nomeDe(au))}`,enq:`Pergunta de ${esc(cn102Primeiro(au))}`,nt:"Notícia comentada"}[k]}
+function cn102Kick(...a){
+  /* 102 */ const cn102Kick$0=function(k,au){return {rel:`Relato de ${esc(nomeDe(au))}`,ana:`Opinião de ${esc(nomeDe(au))}`,enq:`Pergunta de ${esc(cn102Primeiro(au))}`,nt:"Notícia comentada"}[k]};
+  /* 107 */ const cn102Kick$1=function(k,au){return k==="ana"?`Análise de ${esc(nomeDe(au))}`:cn102Kick$0.apply(this,arguments)};
+  /* 122 */ const cn102Kick$2=function(k,au){return k==="rel"?`${DC122_DP} · ${esc(nomeDe(au))}`:cn102Kick$1.apply(this,arguments)};
+  return cn102Kick$2.apply(this,a)}
 function cn102FonteHTML(fu){const f=cn102Fonte(fu);if(!f)return "";return f.u?`<a class="cn102-fonte" href="${esc(f.u)}" target="_blank" rel="noopener noreferrer nofollow ugc">Fonte: ${esc(f.n)} <span aria-hidden="true">↗</span></a>`:`<p class="cn102-fonte">Fonte: ${esc(f.n)}</p>`}
 function cn102NtSlide(x){const p=pautaById(x.pid),sn=x.snap||{},sec=p?secOf(p):(sn.secao||"politica"),tit=p?versao(p,lente()).titulo:(sn.titulo||"Notícia");
   return `<div class="sl up-sl up-nt cn102-ntsl"><button type="button" class="up-ntc cn102-ntb" data-capmat="${esc(x.pid)}">${p?capaArte(p,"cn102-nta",1):""}<span class="cn102-ntt"><small style="color:${secCor(sec)}">${esc(secNome(sec))}${(p&&p.tag)||sn.tag?" · "+esc((p&&p.tag)||sn.tag):""}</small><b>${esc(tit)}</b><span class="cn102-ntp"><span>Ler a matéria ›</span><em class="cn102-via">via Prumo</em></span></span></button></div>`}
@@ -239,9 +246,12 @@ function cn102EnqRedesenha(id){const x=pubDe(id),cn=x&&cn102De(x);if(!cn||cn.k!=
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".cn102-enq [data-cn102voto]");if(!b)return;e.stopPropagation();e.preventDefault();if(precisaConta())return;cn102Vota(b.closest("[data-cn102enq]").dataset.cn102enq,+b.dataset.cn102voto)},true);
 
 /* ===== 9. notícia da edição: do "Enviar" direto para post ou story ===== */
-function cn102StoryComNt(pid,tx){const p=pautaById(pid);if(!p||!ED||ED.modo!=="story")return;const st=ED.st;if(st.bg.tipo!=="foto"&&st.bg.tipo!=="video")st.bg={tipo:"grad",g:5};ED.tela="edit";camDesliga&&camDesliga();
+function cn102StoryComNt(...a){
+  /* 102 */ const cn102StoryComNt$0=function(pid,tx){const p=pautaById(pid);if(!p||!ED||ED.modo!=="story")return;const st=ED.st;if(st.bg.tipo!=="foto"&&st.bg.tipo!=="video")st.bg={tipo:"grad",g:5};ED.tela="edit";camDesliga&&camDesliga();
   if(tx){st.els.push({id:edNid(),t:"texto",tx:String(tx).slice(0,220),f:"moderno",cor:"#ffffff",al:"c",fd:0,x:.5,y:.2,s:.85,r:0})}
-  edDesenha();edAdd({t:"nt",pid,tit:versao(p,lente()).titulo,y:tx?.52:.45,s:1.15});vibrar&&vibrar(6)}
+  edDesenha();edAdd({t:"nt",pid,tit:versao(p,lente()).titulo,y:tx?.52:.45,s:1.15});vibrar&&vibrar(6)};
+  /* 105 */ const cn102StoryComNt$1=function(pid){const r=cn102StoryComNt$0.apply(this,arguments);try{const p=pautaById(pid);if(p&&ED&&ED.st&&ED.st.bg.tipo==="grad"){ED.st.bg.g=fc105FundoSec(secOf(p));edDesenha()}}catch(e){}return r};
+  return cn102StoryComNt$1.apply(this,a)}
 function cn102StoryNt(pid,tx){if(precisaConta())return;if(PUB.on===false){toast("Publicar ainda não está ligado no Prumo.");return}if($("#layer").innerHTML)closeLayer();uso("noticia_no_story");
   setTimeout(()=>{criarAbrir("story");let n=0;(function w(){if(ED&&ED.modo==="story"&&$("#layer .ce")){cn102StoryComNt(pid,tx);return}if(n++<60)setTimeout(w,50)})()},60)}
 function cn102PostParaStory(...a){
@@ -253,26 +263,18 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;let 
   if(b=t.closest("[data-cn102envs]")){e.stopPropagation();e.preventDefault();const pid=b.dataset.cn102envs;closeLayer();setTimeout(()=>cn102StoryNt(pid),60);return}},true);
 
 /* ===== 10. story: "Notícia" na câmera e bandeja com o que é de notícia primeiro ===== */
-{const _ct=edCamTela;edCamTela=function(el){const r=_ct.apply(this,arguments);try{const rail=el.querySelector(".ce-rail"),c=rail&&rail.querySelector("[data-edcriar]");
-  if(c&&!rail.querySelector("[data-cn102stnt]"))c.insertAdjacentHTML("afterend",`<button type="button" data-cn102stnt>${CN102_SVG(CN102_ICO.nt)}<span>Notícia</span></button>`)}catch(e){}return r}}
 const CN102_TRAY=[["Notícia e contexto",["nt","link","local","hora","ind","enq","perg","quiz"]],["Pessoas e diversão",["men","slid","cont","add","hash","foto","selfie"]]];
-{const _fg=edFigs;edFigs=function(){const r=_fg.apply(this,arguments);try{const box=$("#layer .ce-fig .fg2-chips");if(!box||box.querySelector(".cn102-fh"))return r;
-  if(!box.querySelector('[data-edfig="ind"]')){const nt=box.querySelector('[data-edfig="nt"]');const h=`<button type="button" data-edfig="ind" class="fg2-c fg2-k-ind" data-busca="${esc(norm("Indicador numero grafico dolar selic ipca inflacao juros economia dado"))}">${FG2_I(CN102_ICO.ind)}<span>Indicador</span></button>`;if(nt)nt.insertAdjacentHTML("afterend",h);else box.insertAdjacentHTML("beforeend",h)}
-  const lk=box.querySelector('[data-edfig="link"] span');if(lk)lk.textContent="Fonte / link";const lb=box.querySelector('[data-edfig="link"]');if(lb)lb.dataset.busca+=" fonte origem materia";
-  const nb=box.querySelector('[data-edfig="nt"]');if(nb)nb.classList.add("cn102-fnt");
-  const usados=new Set();CN102_TRAY.forEach(([tit,ks])=>{const bs=ks.map(k=>box.querySelector(`[data-edfig="${k}"]`)).filter(Boolean);if(!bs.length)return;const hd=document.createElement("p");hd.className="cn102-fh";hd.textContent=tit;box.appendChild(hd);bs.forEach(b=>{box.appendChild(b);usados.add(b)})});
-  [...box.querySelectorAll("[data-edfig]")].filter(b=>!usados.has(b)).forEach(b=>box.appendChild(b));
-  const q=$("#ce-figq");if(q)q.addEventListener("input",()=>{const v=!!q.value.trim();box.querySelectorAll(".cn102-fh").forEach(h=>h.hidden=v)})}catch(e){}return r}}
 
 /* ===== 11. no Feed, uma linha para publicar conteúdo (sem abrir a galeria) ===== */
-function cn102Barra(){const s=$("#secs");if(!s)return;let b=$("#cn102-bar");const pode=!!(S.uid&&S.membro&&PUB.on===true);
+function cn102Barra(...a){
+  /* 102 */ const cn102Barra$0=function(){const s=$("#secs");if(!s)return;let b=$("#cn102-bar");const pode=!!(S.uid&&S.membro&&PUB.on===true);
   if(!b){if(!pode)return;b=document.createElement("div");b.id="cn102-bar";b.className="cn102-bar gut";s.after(b)}
   b.hidden=!pode;if(!pode)return;const k=S.uid+"|"+nomeDe(S.uid);if(b.dataset.k===k)return;b.dataset.k=k;
-  b.innerHTML=`${avatar(S.uid)}<button type="button" class="cn102-barb" data-cn102bar>Comente uma notícia ou conte o que viu…</button>`}
+  b.innerHTML=`${avatar(S.uid)}<button type="button" class="cn102-barb" data-cn102bar>Comente uma notícia ou conte o que viu…</button>`};
+  /* 107 */ const cn102Barra$1=function(){const r=cn102Barra$0.apply(this,arguments);try{fc107Barra()}catch(e){}return r};
+  return cn102Barra$1.apply(this,a)}
 function cn102AbreInicio(k){if(precisaConta())return;if(PUB.on===false){toast("Publicar ainda não está ligado no Prumo.");return}if(k){cn102Comeca(k);return}
   if($("#layer").innerHTML)closeLayer();CN102_SEMGAL=1;try{criarAbrir("post")}finally{CN102_SEMGAL=0}}
-
-{const _pc=pubCarregar;pubCarregar=async function(){const r=await _pc.apply(this,arguments);try{cn102Barra()}catch(e){}return r}}
 setInterval(()=>{try{const b=$("#cn102-bar");if(b||(S.uid&&S.membro&&PUB.on===true))cn102Barra()}catch(e){}},1500);
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cn102bar]");if(!b)return;e.stopPropagation();e.preventDefault();if(typeof PQ!=="undefined"&&PQ.atual){toast("Espere terminar de publicar.");return}cn102AbreInicio(b.dataset.cn102bar||"")},true);
 
@@ -281,5 +283,4 @@ var CN102_EDC=null;
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ueditar]");if(!b)return;const x=pubDe(b.dataset.ueditar),cn=x&&cn102De(x);CN102_EDC=null;
   if(!cn||!cn.tit||String(x.texto||"").indexOf(cn.tit)!==0)return;const id=x.id;
   setTimeout(()=>{const t=$("#ed-leg");if(!t)return;CN102_EDC=id;t.value=cn102Corpo(x,cn);t.insertAdjacentHTML("beforebegin",`<p class="hint cn102-edt">${esc(cn.k==="enq"?"Pergunta":"Título")}: <b>${esc(cn.tit)}</b></p>`)},140)},true);
-{const _pe=pubEditar;pubEditar=function(id,txt){const x=pubDe(id),cn=x&&cn102De(x);if(CN102_EDC===id&&cn&&cn.tit){CN102_EDC=null;txt=cn102Texto(cn,txt)}return _pe.call(this,id,txt)}}
 /* o "+" abre direto em "O que você quer publicar?" (a galeria fica a um toque, em "Escolher fotos") */

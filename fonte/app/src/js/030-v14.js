@@ -192,19 +192,34 @@ const linhaAmigo=x=>`<li><button type="button" class="amg-r" data-conversa="${es
 function abrirTodosAmigos(){listaPessoasSheet(`Seus amigos (${amigosL().length})`,"",amigosL,linhaAmigo,"Nenhum amigo ainda")}
 async function cancelarPedido(u){if(precisaConta())return;S.pedidosOut=S.pedidosOut.filter(x=>x!==u);rerenderAll();S._reAmg&&S._reAmg();
   try{await S.db.rpc("desfazer_amizade",{p_uid:u});toast("Pedido cancelado.")}catch(e){toast("Não deu para cancelar agora.");S.db&&S.db.recarregar()}}
-function abrirAddAmigos(){if(precisaConta())return;
+function abrirAddAmigos(...a){
+  /* 030 */ const abrirAddAmigos$0=function(){if(precisaConta())return;
   const vivo=u=>{const m=S.membros[u];return !m||!(m.excluido||m.suspenso)};
   const ids=()=>[...new Set([...Object.keys(S.membros),...Object.keys(S.achados||{})])].filter(u=>u!==S.uid&&!S.amigos.has(u)&&vivo(u)&&!(S.bloq||[]).includes(u)).sort((a,b)=>(S.pedidosIn.includes(b)-S.pedidosIn.includes(a))||(S.pedidosOut.includes(b)-S.pedidosOut.includes(a))||((S.comuns[b]||0)-(S.comuns[a]||0))||nomeDe(a).localeCompare(nomeDe(b),"pt-BR"));
   const linha=u=>{const env=S.pedidosOut.includes(u),rec=S.pedidosIn.includes(u),cp=S.membros[u]?.convidado_por,nc=S.comuns[u]||0;
     return `<li>${avatar(u)}<span class="amg-n"><b>${esc(nomeDe(u))}</b>${rec?`<span>quer ser seu amigo</span>`:cp===S.uid?`<span>você convidou</span>`:nc?`<span>${nc} ${nc===1?"amigo":"amigos"} em comum</span>`:""}</span>${rec?`<button type="button" class="btn amg-b" data-aceitar="${esc(u)}">Aceitar</button>`:env?`<button type="button" class="btn ghost amg-b" data-cancelar="${esc(u)}">Cancelar pedido</button>`:`<button type="button" class="btn amg-b" data-pedir="${esc(u)}">Pedir amizade</button>`}</li>`};
   const re=listaPessoasSheet("Adicionar amigos",`<p class="hint" style="margin:0">Aqui aparecem amigos dos seus amigos. Para achar outra pessoa do Prumo, digite o nome completo dela e toque em “Procurar”. Para trazer alguém novo, use “Convidar alguém”.</p>`,ids,linha,"Nenhuma sugestão por enquanto",true);
   S._reAmg=()=>{if(!re())S._reAmg=null};
-  S.db.rpc("amigos_em_comum").then(r=>{S.comuns={};(r||[]).forEach(x=>S.comuns[x.uid]=x.comuns);S._reAmg&&S._reAmg()}).catch(()=>{})}
-async function procurarNome(n){n=String(n||"").trim();if(n.length<2||!S.db)return;const b=$("#pbusca");if(b){b.disabled=true;b.textContent="Procurando…"}
+  S.db.rpc("amigos_em_comum").then(r=>{S.comuns={};(r||[]).forEach(x=>S.comuns[x.uid]=x.comuns);S._reAmg&&S._reAmg()}).catch(()=>{})};
+  /* 154 */ const abrirAddAmigos$1=function(){const r=abrirAddAmigos$0.apply(this,arguments);try{const re=S._reAmg;if(typeof re==="function")S._reAmg=function(){const x=re.apply(this,arguments);try{bu154AmgVazio()}catch(e){}return x}}catch(e){}return r};
+  /* 165 */ const abrirAddAmigos$2=function(){const r=abrirAddAmigos$1.apply(this,arguments);try{const re=S._reAmg;if(typeof re==="function")S._reAmg=function(){const x=re.apply(this,arguments);try{pf165Amg()}catch(e){}return x}}catch(e){}return r};
+  /* 181 */ const abrirAddAmigos$3=function(){if(sg181On())return cs123Descobre();return abrirAddAmigos$2.apply(this,arguments)};
+  return abrirAddAmigos$3.apply(this,a)}
+function procurarNome(...a){
+  /* 030 */ const procurarNome$0=async function(n){n=String(n||"").trim();if(n.length<2||!S.db)return;const b=$("#pbusca");if(b){b.disabled=true;b.textContent="Procurando…"}
   try{const r=await S.db.rpc("buscar_membro",{p_nome:n});const x=(r||[])[0];
     if(x&&x.uid!==S.uid){S.achados[x.uid]=x.nome;S._reAmg&&S._reAmg()}else{const bx=$("#pbox");if(bx)bx.insertAdjacentHTML("afterbegin",`<p class="hint" style="margin:6px 0">Ninguém no Prumo com o nome exato “${esc(n)}”.</p>`)}}
   catch(e){toast("Não deu para procurar agora.")}
-  const b2=$("#pbusca");if(b2){b2.disabled=false;b2.textContent="Procurar"}}
+  const b2=$("#pbusca");if(b2){b2.disabled=false;b2.textContent="Procurar"}};
+  /* 123 */ const procurarNome$1=async function(){const meus=Object.keys(CS123.pess).filter(u=>S.achados&&Object.prototype.hasOwnProperty.call(S.achados,u)&&!Object.prototype.propertyIsEnumerable.call(S.achados,u));
+  meus.forEach(u=>{try{delete S.achados[u]}catch(e){}});try{return await procurarNome$0.apply(this,arguments)}finally{cs123Nomes()}};
+  /* 154 */ const procurarNome$2=async function(n){const r=await procurarNome$1.apply(this,arguments);try{const bx=$("#pbox");if(!bx||!bu154AmgSheet())return r;
+    const h=[...bx.querySelectorAll("p.hint")].find(p=>/nome exato/.test(p.textContent)&&!p.classList.contains("bu154-amgh"));if(!h)return r;
+    const q=String(n||"").trim(),tem=bx.querySelectorAll("ul.amgl li").length;h.classList.add("bu154-amgh");
+    if(tem)h.textContent=`As sugestões com “${q}” estão abaixo. Fora delas, ninguém no Prumo com o nome exato “${q}”: para achar outra pessoa, digite o nome completo dela.`;
+    else{bx.querySelector(".empty")?.remove();h.innerHTML=`Ninguém no Prumo com o nome exato “${esc(q)}”. Confira o nome completo (nome e sobrenome), como a pessoa se cadastrou, ou convide-a. <button type="button" class="btn ghost bu154-conv" data-convidar>Convidar alguém</button>`}}catch(e){}return r};
+  /* 165 */ const procurarNome$3=async function(){const r=await procurarNome$2.apply(this,arguments);try{pf165Amg()}catch(e){}return r};
+  return procurarNome$3.apply(this,a)}
 async function pedirAmizade(u,btn){if(precisaConta())return;if(btn){btn.disabled=true;btn.textContent="Enviando…";btn.classList.add("ghost")}
   try{const r=await S.db.rpc("pedir_amizade",{p_uid:u});if(r==="aceita"){S.amigos.add(u);toast("Agora você e "+nomeDe(u)+" são amigos.")}else{if(!S.pedidosOut.includes(u))S.pedidosOut.push(u);toast("Pedido enviado para "+nomeDe(u)+".")}rerenderAll()}
   catch(e){if(btn){btn.disabled=false;btn.textContent="Pedir amizade";btn.classList.remove("ghost")}const m=String(e&&(e.message+" "+e.code));toast(/demais|54000/.test(m)?"Você já tem muitos pedidos esperando resposta.":/invalido|22023/.test(m)?"Não dá para pedir amizade a essa pessoa.":"Não deu para pedir agora.")}}

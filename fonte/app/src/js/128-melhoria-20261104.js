@@ -18,13 +18,6 @@ function mc1104Abre(...a){
   return mc1104Abre$1.apply(this,a)}
 
 /* o editor em modo "editar": sem rascunhos, sem trocar capa nem público, botão "Salvar" */
-{const _ed=cs123EdDesenha;cs123EdDesenha=function(){const r=_ed.apply(this,arguments);try{const E=CS123.ed,el=$("#layer .cs123-ed");if(!E||!E.mc1104||!el)return r;
-  const h=el.querySelector(".cs123-edh b");if(h)h.textContent="Editar coluna";
-  el.querySelectorAll(".cs123-rs,[data-cs123rasc],.cs123-pub").forEach(n=>n.remove());
-  const cp=el.querySelector(".cs123-capaed");if(cp){if(E.mc1104.temFoto&&E.capa)cp.innerHTML=`<img src="${pubSrc(E.capa.url)}" alt=""><p class="hint mc1104-nota" style="margin:6px 0 0">A foto de capa fica como está.</p>`;else cp.remove()}
-  const av=el.querySelector(".cs123-aviso");if(av)av.textContent=`Quem já podia ler continua podendo (${E.pub==="seguidores"?"seguidores e amigos":"seus amigos no Prumo"}). Curtidas e comentários ficam.`;
-  const pb=el.querySelector(".cs123-edf [data-cs123pub]");if(pb)pb.textContent=E.env?"Salvando…":"Salvar";
-  const pv=document.querySelector("#layer .cs123-prev [data-cs123pub]");if(pv)pv.textContent="Salvar"}catch(e){}return r}}
 /* capa, público e rascunhos não aparecem no modo editar (os botões saem em cs123EdDesenha) */
 
 async function mc1104Salvar(){const E=CS123.ed;if(!E||!E.mc1104||E.env||!SB)return;const M=E.mc1104,x=pubDe(M.id);if(!x){toast("Esta coluna já foi apagada.");return}

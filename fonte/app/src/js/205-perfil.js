@@ -282,4 +282,3 @@ function pf205Grupos(c){if(!PF205G.on)return;const box=c.querySelector(":scope >
   box.insertBefore(fr,box.firstChild);
   velhos.forEach(v=>{if(![...v.children].some(k=>!k.classList.contains("cm-h")))v.remove()});
   box.dataset.pf205g="1"}
-{const _rm205=renderMe;renderMe=function(){const r=_rm205.apply(this,arguments);pf205ContaFim();return r}}

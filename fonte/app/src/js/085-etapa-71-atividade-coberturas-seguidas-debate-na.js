@@ -27,16 +27,28 @@ function atPrimeiraVez(...a){
   chaves.forEach(k=>{if(!(k in l))l[k]=base?0:agora});const ks=Object.keys(l).filter(k=>!/^_/.test(k));if(ks.length>600)ks.sort((a,b)=>l[a]-l[b]).slice(0,ks.length-600).forEach(k=>delete l[k]);
   l._b=1;atLedSalva(l);return l};
   return atPrimeiraVez$1.apply(this,a)}
-function atPubNome(x){return !x?"sua publicação":x.tipo==="story"?"seu giro":x.estilo&&x.estilo.reel?"seu reel":"seu post"}
+function atPubNome(...a){
+  /* 085 */ const atPubNome$0=function(x){return !x?"sua publicação":x.tipo==="story"?"seu giro":x.estilo&&x.estilo.reel?"seu reel":"seu post"};
+  /* 107 */ const atPubNome$1=function(x){const n=atPubNome$0.apply(this,arguments);try{if(!x||x.tipo!=="post")return n;const cn=cn102De(x),full=pubDe(x.id)||x,k=cn?cn.k:fc107EhTake(full)?"nt":"";
+      if(k==="nt"){const p=pautaById(full.pid);return p?`seu comentário sobre “${esc(fc107Curto(versao(p,lente()).titulo,70))}”`:"seu comentário sobre uma notícia"}
+      if(k==="ana"||k==="rel"||k==="enq"){const nm={ana:"sua análise",rel:"seu relato",enq:"sua pergunta"}[k];return cn.tit?`${nm} “${esc(fc107Curto(cn.tit,60))}”`:nm}}catch(e){}return n};
+  /* 122 */ const atPubNome$2=function(){const n=atPubNome$1.apply(this,arguments);return typeof n==="string"?n.replace(/^seu relato\b/,"seu post De perto"):n};
+  /* 125 */ const atPubNome$3=function(x){const n=atPubNome$2.apply(this,arguments);try{const c=x&&cs123Col(x);if(c)return `sua coluna “${esc(c.tit.length>60?c.tit.slice(0,59).trimEnd()+"…":c.tit)}”`}catch(e){}return n};
+  return atPubNome$3.apply(this,a)}
 function atJunta(us){const n=[...new Set(us)].map(nomeDe);if(n.length===1)return n[0];if(n.length===2)return n[0]+" e "+n[1];return n[0]+", "+n[1]+" e mais "+(n.length-2)}
 function atNovas(...a){
   /* 085 */ const atNovas$0=function(){const v=atVisto();return atItens().filter(x=>x.at>v).length};
   /* 124 */ const atNovas$1=function(){try{return nt124Contagem().ativ}catch(e){return atNovas$0.apply(this,arguments)}};
   return atNovas$1.apply(this,a)}
-function atLiHTML(x,i){const av=x.us.length?`<span class="at-av${x.us.length>1?" dois":""}">${x.us.slice(0,2).map(u=>avatar(u)).join("")}</span>`:`<span class="at-av at-ic">${esc(x.ic)}</span>`;
+function atLiHTML(...a){
+  /* 085 */ const atLiHTML$0=function(x,i){const av=x.us.length?`<span class="at-av${x.us.length>1?" dois":""}">${x.us.slice(0,2).map(u=>avatar(u)).join("")}</span>`:`<span class="at-av at-ic">${esc(x.ic)}</span>`;
   const dir=x.ped?`<span class="at-bt"><button type="button" class="btn amg-b" data-aceitar="${esc(x.ped)}">Aceitar</button><button type="button" class="btn ghost amg-b" data-recusar="${esc(x.ped)}">Recusar</button></span>`:atThumb(x);
-  return `<li><button type="button" class="at-it" data-ati="${i}">${av}<span class="at-tx">${x.txt} <i>${x.at?esc(quando(x.at)):""}</i></span></button>${dir}</li>`}
-function atDesenha(){const el=$("#layer .pfv-at");if(!el)return;const l=atItens();AT._l=l;const v=AT._visto0||0;
+  return `<li><button type="button" class="at-it" data-ati="${i}">${av}<span class="at-tx">${x.txt} <i>${x.at?esc(quando(x.at)):""}</i></span></button>${dir}</li>`};
+  /* 107 */ const atLiHTML$1=function(x,i){let h=atLiHTML$0.apply(this,arguments);try{const g=x&&x.fc107g;if(!g)return h;h=h.replace(/^<li>/,`<li class="fc107-atg${g.i===g.n-1?" fc107-atgl":""}">`);
+      if(g.i===0){const p=pautaById(g.pid);if(p)h=`<li class="fc107-ath"><button type="button" data-fc107mat="${esc(g.pid)}"><small style="color:${secCor(secOf(p))}">${esc(secNome(secOf(p)))}</small><b>${esc(versao(p,lente()).titulo)}</b></button></li>`+h}}catch(e){}return h};
+  return atLiHTML$1.apply(this,a)}
+function atDesenha(...a){
+  /* 085 */ const atDesenha$0=function(){const el=$("#layer .pfv-at");if(!el)return;const l=atItens();AT._l=l;const v=AT._visto0||0;
   const novas=l.filter(x=>x.fixo||x.at>v),velhas=l.filter(x=>!(x.fixo||x.at>v));
   const seg=Object.values(PREF.seguindo||{});
   el.innerHTML=`<div class="pfv-h"><button type="button" class="icbtn" data-pfvolta aria-label="Voltar"><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b>Atividade</b><span class="sp"></span></div>
@@ -46,7 +58,10 @@ function atDesenha(){const el=$("#layer .pfv-at");if(!el)return;const l=atItens(
     <div class="at-seg"><h4 class="at-h">Coberturas que você segue</h4>${seg.length?`<p>${seg.map(t=>{/* 19/11: a pílula abre a cobertura (antes parecia botão e não fazia nada) */let p=null;try{p=(FEED&&FEED.pautas||[]).find(q=>q&&norm(temaDe(q)||"")===norm(t))}catch(e){}if(p)return `<button type="button" class="at-chip at-chipb" data-cobpag="${esc(p.id)}">${esc(t)} ›</button>`;
       /* 20/11 (testador): a que saiu da edição era uma pílula igual que não abria; agora abre a cobertura anterior (ou diz que saiu) */
       let d=null;try{d=(FEED&&FEED.dormentes||[]).find(q=>q&&norm(q.tema||q.tag||"")===norm(t))}catch(e){}
-      return d?`<button type="button" class="at-chip at-chipb at-chip-fora" data-dorm="${esc(d.id)}">${esc(t)} <small>· fora da edição</small> ›</button>`:`<span class="at-chip at-chip-fora">${esc(t)} <small>· fora da edição: avisamos se voltar</small></span>`}).join("")}</p><span class="hint">Quando uma delas for atualizada, você vê aqui.</span>`:`<span class="hint">Nenhuma ainda. Na página de uma cobertura, toque em “Seguir cobertura” para ser avisado das atualizações.</span>`}</div></div>`}
+      return d?`<button type="button" class="at-chip at-chipb at-chip-fora" data-dorm="${esc(d.id)}">${esc(t)} <small>· fora da edição</small> ›</button>`:`<span class="at-chip at-chip-fora">${esc(t)} <small>· fora da edição: avisamos se voltar</small></span>`}).join("")}</p><span class="hint">Quando uma delas for atualizada, você vê aqui.</span>`:`<span class="hint">Nenhuma ainda. Na página de uma cobertura, toque em “Seguir cobertura” para ser avisado das atualizações.</span>`}</div></div>`};
+  /* 107 */ const atDesenha$1=function(){const r=atDesenha$0.apply(this,arguments);try{const v=$("#layer .pfv-at .pf-vz span");if(v)v.textContent="Aqui aparecem os comentários dos seus amigos sobre as notícias, as reações ao que você publica, os pedidos de amizade e as novidades das coberturas que você segue."}catch(e){}return r};
+  /* 124 */ const atDesenha$2=function(){const r=atDesenha$1.apply(this,arguments);try{nt124Faixa()}catch(e){}return r};
+  return atDesenha$2.apply(this,a)}
 function atRedesenha(){if($("#layer .pfv-at"))atDesenha()}
 function abrirAtividade(...a){
   /* 085 */ const abrirAtividade$0=async function(){if(precisaConta())return;if($("#layer").innerHTML)closeLayer();AT._visto0=atVisto();

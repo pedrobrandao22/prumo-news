@@ -15,8 +15,6 @@ function cmDono(pid){if(String(pid||"").indexOf("u:")!==0||!S.uid)return false;c
 function fd104Troca(id){const x=pubDe(id);if(!x)return;document.querySelectorAll(`#posts [id="p-u:${id}"]`).forEach(el=>{try{const t=document.createElement("div");t.innerHTML=pubPostHTML(x);const n=t.firstElementChild;if(!n)return;
   const ab=el.querySelector(".up-leg:not(.up-curta)");el.replaceWith(n);if(ab){const l=n.querySelector(".up-leg.up-curta");if(l)l.classList.remove("up-curta")}wireTracks(n);updateSocial("u:"+id)}catch(e){}})}
 const fd104Sig=x=>[x.texto||"",x.editado||"",x.fixado||"",JSON.stringify(x.estilo||"").length].join("\u0001");
-{const _pc104=pubCarregar;pubCarregar=async function(){const antes={};try{(PUB.itens||[]).forEach(x=>{if(x&&x.tipo==="post")antes[x.id]=fd104Sig(x)})}catch(e){}const r=await _pc104.apply(this,arguments);
-  try{(PUB.itens||[]).forEach(x=>{if(x&&x.tipo==="post"&&antes[x.id]!=null&&antes[x.id]!==fd104Sig(x))fd104Troca(x.id)})}catch(e){}return r}}
 
 /* perfil: tocar em "N amigos" abre a lista de amigos */
 /* perfil de um amigo: menu "…" com desfazer amizade, bloquear e denunciar */
@@ -29,6 +27,5 @@ document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.tar
 /* post só para os Melhores amigos: selo verde no cabeçalho (como nos stories) */
 /* publicou (ou apagou) com o Perfil aberto: a grade e o número de publicações acompanham */
 var FD104_ME=false;function fd104Me(){if(VIEW!=="me"||PF_ABA==="conta")return;if($("#layer").innerHTML){FD104_ME=true;return}FD104_ME=false;const y=scrollY;renderMe();scrollTo(0,y)}
-{const _pr104=pubRedesenha;pubRedesenha=function(){const r=_pr104.apply(this,arguments);clearTimeout(pubRedesenha.t104);pubRedesenha.t104=setTimeout(()=>{try{fd104Me()}catch(e){}},60);return r}}
 /* quem curtiu um post: "Curtidas" (as notícias seguem com "Quem gostou") */
 {const _aq104=abrirQuem;abrirQuem=function(pid){const r=_aq104.apply(this,arguments);try{if(String(pid).indexOf("u:")===0){const h=$(".sheet .sh-h");if(h&&h.firstChild&&h.firstChild.nodeType===3)h.firstChild.textContent="Curtidas"}}catch(e){}return r}}

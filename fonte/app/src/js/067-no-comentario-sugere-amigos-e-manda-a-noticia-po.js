@@ -7,7 +7,12 @@ document.addEventListener("input",e=>{const i=e.target;if(i&&i.matches&&i.matche
 document.addEventListener("focusout",e=>{if(e.target===MEN_INP)setTimeout(()=>{if(document.activeElement!==MEN_INP)menFecha()},150)});
 document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest(".men-box [data-men]");if(!b||!MEN_INP)return;e.preventDefault();const i=MEN_INP,tk=menToken(i);if(!tk)return;const nome=nomeDe(b.dataset.men),pos=i.selectionStart??i.value.length;
   i.value=i.value.slice(0,tk.ini)+"@"+nome+" "+i.value.slice(pos);const np=tk.ini+nome.length+2;try{i.setSelectionRange(np,np)}catch(_){}i.dispatchEvent(new Event("input",{bubbles:true}));menFecha();i.focus()},true);
-function mencionados(t){const n=norm(t);const out=[];amigosL().slice().sort((a,b)=>nomeDe(b).length-nomeDe(a).length).forEach(u=>{const k="@"+norm(nomeDe(u));if(n.includes(k)&&!out.includes(u))out.push(u)});return out}
+function mencionados(...a){
+  /* 081 */ const mencionados$1=function(t){const n=norm(t||"");const am=amigosL().map(u=>[u,norm(nomeDe(u)).trim()]).filter(x=>x[1]).sort((a,b)=>b[1].length-a[1].length);let resto=n;const out=[];
+  const re=k=>new RegExp("@"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![a-z0-9\\u00c0-\\u024f])","i");
+  am.forEach(([u,nm])=>{const r=re(nm);if(r.test(resto)){out.push(u);resto=resto.replace(r," ")}});
+  const pri={};am.forEach(([u,nm])=>{const p=nm.split(/\s+/)[0];(pri[p]=pri[p]||[]).push(u)});Object.entries(pri).forEach(([p,us])=>{if(us.length===1&&!out.includes(us[0])&&re(p).test(resto)){out.push(us[0]);resto=resto.replace(re(p)," ")}});return out};
+  return mencionados$1.apply(this,a)}
 function avisarMencoes(...a){
   /* 067 */ const avisarMencoes$0=async function(pid,t){const us=mencionados(t);if(!us.length||!S.uid||!S.membro)return;const snap=snapById(pid);
   const res=await Promise.all(us.map(u=>dmEnviar(u,{texto:String(t).slice(0,1000),pid,snap,tipo:"mencao"},true)));const ok=us.filter((u,i)=>res[i]);

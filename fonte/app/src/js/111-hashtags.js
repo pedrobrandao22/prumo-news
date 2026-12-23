@@ -29,7 +29,11 @@ function htNotCasa(p,k){if(!p||!k)return 0;const b=htCasaBase(p);if(b.k3.has(k))
 function htNoticias(k){return (FEED&&FEED.pautas||[]).map(p=>[p,htNotCasa(p,k)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||(b[0].prioridade||0)-(a[0].prioridade||0)).map(x=>x[0])}
 function htDormentes(k){return (Array.isArray(FEED&&FEED.dormentes)?FEED.dormentes:[]).filter(d=>d&&d.id&&!pautaById(d.id)&&htNotCasa(d,k)>0).slice(0,8)}
 /* ---- posts, stories e comentários que eu posso ver ---- */
-function htPubs(){try{return pubVisiveis().filter(x=>x&&x.texto)}catch(e){return []}}
+function htPubs(...a){
+  /* 111 */ const htPubs$0=function(){try{return pubVisiveis().filter(x=>x&&x.texto)}catch(e){return []}};
+  /* 113 */ const htPubs$1=function(){const l=htPubs$0.apply(this,arguments);try{const ex=pubVisiveis().filter(x=>x&&!x.texto&&f113Fio(x));
+    return l.concat(ex).map(x=>{if(!f113Fio(x))return x;const y=Object.assign(Object.create(Object.getPrototypeOf(x)),x,{texto:f113Tudo(x)});try{Object.defineProperty(y,"__f113o",{value:x})}catch(e){}return y})}catch(e){return l}};
+  return htPubs$1.apply(this,a)}
 function htCmts(){const out=[],pids=new Set(Object.keys(S.cmts||{}));try{if(typeof PS!=="undefined"&&PS.on)Object.keys(PS.cm||{}).forEach(id=>pids.add("u:"+id))}catch(e){}
   pids.forEach(pid=>{let cm=[];try{cm=socialOf(pid).cm||[]}catch(e){}cm.forEach(c=>{if(c&&typeof c.texto==="string"&&c.texto.indexOf("#")>=0)out.push({...c,pid})})});return out}
 function htIndice(){const M=new Map(),now=Date.now();const pega=(k,tag)=>{let o=M.get(k);if(!o){o={k,tag,not:0,pos:0,cm:0,amg:0,eu:0,euAt:0,amgAt:0,alta:0,quem:new Set(),formas:{}};M.set(k,o)}return o};
@@ -38,7 +42,10 @@ function htIndice(){const M=new Map(),now=Date.now();const pega=(k,tag)=>{let o=
     if(u===S.uid){o.eu++;o.euAt=Math.max(o.euAt,at)}else{o.amg++;o.amgAt=Math.max(o.amgAt,at);if(now-at<48*3600e3){o.alta++;o.quem.add(u)}}});
   htPubs().forEach(x=>usa(x.texto,x.autor,x.at,"pos"));htCmts().forEach(c=>usa(c.texto,c.uid,c.at,"cm"));
   M.forEach(o=>{o.tag=o.oficial||(Object.entries(o.formas).sort((a,b)=>b[1]-a[1])[0]||[o.tag])[0]});return M}
-function htPostsCom(k){return htPubs().filter(x=>htExtrai(x.texto).some(t=>t.k===k)).sort((a,b)=>(+b.at||0)-(+a.at||0))}
+function htPostsCom(...a){
+  /* 111 */ const htPostsCom$0=function(k){return htPubs().filter(x=>htExtrai(x.texto).some(t=>t.k===k)).sort((a,b)=>(+b.at||0)-(+a.at||0))};
+  /* 113 */ const htPostsCom$1=function(){const l=htPostsCom$0.apply(this,arguments);return Array.isArray(l)?l.map(x=>x&&x.__f113o||x):l};
+  return htPostsCom$1.apply(this,a)}
 function htCmtsCom(k){return htCmts().filter(c=>htExtrai(c.texto).some(t=>t.k===k)).sort((a,b)=>(+b.at||0)-(+a.at||0)).slice(0,20)}
 function htEmAlta(){return [...htIndice().values()].filter(o=>o.alta>0).sort((a,b)=>b.alta-a.alta||b.quem.size-a.quem.size||b.amgAt-a.amgAt).slice(0,5)}
 /* ---- seguir ---- */
@@ -46,7 +53,10 @@ function htSeguidas(){const m=PREF.hashtags;return m&&typeof m==="object"&&!Arra
 function htSegue(t,on){const x=htLimpa(t);if(!x)return;const k=htChave(x);if(!PREF.hashtags||typeof PREF.hashtags!=="object"||Array.isArray(PREF.hashtags))PREF.hashtags={};
   if(on)PREF.hashtags[k]=x;else delete PREF.hashtags[k];salvarPrefs();uso(on?"seguir_hashtag":"deixar_hashtag")}
 function htSeguidaDe(p){const sg=htSeguidas();for(const k of Object.keys(sg))if(htNotCasa(p,k)>=2)return sg[k];return null}
-function htSeguidaDePost(x){const sg=htSeguidas();const l=htExtrai(x&&x.texto);for(const t of l)if(sg[t.k])return sg[t.k];return null}
+function htSeguidaDePost(...a){
+  /* 111 */ const htSeguidaDePost$0=function(x){const sg=htSeguidas();const l=htExtrai(x&&x.texto);for(const t of l)if(sg[t.k])return sg[t.k];return null};
+  /* 113 */ const htSeguidaDePost$1=function(x){if(x&&f113Fio(x))try{return htSeguidaDePost$0.call(this,{texto:f113Tudo(x)})}catch(e){}return htSeguidaDePost$0.apply(this,arguments)};
+  return htSeguidaDePost$1.apply(this,a)}
 /* ---- # vira toque nos textos dos membros (feito no DOM: o texto nunca vira HTML) ---- */
 const HT_ALVO=".up-leg,.up-tx,.us-tx,.up-tudo,.cn102-ex,.clist li,.cmt,.fc107-tq~p,.ht-cm-tx";
 const HT_FEITO=new WeakSet();
@@ -94,7 +104,8 @@ function abrirHashtag(t,op){op=op||{};const tag=htLimpa(t);if(!tag){toast("Hasht
   $("#layer").innerHTML=`<div class="pfv pfv-ht" role="dialog" aria-modal="true" aria-label="${esc(tag)}" data-k="${esc(k)}" data-tag="${esc(tag)}"></div>`;if(pushH())HST++;htDesenha()}
 const htPl=(n,um,muitos)=>n+" "+(n===1?um:muitos);
 function htSegBtn(tag,k){const on=!!htSeguidas()[k];return `<button type="button" class="ht-seg${on?" on":""}" data-htseg="${esc(tag)}" aria-pressed="${on}">${on?"Seguindo":"Seguir"}</button>`}
-function htDesenha(){const el=$("#layer .pfv-ht");if(!el)return;const k=el.dataset.k,I=htIndice(),tag=(I.get(k)||{}).tag||el.dataset.tag;
+function htDesenha(...a){
+  /* 111 */ const htDesenha$0=function(){const el=$("#layer .pfv-ht");if(!el)return;const k=el.dataset.k,I=htIndice(),tag=(I.get(k)||{}).tag||el.dataset.tag;
   const nots=htNoticias(k),dors=htDormentes(k),posts=htPostsCom(k),cms=htCmtsCom(k);
   const sub=[nots.length+dors.length?htPl(nots.length+dors.length,"notícia","notícias"):"",posts.length?htPl(posts.length,"post","posts"):"",cms.length?htPl(cms.length,"comentário","comentários"):""].filter(Boolean).join(" · ")||"Nada com esta hashtag ainda";
   const nt=p=>`<li><button type="button" data-htnot="${esc(p.id)}"><span class="as-t">${typeof cobStatus==="function"?cobStatus(p):""}<b>${esc(versao(p,lente()).titulo)}</b></span><small><i class="secdot" style="background:${secCor(secOf(p))}"></i>${esc(secNome(secOf(p)))} · ${esc(quando(ultimaAtualizacao(p)||p.hora))}${htDaPauta(p).length?" · "+esc(htDaPauta(p).join(" ")):""}</small></button></li>`;
@@ -107,7 +118,9 @@ function htDesenha(){const el=$("#layer .pfv-ht");if(!el)return;const k=el.datas
     <h4 class="as-h">Posts dos amigos</h4>${posts.length?`<div class="ht-posts" id="ht-posts">${posts.map(x=>{try{return pubPostHTML(x)}catch(e){return ""}}).join("")}</div>`:`<p class="hint ht-vazio">Ninguém postou com ${esc(tag)} ainda. Use a hashtag no seu post para aparecer aqui.</p>`}
     ${cms.length?`<h4 class="as-h">Comentários</h4><ul class="ht-cms">${cms.map(cm).join("")}</ul>`:""}
   </div>`;
-  if(posts.length){try{pfIdsTroca(posts)}catch(e){}const sc=el.querySelector(".ht-posts");try{wireTracks(sc)}catch(e){}posts.forEach(x=>{try{updateSocial("u:"+x.id)}catch(e){}})}}
+  if(posts.length){try{pfIdsTroca(posts)}catch(e){}const sc=el.querySelector(".ht-posts");try{wireTracks(sc)}catch(e){}posts.forEach(x=>{try{updateSocial("u:"+x.id)}catch(e){}})}};
+  /* 113 */ const htDesenha$1=function(){const r=htDesenha$0.apply(this,arguments);try{f113AbreTudo($("#layer .pfv-ht"))}catch(e){}return r};
+  return htDesenha$1.apply(this,a)}
 /* volta: a página da hashtag e a matéria aberta por ela devolvem o leitor para onde estava */
 /* ---- hashtags nas notícias: matéria e cartão do Feed ---- */
 function htLinhaNot(p,cls){const l=htDaPauta(p);return l.length?`<p class="${cls}">${l.map(t=>`<button type="button" class="ht-n" data-ht="${esc(t)}">${esc(t)}</button>`).join("")}</p>`:""}

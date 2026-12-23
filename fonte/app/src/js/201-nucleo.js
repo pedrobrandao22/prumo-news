@@ -18,7 +18,8 @@ function nucPronto(){NUC_PRONTO=true}
    137, 152, 155, 167, 168 e 189 (38 remendos).
    Camadas de fora para dentro: 189 → 168 → 167 → 155 (aqui em closeLayer) → 152 … 031 → 007 (em clMiolo). O 155 pode
    chamar o miolo duas vezes (se o miolo der erro dentro do try dele, chamava de novo): por isso o miolo é uma função. */
-function closeLayer(fromPop){
+function closeLayer(...a){
+  /* 201 */ const closeLayer$0=function(fromPop){
   /* [189] voltar do celular no "Detalhes" de um post que veio da caixa: volta para a caixa com o texto */
   try{
     if(fromPop===true&&typeof ED!=="undefined"&&ED&&ED.po&&(ED.po.cn||ED.po.passo==="detalhes")&&!ED.env&&CP152.veio&&$("#layer > .ce")&&!($("#layer2")?.innerHTML)
@@ -48,7 +49,14 @@ function closeLayer(fromPop){
     if(!document.querySelector("#layer .story")){FD167_FILA=null;b.scrollLeft=x;requestAnimationFrame(()=>{try{b.scrollLeft=x}catch(e){}})}}}
   /* [168] sem matéria aberta: zera a pilha e tira o #m= do endereço */
   try{if(!$("#layer .mat")){CM168_PILHA=[];cm168Url(null)}}catch(e){}
-}
+};
+  /* 210 */ const closeLayer$1=function(fromPop){
+  /* voltar do celular com "Local e pessoas na foto" aberto: fecha só a folha (como o "Pronto") */
+  try{if(fromPop===true&&!($("#layer2")||{}).innerHTML){const d=$("#layer > .cp152 .fc164-dsh");if(d){const ok=d.querySelector("[data-fc164detok]");if(ok)ok.click();else d.remove();if(pushH())HST++;return}}}catch(e){}
+  const alvo=CT210.alvo,L=$("#layer"),era=L&&L.firstElementChild;const r=closeLayer$0.apply(this,arguments);
+  try{if(alvo&&era===alvo&&L&&!L.innerHTML&&!closeLayer._ok){CT210.alvo=null;setTimeout(()=>{try{if(!$("#layer").innerHTML&&typeof abrirAtividade==="function")abrirAtividade()}catch(e){}},0)}
+    else if(alvo&&!alvo.isConnected)CT210.alvo=null}catch(e){}return r};
+  return closeLayer$1.apply(this,a)}
 /* Miolo do closeLayer: do 152 até o 007. Cada remendo podia parar antes de fechar (return); quando parava, os acabamentos
    dos remendos de FORA dele ainda rodavam, os de dentro não. Aqui: "fim" guarda onde parou (0 = fechou de verdade) e cada
    acabamento confere se o seu remendo chegou a chamar o de dentro (fim menor que o número dele). */
@@ -590,7 +598,8 @@ function atItens(){
 }
 
 /* tocar num item da Atividade. Camadas: 165 → 142 → 134 → 124 → 112 → 109 → 107 → 086 → 085 */
-function atAcao(x){
+function atAcao(...a){
+  /* 201 */ const atAcao$0=function(x){
   /* [165] cobertura: abre a página dela por cima da Atividade */
   if(x&&x.acao==="cob"&&x.pid&&$("#layer .pfv-at")&&pautaById(x.pid)){abrirPagCob(x.pid);return}
   /* [142] alerta de erro: abre a Administração */
@@ -610,7 +619,9 @@ function atAcao(x){
   if(x.acao==="conv"){if($("#layer .pfv-at"))closeLayer();setTimeout(()=>abrirConversa(x.msg.de),320);return}
   if(x.acao==="vstory"){stLista([x.story],0,nomeDe(x.story.autor),"sh"+x.story.id);return}
   return atAcaoBase(x);
-}
+};
+  /* 210 */ const atAcao$1=function(x){try{if($("#layer .pfv-at")&&x&&!(x.acao==="cob"||x.acao==="tl142"||x.acao==="debate"))CT210.at={t:Date.now()}}catch(e){}return atAcao$0.apply(this,arguments)};
+  return atAcao$1.apply(this,a)}
 
 /* miniatura de um item da Atividade. Camadas: 142 → 124 → 107 → 106 → 086 → 085 */
 function atThumb(x){
@@ -740,7 +751,8 @@ function atThumbBase(x){const pb=x.pub&&AT.pubs[x.pub];if(!pb)return "";const f=
    seguinte); se a matéria mudou depois, avisa como nas Conversas */
 function ntMudou214(nt,x){try{const st=x&&x.snap&&x.snap.titulo;if(!nt||!st)return false;return norm(st)!==norm(versao(nt,lente()).titulo)}catch(e){return false}}
 function ntTit214(nt,x){return ntMudou214(nt,x)?x.snap.titulo:(nt?versao(nt,lente()).titulo:(x.snap&&x.snap.titulo)||"Notícia")}
-function renderMe(){
+function renderMe(...a){
+  /* 201 */ const renderMe$0=function(){
   /* [112] aba do perfil no visual novo */
   if(PF_ABA==="posts"&&!["posts","resp","midia"].includes(VN112_PF.me))VN112_PF.me="posts";if(PF_ABA!=="posts")VN112_PF.me=PF_ABA;
   /* [099] o miolo vê só as notícias guardadas; os posts guardados chegam depois e redesenham */
@@ -780,7 +792,10 @@ function renderMe(){
       if(PF_ABA==="conta"){const c=v.querySelector(".pf-conta");if(c){c.querySelectorAll(".card.amg,.cs123-cfg").forEach(x=>x.remove());
         c.querySelectorAll(".card.menu button, .card.menu a").forEach(b=>{if(/^\s*Melhores amigos/.test(b.textContent))b.remove()})}}
       else{const corpo=v.querySelector(".pf-corpo");if(corpo&&!corpo.querySelector(".sg181-ped")){const h=sg181PedHTML();if(h)corpo.insertAdjacentHTML("afterbegin",h)}}}}catch(e){console.error(e)}
-}
+};
+  /* 205 */ const renderMe$1=function(){const r=renderMe$0.apply(this,arguments);pf205ContaFim();return r};
+  /* 214 */ const renderMe$2=function(){const r=renderMe$1.apply(this,arguments);pf214Ativ();return r};
+  return renderMe$2.apply(this,a)}
 /* miolo da aba Perfil: o 012 e os acabamentos do 083, 084, 086 e 090 */
 function renderMeMiolo(){
   /* [012] */

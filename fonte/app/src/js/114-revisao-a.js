@@ -11,12 +11,6 @@
    Nada de SQL novo. Nomes globais com o prefixo ra114. */
 
 /* ===== A01: repost com comentário avisa as menções ===== */
-if(typeof vn112Publica==="function"){
-  vn112Publica=async function(k,id,texto){const row={autor:S.uid,tipo:"post",at:Date.now(),texto:String(texto||"").slice(0,2200),fotos:[],pid:null,snap:k==="pauta"?pubSnap(id):null,estilo:{v:2,rp:{k,id}}};
-    try{const r=await SB.from("publicacoes").insert(row).select("id");if(r.error)throw r.error;uso(texto?"vn_citar":"vn_repostar");
-      const nid=r.data&&r.data[0]&&r.data[0].id;if(nid&&row.texto.trim())try{pubAvisarMencoes(nid,row.texto,"post")}catch(e){}
-      await pubCarregar();try{pubRedesenha()}catch(e){}return true}
-    catch(e){toast("Não deu para repostar agora.");return false}}}
 
 /* ===== A03: menção em comentário de post ===== */
 /* o aviso de menção num comentário leva snap {titulo:"Post de Fulano", upub} e o texto do comentário; o de menção no próprio post
@@ -46,7 +40,6 @@ document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
   if(b=t.closest("[data-ra114ma]")){e.stopPropagation();e.preventDefault();if(b.disabled)return;b.disabled=true;Promise.resolve(maTroca(b.dataset.ra114ma,b)).finally(()=>{b.disabled=false;const c=$("#ra114man");if(c){const n=amigosL().filter(u=>MA.set.has(u)).length;c.textContent=n?(n===1?"1 pessoa na lista":n+" pessoas na lista"):"Ninguém na lista ainda"}});return}},true);
 
 /* ===== A07: repost de publicação que não está mais visível ===== */
-if(typeof vn112Quote==="function"){const _q=vn112Quote;vn112Quote=function(){const h=_q.apply(this,arguments);return typeof h==="string"?h.replace("Ela foi apagada ou é de alguém que não está entre os seus amigos.","Ela foi apagada, arquivada ou é de alguém que não está entre os seus amigos."):h}}
 
 /* ===== A09: sugestão de @ pelo teclado ===== */
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest(".men-box [data-men]");if(!b||e.detail!==0)return;e.preventDefault();e.stopPropagation();

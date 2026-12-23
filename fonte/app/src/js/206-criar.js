@@ -87,7 +87,8 @@ function cn206Det0(el){const P=ED.po,cn=P.cn,k=cn.k,tem=P.fotos.length,nt=P.pid&
     <div class="cfp-share cn102-share">${k==="nt"&&nt?`<button type="button" class="cn102-st" data-cn102nst>${CN102_SVG(CN102_ICO.story)}Giro</button>`:""}<button type="button" class="cfp-shb" data-edpubpo ${ED.env?"disabled":""}>${ED.env?"Publicando…":"Publicar"}</button></div>`;
   el.querySelectorAll("img[data-ai]").forEach(im=>{im.src=edUrlF(P.fotos[+im.dataset.ai])});cn102Cresce($("#cn102-tit"));
   el.querySelectorAll("canvas[data-cfpc]").forEach(c=>{try{edRenderFoto(P.fotos[+c.dataset.cfpc],c,P.ar)}catch(e){}})}
-function cn102Det(el){const r=cn206Det0.apply(this,arguments);
+function cn102Det(...a){
+  /* 206 */ const cn102Det$0=function(el){const r=cn206Det0.apply(this,arguments);
   /* 105: regra da casa no aviso e pedido de fonte na análise */
   if(FOCO_LIGADO)try{const a=el.querySelector(".cn102-aviso");if(a&&!a.querySelector(".fc105-regra"))a.insertAdjacentHTML("beforeend",`<span class="fc105-regra">Discuta as ideias, com respeito às pessoas.</span>`);
       const fu=el.querySelector("#cn102-fu");const P=ED&&ED.po;if(fu&&P&&P.cn&&P.cn.k==="ana"){fu.placeholder="Link ou nome da fonte (recomendado)";if(P._fc105fu)fu.closest(".ce-row")?.classList.add("fc105-pede")}}catch(e){}
@@ -104,7 +105,10 @@ function cn102Det(el){const r=cn206Det0.apply(this,arguments);
   try{const ks=el.querySelector(".cn102-ks");if(ks)ks.hidden=true}catch(e){}
   try{el.querySelectorAll("input[data-cn102o]").forEach(i=>{i.placeholder="Opção "+(+i.dataset.cn102o+1)})}catch(e){}
   try{cr155Clareia(el.querySelector(".cn102-ntc"))}catch(e){}
-  return r}
+  return r};
+  /* 190 */ const cn102Det$1=function(el){const r=cn102Det$0.apply(this,arguments);
+  try{if(sg190Esc())[el,document.getElementById("layer")].forEach(r=>{if(r&&r.querySelectorAll)r.querySelectorAll("[data-cn102nst]").forEach(b=>b.remove())})}catch(e){}return r};
+  return cn102Det$1.apply(this,a)}
 
 /* ===== edPublicaPost: publica o post (texto, fotos, notícia comentada, análise, relato, enquete, fio) =====
    Base no 076 (a do 071 era trocada inteira); camadas (de dentro para fora): 093 (fila de publicar), 095, 102, 105, 108,

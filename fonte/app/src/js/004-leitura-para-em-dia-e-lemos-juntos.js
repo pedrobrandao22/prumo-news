@@ -1,10 +1,19 @@
 /* ---------- leitura (para "em dia" e "lemos juntos") ---------- */
 let leituraFila={},leituraTimer=null;
-function marcarLida(pid){
+function marcarLida(...a){
+  /* 004 */ const marcarLida$0=function(pid){
   const pp=pautaById(pid);if(!pid||(pp&&lidaAtual(pp)))return;LIDAS.set(pid,new Date().toISOString());const o=Object.fromEntries([...LIDAS].slice(-500));lsSet("radar-lidas2",o);registrarHistorico(pid);
   const el=document.getElementById("p-"+pid);if(el){el.querySelector(".badge-new")?.remove();el.querySelector(".lida-t")?.removeAttribute("hidden")}
   atualizarEmDia();
-}
+};
+  /* 069 */ const marcarLida$1=function(pid){if(String(pid||"").indexOf("u:")===0)return;return marcarLida$0.apply(this,arguments)};
+  /* 216 */ const marcarLida$2=function(pid){let p=null;
+  try{p=pautaById(pid);const t=p&&LIDAS.get(pid);
+    if(p&&t&&!lidaAtual(p)){const ant=MU216[pid];if(!ant||ant.u!==ultimaAtualizacao(p))MU216[pid]={desde:t,u:ultimaAtualizacao(p),fr:Array.isArray(MU216_TX[pid])?new Set(MU216_TX[pid]):null}}}catch(e){}
+  const era=!!(p&&lidaAtual(p));const r=marcarLida$1.apply(this,arguments);
+  try{if(p&&(!era||!MU216_TX[pid]))mu216Guarda(p)}catch(e){}
+  return r};
+  return marcarLida$2.apply(this,a)}
 async function enviarLeituras(){
   const fila=leituraFila;leituraFila={};if(!Object.keys(fila).length||!S.db||!S.uid||!S.membro)return;
   const meu={...(S.leituras[S.uid]||{}),...fila},patch={...fila},ks=Object.keys(meu);

@@ -1,5 +1,5 @@
 /* ---------- Etapa 68: reações das publicações protegidas ---------- */
-var _gm68base;var PS={on:null,lk:{},cm:{},vt:{},cid:{},t:0,uid:null,migrou:false};
+var PS={on:null,lk:{},cm:{},vt:{},cid:{},t:0,uid:null,migrou:false};
 const psPub=k=>{const m=/^us?:([0-9a-f-]{36})/i.exec(String(k||""));return m?m[1]:null};
 function psCarregar(...a){
   /* 082 */ const psCarregar$0=async function(){if(!SB||!S.uid||!S.membro)return;try{const r=await SB.from("pub_reacoes").select("pub,uid,tipo,chave,valor,at").limit(5000);if(r.error){PS.on=false;return}
@@ -13,19 +13,13 @@ function psCarregar(...a){
   return psCarregar$2.apply(this,a)}
 function psRedesenha(){try{document.querySelectorAll("#posts .upost[data-pid]").forEach(a=>updateSocial(a.dataset.pid));S._reCmt&&S._reCmt();const b=$("#layer .us2-its"),x=ST&&ST.itens&&ST.itens[ST.i];if(b&&x&&x.estilo)b.innerHTML=usItensHTML(x)}catch(e){}}
 function psOuvir(){try{if(!SB.channel||psOuvir.ok)return;psOuvir.ok=1;const ch=SB.channel("reac-"+Math.random().toString(36).slice(2,7));ch.on("postgres_changes",{event:"*",schema:"public",table:"pub_reacoes"},p=>{if(p&&p.table&&p.table!=="pub_reacoes")return;clearTimeout(psOuvir.t);psOuvir.t=setTimeout(psCarregar,500)});ch.subscribe()}catch(e){}}
-{const _pc68=pubCarregar;pubCarregar=async function(){const r=await _pc68.apply(this,arguments);if(PUB.on&&PS.on!==false){psOuvir();if(PS.uid!==S.uid||Date.now()-PS.t>8000)await psCarregar()}return r}}
 /* leitura: junta o que está na tabela */
 {const _so68=socialOf;socialOf=function(pid){const r=_so68.apply(this,arguments);if(!PS.on||String(pid).indexOf("u:")!==0)return r;const id=pid.slice(2);
   const likes=[...new Set([...(r.likes||[]),...[...(PS.lk[id]||[])].filter(u=>ehVisivel(u))])];const ids=new Set((PS.cm[id]||[]).map(c=>c.id));
   const cm=(r.cm||[]).filter(c=>!ids.has(c.id)).concat((PS.cm[id]||[]).filter(c=>ehVisivel(c.uid)&&!(CPEND[c.uid+"\u0001"+c.id]&&CPEND[c.uid+"\u0001"+c.id].v===null))).sort((a,b)=>a.at-b.at);return {likes,cm}}}
 {const _vd68=votosDe;votosDe=function(k){const r=_vd68.apply(this,arguments);if(!PS.on||!psPub(k))return r;const o={...r};Object.entries(PS.vt[k]||{}).forEach(([u,v])=>{if(ehVisivel(u))o[u]=v});return o}}
 /* escrita: vai para a tabela */
-{const _gm68=gravarMapa;_gm68base=_gm68;gravarMapa=function(path,campo,k,val,corpo){const m=/^(curtidas|comentarios|votos)\/(.+)$/.exec(path||"");if(!m||corpo||!PS.on||m[2]!==S.uid)return _gm68.apply(this,arguments);
-  const col=m[1];
-  if(col==="curtidas"&&String(k).indexOf("u:")===0)return psCurtir(String(k).slice(2),val!=null);
-  if(col==="votos"&&/^us:/.test(String(k)))return psVotar(String(k),val);
-  if(col==="comentarios"){if(val&&String(val.pid||"").indexOf("u:")===0)return psComentar(String(k),String(val.pid).slice(2),val);if(val==null&&PS.cid[k])return psApagarCm(String(k))}
-  return _gm68.apply(this,arguments)}}
+
 const psErro=r=>{if(r&&r.error){const e=new Error(r.error.message||"erro");e.code=r.error.code;throw e}};
 async function psCurtir(id,on){const s=PS.lk[id]=PS.lk[id]||new Set();if(on){s.add(S.uid);const r=await SB.from("pub_reacoes").insert({pub:id,uid:S.uid,tipo:"curtida",chave:"",valor:{}});if(r.error&&String(r.error.code)!=="23505"){s.delete(S.uid);psErro(r)}}
   else{s.delete(S.uid);const r=await SB.from("pub_reacoes").delete().eq("pub",id).eq("uid",S.uid).eq("tipo","curtida");if(r&&r.error){s.add(S.uid);psErro(r)}}}

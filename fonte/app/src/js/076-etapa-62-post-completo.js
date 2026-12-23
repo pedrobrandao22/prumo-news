@@ -1,7 +1,7 @@
 /* ---------- Etapa 62: post completo ---------- */
 const edBase=f=>f.rimg||f.img;
 const edWH=i=>[i.naturalWidth||i.videoWidth||i.width||1,i.naturalHeight||i.videoHeight||i.height||1];
-edCover=function(g,img,W,H,z,ox,oy,dx,dy){const [iw,ih]=edWH(img),k=Math.max(W/iw,H/ih)*(z||1),w=iw*k,h=ih*k;g.drawImage(img,(dx||0)+(W-w)/2+(ox||0)*W,(dy||0)+(H-h)/2+(oy||0)*H,w,h)};
+
 const edUrlF=f=>f.rurl||f.url;
 function edGira(f){f.rot=((f.rot||0)+1)%4;edGiraAplica(f);f.z=1;f.ox=0;f.oy=0}
 function edGiraAplica(f){const r=f.rot||0;if(!r){f.rimg=null;f.rurl=null;return}const im=f.img,[w,h]=edWH(im),c=document.createElement("canvas");c.width=r%2?h:w;c.height=r%2?w:h;const g=c.getContext("2d");g.translate(c.width/2,c.height/2);g.rotate(r*Math.PI/2);g.drawImage(im,-w/2,-h/2);f.rimg=c;f.rurl=c.toDataURL("image/jpeg",.92)}
