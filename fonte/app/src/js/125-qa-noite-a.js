@@ -20,8 +20,6 @@ function qa125VeReac(u,x){return !!u&&(ehVisivel(u)||!!(x&&u===x.autor)||qa125Co
 /* Atividade: curtidas e comentários de quem segue você (o nome vem da lista de seguidores) */
 
 /* ===== 2. repost e citação de quem você segue ===== */
-{const _vp=vn112Pub;vn112Pub=function(id){const r=_vp.apply(this,arguments);if(r)return r;try{const x=pubVisiveis().find(y=>y.id===id)||VN112_Q.get(id);
-  if(x&&x.tipo==="post"&&!x.arquivado&&typeof cs123DeSeguido==="function"&&cs123DeSeguido(x))return x}catch(e){}return r}}
 
 /* ===== 3. hashtag › coluna › Voltar ===== */
 {const _ab=cs123Abrir;cs123Abrir=function(id){let tag=null;try{const pg=$("#layer .pfv-ht");if(pg&&!$("#layer2")?.innerHTML)tag=pg.dataset.tag||null}catch(e){}
@@ -30,8 +28,6 @@ function qa125VeReac(u,x){return !!u&&(ehVisivel(u)||!!(x&&u===x.autor)||qa125Co
 
 /* ===== 4. textos ===== */
 const qa125Prim=u=>String(nomeDe(u)||"").split(" ")[0];
-{const _vm=vn112Menu;vn112Menu=function(k,id){const r=_vm.apply(this,arguments);try{const a=vn112Alvo(k,id);if(a&&a.x&&a.x.publico==="seguidores"&&a.x.autor!==S.uid){
-  const s=document.querySelector("[data-vnrpja] span");if(s)s.textContent=`Só aparece para quem também pode ver o post de ${qa125Prim(a.x.autor)} (amigos ou seguidores)`}}catch(e){}return r}}
 /* De perto (cabeçalho próprio do 117) também mostra "seguidores" quando o post é para seguidores */
 /* Atividade: "sua coluna “título”" no lugar de "seu post" */
 {const _an=atPubNome;atPubNome=function(x){const n=_an.apply(this,arguments);try{const c=x&&cs123Col(x);if(c)return `sua coluna “${esc(c.tit.length>60?c.tit.slice(0,59).trimEnd()+"…":c.tit)}”`}catch(e){}return n}}
@@ -49,4 +45,3 @@ function qa125BusPoe(){const out=$("#bvres"),q=(($("#bvq")||{}).value||"").trim(
   out.insertAdjacentHTML("afterbegin",`<div class="cs123-bus qa125-bus"><b class="cs123-bh">Perfis abertos</b><ul class="amgl cs123-l">${B.l.slice(0,5).map(cs123LinhaAb).join("")}</ul></div>`)}
 document.addEventListener("input",e=>{const t=e.target;if(!t||t.id!=="bvq"||typeof V9==="undefined"||!V9.on||!S.uid||!S.membro)return;const q=t.value.trim();qa125BusPoe();clearTimeout(qa125BusPoe.t);if(q.length<2)return;
   qa125BusPoe.t=setTimeout(async()=>{const l=await cs123Abertos(q);if(l&&(($("#bvq")||{}).value||"").trim()===q){CS123.bus={q,l};qa125BusPoe()}},300)});
-{const _rb=renderBuscaView;renderBuscaView=function(){const r=_rb.apply(this,arguments);try{qa125BusPoe()}catch(e){}return r}}

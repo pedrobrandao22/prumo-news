@@ -51,8 +51,6 @@ function fit108Poe(t){if(FIT108.indexOf(t)>=0)return;FIT108.push(t);if(FIT108.le
 if(typeof FIT_IO!=="undefined"&&FIT_IO){try{FIT_IO.disconnect()}catch(e){}FIT_IO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)fit108Poe(e.target)}),{rootMargin:"900px 0px"});document.querySelectorAll(".track").forEach(t=>FIT_IO.observe(t))}
 
 /* 8. destaque aberto pelo perfil de um amigo: fechar (✕, deslizar ou voltar do celular) volta para o perfil, não para o Feed */
-{const _ad108=abrirDestaque;abrirDestaque=async function(id,u){const doPerfil=!!$("#layer .pfv:not(.pfv-arq):not(.pfv-at)")&&u!==S.uid;const r=await _ad108.apply(this,arguments);
-  try{if(doPerfil&&ST&&$("#layer .story")&&typeof abrirPerfil==="function")ST._ret104=()=>abrirPerfil(u)}catch(e){}return r}}
 
 /* 9. cartão de post/story que não existe mais (apagado, ou story de mais de 24 h): dizia "Só quem é amigo do autor consegue abrir"
       mesmo para quem é amigo, e repetia "Post de Fulano" embaixo do nome */

@@ -143,9 +143,6 @@ function tl142PrivHTML(){const on=!tl142Desligado();return `<div class="card tl1
 {const _aj=ajustesHTML;ajustesHTML=function(){let h=_aj.apply(this,arguments);try{h+=tl142PrivHTML()}catch(e){}return h}}
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-tl142sw]");if(!b)return;const on=tl142Desligado();tl142Liga(on);
   b.classList.toggle("on",on);b.setAttribute("aria-checked",String(on));toast(on?"Registro anônimo ligado":"Registro anônimo desligado neste aparelho")});
-{const _pv=abrirPrivacidade;abrirPrivacidade=function(){const r=_pv.apply(this,arguments);try{const el=document.createElement("div");
-  el.innerHTML=`<h4>Registro de erros e uso</h4><p>O Prumo registra erros e contagens de uso anônimas para melhorar o app: o tipo de aparelho e navegador, a tela e os botões tocados logo antes de um erro, e quantas vezes cada parte do app é aberta por dia. Nunca o que você escreve, posts, mensagens, nome, e-mail ou a sua conta. Dá para desligar em Ajustes do app › Privacidade.</p>`;
-  const box=document.querySelector("#layer .priv");if(box){const h=[...box.querySelectorAll("h4")].find(x=>/O que o Prumo não faz/.test(x.textContent));[...el.childNodes].forEach(n=>h?box.insertBefore(n,h):box.appendChild(n))}}catch(e){}return r}}
 
 /* ===== painel: Administração › App (Erros e Uso) — só o administrador ===== */
 function tl142SouAdm(){try{return !!(S.uid&&S.membro&&S.membros[S.uid]&&S.membros[S.uid].papel==="admin")}catch(e){return false}}
@@ -160,8 +157,6 @@ const TL142_PLAT={ios:"iPhone/iPad",android:"Android",desktop:"Computador",outro
 function tl142Nome(k){return TL142_NOMES[k]||k.replace(/_/g," ")}
 function tl142Quando(t){try{return new Date(t).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",timeZone:"America/Sao_Paulo"})}catch(e){return ""}}
 function tl142Erro42(r){const m=String(r&&r.error&&((r.error.message||"")+" "+(r.error.code||""))||"");return /tl142_|PGRST202|42883|Could not find the function|does not exist/i.test(m)}
-{const _a=abrirAdmin;abrirAdmin=function(aba){const r=_a.apply(this,arguments);try{const sg=document.querySelector("#layer .segs[role=tablist]")||document.querySelector(".sheet .segs[role=tablist]");
-  if(sg&&!sg.querySelector('[data-admaba="app"]')){sg.classList.add("tl142-segs");const b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.dataset.admaba="app";b.textContent="App";b.setAttribute("aria-selected",String(S._admAba==="app"));sg.appendChild(b)}}catch(e){}return r}}
 {const _c=adminCarregar;adminCarregar=async function(){if(S._admAba==="app")return tl142Carrega();return _c.apply(this,arguments)}}
 {const _d=adminDesenhar;adminDesenhar=function(){if(S._admAba==="app")return tl142Desenha();return _d.apply(this,arguments)}}
 async function tl142Carrega(){const A=TL142.adm;if(typeof SB==="undefined"||!SB){tl142Desenha();return}

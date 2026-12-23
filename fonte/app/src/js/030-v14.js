@@ -90,7 +90,8 @@ function erroAuth(e){const m=String((e&&(e.message||e.code))||e||"").toLowerCase
   if(/rate|too many|limit/.test(m))return "Muitas tentativas. Espere um pouco e tente de novo.";
   if(/fetch|network|failed|offline/.test(m))return "Sem conexão agora. Tente de novo.";
   return "Não deu certo agora. Tente de novo."}
-function abrirLogin(aba,cod){aba=aba==="criar"?"criar":"entrar";const cria=aba==="criar",em=$("#lemail")?.value||"";
+function abrirLogin(...a){
+  /* 030 */ const abrirLogin$0=function(aba,cod){aba=aba==="criar"?"criar":"entrar";const cria=aba==="criar",em=$("#lemail")?.value||"";
   sheet(cria?"Criar conta no Prumo":"Entrar no Prumo",`<div class="segs" role="tablist"><button type="button" role="tab" data-laba="entrar" aria-selected="${!cria}">Entrar</button><button type="button" role="tab" data-laba="criar" aria-selected="${cria}">Criar conta</button></div>
     <form id="lform" class="lform" novalidate>${cria?`<p class="hint" style="margin:0">O Prumo é só para convidados: o código vem no link do convite. Sem convite? Peça a quem já usa o Prumo (Perfil › “Convidar alguém”). Dá para ler tudo sem conta.</p><label>Código do convite<input class="field" id="lcod" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" value="${esc(cod||CONVITE_URL||"")}"></label><label>Seu nome<input class="field" id="lnome" maxlength="40" autocomplete="given-name" placeholder="Como seus amigos vão te ver"></label>`:""}
     <label>E-mail<input class="field" id="lemail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" value="${esc(em)}"></label>
@@ -98,7 +99,22 @@ function abrirLogin(aba,cod){aba=aba==="criar"?"criar":"entrar";const cria=aba==
     <p class="erro-t" id="lerro" role="alert" hidden></p>
     <button class="btn" type="submit">${cria?"Criar conta":"Entrar"}</button>
     ${cria?"":`<button type="button" class="link" data-esqueci>Esqueci a senha</button><p class="hint" id="lesq" style="margin:0" hidden>Fale com o Pedro: ele redefine a sua senha.</p>`}</form>`);
-  $("#lform").addEventListener("submit",e=>{e.preventDefault();if(cria)criarConta();else entrarConta()})}
+  $("#lform").addEventListener("submit",e=>{e.preventDefault();if(cria)criarConta();else entrarConta()})};
+  /* 106 */ const abrirLogin$1=function(){const ja=$(".sheet .pc106");const tx=Date.now()-PC106.t<400&&PC106_TX[PC106.k]?PC106_TX[PC106.k]:ja?ja.textContent:"";
+  const r=abrirLogin$0.apply(this,arguments);try{if(tx){const b=$("#layer .sheet .sh-b")||$("#layer2 .sheet .sh-b");if(b&&!b.querySelector(".pc106"))b.insertAdjacentHTML("afterbegin",`<p class="pc106">${esc(tx)}</p>`)}}catch(e){}return r};
+  /* 160 */ const abrirLogin$2=function(aba,cod){const mot=co160Motivo(aba),postLink=PC106&&PC106.k==="post_link"&&Date.now()-PC106.t<400,pid=postLink?(typeof VP99_LINK!=="undefined"&&VP99_LINK):null;
+  const r=abrirLogin$1.apply(this,arguments);
+  try{const body=$("#layer .sheet .sh-b")||$("#layer2 .sheet .sh-b");if(body){
+    if(mot&&!body.querySelector(".pc106"))body.insertAdjacentHTML("afterbegin",`<p class="pc106">${esc(mot)}</p>`);
+    if(postLink&&pid&&!body.querySelector(".co160-pp")){const pc=body.querySelector(".pc106");(pc||body.firstElementChild).insertAdjacentHTML("afterend",`<div class="co160-pp" aria-live="polite"><span>Procurando o post…</span></div>`);co160PostPrevia(pid)}
+    const cria=$("#lcod");
+    if(cria){const c=co160LimpaCod(cria.value);
+      if(c&&!body.querySelector(".co160-bv,.pc106"))body.insertAdjacentHTML("afterbegin",`<div class="co160-bv"><b>Você recebeu um convite para o Prumo</b><p>As notícias do dia de Política e Economia em resumos curtos e neutros, sempre atualizados, e um lugar para comentar e conversar com os amigos.</p></div>`);
+      if(c&&body.querySelector(".co160-bv")){const h=$("#lform > p.hint");if(h)h.hidden=true}
+      cria.closest("label").insertAdjacentHTML("afterend",`<p class="co160-cvst" id="co160cvst" role="status" hidden></p>`);
+      cria.addEventListener("change",co160ConfereCampo);cria.addEventListener("blur",co160ConfereCampo);if(c)co160ConfereCampo()}}}catch(e){}
+  return r};
+  return abrirLogin$2.apply(this,a)}
 async function entrarConta(){const em=$("#lemail").value.trim(),pw=$("#lsenha").value,b=$("#lform [type=submit]");
   if(!em||!pw)return mostraErro("#lerro","Preencha o e-mail e a senha.");if(!/^\S+@\S+\.\S+$/.test(em))return mostraErro("#lerro","Confira o e-mail: falta algo depois do @.");
   const sb=sbCliente();if(!sb)return mostraErro("#lerro","O login não está disponível neste endereço.");
@@ -118,12 +134,15 @@ function boasVindas(nome){setTimeout(()=>{sheet("Bem-vindo ao Prumo, "+nome,`<di
   <div><b>👥 Seus amigos</b><p>Quem te convidou já é seu amigo. Amigos veem o que você curte, vota e comenta. Mensagens ficam só entre vocês dois. Para achar mais gente, vá ao Perfil › Adicionar amigos.</p></div>
   <div><b>📲 Use como app</b><p>No celular, adicione o Prumo à tela de início. O passo a passo está no fim do Perfil.</p></div></div>`,`<button type="button" class="btn" data-close>Começar a ler</button>`)},280)}
 async function usarConvite(cod,nome,user){const sb=sbCliente();const u=user||S.user;const r=await sb.rpc("entrar",{p_codigo:cod||null,p_nome:nome});if(r.error)throw r.error;try{localStorage.removeItem("prumo-convite")}catch(_){}await trocarSessao(u,true);return r.data}
-function abrirFaltaConvite(o){o=o||{};if(!S.uid)return abrirLogin();
+function abrirFaltaConvite(...a){
+  /* 030 */ const abrirFaltaConvite$0=function(o){o=o||{};if(!S.uid)return abrirLogin();
   sheet("Falta só o convite",`<p class="hint" style="margin:0;font-size:14.5px">Você entrou como <b>${esc(S.email)}</b>, mas ainda não faz parte do Prumo. Use o código do convite que você recebeu.</p>
     <form id="fform" class="lform" novalidate><label>Código do convite<input class="field" id="fcod" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" value="${esc(o.codigo||CONVITE_URL||"")}"></label><label>Seu nome<input class="field" id="fnome" maxlength="40" autocomplete="given-name" value="${esc(o.nome||"")}"></label>
     <p class="erro-t" id="ferro" role="alert"${o.erro?"":" hidden"}>${esc(o.erro||"")}</p><button class="btn" type="submit">Entrar no Prumo</button><button type="button" class="link" data-sair>Sair desta conta</button></form>`);
   $("#fform").addEventListener("submit",async e=>{e.preventDefault();const cod=$("#fcod").value.trim().toUpperCase(),nome=$("#fnome").value.trim(),b=e.target.querySelector("[type=submit]");window.__codVazio=!cod;if(!nome)return mostraErro("#ferro","Escreva seu nome.");
-    b.disabled=true;try{await usarConvite(cod,nome);closeLayer();boasVindas(nome)}catch(err){b.disabled=false;mostraErro("#ferro",erroAuth(err))}})}
+    b.disabled=true;try{await usarConvite(cod,nome);closeLayer();boasVindas(nome)}catch(err){b.disabled=false;mostraErro("#ferro",erroAuth(err))}})};
+  /* 091 */ const abrirFaltaConvite$1=function(){if(S.uid&&!INIT_FIM){toast("Conectando à sua conta… tente de novo em alguns segundos.");return}return abrirFaltaConvite$0.apply(this,arguments)};
+  return abrirFaltaConvite$1.apply(this,a)}
 async function sair(){closeLayer();const sb=sbCliente();await trocarSessao(null);try{await sb?.auth.signOut({scope:"local"})}catch(e){}limparLocalConta();toast("Você saiu.")}
 /* o que é pessoal e fica no aparelho: some ao sair e quando outra conta entra neste aparelho.
    Fica: radar-feed (edição pública em cache) e a sessão do Supabase (o signOut cuida). */

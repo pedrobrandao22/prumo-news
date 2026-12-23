@@ -59,10 +59,6 @@ function dc122Linha(h,p){const us=p.__dc122.us;if(!us||!us.length||typeof h!=="s
   const ref=a.querySelector(":scope>.ph");if(ref)ref.insertAdjacentHTML("beforebegin",ln);else a.insertAdjacentHTML("afterbegin",ln);return a.outerHTML}
 
 /* quando o banco responde sobre um original que faltava: redesenha (se apareceu) ou tira o que ficou indisponível */
-{const _vb122=vn112Busca;vn112Busca=async function(){const r=await _vb122.apply(this,arguments);try{
-    const ok=[...DC122_ESP].filter(id=>VN112_Q.has(id));ok.forEach(id=>DC122_ESP.delete(id));
-    if(ok.some(id=>vn112Pub(id)))pubRedesenha();
-    document.querySelectorAll(".upost.vn-rp-so").forEach(a=>{const x=pubDe(String(a.id).replace(/^p-u:/,""));if(x&&dc122Some(x))a.remove()})}catch(e){}return r}}
 
 /* ===== 4. cartão A: quem postou primeiro em todo post de amigo ===== */
 /* o gráfico da análise como foto do carrossel (o cartão colorido sai: título e texto ficam em cima) */

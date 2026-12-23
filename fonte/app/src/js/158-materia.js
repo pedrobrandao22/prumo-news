@@ -74,16 +74,6 @@ function mt158Titulo(t){const s=document.querySelector("#layer2 .sheet .sh-h")||
   const n=[...s.childNodes].find(x=>x.nodeType===3);if(n)n.nodeValue=t;else s.insertBefore(document.createTextNode(t),s.firstChild);
   const sh=s.closest(".sheet");if(sh)sh.setAttribute("aria-label",t)}
 function mt158Periodo(d){const a=d.inicio?cobSP(d.inicio):"",b=d.ultima?cobSP(d.ultima):"";if(a&&b&&a!==b)return a+" a "+b;return (b||a)?"de "+(b||a):""}
-{const _ad158=abrirDormente;abrirDormente=function(id){const r=_ad158.apply(this,arguments);try{const d=(FEED.dormentes||[]).find(x=>x.id===id);const box=document.querySelector(".sheet .pc");if(!d||!box)return r;
-    mt158Titulo(d.tema||d.tag||"Cobertura anterior");
-    const m=box.querySelector(".pc-m");if(m){const s=[...m.querySelectorAll("span")].find(x=>!x.classList.contains("cst"));if(s)s.textContent=mt158Periodo(d)}
-    const st=box.querySelector(".pc-m .cst.enc");if(st)st.textContent="Cobertura anterior";
-    const h=box.querySelector(".hint:last-child");if(h)h.textContent=`${(x=>x?"Esta cobertura foi "+(/^de /.test(x)?x:"de "+x):"Esta cobertura é de outra edição")(mt158Periodo(d))} e saiu da edição. O resumo fica aqui; se o assunto voltar, ela reaparece no feed com o histórico.`;
-    /* foto e resumo da página da notícia (/m/), quando ela existe */
-    mt158Pagina(id).then(pg=>{const b=document.querySelector(".sheet .pc");if(!pg||!b||b.dataset.mt158===id)return;b.dataset.mt158=id;
-      if(pg.img&&!b.querySelector(".mt158-foto"))b.insertAdjacentHTML("afterbegin",`<img class="mt158-foto" src="${escU(pg.img)}" alt="" loading="lazy" onerror="this.remove()">`);
-      if(pg.desc&&(!d.resumo||pg.desc.length>d.resumo.length+20)&&norm(pg.desc)!==norm(d.resumo||"")){const l=b.querySelector(".lead");if(l)l.textContent=pg.desc;else b.querySelector("h2")?.insertAdjacentHTML("afterend",`<p class="lead">${esc(pg.desc)}</p>`)}}).catch(()=>{})
-  }catch(e){}return r}}
 /* Ajustes do app: "Coberturas que eu sigo" */
 {const _aj158=ajustesHTML;ajustesHTML=function(){let h=_aj158.apply(this,arguments);try{h=h.replace("<b>Temas que eu sigo</b>","<b>Coberturas que eu sigo</b>").replace("Use os três pontinhos de um post para seguir um tema. Ele sobe no feed e marca quando houver atualização.","Toque em “Seguir a cobertura” numa notícia (ou nos três pontinhos de um post). Ela sobe no feed e marca quando houver atualização.").replace("<b>Temas silenciados</b>","<b>Assuntos silenciados</b>")}catch(e){}return h}}
 

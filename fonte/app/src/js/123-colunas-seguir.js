@@ -63,9 +63,17 @@ if(typeof vp99ListaSalvos==="function"){const _vl=vp99ListaSalvos;vp99ListaSalvo
   const mais=Object.entries(sv).filter(([k,v])=>v&&vp99EhPost(k)).map(([k,v])=>({x:pubDe(k.slice(2)),at:+v.at||0})).filter(o=>o.x&&!ja.has(o.x.id)&&cs123DeSeguido(o.x)).map(o=>o.x);return l.concat(mais)}catch(e){return l}}}
 
 /* ===== 2. coluna: dados e texto ===== */
-function cs123Col(x){if(!x||x.tipo!=="post")return null;const es=x.estilo;if(!es||typeof es!=="object")return null;const c=es.coluna;if(!c||typeof c!=="object"||Array.isArray(c))return null;
+function cs123Col(...a){
+  /* 123 */ const cs123Col$0=function(x){if(!x||x.tipo!=="post")return null;const es=x.estilo;if(!es||typeof es!=="object")return null;const c=es.coluna;if(!c||typeof c!=="object"||Array.isArray(c))return null;
   const tit=cs123S(c.tit,90).trim();if(!tit)return null;const corpo=typeof x.corpo==="string"&&x.corpo?cs123S(x.corpo,CS123_LIM_V9):cs123S(c.corpo,CS123_LIM_V8);
-  return {tit,linha:cs123S(c.linha,160).trim(),corpo}}
+  return {tit,linha:cs123S(c.linha,160).trim(),corpo}};
+  /* 132 */ const cs123Col$1=function(x){const c=cs123Col$0.apply(this,arguments);if(!c)return c;try{const k=x.estilo.coluna;
+  if(k.f==="h"){c.html=c.corpo;c.corpo=ed132Plano(c.html)}
+  const se=cs123S(k.serie,60).trim();if(se){c.serie=se;const n=Math.floor(+k.n);if(n>0&&n<10000)c.n=n}
+  const ch=cs123S(k.cham,280).trim();if(ch)c.cham=ch;if(k.capa===false)c.capa=false;
+  const ed=cs123S(k.ed,30).trim();if(ed)c.ed=ed;
+  if(Array.isArray(k.pautas)){const p=k.pautas.slice(0,3).filter(p=>p&&typeof p.id==="string"&&p.id&&p.id.length<=200).map(p=>({id:p.id,t:cs123S(p.t,140).trim()})).filter(p=>p.t);if(p.length)c.pautas=p}}catch(e){}return c};
+  return cs123Col$1.apply(this,a)}
 /* ênfase dentro de um trecho já sem links */
 function cs123Enf(t){return esc(t).replace(/\*\*([^*\n]+?)\*\*/g,"<strong>$1</strong>").replace(/(^|[^\p{L}\p{N}*])\*([^*\n]+?)\*(?![\p{L}\p{N}])/gu,"$1<em>$2</em>").replace(/(^|[^\p{L}\p{N}_])_([^_\n]+?)_(?![\p{L}\p{N}])/gu,"$1<em>$2</em>")}
 const cs123A=(u,tx)=>`<a class="cs123-a" href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow ugc">${tx}</a>`;
@@ -91,23 +99,39 @@ function cs123Tags(t){return typeof htExtrai==="function"?htExtrai(String(t||"")
 function cs123Data(at){try{return new Date(+at).toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"})}catch(e){return ""}}
 
 /* ===== 3. coluna no Feed (o post é o teaser) ===== */
-function cs123CardHTML(x,c){const id=esc(x.id),f=x.fotos[0],u=f&&pubUrl(f),tz=cs123Teaser(c.corpo),min=cs123Min(c.corpo);
+function cs123CardHTML(...a){
+  /* 123 */ const cs123CardHTML$0=function(x,c){const id=esc(x.id),f=x.fotos[0],u=f&&pubUrl(f),tz=cs123Teaser(c.corpo),min=cs123Min(c.corpo);
   return `<div class="cs123-card gut" data-cs123ler="${id}"><p class="cs123-k">Coluna${(()=>{try{const e=typeof col207Ed==="function"?col207Ed(x,c):"";return e?" · "+esc(secNome(e)):""}catch(_){return ""}})()}</p>
     <h3 class="cs123-t"><button type="button" data-cs123ler="${id}">${esc(c.tit)}</button></h3>${c.linha?`<p class="cs123-l">${esc(c.linha)}</p>`:""}
     ${f?`<button type="button" class="cs123-capa" data-cs123ler="${id}" aria-label="Ler a coluna">${u?`<img src="${pubSrc(u)}" alt="${esc((x.estilo.alt||[])[0]||"")}" loading="lazy" decoding="async">`:`<span class="up-sem">Foto indisponível</span>`}</button>`:""}
-    ${tz?`<p class="cs123-x">${esc(tz)}</p>`:""}<div class="cs123-r"><span class="cs123-min">${min} min de leitura</span><button type="button" class="cs123-lb" data-cs123ler="${id}">Ler a coluna <i aria-hidden="true">›</i></button></div></div>`}
+    ${tz?`<p class="cs123-x">${esc(tz)}</p>`:""}<div class="cs123-r"><span class="cs123-min">${min} min de leitura</span><button type="button" class="cs123-lb" data-cs123ler="${id}">Ler a coluna <i aria-hidden="true">›</i></button></div></div>`};
+  /* 132 */ const cs123CardHTML$1=function(x,c){if(!c||(!c.html&&!c.cham&&!c.serie&&c.capa!==false))return cs123CardHTML$0.apply(this,arguments);try{return ed132CardHTML(x,c)}catch(e){return cs123CardHTML$0.apply(this,arguments)}};
+  /* 146 */ const cs123CardHTML$2=function(x,c){if(!cl146Falta(x))return cs123CardHTML$1.apply(this,arguments);
+  const o=cl146Le()[x.id],ok=o&&o.v===cl146Ver(x);let h=cs123CardHTML$1.call(this,x,{...c,corpo:"",html:x.estilo.coluna.f==="h"?"<p></p>":c.html});
+  try{const tp=document.createElement("template");tp.innerHTML=String(h).trim();const a=tp.content.firstElementChild;if(!a)return h;
+    const mi=a.querySelector(".cs123-min");if(mi){if(ok)mi.textContent=o.min+" min de leitura";else mi.textContent=""}
+    if(ok&&o.tz&&!c.cham&&!a.querySelector(".cs123-x")){const r=a.querySelector(".cs123-r"),p=document.createElement("p");p.className="cs123-x";p.textContent=o.tz;if(r)r.before(p)}
+    return a.outerHTML}catch(e){return h}};
+  return cs123CardHTML$2.apply(this,a)}
 /* a coluna não tem "Editar legenda" (o texto do post é o título e a linha fina) */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-umenu]");if(!b)return;const x=pubDe(b.dataset.umenu);if(!x||!cs123Col(x))return;
   setTimeout(()=>{document.querySelectorAll(`.sheet [data-ueditar="${CSS.escape(x.id)}"]`).forEach(el=>el.remove())},0)},true);
 
 /* ===== 4. página de leitura ===== */
-function cs123FimHTML(x){const pid="u:"+x.id,{likes,cm}=socialOf(pid),mine=!!(S.uid&&likes.includes(S.uid)),sv=!!(S.salvos||{})[pid],ot=likes.filter(u=>u!==S.uid);
+function cs123FimHTML(...a){
+  /* 123 */ const cs123FimHTML$0=function(x){const pid="u:"+x.id,{likes,cm}=socialOf(pid),mine=!!(S.uid&&likes.includes(S.uid)),sv=!!(S.salvos||{})[pid],ot=likes.filter(u=>u!==S.uid);
   let lt="";if(mine&&!ot.length)lt="<b>Você</b> curtiu";else if(mine)lt=`<b>Você</b> e ${ot.length===1?`<b>${esc(nomeDe(ot[0]))}</b>`:"mais "+ot.length} curtiram`;else if(ot.length===1)lt=`<b>${esc(nomeDe(ot[0]))}</b> curtiu`;else if(ot.length)lt=`<b>${esc(nomeDe(ot[0]))}</b> e mais ${ot.length-1} curtiram`;
   const sem=!!(x.estilo&&x.estilo.semCom),ult=cm.slice(-2);
   return `<p class="cs123-fk">Curtiu a coluna?</p><div class="acts cs123-acts"><button type="button" class="act${mine?" on":""}" data-a="like" aria-pressed="${mine}" aria-label="Curtir">${ICON.like}<span>Curtir${likes.length?" · "+likes.length:""}</span></button>${sem?"":`<button type="button" class="act" data-a="cmt" aria-label="Comentar">${ICON.cmt}<span>Comentar${cm.length?" · "+cm.length:""}</span></button>`}<button type="button" class="act" data-usend="${esc(x.id)}" aria-label="Enviar">${ICON.send}<span>Enviar</span></button><button type="button" class="act${sv?" saved":""}" data-a="save" aria-pressed="${sv}" aria-label="Guardar">${ICON.save}<span>${sv?"Guardada":"Guardar"}</span></button></div>
     ${lt?`<p class="cs123-lk">${lt}</p>`:""}${ult.length?`<ul class="cs123-cms">${ult.map(c=>`<li>${avatar(c.uid)}<span><b>${esc(nomeDe(c.uid))}</b> ${esc(String(c.texto||"").slice(0,280))}</span></li>`).join("")}</ul>`:""}
-    ${sem?`<p class="hint">Os comentários estão desativados nesta coluna.</p>`:`<button type="button" class="addc" data-a="cmt">${cm.length>2?`Ver os ${cm.length} comentários`:"Adicione um comentário…"}</button>`}`}
-function cs123LerHTML(x,c,o){o=o||{};const f=x.fotos&&x.fotos[0],u=o.capa||(f&&pubUrl(f)),min=cs123Min(c.corpo),ult=String(x.texto||"").split("\n\n").pop(),tags=o.prev?cs123Tags(o.tags):/^#/.test(ult)&&String(x.texto||"").indexOf("\n\n")>0?cs123Tags(ult):[];
+    ${sem?`<p class="hint">Os comentários estão desativados nesta coluna.</p>`:`<button type="button" class="addc" data-a="cmt">${cm.length>2?`Ver os ${cm.length} comentários`:"Adicione um comentário…"}</button>`}`};
+  /* 134 */ const cs123FimHTML$1=function(x){let h=cs123FimHTML$0.apply(this,arguments);try{if(!x)return h;
+  if(h.indexOf('class="cs123-cms"')>=0){const ult=socialOf("u:"+x.id).cm.slice(-2),tp=document.createElement("template");tp.innerHTML=h;
+    tp.content.querySelectorAll(".cs123-cms > li").forEach((li,i)=>{const c=ult[i];if(c&&c.uid===x.autor){const b=li.querySelector("span > b");if(b)b.insertAdjacentHTML("afterend",lt134Au())}});h=tp.innerHTML}
+  h=lt134DestHTML(x)+h}catch(e){}return h};
+  return cs123FimHTML$1.apply(this,a)}
+function cs123LerHTML(...a){
+  /* 123 */ const cs123LerHTML$0=function(x,c,o){o=o||{};const f=x.fotos&&x.fotos[0],u=o.capa||(f&&pubUrl(f)),min=cs123Min(c.corpo),ult=String(x.texto||"").split("\n\n").pop(),tags=o.prev?cs123Tags(o.tags):/^#/.test(ult)&&String(x.texto||"").indexOf("\n\n")>0?cs123Tags(ult):[];
   return `<div class="cs123-ler${o.prev?" cs123-prev":""}" role="dialog" aria-modal="true" aria-label="${esc("Coluna: "+c.tit)}">
     <div class="cs123-top"><button type="button" class="cs123-v" ${o.prev?"data-cs123prevx":"data-cs123fecha"}>${ICON.back}<span>${o.prev?"Editar":"Voltar"}</span></button><span class="cs123-tk">${o.prev?"Prévia da coluna":"Coluna"}</span>${o.prev?`<button type="button" class="btn cs123-tpub" data-cs123pub>Publicar</button>`:`<button type="button" class="icbtn" data-usend="${esc(x.id)}" aria-label="Enviar a coluna">${ICON.send}</button>`}<i class="cs123-pg" aria-hidden="true"><b></b></i></div>
     <div class="cs123-sc"><article class="cs123-art"><p class="cs123-k">Coluna</p><h1>${esc(c.tit)}</h1>${c.linha?`<p class="cs123-l">${esc(c.linha)}</p>`:""}
@@ -116,7 +140,21 @@ function cs123LerHTML(x,c,o){o=o||{};const f=x.fotos&&x.fotos[0],u=o.capa||(f&&p
       <div class="cs123-corpo">${cs123CorpoHTML(c.corpo)||`<p class="hint">Escreva o texto da coluna para ver como fica.</p>`}<span class="cs123-ponto" aria-hidden="true"></span></div>
       ${tags.length?`<div class="cs123-hts">${tags.map(t=>`<button type="button" class="cs123-ht" ${o.prev?"":`data-ht="${esc(t)}"`}>${esc(t)}</button>`).join("")}</div>`:""}
       <p class="cs123-aviso">Coluna de ${esc(nomeDe(x.autor))}: a opinião é do autor, separada das notícias da edição do Prumo.</p>
-      ${o.prev?"":`<div class="cs123-fim" data-pid="${esc("u:"+x.id)}">${cs123FimHTML(x)}</div>`}</article></div></div>`}
+      ${o.prev?"":`<div class="cs123-fim" data-pid="${esc("u:"+x.id)}">${cs123FimHTML(x)}</div>`}</article></div></div>`};
+  /* 132 */ const cs123LerHTML$1=function(x,c,o){o=o||{};if(!c||(!c.html&&!c.serie&&!c.pautas&&!c.cham&&c.capa!==false&&!ed132Editado(x)))return cs123LerHTML$0.apply(this,arguments);
+  try{return `<div class="cs123-ler${o.prev?" cs123-prev":""}" role="dialog" aria-modal="true" aria-label="${esc("Coluna: "+c.tit)}">
+    <div class="cs123-top"><button type="button" class="cs123-v" ${o.prev?"data-cs123prevx":"data-cs123fecha"}>${ICON.back}<span>${o.prev?"Editar":"Voltar"}</span></button><span class="cs123-tk">${o.prev?"Prévia da coluna":"Coluna"}</span>${o.prev?"":`<button type="button" class="icbtn" data-usend="${esc(x.id)}" aria-label="Enviar a coluna">${ICON.send}</button>`}<i class="cs123-pg" aria-hidden="true"><b></b></i></div>
+    <div class="cs123-sc">${ed132ArtHTML(x,c,o)}</div></div>`}catch(e){return cs123LerHTML$0.apply(this,arguments)}};
+  /* 133 */ const cs123LerHTML$2=function(x,c,o){const h=cs123LerHTML$1.apply(this,arguments);try{if(!(o&&o.prev)&&x&&S.uid&&x.autor===S.uid&&c)return h.replace(/(<span class="cs123-tk">[^<]*<\/span>)/,`$1<button type="button" class="ex133-eb" data-ex133exp="${esc(x.id)}" aria-label="Exportar a coluna">${ed132Svg(EX133_IC.exp)}<span>Exportar</span></button>`)}catch(e){}return h};
+  /* 134 */ const cs123LerHTML$3=function(x,c,o){let h=cs123LerHTML$2.apply(this,arguments);try{if(o&&o.prev||!x||!c||LT134.v13!==true||!S.uid)return h;
+  if(x.autor===S.uid)h=h.replace(/(<span class="cs123-tk">[^<]*<\/span>(?:<button type="button" class="ex133-eb"[^>]*>[\s\S]*?<\/button>)?)/,`$1<button type="button" class="lt134-lb" data-lt134num="${esc(x.id)}" aria-label="Leitores e números da coluna">${lt134Svg(LT134_IC.num)}<span>Leitores</span></button>`);
+  else h=h.replace(/(<p class="cs123-aviso">)/,`<div class="lt134-ass" data-lt134ass="${esc(x.id)}">${lt134AssHTML(x,c)}</div>$1`)}catch(e){}return h};
+  /* 136 */ const cs123LerHTML$4=function(x,c,o){let h=cs123LerHTML$3.apply(this,arguments);try{if(o&&o.prev||!x||!c||PB136.v14!==true)return h;
+  if(x.autor===S.uid&&pb136E(x))h=h.replace(/(<span class="cs123-tk">[^<]*<\/span>)/,`$1<button type="button" class="pb136-selo" data-pb136link="${esc(x.id)}" aria-label="Coluna pública: copiar o link aberto">Pública</button>`);
+  else if(x.autor!==S.uid&&pb136E(x))h=h.replace(/(<p class="cs123-aviso">)/,`<div class="pb136-nlp" data-pb136nlp="${esc(x.autor)}"></div>$1`)}catch(e){}return h};
+  /* 137 */ const cs123LerHTML$5=function(x,c,o){const h=cs123LerHTML$4.apply(this,arguments);try{if(!(o&&o.prev)&&x&&S.uid&&x.autor===S.uid&&c&&h.indexOf("data-cr137ed")<0)
+  return h.replace(/(<button type="button" class="icbtn" data-usend=)/,`<button type="button" class="icbtn cr137-eb" data-cr137ed="${esc(x.id)}" aria-label="Editar a coluna" title="Editar">${ed132Svg(CR137_IC.lapis)}</button>$1`)}catch(e){}return h};
+  return cs123LerHTML$5.apply(this,a)}
 function cs123Progresso(root){const sc=root&&root.querySelector(".cs123-sc"),b=root&&root.querySelector(".cs123-pg b");if(!sc||!b)return;
   const prev=root.classList.contains("cs123-prev");
   const f=()=>{const m=sc.scrollHeight-sc.clientHeight,fr=m>0?Math.min(1,Math.max(0,sc.scrollTop/m)):1;b.style.width=(fr*100).toFixed(1)+"%";
@@ -147,7 +185,11 @@ function cs123Comeca(pre){if(precisaConta())return;if(PUB.on===false){toast("Pub
   if(typeof ED!=="undefined"&&ED){ED=null;closeLayer._ok=true;try{closeLayer()}finally{closeLayer._ok=false}}else if($("#layer").innerHTML)closeLayer();
   cs123EdAbre(pre||{})}
 function cs123EdNovo(o){return {rid:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),tit:"",linha:"",corpo:"",tags:"",pub:"amigos",capa:null,env:false,...o}}
-function cs123EdAbre(){}
+function cs123EdAbre(...a){
+  /* 132 */ const cs123EdAbre$1=function(pre){pre=pre||{};try{ed132Migra()}catch(e){}const tem=!!(pre.tit||pre.corpo);
+  if(!tem&&(ed132RascLe().length||ED132.agend.length))return ed132Hub();
+  ed132Abre(ed132Novo({tit:cs123S(pre.tit,90),html:pre.corpo?ed132DeTexto(String(pre.corpo)):""}))};
+  return cs123EdAbre$1.apply(this,a)}
 function cs123PubOpc(){const E=CS123.ed;if(!V9.on||!CS123.aberto){if(E.pub==="seguidores")E.pub="amigos";return ""}
   return `<div class="cs123-pub" role="radiogroup" aria-label="Quem pode ler"><span>Quem pode ler</span><button type="button" role="radio" data-cs123pubv="amigos" aria-checked="${E.pub!=="seguidores"}">Amigos</button><button type="button" role="radio" data-cs123pubv="seguidores" aria-checked="${E.pub==="seguidores"}">Seguidores e amigos</button></div>`}
 function cs123Conta(){const E=CS123.ed;if(!E)return;const lim=cs123Lim(),n=E.corpo.length,min=cs123Min(E.corpo);const el=$("#layer [data-cs123n=\"corpo\"]");
@@ -186,20 +228,29 @@ function cs123Capa(){const ed=$("#layer .cs123-ed");if(!ed)return;$("#cs123-file
   try{inp.click()}catch(e){}}
 /* rascunhos: ficam no aparelho (até 10), com a foto de capa se ela for pequena */
 const cs123RK=()=>"prumo-cs123-rasc:"+S.uid;
-function cs123RascLe(){}
+function cs123RascLe(...a){
+  /* 132 */ const cs123RascLe$1=function(){try{ed132Migra()}catch(e){}return ed132RascLe()};
+  return cs123RascLe$1.apply(this,a)}
 function cs123RascGrava(l){try{localStorage.setItem(cs123RK(),JSON.stringify(l.slice(0,10)))}catch(e){try{localStorage.setItem(cs123RK(),JSON.stringify(l.slice(0,10).map(r=>({...r,capa:null}))))}catch(_){}}}
-function cs123RascGuarda(aviso){const E=CS123.ed;if(!E)return;const tem=!!(E.tit.trim()||E.linha.trim()||E.corpo.trim());let l=cs123RascLe().filter(r=>r.rid!==E.rid);
+function cs123RascGuarda(...a){
+  /* 123 */ const cs123RascGuarda$0=function(aviso){const E=CS123.ed;if(!E)return;const tem=!!(E.tit.trim()||E.linha.trim()||E.corpo.trim());let l=cs123RascLe().filter(r=>r.rid!==E.rid);
   if(tem){l.unshift({rid:E.rid,tit:E.tit,linha:E.linha,corpo:E.corpo,tags:E.tags,pub:E.pub,capa:E.capa&&E.capa.du||null,at:Date.now()});
     if(E.capa&&E.capa.blob&&!E.capa.du&&!E.capa.lendo&&E.capa.blob.size<260e3){E.capa.lendo=1;const fr=new FileReader();fr.onload=()=>{if(E.capa){E.capa.du=String(fr.result);if(CS123.ed===E)cs123RascGuarda(false);else{const m=cs123RascLe();const r=m.find(x=>x.rid===E.rid);if(r){r.capa=E.capa.du;cs123RascGrava(m)}}}};fr.readAsDataURL(E.capa.blob)}}
-  cs123RascGrava(l);if(aviso&&tem)setTimeout(()=>toast("Rascunho da coluna guardado"),60)}
+  cs123RascGrava(l);if(aviso&&tem)setTimeout(()=>toast("Rascunho da coluna guardado"),60)};
+  /* 128 */ const cs123RascGuarda$1=function(){const E=CS123.ed;if(E&&E.mc1104)return;return cs123RascGuarda$0.apply(this,arguments)};
+  return cs123RascGuarda$1.apply(this,a)}
 function cs123RascTira(rid){cs123RascGrava(cs123RascLe().filter(r=>r.rid!==rid))}
 /* prévia e publicação */
 function cs123Valida(E){if(!E.tit.trim())return "Dê um título à coluna.";const n=E.corpo.trim().length;if(n<40)return "Escreva o texto da coluna antes de publicar.";
   if(E.corpo.length>cs123Lim())return V9.on?"A coluna pode ter até 40.000 caracteres. Encurte um pouco o texto.":"Por enquanto, a coluna pode ter até 6.000 caracteres. Encurte um pouco o texto.";return ""}
-function cs123Previa(){const E=CS123.ed;if(!E)return;if(!E.tit.trim()&&!E.corpo.trim()){toast("Escreva a coluna para ver a prévia.");return}
+function cs123Previa(...a){
+  /* 123 */ const cs123Previa$0=function(){const E=CS123.ed;if(!E)return;if(!E.tit.trim()&&!E.corpo.trim()){toast("Escreva a coluna para ver a prévia.");return}
   const x={id:"previa",autor:S.uid,at:Date.now(),fotos:[],estilo:{alt:[]},texto:""},c={tit:E.tit.trim()||"Sem título",linha:E.linha.trim(),corpo:E.corpo};
-  $("#layer .cs123-prev")?.remove();$("#layer").insertAdjacentHTML("beforeend",cs123LerHTML(x,c,{prev:true,capa:E.capa&&E.capa.url,tags:E.tags}));cs123Progresso($("#layer .cs123-prev"))}
-async function cs123Publicar(){const E=CS123.ed;if(!E||E.env||!SB)return;const er=cs123Valida(E);if(er){toast(er);return}
+  $("#layer .cs123-prev")?.remove();$("#layer").insertAdjacentHTML("beforeend",cs123LerHTML(x,c,{prev:true,capa:E.capa&&E.capa.url,tags:E.tags}));cs123Progresso($("#layer .cs123-prev"))};
+  /* 128 */ const cs123Previa$1=function(){const r=cs123Previa$0.apply(this,arguments);try{const E=CS123.ed;if(E&&E.mc1104){const b=document.querySelector("#layer .cs123-prev [data-cs123pub]");if(b)b.textContent="Salvar"}}catch(e){}return r};
+  return cs123Previa$1.apply(this,a)}
+function cs123Publicar(...a){
+  /* 123 */ const cs123Publicar$0=async function(){const E=CS123.ed;if(!E||E.env||!SB)return;const er=cs123Valida(E);if(er){toast(er);return}
   const tags=cs123Tags(E.tags),tit=E.tit.trim().slice(0,90),linha=E.linha.trim().slice(0,160),corpo=E.corpo.replace(/\r/g,"").trim();
   const col={v:1,tit,linha,min:cs123Min(corpo)};if(!V9.on)col.corpo=corpo;const estilo={v:2,coluna:col};
   if(!V9.on){let n=0;try{n=new TextEncoder().encode(JSON.stringify(estilo)).length}catch(e){n=JSON.stringify(estilo).length*2}if(n>7600){toast("Por enquanto, a coluna precisa ser um pouco menor (o limite é de cerca de 6.000 caracteres). Encurte o texto.");return}}
@@ -212,7 +263,9 @@ async function cs123Publicar(){const E=CS123.ed;if(!E||E.env||!SB)return;const e
     cs123RascTira(E.rid);CS123.ed=null;if($("#layer > .cs123-ed")){closeLayer._ok=true;try{closeLayer()}finally{closeLayer._ok=false}}
     toast("Coluna publicada");vibrar&&vibrar(10);uso("coluna_publicada");try{pubRedesenha()}catch(e){}setTimeout(()=>{try{pubCarregar()}catch(e){}},400)}
   catch(e){if(foto)try{await SB.storage.from("fotos").remove([foto])}catch(_){}E.env=false;if(CS123.ed===E)cs123EdDesenha();const m=String((e&&(e.code||""))+" "+(e&&e.message||""));
-    toast(/estilo|corpo|tamanho|23514|22023|check/i.test(m)?"A coluna passou do limite de tamanho do servidor. Encurte o texto e tente de novo.":"Não deu para publicar agora. O texto continua aqui.")}}
+    toast(/estilo|corpo|tamanho|23514|22023|check/i.test(m)?"A coluna passou do limite de tamanho do servidor. Encurte o texto e tente de novo.":"Não deu para publicar agora. O texto continua aqui.")}};
+  /* 128 */ const cs123Publicar$1=function(){const E=CS123.ed;if(E&&E.mc1104)return mc1104Salvar();return cs123Publicar$0.apply(this,arguments)};
+  return cs123Publicar$1.apply(this,a)}
 /* cliques do editor */
 window.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest||!CS123.ed||t.closest("#layer2"))return;if(!t.closest("#layer .cs123-ed,#layer .cs123-prev"))return;let b;
   const pare=()=>{e.stopPropagation();e.preventDefault()};const E=CS123.ed;

@@ -148,7 +148,8 @@ function dmPorCorpo(el,html){const t=document.createElement("template");t.innerH
   const k=n=>n.nodeType===1?n.outerHTML:"#"+n.textContent,A=at.map(k),B=nv.map(k);let p=0,s=0;while(p<A.length&&p<B.length&&A[p]===B[p])p++;while(s<A.length-p&&s<B.length-p&&A[A.length-1-s]===B[B.length-1-s])s++;
   const ref=at[A.length-s]||null;for(let i=p;i<A.length-s;i++)at[i].remove();const fr=document.createDocumentFragment();for(let i=p;i<B.length-s;i++)fr.appendChild(nv[i]);el.insertBefore(fr,ref)}
 /* a tela Conversas: lista ou conversa aberta. Depois de desenhar, os acabamentos na ordem em que entraram */
-function renderMsgs(){
+function renderMsgs(...a){
+  /* 203 */ const renderMsgs$0=function(){
   const v=$("#v-msgs");document.body.classList.toggle("dm-conv",!!THREAD&&VIEW==="msgs");
   if(!S.db||!S.uid||!S.membro){v.dataset.thr="";v.innerHTML=`<div class="gut"><div class="view-h"><h1>Conversas</h1></div><div class="empty"><b>Conversas precisam da sua conta</b>${S.uid?"Falta só o convite para você entrar no Prumo.":"Entre para trocar notícias com os seus amigos."}<button type="button" class="btn" data-entrar style="margin-top:10px">${S.uid?"Usar um convite":"Entrar"}</button></div></div>`}
   else if(!THREAD){const foco=document.activeElement&&document.activeElement.id==="dmq",pos=foco?document.activeElement.selectionStart:0;v.dataset.thr="";v.innerHTML=dmInboxHTML();if(foco){const i=$("#dmq");i.focus();try{i.setSelectionRange(pos,pos)}catch(e){}}}
@@ -186,7 +187,9 @@ function renderMsgs(){
   if(conv.size){row.querySelectorAll("[data-thread]").forEach(b=>{if(conv.has(b.dataset.thread))b.remove()});
     if(!row.querySelector("[data-thread]"))row.remove();else if(!(row.previousElementSibling&&row.previousElementSibling.classList.contains("pf165-amh")))row.insertAdjacentHTML("beforebegin",`<h3 class="dm-sh pf165-amh">Amigos</h3>`)}}}}catch(e){}
   /* 181: quem não pode receber mensagem (só seguir) */
-  try{if(sg181On())sg181DmAviso()}catch(e){}}
+  try{if(sg181On())sg181DmAviso()}catch(e){}};
+  /* 210 */ const renderMsgs$1=function(){const r=renderMsgs$0.apply(this,arguments);ct210Rascs();return r};
+  return renderMsgs$1.apply(this,a)}
 /* conversa com quem deixou de ser amigo: o pedido de amizade sai dali mesmo (104); no modo só seguir, o aviso do 181 */
 function dm104Amizade(){if(sg181On()){try{sg181DmAviso()}catch(e){}return}
   try{const u=THREAD;if(!u||VIEW!=="msgs"||S.amigos.has(u)||S.membros[u]?.excluido||!S.membros[u]||(S.bloq||[]).includes(u))return;const h=$("#v-msgs .dm-comp .hint");if(!h||h.querySelector(".dm104-am"))return;

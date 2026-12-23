@@ -83,7 +83,6 @@ function nt124Faixa(){const el=$("#layer .pfv-at");if(!el)return;const sc=el.que
 function nt124Filtra(){const el=$("#layer .pfv-at");if(!el)return;const f=NT124.filtro,l=AT._l||[];
   el.querySelectorAll(".at-l [data-ati]").forEach(b=>{const x=l[+b.dataset.ati],li=b.closest("li");if(li)li.hidden=!!(f&&x&&nt124Cat(x)!==f)});
   el.querySelectorAll(".at-l").forEach(ul=>{const vis=[...ul.children].some(li=>!li.hidden);ul.hidden=!vis;const h=ul.previousElementSibling;if(h&&h.classList.contains("at-h"))h.hidden=!vis})}
-{const _aa124=abrirAtividade;abrirAtividade=function(){NT124.filtro="";const r=_aa124.apply(this,arguments);nt124Pinta();return r}}
 
 /* ===== itens novos da Atividade com o "Seguir" (sql v9): novos seguidores, posts e colunas de quem você segue ===== */
 const NT124_LED="prumo-nt124-vi";

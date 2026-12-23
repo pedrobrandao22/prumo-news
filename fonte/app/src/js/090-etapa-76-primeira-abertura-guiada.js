@@ -15,14 +15,20 @@ function tourTelas(nome){return [
     demo:`<div class="tr-ativ"><p><i></i><span><b></b><b class="c"></b></span></p><p><i></i><span><b></b><b class="c"></b></span></p><p><i class="q"></i><span><b></b><b class="c"></b></span></p></div>`},
   {ic:"app",k:"Use como app",t:"Deixe na tela de início",p:/iPhone|iPad|iPod/i.test(navigator.userAgent)?"No Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”. O Prumo abre como um app, mais rápido e em tela cheia.":"No Chrome, toque nos três pontinhos e depois em “Instalar app” ou “Adicionar à tela inicial”. O Prumo abre como um app, mais rápido e em tela cheia.",
     demo:`<div class="tr-app"><i></i><i></i><i class="p">P</i><i></i></div>`}]}
-function abrirTour(nome){const ts=tourTelas(nome);if($("#layer").innerHTML)closeLayer();uso("tour");
+function abrirTour(...a){
+  /* 090 */ const abrirTour$0=function(nome){const ts=tourTelas(nome);if($("#layer").innerHTML)closeLayer();uso("tour");
   $("#layer").innerHTML=`<div class="tour" role="dialog" aria-modal="true" aria-label="Como usar o Prumo"><button type="button" class="tr-pular" data-tourfim>Pular</button>
     <div class="tr-trilho">${ts.map((x,i)=>`<section class="tr-t" aria-label="${i+1} de ${ts.length}"><div class="tr-demo">${x.demo}</div><span class="tr-kk">${TOUR_IC[x.ic]}${esc(x.k)}</span><h2>${esc(x.t)}</h2><p>${esc(x.p)}</p></section>`).join("")}</div>
     <div class="tr-pe"><span class="tr-dots">${ts.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</span><button type="button" class="btn tr-prox" data-tourprox>Próximo</button></div></div>`;
   if(pushH())HST++;const tr=$("#layer .tr-trilho");
   const at=()=>{const i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));document.querySelectorAll("#layer .tr-dots i").forEach((d,k)=>d.classList.toggle("on",k===i));const b=$("#layer .tr-prox");if(b)b.textContent=i>=ts.length-1?"Começar a ler":"Próximo";const pl=$("#layer .tr-pular");if(pl)pl.style.visibility=i>=ts.length-1?"hidden":"";return i};
   tr.addEventListener("scroll",()=>{clearTimeout(tr._t);tr._t=setTimeout(at,60)},{passive:true});
-  try{localStorage.setItem("prumo-tour-visto","1")}catch(e){}}
+  try{localStorage.setItem("prumo-tour-visto","1")}catch(e){}};
+  /* 150 */ const abrirTour$1=function(){const r=abrirTour$0.apply(this,arguments);try{if(SR150_INST){const t=[...document.querySelectorAll("#layer .tr-t")].pop();
+  if(t&&!t.querySelector(".sr150-inst"))t.insertAdjacentHTML("beforeend",`<button type="button" class="btn sr150-inst" data-sr150inst>Instalar o Prumo neste celular</button>`)}}catch(e){}return r};
+  /* 160 */ const abrirTour$2=function(){if(CO160.rec)return;return abrirTour$1.apply(this,arguments)};
+  /* 210 */ const abrirTour$3=function(nome){try{if(nome===""&&!S.uid&&!CT210.tourSim&&window.__f4&&performance.now()-window.__f4.t>2000&&$("#v-capa .cpi-man")&&!$("#layer").innerHTML){ct210GuiaChip();return}}catch(e){}return abrirTour$2.apply(this,arguments)};
+  return abrirTour$3.apply(this,a)}
 document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
   if(t.closest("[data-tourfim]")){e.stopPropagation();closeLayer();return}
   if(t.closest("[data-tourprox]")){e.stopPropagation();const tr=$("#layer .tr-trilho");if(!tr)return;const n=tr.children.length,i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));

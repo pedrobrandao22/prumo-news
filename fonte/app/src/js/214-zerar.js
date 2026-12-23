@@ -212,12 +212,6 @@ window.addEventListener("keydown",e=>{if(e.key!=="Enter"||e.shiftKey||e.isCompos
 /* ---- Seguidores/Seguindo: abrir um perfil da lista e voltar reabre a lista (na mesma rolagem), não o Perfil sem ela ---- */
 var SG214={ult:null,volta:null,obs:null};
 {const _l=cs123Lista;cs123Lista=function(u,tipo){SG214.ult={u,tipo};return _l.apply(this,arguments)}}
-{const _a=abrirPerfil;abrirPerfil=function(u){try{const lb=document.getElementById("cs123-lb");if(lb&&SG214.ult&&u!==SG214.ult.u){const sc=lb.closest(".sheet");SG214.volta={...SG214.ult,y:sc?sc.scrollTop:0}}else if(!lb)SG214.volta=null}catch(e){}
-  const r=_a.apply(this,arguments);
-  try{if(SG214.volta&&!SG214.obs){const L=document.getElementById("layer");SG214.obs=new MutationObserver(()=>{if(L.querySelector(".pfv"))return;SG214.obs.disconnect();SG214.obs=null;const v=SG214.volta;SG214.volta=null;
-      if(!v||L.innerHTML.trim())return;setTimeout(()=>{try{if(document.getElementById("layer").innerHTML.trim())return;cs123Lista(v.u,v.tipo).then(()=>{const sc=document.querySelector("#cs123-lb")?.closest(".sheet");if(sc)sc.scrollTop=v.y})}catch(e){}},120)});
-    setTimeout(()=>{try{if(SG214.obs)SG214.obs.observe(L,{childList:true})}catch(e){}},400)}}catch(e){}
-  return r}}
 
 /* ---- Perfil com novidade: a bolinha do Perfil leva a uma linha "Atividade · N novidades" no alto (antes era preciso
    achar a Atividade no fim dos ajustes da engrenagem) ---- */
@@ -259,7 +253,7 @@ function fc214Topo(el){try{if(!el||el.dataset.fc214)return;const cb=el.querySele
 
 /* ---- Matéria com cotação ao vivo ({dolar} no título ou no texto): diz de quando é o número, não só a hora da rodada
    ("Atualizado às 06h52" num título de fechamento) ---- */
-var MD214_PID=null;{const _am=abrirMateria;abrirMateria=function(pid){MD214_PID=pid;return _am.apply(this,arguments)}}
+var MD214_PID=null;{}
 function md214Cot(){try{const L=document.getElementById("layer"),meta=L&&L.querySelector(".mat-meta");if(!meta||meta.querySelector(".md214-cot"))return;
   const p=MD214_PID&&pautaById(MD214_PID);if(!p)return;const tem=o=>!!(o&&typeof o==="object"&&o._m186&&Object.keys(o._m186).length);
   let viva=tem(p);if(!viva)for(const k in p){const v=p[k];if(v&&typeof v==="object"&&(tem(v)||(Array.isArray(v)&&v.some(tem)))){viva=true;break}}

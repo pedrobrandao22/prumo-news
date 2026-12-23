@@ -23,9 +23,6 @@ function mc1104Abre(){}
   const av=el.querySelector(".cs123-aviso");if(av)av.textContent=`Quem já podia ler continua podendo (${E.pub==="seguidores"?"seguidores e amigos":"seus amigos no Prumo"}). Curtidas e comentários ficam.`;
   const pb=el.querySelector(".cs123-edf [data-cs123pub]");if(pb)pb.textContent=E.env?"Salvando…":"Salvar";
   const pv=document.querySelector("#layer .cs123-prev [data-cs123pub]");if(pv)pv.textContent="Salvar"}catch(e){}return r}}
-{const _pv=cs123Previa;cs123Previa=function(){const r=_pv.apply(this,arguments);try{const E=CS123.ed;if(E&&E.mc1104){const b=document.querySelector("#layer .cs123-prev [data-cs123pub]");if(b)b.textContent="Salvar"}}catch(e){}return r}}
-{const _rg=cs123RascGuarda;cs123RascGuarda=function(){const E=CS123.ed;if(E&&E.mc1104)return;return _rg.apply(this,arguments)}}
-{const _pu=cs123Publicar;cs123Publicar=function(){const E=CS123.ed;if(E&&E.mc1104)return mc1104Salvar();return _pu.apply(this,arguments)}}
 /* capa, público e rascunhos não aparecem no modo editar (os botões saem em cs123EdDesenha) */
 
 async function mc1104Salvar(){const E=CS123.ed;if(!E||!E.mc1104||E.env||!SB)return;const M=E.mc1104,x=pubDe(M.id);if(!x){toast("Esta coluna já foi apagada.");return}

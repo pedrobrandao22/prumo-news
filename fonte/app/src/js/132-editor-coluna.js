@@ -140,12 +140,6 @@ function ed132CorpoHTML(html,x,o){o=o||{};const tp=document.createElement("templ
 function ed132PoeFotos(){document.querySelectorAll("[data-ed132ff]").forEach(f=>{if(f.querySelector("img"))return;const u=ed132Url(f.getAttribute("data-ed132ff"));if(!u)return;const s=f.querySelector(".up-sem");
   const im=document.createElement("img");im.src=u;im.alt=f.getAttribute("data-alt")||"";im.loading="lazy";if(s)s.replaceWith(im);else f.prepend(im)})}
 /* dados novos da coluna (série, chamada, capa, assuntos, HTML) */
-{const _cc=cs123Col;cs123Col=function(x){const c=_cc.apply(this,arguments);if(!c)return c;try{const k=x.estilo.coluna;
-  if(k.f==="h"){c.html=c.corpo;c.corpo=ed132Plano(c.html)}
-  const se=cs123S(k.serie,60).trim();if(se){c.serie=se;const n=Math.floor(+k.n);if(n>0&&n<10000)c.n=n}
-  const ch=cs123S(k.cham,280).trim();if(ch)c.cham=ch;if(k.capa===false)c.capa=false;
-  const ed=cs123S(k.ed,30).trim();if(ed)c.ed=ed;
-  if(Array.isArray(k.pautas)){const p=k.pautas.slice(0,3).filter(p=>p&&typeof p.id==="string"&&p.id&&p.id.length<=200).map(p=>({id:p.id,t:cs123S(p.t,140).trim()})).filter(p=>p.t);if(p.length)c.pautas=p}}catch(e){}return c}}
 const ed132Editado=x=>!!(x&&+x.editado>0&&+x.editado>(+x.at||0)+2e3);
 function ed132DataHora(ms){try{const d=new Date(+ms),z="America/Sao_Paulo";return d.toLocaleDateString("pt-BR",{timeZone:z,day:"numeric",month:"short"})+" às "+d.toLocaleTimeString("pt-BR",{timeZone:z,hour:"2-digit",minute:"2-digit"})}catch(e){return ""}}
 /* 19/11: sem editoria gravada (colunas antigas), usa a mesma editoria calculada do filtro e dos Guardados (col207Ed) */
@@ -168,17 +162,12 @@ function ed132ArtHTML(x,c,o){o=o||{};const f=c.capa!==false&&x.fotos&&x.fotos[0]
       ${tags.length?`<div class="cs123-hts">${tags.map(t=>`<button type="button" class="cs123-ht" ${o.prev?"":`data-ht="${esc(t)}"`}>${esc(t)}</button>`).join("")}</div>`:""}
       <p class="cs123-aviso">Coluna de ${esc(nomeDe(x.autor))}: a opinião é do autor, separada das notícias da edição do Prumo.</p>
       ${o.prev?"":`<div class="cs123-fim" data-pid="${esc("u:"+x.id)}">${cs123FimHTML(x)}</div>`}</article>`}
-{const _lh=cs123LerHTML;cs123LerHTML=function(x,c,o){o=o||{};if(!c||(!c.html&&!c.serie&&!c.pautas&&!c.cham&&c.capa!==false&&!ed132Editado(x)))return _lh.apply(this,arguments);
-  try{return `<div class="cs123-ler${o.prev?" cs123-prev":""}" role="dialog" aria-modal="true" aria-label="${esc("Coluna: "+c.tit)}">
-    <div class="cs123-top"><button type="button" class="cs123-v" ${o.prev?"data-cs123prevx":"data-cs123fecha"}>${ICON.back}<span>${o.prev?"Editar":"Voltar"}</span></button><span class="cs123-tk">${o.prev?"Prévia da coluna":"Coluna"}</span>${o.prev?"":`<button type="button" class="icbtn" data-usend="${esc(x.id)}" aria-label="Enviar a coluna">${ICON.send}</button>`}<i class="cs123-pg" aria-hidden="true"><b></b></i></div>
-    <div class="cs123-sc">${ed132ArtHTML(x,c,o)}</div></div>`}catch(e){return _lh.apply(this,arguments)}}}
 /* cartão do Feed: chamada escolhida, série e capa opcional */
 function ed132CardHTML(x,c){const id=esc(x.id),f=c.capa!==false&&x.fotos[0],u=f&&ed132Url(f),tz=c.cham||cs123Teaser(c.corpo),min=ed132Min(c.corpo);
   return `<div class="cs123-card gut" data-cs123ler="${id}"><p class="cs123-k">${esc(ed132Kick(c,x))}</p>
     <h3 class="cs123-t"><button type="button" data-cs123ler="${id}">${esc(c.tit)}</button></h3>${c.linha?`<p class="cs123-l">${esc(c.linha)}</p>`:""}
     ${f?`<button type="button" class="cs123-capa" data-cs123ler="${id}" aria-label="Ler a coluna">${u?`<img src="${pubSrc(u)}" alt="${esc((x.estilo.alt||[])[0]||"")}" loading="lazy" decoding="async">`:`<span class="up-sem">Foto indisponível</span>`}</button>`:""}
     ${tz?`<p class="cs123-x">${esc(tz)}</p>`:""}<div class="cs123-r"><span class="cs123-min">${min} min de leitura</span><button type="button" class="cs123-lb" data-cs123ler="${id}">Ler a coluna <i aria-hidden="true">›</i></button></div></div>`}
-{const _ch=cs123CardHTML;cs123CardHTML=function(x,c){if(!c||(!c.html&&!c.cham&&!c.serie&&c.capa!==false))return _ch.apply(this,arguments);try{return ed132CardHTML(x,c)}catch(e){return _ch.apply(this,arguments)}}}
 /* assunto do dia ligado: fecha a coluna e abre a notícia */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ed132abre]");if(!b)return;e.stopPropagation();e.preventDefault();const id=b.dataset.ed132abre;closeLayer();setTimeout(()=>{try{openSnap(id)}catch(_){}},80)},true);
 
@@ -210,7 +199,6 @@ function ed132Migra(){if(!S.uid)return;let l;try{l=JSON.parse(localStorage.getIt
       capaDu:typeof r.capa==="string"&&/^data:image\//.test(r.capa)?r.capa:null,pal:ed132Palavras(r.corpo),sync:false})});
   if(ed132RascGrava(meus))try{localStorage.removeItem("prumo-cs123-rasc:"+S.uid)}catch(e){}}
 /* o cartão "Escrever coluna" conta os rascunhos novos */
-cs123RascLe=function(){try{ed132Migra()}catch(e){}return ed132RascLe()};
 
 /* ===== 5. abrir o editor ===== */
 function ed132Novo(o){return {rid:ED132_RID(),modo:"novo",pubId:null,ag:false,tit:"",linha:"",cham:"",html:"",tags:"",serie:"",ed:"",n:0,pautas:[],pub:"amigos",capa:null,agendar:false,qd:"",qh:"",
@@ -229,9 +217,7 @@ function ed132Abre(E){if(precisaConta())return;const L=$("#layer");if(L.innerHTM
   ed132Desenha();ed132Kb();const ps=ed132FotosDo(E.html);if(E.capa)ps.push(E.capa.p);if(ps.length)ed132Assina(ps).then(()=>{if(ED132.E===E){ed132EdFotos();ed132CapaDesenha()}});
   if(ED132.v12.ag===null||ED132.v12.ve===null)ed132Testa().then(()=>{if(ED132.E===E&&!$("#layer2")?.innerHTML)ed132Cab()});
   setTimeout(()=>{if(ED132.E!==E)return;const i=E.tit?$("#ed132-corpo"):$("#ed132-tit");try{if(i){i.focus({preventScroll:true});if(i.id==="ed132-corpo")ed132CaretFim(i,true)}}catch(e){}},80)}
-cs123EdAbre=function(pre){pre=pre||{};try{ed132Migra()}catch(e){}const tem=!!(pre.tit||pre.corpo);
-  if(!tem&&(ed132RascLe().length||ED132.agend.length))return ed132Hub();
-  ed132Abre(ed132Novo({tit:cs123S(pre.tit,90),html:pre.corpo?ed132DeTexto(String(pre.corpo)):""}))};
+
 function ed132Tags(x){const t=String(x.texto||""),i=t.indexOf("\n\n");if(i<0)return "";const ult=t.split("\n\n").pop();return /^#/.test(ult)?ult:""}
 function ed132Edita(...a){
   /* 132 */ const ed132Edita$0=function(id){const x=ed132Pub(id),c=x&&cs123Col(x);if(!x||!c||x.autor!==S.uid){toast("Esta coluna não está disponível para editar.");return}

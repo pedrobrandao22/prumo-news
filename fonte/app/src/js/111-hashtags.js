@@ -123,17 +123,6 @@ function htNaMateria(pid){const p=pautaById(pid),m=$("#layer .mat .mat-c");if(!p
 function htResultado(o,I){const nn=htNoticias(o.k).length+htDormentes(o.k).length,np=htPostsCom(o.k).length,nc=htCmtsCom(o.k).length;
   const d=[nn?htPl(nn,"notícia","notícias"):"",np?htPl(np,"post","posts"):"",nc?htPl(nc,"comentário","comentários"):""].filter(Boolean).join(" · ")||"Nada ainda";
   return {tag:o.tag,k:o.k,d:d+(htSeguidas()[o.k]?" · seguindo":""),n:nn+np+nc}}
-{const _br111=buscaRes;buscaRes=function(q){const s=String(q||"").trim();if(s.charAt(0)!=="#")return _br111.apply(this,arguments);
-  const n=htChave(s),I=htIndice();let l=[...I.values()].filter(o=>!n||o.k.startsWith(n)).map(o=>htResultado(o,I));
-  const exato=htLimpa(s);if(exato&&!l.some(x=>x.k===n))l.push(htResultado({tag:exato,k:n},I));
-  l.sort((a,b)=>(b.k===n)-(a.k===n)||b.n-a.n).splice(12);
-  let h=l.length?`<h3 class="ht-gh">Hashtags</h3><ul class="sres ht-res">${l.map(x=>`<li><button type="button" data-ht="${esc(x.tag)}"><b>${esc(x.tag)}</b><span>${esc(x.d)}</span></button></li>`).join("")}</ul>`:"";
-  if(n.length>=2){const r=_br111.call(this,n);if(r.indexOf('class="hint"')<0)h+=`<h3 class="ht-gh">Notícias</h3>`+r}
-  return h||`<p class="hint">Nada encontrado para “${esc(s)}”.</p>`}}
-{const _bt111=buscaTemas;buscaTemas=function(){const r=_bt111.apply(this,arguments);try{if(!FEED)return r;let h="";const seg=Object.values(htSeguidas()).map(htLimpa).filter(Boolean);
-    if(seg.length)h+=`<div class="bv-sec ht-bv"><h3>Hashtags que você segue</h3><div class="bv-chips">${seg.map(t=>`<button type="button" class="chipb ht-chip" data-ht="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>`;
-    const al=htEmAlta();if(al.length)h+=`<div class="bv-sec ht-bv"><h3>Em alta entre amigos</h3><ol class="ht-alta">${al.map(o=>`<li><button type="button" data-ht="${esc(o.tag)}"><b>${esc(o.tag)}</b><span>${esc(htPl(o.alta,"uso","usos"))} · ${esc(htPl(o.quem.size,"amigo","amigos"))}</span></button></li>`).join("")}</ol><p class="hint">Nas últimas 48 horas.</p></div>`;
-    return h+r}catch(e){return r}}}
 /* ---- toques ---- */
 document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;let b;const pare=()=>{e.stopPropagation();e.preventDefault()};
   if(t.closest("[data-close],.mat-v")||(t.matches&&t.matches("[data-scrim]")))HT_CLK=Date.now();

@@ -18,4 +18,3 @@ new MutationObserver(()=>{try{document.querySelectorAll("#layer .ce [data-edtxco
   document.querySelectorAll("#layer [data-uslink]:not([tabindex])").forEach(b=>{b.setAttribute("tabindex","0")})}catch(e){}}).observe(document.getElementById("layer")||document.body,{childList:true,subtree:true});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.matches&&e.target.matches("#layer [data-uslink]")){e.preventDefault();e.target.click()}});
 /* conta ainda sendo conferida (rede lenta): não diz que falta convite */
-{const _fc=abrirFaltaConvite;abrirFaltaConvite=function(){if(S.uid&&!INIT_FIM){toast("Conectando à sua conta… tente de novo em alguns segundos.");return}return _fc.apply(this,arguments)}}

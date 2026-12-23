@@ -19,5 +19,4 @@ function igAbrir(sec){if(!FEED)return;uso(sec==="_5min"?"5min":"ultimas");if($("
   if(sec==="_ult"){const k=r.itens.findIndex(x=>!ULT_VISTOS.has(ultKey(x)));ST.i=k<0?0:k}
   drawStory()}
 abrir5min=function(){igAbrir("_5min")};
-abrirUltimas=function(){igAbrir("_ult")};
 

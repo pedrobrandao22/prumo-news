@@ -5,7 +5,8 @@ function envPrevia(t){return esc(t).replace(/\*([^*\n]{1,200})\*/g,"<b>$1</b>").
 function envLimpa(s){return String(s||"").replace(/\s+/g," ").trim()}
 async function envCopiar(txt){try{await navigator.clipboard.writeText(txt);toast("Copiado. É só colar na conversa.");return true}catch(e){return false}}
 /* o painel de envio: WhatsApp, outros apps, copiar e (quando houver) a imagem */
-function abrirEnvioFora(o){const texto=o.texto,url=o.url||"";uso("enviar_fora");
+function abrirEnvioFora(...a){
+  /* 092 */ const abrirEnvioFora$0=function(o){const texto=o.texto,url=o.url||"";uso("enviar_fora");
   const temShare=!!navigator.share;ENV_ATUAL=o;
   /* aberto pela prévia da Capa: o painel vem por cima e a prévia continua lá */
   const pv=$("#layer .pv");if(pv)pv.classList.add("pv-sob");
@@ -14,7 +15,14 @@ function abrirEnvioFora(o){const texto=o.texto,url=o.url||"";uso("enviar_fora");
     ${temShare?`<button type="button" class="env-b" data-envmais><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Outros apps</span></button>`:""}
     <button type="button" class="env-b" data-envcopia><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copiar texto</span></button>
     ${o.imagem?`<button type="button" class="env-b" data-envimg><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg><span>Como imagem</span></button>`:""}</div>
-    ${url?`<p class="hint env-h">${esc(o.dica||"O link abre a notícia no Prumo, com título e foto na prévia da conversa.")}</p>`:""}</div>`)}finally{if(pv)pv.classList.remove("pv-sob")}}
+    ${url?`<p class="hint env-h">${esc(o.dica||"O link abre a notícia no Prumo, com título e foto na prévia da conversa.")}</p>`:""}</div>`)}finally{if(pv)pv.classList.remove("pv-sob")}};
+  /* 168 */ const abrirEnvioFora$1=function(o){const r=abrirEnvioFora$0.apply(this,arguments);try{const bts=document.querySelector(".sheet .env .env-bts");
+    if(bts&&o&&o.url&&o.titulo==="Mandar notícia"&&!bts.querySelector("[data-cm168link]")){const pid=CM168_ENV;
+      const cp=bts.querySelector("[data-envcopia]");const lk=`<button type="button" class="env-b" data-cm168link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Copiar link</span></button>`;
+      if(cp)cp.insertAdjacentHTML("beforebegin",lk);else bts.insertAdjacentHTML("beforeend",lk);
+      if(pid&&pautaById(pid)&&S.uid&&S.membro)bts.insertAdjacentHTML("afterbegin",`<button type="button" class="env-b cm168-amg" data-cm168amg="${esc(pid)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Para um amigo</span></button>`);
+      bts.dataset.cm168url=o.url}}catch(e){}CM168_ENV=null;return r};
+  return abrirEnvioFora$1.apply(this,a)}
 var ENV_ATUAL=null;
 document.addEventListener("click",async e=>{const t=e.target;if(!t||!t.closest)return;const o=ENV_ATUAL;
   if(t.closest("[data-envwa]")){uso("enviar_whatsapp");setTimeout(()=>{if($(".sheet .env"))closeLayer()},400);return}

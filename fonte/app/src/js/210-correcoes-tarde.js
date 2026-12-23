@@ -81,7 +81,6 @@ document.addEventListener("click",e=>{try{const ab=$("#layer .mat-aap");if(!ab)r
 
 /* ===== 12. rede lenta, primeira visita: a manchete já estava na tela havia mais de 2 s (o 121 desenhou cedo) quando o app ficou pronto:
    quem já está lendo não é interrompido pelo guia em tela cheia; aparece um convite pequeno para ver o guia ===== */
-{const _at=abrirTour;abrirTour=function(nome){try{if(nome===""&&!S.uid&&!CT210.tourSim&&window.__f4&&performance.now()-window.__f4.t>2000&&$("#v-capa .cpi-man")&&!$("#layer").innerHTML){ct210GuiaChip();return}}catch(e){}return _at.apply(this,arguments)}}
 function ct210GuiaChip(){if(document.getElementById("ct210gc"))return;const d=document.createElement("div");d.id="ct210gc";d.className="ct210-gc";d.setAttribute("role","status");
   d.innerHTML=`<button type="button" class="ct210-gcb" data-ct210gv>Primeira vez aqui? Veja como funciona</button><button type="button" class="ct210-gcx" data-ct210gx aria-label="Fechar">×</button>`;
   /* 20/11 (testador): o balão ficava fixo em cima do título da manchete; agora é uma linha no alto da Capa, sem cobrir texto,
@@ -96,7 +95,6 @@ window.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
 /* ===== 13. Conversas: mensagem escrita e não enviada aparece na lista como "Rascunho: …" ===== */
 function ct210Rascs(){try{if(!S.uid||THREAD)return;const o=rs108Le();document.querySelectorAll("#v-msgs [data-thread]").forEach(b=>{const t=String(o["dm:"+b.dataset.thread]||"").trim(),pv=b.querySelector(".dm-pv");if(!pv)return;
   if(t){if(!pv.dataset.ct210)pv.dataset.ct210=pv.textContent;pv.innerHTML=`<em class="ct210-rasc">Rascunho:</em> ${esc(t.replace(/\s+/g," ").slice(0,60))}`}else if(pv.dataset.ct210){pv.textContent=pv.dataset.ct210;delete pv.dataset.ct210}})}catch(e){}}
-{const _rm=renderMsgs;renderMsgs=function(){const r=_rm.apply(this,arguments);ct210Rascs();return r}}
 
 /* ===== 14. Entrar: o aviso do "Esqueci a senha" (ex.: "Falta o @") some assim que o e-mail muda ou ao tocar em Entrar ===== */
 function ct210EsqLimpa(){try{document.querySelectorAll("#layer #lesq").forEach(p=>{if(/^(Falta o @|Escreva o seu e-mail|Confira o e-mail)/.test(p.textContent.trim())){p.textContent="";p.hidden=true}})}catch(e){}}
@@ -112,7 +110,6 @@ document.addEventListener("submit",e=>{if(e.target&&e.target.id==="lform")ct210E
       return m&&+m[2]!==dia?["Variação "+ab,String(x.variacao)]:it})})}catch(e){}return n}}
 
 /* ===== 16. Busca em celular estreito (até 360 px): placeholder curto, sem cortar no meio da palavra ===== */
-{const _rv=renderBuscaView;renderBuscaView=function(){const r=_rv.apply(this,arguments);try{const i=$("#bvq");if(i&&innerWidth<=360)i.placeholder="Buscar"}catch(e){}return r}}
 
 /* ===== 17. Perfil escondido: a cópia dos próprios posts fica com outro id fora do Perfil (o id "p-u:…" é só do Feed) ===== */
 function ct210IdsPerfil(){try{const me=document.getElementById("v-me");if(!me)return;const ver=VIEW==="me";
@@ -186,6 +183,3 @@ window.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target
   sec.querySelectorAll("[data-ct210lado]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));const v=sec.querySelector(".ct210-ld-v");if(v)v.innerHTML=ct210LadoCorpo(p,k);try{uso("lados_materia")}catch(_){}},true);
 
 /* ===== 25 (noite). Feed: o título do cartão já segue a lente escolhida; agora ganha a mesma marquinha discreta da Capa ===== */
-{const _ct=vn112CtNt;vn112CtNt=function(h,p){const r=_ct.apply(this,arguments);try{const v=versao(p,lente());if(!v||!v.tem)return r;
-  const a=typeof r==="string"?vn112Tp(r):r;const t=a&&a.querySelector(":scope>.vn-tit button");if(t&&!t.querySelector(".cp-lado"))t.insertAdjacentHTML("afterbegin",`<em class="cp-lado ${v.lado}" role="img" aria-label="Versão da ${v.lado}"></em>`);
-  return typeof r==="string"?a.outerHTML:a}catch(e){return r}}}

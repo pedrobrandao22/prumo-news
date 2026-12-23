@@ -23,7 +23,6 @@ _vp156Ult=function(){const i=fd167Ult();return i&&i.pid};
 /* ---- círculos do topo: a ilustração sem a etiqueta do canto (o círculo já tem o título) ---- */
 function fd167SemEtiqueta(root){try{(root||document).querySelectorAll(".vn-tl svg text.t").forEach(t=>{if(+t.getAttribute("y")>34)return;
   const a=t.previousElementSibling;if(a&&a.tagName.toLowerCase()==="rect"&&+a.getAttribute("y")<=16&&+a.getAttribute("height")<=24)a.remove();t.remove()})}catch(e){}}
-{const _tl167=vn112Tiles;vn112Tiles=function(){const r=_tl167.apply(this,arguments);fd167SemEtiqueta(document.getElementById("secs"));return r}}
 
 /* ---- ao fechar um giro, a fileira do topo fica na mesma posição (antes rolava para centrar o círculo aberto) ---- */
 var FD167_FILA=null;

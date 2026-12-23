@@ -144,19 +144,12 @@ function bu154Nada(q){const qd=bu154QuisDizer(q);const sug=(typeof sugestoes==="
     ${sug.length?`<p class="bu154-sh">Assuntos desta edição</p><div class="bv-chips bu154-sug">${sug.map(t=>`<button type="button" class="chipb" data-bu154q="${esc(t)}">${esc(t)}</button>`).join("")}</div>`:""}</div>`}
 
 /* ===== a busca em si (o "#tag" continua no 111) ===== */
-{const _br=buscaRes;buscaRes=function(q){const s=String(q||"").trim();if(s.charAt(0)==="#")return _br.apply(this,arguments);
-  if(!FEED)return `<p class="hint">As notícias ainda não carregaram. Verifique a conexão.</p>`;
-  try{const R=bu154Coleta(s);if(R&&R.n)return bu154Html(R,s);
-    /* nada: se a palavra mais parecida acha algo, mostra já o resultado dela */
-    const qd=bu154QuisDizer(s);if(qd&&qd!==s){const R2=bu154Coleta(qd);if(R2&&R2.n)return `<p class="bu154-corr">Nada para “${esc(s)}”. Mostrando resultados para <b>“${esc(qd)}”</b>.</p>`+bu154Html(R2,qd)}
-    return bu154Nada(s)}catch(e){return _br.apply(this,arguments)}}}
 
 /* "Perfis abertos" (125) chegam depois: não deixar "Nada encontrado" em cima de um perfil achado */
 if(typeof qa125BusPoe==="function"){const _qp=qa125BusPoe;qa125BusPoe=function(){const r=_qp.apply(this,arguments);try{const out=$("#bvres"),b=out&&out.querySelector(".bu154-nada .bu154-nt");
   if(b&&out.querySelector(".qa125-bus")){const q=(($("#bvq")||{}).value||"").trim();b.textContent=`Nenhuma notícia com “${q}”.`}}catch(e){}return r}}
 
 /* campo: sem conta não há pessoas para achar */
-{const _rv=renderBuscaView;renderBuscaView=function(){const r=_rv.apply(this,arguments);try{const i=$("#bvq");if(i&&!S.uid)i.placeholder=innerWidth<400?"Buscar notícias":"Buscar notícia ou assunto"}catch(e){}return r}}
 
 /* ===== 6. "Assuntos desta edição" ===== */
 function bu154Assuntos(){const ps=visiveis();const L=lente();const sem=s=>bu154N(s).replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
@@ -167,10 +160,6 @@ function bu154Assuntos(){const ps=visiveis();const L=lente();const sem=s=>bu154N
     /* sem subtema: vão junto, sem o rótulo "Outros"; se a seção só tem um grupo, nem rótulo */
     const um=ks.length+(soltas.length?1:0)<=1;
     return `<div class="bv-g"><b><i style="background:${secCor(s.id)}"></i>${esc(s.nome)}</b>${ks.map(k=>`${um?"":`<span class="bv-sub">${esc(k)}</span>`}${subs[k].map(it).join("")}`).join("")}${soltas.length?`${um?"":`<span class="bv-sub">Mais de ${esc(s.nome)}</span>`}${soltas.map(it).join("")}`:""}</div>`}).join("")}
-{const _bt=buscaTemas;buscaTemas=function(){const r=_bt.apply(this,arguments);try{if(!FEED)return r;const tp=document.createElement("template");tp.innerHTML=r;
-    const h=[...tp.content.querySelectorAll(".bv-sec>h3")].find(x=>x.textContent==="Assuntos desta edição");if(!h)return r;
-    const novo=document.createElement("template");novo.innerHTML=`<div class="bv-sec"><h3>Assuntos desta edição</h3>${bu154Assuntos()}</div>`;h.parentElement.replaceWith(novo.content);
-    const d=document.createElement("div");d.appendChild(tp.content);return d.innerHTML}catch(e){return r}}}
 
 /* ===== toques ===== */
 function bu154Rodar(q){const i=$("#bvq");if(!i)return;i.value=q;i.dispatchEvent(new Event("input",{bubbles:true}));try{i.blur()}catch(e){}window.scrollTo(0,0)}
