@@ -31,7 +31,7 @@ for (const [nome, l] of Object.entries(por)) { const ds = l.filter(e => e.tipo =
   if (ds.length > 1) R.duplas.push({ nome, onde: ds.map(d => ({ f: d.f, ini: d.ini, fim: d.fim })) });
   const iu = l.map(e => e.tipo).lastIndexOf('substitui'); const toco = e => e.tipo === 'decl' && e.fim - e.ini <= ('function ' + nome + '(){}').length; /* toco deixado pelo passo 2 não conta */
   if (ds.length && iu > 0 && l.slice(0, iu).some(e => !toco(e))) R.substituidas.push({ nome, antes: l.slice(0, iu).filter(e => !toco(e)).map(e => ({ f: e.f, tipo: e.tipo, ini: e.ini, fim: e.fim, corpo: e.corpo, so: e.so })), vale: l[iu].f, depois: l.slice(iu + 1).length });
-  const emb = l.filter(e => e.tipo === 'embrulha').length; if (emb >= 1) R.pilhas.push({ nome, camadas: emb, arquivos: l.map(e => e.f.slice(0, 3)) }) }
+  const emb = l.filter(e => e.tipo === 'embrulha').length; if (emb >= 1) R.pilhas.push({ nome, camadas: emb, arquivos: l.map(e => e.f.slice(0, 3)), versoes: l.map(e => ({ f: e.f, tipo: e.tipo, ini: e.ini, fim: e.fim, corpo: e.corpo, salvo: e.salvo || null, so: e.so })) }) }
 R.pilhas.sort((a, b) => b.camadas - a.camadas);
 if (process.argv.includes('--json')) console.log(JSON.stringify(R));
 else { const b = l => l.reduce((t, x) => t + (x.fim - x.ini), 0);

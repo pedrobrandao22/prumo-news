@@ -97,10 +97,6 @@ setInterval(()=>{if(document.hidden)return;const vs=document.querySelectorAll("#
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".upost [data-upsom]");if(!b)return;e.stopPropagation();e.preventDefault();const v=b.closest(".up-sl").querySelector(".up-vid");if(!v)return;
   const ligar=v.muted;document.querySelectorAll("#posts .up-vid").forEach(x=>{x.muted=true});document.querySelectorAll("#posts [data-upsom]").forEach(x=>x.textContent="🔇");v.muted=!ligar;b.textContent=ligar?"🔊":"🔇";if(ligar)v.play().catch(()=>{})},true);
 /* links assinados dos vídeos, e limpeza ao apagar */
-{const _pa63=pubAssinar;pubAssinar=async function(){const r=await _pa63.apply(this,arguments);try{const now=Date.now(),falta=[];pubVisiveis().forEach(x=>{const p=x.estilo&&x.estilo.video;if(p){const c=PUB.urls[p];if(!c||c.exp<now+600e3)falta.push(p)}});
-  if(falta.length){const q=await SB.storage.from("videos").createSignedUrls(falta,6*3600);(q.data||[]).forEach(d=>{if(d&&d.signedUrl)PUB.urls[d.path]={u:d.signedUrl,exp:now+6*3600e3}})}}catch(e){}return r}}
-{const _ap63=pubApagar;pubApagar=async function(id){const x=pubDe(id),vp=x&&x.estilo&&x.estilo.video;const r=await _ap63.apply(this,arguments);if(r&&vp)try{await SB.storage.from("videos").remove([vp])}catch(e){}return r}}
-{const _lm63=pubLimparMeus;pubLimparMeus=async function(){const now=Date.now();const vs=PUB.itens.filter(x=>x.autor===S.uid&&x.tipo==="story"&&(x.expira||0)<now&&x.estilo&&x.estilo.video).map(x=>x.estilo.video);const r=await _lm63.apply(this,arguments);if(vs.length)try{await SB.storage.from("videos").remove(vs)}catch(e){}return r}}
 /* mensagens de erro do vídeo no story */
 {const _vs63=edVidStory;edVidStory=async function(){try{return await _vs63.apply(this,arguments)}catch(e){window.__vErr=String(e&&e.message)==="SEM_VIDEOS"?"Os vídeos ainda não estão ligados no Prumo (falta rodar o SQL novo).":String(e&&e.message)==="GRANDE"?"O vídeo ficou grande demais. Corte um trecho menor.":null;setTimeout(()=>{window.__vErr=null},4000);throw e}}}
 

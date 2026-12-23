@@ -12,7 +12,6 @@ async function destCarregar(u){if(!(await v5Testa()))return [];try{const r=await
   ds.forEach(d=>{d.stories=d.itens.map(i=>by[i]).filter(Boolean)});DEST[u]=ds.filter(d=>d.stories.length||d.dono===S.uid);await pubAssinaLista(st);return DEST[u]}catch(e){return DEST[u]||[]}}
 function destCapa(){}
 /* lista especial no visualizador de stories ("_u:~…") */
-{const _sd70=pubStoriesDe;pubStoriesDe=function(u){if(String(u).charAt(0)==="~")return (ST&&ST._lista)||[];return _sd70.apply(this,arguments)}}
 
 function stLista(lista,i,nome,chave){if(!lista.length)return;if($("#layer").innerHTML)closeLayer();ST={sec:"_u:~"+chave,ids:lista.map(x=>"us:"+x.id),itens:lista,i:Math.max(0,i||0),ordem:[],_lista:lista,_nome:nome,_chave:chave};drawStory()}
 async function abrirDestaque(id,u){const d=(DEST[u]||[]).find(x=>x.id===id);if(!d||!d.stories.length){if(d&&u===S.uid)toast("Este destaque está vazio.");return}uso("destaque_perfil");stLista(d.stories,0,d.nome,"d"+id)}
@@ -25,10 +24,6 @@ function arqDesenha(){const el=$("#layer .pfv-arq");if(!el)return;const l=ARQ||[
   el.innerHTML=`<div class="pfv-h"><button type="button" class="icbtn" data-pfvolta aria-label="Voltar"><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b>Arquivo de giros<small>só você vê</small></b><span class="sp"></span></div>
     <div class="pfv-sc">${ARQ===null?`<p class="hint" style="padding:20px">Carregando…</p>`:!l.length?`<div class="pf-vz"><b>Nenhum giro ainda</b><span>Seus giros ficam guardados aqui depois das 24 horas (por 30 dias, ou para sempre se estiverem num destaque).</span></div>`:`<div class="pf-grade arq-grade">${l.map((x,i)=>{const f=x.fotos[0]&&pubUrl(x.fotos[0]);const d=new Date(x.at);const lab=d.toLocaleDateString("pt-BR",{day:"numeric",month:"short"});const novo=lab!==dia;dia=lab;
       return `<button type="button" class="pf-t arq-t" data-arqi="${i}">${f?`<img src="${pubSrc(f)}" alt="" loading="lazy">`:`<span class="pf-tx" style="background:${pubFundo(x.estilo&&x.estilo.fundo)}">${esc(String(x.texto||"").slice(0,60))}</span>`}${novo?`<i class="arq-d"><b>${d.getDate()}</b>${esc(d.toLocaleDateString("pt-BR",{month:"short"}).replace(".",""))}</i>`:""}${x.estilo&&x.estilo.video?`<i class="pf-ic">▶</i>`:""}${(x.expira||0)>Date.now()?`<i class="arq-ativo">no ar</i>`:""}</button>`}).join("")}</div>`}</div>`}
-{const _lm70=pubLimparMeus;pubLimparMeus=async function(){if(V5.on===null)await v5Testa();if(!V5.on)return _lm70.apply(this,arguments);
-  /* com o SQL v5: guarda 30 dias no arquivo; o que está em destaque fica para sempre */
-  if(!DEST[S.uid])await destCarregar(S.uid);const emDest=new Set((DEST[S.uid]||[]).flatMap(d=>d.itens||[]));const lim=Date.now()-30*864e5;
-  const velhos=PUB.itens.filter(x=>x.autor===S.uid&&x.tipo==="story"&&(x.expira||0)<lim&&!emDest.has(x.id));for(const x of velhos)await pubApagar(x.id,true)}}
 /* editar a legenda, fixar */
 async function pubEditar(id,txt){const x=pubDe(id);if(!x)return;const r=await SB.from("publicacoes").update({texto:txt}).eq("id",id);if(r&&r.error){toast("Não deu para salvar agora.");return}x.texto=txt;x.editado=Date.now();toast("Legenda atualizada");
   const el=document.getElementById("p-u:"+id);if(el){try{el.outerHTML=pubPostHTML(x);const n=document.getElementById("p-u:"+id);if(n){wireTracks(n);updateSocial("u:"+id)}}catch(e){}}if(typeof avisarMencoes==="function"&&txt)pubAvisarMencoes(id,txt,"post")}

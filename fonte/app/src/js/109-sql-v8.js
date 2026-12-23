@@ -55,7 +55,6 @@ async function fp8Salvar(b){if(!FP8)return;if(b)b.disabled=true;let p=null;
 async function fp8Tirar(b){if(b)b.disabled=true;try{await fp8Grava(null);closeLayer();toast("Foto removida")}catch(e){if(b)b.disabled=false;toast("Não deu para remover agora.")}}
 
 /* ===== 2. arquivar post ===== */
-{const _pv8=pubVisiveis;pubVisiveis=function(){return _pv8.apply(this,arguments).filter(x=>!x.arquivado)}}
 var ARQ8=null;
 /* menu ⋯ do próprio post: Arquivar / Mostrar no perfil (antes de "Apagar post") */
 document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;const b=t.closest("[data-umenu]");if(!b||!V8.on)return;

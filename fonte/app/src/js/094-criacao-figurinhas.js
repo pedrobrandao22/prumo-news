@@ -135,8 +135,6 @@ function fg2Hora(f){const d=new Date();try{if(f===1)return d.toLocaleDateString(
 {const _fh=edFigHTML;edFigHTML=function(e){if(e&&e.t==="img"&&e.ft)return fg2ImgHTML(e);let h=_fh.apply(this,arguments);const c=fg2CorN(e);if(c&&h)h=h.replace('class="fg-c ',`class="fg-c fgc-${c} `);return h}}
 {const _eh=edElHTML;edElHTML=function(e){let h=_eh.apply(this,arguments);const c=fg2CorN(e);if(c&&e.t==="enq")h=h.replace('class="ce-enq"',`class="ce-enq fgc-${c}"`);return h}}
 {const _ie=edItemExtra;edItemExtra=(e,o)=>{o=_ie(e,o);const c=fg2CorN(e);if(c&&FG2_COM_COR.includes(e.t))o.cor=c;if(e.t==="enq"){o.q=String(e.q||"").slice(0,80);o.o=(e.o||[]).slice(0,4).map(x=>String(x).slice(0,24))}return o}}
-{const _pl=pubLimpa;pubLimpa=function(x){const es=x&&x.estilo,cs=es&&!es.__ok&&Array.isArray(es.itens)?es.itens.slice(0,12).map(e=>e&&typeof e==="object"&&e.t!=="texto"?e.cor:null):null;const r=_pl.apply(this,arguments);
-  try{if(cs&&x.estilo&&Array.isArray(x.estilo.itens))x.estilo.itens.forEach((e,i)=>{const n=Math.floor(+cs[i]);if(e&&FG2_COM_COR.includes(e.t)&&n>=1&&n<FG2_NCORES)e.cor=n})}catch(e){}return r}}
 /* enquete no story publicado: até 4 opções e com cor (as chaves dos votos são as mesmas de antes) */
 function fg2EnqVivo(x,e,n){const key=n?"us:"+x.id+"#e"+n:"us:"+x.id,vs=votosDe(key),mv=meuVoto(key),os=(Array.isArray(e.o)?e.o:[]).slice(0,4),fora=mv!=null&&!(S.uid in vs);
   const tot=Object.keys(vs).length+(fora?1:0),cont=os.map((_,i)=>Object.values(vs).filter(v=>v===i).length+(fora&&mv===i?1:0)),res=mv!=null||x.autor===S.uid,c=fg2CorN(e);

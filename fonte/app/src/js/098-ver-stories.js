@@ -43,9 +43,6 @@ const vs98TxtVis=n=>n?`Visto por ${n}`:"Ninguém viu ainda";
 const vs98Avs=vs=>(vs||[]).slice(0,3).map(v=>avatar(v.uid)).join("");
 
 /* contagem de quem viu: pinta a pilha de rostos */
-pubContaVistos=async function(id){try{const r=await SB.from("pub_vistos").select("uid,at").eq("pub",id);if(r.error)return;
-  VS98_VIS[id]=(r.data||[]).filter(v=>v.uid!==S.uid).sort((a,b)=>+b.at-+a.at);const b=$(`#layer [data-usvistos="${CSS.escape(id)}"]`);if(!b)return;
-  const n=b.querySelector(".vs98-n"),av=b.querySelector(".vs98-avs");if(n)n.textContent=vs98TxtVis(VS98_VIS[id].length);else{const s=b.querySelector("span");if(s)s.textContent=vs98TxtVis(VS98_VIS[id].length)}if(av)av.innerHTML=vs98Avs(VS98_VIS[id])}catch(e){}};
 
 /* respostas às figurinhas (enquete, quiz, slider) e perguntas, por pessoa */
 function vs98Respostas(x){const it=(x&&x.estilo&&Array.isArray(x.estilo.itens))?x.estilo.itens:[];let ne=0;const out={};const add=(u,t)=>{if(t)(out[u]=out[u]||[]).push(t)};

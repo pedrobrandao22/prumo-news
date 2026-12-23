@@ -101,8 +101,6 @@ function sg181Pf(root,u){if(!root||!sg181On()||!u)return;
   /* 20/11 (testador): agora que é só "seguir", o perfil de quem segue você não dizia isso */
   try{const pf=CS123.perf[u];if(u!==S.uid&&pf&&pf.me_segue&&!SG181.fech.has(u)&&!root.querySelector(".sg181-sv")){const nm=root.querySelector(".pf-nome,.vn-pf-nome,.vn-pf-n b,h2");if(nm)nm.insertAdjacentHTML("afterend",`<span class="sg181-sv">Segue você</span>`)}}catch(e){}}
 /* posts no perfil: os de quem você vê (o banco já só entrega o que pode), não só os de quem você segue */
-{const _pv=pubVisiveis;pubVisiveis=function(){if(!SG181.todos||SG181.on!==true)return _pv.apply(this,arguments);const now=Date.now();
-  return PUB.itens.filter(x=>x&&(x.autor===S.uid||!x.arquivado)&&(x.tipo!=="story"||(x.expira||0)>now))}}
 /* o seu perfil: números, pedidos para seguir (perfil fechado) e sem amizades */
 function sg181PedHTML(){const l=SG181.rec.filter(x=>!(S.bloq||[]).includes(x.uid));if(!l.length)return "";
   return `<div class="card amg sg181-ped"><span class="amg-t">${l.length===1?"Pedido para seguir você":l.length+" pedidos para seguir você"}</span><ul class="amgl">${l.map(x=>`<li><button type="button" class="amg-r cs123-lr" data-cs123perfil="${esc(x.uid)}">${avatar(x.uid)}<span class="amg-n"><b>${esc(nomeDe(x.uid))}</b></span></button><button type="button" class="btn amg-b" data-sg181sim="${esc(x.uid)}">Aprovar</button><button type="button" class="btn ghost amg-b" data-sg181nao="${esc(x.uid)}">Recusar</button></li>`).join("")}</ul></div>`}
@@ -132,7 +130,6 @@ if(typeof pb136Quem==="function"){const _q=pb136Quem;pb136Quem=function(id){cons
   const v=x.publico==="publico"?"publico":x.publico==="seguidores"?"seguidores":"amigos";
   const op=(k,t,d)=>`<button type="button" role="radio" data-pb136qv="${k}" data-id="${esc(id)}" aria-checked="${v===k}">${t}<span>${d}</span></button>`;
   sheet("Quem pode ler",`<div class="opt pb136-quem" role="radiogroup" aria-label="Quem pode ler">${op("amigos","Membros do Prumo","Qualquer pessoa com conta no Prumo")}${op("seguidores","Quem me segue","Só os seus seguidores")}${op("publico","Qualquer pessoa (link aberto)","Página aberta, sem conta; liga a newsletter")}</div><p class="hint">${esc(PB136_TX)}</p>`)}}
-{const _pl=pubLimpa;pubLimpa=function(x){const p=x&&x.publico;const r=_pl.apply(this,arguments);if(p==="todos"&&x)x.publico="todos";return r}}
 
 /* ===== 6. conversas: quem não pode receber mensagem ===== */
 function sg181DmAviso(){const v=$("#v-msgs"),u=typeof THREAD!=="undefined"?THREAD:null;if(!v)return;

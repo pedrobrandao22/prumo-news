@@ -30,8 +30,6 @@ function qa125VeReac(u,x){return !!u&&(ehVisivel(u)||!!(x&&u===x.autor)||qa125Co
 
 /* ===== 4. textos ===== */
 const qa125Prim=u=>String(nomeDe(u)||"").split(" ")[0];
-{const _pe=pubEnviar;pubEnviar=function(x){const r=_pe.apply(this,arguments);try{if(x&&x.publico==="seguidores"){const h=document.querySelector("#layer .sheet .hint, #layer2 .sheet .hint");
-  if(h&&document.querySelector("#pick"))h.textContent=x.autor===S.uid?"Seus amigos e quem segue você conseguem abrir o post.":`Só quem é amigo de ${qa125Prim(x.autor)} ou segue ${qa125Prim(x.autor)} consegue abrir o post.`}}catch(e){}return r}}
 {const _vm=vn112Menu;vn112Menu=function(k,id){const r=_vm.apply(this,arguments);try{const a=vn112Alvo(k,id);if(a&&a.x&&a.x.publico==="seguidores"&&a.x.autor!==S.uid){
   const s=document.querySelector("[data-vnrpja] span");if(s)s.textContent=`Só aparece para quem também pode ver o post de ${qa125Prim(a.x.autor)} (amigos ou seguidores)`}}catch(e){}return r}}
 /* De perto (cabeçalho próprio do 117) também mostra "seguidores" quando o post é para seguidores */
