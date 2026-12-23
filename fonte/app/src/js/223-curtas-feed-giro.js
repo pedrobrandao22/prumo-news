@@ -57,11 +57,6 @@ function ct223Lista(){try{if(!CT223.feed)return;const x=document.getElementById(
 function ct223Quadros(){return ct222Lista().filter(b=>b.texto).sort((x,y)=>(+y.veiculos||0)-(+x.veiculos||0)||(tms(y.hora)||0)-(tms(x.hora)||0)).slice(0,15).map(b=>({id:"ct:"+ct223Hash(b.url),b}))}
 function ct223Vistos(){try{return new Set(JSON.parse(localStorage.getItem("prumo-curtas-vistas")||"[]"))}catch(e){return new Set()}}
 function ct223Viu(id){try{const v=ct223Vistos();v.add(id);localStorage.setItem("prumo-curtas-vistas",JSON.stringify([...v].slice(-120)))}catch(e){}}
-{const _il223=igLista;igLista=function(sec){if(sec==="_mais"){const fr=CT223.giro?ct223Quadros():[];return {ps:fr,itens:fr}}return _il223.apply(this,arguments)}}
-{const _sp223=stPs;stPs=function(){if(ST&&ST.sec==="_mais")return ST.itens||[];return _sp223.apply(this,arguments)}}
-{const _in223=igNomeSt;igNomeSt=function(sec){return sec==="_mais"?"Mais notícias":_in223.apply(this,arguments)}}
-{const _so223=storyOrdem;storyOrdem=function(){const L=_so223.apply(this,arguments);try{if(CT223.giro&&L.length>1&&!L.includes("_mais")&&ct223Quadros().length)return L.concat(["_mais"])}catch(e){}
-  if(ST&&ST.sec==="_mais"&&!L.includes("_mais"))return L.concat(["_mais"]);return L}}
 function ct223Desenha(){const fr=(ST.itens||[])[ST.i];if(!fr)return closeLayer();const b=fr.b,vazioS=!$("#layer").innerHTML,f=ct223Foto(b),sec=b.secao||"politica",cor=secCor(sec);
   ct223Viu(fr.id);ST.palavras=(b.titulo+" "+b.texto).split(/\s+/).length;
   const nf=(()=>{try{return nomeFonte(b.fonte)}catch(e){return String(b.fonte||"")}})();

@@ -1,14 +1,15 @@
 /* ---------- Etapa 46: comentar pelo story, telas de gráfico, destaques, pré-carga e cubo no dedo ---------- */
 /* ===== telas de gráfico/números/linha do tempo ===== */
-function igVisDe(p){const vs=(p&&p.visuais)||[];return vs.find(v=>v.tipo==="grafico"&&(v.itens||[]).length>=2&&(v.itens||[]).every(i=>typeof i.valor==="number"))||vs.find(v=>v.tipo==="numeros"&&(v.itens||[]).length>=2)||vs.find(v=>v.tipo==="linha_do_tempo"&&(v.itens||[]).length>=3)||null}
+function igVisDe(...a){
+  /* 058 */ const igVisDe$0=function(p){const vs=(p&&p.visuais)||[];return vs.find(v=>v.tipo==="grafico"&&(v.itens||[]).length>=2&&(v.itens||[]).every(i=>typeof i.valor==="number"))||vs.find(v=>v.tipo==="numeros"&&(v.itens||[]).length>=2)||vs.find(v=>v.tipo==="linha_do_tempo"&&(v.itens||[]).length>=3)||null};
+  /* 110 */ const igVisDe$1=function(p){try{const g=((p&&p.visuais)||[]).find(v=>v&&v.tipo==="grafico"&&acvTrata(v)&&acvGrafico(v));if(g)return g}catch(e){}return igVisDe$0.apply(this,arguments)};
+  return igVisDe$1.apply(this,a)}
 function igComVis(ps){const out=[];ps.forEach(p=>{out.push(p);if(igVisDe(p))out.push({...p,id:p.id+"#v",__vis:true})});return out}
 
-{const _sp46=stPs;stPs=function(){if(ST&&ST.sec&&String(ST.sec).indexOf("_h:")===0)return ST.itens||[];if(ST&&ST.sec==="_ag")return _sp46.apply(this,arguments);
-  return (ST.ids||[]).map(id=>{if(/#v$/.test(id)){const p=pautaById(id.slice(0,-2));return p?{...p,id,__vis:true}:null}return pautaById(id)}).filter(Boolean)}}
-{const _is46=igSet;igSet=function(sec,pos){const n=_is46.apply(this,arguments);if(pos==="novo"&&sec!=="_ult"&&sec!=="_ag"){const ps=stPs();let k=ps.findIndex(p=>!p.__vis&&!SEEN.has(seenKey(p)));ST.i=k<0?0:k}return n}}
 openSecStory=function(sec){uso("story");ST={sec,ordem:secsStory().map(s=>s.id)};igSet(sec,"novo");drawStory()};
 function igNum(v,c){return Number(v).toLocaleString("pt-BR",{minimumFractionDigits:c,maximumFractionDigits:c})}
-function igVisHTML(v){const t=`<span class="sgv-t">${esc(v.titulo||"")}</span>`;
+function igVisHTML(...a){
+  /* 058 */ const igVisHTML$0=function(v){const t=`<span class="sgv-t">${esc(v.titulo||"")}</span>`;
   if(v.tipo==="grafico"){const it=v.itens.slice(0,8),c=typeof v.casas==="number"?v.casas:(it.some(i=>i.valor%1)?1:0),u=v.unidade||"",mx=Math.max(...it.map(i=>Math.abs(i.valor)))||1;
     const fmt=x=>{if(u==="%")return igNum(x,c)+"%";const mo=/^(R\$|US\$|€|£)\s*(.*)$/.exec(u);if(mo)return mo[1]+" "+igNum(x,c)+(mo[2]?" "+mo[2]:"");return igNum(x,c)+(u?" "+u:"")};
     if(v.forma==="colunas"||v.forma==="linha"){const mn=Math.min(...it.map(i=>i.valor)),base=v.forma==="linha"&&mn>0&&mn>mx*.6?mn*.96:0;/* 19/11 tarde: colunas sempre a partir do zero (44, 42 e 40 h não parecem um corte pela metade) */
@@ -16,7 +17,9 @@ function igVisHTML(v){const t=`<span class="sgv-t">${esc(v.titulo||"")}</span>`;
     return t+`<div class="sgv-bar">${it.map((i,k)=>`<div class="${i.destaque?"d":""}" style="--w:${Math.max(3,Math.abs(i.valor)/mx*100).toFixed(1)}%;--k:${k}"><span>${esc(i.rotulo)}</span><p><i></i><b>${esc(fmt(i.valor))}</b></p></div>`).join("")}</div>`+(v.nota?`<small class="sgv-f">${esc(v.nota)}</small>`:"")+(v.fonte?`<small class="sgv-f">Fonte: ${esc(v.fonte)}</small>`:"")}
   if(v.tipo==="numeros")return t+`<div class="sgv-num">${v.itens.slice(0,4).map((i,k)=>`<div style="--k:${k}"><b>${esc(i.valor)}</b><span>${esc(i.rotulo)}</span></div>`).join("")}</div>`+(v.fonte?`<small class="sgv-f">Fonte: ${esc(v.fonte)}</small>`:"");
   if(v.tipo==="linha_do_tempo"){const it=v.itens.slice(-5);return t+`<ol class="sgv-tl">${it.map((i,k)=>`<li style="--k:${k}"><b>${esc(i.quando)}</b><span>${esc(i.texto)}</span></li>`).join("")}</ol>`}
-  return ""}
+  return ""};
+  /* 110 */ const igVisHTML$1=function(v){if(v&&v.tipo==="grafico"&&acvTrata(v)){const h=acvGrafico(v);return h?`<div class="sgv-acv">${h}</div>`:""}return igVisHTML$0.apply(this,arguments)};
+  return igVisHTML$1.apply(this,a)}
 function igDrawVis(p){const ps=stPs();const vsec=ST.sec,base=pautaById(p.id.slice(0,-2))||p,v=igVisDe(base),cor=secCor(secOf(base)),vazioS=!$("#layer").innerHTML;
   const nomeTipo=v.tipo==="grafico"?"Em gráfico":v.tipo==="numeros"?"Em números":"Linha do tempo";
   ST.palavras=12+String(JSON.stringify(v.itens||v.titulo||"")).split(/\s+/).length/2;  /* gráfico do acervo (série, sem itens) não tem v.itens */
@@ -64,8 +67,7 @@ function igDrawDest(){const fr=ST.itens[ST.i];if(!fr)return closeLayer();const p
 window.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("#secs [data-dest]");if(!b)return;e.stopPropagation();(window.comTransicao||((o,f)=>f()))(b.querySelector(".ig-r")||b,()=>destAbrir(b.dataset.dest),".story-in")},true);
 
 /* ===== 1. comentar pelo story ===== */
-storyActs=function(pid){const {likes}=socialOf(pid),mine=!!(S.uid&&likes.includes(S.uid));
-  return `<button type="button" class="sg-a ${mine?"on":""}" data-a="like" aria-pressed="${mine}" aria-label="Curtir">${ICON.like}${likes.length?`<span>${likes.length}</span>`:""}</button><button type="button" class="sg-a" data-a="send" aria-label="Enviar para alguém">${ICON.send}</button>`};
+
 function igCmtChip(pid){const n=socialOf(pid).cm.length;return n?`<button type="button" class="sg-cc" data-a="cmt">${ICON.cmt}<span>${n} ${n===1?"comentário":"comentários"}</span></button>`:""}
 function igRodape(){const sa=$("#layer #s-acts");if(!sa||sa.closest(".sg-f2"))return;const pid=sa.dataset.pid;if(!pid)return;
   const f=document.createElement("div");f.className="s-f sg-f sg-f2";f.dataset.pid=pid;
@@ -73,7 +75,10 @@ function igRodape(){const sa=$("#layer #s-acts");if(!sa||sa.closest(".sg-f2"))re
   sa.replaceWith(f);sa.className="sg-acts";sa.removeAttribute("style");f.querySelector(".sg-bot2").appendChild(sa)}
 
 var IG_DIG=false;
-function igPausa(){if(!ST)return;if(ST.timer){clearTimeout(ST.timer);ST.timer=0;ST.resto=Math.max(800,(ST.fim||0)-Date.now())}const f=$("#layer .bars b");if(f)f.style.animationPlayState="paused"}
+function igPausa(...a){
+  /* 058 */ const igPausa$0=function(){if(!ST)return;if(ST.timer){clearTimeout(ST.timer);ST.timer=0;ST.resto=Math.max(800,(ST.fim||0)-Date.now())}const f=$("#layer .bars b");if(f)f.style.animationPlayState="paused"};
+  /* 077 */ const igPausa$1=function(){const r=igPausa$0.apply(this,arguments);const v=$("#layer .us2-vid");if(v)v.pause();return r};
+  return igPausa$1.apply(this,a)}
 document.addEventListener("focusin",e=>{const i=e.target.closest&&e.target.closest("#layer .sg-rp input");if(!i)return;
   if(precisaConta()){i.blur();return}IG_DIG=true;igPausa();$("#layer .story")?.classList.add("digitando")});
 document.addEventListener("focusout",e=>{const i=e.target.closest&&e.target.closest("#layer .sg-rp input");if(!i)return;setTimeout(()=>{if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".sg-rp"))return;IG_DIG=false;$("#layer .story")?.classList.remove("digitando");if(!$("#layer2")?.innerHTML)storyRetoma()},120)});
@@ -81,10 +86,13 @@ document.addEventListener("input",e=>{const i=e.target.closest&&e.target.closest
 document.addEventListener("submit",async e=>{const fm=e.target.closest&&e.target.closest("#layer .sg-rp");if(!fm)return;e.preventDefault();const inp=fm.querySelector("input"),t=inp.value.trim(),pid=fm.closest(".sg-f2")?.dataset.pid;
   if(!t||!pid||precisaConta())return;inp.value="";fm.classList.remove("tem");inp.blur();
   const ok=await igComentar(pid,t);if(ok)toast("Comentário publicado. Ele aparece na notícia, no Feed.");else{if($("#layer .sg-rp input")&&!$("#layer .sg-rp input").value){$("#layer .sg-rp input").value=t;$("#layer .sg-rp").classList.add("tem")}toast("O comentário não foi salvo. O texto voltou para a caixa.")}},true);
-async function igComentar(pid,t){uso("story_comentario");const cid=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function igComentar(...a){
+  /* 058 */ const igComentar$0=async function(pid,t){uso("story_comentario");const cid=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   const sn=snapById(pid);const v={pid,texto:t,at:Date.now(),snap:sn?{id:pid,titulo:sn.titulo||"",secao:sn.secao||""}:{id:pid}};
   CPEND[S.uid+"\u0001"+cid]={v,t:Date.now()};S.cmts=montarCmts(S._cmtDocs);updateSocial(pid);
-  try{await gravarMapa("comentarios/"+S.uid,"itens",cid,v);return true}catch(err){delete CPEND[S.uid+"\u0001"+cid];S.cmts=montarCmts(S._cmtDocs);updateSocial(pid);return false}}
+  try{await gravarMapa("comentarios/"+S.uid,"itens",cid,v);return true}catch(err){delete CPEND[S.uid+"\u0001"+cid];S.cmts=montarCmts(S._cmtDocs);updateSocial(pid);return false}};
+  /* 067 */ const igComentar$1=async function(pid,t){const ok=await igComentar$0.apply(this,arguments);if(ok)avisarMencoes(pid,t);menFecha();return ok};
+  return igComentar$1.apply(this,a)}
 /* enquanto digita, toques e gestos não mexem no story */
 window.addEventListener("click",e=>{if(!IG_DIG)return;const b=e.target&&e.target.closest&&e.target.closest("#layer .story [data-sgo]");if(b){e.stopPropagation();e.preventDefault();document.activeElement?.blur?.()}},true);
 
@@ -95,10 +103,14 @@ function igPreCarrega(){try{const ps=stPs(),L=storyOrdem(),k=L.indexOf(ST.sec);c
   alvo.forEach(p=>{const q=p&&(p.p||p);const pp=q&&q.id&&pautaById(String(q.id).replace(/#v$/,""));const f=pp&&fotoDe(pp);if(!f||!f.url)return;const u=fotoSrc(f.url);if(IG_PRE.has(u))return;IG_PRE.add(u);const im=new Image();im.decoding="async";im.referrerPolicy="no-referrer";im.src=u})}catch(e){}}
 
 /* ===== 9. cubo que acompanha o dedo ===== */
-function igPrevia(fn){const sv={ml:marcarLida,rs:renderSecs,ph:pushH};const stub=x=>{x.add=function(){return x}};
+function igPrevia(...a){
+  /* 058 */ const igPrevia$0=function(fn){const sv={ml:marcarLida,rs:renderSecs,ph:pushH};const stub=x=>{x.add=function(){return x}};
   [SEEN,ULT_VISTOS,AG_VISTOS,DEST_VISTOS].forEach(stub);marcarLida=()=>{};renderSecs=()=>{};pushH=()=>false;IG_CUBO=true;
-  try{fn()}finally{[SEEN,ULT_VISTOS,AG_VISTOS,DEST_VISTOS].forEach(x=>{delete x.add});marcarLida=sv.ml;renderSecs=sv.rs;pushH=sv.ph;IG_CUBO=false;if(ST){clearTimeout(ST.timer);ST.timer=0}}}
-function igDragIni(d){const st=$("#layer .story"),old=st&&st.querySelector(".story-in");if(!old||REDUZ.matches||!old.animate)return null;
+  try{fn()}finally{[SEEN,ULT_VISTOS,AG_VISTOS,DEST_VISTOS].forEach(x=>{delete x.add});marcarLida=sv.ml;renderSecs=sv.rs;pushH=sv.ph;IG_CUBO=false;if(ST){clearTimeout(ST.timer);ST.timer=0}}};
+  /* 069 */ const igPrevia$1=function(fn){IG_PREVIA=true;try{return igPrevia$0.apply(this,arguments)}finally{IG_PREVIA=false}};
+  return igPrevia$1.apply(this,a)}
+function igDragIni(...a){
+  /* 058 */ const igDragIni$0=function(d){const st=$("#layer .story"),old=st&&st.querySelector(".story-in");if(!old||REDUZ.matches||!old.animate)return null;
   const L=storyOrdem(),k=L.indexOf(ST.sec),nx=L[k+d],W=old.getBoundingClientRect().width;igPausa();
   if(!nx)return {nada:true,d,old,W};
   const r0=old.getBoundingClientRect(),clone=old.cloneNode(true);clone.removeAttribute("id");clone.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));
@@ -106,7 +118,9 @@ function igDragIni(d){const st=$("#layer .story"),old=st&&st.querySelector(".sto
   const st2=$("#layer .story"),nw=st2&&st2.querySelector(".story-in");if(!nw)return null;const rs=st2.getBoundingClientRect();
   clone.style.cssText=`position:absolute;left:${r0.left-rs.left}px;top:${r0.top-rs.top}px;width:${r0.width}px;height:${r0.height}px;margin:0;z-index:5;pointer-events:none`;st2.appendChild(clone);st2.classList.add("sg-cubo");
   const f=nw.querySelector(".bars b");if(f)f.style.animationPlayState="paused";
-  return {d,nx,clone,nw,W,antes,st:st2}}
+  return {d,nx,clone,nw,W,antes,st:st2}};
+  /* 104 */ const igDragIni$1=function(){SS104_GRUPO=true;try{return igDragIni$0.apply(this,arguments)}finally{SS104_GRUPO=false}};
+  return igDragIni$1.apply(this,a)}
 const igTf=(W,a)=>`translateZ(${-W/2}px) rotateY(${a}deg) translateZ(${W/2}px)`;
 function igDragProg(dr,dx){return Math.max(0,Math.min(1,dr.d>0?-dx/dr.W:dx/dr.W))}
 function igDragMove(dr,dx){if(dr.nada){dr.old.style.transform=`translateX(${dx*.25}px)`;return}const pr=igDragProg(dr,dx),s=dr.d;

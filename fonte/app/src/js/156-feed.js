@@ -26,7 +26,6 @@ try{if(typeof VP99_BM==="string")ICON.save=VP99_BM.replace(' aria-hidden="true"'
 /* ---- frases do carrossel e do Em 5 min: sem a que só repete o título ---- */
 {const _fs156=ssFrasesSociais;ssFrasesSociais=function(p,L){const r=_fs156.apply(this,arguments);try{if(!Array.isArray(r)||r.length<2)return r;const tit=versao(p,L).titulo||"";
   const f=r.filter(t=>!fd156IgualTitulo(t,tit));return f.length?f:r}catch(e){return r}}}
-{const _il156=igLinhas;igLinhas=function(p,L){const r=_il156.apply(this,arguments);try{const tit=versao(p,L).titulo||"";return r.filter(t=>!fd156IgualTitulo(t,tit))}catch(e){return r}}}
 
 /* ---- carrossel: a tela que só tinha a fonte vira o pé do gráfico anterior; pontinhos do total real ---- */
 function fd156SoFonte(sl){if(!sl||!sl.classList.contains("pag"))return false;const hs=[...sl.querySelectorAll(".hint")];if(!hs.length)return false;

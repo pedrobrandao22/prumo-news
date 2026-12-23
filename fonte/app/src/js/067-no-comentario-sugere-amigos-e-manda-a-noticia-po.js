@@ -14,5 +14,4 @@ async function avisarMencoes(pid,t){const us=mencionados(t);if(!us.length||!S.ui
 var CMT_PID=null;
 
 document.addEventListener("submit",e=>{const f=e.target;if(!f||f.id!=="cform")return;const t=($("#ctext")?.value||"").trim();if(t&&CMT_PID&&S.uid&&S.membro){const pid=CMT_PID;setTimeout(()=>avisarMencoes(pid,t),50)}menFecha()},true);
-{const _ic53=igComentar;igComentar=async function(pid,t){const ok=await _ic53.apply(this,arguments);if(ok)avisarMencoes(pid,t);menFecha();return ok}}
 

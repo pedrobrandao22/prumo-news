@@ -59,7 +59,6 @@ function ct210Topo(){try{const e=$("#v-capa .cp-ed");if(!e||!FEED)return;const t
 /* ===== 8. círculo de uma editoria no topo do Feed: o giro começa pela notícia que o círculo mostra ===== */
 /* só no toque de verdade no círculo (quem chama openSecStory direto continua começando pela primeira não vista) */
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("#secs [data-sec-story]");CT210.pidAbre=b&&b.dataset.ct210pid||null;if(CT210.pidAbre)setTimeout(()=>{CT210.pidAbre=null},1500)},true);
-{const _is=igSet;igSet=function(sec,pos){const n=_is.apply(this,arguments);try{if(CT210.pidAbre&&pos==="novo"){const k=stPs().findIndex(p=>p&&p.id===CT210.pidAbre&&!p.__vis);CT210.pidAbre=null;if(k>=0)ST.i=k}}catch(e){}return n}}
 
 /* ===== 9. fotos: retrato em pé não vira faixa cortada no rosto; na matéria, retrato pequeno não é esticado ===== */
 var CT230={on:true};

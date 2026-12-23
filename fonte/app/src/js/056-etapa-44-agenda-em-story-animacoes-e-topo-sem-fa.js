@@ -8,10 +8,6 @@ function agPaginas(){let r;try{r=igAgendaItens()}catch(e){return []}const dias={
 function agDiaNome(d){const hoje=hojeSP();if(d===hoje)return "Hoje";if(d===somaDias(hoje,1))return "Amanhã";const x=new Date(d+"T12:00:00Z");const w=x.toLocaleDateString("pt-BR",{weekday:"long",timeZone:"UTC"});return w.charAt(0).toUpperCase()+w.slice(1)}
 function agDataLonga(d){return new Date(d+"T12:00:00Z").toLocaleDateString("pt-BR",{day:"numeric",month:"long",timeZone:"UTC"})}
 
-{const _sp=stPs;stPs=function(){if(ST&&ST.sec==="_ag")return ST.itens||[];return _sp.apply(this,arguments)}}
-
-{const _is=igSet;igSet=function(sec,pos){const n=_is.apply(this,arguments);if(sec==="_ag"&&pos==="novo"){const k=ST.itens.findIndex(x=>!AG_VISTOS.has(x.chave));ST.i=k<0?0:k}return n}}
-
 function agEvHTML(a){const pid=agPid(a),hr=agHoraTxt(a),est=a._d===hojeSP()?agEstado(a):"";
   const inner=`<span class="sga-h">${est==="agora"?`<em class="sga-live"><i></i>Agora</em>`:hr?esc(hr):`<em class="sga-dia">Sem horário</em>`}</span><span class="sga-t">${esc(a.texto)}</span>${pid?`<span class="sga-c" aria-hidden="true">›</span>`:""}`;
   return `<li class="${est}">${pid?`<button type="button" data-stmat="${esc(pid)}">${inner}</button>`:`<div>${inner}</div>`}</li>`}
@@ -46,12 +42,7 @@ function igCubo(d,render){const st=$("#layer .story"),old=st&&st.querySelector("
   clone.animate([{transform:tf(0),filter:"brightness(1)"},{transform:tf(-90*s),filter:"brightness(.55)"}],op);
   const a=nw.animate([{transform:tf(90*s),filter:"brightness(.55)"},{transform:tf(0),filter:"brightness(1)"}],op);
   a.onfinish=a.oncancel=()=>{clone.remove();st2.classList.remove("sg-cubo")}}
-storySec=function(d){if(VIRANDO)return;const L=storyOrdem(),k=L.indexOf(ST.sec),nx=L[k+d];if(!nx){if(d>0)igFechar();return}
-  VIRANDO=true;vibrar(6);igCubo(d,()=>{igSet(nx,"novo");drawStory()});setTimeout(()=>{VIRANDO=false},380)};
-storyGo=function(d){const ps=stPs();const i=ST.i+d;const L=storyOrdem(),k=L.indexOf(ST.sec);
-  if(i<0){const prev=L[k-1];if(!prev){ST.i=0;drawStory();return}VIRANDO=true;igCubo(-1,()=>{igSet(prev,"fim");drawStory()});setTimeout(()=>{VIRANDO=false},380);return}
-  if(i>=ps.length){const nx=L[k+1];if(!nx)return igFechar();VIRANDO=true;igCubo(1,()=>{igSet(nx,0);drawStory()});setTimeout(()=>{VIRANDO=false},380);return}
-  ST.i=i;drawStory()};
+
 /* fechar com animação (e arrastar para baixo acompanha o dedo) */
 function igFechar(){const si=$("#layer .story .story-in");if(!si||REDUZ.matches||!si.animate){closeLayer();return}clearTimeout(ST&&ST.timer);
   const a=si.animate([{transform:getComputedStyle(si).transform==="none"?"none":getComputedStyle(si).transform,opacity:1},{transform:"translateY(24%) scale(.82)",opacity:0}],{duration:200,easing:"cubic-bezier(.4,0,1,1)",fill:"forwards"});

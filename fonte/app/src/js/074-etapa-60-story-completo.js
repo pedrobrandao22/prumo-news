@@ -174,7 +174,6 @@ async function maTroca(u,b){const on=!MA.set.has(u);if(on)MA.set.add(u);else MA.
   catch(e){if(on)MA.set.delete(u);else MA.set.add(u);b.setAttribute("aria-pressed",String(!on));toast("Não deu para salvar agora.")}}
 /* anel verde e selo nos stories para Melhores amigos */
 
-{const _du60=igDrawUser;igDrawUser=function(){const r=_du60.apply(this,arguments);try{const x=ST.itens[ST.i];if(x&&x.publico==="proximos"){const w=$("#layer .story .sg-who span");if(w&&!w.querySelector(".us-ma"))w.insertAdjacentHTML("beforeend",` <i class="us-ma">★ Melhores amigos</i>`)}}catch(e){}return r}}
 /* textos animados no story publicado */
 {const _ui60=usItensHTML;usItensHTML=function(x){const it=(x.estilo&&x.estilo.itens)||[];const txs=it.filter(e=>e.t==="texto");if(!txs.length)return _ui60.apply(this,arguments);
   return _ui60.call(this,{...x,estilo:{...x.estilo,itens:it.filter(e=>e.t!=="texto")}})+txs.map(e=>`<div class="ce-el us-it us-tx" style="left:${e.x*100}%;top:${e.y*100}%;transform:translate(-50%,-50%) rotate(${e.r||0}deg) scale(${e.s||1})">${edTxtHTML({...e,f:String(e.f||"classico").replace(/[^a-z]/g,""),cor:/^#[0-9a-f]{6}$/i.test(e.cor||"")?e.cor:"#ffffff",al:String(e.al||"c").replace(/[^a-z]/g,""),an:String(e.an||"").replace(/[^a-z]/g,""),fd:+e.fd||0,tam:Math.max(.5,Math.min(2.6,+e.tam||1))})}</div>`).join("")}}

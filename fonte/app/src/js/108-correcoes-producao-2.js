@@ -40,7 +40,6 @@ document.addEventListener("submit",e=>{const f=e.target;if(!f)return;if(f.id==="
 function st108Vencidos(){try{if(!S.uid||!S.membro||typeof PUB==="undefined"||!PUB.on||$("#layer .story"))return false;
   return [...document.querySelectorAll("#secs [data-ustory]")].some(b=>{const u=b.dataset.ustory;return u&&u.charAt(0)!=="~"&&!pubStoriesDe(u).length})}catch(e){return false}}
 setInterval(()=>{if(!document.hidden&&st108Vencidos())pubRedesenha()},20e3);
-{const _au108=igAbrirUser;igAbrirUser=function(u){try{if(u&&u!==S.uid&&String(u).charAt(0)!=="~"&&typeof PUB!=="undefined"&&PUB.on&&!pubStoriesDe(u).length){pubRedesenha();toast("Esse giro não está mais disponível.");return Promise.resolve()}}catch(e){}return _au108.apply(this,arguments)}}
 
 /* 6. Atividade: voto na pergunta de um post aparece como voto (não "respondeu ao seu post") */
 
