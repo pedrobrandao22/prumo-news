@@ -1,22 +1,101 @@
 {
- "gerado": "2026-12-24T09:30-03:00",
+ "gerado": "2026-12-24T09:40-03:00",
  "desde": "2026-12-24T06:42-03:00",
  "feed_atualizado_em": "2026-12-24T09:13:00-03:00",
  "resumo": {
-  "manchetes": 272,
-  "assuntos_novos_relevantes": 2,
-  "assuntos_novos": 220,
-  "pautas_com_novidade": 9,
-  "pautas_com_novidade_3_fontes": 1,
-  "pautas_com_relatos": 13,
-  "acionar_itens": 0,
+  "manchetes": 291,
+  "assuntos_novos_relevantes": 3,
+  "assuntos_novos": 234,
+  "pautas_com_novidade": 10,
+  "pautas_com_novidade_3_fontes": 2,
+  "pautas_com_relatos": 14,
+  "acionar_itens": 1,
   "ja_avaliados": 0
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (220 assuntos fora do feed, 13 pautas com relatos)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 3 veículos em 90 min (politica) — hoje só breve",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Datafolha: 35% dos brasileiros esperam governo Lula 4 ruim/péssimo, recorde negativo",
+   "secao": "politica",
+   "n_fontes": 3,
+   "motivo": "assunto novo: 3 veículos em 90 min (politica) — hoje só breve",
+   "chave": [
+    "brasileiros",
+    "datafolha",
+    "esperam",
+    "governo",
+    "indica",
+    "lula",
+    "negativo",
+    "pessimo",
+    "recorde",
+    "ruim",
+    "sera"
+   ],
+   "ja_e_breve": true,
+   "acao": "nova (e tire a breve do mesmo assunto)",
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Datafolha: 35% dos brasileiros esperam governo Lula 4 ruim/péssimo, recorde negativo",
+     "url": "https://www.infomoney.com.br/politica/datafolha-35-dos-brasileiros-esperam-governo-lula-4-ruim-pessimo-recorde-negativo/",
+     "hora": "24/12 09h39",
+     "lide": "O levantamento também revela uma divisão entre os brasileiros sobre a capacidade de Lula de melhorar o desempenho de seu governo"
+    },
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Lula 4 será ruim ou péssimo para 35%, indica Datafolha",
+     "url": "https://oantagonista.com.br/brasil/lula-4-sera-ruim-ou-pessimo-para-35-indica-datafolha/",
+     "hora": "24/12 08h55"
+    },
+    {
+     "veiculo": "Estadão Política",
+     "titulo": "35% dos brasileiros esperam governo Lula 4 ruim ou péssimo, um recorde negativo",
+     "url": "https://www.estadao.com.br/politica/35-dos-brasileiros-esperam-governo-lula-4-ruim-ou-pessimo-um-recorde-negativo/",
+     "hora": "24/12 08h41",
+     "lide": "Índice medido pelo Datafolha é o maior registrado entre presidentes eleitos desde Collor; 43% acreditam que a próxima gestão será ótima ou boa"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
+  {
+   "assunto": "Datafolha: 35% dos brasileiros esperam governo Lula 4 ruim/péssimo, recorde negativo",
+   "secao": "politica",
+   "n_fontes": 3,
+   "fontes": [
+    "antag",
+    "estadao",
+    "im"
+   ],
+   "ja_e_breve": true,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Datafolha: 35% dos brasileiros esperam governo Lula 4 ruim/péssimo, recorde negativo",
+     "url": "https://www.infomoney.com.br/politica/datafolha-35-dos-brasileiros-esperam-governo-lula-4-ruim-pessimo-recorde-negativo/",
+     "hora": "24/12 09h39"
+    },
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Lula 4 será ruim ou péssimo para 35%, indica Datafolha",
+     "url": "https://oantagonista.com.br/brasil/lula-4-sera-ruim-ou-pessimo-para-35-indica-datafolha/",
+     "hora": "24/12 08h55"
+    },
+    {
+     "veiculo": "Estadão Política",
+     "titulo": "35% dos brasileiros esperam governo Lula 4 ruim ou péssimo, um recorde negativo",
+     "url": "https://www.estadao.com.br/politica/35-dos-brasileiros-esperam-governo-lula-4-ruim-ou-pessimo-um-recorde-negativo/",
+     "hora": "24/12 08h41"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-24T09:39-03:00"
+  },
   {
    "assunto": "Jornal elege Kane como melhor jogador do mundo em 2026; Raphinha é o melhor brasileiro do top-100",
    "secao": "esportes",
@@ -113,31 +192,31 @@
    "ultima_iso": "2026-12-24T09:28-03:00"
   },
   {
-   "assunto": "Agência britânica UKMTO relata incidentes envolvendo navio-tanque em Omã",
+   "assunto": "Arsenal deve fazer investida por Vini Jr. e Real Madrid considera empréstimo, diz TV",
    "secao": null,
    "n_fontes": 2,
    "fontes": [
     "im",
-    "valor"
+    "oglobo"
    ],
-   "ja_e_breve": true,
+   "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
      "veiculo": "InfoMoney",
-     "titulo": "Agência britânica UKMTO relata incidentes envolvendo navio-tanque em Omã",
-     "url": "https://www.infomoney.com.br/mundo/agencia-britanica-ukmto-relata-incidentes-envolvendo-navio-tanque-em-oma/",
-     "hora": "24/12 08h46"
+     "titulo": "Arsenal deve fazer investida por Vini Jr. e Real Madrid considera empréstimo, diz TV",
+     "url": "https://www.infomoney.com.br/esportes/arsenal-deve-fazer-investida-por-vini-jr-e-real-madrid-considera-emprestimo-diz-tv/",
+     "hora": "24/12 09h34"
     },
     {
-     "veiculo": "Valor Econômico",
-     "titulo": "Dois petroleiros são atacados na costa de Omã, diz agência britânica",
-     "url": "https://valor.globo.com/mundo/noticia/2026/12/24/dois-petroleiros-so-atacados-na-costa-de-om-diz-agncia-britnica.ghtml",
-     "hora": "24/12 08h32"
+     "veiculo": "O Globo",
+     "titulo": "Arsenal pode voltar à carga por Vini Jr. em janeiro, e Real Madrid admite negociar brasileiro, diz jornal",
+     "url": "https://oglobo.globo.com/esportes/futebol-internacional/noticia/2026/12/24/arsenal-pode-voltar-a-carga-por-vini-jr-em-janeiro-e-real-madrid-admite-negociar-brasileiro-diz-jornal.ghtml",
+     "hora": "24/12 07h29"
     }
    ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-24T08:46-03:00"
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-24T09:34-03:00"
   },
   {
    "assunto": "De monstros a caixões: as tradições de Natal e Ano Novo que vão te surpreender",
@@ -165,6 +244,33 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-24T08:37-03:00"
+  },
+  {
+   "assunto": "Escolhida por Lula para comandar o Ministério da Igualdade Racial, Jack Rocha promete fortalecer ações afirmativas",
+   "secao": "politica",
+   "n_fontes": 2,
+   "fontes": [
+    "estadao",
+    "oglobo"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Escolhida por Lula para comandar o Ministério da Igualdade Racial, Jack Rocha promete fortalecer ações afirmativas",
+     "url": "https://oglobo.globo.com/blogs/sonar-a-escuta-das-redes/post/2026/12/escolhida-por-lula-para-comandar-o-ministerio-da-igualdade-racial-jack-rocha-promete-fortalecer-acoes-afirmativas.ghtml",
+     "hora": "24/12 09h28"
+    },
+    {
+     "veiculo": "Estadão Política",
+     "titulo": "Quem é Jack Rocha, futura ministra da Igualdade Racial?",
+     "url": "https://www.estadao.com.br/politica/jack-rocha-futura-ministra-da-igualdade-racial-foi-deputada-mulher-mais-votada-pelo-es-em-2026/",
+     "hora": "24/12 09h02"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-24T09:28-03:00"
   },
   {
    "assunto": "Frente fria prevista para o Natal não deve derrubar o calor intenso no Brasil",
@@ -248,33 +354,6 @@
    "ultima_iso": "2026-12-24T08:28-03:00"
   },
   {
-   "assunto": "Lula 4 será ruim ou péssimo para 35%, indica Datafolha",
-   "secao": "politica",
-   "n_fontes": 2,
-   "fontes": [
-    "antag",
-    "estadao"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Lula 4 será ruim ou péssimo para 35%, indica Datafolha",
-     "url": "https://oantagonista.com.br/brasil/lula-4-sera-ruim-ou-pessimo-para-35-indica-datafolha/",
-     "hora": "24/12 08h55"
-    },
-    {
-     "veiculo": "Estadão Política",
-     "titulo": "35% dos brasileiros esperam governo Lula 4 ruim ou péssimo, um recorde negativo",
-     "url": "https://www.estadao.com.br/politica/35-dos-brasileiros-esperam-governo-lula-4-ruim-ou-pessimo-um-recorde-negativo/",
-     "hora": "24/12 08h41"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-24T08:55-03:00"
-  },
-  {
    "assunto": "Natal: acompanhe o Papai Noel, ao vivo, na entrega de presentes pelo mundo",
    "secao": null,
    "n_fontes": 2,
@@ -302,40 +381,6 @@
    "ultima_iso": "2026-12-24T08:46-03:00"
   },
   {
-   "assunto": "Onda de calor atinge 15 estados e o DF no Natal; Rio pode ter sensação de 45°C",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "fontes": [
-    "g1",
-    "jp"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Onda de calor atinge 15 estados e o DF no Natal; Rio pode ter sensação de 45°C",
-     "url": "https://jovempan.com.br/brasil/onda-de-calor-atinge-15-estados-e-o-df-no-natal-rio-pode-ter-sensacao-de-45c/",
-     "hora": "24/12 08h07"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Juiz de Fora e cidades da região entram em alerta para onda de calor com grande perigo",
-     "url": "https://g1.globo.com/mg/zona-da-mata/noticia/2026/12/24/juiz-de-fora-e-cidades-da-regiao-entram-em-alerta-para-onda-de-calor-com-grande-perigo.ghtml",
-     "hora": "24/12 08h02"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Ceia em clima de verão: previsão indica máxima de 36°C em Piracicaba e alerta de onda de calor no Natal",
-     "url": "https://g1.globo.com/sp/piracicaba-regiao/noticia/2026/12/24/ceia-em-clima-de-verao-previsao-indica-maxima-de-36c-em-piracicaba-e-alerta-de-onda-de-calor-no-natal.ghtml",
-     "hora": "24/12 06h53"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-24T08:07-03:00",
-   "pid_provavel": "rio-calor-nivel-4-natal"
-  },
-  {
    "assunto": "Quem são os cristãos que não comemoram o Natal?",
    "secao": null,
    "n_fontes": 2,
@@ -361,6 +406,33 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-24T07:31-03:00"
+  },
+  {
+   "assunto": "Richarlison deixa o Tottenham e é anunciado pelo Trabzonspor, da Turquia",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "met",
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Richarlison deixa o Tottenham e é anunciado pelo Trabzonspor, da Turquia",
+     "url": "https://www.metropoles.com/esportes/richarlison-deixa-o-tottenham-e-e-anunciado-pelo-trabzonspor-da-turquia",
+     "hora": "24/12 09h37"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Trabzonspor, time de Salah na Turquia, anuncia contratação de Richarlison",
+     "url": "https://oglobo.globo.com/esportes/futebol-internacional/noticia/2026/12/24/trabzonspor-time-de-salah-na-turquia-anuncia-contratacao-de-richarlison.ghtml",
+     "hora": "24/12 09h06"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-24T09:37-03:00"
   },
   {
    "assunto": "Seleção brasileira inicia contagem regressiva para a Copa com nomes certos e algumas dúvidas",
@@ -456,39 +528,6 @@
    "ultima_iso": "2026-12-24T09:11-03:00"
   },
   {
-   "assunto": "Veja o que abre e o que fecha em Montes Claros no feriado de Natal",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "g1",
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Veja o que abre e o que fecha em Montes Claros no feriado de Natal",
-     "url": "https://g1.globo.com/mg/grande-minas/noticia/2026/12/24/veja-o-que-abre-e-o-que-fecha-em-montes-claros-no-feriado-de-natal.ghtml",
-     "hora": "24/12 09h23"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Natal no DF: confira o que abre e o que fecha nos dias 24 e 25",
-     "url": "https://www.metropoles.com/distrito-federal/natal-no-df-confira-o-que-abre-e-o-que-fecha-nos-dias-24-e-25",
-     "hora": "24/12 07h31"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Natal: veja o que abre e o que fecha na Grande Vitória",
-     "url": "https://g1.globo.com/es/espirito-santo/noticia/2026/12/24/natal-veja-o-que-abre-e-o-que-fecha-na-grande-vitoria.ghtml",
-     "hora": "24/12 06h59"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-24T09:23-03:00"
-  },
-  {
    "assunto": "'Cinco Julias', com Jade Picon, estreia nos cinemas da Paraíba",
    "secao": null,
    "n_fontes": 1,
@@ -568,6 +607,26 @@
    "n_fontes_90min": 0,
    "ultima_iso": "2026-12-24T07:27-03:00",
    "lixo": true
+  },
+  {
+   "assunto": "10 músicas de Natal famosas para entrar no clima da data",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "ex"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "10 músicas de Natal famosas para entrar no clima da data",
+     "url": "https://exame.com/pop/10-musicas-de-natal-famosas-para-entrar-no-clima-da-data/",
+     "hora": "24/12 09h36"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-24T09:36-03:00"
   },
   {
    "assunto": "2027: Otimismo com os pés no chão",
@@ -671,6 +730,26 @@
    "ultima_iso": "2026-12-24T08:21-03:00"
   },
   {
+   "assunto": "Agricultor de 73 anos derruba 277 hectares de vegetação nativa sem licença, admite a culpa e leva multa de 60 mil dólares",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Agricultor de 73 anos derruba 277 hectares de vegetação nativa sem licença, admite a culpa e leva multa de 60 mil dólares",
+     "url": "https://oantagonista.com.br/ladooa/entretenimento/agricultor-de-73-anos-derruba-277-hectares-de-vegetacao-nativa-sem-licenca/",
+     "hora": "24/12 09h33"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-24T09:33-03:00"
+  },
+  {
    "assunto": "Ajustes fiscais robustos ou gastos públicos como solução? Como se divide a nova equipe de Luiz Carlos Trabuco",
    "secao": null,
    "n_fontes": 1,
@@ -711,68 +790,69 @@
    "ultima_iso": "2026-12-24T08:56-03:00"
   },
   {
-   "assunto": "Antes do ESG ganhar força, Nutribras já investia na produção sustentável",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Antes do ESG ganhar força, Nutribras já investia na produção sustentável",
-     "url": "https://valor.globo.com/patrocinado/pulse-brand/noticia/2026/12/24/antes-do-esg-ganhar-forca-nutribras-ja-investia-na-producao-sustentavel-1.ghtml",
-     "hora": "24/12 08h39"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-24T08:39-03:00"
-  },
-  {
-   "assunto": "Anvisa recolhe esmaltes Ki-Beleza e proíbe venda de produto capilar",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Anvisa recolhe esmaltes Ki-Beleza e proíbe venda de produto capilar",
-     "url": "https://www.metropoles.com/saude/anvisa-recolhe-esmaltes-ki-beleza-e-proibe-venda-de-produto-capilar",
-     "hora": "24/12 08h22"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-24T08:22-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Argentina virará polo de inteligência artificial? Depende de acreditar em Milei",
+   "assunto": "Anglo American confirma prolongamento da suspensão de mina de cobre no Chile",
    "secao": "mundo",
    "n_fontes": 1,
    "fontes": [
-    "veja"
+    "im"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Veja",
-     "titulo": "Argentina virará polo de inteligência artificial? Depende de acreditar em Milei",
-     "url": "https://veja.abril.com.br/coluna/mundialista/argentina-virara-polo-de-inteligencia-artificial-depende-de-acreditar-em-milei/",
-     "hora": "24/12 08h00"
+     "veiculo": "InfoMoney",
+     "titulo": "Anglo American confirma prolongamento da suspensão de mina de cobre no Chile",
+     "url": "https://www.infomoney.com.br/mercados/anglo-american-confirma-prolongamento-da-suspensao-de-mina-de-cobre-no-chile/",
+     "hora": "24/12 09h31"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-24T08:00-03:00"
+   "ultima_iso": "2026-12-24T09:31-03:00"
   }
  ],
  "em_pautas": {
+  "rio-calor-nivel-4-natal": {
+   "secao": "brasil",
+   "n_fontes": 3,
+   "manchetes": [
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Onda de calor marca Natal no Brasil, e temperaturas podem chegar a 40°C no Rio",
+     "url": "https://iclnoticias.com.br/onda-de-calor-marca-natal-no-brasil/",
+     "hora": "24/12 09h39"
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Onda de calor atinge 15 estados e o DF no Natal; Rio pode ter sensação de 45°C",
+     "url": "https://jovempan.com.br/brasil/onda-de-calor-atinge-15-estados-e-o-df-no-natal-rio-pode-ter-sensacao-de-45c/",
+     "hora": "24/12 08h07"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Juiz de Fora e cidades da região entram em alerta para onda de calor com grande perigo",
+     "url": "https://g1.globo.com/mg/zona-da-mata/noticia/2026/12/24/juiz-de-fora-e-cidades-da-regiao-entram-em-alerta-para-onda-de-calor-com-grande-perigo.ghtml",
+     "hora": "24/12 08h02"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Ceia em clima de verão: previsão indica máxima de 36°C em Piracicaba e alerta de onda de calor no Natal",
+     "url": "https://g1.globo.com/sp/piracicaba-regiao/noticia/2026/12/24/ceia-em-clima-de-verao-previsao-indica-maxima-de-36c-em-piracicaba-e-alerta-de-onda-de-calor-no-natal.ghtml",
+     "hora": "24/12 06h53"
+    },
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Governo do Rio alerta municípios para cuidados com calor extremo",
+     "url": "https://iclnoticias.com.br/governo-do-rio-cuidados-com-calor-extremo/",
+     "hora": "24/12 09h31"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Em meio a calor extremo, Rio tem mais de 41 mil imóveis sem luz na véspera de Natal",
+     "url": "https://oglobo.globo.com/rio/noticia/2026/12/24/em-meio-a-calor-extremo-rio-tem-mais-de-41-mil-imoveis-sem-luz-na-vespera-de-natal.ghtml",
+     "hora": "24/12 08h22"
+    }
+   ]
+  },
   "cuba-diaz-canel-inferno-invasao-eua": {
    "secao": "mundo",
    "n_fontes": 1,
@@ -803,8 +883,8 @@
     }
    ]
   },
-  "franco-da-rocha-deslizamento-imovel-soterrados": {
-   "secao": "brasil",
+  "peru-deslizamento-lama-mortos-el-nino": {
+   "secao": "mundo",
    "n_fontes": 2,
    "manchetes": [
     {
@@ -818,12 +898,6 @@
      "titulo": "Sobe para 54 o número de mortos em deslizamento de terra no Peru",
      "url": "https://www.cnnbrasil.com.br/internacional/numero-mortos-em-deslizamento-de-terra-no-peru/",
      "hora": "24/12 07h46"
-    },
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Terceiro corpo é encontrado após deslizamento de terra em Franco da Rocha (SP)",
-     "url": "https://oantagonista.com.br/brasil/terceiro-corpo-e-encontrado-apos-deslizamento-de-terra-em-franco-da-rocha-sp/",
-     "hora": "24/12 07h59"
     }
    ]
   },
@@ -859,14 +933,8 @@
   },
   "onu-pollard-chefe-interina-guterres": {
    "secao": "mundo",
-   "n_fontes": 2,
+   "n_fontes": 1,
    "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Catherine Pollard é a 1ª mulher da história a assumir o comando da ONU",
-     "url": "https://www.infomoney.com.br/mundo/catherine-pollard-e-a-1a-mulher-da-historia-a-assumir-o-comando-da-onu/",
-     "hora": "24/12 08h44"
-    },
     {
      "veiculo": "Estadão Internacional",
      "titulo": "ONU aprova secretária-geral interina; Catherine Pollard é a 1ª mulher da história a assumir comando",
@@ -884,18 +952,6 @@
      "titulo": "PM de folga é morto a tiros ao reagir a tentativa de assalto no Morumbi",
      "url": "https://www.metropoles.com/sao-paulo/pm-de-folga-e-morto-a-tiros-ao-reagir-a-tentativa-de-assalto-no-morumbi",
      "hora": "24/12 08h14"
-    }
-   ]
-  },
-  "rio-calor-nivel-4-natal": {
-   "secao": "brasil",
-   "n_fontes": 1,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Em meio a calor extremo, Rio tem mais de 41 mil imóveis sem luz na véspera de Natal",
-     "url": "https://oglobo.globo.com/rio/noticia/2026/12/24/em-meio-a-calor-extremo-rio-tem-mais-de-41-mil-imoveis-sem-luz-na-vespera-de-natal.ghtml",
-     "hora": "24/12 08h22"
     }
    ]
   },
@@ -928,6 +984,18 @@
      "hora": "24/12 09h21"
     }
    ]
+  },
+  "cldf-estatal-depositos-brb-votacao": {
+   "secao": "politica",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Câmara do Distrito Federal aprova criação de estatal para socorrer BRB",
+     "url": "https://www.poder360.com.br/poder-economia/camara-do-distrito-federal-aprova-criacao-de-estatal-para-socorrer-brb/",
+     "hora": "24/12 09h39"
+    }
+   ]
   }
  },
  "novos_relatos": {
@@ -942,7 +1010,7 @@
    "ultima": "24/12 08h04",
    "ultima_iso": "2026-12-24T08:04-03:00",
    "pauta_atualizada_em": "2026-12-23T21:48-03:00",
-   "horas_sem_atualizar": 11.7,
+   "horas_sem_atualizar": 11.9,
    "principal": false,
    "manchetes": [
     {
@@ -975,7 +1043,7 @@
    "ultima": "24/12 09h05",
    "ultima_iso": "2026-12-24T09:05-03:00",
    "pauta_atualizada_em": "2026-12-24T06:52-03:00",
-   "horas_sem_atualizar": 2.6,
+   "horas_sem_atualizar": 2.8,
    "principal": false,
    "manchetes": [
     {
@@ -996,7 +1064,7 @@
    "ultima": "24/12 06h53",
    "ultima_iso": "2026-12-24T06:53-03:00",
    "pauta_atualizada_em": "2026-12-22T18:48-03:00",
-   "horas_sem_atualizar": 38.7,
+   "horas_sem_atualizar": 38.9,
    "principal": false,
    "manchetes": [
     {
@@ -1017,7 +1085,7 @@
    "ultima": "24/12 04h00",
    "ultima_iso": "2026-12-24T04:00-03:00",
    "pauta_atualizada_em": "2026-12-23T06:52-03:00",
-   "horas_sem_atualizar": 26.6,
+   "horas_sem_atualizar": 26.8,
    "principal": false,
    "manchetes": [
     {
@@ -1029,20 +1097,33 @@
    ]
   },
   "rio-calor-nivel-4-natal": {
-   "n": 3,
-   "n_fontes": 3,
+   "n": 5,
+   "n_fontes": 4,
    "fontes": [
     "folha",
+    "icl",
     "jp",
     "oglobo"
    ],
-   "n_fontes_90min": 2,
-   "ultima": "24/12 08h22",
-   "ultima_iso": "2026-12-24T08:22-03:00",
+   "n_fontes_90min": 3,
+   "ultima": "24/12 09h39",
+   "ultima_iso": "2026-12-24T09:39-03:00",
    "pauta_atualizada_em": "2026-12-23T18:48-03:00",
-   "horas_sem_atualizar": 14.7,
+   "horas_sem_atualizar": 14.9,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Onda de calor marca Natal no Brasil, e temperaturas podem chegar a 40°C no Rio",
+     "url": "https://iclnoticias.com.br/onda-de-calor-marca-natal-no-brasil/",
+     "hora": "24/12 09h39"
+    },
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Governo do Rio alerta municípios para cuidados com calor extremo",
+     "url": "https://iclnoticias.com.br/governo-do-rio-cuidados-com-calor-extremo/",
+     "hora": "24/12 09h31"
+    },
     {
      "veiculo": "O Globo",
      "titulo": "Em meio a calor extremo, Rio tem mais de 41 mil imóveis sem luz na véspera de Natal",
@@ -1073,7 +1154,7 @@
    "ultima": "24/12 07h46",
    "ultima_iso": "2026-12-24T07:46-03:00",
    "pauta_atualizada_em": "2026-12-22T18:48-03:00",
-   "horas_sem_atualizar": 38.7,
+   "horas_sem_atualizar": 38.9,
    "principal": false,
    "manchetes": [
     {
@@ -1084,26 +1165,40 @@
     }
    ]
   },
-  "franco-da-rocha-deslizamento-imovel-soterrados": {
-   "n": 2,
-   "n_fontes": 2,
+  "cldf-estatal-depositos-brb-votacao": {
+   "n": 1,
+   "n_fontes": 1,
    "fontes": [
-    "antag",
     "p360"
    ],
-   "n_fontes_90min": 2,
-   "ultima": "24/12 07h59",
-   "ultima_iso": "2026-12-24T07:59-03:00",
-   "pauta_atualizada_em": "2026-12-24T06:52-03:00",
-   "horas_sem_atualizar": 2.6,
-   "principal": false,
+   "n_fontes_90min": 1,
+   "ultima": "24/12 09h39",
+   "ultima_iso": "2026-12-24T09:39-03:00",
+   "pauta_atualizada_em": "2026-12-23T21:48-03:00",
+   "horas_sem_atualizar": 11.9,
+   "principal": true,
    "manchetes": [
     {
-     "veiculo": "O Antagonista",
-     "titulo": "Terceiro corpo é encontrado após deslizamento de terra em Franco da Rocha (SP)",
-     "url": "https://oantagonista.com.br/brasil/terceiro-corpo-e-encontrado-apos-deslizamento-de-terra-em-franco-da-rocha-sp/",
-     "hora": "24/12 07h59"
-    },
+     "veiculo": "Poder360",
+     "titulo": "Câmara do Distrito Federal aprova criação de estatal para socorrer BRB",
+     "url": "https://www.poder360.com.br/poder-economia/camara-do-distrito-federal-aprova-criacao-de-estatal-para-socorrer-brb/",
+     "hora": "24/12 09h39"
+    }
+   ]
+  },
+  "franco-da-rocha-deslizamento-imovel-soterrados": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "p360"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "24/12 07h57",
+   "ultima_iso": "2026-12-24T07:57-03:00",
+   "pauta_atualizada_em": "2026-12-24T06:52-03:00",
+   "horas_sem_atualizar": 2.8,
+   "principal": false,
+   "manchetes": [
     {
      "veiculo": "Poder360",
      "titulo": "Sobe para 3 o número de mortos em desabamento em Franco da Rocha",
@@ -1122,7 +1217,7 @@
    "ultima": "24/12 07h57",
    "ultima_iso": "2026-12-24T07:57-03:00",
    "pauta_atualizada_em": "2026-12-23T18:48-03:00",
-   "horas_sem_atualizar": 14.7,
+   "horas_sem_atualizar": 14.9,
    "principal": false,
    "manchetes": [
     {
@@ -1143,7 +1238,7 @@
    "ultima": "24/12 08h19",
    "ultima_iso": "2026-12-24T08:19-03:00",
    "pauta_atualizada_em": "2026-12-24T06:52-03:00",
-   "horas_sem_atualizar": 2.6,
+   "horas_sem_atualizar": 2.8,
    "principal": true,
    "manchetes": [
     {
@@ -1161,7 +1256,7 @@
    ]
   },
   "bolsonaro-pede-moraes-visita-familiares-natal": {
-   "n": 3,
+   "n": 2,
    "n_fontes": 2,
    "fontes": [
     "cnn",
@@ -1171,7 +1266,7 @@
    "ultima": "24/12 07h46",
    "ultima_iso": "2026-12-24T07:46-03:00",
    "pauta_atualizada_em": "2026-12-23T20:32-03:00",
-   "horas_sem_atualizar": 13.0,
+   "horas_sem_atualizar": 13.1,
    "principal": false,
    "manchetes": [
     {
@@ -1185,12 +1280,6 @@
      "titulo": "Dosimetria: critério de Moraes pode limitar redução da pena de Bolsonaro a 2 anos e 5 meses",
      "url": "https://www.cnnbrasil.com.br/politica/dosimetria-criterio-de-moraes-pode-limitar-reducao-da-pena-de-bolsonaro-a-2-anos-e-5-meses/",
      "hora": "24/12 03h35"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Moraes revisa ao menos 280 penas do 8 de Janeiro em uma semana; Bolsonaro fica para o fim da lista",
-     "url": "https://www.cnnbrasil.com.br/politica/lei-da-dosimetria-moraes-revisa-serie-de-penas-em-uma-semana-caso-de-bolsonaro-deve-ficar-para-o-fim/",
-     "hora": "24/12 03h30"
     }
    ]
   },
@@ -1205,7 +1294,7 @@
    "ultima": "24/12 09h21",
    "ultima_iso": "2026-12-24T09:21-03:00",
    "pauta_atualizada_em": "2026-12-23T22:57-03:00",
-   "horas_sem_atualizar": 10.6,
+   "horas_sem_atualizar": 10.7,
    "principal": false,
    "manchetes": [
     {
@@ -1233,7 +1322,7 @@
    "ultima": "24/12 08h14",
    "ultima_iso": "2026-12-24T08:14-03:00",
    "pauta_atualizada_em": "2026-12-24T06:35-03:00",
-   "horas_sem_atualizar": 2.9,
+   "horas_sem_atualizar": 3.1,
    "principal": false,
    "manchetes": [
     {
@@ -1251,17 +1340,16 @@
    ]
   },
   "congresso-suspende-resolucao-aborto-legal-estupro": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 1,
+   "n_fontes": 1,
    "fontes": [
-    "cc",
-    "oglobo"
+    "cc"
    ],
    "n_fontes_90min": 1,
    "ultima": "24/12 09h21",
    "ultima_iso": "2026-12-24T09:21-03:00",
    "pauta_atualizada_em": "2026-12-23T21:38-03:00",
-   "horas_sem_atualizar": 11.9,
+   "horas_sem_atualizar": 12.0,
    "principal": false,
    "manchetes": [
     {
@@ -1269,12 +1357,6 @@
      "titulo": "Congresso suspende resolução que orienta abortos a vítimas de estupro",
      "url": "https://www.cartacapital.com.br/politica/congresso-suspende-resolucao-que-orienta-abortos-a-vitimas-de-estupro/",
      "hora": "24/12 09h21"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Suspensão de norma sobre aborto legal mantém barreiras históricas e gera insegurança entre médicos, diz ginecologista da Figo",
-     "url": "https://oglobo.globo.com/brasil/noticia/2026/12/24/suspensao-de-norma-sobre-aborto-legal-mantem-barreiras-historicas-e-gera-inseguranca-entre-medicos-diz-ginecologista-da-figo.ghtml",
-     "hora": "24/12 03h30"
     }
    ]
   }
@@ -1675,6 +1757,25 @@
    ]
   },
   {
+   "assunto": "Richarlison deixa o Tottenham e é anunciado pelo Trabzonspor, da Turquia",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Richarlison deixa o Tottenham e é anunciado pelo Trabzonspor, da Turquia",
+     "url": "https://www.metropoles.com/esportes/richarlison-deixa-o-tottenham-e-e-anunciado-pelo-trabzonspor-da-turquia",
+     "hora": "24/12 09h37"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Trabzonspor, time de Salah na Turquia, anuncia contratação de Richarlison",
+     "url": "https://oglobo.globo.com/esportes/futebol-internacional/noticia/2026/12/24/trabzonspor-time-de-salah-na-turquia-anuncia-contratacao-de-richarlison.ghtml",
+     "hora": "24/12 09h06"
+    }
+   ]
+  },
+  {
    "assunto": "Trump sanciona pacote agrícola de US$ 1,4 trilhão em meio à crise no setor",
    "secao": "mundo",
    "n_fontes": 2,
@@ -1697,7 +1798,7 @@
  "ultima_rodada": "2026-12-24T09:13-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
-  "CNN Brasil": "ok: 60 itens, 37 nas últimas 10 h",
+  "CNN Brasil": "ok: 60 itens, 42 nas últimas 10 h",
   "Agência Brasil": "ok: 10 itens, 1 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
@@ -1705,7 +1806,7 @@
   "g1 Economia": "ok: 100 itens, 6 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 8 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
-  "ge": "ok: 100 itens, 39 nas últimas 10 h",
+  "ge": "ok: 100 itens, 40 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 3 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 5 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 10 nas últimas 10 h",
@@ -1716,12 +1817,12 @@
   "BBC News Brasil": "ok: 31 itens, 4 nas últimas 10 h",
   "Agência Senado": "ok: 15 itens, 0 nas últimas 10 h",
   "Agência Câmara": "ok: 20 itens, 0 nas últimas 10 h",
-  "Estadão Política": "ok: 20 itens, 4 nas últimas 10 h",
+  "Estadão Política": "ok: 20 itens, 5 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 2 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 1 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 6 nas últimas 10 h",
   "O Globo": "ok: 100 itens, 100 nas últimas 10 h",
-  "Valor Econômico": "ok: 100 itens, 24 nas últimas 10 h",
+  "Valor Econômico": "ok: 100 itens, 25 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 17 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 0 nas últimas 10 h",
@@ -1733,6 +1834,6 @@
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
   "CartaCapital": "ok: 20 itens, 6 nas últimas 10 h",
   "Brasil de Fato": "ok: 99 itens, 2 nas últimas 10 h",
-  "ICL Notícias": "ok: 10 itens, 8 nas últimas 10 h"
+  "ICL Notícias": "ok: 10 itens, 10 nas últimas 10 h"
  }
 }
