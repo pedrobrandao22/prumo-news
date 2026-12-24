@@ -1,22 +1,87 @@
 {
- "gerado": "2026-12-24T11:47-03:00",
+ "gerado": "2026-12-24T11:58-03:00",
  "desde": "2026-12-24T10:38-03:00",
  "feed_atualizado_em": "2026-12-24T11:14:00-03:00",
  "resumo": {
-  "manchetes": 188,
-  "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 152,
+  "manchetes": 218,
+  "assuntos_novos_relevantes": 1,
+  "assuntos_novos": 174,
   "pautas_com_novidade": 10,
   "pautas_com_novidade_3_fontes": 1,
   "pautas_com_relatos": 17,
-  "acionar_itens": 0,
-  "ja_avaliados": 2
+  "acionar_itens": 1,
+  "ja_avaliados": 1
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (152 assuntos fora do feed, 17 pautas com relatos, 2 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "pauta salario-minimo-2027-r-1743-decreto: 10 veículos em 90 min depois da última atualização",
+ "acionar_itens": [
+  {
+   "tipo": "pauta",
+   "pid": "salario-minimo-2027-r-1743-decreto",
+   "titulo": "Governo Lula oficializa salário mínimo de R$ 1.743 a partir de 1º de janeiro",
+   "n_fontes": 10,
+   "motivo": "pauta salario-minimo-2027-r-1743-decreto: 10 veículos em 90 min depois da última atualização",
+   "acao": "atualiza: salario-minimo-2027-r-1743-decreto",
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Governo Lula oficializa salário mínimo de R$ 1.743 a partir de 1º de janeiro",
+     "url": "https://oantagonista.com.br/economia/governo-lula-oficializa-salario-minimo-de-r-1-743-a-partir-de-1o-de-janeiro/",
+     "hora": "24/12 11h54"
+    },
+    {
+     "veiculo": "Gazeta do Povo Economia",
+     "titulo": "Decreto fixa novo salário mínimo e incorpora mudanças da escala 6×1",
+     "url": "https://www.gazetadopovo.com.br/economia/decreto-fixa-novo-salario-minimo-e-incorpora-mudancas-da-escala-6x1/",
+     "hora": "24/12 11h46",
+     "lide": "Decreto de Lula fixa salário mínimo de R$ 1.743 em 2027 e prevê mudança no valor da hora trabalhada com a redução da jornada"
+    },
+    {
+     "veiculo": "Agência Brasil",
+     "titulo": "Decreto que fixa salário mínimo em R$ 1.743 é publicado",
+     "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/decreto-que-fixa-salario-minimo-em-r-1743-e-publicado-0",
+     "hora": "24/12 11h08",
+     "lide": "Aumento, em relação ao salário mínimo atual (R$ 1.621), é de R$ 122, ou seja, 7,5%. Decreto foi publicado no Diário Oficial."
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
+  {
+   "assunto": "Polícia pede prisão preventiva de homem responsável por obra ao lado de um imóvel que desabou na Grande SP",
+   "secao": "brasil",
+   "n_fontes": 3,
+   "fontes": [
+    "cc",
+    "cnn",
+    "folha"
+   ],
+   "ja_e_breve": true,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "Polícia pede prisão preventiva de homem responsável por obra ao lado de um imóvel que desabou na Grande SP",
+     "url": "https://www.cartacapital.com.br/cartaexpressa/policia-pede-prisao-preventiva-de-homem-responsavel-por-obra-ao-lado-de-um-imovel-que-desabou-na-grande-sp/",
+     "hora": "24/12 11h52"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Polícia pede prisão preventiva de responsável por obra irregular ao lado de desabamento fatal em Franco da Rocha (SP)",
+     "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/policia-pede-prisao-preventiva-de-responsavel-por-obra-irregular-ao-lado-de-desabamento-fatal-em-franco-da-rocha-sp/",
+     "hora": "24/12 11h15"
+    },
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Polícia pede prisão de responsável por obra ao lado de casa que desabou; 3 morreram em Franco da Rocha (SP)",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/policia-pede-prisao-de-responsavel-por-obra-ao-lado-de-casa-que-desabou-3-morreram-em-franco-da-rocha-sp.shtml",
+     "hora": "24/12 10h51"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-24T11:52-03:00"
+  },
   {
    "assunto": "Ao som de “o campeão voltou”, Medina é recebido com festa em Maresias para comemorar tetra",
    "secao": null,
@@ -99,6 +164,33 @@
    "ultima_iso": "2026-12-24T11:17-03:00"
   },
   {
+   "assunto": "Carreta com 1,4 mil botijões de gás pega fogo após tombamento e danifica viaduto em MG",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "g1",
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Carreta com 1,4 mil botijões de gás pega fogo após tombamento e danifica viaduto em MG",
+     "url": "https://oglobo.globo.com/brasil/noticia/2026/12/24/carreta-com-14-mil-botijoes-de-gas-pega-fogo-apos-tombamento-e-danifica-viaduto-em-mg.ghtml",
+     "hora": "24/12 11h40"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Carreta carregada com botijões de gás tomba e pega fogo na BR-135; VÍDEO",
+     "url": "https://g1.globo.com/mg/grande-minas/noticia/2026/12/24/carreta-carregada-com-botijoes-de-gas-tomba-e-pega-fogo-na-br-135-video.ghtml",
+     "hora": "24/12 10h43"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-24T11:40-03:00"
+  },
+  {
    "assunto": "Chester, o superfrango de origem misteriosa que conquistou o Natal no Brasil",
    "secao": null,
    "n_fontes": 2,
@@ -151,33 +243,6 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-24T11:11-03:00"
-  },
-  {
-   "assunto": "Polícia pede prisão preventiva de responsável por obra irregular ao lado de desabamento fatal em Franco da Rocha (SP)",
-   "secao": "brasil",
-   "n_fontes": 2,
-   "fontes": [
-    "cnn",
-    "folha"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Polícia pede prisão preventiva de responsável por obra irregular ao lado de desabamento fatal em Franco da Rocha (SP)",
-     "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/policia-pede-prisao-preventiva-de-responsavel-por-obra-irregular-ao-lado-de-desabamento-fatal-em-franco-da-rocha-sp/",
-     "hora": "24/12 11h15"
-    },
-    {
-     "veiculo": "Folha Cotidiano",
-     "titulo": "Polícia pede prisão de responsável por obra ao lado de casa que desabou; 3 morreram em Franco da Rocha (SP)",
-     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/policia-pede-prisao-de-responsavel-por-obra-ao-lado-de-casa-que-desabou-3-morreram-em-franco-da-rocha-sp.shtml",
-     "hora": "24/12 10h51"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-24T11:15-03:00"
   },
   {
    "assunto": "Quem são os professores de Hogwarts na nova série de Harry Potter",
@@ -422,6 +487,26 @@
    "ultima_iso": "2026-12-24T11:32-03:00"
   },
   {
+   "assunto": "Adolescente é morta após ter casa invadida por grupo armado na Bahia",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Adolescente é morta após ter casa invadida por grupo armado na Bahia",
+     "url": "https://g1.globo.com/ba/bahia/noticia/2026/12/24/morta-a-tiros-na-bahia.ghtml",
+     "hora": "24/12 11h46"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-24T11:46-03:00"
+  },
+  {
    "assunto": "Além do peru: aprenda a fazer um frango assado recheado para a ceia de Natal",
    "secao": "mundo",
    "n_fontes": 1,
@@ -650,55 +735,19 @@
    "n_fontes_90min": 0,
    "ultima_iso": "2026-12-24T11:26-03:00",
    "lixo": true
-  },
-  {
-   "assunto": "Assista ao JAP1 desta quinta (24)",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Assista ao JAP1 desta quinta (24)",
-     "url": "https://g1.globo.com/ap/ao-vivo/assista-ao-jap1-desta-quinta-24.ghtml",
-     "hora": "24/12 11h40"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-24T11:40-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Assista ao Link Vanguarda ao vivo no g1",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Assista ao Link Vanguarda ao vivo no g1",
-     "url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/ao-vivo/assista-ao-link-vanguarda-ao-vivo-no-g1.ghtml",
-     "hora": "24/12 11h35"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-24T11:35-03:00",
-   "lixo": true
   }
  ],
  "em_pautas": {
   "salario-minimo-2027-r-1743-decreto": {
    "secao": "economia",
-   "n_fontes": 7,
+   "n_fontes": 9,
    "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Governo Lula oficializa salário mínimo de R$ 1.743 a partir de 1º de janeiro",
+     "url": "https://oantagonista.com.br/economia/governo-lula-oficializa-salario-minimo-de-r-1-743-a-partir-de-1o-de-janeiro/",
+     "hora": "24/12 11h54"
+    },
     {
      "veiculo": "Gazeta do Povo Economia",
      "titulo": "Decreto fixa novo salário mínimo e incorpora mudanças da escala 6×1",
@@ -706,22 +755,16 @@
      "hora": "24/12 11h46"
     },
     {
+     "veiculo": "Agência Brasil",
+     "titulo": "Decreto que fixa salário mínimo em R$ 1.743 é publicado",
+     "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/decreto-que-fixa-salario-minimo-em-r-1743-e-publicado-0",
+     "hora": "24/12 11h08"
+    },
+    {
      "veiculo": "ICL Notícias",
      "titulo": "Lula publica decreto com novo valor do salário mínimo, de R$ 1.743 em 2027; veja o que muda",
      "url": "https://iclnoticias.com.br/economia/lula-publica-decreto-salario-minimo/",
      "hora": "24/12 11h07"
-    },
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Salário mínimo será de R$ 1.743 a partir de janeiro, com alta de 7,52%",
-     "url": "https://www.infomoney.com.br/brasil/salario-minimo-sera-de-r-1-743-a-partir-de-janeiro-com-alta-de-752/",
-     "hora": "24/12 11h00"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Lula oficializa salário mínimo de R$ 1.743 em 2027; veja o que muda com o reajuste e o fim da escala 6x1",
-     "url": "https://oglobo.globo.com/economia/noticia/2026/12/24/lula-oficializa-salario-minimo-de-r-1743-em-2027-veja-o-que-muda-com-o-reajuste-e-o-fim-da-escala-6x1.ghtml",
-     "hora": "24/12 10h59"
     }
    ]
   },
@@ -870,7 +913,7 @@
    "ultima": "24/12 11h21",
    "ultima_iso": "2026-12-24T11:21-03:00",
    "pauta_atualizada_em": "2026-12-23T06:52-03:00",
-   "horas_sem_atualizar": 28.9,
+   "horas_sem_atualizar": 29.1,
    "principal": false,
    "manchetes": [
     {
@@ -897,7 +940,7 @@
    "ultima": "24/12 10h04",
    "ultima_iso": "2026-12-24T10:04-03:00",
    "pauta_atualizada_em": "2026-12-23T21:48-03:00",
-   "horas_sem_atualizar": 14.0,
+   "horas_sem_atualizar": 14.2,
    "principal": true,
    "manchetes": [
     {
@@ -918,7 +961,7 @@
    "ultima": "24/12 07h36",
    "ultima_iso": "2026-12-24T07:36-03:00",
    "pauta_atualizada_em": "2026-12-23T21:48-03:00",
-   "horas_sem_atualizar": 14.0,
+   "horas_sem_atualizar": 14.2,
    "principal": false,
    "manchetes": [
     {
@@ -940,7 +983,7 @@
    "ultima": "24/12 10h25",
    "ultima_iso": "2026-12-24T10:25-03:00",
    "pauta_atualizada_em": "2026-12-24T06:52-03:00",
-   "horas_sem_atualizar": 4.9,
+   "horas_sem_atualizar": 5.1,
    "principal": false,
    "manchetes": [
     {
@@ -967,7 +1010,7 @@
    "ultima": "24/12 11h27",
    "ultima_iso": "2026-12-24T11:27-03:00",
    "pauta_atualizada_em": "2026-12-22T18:48-03:00",
-   "horas_sem_atualizar": 41.0,
+   "horas_sem_atualizar": 41.2,
    "principal": false,
    "manchetes": [
     {
@@ -991,7 +1034,7 @@
    "ultima": "24/12 11h12",
    "ultima_iso": "2026-12-24T11:12-03:00",
    "pauta_atualizada_em": "2026-12-23T18:48-03:00",
-   "horas_sem_atualizar": 17.0,
+   "horas_sem_atualizar": 17.2,
    "principal": false,
    "manchetes": [
     {
@@ -1042,7 +1085,7 @@
    "ultima": "24/12 11h15",
    "ultima_iso": "2026-12-24T11:15-03:00",
    "pauta_atualizada_em": "2026-12-23T18:48-03:00",
-   "horas_sem_atualizar": 17.0,
+   "horas_sem_atualizar": 17.2,
    "principal": true,
    "manchetes": [
     {
@@ -1064,7 +1107,7 @@
    "ultima": "24/12 09h53",
    "ultima_iso": "2026-12-24T09:53-03:00",
    "pauta_atualizada_em": "2026-12-22T18:48-03:00",
-   "horas_sem_atualizar": 41.0,
+   "horas_sem_atualizar": 41.2,
    "principal": false,
    "manchetes": [
     {
@@ -1091,7 +1134,7 @@
    "ultima": "24/12 09h42",
    "ultima_iso": "2026-12-24T09:42-03:00",
    "pauta_atualizada_em": "2026-12-23T18:48-03:00",
-   "horas_sem_atualizar": 17.0,
+   "horas_sem_atualizar": 17.2,
    "principal": false,
    "manchetes": [
     {
@@ -1112,7 +1155,7 @@
    "ultima": "24/12 11h00",
    "ultima_iso": "2026-12-24T11:00-03:00",
    "pauta_atualizada_em": "2026-12-23T18:48-03:00",
-   "horas_sem_atualizar": 17.0,
+   "horas_sem_atualizar": 17.2,
    "principal": false,
    "manchetes": [
     {
@@ -1133,7 +1176,7 @@
    "ultima": "24/12 07h57",
    "ultima_iso": "2026-12-24T07:57-03:00",
    "pauta_atualizada_em": "2026-12-23T18:48-03:00",
-   "horas_sem_atualizar": 17.0,
+   "horas_sem_atualizar": 17.2,
    "principal": false,
    "manchetes": [
     {
@@ -1155,7 +1198,7 @@
    "ultima": "24/12 10h50",
    "ultima_iso": "2026-12-24T10:50-03:00",
    "pauta_atualizada_em": "2026-12-24T06:52-03:00",
-   "horas_sem_atualizar": 4.9,
+   "horas_sem_atualizar": 5.1,
    "principal": true,
    "manchetes": [
     {
@@ -1189,7 +1232,7 @@
    "ultima": "24/12 09h21",
    "ultima_iso": "2026-12-24T09:21-03:00",
    "pauta_atualizada_em": "2026-12-23T22:57-03:00",
-   "horas_sem_atualizar": 12.8,
+   "horas_sem_atualizar": 13.0,
    "principal": false,
    "manchetes": [
     {
@@ -1218,7 +1261,7 @@
    "ultima": "24/12 11h22",
    "ultima_iso": "2026-12-24T11:22-03:00",
    "pauta_atualizada_em": "2026-12-24T06:01-03:00",
-   "horas_sem_atualizar": 5.8,
+   "horas_sem_atualizar": 6.0,
    "principal": false,
    "manchetes": [
     {
@@ -1252,7 +1295,7 @@
    "ultima": "24/12 11h15",
    "ultima_iso": "2026-12-24T11:15-03:00",
    "pauta_atualizada_em": "2026-12-23T21:38-03:00",
-   "horas_sem_atualizar": 14.2,
+   "horas_sem_atualizar": 14.3,
    "principal": false,
    "manchetes": [
     {
@@ -1270,9 +1313,11 @@
    ]
   },
   "salario-minimo-2027-r-1743-decreto": {
-   "n": 8,
-   "n_fontes": 8,
+   "n": 10,
+   "n_fontes": 10,
    "fontes": [
+    "ab",
+    "antag",
     "cnn",
     "estadao",
     "ex",
@@ -1282,18 +1327,30 @@
     "jp",
     "oglobo"
    ],
-   "n_fontes_90min": 8,
-   "ultima": "24/12 11h46",
-   "ultima_iso": "2026-12-24T11:46-03:00",
+   "n_fontes_90min": 10,
+   "ultima": "24/12 11h54",
+   "ultima_iso": "2026-12-24T11:54-03:00",
    "pauta_atualizada_em": "2026-12-24T10:26-03:00",
-   "horas_sem_atualizar": 1.4,
+   "horas_sem_atualizar": 1.5,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Governo Lula oficializa salário mínimo de R$ 1.743 a partir de 1º de janeiro",
+     "url": "https://oantagonista.com.br/economia/governo-lula-oficializa-salario-minimo-de-r-1-743-a-partir-de-1o-de-janeiro/",
+     "hora": "24/12 11h54"
+    },
     {
      "veiculo": "Gazeta do Povo Economia",
      "titulo": "Decreto fixa novo salário mínimo e incorpora mudanças da escala 6×1",
      "url": "https://www.gazetadopovo.com.br/economia/decreto-fixa-novo-salario-minimo-e-incorpora-mudancas-da-escala-6x1/",
      "hora": "24/12 11h46"
+    },
+    {
+     "veiculo": "Agência Brasil",
+     "titulo": "Decreto que fixa salário mínimo em R$ 1.743 é publicado",
+     "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/decreto-que-fixa-salario-minimo-em-r-1743-e-publicado-0",
+     "hora": "24/12 11h08"
     },
     {
      "veiculo": "ICL Notícias",
@@ -1312,18 +1369,6 @@
      "titulo": "Lula oficializa salário mínimo de R$ 1.743 em 2027; veja o que muda com o reajuste e o fim da escala 6x1",
      "url": "https://oglobo.globo.com/economia/noticia/2026/12/24/lula-oficializa-salario-minimo-de-r-1743-em-2027-veja-o-que-muda-com-o-reajuste-e-o-fim-da-escala-6x1.ghtml",
      "hora": "24/12 10h59"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Governo publica decreto e confirma salário mínimo de R$ 1.743 a partir de 1º de janeiro de 2027",
-     "url": "https://www.cnnbrasil.com.br/economia/governo-publica-decreto-e-novo-salario-minimo-passara-a-valer-a-partir-de-1o-de-janeiro-de-2027/",
-     "hora": "24/12 10h51"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Lula oficializa salário mínimo de R$ 1.743 para 2027; veja o que muda",
-     "url": "https://jovempan.com.br/politica/lula-oficializa-salario-minimo-de-r-1-743-para-2027-veja-o-que-muda/",
-     "hora": "24/12 10h45"
     }
    ]
   },
@@ -1339,7 +1384,7 @@
    "ultima": "24/12 11h28",
    "ultima_iso": "2026-12-24T11:28-03:00",
    "pauta_atualizada_em": "2026-12-24T09:55-03:00",
-   "horas_sem_atualizar": 1.9,
+   "horas_sem_atualizar": 2.1,
    "principal": true,
    "manchetes": [
     {
@@ -1711,14 +1756,14 @@
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
   "CNN Brasil": "ok: 60 itens, 60 nas últimas 10 h",
-  "Agência Brasil": "ok: 10 itens, 4 nas últimas 10 h",
+  "Agência Brasil": "ok: 10 itens, 5 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
   "g1 Política": "ok: 100 itens, 0 nas últimas 10 h",
-  "g1 Economia": "ok: 100 itens, 6 nas últimas 10 h",
+  "g1 Economia": "ok: 100 itens, 7 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 9 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
-  "ge": "ok: 100 itens, 59 nas últimas 10 h",
+  "ge": "ok: 100 itens, 62 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 5 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 8 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 14 nas últimas 10 h",
@@ -1734,7 +1779,7 @@
   "Estadão Brasil": "ok: 20 itens, 2 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 2 nas últimas 10 h",
   "O Globo": "ok: 100 itens, 100 nas últimas 10 h",
-  "Valor Econômico": "ok: 100 itens, 34 nas últimas 10 h",
+  "Valor Econômico": "ok: 100 itens, 35 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 1 nas últimas 10 h",
@@ -1744,7 +1789,7 @@
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 10 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 10 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
-  "CartaCapital": "ok: 20 itens, 13 nas últimas 10 h",
+  "CartaCapital": "ok: 20 itens, 14 nas últimas 10 h",
   "Brasil de Fato": "falhou: ParseError('junk after document element: line 4927, column 3')",
   "ICL Notícias": "ok: 10 itens, 10 nas últimas 10 h"
  }
