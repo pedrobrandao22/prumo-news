@@ -24,9 +24,16 @@ const SIT = [['celular claro', { width: 390, height: 844 }, true, 'light'], ['ce
   await b.close(); srv.kill();
   const h = fs.readFileSync(path.join(DIR, 'index.html'), 'utf8'); const quer = new Set(); let nReg = 0, nCob = 0, tam = 0, tamQ = 0;
   const limpa = sel => sel.replace(/:(?:not|is|where|has)\((?:[^()]|\([^()]*\))*\)/g, '').replace(/\[[^\]]*\]/g, '').replace(/"[^"]*"|'[^']*'/g, '');
-  const serve = sel => { const s = limpa(sel); const cs = s.match(/\.(-?[_a-zA-Z][\w-]*)/g) || [], is = s.match(/#(-?[_a-zA-Z][\w-]*)/g) || []; return cs.every(c => CL.has(c.slice(1))) && is.every(i => IDS.has(i.slice(1))) };
+  // 24/12: famílias. Uma classe de estado que só aparece em certa hora ou com certo dado (ex.: .cm168-passou, item da agenda que já passou)
+  // não está na tela na medição. Se a tela da abertura tem alguma classe da mesma família (cm168-..., cp225-..., cp-...), a regra entra.
+  const fam = c => { const m = /^([a-z]+\d+[a-z]?)(?:-|$)|^([a-z][a-z0-9]+)-/.exec(c); return m ? (m[1] || m[2]) : '' }; const FAM = new Set([...CL].map(fam).filter(Boolean));
+  const serve = sel => { const s = limpa(sel); const cs = s.match(/\.(-?[_a-zA-Z][\w-]*)/g) || [], is = s.match(/#(-?[_a-zA-Z][\w-]*)/g) || []; return cs.every(c => CL.has(c.slice(1)) || FAM.has(fam(c.slice(1)))) && is.every(i => IDS.has(i.slice(1))) };
   const partes = pre => { const o = []; let n = 0, a = 0; for (let i = 0; i < pre.length; i++) { const c = pre[i]; if (c === '(' || c === '[') n++; else if (c === ')' || c === ']') n--; else if (c === ',' && !n) { o.push(pre.slice(a, i)); a = i + 1 } } o.push(pre.slice(a)); return o };
   for (const m of h.matchAll(/<style>([\s\S]*?)<\/style>/g)) { const css = m[1]; const us = (usado.get(css) || []).sort((a, c) => a[0] - c[0]); const { plano } = regras(css);
     for (const r of plano) { nReg++; tam += r.fim - r.ini; const cob = us.some(u => u[0] < r.fim && u[1] > r.ini); if (cob) nCob++; if (cob || partes(r.pre).some(serve)) { quer.add(r.chave); tamQ += r.fim - r.ini } } }
+  // 24/12: a lista ACUMULA. O que a Capa mostra muda com a hora e com a edição (faixa Agora, agenda que já passou, placar...);
+  // uma medição nova não pode tirar o que outra já viu. As chaves antigas que ainda existem no visual ficam. Para recomeçar: --do-zero.
+  let herd = 0; if (!process.argv.includes('--do-zero')) { try { const ant = JSON.parse(fs.readFileSync(path.join(__dirname, 'visual.json'), 'utf8')).regras || []; const vivas = new Set(); for (const m of h.matchAll(/<style>([\s\S]*?)<\/style>/g)) for (const r of regras(m[1]).plano) vivas.add(r.chave); for (const k of ant) if (vivas.has(k) && !quer.has(k)) { quer.add(k); herd++ } } catch (e) {} }
+  console.log('herdadas da lista anterior:', herd, '· total na lista:', quer.size);
   fs.writeFileSync(path.join(__dirname, 'visual.json'), JSON.stringify({ medido: new Date().toISOString(), situacoes: SIT.length, regras: [...quer].sort() }));
-  console.log(`regras: ${nReg} · usadas na medição: ${nCob} · na lista (com o alargamento): ${quer.size} · ${Math.round(tamQ / 1024)} KB de ${Math.round(tam / 1024)} KB · classes vistas na abertura: ${CL.size}` + (erros.length ? ' · ERROS: ' + [...new Set(erros)].slice(0, 3).join(' | ') : '')); process.exit(0) })().catch(e => { console.error(e); process.exit(2) });
+  console.log(`regras: ${nReg} · usadas na medição: ${nCob} · na lista (com o alargamento): ${quer.size} · ${Math.round(tamQ / 1024)} KB de ${Math.round(tam / 1024)} KB · classes vistas na abertura: ${CL.size} · famílias: ${FAM.size}` + (erros.length ? ' · ERROS: ' + [...new Set(erros)].slice(0, 3).join(' | ') : '')); process.exit(0) })().catch(e => { console.error(e); process.exit(2) });
