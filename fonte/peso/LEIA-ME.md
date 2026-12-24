@@ -62,3 +62,8 @@ diferença. Refaça a medição (precisa do Chromium e dos dados do dia: feed.js
 
 `python3 build.py ... --sem-visual` monta sem separar (é o que a medição usa). Ao publicar, o `visual.<hash>.css` vai para a raiz
 do repositório junto com as partes; os antigos ficam (quem tem a página antiga guardada ainda aponta para eles).
+
+**A lista acumula e alarga por família (24/12, noite).** A Capa muda com a hora e com a edição (faixa Agora, item da agenda que já
+passou…). Por isso `visual-medir.js` (1) junta a medição nova com a lista anterior, nunca tira (para recomeçar: `--do-zero`) e
+(2) inclui toda regra cujas classes são da mesma família de alguma classe vista na abertura (`cm168-…`, `cp-…`, `ag-…`). Dentro da
+página ficam ~129 KB de 501 KB. Se o teste acusar diferença de novo, rode a medição com a edição daquela hora: ela soma o que faltou.
