@@ -1,45 +1,20 @@
 {
- "gerado": "2026-12-23T22:05-03:00",
+ "gerado": "2026-12-23T22:15-03:00",
  "desde": "2026-12-23T21:38-03:00",
- "feed_atualizado_em": "2026-12-23T21:52:00-03:00",
+ "feed_atualizado_em": "2026-12-23T22:13:00-03:00",
  "resumo": {
-  "manchetes": 45,
+  "manchetes": 53,
   "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 29,
-  "pautas_com_novidade": 3,
+  "assuntos_novos": 36,
+  "pautas_com_novidade": 4,
   "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 15,
-  "acionar_itens": 1,
-  "ja_avaliados": 3
+  "pautas_com_relatos": 16,
+  "acionar_itens": 0,
+  "ja_avaliados": 4
  },
- "acionar": true,
- "acionar_motivo": "pauta principal trabuco-fazenda-saida-bradesco sem atualização há 3.3 h e 2 veículos com relatos novos",
- "acionar_itens": [
-  {
-   "tipo": "pauta",
-   "pid": "trabuco-fazenda-saida-bradesco",
-   "titulo": "Quem estará na equipe do Ministério da Fazenda em 2027",
-   "n_fontes": 2,
-   "motivo": "pauta principal trabuco-fazenda-saida-bradesco sem atualização há 3.3 h e 2 veículos com relatos novos",
-   "acao": "atualiza: trabuco-fazenda-saida-bradesco",
-   "manchetes": [
-    {
-     "veiculo": "Nexo",
-     "titulo": "Quem estará na equipe do Ministério da Fazenda em 2027",
-     "url": "https://www.nexojornal.com.br/expresso/2026/12/23/lula-governo-2027-ministerio-da-fazenda",
-     "hora": "23/12 19h15",
-     "lide": "Luiz Carlos Trabuco anuncia equipe diversa. Profissionais têm experiência na gestão pública, no mercado financeiro e na pesquisa acadêmica"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Ibovespa sobe e dólar fecha em R$ 5,64 após Trabuco confirmar equipe econômica",
-     "url": "https://oglobo.globo.com/economia/financas/noticia/2026/12/23/ibovespa-sobe-e-dolar-fecha-em-r-564-apos-trabuco-confirmar-equipe-economica.ghtml",
-     "hora": "23/12 19h05",
-     "lide": "Escolha de Samue Pessôa para a Secretaria de Política Econômica agrada investidores e derruba juros futuros, apesar da pior na composição da prévia de inflação de dezembro"
-    }
-   ]
-  }
- ],
+ "acionar": false,
+ "acionar_motivo": "nada novo que acione (36 assuntos fora do feed, 16 pautas com relatos, 4 já vistos por uma rodada)",
+ "acionar_itens": [],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
@@ -126,6 +101,26 @@
    "ultima_iso": "2026-12-23T21:39-03:00"
   },
   {
+   "assunto": "CSN vende siderúrgica na Alemanha para grupo espanhol por cerca de R$ 3,3 bilhões",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "estadao"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Economia",
+     "titulo": "CSN vende siderúrgica na Alemanha para grupo espanhol por cerca de R$ 3,3 bilhões",
+     "url": "https://www.estadao.com.br/economia/negocios/csn-vende-siderurgica-alemanha-grupo-espanhol/",
+     "hora": "23/12 22h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-23T22:00-03:00"
+  },
+  {
    "assunto": "Citricultura brasileira enfrenta reviravolta com preços em queda e avanço do greening",
    "secao": null,
    "n_fontes": 1,
@@ -186,13 +181,33 @@
    "ultima_iso": "2026-12-23T22:00-03:00"
   },
   {
+   "assunto": "Congresso suspende resolução que orienta abortos a vítimas de estupro",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "ab"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Agência Brasil",
+     "titulo": "Congresso suspende resolução que orienta abortos a vítimas de estupro",
+     "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/congresso-suspende-resolucao-que-orienta-abortos-vitimas-de-estupro",
+     "hora": "23/12 21h38"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-23T21:38-03:00"
+  },
+  {
    "assunto": "Dallagnol chama Gilmar Mendes de ‘Grinch do Supremo’",
    "secao": "politica",
    "n_fontes": 1,
    "fontes": [
     "oeste"
    ],
-   "ja_e_breve": false,
+   "ja_e_breve": true,
    "relevante": false,
    "manchetes": [
     {
@@ -227,6 +242,26 @@
    "lixo": true
   },
   {
+   "assunto": "Escolhida por Trabuco, economista defendeu restringir isenção de IR para pacientes com câncer",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Escolhida por Trabuco, economista defendeu restringir isenção de IR para pacientes com câncer",
+     "url": "https://revistaoeste.com/politica/escolhida-trabuco-economista-propos-cancer/",
+     "hora": "23/12 22h14"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-23T22:14-03:00"
+  },
+  {
    "assunto": "Governo da Austrália tira sites do ar até o Ano Novo por temor de ataques cibernéticos",
    "secao": "mundo",
    "n_fontes": 1,
@@ -245,6 +280,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-23T21:59-03:00"
+  },
+  {
+   "assunto": "Grupo Med+ estrutura nova gestão e prepara empresa para IPO",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "estadao"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Economia",
+     "titulo": "Grupo Med+ estrutura nova gestão e prepara empresa para IPO",
+     "url": "https://www.estadao.com.br/economia/coluna-da-broad/grupo-med-estrutura-nova-gestao-e-prepara-empresa-para-ipo/",
+     "hora": "23/12 21h50"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-23T21:50-03:00"
   },
   {
    "assunto": "Incerteza econômica volta ao topo das preocupações de executivos no Brasil",
@@ -293,7 +348,7 @@
    "fontes": [
     "gp"
    ],
-   "ja_e_breve": false,
+   "ja_e_breve": true,
    "relevante": false,
    "manchetes": [
     {
@@ -345,6 +400,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-23T22:00-03:00"
+  },
+  {
+   "assunto": "Morre Murilo Secunho, pediatra pioneiro de Brasília, aos 77 anos",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Morre Murilo Secunho, pediatra pioneiro de Brasília, aos 77 anos",
+     "url": "https://www.metropoles.com/distrito-federal/morre-murilo-secunho-pediatra-pioneiro-de-brasilia-aos-77-anos",
+     "hora": "23/12 22h11"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-23T22:11-03:00"
   },
   {
    "assunto": "Mãe volta da licença-maternidade e descobre que a CLT garante dois intervalos de meia hora por dia para amamentar até o bebê completar 6 meses",
@@ -447,6 +522,26 @@
    "ultima_iso": "2026-12-23T21:42-03:00"
   },
   {
+   "assunto": "Paz confirma que 27 trabalhadores presos em mina na Bolívia estão vivos",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Paz confirma que 27 trabalhadores presos em mina na Bolívia estão vivos",
+     "url": "https://www.metropoles.com/mundo/paz-confirma-que-27-trabalhadores-presos-em-mina-na-bolivia-estao-vivos",
+     "hora": "23/12 22h04"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-23T22:04-03:00"
+  },
+  {
    "assunto": "Pesquisa mostra que 4 em cada 10 consumidores adiam compras como estratégia para conseguir preços melhores",
    "secao": null,
    "n_fontes": 1,
@@ -465,6 +560,27 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-23T21:47-03:00"
+  },
+  {
+   "assunto": "Planalto anuncia nomes de mais 10 ministros para o próximo mandato do presidente Lula",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Planalto anuncia nomes de mais 10 ministros para o próximo mandato do presidente Lula",
+     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/23/planalto-anuncia-nomes-de-mais-10-ministros-para-o-proximo-mandato-do-presidente-lula.ghtml",
+     "hora": "23/12 22h11"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-23T22:11-03:00",
+   "pid_provavel": "lula-troca-chanceler-itamaraty"
   },
   {
    "assunto": "Polícia pede prisão de vizinho de casa soterrada em Franco da Rocha",
@@ -525,129 +641,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-23T21:51-03:00"
-  },
-  {
-   "assunto": "Resultados das Loterias Caixa",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Resultados das Loterias Caixa",
-     "url": "https://g1.globo.com/loterias/sorteios-caixa/ao-vivo/resultado-loterias-caixa.ghtml",
-     "hora": "23/12 21h46"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-23T21:46-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Suzano vence São José e assume a 6ª posição da Superliga; confrontos da Copa Brasil são definidos",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Suzano vence São José e assume a 6ª posição da Superliga; confrontos da Copa Brasil são definidos",
-     "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/volei/noticia/2026/12/23/suzano-vence-sao-jose-e-assume-a-6a-posicao-da-superliga-confrontos-da-copa-brasil-sao-definidos.ghtml",
-     "hora": "23/12 21h50"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-23T21:50-03:00"
-  },
-  {
-   "assunto": "Um adeus com uma (surpreendente) dose de otimismo",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "nexo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Nexo",
-     "titulo": "Um adeus com uma (surpreendente) dose de otimismo",
-     "url": "https://www.nexojornal.com.br/colunistas/2026/12/23/filipe-campante-coluna-politica-eua-opiniao",
-     "hora": "23/12 21h44"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-23T21:44-03:00"
-  },
-  {
-   "assunto": "VÍDEO: Secretário de saúde é afastado após ser flagrado durante confusão em praça no Acre",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "VÍDEO: Secretário de saúde é afastado após ser flagrado durante confusão em praça no Acre",
-     "url": "https://g1.globo.com/ac/acre/noticia/2026/12/23/video-secretario-de-saude-e-afastado-apos-ser-flagrado-durante-confusao-em-praca-no-acre.ghtml",
-     "hora": "23/12 21h53"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-23T21:53-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "VÍDEOS: Jornal Anhanguera 2ª Edição-TO desta quarta-feira, 23 de dezembro de 2026",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "VÍDEOS: Jornal Anhanguera 2ª Edição-TO desta quarta-feira, 23 de dezembro de 2026",
-     "url": "https://g1.globo.com/to/tocantins/playlist/videos-jornal-anhanguera-2-edicao-to-desta-quarta-feira-23-de-dezembro-de-2026.ghtml",
-     "hora": "23/12 21h58"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-23T21:58-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Xanddy anuncia convidados da edição 2027 da 'Melhor Segunda-Feira do Mundo'",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Xanddy anuncia convidados da edição 2027 da 'Melhor Segunda-Feira do Mundo'",
-     "url": "https://g1.globo.com/ba/bahia/o-que-fazer-em-salvador/noticia/2026/12/23/convidados-melhor-segunda-feira-do-mundo.ghtml",
-     "hora": "23/12 21h45"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-23T21:45-03:00"
   }
  ],
  "em_pautas": {
@@ -704,6 +697,18 @@
      "hora": "23/12 21h52"
     }
    ]
+  },
+  "reforma-tributaria-adiamento-pedido": {
+   "secao": "politica",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Economia",
+     "titulo": "O risco que justificou adiar a reforma tributária",
+     "url": "https://www.estadao.com.br/economia/o-risco-que-justificou-adiar-a-reforma-tributaria/",
+     "hora": "23/12 22h00"
+    }
+   ]
   }
  },
  "novos_relatos": {
@@ -717,7 +722,7 @@
    "ultima": "23/12 19h09",
    "ultima_iso": "2026-12-23T19:09-03:00",
    "pauta_atualizada_em": "2026-12-23T18:48-03:00",
-   "horas_sem_atualizar": 3.3,
+   "horas_sem_atualizar": 3.5,
    "principal": false,
    "manchetes": [
     {
@@ -725,6 +730,27 @@
      "titulo": "Dólar fecha em R$ 5,64 e Bolsa sobe após Trabuco confirmar equipe econômica",
      "url": "https://oglobo.globo.com/economia/financas/ao-vivo/ibovespa-hoje-acompanhe-bolsa-e-dolar.ghtml",
      "hora": "23/12 19h09"
+    }
+   ]
+  },
+  "reforma-tributaria-adiamento-pedido": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "estadao"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "23/12 22h00",
+   "ultima_iso": "2026-12-23T22:00-03:00",
+   "pauta_atualizada_em": "2026-12-23T21:48-03:00",
+   "horas_sem_atualizar": 0.5,
+   "principal": true,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Economia",
+     "titulo": "O risco que justificou adiar a reforma tributária",
+     "url": "https://www.estadao.com.br/economia/o-risco-que-justificou-adiar-a-reforma-tributaria/",
+     "hora": "23/12 22h00"
     }
    ]
   },
@@ -741,7 +767,7 @@
    "ultima": "23/12 21h09",
    "ultima_iso": "2026-12-23T21:09-03:00",
    "pauta_atualizada_em": "2026-12-23T18:48-03:00",
-   "horas_sem_atualizar": 3.3,
+   "horas_sem_atualizar": 3.5,
    "principal": true,
    "manchetes": [
     {
@@ -780,7 +806,7 @@
    "ultima": "23/12 21h52",
    "ultima_iso": "2026-12-23T21:52-03:00",
    "pauta_atualizada_em": "2026-12-23T21:48-03:00",
-   "horas_sem_atualizar": 0.3,
+   "horas_sem_atualizar": 0.5,
    "principal": false,
    "manchetes": [
     {
@@ -802,7 +828,7 @@
    "ultima": "23/12 17h18",
    "ultima_iso": "2026-12-23T17:18-03:00",
    "pauta_atualizada_em": "2026-12-22T18:48-03:00",
-   "horas_sem_atualizar": 27.3,
+   "horas_sem_atualizar": 27.5,
    "principal": false,
    "manchetes": [
     {
@@ -829,7 +855,7 @@
    "ultima": "23/12 20h32",
    "ultima_iso": "2026-12-23T20:32-03:00",
    "pauta_atualizada_em": "2026-12-22T08:50-03:00",
-   "horas_sem_atualizar": 37.3,
+   "horas_sem_atualizar": 37.4,
    "principal": false,
    "manchetes": [
     {
@@ -856,7 +882,7 @@
    "ultima": "23/12 19h15",
    "ultima_iso": "2026-12-23T19:15-03:00",
    "pauta_atualizada_em": "2026-12-21T21:16-03:00",
-   "horas_sem_atualizar": 48.8,
+   "horas_sem_atualizar": 49.0,
    "principal": false,
    "manchetes": [
     {
@@ -882,7 +908,7 @@
    "ultima": "23/12 20h48",
    "ultima_iso": "2026-12-23T20:48-03:00",
    "pauta_atualizada_em": "2026-12-23T18:48-03:00",
-   "horas_sem_atualizar": 3.3,
+   "horas_sem_atualizar": 3.5,
    "principal": false,
    "manchetes": [
     {
@@ -934,7 +960,7 @@
    "ultima": "23/12 19h15",
    "ultima_iso": "2026-12-23T19:15-03:00",
    "pauta_atualizada_em": "2026-12-23T18:48-03:00",
-   "horas_sem_atualizar": 3.3,
+   "horas_sem_atualizar": 3.5,
    "principal": true,
    "manchetes": [
     {
@@ -961,7 +987,7 @@
    "ultima": "23/12 19h37",
    "ultima_iso": "2026-12-23T19:37-03:00",
    "pauta_atualizada_em": "2026-12-22T20:52-03:00",
-   "horas_sem_atualizar": 25.2,
+   "horas_sem_atualizar": 25.4,
    "principal": false,
    "manchetes": [
     {
@@ -982,7 +1008,7 @@
    "ultima": "23/12 20h14",
    "ultima_iso": "2026-12-23T20:14-03:00",
    "pauta_atualizada_em": "2026-12-23T06:52-03:00",
-   "horas_sem_atualizar": 15.2,
+   "horas_sem_atualizar": 15.4,
    "principal": false,
    "manchetes": [
     {
@@ -1003,7 +1029,7 @@
    "ultima": "23/12 22h01",
    "ultima_iso": "2026-12-23T22:01-03:00",
    "pauta_atualizada_em": "2026-12-23T06:48-03:00",
-   "horas_sem_atualizar": 15.3,
+   "horas_sem_atualizar": 15.5,
    "principal": false,
    "manchetes": [
     {
@@ -1031,7 +1057,7 @@
    "ultima": "23/12 20h01",
    "ultima_iso": "2026-12-23T20:01-03:00",
    "pauta_atualizada_em": "2026-12-23T14:48-03:00",
-   "horas_sem_atualizar": 7.3,
+   "horas_sem_atualizar": 7.5,
    "principal": true,
    "manchetes": [
     {
@@ -1060,7 +1086,7 @@
    "ultima": "23/12 21h52",
    "ultima_iso": "2026-12-23T21:52-03:00",
    "pauta_atualizada_em": "2026-12-23T18:48-03:00",
-   "horas_sem_atualizar": 3.3,
+   "horas_sem_atualizar": 3.5,
    "principal": false,
    "manchetes": [
     {
@@ -1095,7 +1121,7 @@
    "ultima": "23/12 21h12",
    "ultima_iso": "2026-12-23T21:12-03:00",
    "pauta_atualizada_em": "2026-12-23T18:48-03:00",
-   "horas_sem_atualizar": 3.3,
+   "horas_sem_atualizar": 3.5,
    "principal": false,
    "manchetes": [
     {
@@ -1128,7 +1154,7 @@
    "ultima": "23/12 20h32",
    "ultima_iso": "2026-12-23T20:32-03:00",
    "pauta_atualizada_em": "2026-12-23T20:32-03:00",
-   "horas_sem_atualizar": 1.6,
+   "horas_sem_atualizar": 1.7,
    "principal": false,
    "manchetes": [
     {
@@ -1141,15 +1167,6 @@
   }
  },
  "fotos_livres": [
-  {
-   "veiculo": "Agência Brasil",
-   "titulo": "Lula assina indulto de Natal que exclui crimes contra a democracia",
-   "materia": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-assina-indulto-de-natal-que-exclui-crimes-contra-a-democracia",
-   "img": "https://agenciabrasil.ebc.com.br/ebc.png?id=1713282&o=rss",
-   "credito": "Foto: Agência Brasil",
-   "hora": "23/12 17h39",
-   "pid_sugerido": "indulto-natal-2026-exclui-8-janeiro"
-  },
   {
    "veiculo": "Agência Câmara",
    "titulo": "Comissão aprova criação de sistema nacional para mapear violência contra mulheres com deficiência",
@@ -1910,12 +1927,20 @@
    "chave": null,
    "n_fontes": 2,
    "em": "2026-12-23T21:44-03:00"
+  },
+  {
+   "tipo": "pauta",
+   "pid": "trabuco-fazenda-saida-bradesco",
+   "id": null,
+   "chave": null,
+   "n_fontes": 2,
+   "em": "2026-12-23T22:05-03:00"
   }
  ],
- "breves_no_feed": 28,
+ "breves_no_feed": 36,
  "breves_faltam": 0,
  "breves_sugeridas": [],
- "ultima_rodada": "2026-12-23T21:52-03:00",
+ "ultima_rodada": "2026-12-23T22:13-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
   "CNN Brasil": "ok: 60 itens, 60 nas últimas 10 h",
@@ -1928,9 +1953,9 @@
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "ge": "ok: 100 itens, 100 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 13 nas últimas 10 h",
-  "Folha Mercado": "ok: 100 itens, 33 nas últimas 10 h",
-  "Folha Cotidiano": "ok: 100 itens, 17 nas últimas 10 h",
-  "Folha Mundo": "ok: 100 itens, 12 nas últimas 10 h",
+  "Folha Mercado": "ok: 100 itens, 32 nas últimas 10 h",
+  "Folha Cotidiano": "ok: 100 itens, 16 nas últimas 10 h",
+  "Folha Mundo": "ok: 100 itens, 11 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 7 nas últimas 10 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 10 h",
@@ -1938,17 +1963,17 @@
   "Agência Senado": "ok: 15 itens, 9 nas últimas 10 h",
   "Agência Câmara": "ok: 20 itens, 3 nas últimas 10 h",
   "Estadão Política": "ok: 20 itens, 18 nas últimas 10 h",
-  "Estadão Economia": "ok: 20 itens, 10 nas últimas 10 h",
+  "Estadão Economia": "ok: 20 itens, 13 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 6 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 3 nas últimas 10 h",
   "O Globo": "ok: 100 itens, 100 nas últimas 10 h",
-  "Valor Econômico": "ok: 100 itens, 73 nas últimas 10 h",
+  "Valor Econômico": "ok: 100 itens, 71 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 15 nas últimas 10 h",
   "DW Brasil": "ok: 62 itens, 6 nas últimas 10 h",
   "Gazeta do Povo República": "ok: 56 itens, 15 nas últimas 10 h",
-  "Gazeta do Povo Economia": "ok: 36 itens, 12 nas últimas 10 h",
+  "Gazeta do Povo Economia": "ok: 36 itens, 10 nas últimas 10 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 10 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 10 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
