@@ -13,5 +13,7 @@ git commit -q -m "$1
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01WCuZZJrY91Z9hdV1VxTveN"
 git push -q origin reestruturacao
-cd /home/claude/pm; git pull -q --no-rebase origin main; git fetch -q origin reestruturacao; git merge -q --no-ff FETCH_HEAD -m "Merge reestruturacao: $1"; git push -q origin main
+cd /home/claude/pm; git pull -q --no-rebase origin main; git fetch -q origin reestruturacao; git merge -q --no-ff FETCH_HEAD -m "Merge reestruturacao: $1"
+# um robô pode gravar no main entre o pull e o push: tenta de novo trazendo o que chegou (nunca força)
+for i in 1 2 3 4; do git push -q origin main && break; sleep 4; git pull -q --no-rebase origin main; done
 echo no-ar; sleep 80; echo "site: $(curl -s https://prumonews.com.br/versao.json) | build: $(cat /tmp/pubX/versao.json)"; ls -la /tmp/pubX/index.html | awk '{print "núcleo:",$5}'
