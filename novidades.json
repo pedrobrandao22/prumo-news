@@ -1,22 +1,199 @@
 {
- "gerado": "2026-12-24T15:04-03:00",
+ "gerado": "2026-12-24T15:15-03:00",
  "desde": "2026-12-24T14:38-03:00",
- "feed_atualizado_em": "2026-12-24T14:53:00-03:00",
+ "feed_atualizado_em": "2026-12-24T15:13:00-03:00",
  "resumo": {
-  "manchetes": 52,
+  "manchetes": 80,
   "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 48,
+  "assuntos_novos": 70,
   "pautas_com_novidade": 3,
-  "pautas_com_novidade_3_fontes": 0,
+  "pautas_com_novidade_3_fontes": 1,
   "pautas_com_relatos": 17,
-  "acionar_itens": 0,
-  "ja_avaliados": 3
+  "acionar_itens": 2,
+  "ja_avaliados": 2
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (48 assuntos fora do feed, 17 pautas com relatos, 3 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "pauta caso-master: 4 veículos em 90 min depois da última atualização; pauta cuba-diaz-canel-inferno-invasao-eua: 4 veículos em 90 min depois da última atualização",
+ "acionar_itens": [
+  {
+   "tipo": "pauta",
+   "pid": "caso-master",
+   "titulo": "Gonet pede que Fachin retire novamente Mendonça da relatoria do caso Master",
+   "n_fontes": 4,
+   "motivo": "pauta caso-master: 4 veículos em 90 min depois da última atualização",
+   "acao": "atualiza: caso-master",
+   "manchetes": [
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Gonet pede que Fachin retire novamente Mendonça da relatoria do caso Master",
+     "url": "https://www.gazetadopovo.com.br/republica/gonet-fachin-retire-novamente-mendonca-relatoria-caso-master/",
+     "hora": "24/12 15h08",
+     "lide": "PGR quer decisão imediata para evitar riscos à investigação e pede novo sorteio caso Fachin não reassuma os processos. Leia na Gazeta do Povo."
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Caso Master demonstrou necessidade de apurar origem de precatórios, fiz Fachin",
+     "url": "https://valor.globo.com/politica/noticia/2026/12/24/caso-master-demonstrou-necessidade-de-apurar-origem-de-precatrios-fiz-fachin.ghtml",
+     "hora": "24/12 15h04",
+     "lide": "Presidente do STF fala da necessidade de investigar legitimidade de créditos desse tipo de ativo"
+    },
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Gonet quer Fachin de volta ao comando das investigações do caso Master",
+     "url": "https://iclnoticias.com.br/gonet-quer-fachin-de-volta-master/",
+     "hora": "24/12 14h55",
+     "lide": "Gonet argumentou que permanência de Mendonça no comando do caso pode provocar questionamentos sobre imparcialidade"
+    }
+   ]
+  },
+  {
+   "tipo": "pauta",
+   "pid": "cuba-diaz-canel-inferno-invasao-eua",
+   "titulo": "Governo brasileiro repudia declarações dos EUA contra Cuba",
+   "n_fontes": 5,
+   "motivo": "pauta cuba-diaz-canel-inferno-invasao-eua: 4 veículos em 90 min depois da última atualização",
+   "acao": "atualiza: cuba-diaz-canel-inferno-invasao-eua",
+   "manchetes": [
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "Governo brasileiro repudia declarações dos EUA contra Cuba",
+     "url": "https://www.cartacapital.com.br/mundo/governo-brasileiro-repudia-declaracoes-dos-eua-contra-cuba/",
+     "hora": "24/12 15h06",
+     "lide": "O Itamaraty condenou os exercícios militares realizados próximo a ilha e afirmou que a medida representa mais uma ameaça à paz e à segurança na América Latina e no Caribe"
+    },
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Governo brasileiro repudia declarações dos EUA contra Cuba",
+     "url": "https://iclnoticias.com.br/governo-brasileiro-repudia-ameacas-eua-a-cuba/",
+     "hora": "24/12 14h55",
+     "lide": "Governo brasileiro condena ameaças dos Estados Unidos contra Cuba e alerta para riscos de uma intervenção militar na região."
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Da quase guerra nuclear à ameaça de invasão: A cronologia da relação tensa entre Cuba e EUA",
+     "url": "https://www.cnnbrasil.com.br/internacional/da-quase-guerra-nuclear-a-ameaca-de-invasao-a-cronologia-da-relacao-tensa-entre-cuba-e-eua/",
+     "hora": "24/12 14h48",
+     "lide": "Washington e Havana compartilham, uma história muito mais longa de colonialismo, independência e revolução; agora, risco de operação militar faz temor pairar pelo continente"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
+  {
+   "assunto": "Adolescente viaja 150 km agarrado a trem-bala na Alemanha",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "dw",
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Adolescente viaja 150 km agarrado a trem-bala na Alemanha",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/24/adolescente-viaja-150-km-agarrado-a-trem-bala-na-alemanha.ghtml",
+     "hora": "24/12 15h04"
+    },
+    {
+     "veiculo": "DW Brasil",
+     "titulo": "Adolescente \"surfa\" em trem-bala por 150 quilômetros na Alemanha",
+     "url": "https://www.dw.com/pt-br/adolescente-surfa-em-trem-bala-por-150-quilômetros-na-alemanha/a-80293186?maca=bra-rss-br-all-1030-rdf",
+     "hora": "24/12 14h40"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-24T15:04-03:00"
+  },
+  {
+   "assunto": "Valor do BRB vai diminuir R$ 20 bilhões, diz Celina Leão",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "im",
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Valor do BRB vai diminuir R$ 20 bilhões, diz Celina Leão",
+     "url": "https://www.poder360.com.br/poder-economia/valor-do-brb-vai-diminuir-r-20-bilhoes-diz-celina-leao/",
+     "hora": "24/12 15h13"
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Celina Leão atribui a Trabuco papel importante na articulação de solução para o BRB",
+     "url": "https://www.infomoney.com.br/brasil/celina-leao-atribui-a-trabuco-papel-importante-na-articulacao-de-solucao-para-o-brb/",
+     "hora": "24/12 14h55"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-24T15:13-03:00"
+  },
+  {
+   "assunto": "\"Muito produtivo\": Sandro Resende aprova empate do Santa Cruz-AC e projeta ano histórico",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "\"Muito produtivo\": Sandro Resende aprova empate do Santa Cruz-AC e projeta ano histórico",
+     "url": "https://ge.globo.com/ac/futebol/times/santa-cruz-ac/noticia/2026/12/24/muito-produtivo-sandro-resende-aprova-empate-do-santa-cruz-ac-e-projeta-ano-historico.ghtml",
+     "hora": "24/12 15h07"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-24T15:07-03:00"
+  },
+  {
+   "assunto": "'Divórcio do século' na Coreia do Sul chega ao fim com acordo de US$ 700 milhões",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "'Divórcio do século' na Coreia do Sul chega ao fim com acordo de US$ 700 milhões",
+     "url": "https://g1.globo.com/economia/noticia/2026/12/24/divorcio-do-seculo-na-coreia-do-sul-chega-ao-fim-com-acordo-de-us-700-milhoes.ghtml",
+     "hora": "24/12 15h12"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-24T15:12-03:00"
+  },
+  {
+   "assunto": "5ª temporada de Bridgerton estreia em maio de 2027: veja fotos e detalhes",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "5ª temporada de Bridgerton estreia em maio de 2027: veja fotos e detalhes",
+     "url": "https://www.metropoles.com/entretenimento/5a-temporada-de-bridgerton-estreia-em-maio-de-2027-veja-fotos-e-detalhes",
+     "hora": "24/12 15h04"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-24T15:04-03:00"
+  },
   {
    "assunto": "7ª do Brasil em casas com árvore na porta, esta cidade paranaense tem uma Torre Eiffel de 33 metros e dois lagos",
    "secao": null,
@@ -36,26 +213,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-24T14:43-03:00"
-  },
-  {
-   "assunto": "Adolescente \"surfa\" em trem-bala por 150 quilômetros na Alemanha",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "dw"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "DW Brasil",
-     "titulo": "Adolescente \"surfa\" em trem-bala por 150 quilômetros na Alemanha",
-     "url": "https://www.dw.com/pt-br/adolescente-surfa-em-trem-bala-por-150-quilômetros-na-alemanha/a-80293186?maca=bra-rss-br-all-1030-rdf",
-     "hora": "24/12 14h40"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-24T14:40-03:00"
   },
   {
    "assunto": "Amazonas recebe 17º transfer ban da Fifa e amplia recorde entre clubes brasileiros",
@@ -98,6 +255,26 @@
    "ultima_iso": "2026-12-24T14:56-03:00"
   },
   {
+   "assunto": "Após insatisfação com prazos, votação do plano diretor de Nova Lima fica para a última semana do ano",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Após insatisfação com prazos, votação do plano diretor de Nova Lima fica para a última semana do ano",
+     "url": "https://www.cnnbrasil.com.br/politica/apos-insatisfacao-com-prazos-votacao-do-plano-diretor-de-nova-lima-fica-para-a-ultima-semana-do-ano/",
+     "hora": "24/12 15h06"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-24T15:06-03:00"
+  },
+  {
    "assunto": "Atlético-MG anuncia Cadu Santoro como diretor de futebol",
    "secao": "esportes",
    "n_fontes": 1,
@@ -116,6 +293,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-24T14:43-03:00"
+  },
+  {
+   "assunto": "Ações da CSN sobem forte em Nova York após anúncio de acordo para vender ativo",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "im"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Ações da CSN sobem forte em Nova York após anúncio de acordo para vender ativo",
+     "url": "https://www.infomoney.com.br/mercados/csna3-acoes-da-csn-sobem-forte-em-nova-york-apos-anunciar-acordo-para-vender-ativo/",
+     "hora": "24/12 15h13"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-24T15:13-03:00"
   },
   {
    "assunto": "BH começa vacinação contra mpox para grupos prioritários na segunda-feira; veja cronograma",
@@ -144,7 +341,7 @@
    "fontes": [
     "icl"
    ],
-   "ja_e_breve": false,
+   "ja_e_breve": true,
    "relevante": false,
    "manchetes": [
     {
@@ -156,6 +353,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-24T15:01-03:00"
+  },
+  {
+   "assunto": "Bebê de 1 ano e 10 meses morre afogada em piscina na Bahia",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Bebê de 1 ano e 10 meses morre afogada em piscina na Bahia",
+     "url": "https://www.metropoles.com/brasil/bebe-de-1-ano-e-10-meses-morre-afogada-em-piscina-na-bahia",
+     "hora": "24/12 15h07"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-24T15:07-03:00"
   },
   {
    "assunto": "Bela Vista confirma Nei César como técnico para a temporada 2027",
@@ -198,6 +415,26 @@
    "ultima_iso": "2026-12-24T14:53-03:00"
   },
   {
+   "assunto": "Cachalote de cerca de 10 metros é encontrado morto e encalhado em praia de Natal",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Cachalote de cerca de 10 metros é encontrado morto e encalhado em praia de Natal",
+     "url": "https://oglobo.globo.com/brasil/noticia/2026/12/24/cachalote-de-cerca-de-10-metros-e-encontrado-morto-e-encalhado-em-praia-de-natal.ghtml",
+     "hora": "24/12 14h56"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-24T14:56-03:00"
+  },
+  {
    "assunto": "Carreta carregada com madeira pega fogo e interdita trecho da Rodovia Castello Branco em Quadra",
    "secao": null,
    "n_fontes": 1,
@@ -238,24 +475,24 @@
    "ultima_iso": "2026-12-24T15:03-03:00"
   },
   {
-   "assunto": "Celina Leão atribui a Trabuco papel importante na articulação de solução para o BRB",
-   "secao": "economia",
+   "assunto": "Concórdia anuncia dois reforços para a temporada",
+   "secao": "esportes",
    "n_fontes": 1,
    "fontes": [
-    "im"
+    "ge"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "InfoMoney",
-     "titulo": "Celina Leão atribui a Trabuco papel importante na articulação de solução para o BRB",
-     "url": "https://www.infomoney.com.br/brasil/celina-leao-atribui-a-trabuco-papel-importante-na-articulacao-de-solucao-para-o-brb/",
-     "hora": "24/12 14h55"
+     "veiculo": "ge",
+     "titulo": "Concórdia anuncia dois reforços para a temporada",
+     "url": "https://ge.globo.com/sc/futebol/times/concordia/noticia/2026/12/24/concordia-anuncia-dois-reforcos-para-a-temporada.ghtml",
+     "hora": "24/12 15h11"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-24T14:55-03:00"
+   "ultima_iso": "2026-12-24T15:11-03:00"
   },
   {
    "assunto": "Defeso do caranguejo-uçá já está em vigor em dez estados",
@@ -298,6 +535,66 @@
    "ultima_iso": "2026-12-24T14:44-03:00"
   },
   {
+   "assunto": "Em conversa com presidente do Irã, Macron condena ações hostis do país contra França",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "im"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Em conversa com presidente do Irã, Macron condena ações hostis do país contra França",
+     "url": "https://www.infomoney.com.br/mundo/em-conversa-com-presidente-do-ira-macron-condena-acoes-hostis-do-pais-contra-franca/",
+     "hora": "24/12 15h06"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-24T15:06-03:00"
+  },
+  {
+   "assunto": "Escolhido para o MME, Rui Costa diz que gestão terá “trabalho e compromisso com o Brasil”",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Escolhido para o MME, Rui Costa diz que gestão terá “trabalho e compromisso com o Brasil”",
+     "url": "https://www.cnnbrasil.com.br/politica/escolhido-para-o-mme-rui-costa-diz-que-gestao-tera-trabalho-e-compromisso-com-o-brasil/",
+     "hora": "24/12 14h53"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-24T14:53-03:00"
+  },
+  {
+   "assunto": "Explosão em funeral no Paquistão deixa ao menos 19 mortos, diz polícia",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Explosão em funeral no Paquistão deixa ao menos 19 mortos, diz polícia",
+     "url": "https://www.cnnbrasil.com.br/internacional/explosao-em-funeral-no-paquistao-deixa-mortos/",
+     "hora": "24/12 14h58"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-24T14:58-03:00"
+  },
+  {
    "assunto": "Ford alerta para risco de gás tóxico em SUVs após recall ligado a 2 mortes; entenda",
    "secao": "brasil",
    "n_fontes": 1,
@@ -310,7 +607,7 @@
     {
      "veiculo": "InfoMoney",
      "titulo": "Ford alerta para risco de gás tóxico em SUVs após recall ligado a 2 mortes; entenda",
-     "url": "https://www.infomoney.com.br/mercados/ford-alerta-para-risco-de-gas-toxico-em-suvs-apos-recall-ligado-a-2-mortes-entenda/",
+     "url": "https://www.infomoney.com.br/mundo/ford-alerta-para-risco-de-gas-toxico-em-suvs-apos-recall-ligado-a-2-mortes-entenda/",
      "hora": "24/12 15h00"
     }
    ],
@@ -396,233 +693,49 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-24T15:00-03:00"
-  },
-  {
-   "assunto": "Hezbollah suspende protestos no Líbano durante o Natal",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Hezbollah suspende protestos no Líbano durante o Natal",
-     "url": "https://oantagonista.com.br/mundo/hezbollah-suspende-protestos-no-libano-durante-o-natal/",
-     "hora": "24/12 14h51"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-24T14:51-03:00"
-  },
-  {
-   "assunto": "Homem é esfaqueado ao tentar defender mulher de agressão do próprio companheiro em MG",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Homem é esfaqueado ao tentar defender mulher de agressão do próprio companheiro em MG",
-     "url": "https://g1.globo.com/mg/triangulo-mineiro/noticia/2026/12/24/homem-e-esfaqueado-ao-tentar-defender-mulher-de-agressao-do-proprio-companheiro-em-mg.ghtml",
-     "hora": "24/12 14h49"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-24T14:49-03:00"
-  },
-  {
-   "assunto": "Homem é preso com pistola após pancadaria em festa de Natal no interior do Ceará; vídeo",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Homem é preso com pistola após pancadaria em festa de Natal no interior do Ceará; vídeo",
-     "url": "https://g1.globo.com/ce/ceara/noticia/2026/12/24/homem-preso-com-pistola-apos-pancadaria-em-festa-de-natal.ghtml",
-     "hora": "24/12 14h41"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-24T14:41-03:00"
-  },
-  {
-   "assunto": "Importação de pescados para o Natal sobe 55% no Porto de Santos",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "folha"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Mercado",
-     "titulo": "Importação de pescados para o Natal sobe 55% no Porto de Santos",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/importacao-de-pescados-para-o-natal-sobe-55-no-porto-de-santos.shtml",
-     "hora": "24/12 15h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-24T15:00-03:00"
-  },
-  {
-   "assunto": "Inflação deve acelerar para 5,8% em 2027, mas BTG já vê chance de alívio",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "ex"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "Inflação deve acelerar para 5,8% em 2027, mas BTG já vê chance de alívio",
-     "url": "https://exame.com/economia/inflacao-deve-acelerar-para-58-em-2027-mas-btg-ja-ve-chance-de-alivio/",
-     "hora": "24/12 14h59"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-24T14:59-03:00"
-  },
-  {
-   "assunto": "Jornal alemão crava data para contratação de Olise pelo Real Madrid",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Jornal alemão crava data para contratação de Olise pelo Real Madrid",
-     "url": "https://www.metropoles.com/esportes/jornal-alemao-crava-data-para-contratacao-de-olise-pelo-real-madrid",
-     "hora": "24/12 14h49"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-24T14:49-03:00"
-  },
-  {
-   "assunto": "Menos álcool, mais sabor: as bebidas que prometem refrescar o verão",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "ex"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "Menos álcool, mais sabor: as bebidas que prometem refrescar o verão",
-     "url": "https://exame.com/casual/menos-alcool-mais-sabor-as-bebidas-que-prometem-refrescar-o-verao/",
-     "hora": "24/12 15h01"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-24T15:01-03:00"
-  },
-  {
-   "assunto": "Mesmo com início das chuvas, queimadas continuam e bombeiros reforçam combate na região do Xingu, no PA",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Mesmo com início das chuvas, queimadas continuam e bombeiros reforçam combate na região do Xingu, no PA",
-     "url": "https://g1.globo.com/pa/para/noticia/2026/12/24/mesmo-com-inicio-das-chuvas-queimadas-continuam-e-bombeiros-reforcam-combate-na-regiao-do-xingu-no-pa.ghtml",
-     "hora": "24/12 14h44"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-24T14:44-03:00"
-  },
-  {
-   "assunto": "Mulheres empreendedoras ampliam presença nas faixas de maior renda, mas ganhando menos, diz Sebrae",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "folha"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Mercado",
-     "titulo": "Mulheres empreendedoras ampliam presença nas faixas de maior renda, mas ganhando menos, diz Sebrae",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/monicabergamo/2026/12/mulheres-empreendedoras-ampliam-presenca-nas-faixas-de-maior-renda-mas-ganhando-menos-diz-sebrae.shtml",
-     "hora": "24/12 15h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-24T15:00-03:00"
-  },
-  {
-   "assunto": "Nasa divulga imagem de ‘árvore de Natal’ cósmica a 2,5 mil anos-luz da Terra; veja",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Nasa divulga imagem de ‘árvore de Natal’ cósmica a 2,5 mil anos-luz da Terra; veja",
-     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/24/nasa-divulga-imagem-de-arvore-de-natal-cosmica-a-25-mil-anos-luz-da-terra-veja.ghtml",
-     "hora": "24/12 14h48"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-24T14:48-03:00"
-  },
-  {
-   "assunto": "Nova variante da covid se espalha no Brasil, segundo Fiocruz; número de casos cresce",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "im"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Nova variante da covid se espalha no Brasil, segundo Fiocruz; número de casos cresce",
-     "url": "https://www.infomoney.com.br/saude/nova-variante-da-covid-se-espalha-no-brasil-segundo-fiocruz-numero-de-casos-cresce/",
-     "hora": "24/12 14h50"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-24T14:50-03:00"
   }
  ],
  "em_pautas": {
-  "caso-master": {
-   "secao": "politica",
+  "cuba-diaz-canel-inferno-invasao-eua": {
+   "secao": "mundo",
    "n_fontes": 2,
    "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Da quase guerra nuclear à ameaça de invasão: A cronologia da relação tensa entre Cuba e EUA",
+     "url": "https://www.cnnbrasil.com.br/internacional/da-quase-guerra-nuclear-a-ameaca-de-invasao-a-cronologia-da-relacao-tensa-entre-cuba-e-eua/",
+     "hora": "24/12 14h48"
+    },
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "Governo brasileiro repudia declarações dos EUA contra Cuba",
+     "url": "https://www.cartacapital.com.br/mundo/governo-brasileiro-repudia-declaracoes-dos-eua-contra-cuba/",
+     "hora": "24/12 15h06"
+    },
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Governo brasileiro repudia declarações dos EUA contra Cuba",
+     "url": "https://iclnoticias.com.br/governo-brasileiro-repudia-ameacas-eua-a-cuba/",
+     "hora": "24/12 14h55"
+    }
+   ]
+  },
+  "caso-master": {
+   "secao": "politica",
+   "n_fontes": 4,
+   "manchetes": [
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Gonet pede que Fachin retire novamente Mendonça da relatoria do caso Master",
+     "url": "https://www.gazetadopovo.com.br/republica/gonet-fachin-retire-novamente-mendonca-relatoria-caso-master/",
+     "hora": "24/12 15h08"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Caso Master demonstrou necessidade de apurar origem de precatórios, fiz Fachin",
+     "url": "https://valor.globo.com/politica/noticia/2026/12/24/caso-master-demonstrou-necessidade-de-apurar-origem-de-precatrios-fiz-fachin.ghtml",
+     "hora": "24/12 15h04"
+    },
     {
      "veiculo": "ICL Notícias",
      "titulo": "Gonet quer Fachin de volta ao comando das investigações do caso Master",
@@ -631,20 +744,8 @@
     },
     {
      "veiculo": "Folha Poder",
-     "titulo": "PGR pede que Fachin assuma caso Master ou que novo sorteio seja feito",
+     "titulo": "PGR não quer Mendonça à frente do caso Master e faz apelo a Fachin",
      "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/pgr-pede-que-fachin-assuma-caso-master-ou-que-novo-sorteio-seja-feito.shtml",
-     "hora": "24/12 14h55"
-    }
-   ]
-  },
-  "cuba-diaz-canel-inferno-invasao-eua": {
-   "secao": "mundo",
-   "n_fontes": 1,
-   "manchetes": [
-    {
-     "veiculo": "ICL Notícias",
-     "titulo": "Governo brasileiro repudia declarações dos EUA contra Cuba",
-     "url": "https://iclnoticias.com.br/governo-brasileiro-repudia-ameacas-eua-a-cuba/",
      "hora": "24/12 14h55"
     }
    ]
@@ -664,19 +765,33 @@
  },
  "novos_relatos": {
   "caso-master": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 4,
+   "n_fontes": 4,
    "fontes": [
     "folha",
-    "icl"
+    "gp",
+    "icl",
+    "valor"
    ],
-   "n_fontes_90min": 2,
-   "ultima": "24/12 14h55",
-   "ultima_iso": "2026-12-24T14:55-03:00",
+   "n_fontes_90min": 4,
+   "ultima": "24/12 15h08",
+   "ultima_iso": "2026-12-24T15:08-03:00",
    "pauta_atualizada_em": "2026-12-24T14:48-03:00",
-   "horas_sem_atualizar": 0.3,
+   "horas_sem_atualizar": 0.5,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Gonet pede que Fachin retire novamente Mendonça da relatoria do caso Master",
+     "url": "https://www.gazetadopovo.com.br/republica/gonet-fachin-retire-novamente-mendonca-relatoria-caso-master/",
+     "hora": "24/12 15h08"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Caso Master demonstrou necessidade de apurar origem de precatórios, fiz Fachin",
+     "url": "https://valor.globo.com/politica/noticia/2026/12/24/caso-master-demonstrou-necessidade-de-apurar-origem-de-precatrios-fiz-fachin.ghtml",
+     "hora": "24/12 15h04"
+    },
     {
      "veiculo": "ICL Notícias",
      "titulo": "Gonet quer Fachin de volta ao comando das investigações do caso Master",
@@ -685,7 +800,7 @@
     },
     {
      "veiculo": "Folha Poder",
-     "titulo": "PGR pede que Fachin assuma caso Master ou que novo sorteio seja feito",
+     "titulo": "PGR não quer Mendonça à frente do caso Master e faz apelo a Fachin",
      "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/pgr-pede-que-fachin-assuma-caso-master-ou-que-novo-sorteio-seja-feito.shtml",
      "hora": "24/12 14h55"
     }
@@ -701,7 +816,7 @@
    "ultima": "24/12 13h37",
    "ultima_iso": "2026-12-24T13:37-03:00",
    "pauta_atualizada_em": "2026-12-23T18:48-03:00",
-   "horas_sem_atualizar": 20.3,
+   "horas_sem_atualizar": 20.5,
    "principal": false,
    "manchetes": [
     {
@@ -724,7 +839,7 @@
    "ultima": "24/12 15h00",
    "ultima_iso": "2026-12-24T15:00-03:00",
    "pauta_atualizada_em": "2026-12-23T21:48-03:00",
-   "horas_sem_atualizar": 17.3,
+   "horas_sem_atualizar": 17.5,
    "principal": true,
    "manchetes": [
     {
@@ -748,25 +863,39 @@
    ]
   },
   "cuba-diaz-canel-inferno-invasao-eua": {
-   "n": 3,
-   "n_fontes": 3,
+   "n": 5,
+   "n_fontes": 5,
    "fontes": [
     "ab",
+    "cc",
+    "cnn",
     "gp",
     "icl"
    ],
-   "n_fontes_90min": 2,
-   "ultima": "24/12 14h55",
-   "ultima_iso": "2026-12-24T14:55-03:00",
+   "n_fontes_90min": 4,
+   "ultima": "24/12 15h06",
+   "ultima_iso": "2026-12-24T15:06-03:00",
    "pauta_atualizada_em": "2026-12-23T21:48-03:00",
-   "horas_sem_atualizar": 17.3,
+   "horas_sem_atualizar": 17.5,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "Governo brasileiro repudia declarações dos EUA contra Cuba",
+     "url": "https://www.cartacapital.com.br/mundo/governo-brasileiro-repudia-declaracoes-dos-eua-contra-cuba/",
+     "hora": "24/12 15h06"
+    },
     {
      "veiculo": "ICL Notícias",
      "titulo": "Governo brasileiro repudia declarações dos EUA contra Cuba",
      "url": "https://iclnoticias.com.br/governo-brasileiro-repudia-ameacas-eua-a-cuba/",
      "hora": "24/12 14h55"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Da quase guerra nuclear à ameaça de invasão: A cronologia da relação tensa entre Cuba e EUA",
+     "url": "https://www.cnnbrasil.com.br/internacional/da-quase-guerra-nuclear-a-ameaca-de-invasao-a-cronologia-da-relacao-tensa-entre-cuba-e-eua/",
+     "hora": "24/12 14h48"
     },
     {
      "veiculo": "Gazeta do Povo República",
@@ -794,7 +923,7 @@
    "ultima": "24/12 13h03",
    "ultima_iso": "2026-12-24T13:03-03:00",
    "pauta_atualizada_em": "2026-12-24T06:52-03:00",
-   "horas_sem_atualizar": 8.2,
+   "horas_sem_atualizar": 8.4,
    "principal": false,
    "manchetes": [
     {
@@ -831,7 +960,7 @@
    "ultima": "24/12 13h32",
    "ultima_iso": "2026-12-24T13:32-03:00",
    "pauta_atualizada_em": "2026-12-23T18:48-03:00",
-   "horas_sem_atualizar": 20.3,
+   "horas_sem_atualizar": 20.5,
    "principal": false,
    "manchetes": [
     {
@@ -876,7 +1005,7 @@
    "ultima": "24/12 14h15",
    "ultima_iso": "2026-12-24T14:15-03:00",
    "pauta_atualizada_em": "2026-12-22T18:48-03:00",
-   "horas_sem_atualizar": 44.3,
+   "horas_sem_atualizar": 44.5,
    "principal": false,
    "manchetes": [
     {
@@ -897,7 +1026,7 @@
    "ultima": "24/12 12h11",
    "ultima_iso": "2026-12-24T12:11-03:00",
    "pauta_atualizada_em": "2026-12-23T10:48-03:00",
-   "horas_sem_atualizar": 28.3,
+   "horas_sem_atualizar": 28.5,
    "principal": true,
    "manchetes": [
     {
@@ -918,7 +1047,7 @@
    "ultima": "24/12 11h00",
    "ultima_iso": "2026-12-24T11:00-03:00",
    "pauta_atualizada_em": "2026-12-23T18:48-03:00",
-   "horas_sem_atualizar": 20.3,
+   "horas_sem_atualizar": 20.5,
    "principal": false,
    "manchetes": [
     {
@@ -930,25 +1059,18 @@
    ]
   },
   "eua-china-prorrogam-tregua-comercial-6-meses": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 1,
+   "n_fontes": 1,
    "fontes": [
-    "cc",
-    "im"
+    "cc"
    ],
    "n_fontes_90min": 1,
-   "ultima": "24/12 13h04",
-   "ultima_iso": "2026-12-24T13:04-03:00",
+   "ultima": "24/12 10h50",
+   "ultima_iso": "2026-12-24T10:50-03:00",
    "pauta_atualizada_em": "2026-12-24T06:52-03:00",
-   "horas_sem_atualizar": 8.2,
+   "horas_sem_atualizar": 8.4,
    "principal": true,
    "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Bolsas norte-americanas sobem após extensão da trégua comercial entre EUA e China",
-     "url": "https://www.infomoney.com.br/mercados/bolsas-norte-americanas-sobem-apos-extensao-da-tregua-comercial-entre-eua-e-china/",
-     "hora": "24/12 13h04"
-    },
     {
      "veiculo": "CartaCapital",
      "titulo": "China e EUA prorrogam trégua comercial apesar das tensões",
@@ -967,7 +1089,7 @@
    "ultima": "24/12 13h24",
    "ultima_iso": "2026-12-24T13:24-03:00",
    "pauta_atualizada_em": "2026-12-23T20:32-03:00",
-   "horas_sem_atualizar": 18.5,
+   "horas_sem_atualizar": 18.7,
    "principal": false,
    "manchetes": [
     {
@@ -979,17 +1101,16 @@
    ]
   },
   "aneel-bandeira-verde-janeiro-2027": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 1,
+   "n_fontes": 1,
    "fontes": [
-    "cc",
-    "oglobo"
+    "cc"
    ],
    "n_fontes_90min": 1,
    "ultima": "24/12 12h19",
    "ultima_iso": "2026-12-24T12:19-03:00",
    "pauta_atualizada_em": "2026-12-23T22:57-03:00",
-   "horas_sem_atualizar": 16.1,
+   "horas_sem_atualizar": 16.3,
    "principal": false,
    "manchetes": [
     {
@@ -997,12 +1118,6 @@
      "titulo": "Com bandeira tarifária verde, energia não terá custo extra em janeiro",
      "url": "https://www.cartacapital.com.br/sociedade/com-bandeira-tarifaria-verde-energia-nao-tera-custo-extra-em-janeiro/",
      "hora": "24/12 12h19"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Mesmo com calorão, conta de luz não terá cobrança extra em janeiro",
-     "url": "https://oglobo.globo.com/economia/noticia/2026/12/24/mesmo-com-calorao-conta-de-luz-nao-tera-cobranca-extra-em-janeiro.ghtml",
-     "hora": "24/12 09h02"
     }
    ]
   },
@@ -1019,7 +1134,7 @@
    "ultima": "24/12 12h38",
    "ultima_iso": "2026-12-24T12:38-03:00",
    "pauta_atualizada_em": "2026-12-24T06:01-03:00",
-   "horas_sem_atualizar": 9.1,
+   "horas_sem_atualizar": 9.2,
    "principal": false,
    "manchetes": [
     {
@@ -1058,7 +1173,7 @@
    "ultima": "24/12 11h15",
    "ultima_iso": "2026-12-24T11:15-03:00",
    "pauta_atualizada_em": "2026-12-23T21:38-03:00",
-   "horas_sem_atualizar": 17.4,
+   "horas_sem_atualizar": 17.6,
    "principal": false,
    "manchetes": [
     {
@@ -1086,7 +1201,7 @@
    "ultima": "24/12 14h24",
    "ultima_iso": "2026-12-24T14:24-03:00",
    "pauta_atualizada_em": "2026-12-24T10:26-03:00",
-   "horas_sem_atualizar": 4.6,
+   "horas_sem_atualizar": 4.8,
    "principal": true,
    "manchetes": [
     {
@@ -1138,7 +1253,7 @@
    "ultima": "24/12 12h12",
    "ultima_iso": "2026-12-24T12:12-03:00",
    "pauta_atualizada_em": "2026-12-24T09:55-03:00",
-   "horas_sem_atualizar": 5.2,
+   "horas_sem_atualizar": 5.3,
    "principal": false,
    "manchetes": [
     {
@@ -1165,7 +1280,7 @@
    "ultima": "24/12 13h54",
    "ultima_iso": "2026-12-24T13:54-03:00",
    "pauta_atualizada_em": "2026-12-24T13:54-03:00",
-   "horas_sem_atualizar": 1.2,
+   "horas_sem_atualizar": 1.4,
    "principal": false,
    "manchetes": [
     {
@@ -1178,15 +1293,6 @@
   }
  },
  "fotos_livres": [
-  {
-   "veiculo": "Agência Brasil",
-   "titulo": "Governo brasileiro repudia declarações dos EUA contra Cuba",
-   "materia": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/governo-brasileiro-repudia-declaracoes-dos-eua-contra-cuba",
-   "img": "https://agenciabrasil.ebc.com.br/ebc.png?id=1713326&o=rss",
-   "credito": "Foto: Agência Brasil",
-   "hora": "24/12 12h17",
-   "pid_sugerido": "cuba-diaz-canel-inferno-invasao-eua"
-  },
   {
    "veiculo": "Agência Câmara",
    "titulo": "Comissão aprova criação de sistema nacional para mapear violência contra mulheres com deficiência",
@@ -1523,10 +1629,30 @@
    "em": "2026-12-24T14:43-03:00"
   }
  ],
- "breves_no_feed": 30,
+ "breves_no_feed": 38,
  "breves_faltam": 0,
- "breves_sugeridas": [],
- "ultima_rodada": "2026-12-24T14:53-03:00",
+ "breves_sugeridas": [
+  {
+   "assunto": "Adolescente viaja 150 km agarrado a trem-bala na Alemanha",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Adolescente viaja 150 km agarrado a trem-bala na Alemanha",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/24/adolescente-viaja-150-km-agarrado-a-trem-bala-na-alemanha.ghtml",
+     "hora": "24/12 15h04"
+    },
+    {
+     "veiculo": "DW Brasil",
+     "titulo": "Adolescente \"surfa\" em trem-bala por 150 quilômetros na Alemanha",
+     "url": "https://www.dw.com/pt-br/adolescente-surfa-em-trem-bala-por-150-quilômetros-na-alemanha/a-80293186?maca=bra-rss-br-all-1030-rdf",
+     "hora": "24/12 14h40"
+    }
+   ]
+  }
+ ],
+ "ultima_rodada": "2026-12-24T15:13-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
   "CNN Brasil": "ok: 60 itens, 60 nas últimas 10 h",
@@ -1534,13 +1660,13 @@
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
   "g1 Política": "ok: 100 itens, 1 nas últimas 10 h",
-  "g1 Economia": "ok: 100 itens, 7 nas últimas 10 h",
-  "g1 Mundo": "ok: 100 itens, 10 nas últimas 10 h",
+  "g1 Economia": "ok: 100 itens, 6 nas últimas 10 h",
+  "g1 Mundo": "ok: 100 itens, 9 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "ge": "ok: 100 itens, 80 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 11 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 15 nas últimas 10 h",
-  "Folha Cotidiano": "ok: 100 itens, 16 nas últimas 10 h",
+  "Folha Cotidiano": "ok: 100 itens, 13 nas últimas 10 h",
   "Folha Mundo": "ok: 100 itens, 5 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 2 nas últimas 10 h",
@@ -1552,13 +1678,13 @@
   "Estadão Economia": "ok: 20 itens, 13 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 4 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 4 nas últimas 10 h",
-  "O Globo": "ok: 100 itens, 78 nas últimas 10 h",
-  "Valor Econômico": "ok: 100 itens, 43 nas últimas 10 h",
+  "O Globo": "ok: 100 itens, 76 nas últimas 10 h",
+  "Valor Econômico": "ok: 100 itens, 44 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 1 nas últimas 10 h",
   "DW Brasil": "ok: 59 itens, 8 nas últimas 10 h",
-  "Gazeta do Povo República": "ok: 50 itens, 4 nas últimas 10 h",
+  "Gazeta do Povo República": "ok: 50 itens, 5 nas últimas 10 h",
   "Gazeta do Povo Economia": "ok: 33 itens, 3 nas últimas 10 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 10 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 10 h",
