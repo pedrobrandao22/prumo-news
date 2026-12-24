@@ -54,10 +54,17 @@ function faListas(...a){
   return L.map(l=>{if(!Array.isArray(l))return l;const r=l.filter(f=>ft213Ok(f,txt));if(r.length===l.length)return l;r.ft157o=l.ft157o;return r}).filter(l=>!Array.isArray(l)||l.length)}catch(e){return L}};
   return faListas$5.apply(this,a)}
 function faValida(f){return f&&typeof f.url==="string"&&FOTO_OK.test(f.url)}
+var FA230={on:true};
 function faMapa(...a){
   /* 157 */ const faMapa$1=function(){const A=ft157Prep();if(!A||!FEED||!Array.isArray(FEED.pautas))return null;
   const k="157|"+(A.gerado||"")+"|"+(FEED.atualizado_em||"")+"|"+FEED.pautas.map(p=>p.id+":"+(p.prioridade||0)+":"+((p.neutro||{}).titulo||"")+":"+(p.foto_arquivo||"")+":"+((p.foto&&p.foto.url)||"")).join(",");
   if(FA_MAP&&FA_MAPK===k)return FA_MAP;
+  /* 23/12 (abertura): escolher a foto de arquivo de cada notícia compara os títulos com ~700 nomes e era mais da metade do tempo de
+     desenhar a Capa em toda abertura. A escolha fica guardada no aparelho e vale enquanto a edição, os títulos e o arquivo de fotos
+     forem os mesmos (a chave abaixo); mudou qualquer um, escolhe de novo como sempre. FA230.on=false desliga. */
+  const hk=FA230.on?(A.gerado||"")+"|"+(FEED.atualizado_em||"")+"|"+k.length+"|"+hashStr(k)+"|"+hashStr(k.split("").reverse().join("")):"";
+  if(hk){try{const g=JSON.parse(localStorage.getItem("prumo-fa-mapa")||"null");
+    if(g&&g.k===hk&&g.m&&typeof g.m==="object"&&!Array.isArray(g.m)&&Object.values(g.m).every(x=>x&&faValida(x)&&typeof x.credito==="string"&&typeof x.alt==="string")){FA_MAP=g.m;FA_MAPK=k;return FA_MAP}}catch(e){}}
   const usados=new Set(),M={},pr=p=>typeof p.prioridade==="number"?p.prioridade:0;
   const ord=FEED.pautas.map((p,i)=>[p,i]).sort((a,b)=>pr(b[0])-pr(a[0])||a[1]-b[1]).map(x=>x[0]),dup=new Set(),prop=new Set();
   ord.forEach(p=>{const f=p&&p.foto;if(f&&ft157PropriaOk(p,f)){const n=faNome(f.url);if(usados.has(n))dup.add(p.id);else{usados.add(n);prop.add(p.id)}}});
@@ -65,7 +72,7 @@ function faMapa(...a){
     const L=faListas(p,A),h=hashStr(p.id);let e=null;
     for(const l of L){for(let j=0;j<l.length;j++){const f=l[(h+j)%l.length];if(faValida(f)&&!usados.has(faNome(f.url))){e=f;break}}if(e)break}
     if(e){usados.add(faNome(e.url));M[p.id]={url:e.url,credito:e.credito||"Foto de arquivo: Wikimedia Commons",alt:e.alt||"Foto de arquivo",arquivo:1}}});
-  FA_MAP=M;FA_MAPK=k;return M};
+  FA_MAP=M;FA_MAPK=k;if(hk){try{localStorage.setItem("prumo-fa-mapa",JSON.stringify({k:hk,m:M}))}catch(e){}}return M};
   /* 213 */ const faMapa$2=function(){const M=faMapa$1.apply(this,arguments);try{if(!ft213Vale())return M;
   const mesma=!ft213Atrasado();if(!mesma)ft213Carrega();
   const E=FT213_ESC.mapa,R=Object.assign({},M||{});(FEED.pautas||[]).forEach(p=>{if(!p||!p.id||!(p.id in E))return;

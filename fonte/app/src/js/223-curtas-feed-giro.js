@@ -13,7 +13,12 @@ var CT223={foto:true,feed:true,giro:true,fc:{},fk:""};
 function ct223Hash(s){let h=0;s=String(s||"");for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return (h>>>0).toString(36)}
 /* fotos de todas as curtas de uma vez (para não repetir a mesma foto); refaz quando a edição ou o banco de fotos muda */
 function ct223Fotos(){const l=ct222Lista().filter(b=>b.texto);const k=(FEED&&FEED.atualizado_em||"")+"|"+l.length+"|"+((typeof FOTOS_ARQ!=="undefined"&&FOTOS_ARQ&&FOTOS_ARQ.gerado)||"");
-  if(CT223.fk===k)return CT223.fc;const m={},usadas=new Set();
+  if(CT223.fk===k)return CT223.fc;
+  /* 23/12 (abertura): a escolha das fotos das curtas também fica guardada no aparelho (mesma ideia do faMapa, 043) */
+  const hk=(typeof FA230!=="undefined"&&FA230.on)?k+"|"+ct223Hash(l.map(b=>b.url+"\u0001"+b.titulo+"\u0001"+b.texto+"\u0001"+(b.secao||"")+"\u0001"+(b.veiculos||"")).join("\u0002")):"";
+  if(hk){try{const g=JSON.parse(localStorage.getItem("prumo-ct-fotos")||"null");
+    if(g&&g.k===hk&&g.m&&typeof g.m==="object"&&!Array.isArray(g.m)&&Object.values(g.m).every(x=>x&&typeof x.url==="string"&&FOTO_OK.test(x.url))){CT223.fk=k;CT223.fc=g.m;return g.m}}catch(e){}}
+  const m={},usadas=new Set();
   l.slice().sort((a,b)=>(+b.veiculos||0)-(+a.veiculos||0)).forEach(b=>{try{
     /* 03/12 (Pedro: "nas curtas pode apertar; aqui a imagem não é tão relevante"): a foto só vale quando o assunto dela abre o
        título. Procura só no começo do título (60%), sem o texto: "Incêndio atinge supermercado… e esvazia hospital" não
@@ -22,7 +27,7 @@ function ct223Fotos(){const l=ct222Lista().filter(b=>b.texto);const k=(FEED&&FEE
     /* e o título inteiro com o texto também tem de dar foto: "Bolsa Família" cortado puxava a foto da Bolsa de Valores */
     if(f&&!fotoDe({id:"ct-"+ct223Hash(b.url)+"i",secao:b.secao==="demais"?"brasil":(b.secao||"brasil"),tema:"",tipo:"pontual",neutro:{titulo:b.titulo,texto:b.texto,pontos:[]}}))return;
     if(f&&f.url&&!usadas.has(f.url)){usadas.add(f.url);m[b.url]=f}}catch(e){}});
-  CT223.fk=k;CT223.fc=m;return m}
+  CT223.fk=k;CT223.fc=m;if(hk){try{localStorage.setItem("prumo-ct-fotos",JSON.stringify({k:hk,m}))}catch(e){}}return m}
 function ct223Comeco(t){t=String(t||"");const n=Math.max(30,Math.round(t.length*.6));if(t.length<=n)return t;const c=t.slice(0,n+1);const k=c.lastIndexOf(" ");return (k>20?c.slice(0,k):c.slice(0,n)).replace(/[\s,;:—–-]+$/,"")}
 function ct223Foto(b){if(!CT223.foto||!b||!b.texto)return null;try{return ct223Fotos()[b.url]||null}catch(e){return null}}
 function ct223Img(f,cls){return `<img class="${cls}" src="${escU(fotoSrc(f.url))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="const p=this.parentElement;this.remove();if(p)p.classList.add('ct223-semf')">`}
