@@ -40,3 +40,25 @@ Depois, rode a bateria em modo de medição para achar o que os testes usam ante
     PRUMO_P2_CAPTURA=/tmp/pcap.log bash testar.sh
 e devolva ao núcleo as funções que aparecem como `__p2uso/<parte>/<n>` no log (o `site/partes-mapa.json` diz a chave
 e o nome de cada número). Por fim, a bateria normal tem que ficar verde.
+
+## Visual da abertura (24/12)
+
+O visual (CSS) do app inteiro tem ~500 KB e era lido em toda abertura; a Capa usa uns 6% disso. Desde 24/12 a montagem separa:
+
+- **dentro da página** fica só o visual que a abertura usa (~83 KB): as regras listadas em `peso/visual.json`;
+- **o visual completo** (todas as regras, na ordem original) vai para `visual.<hash>.css`, guardado no aparelho pelo `sw.js`,
+  buscado em paralelo e aplicado assim que a Capa aparece (ou no primeiro toque). Depois de aplicado, o app fica exatamente
+  como era. Enquanto ele não chega, as outras telas e as camadas ficam invisíveis (teto de 4 s).
+- Quem **não abre na Capa** (link de notícia, aviso, teste que abre no Feed) recebe o visual completo antes do desenho, como antes.
+
+Arquivos: `peso/visual.js` (passo da montagem, depois de compactar), `peso/visual-regras.js` (leitor de CSS, dá a chave de cada
+regra), `peso/visual-medir.js` (faz a lista), `review2/t_visual_abertura_r2.js` (confere que a Capa só com o visual da abertura é
+igual, elemento por elemento, à Capa com o visual completo).
+
+**Mudou o visual da Capa, do alto, da barra ou do esqueleto?** A regra mudada troca de chave e sai da lista; o teste acusa a
+diferença. Refaça a medição (precisa do Chromium e dos dados do dia: feed.json, feed-leve.json, feed-det, m, fotos-arquivo.json):
+
+    PRUMO_CHROMIUM=/usr/bin/google-chrome node peso/visual-medir.js <URL do Supabase> <chave publicável> <pasta com os dados>
+
+`python3 build.py ... --sem-visual` monta sem separar (é o que a medição usa). Ao publicar, o `visual.<hash>.css` vai para a raiz
+do repositório junto com as partes; os antigos ficam (quem tem a página antiga guardada ainda aponta para eles).

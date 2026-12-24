@@ -46,7 +46,7 @@ def main(argv):
     saida = os.path.join(AQUI, 'site')
     args = []
     minificar = '--sem-minificar' not in argv
-    argv = [a for a in argv if a not in ('--sem-minificar', '--sem-dividir')]
+    argv = [a for a in argv if a not in ('--sem-minificar', '--sem-dividir', '--sem-visual')]
     i = 0
     while i < len(argv):
         if argv[i] == '--saida':
@@ -79,6 +79,8 @@ def main(argv):
         h = hashlib.sha1(t.encode('utf-8'))
         fr = os.path.join(AQUI, 'peso', 'frias.json')  # a divisão também muda a página publicada
         if '--sem-dividir' not in sys.argv and os.path.exists(fr): h.update(open(fr, 'rb').read())
+        fv = os.path.join(AQUI, 'peso', 'visual.json')
+        if '--sem-dividir' not in sys.argv and '--sem-visual' not in sys.argv and os.path.exists(fv): h.update(open(fv, 'rb').read())
         versao = h.hexdigest()[:12]
         t = t.replace('%%VERSAO%%', versao)
 
@@ -95,6 +97,10 @@ def main(argv):
             subprocess.run(['node', os.path.join(AQUI, 'minificar.js'), os.path.join(saida, 'index.html')], check=True, cwd=AQUI, timeout=120)
         except Exception as e:
             print('aviso: não deu para compactar (' + str(e) + '); o site sai sem compactar')
+    # visual da abertura (24/12): dentro da página só o visual que a abertura usa; o completo vai para visual.<hash>.css (peso/visual.js)
+    if '--sem-dividir' not in sys.argv and '--sem-visual' not in sys.argv and os.path.exists(os.path.join(AQUI, 'peso', 'visual.json')):
+        import subprocess
+        subprocess.run(['node', os.path.join(AQUI, 'peso', 'visual.js'), saida], check=True, cwd=AQUI, timeout=120)
     if versao: json.dump({"v": versao}, open(os.path.join(saida, 'versao.json'), 'w', encoding='utf-8'))
     # peso (20/11): no site de produção, as partes 2 e 3 já vão para a raiz do repositório (o index.html novo depende dela).
     # As versões antigas ficam (quem ainda tem a página antiga guardada no celular busca a parte 2 dela).

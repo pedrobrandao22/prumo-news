@@ -5,9 +5,9 @@ cd /home/claude/prumo-news
 git pull -q --no-rebase origin reestruturacao; git fetch -q origin main; git merge -q --no-ff origin/main -m "Merge main" || true
 U=$(grep -o 'https://[a-z0-9]*\.supabase\.co' index.html | head -1); K=$(grep -o 'sb_publishable_[A-Za-z0-9_-]*' index.html | head -1)
 rm -rf /tmp/pubX; python3 fonte/build.py "$U" "$K" --saida /tmp/pubX >/dev/null
-cp /tmp/pubX/index.html /tmp/pubX/versao.json /tmp/pubX/sw.js .; cp --update=none /tmp/pubX/parte*.js .
+cp /tmp/pubX/index.html /tmp/pubX/versao.json /tmp/pubX/sw.js .; cp --update=none /tmp/pubX/parte*.js .; cp --update=none /tmp/pubX/visual.*.css . 2>/dev/null || true
 S=$(grep -c 'sb_secret\|service_role' index.html || true); echo "segredos: $S"; [ "$S" = 0 ]
-git add index.html versao.json sw.js parte*.js
+git add index.html versao.json sw.js parte*.js; ls visual.*.css >/dev/null 2>&1 && git add visual.*.css
 git commit -q -m "$1
 
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
