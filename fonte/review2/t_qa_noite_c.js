@@ -33,7 +33,9 @@ let srv = null;
 
   // ===== 1. iPhone antigo: o que o Safari do iOS 15 não tem =====
   const html = fs.readFileSync(path.join(DIR, 'index.html'), 'utf8');
-  const js = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n'), css = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n');
+  const js = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n'), cssPag = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n');
+  // 24/12: o visual completo mora em visual.<hash>.css (na página fica só o da abertura); as reservas são conferidas no completo
+  const arqVis = (/visual\.[0-9a-f]+\.css/.exec(html) || [])[0], css = arqVis && fs.existsSync(path.join(DIR, arqVis)) ? fs.readFileSync(path.join(DIR, arqVis), 'utf8') : cssPag;
   ok(!/\(\?<[=!]/.test(js), 'iOS: nenhuma regex com lookbehind');
   const semGuarda = ['structuredClone', 'requestIdleCallback', 'randomUUID'].filter(n => { const re = new RegExp(n + '\\(', 'g'); let m, ruins = 0; while ((m = re.exec(js))) { const antes = js.slice(Math.max(0, m.index - 140), m.index); if (!/try\{|\?|&&/.test(antes)) ruins++ } return ruins > 0 });
   ok(!semGuarda.length, 'iOS: structuredClone, requestIdleCallback e randomUUID só com reserva', semGuarda);
