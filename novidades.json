@@ -1,20 +1,51 @@
 {
- "gerado": "2026-12-23T23:29-03:00",
+ "gerado": "2026-12-23T23:39-03:00",
  "desde": "2026-12-23T21:38-03:00",
  "feed_atualizado_em": "2026-12-23T22:13:00-03:00",
  "resumo": {
-  "manchetes": 94,
+  "manchetes": 97,
   "assuntos_novos_relevantes": 1,
-  "assuntos_novos": 61,
+  "assuntos_novos": 62,
   "pautas_com_novidade": 11,
-  "pautas_com_novidade_3_fontes": 0,
+  "pautas_com_novidade_3_fontes": 1,
   "pautas_com_relatos": 17,
-  "acionar_itens": 0,
+  "acionar_itens": 1,
   "ja_avaliados": 3
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (61 assuntos fora do feed, 17 pautas com relatos, 3 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "pauta cldf-estatal-depositos-brb-votacao: 3 veículos em 90 min depois da última atualização",
+ "acionar_itens": [
+  {
+   "tipo": "pauta",
+   "pid": "cldf-estatal-depositos-brb-votacao",
+   "titulo": "Câmara do DF aprova em 2º turno criação de estatal para assumir obrigações do BRB",
+   "n_fontes": 3,
+   "motivo": "pauta cldf-estatal-depositos-brb-votacao: 3 veículos em 90 min depois da última atualização",
+   "acao": "atualiza: cldf-estatal-depositos-brb-votacao",
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Câmara do DF aprova em 2º turno criação de estatal para assumir obrigações do BRB",
+     "url": "https://valor.globo.com/financas/noticia/2026/12/23/cmara-do-df-aprova-em-2-turno-criao-de-estatal-para-assumir-obrigaes-do-brb.ghtml",
+     "hora": "23/12 23h30"
+    },
+    {
+     "veiculo": "Gazeta do Povo Economia",
+     "titulo": "Câmara do DF aprova criação de estatal temporária para absorver rombo no BRB",
+     "url": "https://www.gazetadopovo.com.br/economia/camara-do-df-aprova-criacao-de-estatal-temporaria-para-absorver-rombo-no-brb/",
+     "hora": "23/12 23h13",
+     "lide": "Deputados distritais inseriram emenda para obrigar nova empresa pública a prestar contas. Leia na Gazeta do Povo."
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Câmara do DF aprova criação de empresa pública para administrar ativos do BRB",
+     "url": "https://jovempan.com.br/politica/camara-do-df-aprova-criacao-de-empresa-publica-para-administrar-ativos-do-brb/",
+     "hora": "23/12 22h37",
+     "lide": "Projeto de socorro à instituição financeira segue para sanção da governadora Celina Leão"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
@@ -85,6 +116,33 @@
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-23T23:00-03:00",
    "pid_provavel": "quaest-aprovacao-governo-lula-47-45-dez"
+  },
+  {
+   "assunto": "Trabalhadores presos em mina inundada são resgatados na Bolívia",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "met",
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Trabalhadores presos em mina inundada são resgatados na Bolívia",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/23/trabalhadores-presos-em-mina-inundada-sao-resgatados-na-bolivia.ghtml",
+     "hora": "23/12 23h25"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Paz confirma que 27 trabalhadores presos em mina na Bolívia estão vivos",
+     "url": "https://www.metropoles.com/mundo/paz-confirma-que-27-trabalhadores-presos-em-mina-na-bolivia-estao-vivos",
+     "hora": "23/12 22h04"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-23T23:25-03:00"
   },
   {
    "assunto": "'Mainha nunca vai soltar sua mão': mãe de empresário morto após ser atropelado por UTV faz homenagem ao filho",
@@ -532,6 +590,26 @@
    "ultima_iso": "2026-12-23T22:42-03:00"
   },
   {
+   "assunto": "Governo Lula sai em defesa da ditadura cubana e condena pressão dos EUA",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Governo Lula sai em defesa da ditadura cubana e condena pressão dos EUA",
+     "url": "https://revistaoeste.com/politica/governo-lula-sai-em-defesa-da-ditadura-cubana-e-condena-pressao-dos-eua/",
+     "hora": "23/12 23h32"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-23T23:32-03:00"
+  },
+  {
    "assunto": "Governo da Austrália tira sites do ar até o Ano Novo por temor de ataques cibernéticos",
    "secao": "mundo",
    "n_fontes": 1,
@@ -630,46 +708,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-23T22:19-03:00"
-  },
-  {
-   "assunto": "Joaninha é o besouro que protege a horta comendo pulgões e, quando se sente ameaçada, se finge de morta e solta um líquido amargo pelas pernas",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Joaninha é o besouro que protege a horta comendo pulgões e, quando se sente ameaçada, se finge de morta e solta um líquido amargo pelas pernas",
-     "url": "https://oantagonista.com.br/mundo/joaninha-e-o-besouro-que-protege-a-horta-comendo-pulgoes-e-quando-se-sente-ameacada-se-finge-de-morta-e-solta-um-liquido-amargo-pelas-pernas/",
-     "hora": "23/12 22h43"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-23T22:43-03:00"
-  },
-  {
-   "assunto": "Jorge Viana deve assumir Meio Ambiente de Lula 4 após reação de artistas pró-Marina",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "folha"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Poder",
-     "titulo": "Jorge Viana deve assumir Meio Ambiente de Lula 4 após reação de artistas pró-Marina",
-     "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/jorge-viana-deve-assumir-meio-ambiente-de-lula-4-apos-reacao-de-artistas-pro-marina.shtml",
-     "hora": "23/12 21h38"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-23T21:38-03:00"
   }
  ],
  "em_pautas": {
@@ -777,8 +815,14 @@
   },
   "cldf-estatal-depositos-brb-votacao": {
    "secao": "politica",
-   "n_fontes": 2,
+   "n_fontes": 3,
    "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Câmara do DF aprova em 2º turno criação de estatal para assumir obrigações do BRB",
+     "url": "https://valor.globo.com/financas/noticia/2026/12/23/cmara-do-df-aprova-em-2-turno-criao-de-estatal-para-assumir-obrigaes-do-brb.ghtml",
+     "hora": "23/12 23h30"
+    },
     {
      "veiculo": "Gazeta do Povo Economia",
      "titulo": "Câmara do DF aprova criação de estatal temporária para absorver rombo no BRB",
@@ -853,7 +897,7 @@
    "ultima": "23/12 23h06",
    "ultima_iso": "2026-12-23T23:06-03:00",
    "pauta_atualizada_em": "2026-12-23T06:52-03:00",
-   "horas_sem_atualizar": 16.6,
+   "horas_sem_atualizar": 16.8,
    "principal": true,
    "manchetes": [
     {
@@ -874,7 +918,7 @@
    "ultima": "23/12 19h09",
    "ultima_iso": "2026-12-23T19:09-03:00",
    "pauta_atualizada_em": "2026-12-23T18:48-03:00",
-   "horas_sem_atualizar": 4.7,
+   "horas_sem_atualizar": 4.9,
    "principal": false,
    "manchetes": [
     {
@@ -896,7 +940,7 @@
    "ultima": "23/12 23h00",
    "ultima_iso": "2026-12-23T23:00-03:00",
    "pauta_atualizada_em": "2026-12-23T21:48-03:00",
-   "horas_sem_atualizar": 1.7,
+   "horas_sem_atualizar": 1.9,
    "principal": true,
    "manchetes": [
     {
@@ -927,7 +971,7 @@
    "ultima": "23/12 23h11",
    "ultima_iso": "2026-12-23T23:11-03:00",
    "pauta_atualizada_em": "2026-12-23T18:48-03:00",
-   "horas_sem_atualizar": 4.7,
+   "horas_sem_atualizar": 4.9,
    "principal": true,
    "manchetes": [
     {
@@ -973,7 +1017,7 @@
    "ultima": "23/12 23h07",
    "ultima_iso": "2026-12-23T23:07-03:00",
    "pauta_atualizada_em": "2026-12-23T21:48-03:00",
-   "horas_sem_atualizar": 1.7,
+   "horas_sem_atualizar": 1.9,
    "principal": false,
    "manchetes": [
     {
@@ -1000,7 +1044,7 @@
    "ultima": "23/12 20h32",
    "ultima_iso": "2026-12-23T20:32-03:00",
    "pauta_atualizada_em": "2026-12-22T08:50-03:00",
-   "horas_sem_atualizar": 38.7,
+   "horas_sem_atualizar": 38.8,
    "principal": false,
    "manchetes": [
     {
@@ -1021,7 +1065,7 @@
    "ultima": "23/12 19h15",
    "ultima_iso": "2026-12-23T19:15-03:00",
    "pauta_atualizada_em": "2026-12-21T21:16-03:00",
-   "horas_sem_atualizar": 50.2,
+   "horas_sem_atualizar": 50.4,
    "principal": false,
    "manchetes": [
     {
@@ -1047,7 +1091,7 @@
    "ultima": "23/12 22h22",
    "ultima_iso": "2026-12-23T22:22-03:00",
    "pauta_atualizada_em": "2026-12-23T18:48-03:00",
-   "horas_sem_atualizar": 4.7,
+   "horas_sem_atualizar": 4.9,
    "principal": false,
    "manchetes": [
     {
@@ -1099,7 +1143,7 @@
    "ultima": "23/12 19h15",
    "ultima_iso": "2026-12-23T19:15-03:00",
    "pauta_atualizada_em": "2026-12-23T18:48-03:00",
-   "horas_sem_atualizar": 4.7,
+   "horas_sem_atualizar": 4.9,
    "principal": true,
    "manchetes": [
     {
@@ -1126,7 +1170,7 @@
    "ultima": "23/12 19h37",
    "ultima_iso": "2026-12-23T19:37-03:00",
    "pauta_atualizada_em": "2026-12-22T20:52-03:00",
-   "horas_sem_atualizar": 26.6,
+   "horas_sem_atualizar": 26.8,
    "principal": false,
    "manchetes": [
     {
@@ -1138,19 +1182,26 @@
    ]
   },
   "cldf-estatal-depositos-brb-votacao": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 3,
+   "n_fontes": 3,
    "fontes": [
     "gp",
-    "jp"
+    "jp",
+    "valor"
    ],
-   "n_fontes_90min": 2,
-   "ultima": "23/12 23h13",
-   "ultima_iso": "2026-12-23T23:13-03:00",
+   "n_fontes_90min": 3,
+   "ultima": "23/12 23h30",
+   "ultima_iso": "2026-12-23T23:30-03:00",
    "pauta_atualizada_em": "2026-12-23T21:48-03:00",
-   "horas_sem_atualizar": 1.7,
+   "horas_sem_atualizar": 1.9,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Câmara do DF aprova em 2º turno criação de estatal para assumir obrigações do BRB",
+     "url": "https://valor.globo.com/financas/noticia/2026/12/23/cmara-do-df-aprova-em-2-turno-criao-de-estatal-para-assumir-obrigaes-do-brb.ghtml",
+     "hora": "23/12 23h30"
+    },
     {
      "veiculo": "Gazeta do Povo Economia",
      "titulo": "Câmara do DF aprova criação de estatal temporária para absorver rombo no BRB",
@@ -1175,7 +1226,7 @@
    "ultima": "23/12 22h01",
    "ultima_iso": "2026-12-23T22:01-03:00",
    "pauta_atualizada_em": "2026-12-23T06:48-03:00",
-   "horas_sem_atualizar": 16.7,
+   "horas_sem_atualizar": 16.9,
    "principal": false,
    "manchetes": [
     {
@@ -1202,7 +1253,7 @@
    "ultima": "23/12 20h01",
    "ultima_iso": "2026-12-23T20:01-03:00",
    "pauta_atualizada_em": "2026-12-23T14:48-03:00",
-   "horas_sem_atualizar": 8.7,
+   "horas_sem_atualizar": 8.9,
    "principal": true,
    "manchetes": [
     {
@@ -1225,7 +1276,7 @@
    "ultima": "23/12 21h52",
    "ultima_iso": "2026-12-23T21:52-03:00",
    "pauta_atualizada_em": "2026-12-23T18:48-03:00",
-   "horas_sem_atualizar": 4.7,
+   "horas_sem_atualizar": 4.9,
    "principal": false,
    "manchetes": [
     {
@@ -1260,7 +1311,7 @@
    "ultima": "23/12 23h08",
    "ultima_iso": "2026-12-23T23:08-03:00",
    "pauta_atualizada_em": "2026-12-23T18:48-03:00",
-   "horas_sem_atualizar": 4.7,
+   "horas_sem_atualizar": 4.9,
    "principal": false,
    "manchetes": [
     {
@@ -1293,7 +1344,7 @@
    "ultima": "23/12 22h45",
    "ultima_iso": "2026-12-23T22:45-03:00",
    "pauta_atualizada_em": "2026-12-23T20:45-03:00",
-   "horas_sem_atualizar": 2.7,
+   "horas_sem_atualizar": 2.9,
    "principal": true,
    "manchetes": [
     {
@@ -1315,7 +1366,7 @@
    "ultima": "23/12 22h23",
    "ultima_iso": "2026-12-23T22:23-03:00",
    "pauta_atualizada_em": "2026-12-23T20:32-03:00",
-   "horas_sem_atualizar": 3.0,
+   "horas_sem_atualizar": 3.1,
    "principal": false,
    "manchetes": [
     {
@@ -2066,7 +2117,27 @@
  ],
  "breves_no_feed": 36,
  "breves_faltam": 0,
- "breves_sugeridas": [],
+ "breves_sugeridas": [
+  {
+   "assunto": "Trabalhadores presos em mina inundada são resgatados na Bolívia",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Trabalhadores presos em mina inundada são resgatados na Bolívia",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/23/trabalhadores-presos-em-mina-inundada-sao-resgatados-na-bolivia.ghtml",
+     "hora": "23/12 23h25"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Paz confirma que 27 trabalhadores presos em mina na Bolívia estão vivos",
+     "url": "https://www.metropoles.com/mundo/paz-confirma-que-27-trabalhadores-presos-em-mina-na-bolivia-estao-vivos",
+     "hora": "23/12 22h04"
+    }
+   ]
+  }
+ ],
  "ultima_rodada": "2026-12-23T22:13-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
@@ -2074,14 +2145,14 @@
   "Agência Brasil": "ok: 10 itens, 10 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
-  "g1 Política": "ok: 100 itens, 14 nas últimas 10 h",
-  "g1 Economia": "ok: 100 itens, 5 nas últimas 10 h",
+  "g1 Política": "ok: 100 itens, 13 nas últimas 10 h",
+  "g1 Economia": "ok: 100 itens, 4 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 6 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "ge": "ok: 100 itens, 100 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 18 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 28 nas últimas 10 h",
-  "Folha Cotidiano": "ok: 100 itens, 15 nas últimas 10 h",
+  "Folha Cotidiano": "ok: 100 itens, 14 nas últimas 10 h",
   "Folha Mundo": "ok: 100 itens, 11 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 8 nas últimas 10 h",
@@ -2093,8 +2164,8 @@
   "Estadão Economia": "ok: 20 itens, 13 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 5 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 3 nas últimas 10 h",
-  "O Globo": "ok: 100 itens, 88 nas últimas 10 h",
-  "Valor Econômico": "ok: 100 itens, 59 nas últimas 10 h",
+  "O Globo": "ok: 100 itens, 84 nas últimas 10 h",
+  "Valor Econômico": "ok: 100 itens, 58 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 14 nas últimas 10 h",
