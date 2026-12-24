@@ -41,6 +41,13 @@ const PORTA = 9442, BASE = `http://localhost:${PORTA}/index.html`;
   await page.evaluate(() => abrirMateria(FEED.pautas[0].id)); await sleep(2600);
   c = await conta(); ok(await page.evaluate(() => !!document.querySelector('#layer .mat')) && (c.fotos > 0 || await page.evaluate(() => FT213_PEND === true)), `com a matéria aberta, a escolha fica para quando a tela estiver livre (fotos ${c.fotos})`);
   await page.evaluate(() => closeLayer()); ok(await esperar(page, () => !!document.querySelector('#v-capa .cpi-man img[src*="acervo/c/teste-"]'), null, 5000), 'fechou a matéria: a Capa ganha as fotos');
+  // 5. 24/12 (vigia): escolha do robô mais velha que a regra única (Casa Branca em notícia sem Casa Branca/Trump/tarifa) não vale
+  const r5 = await page.evaluate(() => { const q = FEED.pautas[0], id = q.id, T0 = q.neutro.titulo, S0 = q.subtitulo; const E = FT213_ESC.mapa, antes = E[id];
+    const roda = (tit, sub) => { q.neutro.titulo = tit; q.subtitulo = sub; E[id] = { url: 'https://upload.wikimedia.org/wikipedia/commons/2/2a/White_House_%28South_Lawn%29.jpeg', credito: 'x', alt: 'x' }; FA230.on = false; FA_MAP = null; FA_MAPK = ''; const m = faMapa(); return m && m[id] ? m[id].url : null };
+    const sem = roda('EUA e China estendem a trégua até julho de 2027', 'A China reage com ameaça de retaliação.'), com = roda('Trump e Xi estendem a trégua', 'Acordo de Busan');
+    q.neutro.titulo = T0; q.subtitulo = S0; E[id] = antes; FA230.on = true; FA_MAP = null; FA_MAPK = ''; return { sem, com } });
+  ok(!/White_House/.test(r5.sem || ''), 'foto da Casa Branca escolhida pelo robô é ignorada quando o título não fala de Casa Branca/Trump/tarifa', JSON.stringify(r5));
+  ok(/White_House/.test(r5.com || ''), 'a mesma foto vale quando o título diz Trump', JSON.stringify(r5));
   ok(!page._erros.length, 'console limpo', page._erros);
   await b.close();
   const R = U.resumo(); console.log(`\nRESUMO t_fotos_0212: ${R.OKS} ok, ${R.FALHAS} falhas`); process.exit(R.FALHAS ? 1 : 0);

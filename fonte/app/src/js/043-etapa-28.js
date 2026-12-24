@@ -76,6 +76,10 @@ function faMapa(...a){
   /* 213 */ const faMapa$2=function(){const M=faMapa$1.apply(this,arguments);try{if(!ft213Vale())return M;
   const mesma=!ft213Atrasado();if(!mesma)ft213Carrega();
   const E=FT213_ESC.mapa,R=Object.assign({},M||{});(FEED.pautas||[]).forEach(p=>{if(!p||!p.id||!(p.id in E))return;
+    /* 24/12 (vigia, foto-contra-a-regra): a escolha do robô pode ser mais velha que o arquivo de fotos (Casa Branca na trégua EUA-China);
+       entrada dele que a regra única (213, 'exige') não aceita para o título de agora é ignorada e fica a escolha do próprio app */
+    const txt=ft213N(String((p.neutro||{}).titulo||"")+" "+(typeof p.subtitulo==="string"?p.subtitulo:""));
+    if(E[p.id]&&!ft213Ok(E[p.id],txt))return;
     if(E[p.id])R[p.id]=Object.assign({arquivo:true},E[p.id]);else if(mesma)R[p.id]=undefined});return R}catch(e){return M}};
   return faMapa$2.apply(this,a)}
 const _fotoDe27=fotoDe;
