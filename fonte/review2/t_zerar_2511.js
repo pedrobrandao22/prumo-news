@@ -14,7 +14,10 @@ const PORTA = 9431, BASE = `http://localhost:${PORTA}/index.html`;
     p.faq = [{ p: 'Quando é o jogo?', r: 'Às 20h' }, { p: 'O que está em jogo?', r: 'O título' }];
     /* 23/12: entre 0h e 0h30 a hora de 30 min atrás é de ONTEM; a data vem do mesmo instante */ FEED.agenda = [{ data: new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(d), hora: (+hh) + 'h', texto: 'Brasileirão: A x B', pid: p.id }]; av212Passa(FEED);
     return { sub: p.subtitulo, tipo: p._av212 && p._av212.tipo, faq: p.faq.length } });
-  ok(/^O jogo começou às \d+h; o resultado entra na próxima atualização\./.test(r1.sub || '') && r1.tipo === 'hora' && r1.faq === 1, '1: jogo com a hora vencida ganha a nota e perde o "Quando é…?"', r1);
+  // 24/12: entre 0h e 0h35 (Brasília) "30 minutos atrás" cai no dia anterior, e jogo de ontem não é jogo de hoje com a hora
+  // vencida: nessa janela o caso não existe (falhou na bateria das 0h duas noites seguidas). Fora dela, confere.
+  { const hm = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()).split(':').map(Number); const virada = hm[0] === 0 && hm[1] < 35;
+    ok(virada || (/^O jogo começou às \d+h; o resultado entra na próxima atualização\./.test(r1.sub || '') && r1.tipo === 'hora' && r1.faq === 1), '1: jogo com a hora vencida ganha a nota e perde o "Quando é…?"' + (virada ? ' (virada do dia: não se aplica)' : ''), r1) }
   // 2. Acabou de sair: mesmo fato junta, beleza sai, palavra dobrada, país estrangeiro em Mundo
   const r2 = await P.evaluate(() => { const ag = new Date(); const h = `${String(ag.getDate()).padStart(2, '0')}/${String(ag.getMonth() + 1).padStart(2, '0')} 10h00`;
     const d = { novos: [
