@@ -26,8 +26,8 @@ async function avisar(id, v) {
   (await self.clients.matchAll({ type: "window" })).forEach(cl => cl.postMessage({ prumo: "pagina-nova", v }));
 }
 // confere na rede; se a página mudou, guarda a nova. Devolve {resp, nova}
-// peso (20/11): a página nova vem com as partes 2 e 3 (parteN.<hash>.js); guarda tudo junto, para abrir sem internet
-async function comParte2(c, resp) { try { const t = await resp.clone().text(); for (const m of new Set(t.match(/parte[23]\.[0-9a-f]+\.js/g) || [])) if (!(await c.match(m))) await c.add(m) } catch (e) { } }
+// peso (20/11): a página nova vem com as partes 2 e 3 (parteN.<hash>.js) e, desde 24/12, com o visual completo (visual.<hash>.css); guarda tudo junto, para abrir sem internet
+async function comParte2(c, resp) { try { const t = await resp.clone().text(); for (const m of new Set(t.match(/parte[23]\.[0-9a-f]+\.js|visual\.[0-9a-f]+\.css/g) || [])) if (!(await c.match(m))) await c.add(m) } catch (e) { } }
 async function conferir(c, url, guardada) {
   const resp = await fetch(url, { cache: "no-cache", credentials: "same-origin" });
   if (!(resp && resp.ok && resp.type === "basic" && !resp.redirected)) return { resp, nova: false };
@@ -92,7 +92,7 @@ self.addEventListener("fetch", e => {
     return;
   }
   // biblioteca do Supabase (endereço com versão fixa) e ícones: cópia primeiro
-  const fixo = r.url.startsWith(SBJS) || (u.origin === location.origin && /\/(manifest\.json|icon-[\w-]+\.png|fontes\/[\w-]+\.woff2|parte[23]\.[0-9a-f]+\.js)$/.test(u.pathname));  // parteN.<hash>.js: o nome muda quando o conteúdo muda
+  const fixo = r.url.startsWith(SBJS) || (u.origin === location.origin && /\/(manifest\.json|icon-[\w-]+\.png|fontes\/[\w-]+\.woff2|parte[23]\.[0-9a-f]+\.js|visual\.[0-9a-f]+\.css)$/.test(u.pathname));  // parteN.<hash>.js: o nome muda quando o conteúdo muda
   if (fixo) {
     e.respondWith((async () => {
       const c = await caches.open(CACHE);
