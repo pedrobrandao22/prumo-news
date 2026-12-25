@@ -698,9 +698,9 @@ function render(){
     else if(S.status==="over")html=vOver();
     else{const g=vGame();html=g.html;dock=g.dock}
   }
-  app.innerHTML=html;
+  morphInto(app,html);
   if(pendingAnim){animatedRound=S.cur;requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".bar[data-to]").forEach(b=>b.style.width=b.dataset.to)))}
-  $("#dock").hidden=!dock;$("#dockIn").innerHTML=dock||"";
+  $("#dock").hidden=!dock;morphInto($("#dockIn"),dock||"");
   document.querySelectorAll("[data-draft]").forEach(el=>{const k=el.dataset.draft;if(drafts[k]!=null)el.value=drafts[k];el.oninput=()=>drafts[k]=el.value});
   if(fid){const el=document.getElementById(fid);if(el){el.focus();try{if(sel!=null)el.setSelectionRange(sel,sel)}catch(e){}}}
 }
@@ -1955,6 +1955,34 @@ function x16reclaim(u,c){if(!/^u_[\w-]{10,40}$/.test(u))return;try{localStorage.
 function x16other(silent){closeSheet();const base=(drafts.nm||"").trim();drafts.nm=base+" 2";try{store.set("dp_name",drafts.nm)}catch(e){}if(!silent)toast(`Você vai entrar como ${drafts.nm}.`);x16skipDup=true;joinGame()}
 /* voltar ao app depois de bloquear o celular: redesenha na hora */
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S)setTimeout(render,300)});
+/* 17. a tela não é mais apagada e redesenhada a cada atualização: só muda o que mudou.
+   Assim toques não se perdem, o teclado não fecha e a rolagem não pula. */
+function morphInto(root,html){
+  const t=document.createElement("template");t.innerHTML=html;morphKids(root,t.content)}
+function sameNode(a,b){if(a.nodeType!==b.nodeType)return false;if(a.nodeType!==1)return true;
+  if(a.tagName!==b.tagName)return false;const ia=a.id||"",ib=b.getAttribute("id")||"";if(ia!==ib)return false;
+  if(a.tagName==="INPUT"&&(a.type||"")!==(b.getAttribute("type")||"text"))return false;return true}
+function morphKids(a,b){
+  let an=a.firstChild,bn=b.firstChild;
+  while(bn){const next=bn.nextSibling;
+    if(an&&sameNode(an,bn)){morphNode(an,bn);an=an.nextSibling}
+    else{const nn=bn;a.insertBefore(nn,an)} /* insere o novo (sai do template) */
+    bn=next}
+  while(an){const nx=an.nextSibling;a.removeChild(an);an=nx}}
+function morphNode(a,b){
+  if(a.nodeType===3||a.nodeType===8){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return}
+  if(a.nodeType!==1)return;
+  const keepStyle=a.hasAttribute("data-to")&&a.getAttribute("data-to")===b.getAttribute("data-to");
+  for(const at of [...a.attributes]){if(!b.hasAttribute(at.name)&&!(keepStyle&&at.name==="style"))a.removeAttribute(at.name)}
+  for(const at of [...b.attributes]){if(keepStyle&&at.name==="style")continue;if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value)}
+  const tag=a.tagName;
+  if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"){
+    if(tag==="INPUT"&&(a.type==="checkbox"||a.type==="radio")){a.checked=b.hasAttribute("checked")}
+    else if(document.activeElement!==a){const v=tag==="TEXTAREA"?b.textContent:b.getAttribute("value");if(v!=null&&a.value!==v)a.value=v}
+    if(tag!=="SELECT"&&tag!=="TEXTAREA")return}
+  if(tag==="TEXTAREA")return;
+  if(tag==="AUDIO"||tag==="VIDEO"){if(a.getAttribute("src")===b.getAttribute("src"))return}
+  morphKids(a,b)}
 /* ===================== INÍCIO ===================== */
 drafts.nm=store.get("dp_name")||"";
 db=undefined;render();
