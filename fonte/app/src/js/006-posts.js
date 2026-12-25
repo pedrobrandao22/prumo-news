@@ -1,11 +1,8 @@
 /* ---------- posts ---------- */
 const ESPECTRO_NOME={direita:"Mais à direita",centro:"Centro",esquerda:"Mais à esquerda",publica:"Pública"};
 const ESPECTRO_COR={direita:"var(--right)",centro:"#8a939c",esquerda:"var(--left)",publica:"#b26b00"};
-function espectroHTML(p){
-  const map=FEED.espectro||{};const fs=(p.fontes||[]).filter(k=>map[k]);if(!fs.length)return "";
-  const c={};fs.forEach(k=>c[map[k]]=(c[map[k]]||0)+1);const ord=["direita","centro","publica","esquerda"].filter(k=>c[k]);
-  return `<div class="spec"><span class="lbl">Quem cobriu</span><div class="bar">${ord.map(k=>`<i style="width:${(100*c[k]/fs.length).toFixed(1)}%;background:${ESPECTRO_COR[k]}"></i>`).join("")}</div><div class="lg">${ord.map(k=>`<span><i style="background:${ESPECTRO_COR[k]}"></i>${ESPECTRO_NOME[k]}: ${c[k]}</span>`).join("")}</div><p class="hint">Classificação aproximada do Prumo, pela linha editorial predominante de cada veículo.</p></div>`;
-}
+/* 25/12 (enxugar): desde o 182 a barra "Quem cobriu" não sai mais nos slides (a matéria usa ft182Esp0, no 158); as 3 versões viraram esta */
+function espectroHTML(){return ""}
 function selo(p,big){
   const c=p.checagem;if(!c)return "";
   return `<span class="seal ${c.status==="divergencia"?"div":"ok"}">${c.status==="divergencia"?ICON.warn:ICON.prumo}${c.status==="divergencia"?"Veículos divergem":"No prumo: números conferidos"}</span>${big&&c.texto?`<p class="note">${esc(c.texto)}</p>`:""}`;

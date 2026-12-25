@@ -53,7 +53,9 @@ const U = require('../t_util'); const { ok } = U; const path = require('path'); 
   /* VAPID e envio de verdade (biblioteca fixa na versão da função) */
   const ecdh = crypto.createECDH('prime256v1'); ecdh.generateKeys();
   const b64u = b => Buffer.from(b).toString('base64url');
-  const vapid = { subject: 'mailto:teste@exemplo.com', publicKey: b64u(ecdh.getPublicKey()), privateKey: b64u(ecdh.getPrivateKey()) };
+  // 25/12: a chave sorteada sai com 31 bytes 1 vez em 256 (zero à esquerda cortado) e o teste falhava à toa; completa para 32
+  const pk0 = ecdh.getPrivateKey(), pk32 = Buffer.concat([Buffer.alloc(32 - pk0.length), pk0]);
+  const vapid = { subject: 'mailto:teste@exemplo.com', publicKey: b64u(ecdh.getPublicKey()), privateKey: b64u(pk32) };
   ok(L.validarVapid(vapid.publicKey, vapid.privateKey, vapid.subject) === '', 'VAPID: chaves do formato do web-push aceitas');
   ok(/PUBLIC/.test(L.validarVapid('abc', vapid.privateKey, vapid.subject)) && /PRIVATE/.test(L.validarVapid(vapid.publicKey, 'x', vapid.subject)) && /SUBJECT/.test(L.validarVapid(vapid.publicKey, vapid.privateKey, 'eu')), 'VAPID: avisa chave trocada ou contato sem mailto');
   let lib = null; try { lib = await import('@block65/webcrypto-web-push') } catch (e) { }

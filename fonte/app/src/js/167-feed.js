@@ -23,8 +23,6 @@ function fd167SemEtiqueta(root){try{(root||document).querySelectorAll(".vn-tl sv
 var FD167_FILA=null;
 /* a posição é guardada no toque (antes da animação de abrir, que pode rolar a fileira) */
 window.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("#secs .sb");if(!t||VIEW!=="feed"||document.querySelector("#layer .story"))return;try{FD167_FILA=document.getElementById("secs").scrollLeft}catch(_){}},true);
-{const _ia167=igAbrir;igAbrir=function(){try{const b=document.getElementById("secs");if(b&&VIEW==="feed"&&!document.querySelector("#layer .story")&&FD167_FILA==null)FD167_FILA=b.scrollLeft}catch(e){}return _ia167.apply(this,arguments)}}
-
 /* ---- topo do cartão: "seguindo" nunca cortado ---- */
 function fd167Seguindo(el){try{const st=el.querySelector(":scope>.ph .fd156-st");if(!st||st.dataset.fd167)return;st.dataset.fd167="1";
   const w=document.createTreeWalker(st,NodeFilter.SHOW_TEXT);let n,achou=false;while(n=w.nextNode()){if(/ · seguindo\s*$/.test(n.nodeValue)){n.nodeValue=n.nodeValue.replace(/ · seguindo\s*$/,"");achou=true;break}}

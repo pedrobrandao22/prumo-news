@@ -338,17 +338,42 @@ def flk_atualiza(ind, agora, get=None):
     return {"versao": 1, "atualizado": agora.isoformat(timespec="minutes") if ok else ind.get("atualizado"), "fotos": (novas + fotos)[:FLK_MAX]}, len(novas)
 
 
+# 25/12: a página do Flickr vem em português ("Obra de domínio público") e o nome da licença não batia com a lista: nenhuma
+# foto do STF nem do TSE entrava. A licença agora é lida pelo ENDEREÇO dela (igual em qualquer idioma); o nome é reserva.
+FLK_URL_LIC = [(r"creativecommons\.org/publicdomain/mark/(\d\.\d)", "Public Domain Mark {}"), (r"creativecommons\.org/publicdomain/zero/(\d\.\d)", "CC0 {}"),
+               (r"creativecommons\.org/licenses/by-sa/(\d\.\d)", "CC BY-SA {}"), (r"creativecommons\.org/licenses/by/(\d\.\d)", "CC BY {}")]
+
+
+def flk_licenca(htm):
+    """Nome da licença da foto ("" se não achou). Primeiro pelo endereço da licença; depois pelo nome escrito na página."""
+    urls = re.findall(r'"license"\s*:\s*"([^"]+)"', htm) + re.findall(r'<a[^>]*rel="license[^"]*"[^>]*href="([^"]+)"', htm) + re.findall(r'<a[^>]*href="([^"]+)"[^>]*rel="license[^"]*"', htm)
+    achadas = set()
+    for u in urls:
+        u = u.replace("\\/", "/")
+        for padrao, nome in FLK_URL_LIC:
+            m = re.search(padrao + r"/?(?:$|[?#\"]|deed)", u)
+            if m: achadas.add(nome.format(m.group(1))); break
+        else:
+            if "creativecommons.org" in u: achadas.add("?")       # licença do Creative Commons que não é das livres (ND, NC...)
+    if len(achadas) == 1 and "?" not in achadas: return achadas.pop()
+    if achadas: return ""                                         # endereços que não concordam, ou licença do CC que não é livre: fica de fora
+    m = re.search(r'rel="license[^"]*"[^>]*title="([^"]+)"', htm)
+    return _txt(m.group(1)) if m else ""
+
+
 def flk_foto(c, termo, get=None):
     """Abre a página da foto, confere a licença e monta a foto. None se a licença daquela foto não for livre."""
     get = get or flk_get
     try: htm = get(c["pagina"] + "/")
     except Exception as e:
         print("  fotos oficiais: página falhou:", repr(e)[:100]); return None
-    m = re.search(r'rel="license[^"]*"[^>]*title="([^"]+)"', htm)
-    lic = _txt(m.group(1)) if m else ""
+    lic = flk_licenca(htm)
     if not FLK_LIVRE.match(lic) or F.PROIBIDO.search(lic): return None
     fot = re.search(r"Foto[s]?:\s*([A-ZÀ-Ý][^/|<\n\"]{2,40})\s*/\s*(Ag[êe]ncia Senado|STF|SCO/STF|TSE|Ascom/TSE|Secom/TSE)", _txt(htm[:400000]))
     autor = f"{fot.group(1).strip()}/{fot.group(2)}" if fot else c["autor"]
+    if not fot:   # 25/12: o TSE assina na legenda ("Foto: Fulano de Tal"), sem a casa
+        fl = re.search(r"Foto[s]?:\s*([A-ZÀ-Ý][A-Za-zÀ-ÿ'.\- ]{2,40}?)\s*(?:·|\||$)", str(c.get("legenda") or ""))
+        if fl and len(fl.group(1).split()) >= 2: autor = f"{fl.group(1).strip()}/{c['autor']}"
     return {"url": c["img"], "credito": F.limpa_credito(f"Foto de arquivo: {autor} ({lic})"), "pagina": c["pagina"], "licenca": lic, "autor": autor,
             "fonte": c["autor"], "alt": "Foto de arquivo: " + termo, "legenda": (c.get("titulo") or "")[:200]}
 

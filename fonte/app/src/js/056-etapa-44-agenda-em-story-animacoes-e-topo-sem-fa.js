@@ -58,8 +58,7 @@ document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.targ
 /* abrir os círculos especiais crescendo do círculo, como as seções */
 window.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("#secs [data-5min],#secs [data-ultimas],#secs [data-igagenda]");if(!b)return;e.stopPropagation();if(!FEED)return;
   const sec=b.matches("[data-5min]")?"_5min":b.matches("[data-ultimas]")?"_ult":"_ag";(window.comTransicao||((o,f)=>f()))(b.querySelector(".ig-r")||b,()=>igAbrir(sec),".story-in")},true);
-{const _ia=igAbrir;igAbrir=function(sec){if(sec==="_ag"){if(!FEED)return;uso("agenda");const pg=agPaginas();if(!pg.length){toast("Nada na agenda agora.");return}
-  if($("#layer").innerHTML&&!$("#layer .story"))closeLayer();const k=pg.findIndex(x=>!AG_VISTOS.has(x.chave));ST={sec:"_ag",ids:pg.map(x=>x.id),itens:pg,i:k<0?0:k,ordem:secsStory().map(s=>s.id)};drawStory();return}return _ia.apply(this,arguments)}}
+
 /* fileira: Agenda logo depois do "Em 5 min"; não redesenha (nem pula) se nada mudou; volta mostrando o último círculo visto */
 
 /* nada de faixa de novidades no Feed nem pílula: a edição nova entra quando a pessoa está no topo */
