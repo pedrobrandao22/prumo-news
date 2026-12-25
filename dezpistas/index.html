@@ -648,7 +648,7 @@ async function genCard(){
   if(!sample){toast("Cartas por IA indisponíveis aqui.");return null}
   busyAI=true;render();
   const cats=S.cfg.cats, lv=S.cfg.levels;
-  const c=cats[Math.floor(Math.random()*cats.length)];let l=lv[Math.floor(Math.random()*lv.length)];let kidAI=false;try{if(byAgeOn()){const al=ageLevel(S.age[nextFirst()]);if(al){kidAI=al==="k";l=kidAI?"f":al}}}catch(e){}
+  const c=cats[Math.floor(Math.random()*cats.length)];let l=lv[Math.floor(Math.random()*lv.length)];let kidAI=false;try{if(byAgeOn()){const al=clampLv(ageLevel(S.age[nextFirst()]));if(al){kidAI=al==="k";l=kidAI?"f":al}}}catch(e){}
   const used=[...Object.values(S.ai||{}),...seenList()].slice(-60).join(", ");
   const prompt=`Crie UMA carta para um jogo de adivinhação em português do Brasil (estilo jogo de dicas: o grupo tenta adivinhar a resposta lendo dicas).
 Categoria: ${CATS[c].n} (${({A:"um ano específico, resposta com 4 algarismos",P:"uma pessoa real ou figura histórica conhecida no Brasil",L:"um lugar real",C:"um objeto, invenção ou coisa concreta",E:"um atleta, modalidade, clube, estádio ou competição",F:"um prato, doce, bebida ou ingrediente",M:"um cantor, banda, ritmo, novela, programa de TV ou apresentador (nunca cite letras de música)",N:"um animal, planta, bioma ou fenômeno natural",T:"um conceito, descoberta, tecnologia ou produto de ciência e tecnologia",S:"um filme, série, desenho ou personagem de cinema e TV (nunca cite falas)",H:"um acontecimento ou período histórico"})[c]}).
@@ -1911,6 +1911,11 @@ const _vGame14=vGame;vGame=function(){const g=_vGame14();if(g.dock&&g.dock.inclu
   g.dock=g.dock.replace(/<button class="btn-gold" ([^>]*)onclick="actNext\(false\)">Próxima carta<\/button>/,`<button class="btn-gold" disabled>Próxima carta em ${udLeft()}s</button>`).replace(/<button ([^>]*)onclick="actNext\(true\)">[^<]*<\/button>/,"")}return g};
 let udTick=null;setInterval(()=>{if(!S||view!=="game")return;const live=udLiveAny();const k=live?udLeft():0;if(k!==udTick){udTick=k;render()}},500);
 
+/* 15. idade respeita os níveis marcados */
+function allowedLv(){const L=S&&S.cfg&&Array.isArray(S.cfg.levels)?S.cfg.levels.filter(x=>["f","m","d"].includes(x)):[];return L.length?L:["f","m","d"]}
+function clampLv(w){if(!w)return w;const L=allowedLv();const pref={k:["f","m","d"],f:["f","m","d"],m:["m","f","d"],d:["d","m","f"]}[w]||["m","f","d"];const g=pref.find(x=>L.includes(x));return w==="k"&&g==="f"?"k":g}
+{const _pf15=pickFor;pickFor=function(deck,pos,want){return _pf15(deck,pos,clampLv(want))}}
+{const _cp15=cardPool;cardPool=function(cfg){const base=_cp15(cfg);if(!(cfg&&cfg.byAge))return base;const L=Array.isArray(cfg.levels)&&cfg.levels.length?cfg.levels:["f","m","d"];const f=base.filter(i=>L.includes(lvlOf(i)));return f.length?f:base}}
 /* ===================== INÍCIO ===================== */
 drafts.nm=store.get("dp_name")||"";
 db=undefined;render();
