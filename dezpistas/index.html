@@ -2006,6 +2006,8 @@ const x20seen={};
 setInterval(()=>{if(mode!=="online"||tv||!S||S.host!==me||S.status!=="playing"||!S.names||!S.order)return;
   const late=Object.keys(S.names).filter(u=>!S.order.includes(u)&&!(S.left&&S.left[u]));
   for(const u of late){x20seen[u]=x20seen[u]||Date.now();if(Date.now()-x20seen[u]>4000&&(online.has(u)||!roomReady)){delete x20seen[u];addLate(u);break}}},2000);
+/* 22. ranking: some quem foi escondido ou não tem partidas */
+{const _lr22=loadRanking;loadRanking=async function(){await _lr22();if(Array.isArray(rankRows)){const f=rankRows.filter(x=>x&&!x.hidden&&(x.games||0)>0);if(f.length!==rankRows.length){rankRows=f;render()}}}}
 /* ===================== INÍCIO ===================== */
 drafts.nm=store.get("dp_name")||"";
 db=undefined;render();
