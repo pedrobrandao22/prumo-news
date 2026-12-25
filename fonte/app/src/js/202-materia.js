@@ -350,15 +350,18 @@ function mt202Espera(){const ma=document.querySelector("#layer .mat-arte");if(!m
     if(Date.now()-t0>20000||(!cedo()&&Date.now()-t0>1500)){a.classList.remove("mt202-esp");return}setTimeout(w,400)})()}
 
 /* 229b (25/12, Pedro: no app instalado na tela inicial o "‹ Capa" não respondia; nos testes, em Chrome e no motor do Safari, ele
-   fecha sempre). Reforço: o botão de voltar da notícia passa a fechar também pelo fim do TOQUE (touchend), sem depender do "click"
-   que o aparelho monta depois — é esse click que alguns aparelhos deixam de entregar quando o dedo escorrega um pouco ou a barra se
-   mexe. Toque parado (menos de 12 px) e curto (menos de 700 ms); o click que viria em seguida é cancelado, para não fechar duas vezes. */
-(function(){let t0=null;
-  document.addEventListener("touchstart",e=>{const b=e.target&&e.target.closest&&e.target.closest("#layer .mat .mat-top .mat-v");t0=b&&e.touches.length===1?{b,x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}:null},{passive:true,capture:true});
+   fecha sempre). Reforço: os botões da barra do alto da notícia (voltar, Aa, compartilhar, guardar) respondem pelo fim do TOQUE
+   (touchend), sem depender do "click" que o aparelho monta depois — é esse click que o aparelho do Pedro deixava de entregar.
+   Confirmado por ele às 18h10: voltou a funcionar. Toque parado (menos de 12 px) e curto (menos de 700 ms); o botão recebe um click
+   feito aqui, que segue o caminho normal, e o click do aparelho que viria em seguida é cancelado, para não valer duas vezes. */
+(function(){let t0=null,feito=null;
+  document.addEventListener("touchstart",e=>{const b=e.target&&e.target.closest&&e.target.closest("#layer .mat .mat-top button");t0=b&&e.touches.length===1?{b,x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}:null},{passive:true,capture:true});
   document.addEventListener("touchend",e=>{const a=t0;t0=null;if(!a||!MT229.on)return;const t=e.changedTouches&&e.changedTouches[0];if(!t)return;
-    if(Math.hypot(t.clientX-a.x,t.clientY-a.y)>12||Date.now()-a.t>700||!document.contains(a.b))return;
+    if(Math.hypot(t.clientX-a.x,t.clientY-a.y)>12||Date.now()-a.t>700||!document.contains(a.b)||a.b.disabled)return;
     try{e.preventDefault()}catch(_){}
-    try{IG_XMAT=Date.now()}catch(_){} try{HT_CLK=Date.now()}catch(_){}
-    try{uso("voltar_toque")}catch(_){}
-    closeLayer()},{passive:false,capture:true});
-  document.addEventListener("touchcancel",()=>{t0=null},{passive:true,capture:true})})();
+    feito={b:a.b,t:Date.now()};try{if(a.b.classList.contains("mat-v"))uso("voltar_toque")}catch(_){}
+    a.b.click()},{passive:false,capture:true});
+  document.addEventListener("touchcancel",()=>{t0=null},{passive:true,capture:true});
+  /* se o aparelho ainda assim entregar o click dele logo depois, ele não vale de novo */
+  window.addEventListener("click",e=>{if(!feito||!e.isTrusted)return;const f=feito;if(Date.now()-f.t>600){feito=null;return}
+    if(e.target&&e.target.closest&&(e.target===f.b||f.b.contains(e.target)||!document.contains(f.b))){feito=null;e.stopImmediatePropagation();e.preventDefault()}},true)})();

@@ -156,6 +156,8 @@ class Feed:
         if not isinstance(texto, str): raise Recusa(f"mudanca de '{pid}': texto deve ser uma frase (veio {type(texto).__name__})")
         m = self.f.setdefault("mudancas", {"titulo": "", "itens": []})
         itens = [it for it in m.get("itens") or [] if it.get("pid") != pid]
+        for it in itens:   # 25/12: item antigo com o texto embrulhado num objeto é consertado na passagem
+            if isinstance(it.get("texto"), dict) and isinstance(it["texto"].get("texto"), str): it["texto"] = it["texto"]["texto"]
         m["itens"] = ([{"pid": pid, "tipo": tipo, "texto": texto}] + itens)[:8]
     def update(self, pid, hora, texto):
         p = self.pauta(pid)

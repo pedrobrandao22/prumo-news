@@ -174,7 +174,7 @@ for ruim in ("CC BY-ND 4.0", "CC BY-NC 2.0", "All rights reserved", ""):
 # 25/12: a página vem em português; a licença é lida pelo endereço (nenhuma foto do STF nem do TSE entrava)
 pagpt = lambda url, nome: '<script type="application/ld+json">{"license": "' + url + '",\n"acquireLicensePage": "x"}</script><a rel="license noopener" title="' + nome + '" href="' + url + '">x</a> Foto: Zé Lima/STF'
 f = B.flk_foto(dict(its[0], autor="STF"), "x", lambda u: pagpt("https://creativecommons.org/publicdomain/mark/1.0/", "Obra de domínio público"))
-ok(f and f["licenca"] == "Public Domain Mark 1.0" and "Zé Lima/STF" in f["credito"], "oficiais: página em português, domínio público pelo endereço da licença", f)
+ok(f and f["licenca"] == "Public Domain Mark 1.0" and "Zé Lima/STF" in f["credito"] and "(domínio público)" in f["credito"] and "Public Domain" not in f["credito"], "oficiais: página em português, domínio público pelo endereço da licença", f)
 f = B.flk_foto(its[0], "x", lambda u: pagpt("https://creativecommons.org/licenses/by-sa/4.0/", "Atribuição-CompartilhaIgual"))
 ok(f and f["licenca"] == "CC BY-SA 4.0", "oficiais: página em português, CC BY-SA pelo endereço", f)
 for url, nome in (("https://creativecommons.org/licenses/by-nd/4.0/", "Atribuição-SemDerivações"), ("https://creativecommons.org/licenses/by-nc/2.0/", "Atribuição-NãoComercial"), ("https://www.flickr.com/help/general/#147", "Todos os direitos reservados"), ("https://creativecommons.org/licenses/by-nc-sa/2.0/", "CC BY-SA 4.0")):

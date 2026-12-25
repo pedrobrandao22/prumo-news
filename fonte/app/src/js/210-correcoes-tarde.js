@@ -143,11 +143,13 @@ window.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;le
    Direita · Esquerda mostra, ali mesmo, o título, o resumo e os pontos como cada lado conta, com os veículos de cada lado.
    Só quando a notícia tem versão de algum lado; sem versão, nada aparece (nem aviso). Não muda a lente do app. ===== */
 function ct210LadoVeic(p,lado){const vs=[],vis=new Set();try{(Array.isArray(p.links)?p.links:[]).forEach(l=>{if(!l||!l.fonte||!l.url||vis.has(l.fonte))return;if(mt158Esp(l.fonte)!==lado)return;vis.add(l.fonte);vs.push(l)})}catch(e){}return vs.slice(0,4)}
+/* 25/12: quando a versão do lado veio com o MESMO texto da neutra, o parágrafo não se repete no bloco (ficam o título e os pontos do lado) */
+function ct229Igual(a,b){const n=t=>String(t||"").replace(/\s+/g," ").trim().toLowerCase();return !!n(a)&&n(a)===n(b)}
 function ct210LadoCorpo(p,lado){const x=p[lado];if(!x||!x.titulo)return "";const vs=ct210LadoVeic(p,lado);
   /* 22/12 (pedido do Pedro, 21/12: "toda a matéria como se fosse um jornal de direita ou de esquerda"): quando o lado tem a
      MATÉRIA COMPLETA (x.materia), a troca Direita · Esquerda mostra a matéria inteira, em parágrafos, no lugar do resumo. */
   const mat=MT227.on&&MT227.materia&&typeof x.materia==="string"&&x.materia.trim().length>=300?x.materia.split(/\n+/).map(t=>t.trim()).filter(Boolean):null;
-  return `<h4>${esc(x.titulo)}</h4>${mat?mat.map(t=>`<p class="ct210-ld-m">${esc(t)}</p>`).join(""):(x.texto?`<p>${esc(x.texto)}</p>`:"")}${Array.isArray(x.pontos)&&x.pontos.length?`<ul>${x.pontos.slice(0,3).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}${vs.length?`<p class="ct210-ld-vs">Nos veículos: ${vs.map(l=>`<a href="${escU(l.url)}" target="_blank" rel="noopener">${esc(nomeFonte?nomeFonte(l.fonte):l.fonte)}</a>`).join(", ")}</p>`:""}`}
+  return `<h4>${esc(x.titulo)}</h4>${mat?mat.map(t=>`<p class="ct210-ld-m">${esc(t)}</p>`).join(""):(x.texto&&!ct229Igual(x.texto,(p.neutro||{}).texto)?`<p>${esc(x.texto)}</p>`:"")}${Array.isArray(x.pontos)&&x.pontos.length?`<ul>${x.pontos.slice(0,3).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}${vs.length?`<p class="ct210-ld-vs">Nos veículos: ${vs.map(l=>`<a href="${escU(l.url)}" target="_blank" rel="noopener">${esc(nomeFonte?nomeFonte(l.fonte):l.fonte)}</a>`).join(", ")}</p>`:""}`}
 function ct210LadosHTML(p,L){const ls=["direita","esquerda"].filter(k=>p[k]&&typeof p[k]==="object"&&p[k].titulo);if(!ls.length)return "";
   const sel=ls.includes(L)?L:ls[0];
   return `<section class="ct210-ld" data-ct210ld="${esc(p.id)}" aria-label="Como cada lado conta"><b class="ct210-ld-h">Como cada lado conta</b>${p.o_que_muda&&!(typeof MT229!=="undefined"&&MT229.on&&MT229.semComparacao)?`<p class="ct210-ld-c">${esc(p.o_que_muda)}</p>`:""}

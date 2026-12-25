@@ -2288,7 +2288,11 @@ def checar(f, ant=None, virada=False, agora=None, IND=None):
     for it in mi:
         if it.get("pid") not in ids: E(f"mudancas aponta para pid inexistente: {it.get('pid')}")
         if it.get("tipo") not in ("nova", "atualizada"): A(f"mudancas com tipo '{it.get('tipo')}' (use nova ou atualizada)")
-        if not isinstance(it.get("texto", ""), str): E(f"mudancas.itens de {it.get('pid')}: 'texto' tem de ser uma frase, não {type(it.get('texto')).__name__} (25/12: veio um objeto e o giro Últimas quebrou)")
+        tx = it.get("texto", "")
+        # 25/12: um objeto {"tipo","texto"} no lugar da frase quebrou o giro Últimas. O app e o aplicar.py desembrulham esse caso,
+        # então ele é só AVISO (um ERRO aqui travou as rodadas das 16h e das 18h, porque o item ruim já estava no feed); o resto é erro.
+        if isinstance(tx, dict) and isinstance(tx.get("texto"), str): A(f"mudancas.itens de {it.get('pid')}: 'texto' veio embrulhado num objeto (o aplicar.py desembrulha na próxima gravação)")
+        elif not isinstance(tx, str): E(f"mudancas.itens de {it.get('pid')}: 'texto' tem de ser uma frase, não {type(tx).__name__}")
 
     # pesquisas
     vistos = set()
