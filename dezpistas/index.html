@@ -366,6 +366,12 @@ body.tv .tile{aspect-ratio:auto;height:46px}
 @media(max-width:480px){.undo{flex-wrap:wrap}.undo>span{flex:1 1 100%}.undo>button{flex:1 1 0}}
 .react{padding:4px 2px 12px}
 
+
+/* 31. barra de gravação */
+.recbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:min(520px,calc(100% - 24px));box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:20px;background:var(--surface);box-shadow:0 14px 40px rgba(0,0,0,.35);border:1px solid var(--line)}
+.recbar .rect{flex:1;font-variant-numeric:tabular-nums;font-size:1.1rem}.recbar button{min-height:48px;padding:0 18px}
+.recdot{width:14px;height:14px;border-radius:50%;background:#e5484d;animation:recp 1s infinite alternate}@keyframes recp{to{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.recdot{animation:none}}
 </style>
 
 <div id="app"></div>
@@ -2033,7 +2039,7 @@ setInterval(()=>{if(mode!=="online"||tv||!S||S.host!==me||S.status!=="playing"||
 /* 26. desfazer depois de trocar o mediador não devolve a vez a quem virou mediador */
 {const _au26=actUndo;actUndo=function(){try{const r=R(),q=S.ud&&S.ud.prev&&S.ud.prev.rp;if(r&&q&&q.turn&&(q.turn===r.med||!S.order.includes(q.turn))){S=JSON.parse(JSON.stringify(S));const z=S.ud.prev.rp;z.turn=nextGuesser(r.med);if(z.phase!=="pick"&&z.phase!=="done"){z.phase="pick";z.pick=null;z.pend=Object.fromEntries(Object.keys(z.pend||{}).map(k=>[k,null]))}}}catch(e){}return _au26()}}
 /* 27. todos na mesma versão do app: quem está atrasado recarrega sozinho; botão de próxima carta nunca some */
-const DP_BUILD=202612251644;
+const DP_BUILD=202612251657;
 let x27w=false;setInterval(()=>{if(mode!=="online"||!S||S.status!=="playing"||view!=="game")return;const r=R();const w=!!(r&&r.phase==="done"&&doneWait());if(w!==x27w){x27w=w;render()}},1000);
 setInterval(()=>{if(mode!=="online"||!S||!S.names||!S.names[me]||!ref)return;const bv=+S.bv||0;
   if(bv<DP_BUILD){if(!inflight)commit({bv:DP_BUILD});return}
@@ -2052,6 +2058,40 @@ let x28sent="";setInterval(()=>{if(mode!=="online"||tv||!S||!S.names||!S.names[m
 {const _ar28=actRestart;actRestart=function(){const c=commit;const ex=x28all();commit=function(p){p.cfg={...(p.cfg||{}),exclude:ex};commit=c;return c(p)};try{return _ar28()}finally{commit=c}}}
 /* 29. num celular só não há espera entre cartas: dá para desfazer até puxar a próxima */
 {const _ul29=udLiveAny;udLiveAny=function(){return mode==="local"?false:_ul29()}}
+/* 30. conferência mais justa: aceita jeito de falar, sem espaço e letras trocadas; não confunde respostas parecidas */
+let x30ans=null;const x30rom=/^(i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii|xiii|xiv|xv|xvi|xx|xxi)$/;
+function x30clean(t){let x=norm(t).replace(/^(ah |eh |hum |sera que |sera |acho que |deve ser |so pode ser |so pode |e |eu acho que )+/,"");x=x.replace(/^(e |sao )/,"").replace(/^(o|a|os|as|um|uma) (?=\S{3})/,"");return x.trim()}
+function x30swap(a,b){if(a.length!==b.length)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;return a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2)}
+{const _s30=similar;similar=function(g,card){const tg=[card.a,...(card.alt||[])].map(norm).filter(Boolean);const x=norm(g),z=x30clean(g);
+  for(const y of tg){if(y===x)return 1;const yc=x30clean(y);if(z&&(z===y||z===yc))return 1;if(y.length>=5&&!/^\d+$/.test(y)&&x.replace(/ /g,"")===y.replace(/ /g,""))return 1}
+  if(!x30ans)x30ans=new Set(CARDS.map(c=>norm(c[2])));
+  if(x30ans.has(x)||x30ans.has(z))return Math.min(.9,_s30(g,card));
+  const rom=t=>t.split(" ").filter(w=>x30rom.test(w)).join();if(tg.every(y=>rom(y)!==rom(x)))return Math.min(.9,_s30(g,card));
+  for(const y of tg)if(y.length>=6&&!/\d/.test(x+y)&&(x30swap(x,y)||x30swap(z,x30clean(y))||(z.length>=6&&lev(z,x30clean(y))===1)))return 1;
+  return _s30(g,card)}}
+{const _c30=clearlyWrong;clearlyWrong=function(t,card){const w=norm(t).split(" ");if(w.length===1&&w[0].length<3&&[card.a,...(card.alt||[])].some(a=>norm(a).split(" ").includes(w[0])))return false;return _c30(t,card)}}
+/* 31. no site: grava a voz dentro do app (toca, fala, envia) */
+{const _pa31=pickAudio;let rec=null;
+const canRec=()=>!!(window.DP_SITE&&window.MediaRecorder&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+window.recStop=function(send){const r=rec;if(!r)return;r.send=!!send;clearInterval(r.tick);if(r.bar)r.bar.remove();try{r.mr.stop()}catch(e){r.end()}};
+pickAudio=async function(){if(!canRec())return _pa31();if(rec)return;if(typeof voiceBusy!=="undefined"&&voiceBusy)return toast("Espere o áudio anterior terminar de enviar.");
+  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){
+    if(e&&e.name==="NotAllowedError"){toast("O microfone está bloqueado. Libere o microfone para este site no navegador.");return}return _pa31()}
+  const type=["audio/webm;codecs=opus","audio/mp4","audio/webm"].find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}});
+  let mr;try{mr=new MediaRecorder(st,type?{mimeType:type}:undefined)}catch(e){st.getTracks().forEach(t=>t.stop());return _pa31()}
+  const ch=[],t0=Date.now();const bar=document.createElement("div");bar.className="recbar";bar.setAttribute("role","status");
+  const r=rec={mr,send:false,bar,tick:0,end(){st.getTracks().forEach(t=>t.stop());const ms=Date.now()-t0;rec=null;if(!r.send)return;if(ms<700||!ch.length)return toast("Áudio muito curto. Toque, fale e depois envie.");const b=new Blob(ch,{type:mr.mimeType||type||"audio/webm"});sendVoice(b)}};
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};mr.onstop=()=>r.end();mr.onerror=()=>{r.send=false;bar.remove();clearInterval(r.tick);r.end();toast("A gravação falhou. Tente de novo.")};
+  bar.innerHTML='<span class="recdot"></span><b class="rect">0:00</b><button class="btn-ghost" onclick="recStop(false)">Cancelar</button><button class="btn-gold" onclick="recStop(true)">Enviar</button>';
+  document.body.appendChild(bar);mr.start(500);
+  r.tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);const el=bar.querySelector(".rect");if(el)el.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");if(s>=60)recStop(true)},250)};
+{const _lv31=leave;leave=function(){recStop(false);return _lv31()}}
+const oldHint=/🎤 Grave um áudio[^<]*/g;const _or31=openChat;openChat=function(){_or31();if(canRec()&&typeof sheet==="function"&&!sheet._r31){const f=sheet;const g=()=>String(f()).replace(oldHint,"🎤 Toque no microfone, fale e toque em Enviar. Até 60 segundos.");g._r31=1;sheet=g;render()}}}
+/* 32. áudio do chat: tocar de novo para parar */
+let x32id=null;{const _pv32=playVoice;playVoice=function(id){if(voicePlaying&&x32id===id){try{voicePlaying.pause()}catch(e){}voicePlaying=null;x32id=null;return render()}x32id=id;return _pv32(id)}}
+{const _vc32=vChat;vChat=function(){let h=_vc32();if(voicePlaying&&x32id)h=h.replace(new RegExp(`(onclick="playVoice\\('${x32id}'\\)"[^>]*>)▶ Ouvir`),"$1⏹ Parar");return h}}
+/* 33. a vez nunca fica com o mediador: todos os celulares corrigem na hora, do mesmo jeito */
+{const _ss33=sanitizeState;sanitizeState=function(d){const o=_ss33(d);try{const r=o&&o["r"+o.cur],q=o&&o.order;if(o.status==="playing"&&r&&Array.isArray(q)&&q.length>1&&["pick","decide","choose"].includes(r.phase)&&q.includes(r.med)&&(!r.turn||r.turn===r.med||!q.includes(r.turn))){r.turn=q[(q.indexOf(r.med)+1)%q.length];if(r.phase==="choose"&&!r.pick)r.phase="decide"}}catch(e){}return o}}
 /* ===================== INÍCIO ===================== */
 drafts.nm=store.get("dp_name")||"";
 db=undefined;render();
