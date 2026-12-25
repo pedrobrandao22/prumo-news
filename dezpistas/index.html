@@ -1962,11 +1962,15 @@ function morphInto(root,html){
 function sameNode(a,b){if(a.nodeType!==b.nodeType)return false;if(a.nodeType!==1)return true;
   if(a.tagName!==b.tagName)return false;const ia=a.id||"",ib=b.getAttribute("id")||"";if(ia!==ib)return false;
   if(a.tagName==="INPUT"&&(a.type||"")!==(b.getAttribute("type")||"text"))return false;return true}
+function mKey(n){return n.nodeType===1?n.tagName+"#"+(n.getAttribute("id")||"")+"."+(n.getAttribute("class")||""):"#"+n.nodeType}
 function morphKids(a,b){
   let an=a.firstChild,bn=b.firstChild;
-  while(bn){const next=bn.nextSibling;
-    if(an&&sameNode(an,bn)){morphNode(an,bn);an=an.nextSibling}
-    else{const nn=bn;a.insertBefore(nn,an)} /* insere o novo (sai do template) */
+  while(bn){const next=bn.nextSibling;const k=mKey(bn);
+    if(an&&mKey(an)===k&&sameNode(an,bn)){morphNode(an,bn);an=an.nextSibling}
+    else{let f=an?an.nextSibling:null,n=0;while(f&&n<30&&!(mKey(f)===k&&sameNode(f,bn))){f=f.nextSibling;n++}
+      if(f&&n<30){a.insertBefore(f,an);morphNode(f,bn)}
+      else if(an&&sameNode(an,bn)&&bn.nodeType!==1){morphNode(an,bn);an=an.nextSibling}
+      else a.insertBefore(bn,an)}
     bn=next}
   while(an){const nx=an.nextSibling;a.removeChild(an);an=nx}}
 function morphNode(a,b){
@@ -1983,6 +1987,12 @@ function morphNode(a,b){
   if(tag==="TEXTAREA")return;
   if(tag==="AUDIO"||tag==="VIDEO"){if(a.getAttribute("src")===b.getAttribute("src"))return}
   morphKids(a,b)}
+/* 18. erro de uma letra em resposta longa conta como certo; "Pular a vez" só aparece quando faz sentido */
+{const _sim18=similar;similar=function(g,card){const s=_sim18(g,card);if(s>=.999)return s;const x=norm(g);
+  for(const t of [card.a,...(card.alt||[])]){const y=norm(t);if(!y||/\d/.test(y)||/\d/.test(x))continue;if(Math.min(x.length,y.length)>=6&&lev(x,y)===1)return 1}return s}}
+function x18skipOk(){const r=S&&R();if(!r||!r.turn)return false;if(!isOnline(r.turn))return true;return Date.now()-(r.turnAt||Date.now())>45000}
+{const _vGame18=vGame;vGame=function(){const g=_vGame18();if(mode==="online"&&!x18skipOk())g.html=g.html.replace(/<div style="margin-top:14px"><button class="btn-ghost btn-sm" onclick="actSkipTurn\(\)">[^<]*<\/button><\/div>/,"");return g}}
+let x18last=null;setInterval(()=>{if(mode!=="online"||!S||S.status!=="playing"||view!=="game")return;const v=x18skipOk();if(v!==x18last){x18last=v;render()}},3000);
 /* ===================== INÍCIO ===================== */
 drafts.nm=store.get("dp_name")||"";
 db=undefined;render();
