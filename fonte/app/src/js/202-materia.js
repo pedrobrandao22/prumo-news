@@ -66,6 +66,17 @@ function abrirMateria(...a){
 /* 227 (21/12, pedido do Pedro): (a) com Direita ou Esquerda escolhida, a notícia que tem a MATÉRIA COMPLETA daquele lado
    (p.direita.materia / p.esquerda.materia, escrita pela tarefa das versões) mostra essa matéria no lugar do texto curto;
    (b) texto longo que veio num bloco só é quebrado em parágrafos de 2 a 3 frases, para ler bem no celular. */
+/* 229 (25/12, pedido do Pedro): dentro da notícia aberta, um botão para trocar o tom (Neutra · Direita · Esquerda) sem voltar à Capa.
+   Usa a mesma escolha da Capa (data-lente, 031): a notícia é redesenhada no lugar, com o título, o resumo e a matéria completa do lado.
+   Só aparece quando a notícia tem versão de algum lado. semComparacao: a frase "A direita destaca…; a esquerda destaca…" sai do
+   bloco "Como cada lado conta" (o Pedro não quer o texto narrando os lados). MT229.on=false volta ao aviso antigo. */
+var MT229={on:true,semComparacao:true};
+function mt229Tom(p,L,v){
+  const velho=()=>L!=="neutro"&&!v.tem?`<p class="cpx-ver">Sem versão da ${L}: os veículos contam do mesmo jeito.</p>`:v.tem?`<p class="cpx-ver"><i class="${v.lado}"></i>Versão da ${v.lado} · <button type="button" data-lente="neutro">ver a neutra</button></p>`:"";
+  try{if(!MT229.on)return velho();
+    const ls=["direita","esquerda"].filter(k=>p[k]&&typeof p[k]==="object"&&p[k].titulo);if(!ls.length)return velho();
+    const sel=v.tem&&ls.includes(v.lado)?v.lado:"neutro",N={neutro:"Neutra",direita:"Direita",esquerda:"Esquerda"};
+    return `<div class="mt229" role="group" aria-label="Ler esta notícia como"><span class="mt229-l">Ler como</span><div class="ct210-ld-sw mt229-g">${["neutro",...ls].map(k=>`<button type="button" data-lente="${k}" aria-pressed="${k===sel}">${k==="neutro"?"":`<i class="cp-lado ${k}" aria-hidden="true"></i>`}${N[k]}</button>`).join("")}</div></div>`}catch(e){return velho()}}
 var MT227={on:true,materia:true,quebra:true,frases:3,max:420};
 function mt227Corpo(p,v,L){const base=String(v&&v.texto||"");try{if(!MT227.on)return {pars:frases(base).length>3?base.split(/\n+/):[base],lado:false};
   let t=base,lado=false;const o=L&&L!=="neutro"&&v&&v.tem&&p&&p[L]&&typeof p[L]==="object"?p[L]:null;
@@ -87,8 +98,7 @@ function mt202Monta(...a){
   h+=`<div class="gut mat-tx"><h1>${v.tem?`<em class="cp-lado ${v.lado}" role="img" aria-label="Versão da ${v.lado}"></em>`:""}${esc(v.titulo)}</h1>`;
   const sub=capaSub(p,L,"");if(sub&&sub!==v.titulo&&!(v.tem&&String(v.texto||"").indexOf(String(sub).replace(/…$/,""))===0))h+=`<p class="mat-sub">${esc(sub)}</p>`;
   h+=`<p class="mat-meta">${cobStatus(p)}${u?`<span>${esc(atualizadoTxt(u))}</span>`:""}<span>${minLeitura(p,v)} min de leitura</span>${matCorSelo(p)}</p>`;
-  if(L!=="neutro"&&!v.tem)h+=`<p class="cpx-ver">Sem versão da ${L}: os veículos contam do mesmo jeito.</p>`;
-  else if(v.tem)h+=`<p class="cpx-ver"><i class="${v.lado}"></i>Versão da ${v.lado} · <button type="button" data-lente="neutro">ver a neutra</button></p>`;
+  h+=mt229Tom(p,L,v);
   h+=matDesfecho(p);
   /* 19/11 noite (Pedro): o "Em 30 segundos" já aparece na Capa ao abrir a notícia; na matéria, só enquanto o texto ainda carrega */
   if(!String(v.texto||"").trim())h+=`<div class="cpx-30 mat-30"><b>Em 30 segundos</b><ul>${pontosDe(p,L).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;

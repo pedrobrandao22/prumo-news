@@ -151,6 +151,9 @@ class Feed:
     def mudanca(self, pid, tipo, texto):
         if tipo not in ("nova", "atualizada"): raise Recusa(f"mudanca tipo deve ser nova ou atualizada (veio {tipo})")
         self.pauta(pid)
+        # 25/12: uma rápida mandou {"tipo":..., "texto":...} no lugar da frase e o giro "Últimas" do app quebrou
+        if isinstance(texto, dict) and isinstance(texto.get("texto"), str): texto = texto["texto"]
+        if not isinstance(texto, str): raise Recusa(f"mudanca de '{pid}': texto deve ser uma frase (veio {type(texto).__name__})")
         m = self.f.setdefault("mudancas", {"titulo": "", "itens": []})
         itens = [it for it in m.get("itens") or [] if it.get("pid") != pid]
         m["itens"] = ([{"pid": pid, "tipo": tipo, "texto": texto}] + itens)[:8]

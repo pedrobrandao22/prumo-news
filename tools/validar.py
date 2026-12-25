@@ -2288,6 +2288,7 @@ def checar(f, ant=None, virada=False, agora=None, IND=None):
     for it in mi:
         if it.get("pid") not in ids: E(f"mudancas aponta para pid inexistente: {it.get('pid')}")
         if it.get("tipo") not in ("nova", "atualizada"): A(f"mudancas com tipo '{it.get('tipo')}' (use nova ou atualizada)")
+        if not isinstance(it.get("texto", ""), str): E(f"mudancas.itens de {it.get('pid')}: 'texto' tem de ser uma frase, não {type(it.get('texto')).__name__} (25/12: veio um objeto e o giro Últimas quebrou)")
 
     # pesquisas
     vistos = set()
