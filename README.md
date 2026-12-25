@@ -12,3 +12,5 @@ App de notícias do Prumo. Site: https://prumonews.com.br
 - `tools/` — ferramentas das rodadas: `manual.md` (regras), `aplicar.py`, `validar.py`, `resumo.py`, e os scripts sem IA `virada_auto.py`, `indicadores.py` e `manchetes.py`.
 
 Tarefas automáticas (`.github/workflows/`): virada da meia-noite, indicadores, manchetes e avisos de erro. A apuração e a escrita das notícias ficam com as rodadas do Claude (completa às 6h52 e rápidas ao longo do dia), que publicam aqui.
+
+- `dezpistas/` — o jogo Dez Pistas (prumonews.com.br/dezpistas), separado do app de notícias. Partidas, chat e ranking ficam na tabela `dp_docs` do Supabase, sem login; o SQL para criá-la está em `fonte/dezpistas.sql` (rodar uma vez).
