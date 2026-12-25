@@ -574,7 +574,7 @@ const keyName=k=>isTeamKey(k)?TEAMS[+k[1]].n:nm(k);
 const keyCol=k=>isTeamKey(k)?TEAMS[+k[1]].c:col(k);
 function cellFx(i){if(!S||i<=0||i>=S.cfg.target)return 0;if(i%9===0)return 3;if(i%13===0)return -3;return 0}
 function seenList(){try{return JSON.parse(store.get("dp_seen")||"[]")}catch(e){return []}}
-function markSeen(a){const l=seenList();if(!l.includes(a)){l.push(a);store.set("dp_seen",JSON.stringify(l.slice(-500)))}}
+function markSeen(a){const l=seenList();if(!l.includes(a)){l.push(a);store.set("dp_seen",JSON.stringify(l.slice(-1200)))}}
 const isMe=u=>mode==="local"?true:u===me;
 const openCount=r=>Object.values(r.open||{}).filter(Boolean).length;
 const N=r=>r.slots.length;
@@ -1545,9 +1545,9 @@ function byAgeOn(){return !!(S&&S.cfg&&S.cfg.byAge&&S.age&&Object.keys(S.age).le
 const _cardPool8=cardPool;cardPool=function(cfg){return _cardPool8(cfg&&cfg.byAge?{...cfg,levels:["f","m","d"]}:cfg)};
 function pickFor(deck,pos,want){deck=deck.slice();let j=deck.findIndex((i,k)=>k>=pos&&lvlOf(i)===want);if(j<0)return null;[deck[pos],deck[j]]=[deck[j],deck[pos]];return deck}
 const _drawCard8=drawCard;drawCard=function(){window._for=null;if(!byAgeOn())return _drawCard8();
-  const o=S.order,r=R();const med=o[(o.indexOf(r.med)+1)%o.length];const g=o[(o.indexOf(med)+1)%o.length];let want=ageLevel(S.age[g]);const noAge=!want;if(noAge){const L=(S.cfg.levels&&S.cfg.levels.length?S.cfg.levels:["f","m","d"]);want=L[Math.floor(Math.random()*L.length)]}
+  const g=nextFirst();let want=ageLevel(S.age[g]);const noAge=!want;if(noAge){const L=(S.cfg.levels&&S.cfg.levels.length?S.cfg.levels:["f","m","d"]);want=L[Math.floor(Math.random()*L.length)]}
   let deck=S.deck,pos=S.deckPos||0;if(!deck||pos>=deck.length){deck=shuffle(cardPool(S.cfg));pos=0}
-  let d2=pickFor(deck,pos,want);if(!d2){deck=shuffle(cardPool(S.cfg));pos=0;d2=pickFor(deck,0,want);if(!d2)return _drawCard8()}
+  let d2=pickFor(deck,pos,want);if(!d2&&want!=="k")for(const l of allowedLv())d2=d2||pickFor(deck,pos,l);if(!d2){deck=shuffle(cardPool({...S.cfg,exclude:x28all()}));pos=0;d2=pickFor(deck,0,want);if(!d2)return _drawCard8()}
   window._for=noAge?null:g;return {card:cardFromIdx(d2[pos]),deck:d2,pos:pos+1}};
 const _makeRound8=makeRound;makeRound=function(med,card){const r=_makeRound8(med,card);r.for=window._for||null;window._for=null;return r};
 const _startPatch8=startPatch;startPatch=function(order){const p=_startPatch8(order);
@@ -2033,7 +2033,7 @@ setInterval(()=>{if(mode!=="online"||tv||!S||S.host!==me||S.status!=="playing"||
 /* 26. desfazer depois de trocar o mediador não devolve a vez a quem virou mediador */
 {const _au26=actUndo;actUndo=function(){try{const r=R(),q=S.ud&&S.ud.prev&&S.ud.prev.rp;if(r&&q&&q.turn&&(q.turn===r.med||!S.order.includes(q.turn))){S=JSON.parse(JSON.stringify(S));const z=S.ud.prev.rp;z.turn=nextGuesser(r.med);if(z.phase!=="pick"&&z.phase!=="done"){z.phase="pick";z.pick=null;z.pend=Object.fromEntries(Object.keys(z.pend||{}).map(k=>[k,null]))}}}catch(e){}return _au26()}}
 /* 27. todos na mesma versão do app: quem está atrasado recarrega sozinho; botão de próxima carta nunca some */
-const DP_BUILD=202612251615;
+const DP_BUILD=202612251628;
 let x27w=false;setInterval(()=>{if(mode!=="online"||!S||S.status!=="playing"||view!=="game")return;const r=R();const w=!!(r&&r.phase==="done"&&doneWait());if(w!==x27w){x27w=w;render()}},1000);
 setInterval(()=>{if(mode!=="online"||!S||!S.names||!S.names[me]||!ref)return;const bv=+S.bv||0;
   if(bv<DP_BUILD){if(!inflight)commit({bv:DP_BUILD});return}
@@ -2041,6 +2041,17 @@ setInterval(()=>{if(mode!=="online"||!S||!S.names||!S.names[me]||!ref)return;con
   const a=document.activeElement;if(sheet||(a&&/INPUT|TEXTAREA/.test(a.tagName)&&a.value)||inflight)return;
   let n=0;try{n=+(sessionStorage.getItem("dp_rl"+bv)||0);sessionStorage.setItem("dp_rl"+bv,n+1)}catch(e){n=9}
   if(n>=2)return;location.replace(location.pathname+"?v="+bv+"."+n+"#"+code)},3000);
+/* 28. baralho lembra as cartas que qualquer um da mesa já viu, em qualquer partida */
+function x28h(t){let h=2166136261;t=norm(t);for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return ((h>>>0)%1679616).toString(36).padStart(4,"0")}
+function x28mine(){return [...new Set(seenList().map(x28h))].sort().join("")}
+function x28all(){const set=new Set();const add=t=>{if(typeof t==="string")for(let i=0;i+4<=t.length&&i<8000;i+=4)set.add(t.slice(i,i+4))};add(x28mine());if(S&&S.sn)for(const u in S.sn)if(S.names&&S.names[u])add(S.sn[u]);
+  const out=new Set(seenList());CARDS.forEach(c=>{if(set.has(x28h(c[2])))out.add(c[2])});Object.values(customCache||{}).forEach(c=>{if(c&&c.a&&set.has(x28h(c.a)))out.add(c.a)});return [...out]}
+let x28sent="";setInterval(()=>{if(mode!=="online"||tv||!S||!S.names||!S.names[me]||!["lobby","over"].includes(S.status)||inflight)return;const m=x28mine();if(!m||(S.sn&&S.sn[me]===m)||x28sent===code+m)return;x28sent=code+m;commit({sn:{[me]:m}})},2000);
+{const _sp28=startPatch;startPatch=function(order){if(S&&S.cfg)S.cfg.exclude=x28all();return _sp28(order)}}
+{const _so28=startOnline;startOnline=function(){const c=commit;const ex=x28all();commit=function(p){if(p&&p.status)p.cfg={...(p.cfg||{}),exclude:ex};commit=c;return c(p)};try{return _so28()}finally{commit=c}}}
+{const _ar28=actRestart;actRestart=function(){const c=commit;const ex=x28all();commit=function(p){p.cfg={...(p.cfg||{}),exclude:ex};commit=c;return c(p)};try{return _ar28()}finally{commit=c}}}
+/* 29. num celular só não há espera entre cartas: dá para desfazer até puxar a próxima */
+{const _ul29=udLiveAny;udLiveAny=function(){return mode==="local"?false:_ul29()}}
 /* ===================== INÍCIO ===================== */
 drafts.nm=store.get("dp_name")||"";
 db=undefined;render();
