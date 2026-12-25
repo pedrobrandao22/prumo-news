@@ -21,7 +21,7 @@ function cr163Limpa(s){if(typeof s!=="string"||!s.trim())return s;
   if(t!==s.trim()){t=t.charAt(0).toUpperCase()+t.slice(1)}
   return t}
 function cr163LimpaFeed(f){try{if(!f||typeof f!=="object")return f;
-  const m=f.mudancas;if(m&&Array.isArray(m.itens))m.itens=m.itens.filter(i=>{if(!i||typeof i.texto!=="string")return true;i.texto=cr163Limpa(i.texto);return !!i.texto});
+  const m=f.mudancas;if(m&&Array.isArray(m.itens))m.itens=m.itens.filter(i=>{if(!i)return false;/* 25/12: a rápida das 14h gravou o texto DENTRO de outro objeto ({tipo,texto}); o giro "Últimas" quebrava ao abrir. Desembrulha; se não for texto, o item usa o título da notícia (019) */if(i.texto&&typeof i.texto==="object"&&typeof i.texto.texto==="string")i.texto=i.texto.texto;if(typeof i.texto!=="string"){i.texto="";return true}i.texto=cr163Limpa(i.texto);return !!i.texto});
   (Array.isArray(f.pautas)?f.pautas:[]).forEach(p=>{if(p&&Array.isArray(p.atualizacoes))p.atualizacoes=p.atualizacoes.filter(u=>{if(!u||typeof u.texto!=="string")return true;u.texto=cr163Limpa(u.texto);return !!u.texto})});
   (Array.isArray(f.dormentes)?f.dormentes:[]).forEach(d=>{if(d&&typeof d.resumo==="string"){const r=cr163Limpa(d.resumo);if(r)d.resumo=r}});
   }catch(e){}return f}
