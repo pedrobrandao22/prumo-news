@@ -2013,6 +2013,11 @@ setInterval(()=>{if(mode!=="online"||tv||!S||S.host!==me||S.status!=="playing"||
   for(const u of late){x20seen[u]=x20seen[u]||Date.now();if(Date.now()-x20seen[u]>4000&&(online.has(u)||!roomReady)){delete x20seen[u];addLate(u);break}}},2000);
 /* 22. ranking: some quem foi escondido ou não tem partidas */
 {const _lr22=loadRanking;loadRanking=async function(){await _lr22();if(Array.isArray(rankRows)){const f=rankRows.filter(x=>x&&!x.hidden&&(x.games||0)>0);if(f.length!==rankRows.length){rankRows=f;render()}}}}
+/* 23. número de dica inválido não quebra; no iPhone a barra de chute sobe junto com o teclado */
+{const _ap23=actPick;actPick=function(n){const r=S&&R();if(!r||!Array.isArray(r.slots)||!r.slots[(n|0)-1])return;return _ap23(n)}}
+(function(){const vv=window.visualViewport;if(!vv)return;let last=-1;
+  const fit=()=>{const d=document.getElementById("dock");if(!d)return;const off=Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop));const o=off>60?off:0;if(o===last)return;last=o;d.style.transform=o?`translateY(-${o}px)`:"";};
+  vv.addEventListener("resize",fit);vv.addEventListener("scroll",fit);addEventListener("focusin",()=>setTimeout(fit,250));addEventListener("focusout",()=>setTimeout(fit,250))})();
 /* ===================== INÍCIO ===================== */
 drafts.nm=store.get("dp_name")||"";
 db=undefined;render();
