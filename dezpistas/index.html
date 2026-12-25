@@ -1,4 +1,8 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* 21. placar sempre inteiro: quebra linha em vez de esconder jogadores */
+.scores{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none!important;mask-image:none!important;gap:6px}
+.sc{padding:6px 11px 6px 9px;font-size:.84rem}
+</style></head><body>
 <title>Dez Pistas</title>
 <meta name="robots" content="noindex"><link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../icon-180.png"><meta name="theme-color" content="#3355ff">
 <meta name="claude:search" content="Jogo de adivinhação por dicas numeradas, no estilo do jogo de tabuleiro Perfil, para jogar em grupo, cada pessoa no próprio celular ou passando um celular de mão em mão. Cada carta esconde uma pessoa, lugar, coisa, ano ou outro tema; os jogadores abrem dicas pelo número, chutam a resposta e andam casas num tabuleiro. Tem mediador, times, cronômetro, chat, ranking e modo TV.">
@@ -1911,11 +1915,11 @@ const _vLobby13=vLobby;vLobby=function(){let h=_vLobby13();if(tv||S.host!==me)re
   return h.replace('<div class="eyebrow">Na mesa',()=>`<details class="rm"><summary>Tirar alguém que saiu</summary><div class="chips">${others.map(u=>`<button class="btn-sm btn-ghost" onclick="removePlayer('${u}')">✕ ${esc(nm(u))}</button>`).join("")}</div></details><div class="eyebrow">Na mesa`)};
 
 /* janela de desfazer: o mediador só desfaz dentro do prazo; a próxima carta espera o prazo terminar em todos os aparelhos */
-const UDW=u=>u.auto?20000:12000;
+const UDW=u=>u.auto?8000:7000;
 udLiveAny=function(){const u=S&&S.ud;if(!u||u.cur!==S.cur)return false;const k=String(u.at);if(!udSeen[k])udSeen[k]=Date.now();
-  const loc=Date.now()-udSeen[k],abs=Date.now()-u.at;return loc<40000&&(loc<UDW(u)+3000||abs<UDW(u)+3000)};
+  const loc=Date.now()-udSeen[k],abs=Date.now()-u.at;return loc<20000&&(loc<UDW(u)+1500||abs<UDW(u)+1500)};
 const _undoOpen14=undoOpen;undoOpen=function(){const u=S&&S.ud;if(!_undoOpen14())return false;return Date.now()-u.at<UDW(u)};
-function udLeft(){const u=S.ud;const k=String(u.at);return Math.max(1,Math.ceil(Math.max(UDW(u)+3000-(Date.now()-udSeen[k]),Math.min(40000-(Date.now()-udSeen[k]),UDW(u)+3000-(Date.now()-u.at)))/1000))}
+function udLeft(){const u=S.ud;const k=String(u.at);return Math.max(1,Math.ceil(Math.max(UDW(u)+1500-(Date.now()-udSeen[k]),Math.min(20000-(Date.now()-udSeen[k]),UDW(u)+1500-(Date.now()-u.at)))/1000))}
 const _actUndo14=actUndo;actUndo=function(){const u=S&&S.ud;if(!u||u.cur!==S.cur||!S["r"+u.cur])return toast("Não dá mais para desfazer.");return _actUndo14()};
 const _vGame14=vGame;vGame=function(){const g=_vGame14();if(g.dock&&g.dock.includes('onclick="actNext(false)"')&&udLiveAny()){
   g.dock=g.dock.replace(/<button class="btn-gold" ([^>]*)onclick="actNext\(false\)">Próxima carta<\/button>/,`<button class="btn-gold" disabled>Próxima carta em ${udLeft()}s</button>`).replace(/<button ([^>]*)onclick="actNext\(true\)">[^<]*<\/button>/,"")}return g};
@@ -1997,6 +2001,11 @@ let x18last=null;setInterval(()=>{if(mode!=="online"||!S||S.status!=="playing"||
 async function sendPatch(r,patch){let last;for(let i=0;i<3;i++){if(!r)throw new Error("sem partida");
   try{return await Promise.race([r.update(patch),new Promise((_,rej)=>setTimeout(()=>rej(Object.assign(new Error("demorou"),{code:"timeout"})),10000))])}
   catch(e){last=e;if(e&&e.code==="invalid_argument")throw e;await new Promise(res=>setTimeout(res,700*(i+1)))}}throw last}
+/* 20. quem entra no meio da partida vai para a mesa sozinho (o anfitrião não precisa tocar em nada) */
+const x20seen={};
+setInterval(()=>{if(mode!=="online"||tv||!S||S.host!==me||S.status!=="playing"||!S.names||!S.order)return;
+  const late=Object.keys(S.names).filter(u=>!S.order.includes(u)&&!(S.left&&S.left[u]));
+  for(const u of late){x20seen[u]=x20seen[u]||Date.now();if(Date.now()-x20seen[u]>4000&&(online.has(u)||!roomReady)){delete x20seen[u];addLate(u);break}}},2000);
 /* ===================== INÍCIO ===================== */
 drafts.nm=store.get("dp_name")||"";
 db=undefined;render();
