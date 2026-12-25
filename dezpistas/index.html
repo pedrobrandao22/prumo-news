@@ -677,7 +677,7 @@ async function actNext(useAI){
   let card,deck=S.deck,pos=S.deckPos;
   if(useAI){card=await genCard();if(!card)return}
   else{const d=drawCard();card=d.card;deck=d.deck;pos=d.pos}
-  window._np=S.order.length;const nr=makeRound(med,card);nr.turn=plAfter(med);nr.turnAt=Date.now();
+  window._np=S.order.filter(u=>!awy(u)).length;const nr=makeRound(med,card);nr.turn=plAfter(med);nr.turnAt=Date.now();
   const n=S.cur+1;
   localMed=false;
   commit({cur:n,["r"+n]:nr,["r"+(n-1)]:null,deck,deckPos:pos,msg:`Nova carta! ${nm(med)} é o mediador.`});
@@ -1743,7 +1743,7 @@ let lastLocalSave="";
 function saveLocal(){if(mode!=="local"||!S||!S.status||S.status==="lobby")return;if(S.status==="over"){if(lastLocalSave!=="over"){store.set("dp_local","");lastLocalSave="over"}return}
   try{const j=JSON.stringify({at:Date.now(),S});if(j.length<2e6&&j.slice(20)!==lastLocalSave.slice(20)){store.set("dp_local",j);lastLocalSave=j}}catch(e){}}
 function localSaved(){try{const o=JSON.parse(store.get("dp_local")||"null");return o&&o.S&&o.S.order?o:null}catch(e){return null}}
-function resumeLocal(){const o=localSaved();if(!o)return;mode="local";S=o.S;window._np=S.order.length;view="game";showBoard=false;localMed=false;render();toast("Partida retomada.")}
+function resumeLocal(){const o=localSaved();if(!o)return;mode="local";S=o.S;window._np=S.order.filter(u=>!awy(u)).length;view="game";showBoard=false;localMed=false;render();toast("Partida retomada.")}
 function resumeOnline(){const c=store.get("dp_last");if(!c)return;drafts.jc=c;joinGame()}
 function forgetLast(which){store.set(which==="local"?"dp_local":"dp_last","");render()}
 const _vHome11=vHome;vHome=function(){let h=_vHome11();let top="";
@@ -2048,7 +2048,7 @@ setInterval(()=>{if(mode!=="online"||tv||!S||S.host!==me||S.status!=="playing"||
 /* 26. desfazer depois de trocar o mediador não devolve a vez a quem virou mediador */
 {const _au26=actUndo;actUndo=function(){try{const r=R(),q=S.ud&&S.ud.prev&&S.ud.prev.rp;if(r&&q&&q.turn&&(q.turn===r.med||!S.order.includes(q.turn))){S=JSON.parse(JSON.stringify(S));const z=S.ud.prev.rp;z.turn=nextGuesser(r.med);if(z.phase!=="pick"&&z.phase!=="done"){z.phase="pick";z.pick=null;z.pend=Object.fromEntries(Object.keys(z.pend||{}).map(k=>[k,null]))}}}catch(e){}return _au26()}}
 /* 27. todos na mesma versão do app: quem está atrasado recarrega sozinho; botão de próxima carta nunca some */
-const DP_BUILD=202612251801;
+const DP_BUILD=202612251807;
 let x27w=false;setInterval(()=>{if(mode!=="online"||!S||S.status!=="playing"||view!=="game")return;const r=R();const w=!!(r&&r.phase==="done"&&doneWait());if(w!==x27w){x27w=w;render()}},1000);
 setInterval(()=>{if(mode!=="online"||!S||!S.names||!S.names[me]||!ref)return;const bv=+S.bv||0;
   if(bv<DP_BUILD){if(!inflight)commit({bv:DP_BUILD});return}
