@@ -652,7 +652,7 @@ function actJudge(gid,ok){
 function actSkipCard(){const r=R();commit({msg:"A carta foi descartada.",...rp({phase:"done",turn:null,result:{type:"skip"},pend:{}})})}
 function actSkipTurn(){const r=R();if(r.phase==="done")return;commit({msg:`A vez de ${nm(r.turn)} foi pulada.`,...rp(endOrNext(r))})}
 async function actNext(useAI){
-  const r=R();const order=S.order;const med=order[(order.indexOf(r.med)+1)%order.length];
+  const r=R();const order=S.order;const med=(r&&r.result&&r.result.type==="skip")&&order.includes(r.med)?r.med:order[(order.indexOf(r.med)+1)%order.length];
   let card,deck=S.deck,pos=S.deckPos;
   if(useAI){card=await genCard();if(!card)return}
   else{const d=drawCard();card=d.card;deck=d.deck;pos=d.pos}
@@ -877,7 +877,7 @@ function vGame(){
   if(r.phase==="done"){
     const res=r.result||{};
     st=res.type==="win"?`<b>${esc(nm(res.by))}</b> acertou e andou ${res.pts} casas.${res.mpts?` O mediador ${esc(nm(r.med))} andou ${res.mpts}.`:""}`:res.type==="skip"?"A carta foi descartada.":"Ninguém acertou. Ninguém anda casas.";
-    const nextMed=S.order[(S.order.indexOf(r.med)+1)%S.order.length];
+    const nextMed=(r&&r.result&&r.result.type==="skip")&&S.order.includes(r.med)?r.med:S.order[(S.order.indexOf(r.med)+1)%S.order.length];
     const canNext=mode==="local"||me===nextMed||(host&&(!isOnline(nextMed)||doneWait()));
     dock=canNext?`<div class="row"><button class="btn-gold" ${busyAI?"disabled":""} onclick="actNext(false)">Próxima carta</button>${sample?`<button ${busyAI?"disabled":""} onclick="actNext(true)">${busyAI?"Criando carta…":"Carta nova da IA"}</button>`:""}</div><p class="muted" style="font-size:.8rem;text-align:center">Próximo mediador: ${esc(nm(nextMed))}</p>`:`<p class="muted" style="text-align:center">Aguardando ${esc(nm(nextMed))} puxar a próxima carta.</p>`;
     const win=res.type==="win"?`<div class="shot ok"><div class="lbl">Chute certeiro</div><div class="who2">${avH(res.by)}${esc(nm(res.by))} chutou:</div><div class="txt2">“${esc(res.guess)}”</div><div class="verdict">Acertou! +${res.pts} casas</div></div>`:"";
@@ -1876,7 +1876,7 @@ function sanitizeState(T){if(!T||typeof T!=="object")return T;
     if(r.open)for(const n in r.open)if(r.open[n]&&!OKID.test(r.open[n]))r.open[n]=null}
   return T}
 /* quem joga a próxima carta */
-function nextFirst(){const o=S.order,r=R();const med=o[(o.indexOf(r.med)+1)%o.length];return o[(o.indexOf(med)+1)%o.length]}
+function nextFirst(){const o=S.order,r=R();const med=(r&&r.result&&r.result.type==="skip")&&o.includes(r.med)?r.med:o[(o.indexOf(r.med)+1)%o.length];return o[(o.indexOf(med)+1)%o.length]}
 /* janela de desfazer (vista por qualquer aparelho) */
 function udLiveAny(){const u=S&&S.ud;if(!u||u.cur!==S.cur)return false;const k=String(u.at);if(!udSeen[k])udSeen[k]=Date.now();return Date.now()-udSeen[k]<(u.auto?20000:12000)}
 /* 1. ranking: o anfitrião grava uma vez por partida */
