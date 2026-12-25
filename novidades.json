@@ -1,34 +1,106 @@
 {
- "gerado": "2026-12-25T08:30-03:00",
+ "gerado": "2026-12-25T08:42-03:00",
  "desde": "2026-12-25T06:42-03:00",
  "feed_atualizado_em": "2026-12-25T07:13:00-03:00",
  "resumo": {
-  "manchetes": 125,
+  "manchetes": 142,
   "assuntos_novos_relevantes": 3,
-  "assuntos_novos": 105,
+  "assuntos_novos": 118,
   "pautas_com_novidade": 3,
   "pautas_com_novidade_3_fontes": 0,
   "pautas_com_relatos": 7,
-  "acionar_itens": 0,
-  "ja_avaliados": 0
+  "acionar_itens": 1,
+  "ja_avaliados": 1
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (105 assuntos fora do feed, 7 pautas com relatos)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 4 veículos em 90 min (mundo) — hoje só breve",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Rússia e Ucrânia trocam acusações de violações do cessar-fogo de Natal",
+   "secao": "mundo",
+   "n_fontes": 4,
+   "motivo": "assunto novo: 4 veículos em 90 min (mundo) — hoje só breve",
+   "chave": [
+    "acusacoes",
+    "ataques",
+    "cessar",
+    "conversou",
+    "deixam",
+    "durante",
+    "feridos",
+    "fogo",
+    "mil",
+    "mortos",
+    "natal",
+    "putin",
+    "russia",
+    "tregua",
+    "trocam",
+    "trump",
+    "ucrania",
+    "vezes",
+    "violacao",
+    "violacoes",
+    "violou",
+    "zelensky"
+   ],
+   "pid_provavel": "russia-ucrania-trega-natal",
+   "ja_e_breve": true,
+   "acao": "atualiza: russia-ucrania-trega-natal (provável; confira que é o mesmo assunto)",
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Rússia e Ucrânia trocam acusações de violações do cessar-fogo de Natal",
+     "url": "https://jovempan.com.br/mundo/russia-e-ucrania-trocam-acusacoes-de-violacoes-do-cessar-fogo-de-natal/",
+     "hora": "25/12 08h15",
+     "lide": "Autoridades dos dois países relatam mortes e feridos durante a trégua mediada pelos Estados Unidos; outras duas pausas estão previstas para as próximas semanas"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Trump diz que conversou com Zelensky e Putin durante cessar-fogo de Natal",
+     "url": "https://www.cnnbrasil.com.br/internacional/trump-diz-que-conversou-com-zelensky-e-putin-durante-cessar-fogo-de-natal/",
+     "hora": "25/12 08h11",
+     "lide": "Presidente dos Estados Unidos afirmou que trégua é \"algo excelente\", mas demonstrou cautela quanto à manutenção da pausa dos combates"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Rússia e Ucrânia trocam acusações de violação do cessar-fogo de Natal; ataques deixam mortos e feridos",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/25/russia-e-ucrania-trocam-acusacoes-de-violacao-do-cessar-fogo-de-natal-ataques-deixam-mortos-e-feridos.ghtml",
+     "hora": "25/12 07h44",
+     "lide": "Trégua de 48 horas foi mediada pelos Estados Unidos. Novas pausas estão previstas para o Ano Novo e o Natal Ortodoxo; Trump chamou acordo de"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Papa Leão XIV pede que a 'paz do Natal' se espalhe pelo mundo e diz que guerras nascem do 'desrespeito pelo rosto humano'",
+   "assunto": "Papa Leão XIV faz apelo de Natal sobre riscos da IA e sofrimento causado por guerras",
    "secao": "mundo",
-   "n_fontes": 3,
+   "n_fontes": 5,
    "fontes": [
     "cnn",
     "estadao",
-    "oglobo"
+    "met",
+    "oglobo",
+    "valor"
    ],
    "ja_e_breve": true,
    "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Papa Leão XIV faz apelo de Natal sobre riscos da IA e sofrimento causado por guerras",
+     "url": "https://valor.globo.com/mundo/noticia/2026/12/25/papa-leo-xiv-faz-apelo-de-natal-sobre-riscos-da-ia-e-sofrimento-causado-por-guerras.ghtml",
+     "hora": "25/12 08h32"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Papa Leão XIV reconhece desafios da IA e pede que \"paz do Natal\" se espalhe",
+     "url": "https://www.metropoles.com/mundo/papa-leao-xiv-reconhece-desafios-da-ia-e-pede-que-paz-do-natal-se-espalhe",
+     "hora": "25/12 08h31"
+    },
     {
      "veiculo": "O Globo",
      "titulo": "Papa Leão XIV pede que a 'paz do Natal' se espalhe pelo mundo e diz que guerras nascem do 'desrespeito pelo rosto humano'",
@@ -40,16 +112,52 @@
      "titulo": "Papa Leão XIV destaca desafios da IA ​​em apelo de Natal pela dignidade humana",
      "url": "https://www.estadao.com.br/internacional/papa-leao-xiv-destaca-desafios-da-ia-em-apelo-de-natal-pela-dignidade-humana/",
      "hora": "25/12 07h58"
+    }
+   ],
+   "n_fontes_90min": 5,
+   "ultima_iso": "2026-12-25T08:32-03:00"
+  },
+  {
+   "assunto": "Rússia e Ucrânia trocam acusações de violações do cessar-fogo de Natal",
+   "secao": "mundo",
+   "n_fontes": 4,
+   "fontes": [
+    "cnn",
+    "estadao",
+    "g1",
+    "jp"
+   ],
+   "ja_e_breve": true,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Rússia e Ucrânia trocam acusações de violações do cessar-fogo de Natal",
+     "url": "https://jovempan.com.br/mundo/russia-e-ucrania-trocam-acusacoes-de-violacoes-do-cessar-fogo-de-natal/",
+     "hora": "25/12 08h15"
     },
     {
      "veiculo": "CNN Brasil",
-     "titulo": "Papa Leão XIV faz alerta sobre inteligência artificial no sermão de Natal",
-     "url": "https://www.cnnbrasil.com.br/internacional/papa-leao-xiv-faz-alerta-sobre-inteligencia-artificial-no-sermao-de-natal/",
-     "hora": "25/12 07h55"
+     "titulo": "Trump diz que conversou com Zelensky e Putin durante cessar-fogo de Natal",
+     "url": "https://www.cnnbrasil.com.br/internacional/trump-diz-que-conversou-com-zelensky-e-putin-durante-cessar-fogo-de-natal/",
+     "hora": "25/12 08h11"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Rússia e Ucrânia trocam acusações de violação do cessar-fogo de Natal; ataques deixam mortos e feridos",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/25/russia-e-ucrania-trocam-acusacoes-de-violacao-do-cessar-fogo-de-natal-ataques-deixam-mortos-e-feridos.ghtml",
+     "hora": "25/12 07h44"
+    },
+    {
+     "veiculo": "Estadão Internacional",
+     "titulo": "Ucrânia violou trégua de Natal mais de 3 mil vezes, diz Rússia",
+     "url": "https://www.estadao.com.br/internacional/ucrania-violou-tregua-de-natal-mais-de-3-mil-vezes-diz-russia-npr/",
+     "hora": "25/12 06h55"
     }
    ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-25T08:16-03:00"
+   "n_fontes_90min": 4,
+   "ultima_iso": "2026-12-25T08:15-03:00",
+   "pid_provavel": "russia-ucrania-trega-natal"
   },
   {
    "assunto": "Por que a série de 'Harry Potter' pode superar os filmes e até os livros — mas ainda frustrar alguns fãs",
@@ -84,47 +192,6 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-25T08:13-03:00"
-  },
-  {
-   "assunto": "Rússia e Ucrânia trocam acusações de violações do cessar-fogo de Natal",
-   "secao": "mundo",
-   "n_fontes": 3,
-   "fontes": [
-    "estadao",
-    "g1",
-    "jp"
-   ],
-   "ja_e_breve": true,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Rússia e Ucrânia trocam acusações de violações do cessar-fogo de Natal",
-     "url": "https://jovempan.com.br/mundo/russia-e-ucrania-trocam-acusacoes-de-violacoes-do-cessar-fogo-de-natal/",
-     "hora": "25/12 08h15"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Temporais deixam dois feridos e mais de 67 mil sem luz durante o feriado de Natal no RS",
-     "url": "https://g1.globo.com/rs/rio-grande-do-sul/noticia/2026/12/25/temporais-feridos-afetados-falta-energia-rs.ghtml",
-     "hora": "25/12 08h11"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Rússia e Ucrânia trocam acusações de violação do cessar-fogo de Natal; ataques deixam mortos e feridos",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/25/russia-e-ucrania-trocam-acusacoes-de-violacao-do-cessar-fogo-de-natal-ataques-deixam-mortos-e-feridos.ghtml",
-     "hora": "25/12 07h44"
-    },
-    {
-     "veiculo": "Estadão Internacional",
-     "titulo": "Ucrânia violou trégua de Natal mais de 3 mil vezes, diz Rússia",
-     "url": "https://www.estadao.com.br/internacional/ucrania-violou-tregua-de-natal-mais-de-3-mil-vezes-diz-russia-npr/",
-     "hora": "25/12 06h55"
-    }
-   ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-25T08:15-03:00",
-   "pid_provavel": "russia-ucrania-trega-natal"
   },
   {
    "assunto": "Empresa polonesa chega ao Brasil com investimento de R$ 15 milhões e mira prescrição de dermatologistas",
@@ -379,26 +446,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-25T08:13-03:00"
-  },
-  {
-   "assunto": "Antes de ter luz elétrica, ela brilhava com velas presas nos galhos: como a árvore de Natal saiu da Alemanha e ganhou o mundo",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Antes de ter luz elétrica, ela brilhava com velas presas nos galhos: como a árvore de Natal saiu da Alemanha e ganhou o mundo",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/antes-de-ter-luz-eletrica-ela-brilhava-com-velas-presas-nos-galhos-como-a-arvore-de-natal-saiu-da-alemanha-e-ganhou-o-mundo/",
-     "hora": "25/12 06h43"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-25T06:43-03:00"
   },
   {
    "assunto": "Antes e depois de Antonelli: veja recordes quebrados pelo jovem campeão da F1 2026",
@@ -719,6 +766,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-25T07:59-03:00"
+  },
+  {
+   "assunto": "China promete acelerar gastos em 2027 para impulsionar a economia",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "China promete acelerar gastos em 2027 para impulsionar a economia",
+     "url": "https://oglobo.globo.com/economia/negocios/noticia/2026/12/25/china-promete-acelerar-gastos-em-2027-para-impulsionar-a-economia.ghtml",
+     "hora": "25/12 07h36"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-25T07:36-03:00"
   }
  ],
  "em_pautas": {
@@ -754,8 +821,14 @@
   },
   "bolsa-familia-calendario-2027-quatro-dias": {
    "secao": "economia",
-   "n_fontes": 1,
+   "n_fontes": 2,
    "manchetes": [
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Governo divulga datas de pagamento do Bolsa Família 2027; confira",
+     "url": "https://iclnoticias.com.br/economia/governo-calendario-bolsa-familia-2027/",
+     "hora": "25/12 08h39"
+    },
     {
      "veiculo": "Folha Mercado",
      "titulo": "Governo divulga calendário de pagamento do Bolsa Família em 2027; veja datas",
@@ -776,7 +849,7 @@
    "ultima": "25/12 03h40",
    "ultima_iso": "2026-12-25T03:40-03:00",
    "pauta_atualizada_em": "2026-12-24T18:48-03:00",
-   "horas_sem_atualizar": 13.7,
+   "horas_sem_atualizar": 13.9,
    "principal": true,
    "manchetes": [
     {
@@ -788,7 +861,7 @@
    ]
   },
   "rio-calor-nivel-4-natal": {
-   "n": 4,
+   "n": 3,
    "n_fontes": 3,
    "fontes": [
     "met",
@@ -799,7 +872,7 @@
    "ultima": "25/12 07h22",
    "ultima_iso": "2026-12-25T07:22-03:00",
    "pauta_atualizada_em": "2026-12-24T21:48-03:00",
-   "horas_sem_atualizar": 10.7,
+   "horas_sem_atualizar": 10.9,
    "principal": false,
    "manchetes": [
     {
@@ -819,12 +892,6 @@
      "titulo": "Natal sufocante: Entre as nove capitais que podem bater recorde de calor, Rio sofre também com apagões",
      "url": "https://oglobo.globo.com/rio/noticia/2026/12/25/natal-sufocante-entre-as-nove-capitais-que-podem-bater-recorde-de-calor-rio-sofre-tambem-com-apagoes.ghtml",
      "hora": "25/12 05h00"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Rio segue em alerta de Calor 5 e pode ter terceiro dia seguido com sensação térmica de 44ºC",
-     "url": "https://oglobo.globo.com/rio/noticia/2026/12/25/rio-segue-em-alerta-de-calor-5-e-pode-ter-terceiro-dia-seguido-com-sensacao-termica-de-44oc.ghtml",
-     "hora": "25/12 02h30"
     }
    ]
   },
@@ -838,7 +905,7 @@
    "ultima": "25/12 06h55",
    "ultima_iso": "2026-12-25T06:55-03:00",
    "pauta_atualizada_em": "2026-12-24T06:01-03:00",
-   "horas_sem_atualizar": 26.5,
+   "horas_sem_atualizar": 26.7,
    "principal": false,
    "manchetes": [
     {
@@ -850,18 +917,25 @@
    ]
   },
   "bolsa-familia-calendario-2027-quatro-dias": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
-    "folha"
+    "folha",
+    "icl"
    ],
-   "n_fontes_90min": 1,
-   "ultima": "25/12 08h26",
-   "ultima_iso": "2026-12-25T08:26-03:00",
+   "n_fontes_90min": 2,
+   "ultima": "25/12 08h39",
+   "ultima_iso": "2026-12-25T08:39-03:00",
    "pauta_atualizada_em": "2026-12-24T13:54-03:00",
-   "horas_sem_atualizar": 18.6,
+   "horas_sem_atualizar": 18.8,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Governo divulga datas de pagamento do Bolsa Família 2027; confira",
+     "url": "https://iclnoticias.com.br/economia/governo-calendario-bolsa-familia-2027/",
+     "hora": "25/12 08h39"
+    },
     {
      "veiculo": "Folha Mercado",
      "titulo": "Governo divulga calendário de pagamento do Bolsa Família em 2027; veja datas",
@@ -880,7 +954,7 @@
    "ultima": "25/12 07h49",
    "ultima_iso": "2026-12-25T07:49-03:00",
    "pauta_atualizada_em": "2026-12-24T21:16-03:00",
-   "horas_sem_atualizar": 11.2,
+   "horas_sem_atualizar": 11.4,
    "principal": true,
    "manchetes": [
     {
@@ -901,7 +975,7 @@
    "ultima": "25/12 03h48",
    "ultima_iso": "2026-12-25T03:48-03:00",
    "pauta_atualizada_em": "2026-12-25T03:48-03:00",
-   "horas_sem_atualizar": 4.7,
+   "horas_sem_atualizar": 4.9,
    "principal": false,
    "manchetes": [
     {
@@ -922,7 +996,7 @@
    "ultima": "25/12 05h53",
    "ultima_iso": "2026-12-25T05:53-03:00",
    "pauta_atualizada_em": "2026-12-25T05:20-03:00",
-   "horas_sem_atualizar": 3.2,
+   "horas_sem_atualizar": 3.4,
    "principal": false,
    "manchetes": [
     {
@@ -1043,7 +1117,7 @@
  "ultima_rodada": "2026-12-25T07:13-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
-  "CNN Brasil": "ok: 60 itens, 28 nas últimas 10 h",
+  "CNN Brasil": "ok: 60 itens, 32 nas últimas 10 h",
   "Agência Brasil": "ok: 10 itens, 0 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
@@ -1067,7 +1141,7 @@
   "Estadão Brasil": "ok: 20 itens, 1 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 9 nas últimas 10 h",
   "O Globo": "ok: 100 itens, 72 nas últimas 10 h",
-  "Valor Econômico": "ok: 100 itens, 8 nas últimas 10 h",
+  "Valor Econômico": "ok: 100 itens, 9 nas últimas 10 h",
   "Exame": "ok: 25 itens, 14 nas últimas 10 h",
   "Veja": "ok: 20 itens, 9 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 0 nas últimas 10 h",
@@ -1079,6 +1153,6 @@
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
   "CartaCapital": "ok: 20 itens, 5 nas últimas 10 h",
   "Brasil de Fato": "ok: 99 itens, 1 nas últimas 10 h",
-  "ICL Notícias": "ok: 10 itens, 4 nas últimas 10 h"
+  "ICL Notícias": "ok: 10 itens, 6 nas últimas 10 h"
  }
 }
