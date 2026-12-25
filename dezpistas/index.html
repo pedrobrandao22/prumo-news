@@ -668,16 +668,16 @@ function actJudge(gid,ok){
 function actSkipCard(){const r=R();commit({msg:"A carta foi descartada.",...rp({phase:"done",turn:null,result:{type:"skip"},pend:{}})})}
 function actSkipTurn(){const r=R();if(r.phase==="done")return;commit({msg:`A vez de ${nm(r.turn)} foi pulada.`,...rp(endOrNext(r))})}
 async function actNext(useAI){
-  const r=R();const order=S.order;const med=(r&&r.result&&r.result.type==="skip")&&order.includes(r.med)?r.med:order[(order.indexOf(r.med)+1)%order.length];
+  const r=R();const order=S.order;const med=(r&&r.result&&r.result.type==="skip")&&order.includes(r.med)&&!awy(r.med)?r.med:plAfter(r.med);
   let card,deck=S.deck,pos=S.deckPos;
   if(useAI){card=await genCard();if(!card)return}
   else{const d=drawCard();card=d.card;deck=d.deck;pos=d.pos}
-  window._np=S.order.length;const nr=makeRound(med,card);nr.turn=order[(order.indexOf(med)+1)%order.length];nr.turnAt=Date.now();
+  window._np=S.order.length;const nr=makeRound(med,card);nr.turn=plAfter(med);nr.turnAt=Date.now();
   const n=S.cur+1;
   localMed=false;
   commit({cur:n,["r"+n]:nr,["r"+(n-1)]:null,deck,deckPos:pos,msg:`Nova carta! ${nm(med)} é o mediador.`});
 }
-function actRestart(){const order=S.order;const old=S.cur;S.cfg.exclude=seenList();const p=startPatch(shuffle(order));p.cfg={exclude:S.cfg.exclude};if(old&&old!==1)p["r"+old]=null;animatedRound=null;commit(p)}
+function actRestart(){const order=(l=>l.length>1?l:S.order)(S.order.filter(u=>!awy(u)));const old=S.cur;S.cfg.exclude=seenList();const p=startPatch(shuffle(order));p.cfg={exclude:S.cfg.exclude};if(!(S.cfg.teams>0))for(const u in S.scores)if(!order.includes(u))(p.scores=p.scores||{})[u]=null;if(old&&old!==1)p["r"+old]=null;animatedRound=null;commit(p)}
 
 /* ===================== IA: CARTAS NOVAS ===================== */
 async function genCard(){
@@ -829,7 +829,7 @@ setInterval(()=>{if(!S||S.status!=="playing")return;const r=R();const left=timer
   if(el&&left!=null){el.textContent="⏱ "+Math.max(0,left)+"s";el.classList.toggle("low",left<=10)}
   if(left!=null&&left<=0){const key=S.cur+"|"+r.turn+"|"+r.turnAt;if(expiredKey===key)return;
     const mine=mode==="local"||(!tv&&isMe(r.turn));const hostTake=mode==="online"&&!tv&&S.host===me&&left<=-5;
-    if(mine||hostTake){expiredKey=key;commit({msg:`O tempo de ${nm(r.turn)} acabou.`,...rp(endOrNext(r))})}}},500);
+    if(mine||hostTake){expiredKey=key;if(mine&&mode==="online"&&r.phase==="decide"&&norm(drafts.g||"").length>=3){toast("Tempo! Enviei o que você escreveu.");return actGuess(drafts.g)}commit({msg:`O tempo de ${nm(r.turn)} acabou.`,...rp(endOrNext(r))})}}},500);
 function vTV(){
   const r=R();if(!r)return "";
   let left=vShots(r,false)+`<div class="status"><span>Mediador: <b>${esc(nm(r.med))}</b> ${tmrHtml(r)}</span><span>${r.phase==="done"?(r.result&&r.result.type==="win"?`<b>${esc(nm(r.result.by))}</b> acertou!`:"Carta encerrada."):r.turn?`Vez de <b>${esc(nm(r.turn))}</b>`:""}</span><span class="msg">${esc(S.msg||"")}</span></div>`;
@@ -893,7 +893,7 @@ function vGame(){
   if(r.phase==="done"){
     const res=r.result||{};
     st=res.type==="win"?`<b>${esc(nm(res.by))}</b> acertou e andou ${res.pts} casas.${res.mpts?` O mediador ${esc(nm(r.med))} andou ${res.mpts}.`:""}`:res.type==="skip"?"A carta foi descartada.":"Ninguém acertou. Ninguém anda casas.";
-    const nextMed=(r&&r.result&&r.result.type==="skip")&&S.order.includes(r.med)?r.med:S.order[(S.order.indexOf(r.med)+1)%S.order.length];
+    const nextMed=(r&&r.result&&r.result.type==="skip")&&S.order.includes(r.med)&&!awy(r.med)?r.med:plAfter(r.med);
     const canNext=mode==="local"||me===nextMed||(host&&!isOnline(nextMed))||(!tv&&S.order.includes(me)&&doneWait());
     dock=canNext?`<div class="row"><button class="btn-gold" ${busyAI?"disabled":""} onclick="actNext(false)">Próxima carta</button>${sample?`<button ${busyAI?"disabled":""} onclick="actNext(true)">${busyAI?"Criando carta…":"Carta nova da IA"}</button>`:""}</div><p class="muted" style="font-size:.8rem;text-align:center">Próximo mediador: ${esc(nm(nextMed))}</p>`:`<p class="muted" style="text-align:center">Aguardando ${esc(nm(nextMed))} puxar a próxima carta.</p>`;
     const win=res.type==="win"?`<div class="shot ok"><div class="lbl">Chute certeiro</div><div class="who2">${avH(res.by)}${esc(nm(res.by))} chutou:</div><div class="txt2">“${esc(res.guess)}”</div><div class="verdict">Acertou! +${res.pts} casas</div></div>`:"";
@@ -1540,7 +1540,7 @@ function vThemes(){const d=thDraft;
 function openThemes(){thDraft={cats:(S.cfg.cats||[]).slice(),levels:(S.cfg.levels||["f","m"]).slice()};openSheet(vThemes())}
 function thToggle(k,v){const a=thDraft[k];const i=a.indexOf(v);if(i>=0)a.splice(i,1);else a.push(v);sheet=vThemes();render()}
 function applyThemes(){const d=thDraft;if(!d.cats.length||!d.levels.length)return toast("Escolha ao menos um tema e uma dificuldade.");
-  const cfg={...S.cfg,cats:d.cats,levels:d.levels};const deck=shuffle(cardPool(cfg));sheet=null;
+  const cfg={...S.cfg,cats:d.cats,levels:d.levels,exclude:x28all()};const deck=shuffle(cardPool(cfg));sheet=null;
   commit({cfg:{cats:d.cats,levels:d.levels},deck,deckPos:0,msg:`Temas atualizados: ${d.cats.map(k=>CATS[k].n).join(", ")}.`});toast("Temas atualizados! Valem a partir da próxima carta.")}
 const _openMenu7=openMenu;openMenu=function(){_openMenu7();if(typeof sheet==="string"&&S&&S.status!=="lobby"){sheet=sheet.replace('<div class="eyebrow">Partida</div>','<div class="eyebrow">Partida</div><button class="mi" onclick="openThemes()">🎨 Temas e dificuldade</button>');render()}};
 const _vOver7=vOver;vOver=function(){let h=_vOver7();if(tv)return h;
@@ -1892,7 +1892,7 @@ function sanitizeState(T){if(!T||typeof T!=="object")return T;
     if(r.open)for(const n in r.open)if(r.open[n]&&!OKID.test(r.open[n]))r.open[n]=null}
   return T}
 /* quem joga a próxima carta */
-function nextFirst(){const o=S.order,r=R();const med=(r&&r.result&&r.result.type==="skip")&&o.includes(r.med)?r.med:o[(o.indexOf(r.med)+1)%o.length];return o[(o.indexOf(med)+1)%o.length]}
+function nextFirst(){const r=R();const med=(r&&r.result&&r.result.type==="skip")&&S.order.includes(r.med)&&!awy(r.med)?r.med:plAfter(r.med);return plAfter(med)}
 /* janela de desfazer (vista por qualquer aparelho) */
 function udLiveAny(){const u=S&&S.ud;if(!u||u.cur!==S.cur)return false;const k=String(u.at);if(!udSeen[k])udSeen[k]=Date.now();return Date.now()-udSeen[k]<(u.auto?20000:12000)}
 /* 1. ranking: o anfitrião grava uma vez por partida */
@@ -1955,7 +1955,7 @@ function clampLv(w){if(!w)return w;const L=allowedLv();const pref={k:["f","m","d
 /* 16. partidas reais: quem cai não trava o jogo, e quem volta não vira outro jogador */
 const x16off=u=>mode==="online"&&roomReady&&u&&u!==me&&everOnline.has(u)&&!online.has(u);
 const x16since={};
-function x16gone(u,ms){if(!x16off(u)){delete x16since[u];return false}x16since[u]=x16since[u]||Date.now();return Date.now()-x16since[u]>ms}
+function x16gone(u,ms){if(u!==me&&awy(u)&&!online.has(u))return true;if(!x16off(u)){delete x16since[u];return false}x16since[u]=x16since[u]||Date.now();return Date.now()-x16since[u]>ms}
 setInterval(()=>{if(mode!=="online"||tv||!S||!S.order||!roomReady)return;
   /* anfitrião caiu: o primeiro jogador conectado assume */
   if(S.host&&S.host!==me&&x16gone(S.host,25000)){const first=S.order.find(u=>u===me||online.has(u));if(first===me){delete x16since[S.host];commit({host:me,msg:`${nm(S.host)} saiu. ${nm(me)} agora cuida da partida.`});return}}
@@ -2016,7 +2016,8 @@ function morphNode(a,b){
 /* 18. erro de uma letra em resposta longa conta como certo; "Pular a vez" só aparece quando faz sentido */
 {const _sim18=similar;similar=function(g,card){const s=_sim18(g,card);if(s>=.999)return s;const x=norm(g);
   for(const t of [card.a,...(card.alt||[])]){const y=norm(t);if(!y||/\d/.test(y)||/\d/.test(x))continue;if(Math.min(x.length,y.length)>=6&&lev(x,y)===1)return 1}return s}}
-function x18skipOk(){const r=S&&R();if(!r||!r.turn)return false;if(!isOnline(r.turn))return true;return Date.now()-(r.turnAt||Date.now())>45000}
+function x18skipOk(){const r=S&&R();if(!r||!r.turn)return false;if(!isOnline(r.turn))return true;const k=S.cur+"|"+r.turn+"|"+r.turnAt+"|"+openCount(r);if(x18k!==k){x18k=k;x18t=Date.now()}return Date.now()-x18t>45000}
+let x18k="",x18t=0;
 {const _vGame18=vGame;vGame=function(){const g=_vGame18();if(mode==="online"&&!x18skipOk())g.html=g.html.replace(/<div style="margin-top:14px"><button class="btn-ghost btn-sm" onclick="actSkipTurn\(\)">[^<]*<\/button><\/div>/,"");return g}}
 let x18last=null;setInterval(()=>{if(mode!=="online"||!S||S.status!=="playing"||view!=="game")return;const v=x18skipOk();if(v!==x18last){x18last=v;render()}},3000);
 /* 19. jogada que demora a salvar não trava a fila: espera até 10 s e tenta de novo */
@@ -2042,7 +2043,7 @@ setInterval(()=>{if(mode!=="online"||tv||!S||S.host!==me||S.status!=="playing"||
 /* 26. desfazer depois de trocar o mediador não devolve a vez a quem virou mediador */
 {const _au26=actUndo;actUndo=function(){try{const r=R(),q=S.ud&&S.ud.prev&&S.ud.prev.rp;if(r&&q&&q.turn&&(q.turn===r.med||!S.order.includes(q.turn))){S=JSON.parse(JSON.stringify(S));const z=S.ud.prev.rp;z.turn=nextGuesser(r.med);if(z.phase!=="pick"&&z.phase!=="done"){z.phase="pick";z.pick=null;z.pend=Object.fromEntries(Object.keys(z.pend||{}).map(k=>[k,null]))}}}catch(e){}return _au26()}}
 /* 27. todos na mesma versão do app: quem está atrasado recarrega sozinho; botão de próxima carta nunca some */
-const DP_BUILD=202612251719;
+const DP_BUILD=202612251747;
 let x27w=false;setInterval(()=>{if(mode!=="online"||!S||S.status!=="playing"||view!=="game")return;const r=R();const w=!!(r&&r.phase==="done"&&doneWait());if(w!==x27w){x27w=w;render()}},1000);
 setInterval(()=>{if(mode!=="online"||!S||!S.names||!S.names[me]||!ref)return;const bv=+S.bv||0;
   if(bv<DP_BUILD){if(!inflight)commit({bv:DP_BUILD});return}
@@ -2098,6 +2099,17 @@ let x32id=null;{const _pv32=playVoice;playVoice=function(id){if(voicePlaying&&x3
 /* 34. apelido ou nome já dito numa dica aberta não vale acerto automático: o mediador decide */
 {const _s34=similar;similar=function(g,card){const s=_s34(g,card);if(s<.999)return s;try{const r=S&&R();if(!r||!r.card||r.card.a!==card.a||r.phase==="done")return s;const z=x30clean(g),x=norm(g),m=x30clean(card.a);if(z.replace(/ /g,"")===m.replace(/ /g,"")||lev(z,m)<=1||z.includes(m))return s;
   const op=r.slots.map((q,i)=>q.t==="d"&&r.open[i+1]?" "+norm(card.d[q.i])+" ":"").join("|");if(z.length>=3&&(op.includes(" "+z+" ")||op.includes(" "+x+" ")))return .9}catch(e){}return s}}
+/* 35. quem saiu de vez não segura a mesa: a vez e a mediação passam direto, até a pessoa voltar */
+function awy(u){return !!(mode==="online"&&S&&S.away&&S.away[u])}
+function plAfter(u,skip){const o=S.order,n=o.length,i=o.indexOf(u);for(let k=1;k<=n;k++){const x=o[(i+k+n)%n];if(x!==u&&x!==skip&&!awy(x))return x}return o[(i+1+n)%n]}
+{const _ng35=nextGuesser;nextGuesser=function(after){const r=R(),g=S.order.filter(u=>u!==r.med&&!awy(u));if(!g.length||mode!=="online")return _ng35(after);const o=S.order,n=o.length,i=Math.max(0,o.indexOf(after));for(let k=1;k<=n;k++){const x=o[(i+k)%n];if(g.includes(x))return x}return _ng35(after)}}
+{const _lv35=leave;leave=function(){try{if(mode==="online"&&!tv&&ref&&S&&S.status==="playing"&&S.order&&S.order.includes(me))ref.update({away:{[me]:Date.now()},msg:`${nm(me)} saiu da partida.`}).catch(()=>{})}catch(e){}return _lv35()}}
+const x35off={};let x35me=0;
+setInterval(()=>{if(mode!=="online"||tv||!S||!S.order||!roomReady)return;
+  if(S.away&&S.away[me]&&!document.hidden&&S.names&&S.names[me]&&Date.now()-x35me>4000){x35me=Date.now();commit({away:{[me]:null},msg:`${nm(me)} voltou para a partida.`});return}
+  if(S.host!==me||S.status!=="playing")return;
+  for(const u of S.order){if(u===me||online.has(u)||!everOnline.has(u)){delete x35off[u];continue}x35off[u]=x35off[u]||Date.now();if(!awy(u)&&Date.now()-x35off[u]>75000){commit({away:{[u]:Date.now()}});return}}
+  const r=R();if(r&&r.turn&&awy(r.turn)&&!online.has(r.turn)&&["pick","decide","choose"].includes(r.phase)&&S.order.some(u=>u!==r.med&&!awy(u)))commit(rp(endOrNext(r)))},1500);
 /* ===================== INÍCIO ===================== */
 drafts.nm=store.get("dp_name")||"";
 db=undefined;render();
