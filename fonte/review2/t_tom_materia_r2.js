@@ -26,6 +26,13 @@ const U = require('../t_util'); const { ok, sleep } = U; const PORTA = 8789, BAS
   await p.tap('#layer .mt229 [data-lente="esquerda"]'); await sleep(700); e = await est();
   ok(e && e.h1 === 'Título contado pela esquerda' && e.bot === 'neutro direita esquerda*', 'toque em Esquerda: título da esquerda e botão marcado', e && (e.h1 + ' | ' + e.bot));
   ok(e && !/^\s*Para a (direita|esquerda)\b/im.test(e.corpo), 'nenhum parágrafo começa com "Para a direita/esquerda"');
+  // barra do alto: cada botão responde UMA vez ao toque (25/12: reforço pelo fim do toque; o click do aparelho não pode valer de novo)
+  { const antes = await p.evaluate(() => document.querySelector('#layer .mat-aa').getAttribute('aria-expanded')); await p.tap('#layer .mat-top .mat-aa'); await sleep(500); const depois = await p.evaluate(() => document.querySelector('#layer .mat-aa').getAttribute('aria-expanded'));
+    ok(antes === 'false' && depois === 'true', 'toque no "Aa" abre o tamanho da letra (uma vez só, não abre e fecha)', antes + ' → ' + depois); await p.tap('#layer .mat-top .mat-aa'); await sleep(400);
+    ok(await p.evaluate(() => document.querySelector('#layer .mat-aa').getAttribute('aria-expanded')) === 'false', 'segundo toque no "Aa" fecha') }
+  { const r = await p.evaluate(async () => { const b = document.querySelector('#layer .mat-top .mat-v'); let n = 0; const f = e => { if (e.target === b) n++ }; window.addEventListener('click', f, true); const pt = b.getBoundingClientRect(); const T = (tipo, dx) => { const t = new Touch({ identifier: 1, target: b, clientX: pt.x + 20 + dx, clientY: pt.y + 20 }); b.dispatchEvent(new TouchEvent(tipo, { bubbles: true, cancelable: true, touches: tipo === 'touchend' ? [] : [t], changedTouches: [t] })) };
+      T('touchstart', 0); T('touchmove', 40); T('touchend', 40); await new Promise(r => setTimeout(r, 300)); window.removeEventListener('click', f, true); return { n, aberta: !!document.querySelector('#layer .mat') } });
+    ok(r.n === 0 && r.aberta, 'dedo que arrasta 40 px em cima do Voltar não fecha a notícia (é arrasto, não toque)', JSON.stringify(r)) }
   await p.tap('#layer .mat-v'); await sleep(700); ok(await p.evaluate(() => !document.querySelector('#layer .mat')), 'o Voltar fecha a notícia com o tom Esquerda escolhido');
   await p.evaluate(id => abrirMateria(id), PID); await sleep(900); await p.tap('#layer .mt229 [data-lente="neutro"]'); await sleep(600); e = await est();
   ok(e && e.bot === 'neutro* direita esquerda' && e.lente === 'neutro' && !/contado pela/.test(e.h1), 'toque em Neutra: volta ao texto neutro', e && (e.h1 + ' | ' + e.bot));

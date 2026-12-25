@@ -374,7 +374,8 @@ def flk_foto(c, termo, get=None):
     if not fot:   # 25/12: o TSE assina na legenda ("Foto: Fulano de Tal"), sem a casa
         fl = re.search(r"Foto[s]?:\s*([A-ZÀ-Ý][A-Za-zÀ-ÿ'.\- ]{2,40}?)\s*(?:·|\||$)", str(c.get("legenda") or ""))
         if fl and len(fl.group(1).split()) >= 2: autor = f"{fl.group(1).strip()}/{c['autor']}"
-    return {"url": c["img"], "credito": F.limpa_credito(f"Foto de arquivo: {autor} ({lic})"), "pagina": c["pagina"], "licenca": lic, "autor": autor,
+    rot = "domínio público" if re.match(r"(Public Domain|CC0)", lic, re.I) else lic   # 25/12: o crédito aparece para o leitor; a licença exata fica no campo "licenca"
+    return {"url": c["img"], "credito": F.limpa_credito(f"Foto de arquivo: {autor} ({rot})"), "pagina": c["pagina"], "licenca": lic, "autor": autor,
             "fonte": c["autor"], "alt": "Foto de arquivo: " + termo, "legenda": (c.get("titulo") or "")[:200]}
 
 
