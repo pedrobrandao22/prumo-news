@@ -1158,7 +1158,7 @@ const _render2=render;render=function(){
   ["g","gq"].forEach(id=>{const el=document.getElementById(id);if(el){const prev=el.oninput;el.oninput=e=>{prev&&prev(e);setTyping(!!el.value.trim())};el.onblur=()=>setTyping(false)}});
   if(!(document.getElementById("g")||document.getElementById("gq")))setTyping(false);
   let sh=document.getElementById("sheet");
-  if(sheet){if(!sh){sh=document.createElement("div");sh.id="sheet";document.body.appendChild(sh)}sh.innerHTML=`<div class="scrim" onclick="closeSheet()"></div><div class="sheet-in" role="dialog" aria-modal="true">${sheet}</div>`}
+  if(sheet){if(!sh){sh=document.createElement("div");sh.id="sheet";document.body.appendChild(sh)}const sk0=(/<(?:div class="eyebrow"|h2)[^>]*>([^<]{0,40})/.exec(sheet)||[,String(sheet).slice(0,40)])[1].replace(/\d+/g,"");const sH=`<div class="scrim" onclick="closeSheet()"></div><div class="sheet-in" role="dialog" aria-modal="true">${sheet}</div>`;if(sh._k===sk0&&sh.firstChild)morphInto(sh,sH);else{sh.innerHTML=sH;sh._k=sk0}}
   else if(sh)sh.remove();
   onState();
 };
@@ -1699,9 +1699,9 @@ function fsControl(){return `<div class="seg" role="group" aria-label="Tamanho d
 /* 3. configuração: modelos prontos + lembrar a última */
 try{const saved=JSON.parse(store.get("dp_cfg")||"null");if(saved&&Array.isArray(saved.cats)){Object.assign(cfgDraft,saved);cfgDraft.cats=saved.cats.filter(k=>CATS[k]);if(!cfgDraft.cats.length)cfgDraft.cats=Object.keys(CATS)}}catch(e){}
 const PRESETS={
-  rapida:{n:"Rápida",d:"40 casas · 30 s por vez",c:{target:40,timer:30,levels:["f","m"],teams:0,scoring:"padrao",auto:true}},
+  rapida:{n:"Rápida",d:"40\u00a0casas · 30\u00a0s por\u00a0vez",c:{target:40,timer:30,levels:["f","m"],teams:0,scoring:"padrao",auto:true}},
   familia:{n:"Família",d:"Dificuldade pela idade · sem pressa",c:{target:40,timer:0,levels:["f","m","d"],teams:0,scoring:"padrao",auto:true}},
-  completa:{n:"Completa",d:"60 casas · 60 s · todos os níveis",c:{target:60,timer:60,levels:["f","m","d"],teams:0,scoring:"padrao",auto:true}}};
+  completa:{n:"Completa",d:"60\u00a0casas · 60\u00a0s · todos os\u00a0níveis",c:{target:60,timer:60,levels:["f","m","d"],teams:0,scoring:"padrao",auto:true}}};
 let custOpen=false;
 function presetOf(){for(const [k,p] of Object.entries(PRESETS)){const c=p.c;if(cfgDraft.target===c.target&&cfgDraft.timer===c.timer&&cfgDraft.teams===c.teams&&cfgDraft.levels.slice().sort().join()===c.levels.join())return k}return null}
 function usePreset(k){Object.assign(cfgDraft,JSON.parse(JSON.stringify(PRESETS[k].c)));cfgDraft.cats=Object.keys(CATS);render()}
@@ -2033,7 +2033,7 @@ setInterval(()=>{if(mode!=="online"||tv||!S||S.host!==me||S.status!=="playing"||
 /* 26. desfazer depois de trocar o mediador não devolve a vez a quem virou mediador */
 {const _au26=actUndo;actUndo=function(){try{const r=R(),q=S.ud&&S.ud.prev&&S.ud.prev.rp;if(r&&q&&q.turn&&(q.turn===r.med||!S.order.includes(q.turn))){S=JSON.parse(JSON.stringify(S));const z=S.ud.prev.rp;z.turn=nextGuesser(r.med);if(z.phase!=="pick"&&z.phase!=="done"){z.phase="pick";z.pick=null;z.pend=Object.fromEntries(Object.keys(z.pend||{}).map(k=>[k,null]))}}}catch(e){}return _au26()}}
 /* 27. todos na mesma versão do app: quem está atrasado recarrega sozinho; botão de próxima carta nunca some */
-const DP_BUILD=202612251628;
+const DP_BUILD=202612251644;
 let x27w=false;setInterval(()=>{if(mode!=="online"||!S||S.status!=="playing"||view!=="game")return;const r=R();const w=!!(r&&r.phase==="done"&&doneWait());if(w!==x27w){x27w=w;render()}},1000);
 setInterval(()=>{if(mode!=="online"||!S||!S.names||!S.names[me]||!ref)return;const bv=+S.bv||0;
   if(bv<DP_BUILD){if(!inflight)commit({bv:DP_BUILD});return}
