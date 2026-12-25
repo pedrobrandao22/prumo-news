@@ -35,6 +35,8 @@ const est = P => ev(P, () => { const el = $('#layer > .ed132'), v = visualViewpo
   return { vt: Math.round(v.offsetTop), vb: Math.round(v.offsetTop + v.height), elT: Math.round(R(el).top), elB: Math.round(R(el).bottom), barT: Math.round(b.top), barB: Math.round(b.bottom), hdT: Math.round(h.top), hdB: Math.round(h.bottom),
     cT: c ? Math.round(c.top) : null, cB: c ? Math.round(c.bottom) : null, menu: !!mr, mT: mr ? Math.round(mr.top) : null, mB: mr ? Math.round(mr.bottom) : null, foco: document.activeElement && document.activeElement.id, kb: el.classList.contains('cr137-kb') } });
 const menuAberto = P => ev(P, () => { const m = $('#layer > .ed132 .ed132-menu'); return !!(m && !m.hidden) });
+// 25/12: no GitHub o menu às vezes leva mais que 150 ms para abrir; espera até 3 s em vez de olhar uma vez só
+const menuAbre = async P => { for (let i = 0; i < 30; i++) { if (await menuAberto(P)) return true; await sleep(100) } return false };
 const toque = async (P, sel) => { const r = await ev(P, s => { const e = typeof s === 'string' ? document.querySelector(s) : null; if (!e) return null; const b = e.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 } }, sel); if (!r) return false; await P.touchscreen.tap(r.x, r.y); await sleep(120); return true };
 /* põe o cursor no começo/fim do bloco n (seletor) */
 const cursor = (P, sel, fim) => ev(P, ([sel, fim]) => { const cp = $('#ed132-corpo'); cp.focus(); const e = cp.querySelector(sel); const r = document.createRange(); r.selectNodeContents(e); r.collapse(!fim); const s = getSelection(); s.removeAllRanges(); s.addRange(r) }, [sel, fim]);
@@ -102,7 +104,7 @@ let srv = null, srv2 = null;
   ok(!(await menuAberto(I)), 'menu fechado na mão: continuar digitando na mesma linha não reabre');
   await I.keyboard.press('Backspace'); await I.keyboard.press('Backspace'); await sleep(100);
   /* Esc */
-  await I.keyboard.type('/'); await sleep(150); ok(await menuAberto(I), '"/" abre de novo');
+  await I.keyboard.type('/'); ok(await menuAbre(I), '"/" abre de novo');
   await I.keyboard.press('Escape'); await sleep(150);
   ok(!(await menuAberto(I)) && await ev(I, () => !!$('#layer > .ed132')), 'menu: Esc fecha o menu e não o editor');
   await I.keyboard.press('Backspace'); await sleep(80);
@@ -120,7 +122,7 @@ let srv = null, srv2 = null;
   ok(!(await menuAberto(I)), 'menu: trocar de linha fecha');
   await cursor(I, '#ed132-corpo > p:last-child', true); await ev(I, () => { const b = ed132Topo(); b.innerHTML = '<br>'; ed132CaretFim(b) });
   /* "+" da barra: abre, rolar fecha; abre e o próprio "+" fecha; × fecha; digitar fecha */
-  await toque(I, '#layer > .ed132 .cr137-bmais'); ok(await menuAberto(I), '"+" da barra abre o menu');
+  await toque(I, '#layer > .ed132 .cr137-bmais'); ok(await menuAbre(I), '"+" da barra abre o menu');
   await ev(I, () => { const sc = $('#layer > .ed132 .ed132-sc'); sc.dispatchEvent(new WheelEvent('wheel', { deltaY: -200, bubbles: true })); sc.scrollTop -= 200 }); await sleep(350);
   ok(!(await menuAberto(I)), 'menu: rolar o texto fecha');
   await toque(I, '#layer > .ed132 .cr137-bmais'); await toque(I, '#layer > .ed132 .cr137-bmais');
