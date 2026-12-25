@@ -376,6 +376,12 @@ body.tv .tile{aspect-ratio:auto;height:46px}
 /* 36. barra de baixo opaca */
 .dock{background:color-mix(in srgb,var(--bg) 97%,transparent)}
 .dock .undo{margin:0;box-shadow:none;border:0;padding:0;background:none}
+
+/* 37. linhas com equipe quebram em vez de estourar; ranking cabe no celular */
+@media(max-width:480px){
+.plist .p:has([onclick*="cycleTeam"]),.plist .p:has([onclick^="LT["]){flex-wrap:wrap;row-gap:8px}.plist .p:has([onclick^="LT["]) .x{margin-left:auto}
+table th{font-size:.62rem!important;letter-spacing:0!important;padding-left:3px!important;padding-right:3px!important}
+table td{padding-left:3px!important;padding-right:3px!important}}
 </style>
 
 <div id="app"></div>
@@ -439,20 +445,24 @@ window.DP_SITE=true;
     }}
   const db={doc:docRef,collection:c=>query(c,null,null)};
   const user={id:async()=>uid,can:async()=>true,isOwner:()=>false,canEdit:()=>true,me:async()=>({id:uid}),profiles:async()=>({})};
-  function joinRoom(name){
+  /* uma conexão por sala: entrar de novo reaproveita; sair e voltar espera a anterior fechar */
+  const rooms={},closing={};
+  async function joinRoom(name){
+    if(closing[name])await closing[name];
+    if(rooms[name])return rooms[name];
     const L={},peersCb=[];let peers=[];let mine={};
     const ch=client().channel("dproom-"+name,{config:{broadcast:{self:false,ack:true},presence:{key:uid}}});
     const list=()=>{const st=ch.presenceState();const out=[];for(const k in st){const m=(st[k]||[])[0]||{};out.push({by:k,presence:m.p||{},isMe:k===uid,kind:"viewer"})}return out};
     ch.on("broadcast",{event:"m"},({payload})=>{if(!payload||!payload.t)return;(L[payload.t]||[]).forEach(f=>{try{f({topic:payload.t,data:payload.d,by:payload.by,isMe:payload.by===uid})}catch(e){}})});
     ch.on("presence",{event:"sync"},()=>{peers=list();peersCb.forEach(f=>{try{f({peers})}catch(e){}})});
     const ready=new Promise(res=>ch.subscribe(st=>{if(st==="SUBSCRIBED"){ch.track({p:mine}).catch(()=>{});res(true)}}));
-    return {
+    return rooms[name]={
       emit:async(t,d)=>{await ready;const r=await ch.send({type:"broadcast",event:"m",payload:{t,d,by:uid}});if(r!=="ok")throw err({message:"falha ao enviar"});return true},
-      on:(t,f)=>{(L[t]=L[t]||[]).push(f);return ()=>{L[t]=(L[t]||[]).filter(x=>x!==f)}},
+      on:(t,f)=>{L[t]=[f];return ()=>{L[t]=(L[t]||[]).filter(x=>x!==f)}},
       presence:p=>{mine=Object.assign({},mine,p||{});for(const k in mine)if(mine[k]==null)delete mine[k];ready.then(()=>ch.track({p:mine})).catch(()=>{})},
       onPeers:f=>{peersCb.push(f);try{f({peers})}catch(e){}return ()=>{}},
       peers:()=>peers,
-      leave:()=>{try{client().removeChannel(ch)}catch(e){}}
+      leave:()=>{if(rooms[name])delete rooms[name];peersCb.length=0;for(const k in L)delete L[k];closing[name]=Promise.race([Promise.resolve().then(()=>client().removeChannel(ch)).catch(()=>{}),new Promise(r=>setTimeout(r,2500))]).then(()=>{delete closing[name]})}
     }}
   const room={join:async n=>joinRoom(String(n).replace(/[^\w-]/g,"").slice(0,60))};
   const downloads={save:async({filename,data})=>{const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));const a=document.createElement("a");a.href=u;a.download=filename||"arquivo";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return {status:"saved"}}};
@@ -1079,7 +1089,7 @@ function vRanking(){
       ${g&&g.guesses?`<div class="badge"><span>🗯️</span><b>${esc(g.name)}</b><small>maior chutador</small></div>`:""}
       ${h?`<div class="badge"><span>🧠</span><b>${esc(h.name)}</b><small>melhor pontaria</small></div>`:""}
     </div>
-    <div class="panel rank"><div class="rk head"><span>#</span><span>Jogador</span><span>Vitórias</span><span>Jogos</span><span>Acertos</span><span>Chutes</span></div>
+    <div class="panel rank"><div class="rk head"><span>#</span><span>Jogador</span><span>Vit.</span><span>Jogos</span><span>Certos</span><span>Chutes</span></div>
     ${rows.map((x,i)=>`<div class="rk"><span>${i+1}</span><span class="nm">${esc(x.name)}</span><span>${x.wins||0}</span><span>${x.games||0}</span><span>${x.hits||0}</span><span>${x.guesses||0}</span></div>`).join("")}</div>`}
   return `<div class="stack"><button class="btn-ghost btn-sm" style="align-self:flex-start" onclick="${back}">← Voltar</button><h2>Ranking da turma</h2>${body}</div>`;
 }
@@ -1732,7 +1742,7 @@ let pendingJoin=null;
 inviteText=function(){return `Bora jogar Dez Pistas! 🎲\nToque no link para entrar na partida ${code}:\n${APP_URL}#${code}`};
 function setHash(c){try{if(c){if(location.hash!=="#"+c)location.hash=c}else if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
 function hashCode(){const c=(location.hash||"").slice(1).toUpperCase();return /^[A-Z]{4}$/.test(c)?c:null}
-function hashJoin(){const c=hashCode();if(!c||tv)return;if(S&&code===c)return;if(S&&mode)return;
+function hashJoin(){const c=hashCode();if(!c||tv)return;if(ref&&code===c)return;if(S&&mode)return;
   drafts.jc=c;if(db&&me&&(drafts.nm||"").trim()){pendingJoin=null;joinGame()}else{pendingJoin=c;view="home";render();setTimeout(()=>{const el=document.getElementById("nm");if(el&&!el.value)el.focus()},60)}}
 addEventListener("hashchange",hashJoin);
 const _attach11=attach;attach=function(c){pendingJoin=null;_attach11(c);if(!tv){setHash(c);store.set("dp_last",c)}};
@@ -2048,7 +2058,7 @@ setInterval(()=>{if(mode!=="online"||tv||!S||S.host!==me||S.status!=="playing"||
 /* 26. desfazer depois de trocar o mediador não devolve a vez a quem virou mediador */
 {const _au26=actUndo;actUndo=function(){try{const r=R(),q=S.ud&&S.ud.prev&&S.ud.prev.rp;if(r&&q&&q.turn&&(q.turn===r.med||!S.order.includes(q.turn))){S=JSON.parse(JSON.stringify(S));const z=S.ud.prev.rp;z.turn=nextGuesser(r.med);if(z.phase!=="pick"&&z.phase!=="done"){z.phase="pick";z.pick=null;z.pend=Object.fromEntries(Object.keys(z.pend||{}).map(k=>[k,null]))}}}catch(e){}return _au26()}}
 /* 27. todos na mesma versão do app: quem está atrasado recarrega sozinho; botão de próxima carta nunca some */
-const DP_BUILD=202612251807;
+const DP_BUILD=202612251835;
 let x27w=false;setInterval(()=>{if(mode!=="online"||!S||S.status!=="playing"||view!=="game")return;const r=R();const w=!!(r&&r.phase==="done"&&doneWait());if(w!==x27w){x27w=w;render()}},1000);
 setInterval(()=>{if(mode!=="online"||!S||!S.names||!S.names[me]||!ref)return;const bv=+S.bv||0;
   if(bv<DP_BUILD){if(!inflight)commit({bv:DP_BUILD});return}
@@ -2061,7 +2071,7 @@ function x28h(t){let h=2166136261;t=norm(t);for(let i=0;i<t.length;i++){h^=t.cha
 function x28mine(){return [...new Set(seenList().map(x28h))].sort().join("")}
 function x28all(){const set=new Set();const add=t=>{if(typeof t==="string")for(let i=0;i+4<=t.length&&i<8000;i+=4)set.add(t.slice(i,i+4))};add(x28mine());if(S&&S.sn)for(const u in S.sn)if(S.names&&S.names[u])add(S.sn[u]);
   const out=new Set(seenList());CARDS.forEach(c=>{if(set.has(x28h(c[2])))out.add(c[2])});Object.values(customCache||{}).forEach(c=>{if(c&&c.a&&set.has(x28h(c.a)))out.add(c.a)});return [...out]}
-let x28sent="";setInterval(()=>{if(mode!=="online"||tv||!S||!S.names||!S.names[me]||!["lobby","over"].includes(S.status)||inflight)return;const m=x28mine();if(!m||(S.sn&&S.sn[me]===m)||x28sent===code+m)return;x28sent=code+m;commit({sn:{[me]:m}})},2000);
+let x28sent="";setInterval(()=>{if(mode!=="online"||tv||!S||!S.names||!S.names[me]||!["lobby","over"].includes(S.status)||inflight)return;const m=x28mine();if(((S.sn&&S.sn[me])||"")===m||x28sent===code+m)return;x28sent=code+m;commit({sn:{[me]:m||null}})},2000);
 {const _sp28=startPatch;startPatch=function(order){if(S&&S.cfg)S.cfg.exclude=x28all();return _sp28(order)}}
 {const _so28=startOnline;startOnline=function(){const c=commit;const ex=x28all();commit=function(p){if(p&&p.status)p.cfg={...(p.cfg||{}),exclude:ex};commit=c;return c(p)};try{return _so28()}finally{commit=c}}}
 {const _ar28=actRestart;actRestart=function(){const c=commit;const ex=x28all();commit=function(p){p.cfg={...(p.cfg||{}),exclude:ex};commit=c;return c(p)};try{return _ar28()}finally{commit=c}}}
@@ -2117,6 +2127,10 @@ setInterval(()=>{if(mode!=="online"||tv||!S||!S.order||!roomReady)return;
   const r=R();if(r&&r.turn&&awy(r.turn)&&!online.has(r.turn)&&["pick","decide","choose"].includes(r.phase)&&S.order.some(u=>u!==r.med&&!awy(u)))commit(rp(endOrNext(r)))},1500);
 /* 36. celular: Rever/Confirmar do mediador fica na barra de baixo, sempre à mão */
 {const _vg36=vGame;vGame=function(){const g=_vg36();if(mode!=="online"||tv||innerWidth>=700||!g.dock||!/Aguardando/.test(g.dock)||!undoOpen())return g;const u=vUndo();if(u&&g.html.includes(u)){g.html=g.html.replace(u,"");g.dock=u}return g}}
+/* 37. quem foi tirado da sala é avisado e volta ao início */
+let x37in=null;setInterval(()=>{if(mode!=="online"||tv||!S||!S.names||!code){if(!code)x37in=null;return}
+  if(S.names[me]){x37in=code;return}
+  if(x37in===code&&S.status==="lobby"){x37in=null;leave();store.set("dp_last","");render();toast("O anfitrião tirou você desta partida.")}},1000);
 /* ===================== INÍCIO ===================== */
 drafts.nm=store.get("dp_name")||"";
 db=undefined;render();
