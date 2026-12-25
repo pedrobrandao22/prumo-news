@@ -1,8 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
-/* 21. placar sempre inteiro: quebra linha em vez de esconder jogadores */
-.scores{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none!important;mask-image:none!important;gap:6px}
-.sc{padding:6px 11px 6px 9px;font-size:.84rem}
-</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Dez Pistas</title>
 <meta name="robots" content="noindex"><link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../icon-180.png"><meta name="theme-color" content="#3355ff">
 <meta name="claude:search" content="Jogo de adivinhação por dicas numeradas, no estilo do jogo de tabuleiro Perfil, para jogar em grupo, cada pessoa no próprio celular ou passando um celular de mão em mão. Cada carta esconde uma pessoa, lugar, coisa, ano ou outro tema; os jogadores abrem dicas pelo número, chutam a resposta e andam casas num tabuleiro. Tem mediador, times, cronômetro, chat, ranking e modo TV.">
@@ -359,6 +355,17 @@ body.tv .tiles-wrap{display:block}
 body.tv .tiles{grid-template-columns:repeat(8,minmax(0,1fr))}
 body.tv .tile{aspect-ratio:auto;height:46px}
 .rm{font-size:.88rem}.rm summary{cursor:pointer;color:var(--fg-2);font-weight:600;padding:6px 0}.rm .chips{margin-top:8px}
+
+/* 21. placar sempre inteiro: quebra linha em vez de esconder jogadores */
+.scores{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none!important;mask-image:none!important;gap:6px}
+.sc{padding:6px 11px 6px 9px;font-size:.84rem}
+
+/* 25. avisos largos que não bloqueiam toques; sombras sem corte */
+.toast{width:max-content;pointer-events:none;text-align:center}
+.scores{padding:2px 2px 6px;margin-bottom:6px}
+@media(max-width:480px){.undo{flex-wrap:wrap}.undo>span{flex:1 1 100%}.undo>button{flex:1 1 0}}
+.react{padding:4px 2px 12px}
+
 </style>
 
 <div id="app"></div>
@@ -2019,6 +2026,12 @@ setInterval(()=>{if(mode!=="online"||tv||!S||S.host!==me||S.status!=="playing"||
 (function(){const vv=window.visualViewport;if(!vv)return;let last=-1;
   const fit=()=>{const d=document.getElementById("dock");if(!d)return;const off=Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop));const o=off>60?off:0;if(o===last)return;last=o;d.style.transform=o?`translateY(-${o}px)`:"";};
   vv.addEventListener("resize",fit);vv.addEventListener("scroll",fit);addEventListener("focusin",()=>setTimeout(fit,250));addEventListener("focusout",()=>setTimeout(fit,250))})();
+/* 24. carta encerrada fica encerrada: duas jogadas no mesmo instante não reabrem a carta */
+{const _ss24=sanitizeState;sanitizeState=function(d){const o=_ss24(d);try{const r=o&&o["r"+o.cur];if(r&&r.result&&r.phase!=="done"){r.phase="done";r.turn=null;r.pick=null}}catch(e){}return o}}
+/* 25. celular: carta primeiro, reações embaixo dela */
+{const _vg25=vGame;vGame=function(){const g=_vg25();if(tv||innerWidth>=700||!g.html)return g;let k="";g.html=g.html.replace(/<div class="react">[\s\S]*?<\/div>/,m=>{k=m;return ""});if(k)g.html+=k;return g}}
+/* 26. desfazer depois de trocar o mediador não devolve a vez a quem virou mediador */
+{const _au26=actUndo;actUndo=function(){try{const r=R(),q=S.ud&&S.ud.prev&&S.ud.prev.rp;if(r&&q&&q.turn&&(q.turn===r.med||!S.order.includes(q.turn))){S=JSON.parse(JSON.stringify(S));const z=S.ud.prev.rp;z.turn=nextGuesser(r.med);if(z.phase!=="pick"&&z.phase!=="done"){z.phase="pick";z.pick=null;z.pend=Object.fromEntries(Object.keys(z.pend||{}).map(k=>[k,null]))}}}catch(e){}return _au26()}}
 /* ===================== INÍCIO ===================== */
 drafts.nm=store.get("dp_name")||"";
 db=undefined;render();
