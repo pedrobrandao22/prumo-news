@@ -165,10 +165,21 @@ ok(len(its) == 1 and its[0]["img"].endswith("_b.jpg") and "Fulano de Tal" in its
 indf, nf = B.flk_atualiza({}, AG, lambda u: LF if "49143546" in u else json.dumps({"items": []}))
 ok(nf == 1 and [c["titulo"] for c in B.ebc_candidatas("Fulano de Tal", indf, set())] == ["Plenário do Senado"] and B.ebc_candidatas("Senado Federal", indf, set()), "oficiais: índice e busca pelo nome da legenda ou da casa")
 ok(B.flk_atualiza(indf, AG + timedelta(minutes=20), lambda u: 1 / 0)[1] == 0, "oficiais: índice atualizado há menos de 1 h não vai ao site")
-pagf = lambda lic: '<a href="https://creativecommons.org/licenses/x" rel="license noopener noreferrer" title="' + lic + '" target="_newtab">x</a> Foto: Zé Lima/Agência Senado'
+pagf = lambda lic: '<a href="https://www.flickr.com/licenca/x" rel="license noopener noreferrer" title="' + lic + '" target="_newtab">x</a> Foto: Zé Lima/Agência Senado'
 f = B.flk_foto(its[0], "Fulano de Tal", lambda u: pagf("CC BY-SA 4.0"))
 ok(f and f["licenca"] == "CC BY-SA 4.0" and f["fonte"] == "Agência Senado" and "Zé Lima/Agência Senado" in f["credito"] and f["url"].endswith("_b.jpg"), "oficiais: foto com licença livre e crédito do fotógrafo", f)
 ok(B.flk_foto(its[0], "x", lambda u: pagf("Public Domain Work")) is not None, "oficiais: domínio público entra")
 for ruim in ("CC BY-ND 4.0", "CC BY-NC 2.0", "All rights reserved", ""):
     ok(B.flk_foto(its[0], "x", lambda u: pagf(ruim) if ruim else "<html>sem licença</html>") is None, "oficiais: licença que não é livre fica de fora", ruim)
+# 25/12: a página vem em português; a licença é lida pelo endereço (nenhuma foto do STF nem do TSE entrava)
+pagpt = lambda url, nome: '<script type="application/ld+json">{"license": "' + url + '",\n"acquireLicensePage": "x"}</script><a rel="license noopener" title="' + nome + '" href="' + url + '">x</a> Foto: Zé Lima/STF'
+f = B.flk_foto(dict(its[0], autor="STF"), "x", lambda u: pagpt("https://creativecommons.org/publicdomain/mark/1.0/", "Obra de domínio público"))
+ok(f and f["licenca"] == "Public Domain Mark 1.0" and "Zé Lima/STF" in f["credito"], "oficiais: página em português, domínio público pelo endereço da licença", f)
+f = B.flk_foto(its[0], "x", lambda u: pagpt("https://creativecommons.org/licenses/by-sa/4.0/", "Atribuição-CompartilhaIgual"))
+ok(f and f["licenca"] == "CC BY-SA 4.0", "oficiais: página em português, CC BY-SA pelo endereço", f)
+for url, nome in (("https://creativecommons.org/licenses/by-nd/4.0/", "Atribuição-SemDerivações"), ("https://creativecommons.org/licenses/by-nc/2.0/", "Atribuição-NãoComercial"), ("https://www.flickr.com/help/general/#147", "Todos os direitos reservados"), ("https://creativecommons.org/licenses/by-nc-sa/2.0/", "CC BY-SA 4.0")):
+    ok(B.flk_foto(its[0], "x", lambda u: pagpt(url, nome)) is None, "oficiais: em português, licença que não é livre fica de fora", url)
+ok(B.flk_foto(its[0], "x", lambda u: pagpt("https://creativecommons.org/licenses/by/4.0/", "x") + '<a rel="license" href="https://creativecommons.org/licenses/by-nd/4.0/">y</a>') is None, "oficiais: dois endereços de licença que não concordam ficam de fora")
+f = B.flk_foto({"pagina": "https://www.flickr.com/photos/tsejusbr/1", "img": "https://live.staticflickr.com/1/1_a_b.jpg", "titulo": "Fachada", "legenda": "Foto: Luiz Moreira Silva · Tribunal Superior Eleitoral TSE", "autor": "TSE"}, "x", lambda u: '{"license": "https://creativecommons.org/publicdomain/mark/1.0/"}')
+ok(f and "Luiz Moreira Silva/TSE" in f["credito"], "oficiais: fotógrafo do TSE vem da legenda", f)
 print(f"test_fotos_busca_2112: {N[0]} ok")
