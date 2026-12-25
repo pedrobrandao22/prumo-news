@@ -55,20 +55,24 @@ window.DP_SITE=true;
     }}
   const db={doc:docRef,collection:c=>query(c,null,null)};
   const user={id:async()=>uid,can:async()=>true,isOwner:()=>false,canEdit:()=>true,me:async()=>({id:uid}),profiles:async()=>({})};
-  function joinRoom(name){
+  /* uma conexão por sala: entrar de novo reaproveita; sair e voltar espera a anterior fechar */
+  const rooms={},closing={};
+  async function joinRoom(name){
+    if(closing[name])await closing[name];
+    if(rooms[name])return rooms[name];
     const L={},peersCb=[];let peers=[];let mine={};
     const ch=client().channel("dproom-"+name,{config:{broadcast:{self:false,ack:true},presence:{key:uid}}});
     const list=()=>{const st=ch.presenceState();const out=[];for(const k in st){const m=(st[k]||[])[0]||{};out.push({by:k,presence:m.p||{},isMe:k===uid,kind:"viewer"})}return out};
     ch.on("broadcast",{event:"m"},({payload})=>{if(!payload||!payload.t)return;(L[payload.t]||[]).forEach(f=>{try{f({topic:payload.t,data:payload.d,by:payload.by,isMe:payload.by===uid})}catch(e){}})});
     ch.on("presence",{event:"sync"},()=>{peers=list();peersCb.forEach(f=>{try{f({peers})}catch(e){}})});
     const ready=new Promise(res=>ch.subscribe(st=>{if(st==="SUBSCRIBED"){ch.track({p:mine}).catch(()=>{});res(true)}}));
-    return {
+    return rooms[name]={
       emit:async(t,d)=>{await ready;const r=await ch.send({type:"broadcast",event:"m",payload:{t,d,by:uid}});if(r!=="ok")throw err({message:"falha ao enviar"});return true},
-      on:(t,f)=>{(L[t]=L[t]||[]).push(f);return ()=>{L[t]=(L[t]||[]).filter(x=>x!==f)}},
+      on:(t,f)=>{L[t]=[f];return ()=>{L[t]=(L[t]||[]).filter(x=>x!==f)}},
       presence:p=>{mine=Object.assign({},mine,p||{});for(const k in mine)if(mine[k]==null)delete mine[k];ready.then(()=>ch.track({p:mine})).catch(()=>{})},
       onPeers:f=>{peersCb.push(f);try{f({peers})}catch(e){}return ()=>{}},
       peers:()=>peers,
-      leave:()=>{try{client().removeChannel(ch)}catch(e){}}
+      leave:()=>{if(rooms[name])delete rooms[name];peersCb.length=0;for(const k in L)delete L[k];closing[name]=Promise.race([Promise.resolve().then(()=>client().removeChannel(ch)).catch(()=>{}),new Promise(r=>setTimeout(r,2500))]).then(()=>{delete closing[name]})}
     }}
   const room={join:async n=>joinRoom(String(n).replace(/[^\w-]/g,"").slice(0,60))};
   const downloads={save:async({filename,data})=>{const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));const a=document.createElement("a");a.href=u;a.download=filename||"arquivo";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return {status:"saved"}}};
