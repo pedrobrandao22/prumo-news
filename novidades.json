@@ -1,20 +1,67 @@
 {
- "gerado": "2026-12-25T20:21-03:00",
+ "gerado": "2026-12-25T20:32-03:00",
  "desde": "2026-12-25T18:38-03:00",
  "feed_atualizado_em": "2026-12-25T19:13:00-03:00",
  "resumo": {
-  "manchetes": 108,
+  "manchetes": 117,
   "assuntos_novos_relevantes": 2,
-  "assuntos_novos": 96,
-  "pautas_com_novidade": 3,
-  "pautas_com_novidade_3_fontes": 0,
+  "assuntos_novos": 100,
+  "pautas_com_novidade": 4,
+  "pautas_com_novidade_3_fontes": 1,
   "pautas_com_relatos": 9,
-  "acionar_itens": 0,
+  "acionar_itens": 1,
   "ja_avaliados": 1
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (96 assuntos fora do feed, 9 pautas com relatos, 1 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 3 veículos em 90 min (politica) — hoje só breve",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Janones convoca live com Lula em meio à formação do novo governo",
+   "secao": "politica",
+   "n_fontes": 3,
+   "motivo": "assunto novo: 3 veículos em 90 min (politica) — hoje só breve",
+   "chave": [
+    "anuncia",
+    "anuncio",
+    "convoca",
+    "expectativa",
+    "fara",
+    "formacao",
+    "governo",
+    "janones",
+    "live",
+    "lula",
+    "meio",
+    "ministros",
+    "neste"
+   ],
+   "pid_provavel": "datafolha-expectativa-4-mandato-lula-recorde",
+   "ja_e_breve": true,
+   "acao": "atualiza: datafolha-expectativa-4-mandato-lula-recorde (provável; confira que é o mesmo assunto)",
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Janones convoca live com Lula em meio à formação do novo governo",
+     "url": "https://oantagonista.com.br/brasil/janones-convoca-nova-live-com-lula-em-meio-a-formacao-do-ministerio/",
+     "hora": "25/12 20h25"
+    },
+    {
+     "veiculo": "Poder360",
+     "titulo": "Lula anuncia nova live com Janones no sábado",
+     "url": "https://www.poder360.com.br/poder-governo/lula-anuncia-nova-live-com-janones-no-sabado/",
+     "hora": "25/12 20h23",
+     "lide": "Lula anuncia nova live com Janones no sábado | Poder Governo"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Lula fará live neste sábado em meio à expectativa de anúncio de ministros",
+     "url": "https://www.metropoles.com/brasil/lula-fara-live-neste-sabado-em-meio-a-expectativa-de-anuncio-de-ministros",
+     "hora": "25/12 19h08"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
@@ -52,39 +99,72 @@
    "ultima_iso": "2026-12-25T20:01-03:00"
   },
   {
-   "assunto": "Cessar-fogo de Natal entre Rússia e Ucrânia chega ao fim",
-   "secao": "mundo",
+   "assunto": "Janones convoca live com Lula em meio à formação do novo governo",
+   "secao": "politica",
    "n_fontes": 3,
    "fontes": [
     "antag",
-    "g1",
-    "oglobo"
+    "met",
+    "p360"
    ],
-   "ja_e_breve": false,
+   "ja_e_breve": true,
    "relevante": true,
    "manchetes": [
     {
      "veiculo": "O Antagonista",
-     "titulo": "Cessar-fogo de Natal entre Rússia e Ucrânia chega ao fim",
-     "url": "https://oantagonista.com.br/mundo/cessar-fogo-de-natal-entre-russia-e-ucrania-chega-ao-fim/",
-     "hora": "25/12 19h45"
+     "titulo": "Janones convoca live com Lula em meio à formação do novo governo",
+     "url": "https://oantagonista.com.br/brasil/janones-convoca-nova-live-com-lula-em-meio-a-formacao-do-ministerio/",
+     "hora": "25/12 20h25"
     },
     {
-     "veiculo": "g1",
-     "titulo": "Chega ao fim a trégua de Natal entre Ucrânia e Rússia",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/25/chega-ao-fim-a-tregua-de-natal-entre-ucrania-e-russia.ghtml",
-     "hora": "25/12 19h35"
+     "veiculo": "Poder360",
+     "titulo": "Lula anuncia nova live com Janones no sábado",
+     "url": "https://www.poder360.com.br/poder-governo/lula-anuncia-nova-live-com-janones-no-sabado/",
+     "hora": "25/12 20h23"
     },
     {
-     "veiculo": "O Globo",
-     "titulo": "Explosões são registradas em Kiev depois de alerta de mísseis, logo após fim de trégua de Natal",
-     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/25/explosoes-sao-registradas-em-kiev-depois-de-alerta-de-misseis-logo-apos-o-fim-da-tregua-de-natal.ghtml",
-     "hora": "25/12 19h32"
+     "veiculo": "Metrópoles",
+     "titulo": "Lula fará live neste sábado em meio à expectativa de anúncio de ministros",
+     "url": "https://www.metropoles.com/brasil/lula-fara-live-neste-sabado-em-meio-a-expectativa-de-anuncio-de-ministros",
+     "hora": "25/12 19h08"
     }
    ],
    "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-25T19:45-03:00",
-   "pid_provavel": "russia-ucrania-trega-natal"
+   "ultima_iso": "2026-12-25T20:25-03:00",
+   "pid_provavel": "datafolha-expectativa-4-mandato-lula-recorde"
+  },
+  {
+   "assunto": "Calorão: Brasil tem 30 cidades sob risco de calor extremo. Confira a lista",
+   "secao": null,
+   "n_fontes": 3,
+   "fontes": [
+    "dw",
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Calorão: Brasil tem 30 cidades sob risco de calor extremo. Confira a lista",
+     "url": "https://www.metropoles.com/brasil/calorao-brasil-tem-30-cidades-sob-risco-de-calor-extremo-confira-a-lista",
+     "hora": "25/12 20h22"
+    },
+    {
+     "veiculo": "DW Brasil",
+     "titulo": "Como sobreviver ao calor extremo sem ar-condicionado",
+     "url": "https://www.dw.com/pt-br/como-sobreviver-ao-calor-extremo-sem-ar-condicionado/a-62517043?maca=bra-rss-br-all-1030-rdf",
+     "hora": "25/12 19h15"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Calor em excesso: moradores de cidades no interior de SP sofrem com falta de água e risco de desabastecimento",
+     "url": "https://g1.globo.com/sp/bauru-marilia/noticia/2026/12/25/calor-em-excesso-moradores-de-cidades-no-interior-de-sp-sofrem-com-falta-de-agua-e-risco-de-desabastecimento.ghtml",
+     "hora": "25/12 19h31"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-25T20:22-03:00"
   },
   {
    "assunto": "Da prosperidade ao amor: veja qual cor de vela acender para receber 2027",
@@ -321,6 +401,26 @@
    "ultima_iso": "2026-12-25T19:57-03:00"
   },
   {
+   "assunto": "Anta, veado e capivara: veja fotos de animais silvestres registrados na Chapada dos Veadeiros",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Anta, veado e capivara: veja fotos de animais silvestres registrados na Chapada dos Veadeiros",
+     "url": "https://g1.globo.com/go/goias/noticia/2026/12/25/anta-veado-e-capivara-veja-fotos-de-animais-silvestres-registrados-na-chapada-dos-veadeiros.ghtml",
+     "hora": "25/12 20h21"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-25T20:21-03:00"
+  },
+  {
    "assunto": "Após Natal mais quente da década em BH, temperatura pode subir mais sábado",
    "secao": null,
    "n_fontes": 1,
@@ -526,26 +626,6 @@
    "ultima_iso": "2026-12-25T18:53-03:00"
   },
   {
-   "assunto": "Calor em excesso: moradores de cidades no interior de SP sofrem com falta de água e risco de desabastecimento",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Calor em excesso: moradores de cidades no interior de SP sofrem com falta de água e risco de desabastecimento",
-     "url": "https://g1.globo.com/sp/bauru-marilia/noticia/2026/12/25/calor-em-excesso-moradores-de-cidades-no-interior-de-sp-sofrem-com-falta-de-agua-e-risco-de-desabastecimento.ghtml",
-     "hora": "25/12 19h31"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-25T19:31-03:00"
-  },
-  {
    "assunto": "Calor vai dar trégua em SP? Frente fria pode refrescar algumas regiões; veja detalhes",
    "secao": null,
    "n_fontes": 1,
@@ -624,46 +704,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-25T20:01-03:00"
-  },
-  {
-   "assunto": "Como sobreviver ao calor extremo sem ar-condicionado",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "dw"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "DW Brasil",
-     "titulo": "Como sobreviver ao calor extremo sem ar-condicionado",
-     "url": "https://www.dw.com/pt-br/como-sobreviver-ao-calor-extremo-sem-ar-condicionado/a-62517043?maca=bra-rss-br-all-1030-rdf",
-     "hora": "25/12 19h15"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-25T19:15-03:00"
-  },
-  {
-   "assunto": "Como árvores exóticas afetam comunidades de artrópodes no Cerrado",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "nexo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Nexo",
-     "titulo": "Como árvores exóticas afetam comunidades de artrópodes no Cerrado",
-     "url": "https://www.nexojornal.com.br/externo/2026/12/25/arvore-exotica-pinheiro-meio-ambiente-impacto-animais",
-     "hora": "25/12 18h38"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-25T18:38-03:00"
   }
  ],
  "em_pautas": {
@@ -676,6 +716,36 @@
      "titulo": "EUA e China conseguirão manter sua frágil trégua em 2027?",
      "url": "https://www.dw.com/pt-br/eua-e-china-conseguirão-manter-sua-frágil-trégua-em-2027/a-80289696?maca=bra-rss-br-all-1030-rdf",
      "hora": "25/12 19h18"
+    }
+   ]
+  },
+  "russia-ucrania-trega-natal": {
+   "secao": "mundo",
+   "n_fontes": 4,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Rússia retoma ataques com mísseis contra Ucrânia horas após o fim da trégua de Natal",
+     "url": "https://www.cnnbrasil.com.br/internacional/russia-retoma-ataques-com-misseis-contra-ucrania-horas-apos-o-fim-da-tregua-de-natal/",
+     "hora": "25/12 20h29"
+    },
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Cessar-fogo de Natal entre Rússia e Ucrânia chega ao fim",
+     "url": "https://oantagonista.com.br/mundo/cessar-fogo-de-natal-entre-russia-e-ucrania-chega-ao-fim/",
+     "hora": "25/12 19h45"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Chega ao fim a trégua de Natal entre Ucrânia e Rússia",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/25/chega-ao-fim-a-tregua-de-natal-entre-ucrania-e-russia.ghtml",
+     "hora": "25/12 19h35"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Explosões são registradas em Kiev depois de alerta de mísseis, logo após fim de trégua de Natal",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/25/explosoes-sao-registradas-em-kiev-depois-de-alerta-de-misseis-logo-apos-o-fim-da-tregua-de-natal.ghtml",
+     "hora": "25/12 19h32"
     }
    ]
   },
@@ -717,7 +787,7 @@
    "ultima": "25/12 19h41",
    "ultima_iso": "2026-12-25T19:41-03:00",
    "pauta_atualizada_em": "2026-12-25T14:48-03:00",
-   "horas_sem_atualizar": 5.6,
+   "horas_sem_atualizar": 5.7,
    "principal": true,
    "manchetes": [
     {
@@ -762,7 +832,7 @@
    "ultima": "25/12 17h01",
    "ultima_iso": "2026-12-25T17:01-03:00",
    "pauta_atualizada_em": "2026-12-25T06:52-03:00",
-   "horas_sem_atualizar": 13.5,
+   "horas_sem_atualizar": 13.7,
    "principal": true,
    "manchetes": [
     {
@@ -783,7 +853,7 @@
    "ultima": "25/12 15h57",
    "ultima_iso": "2026-12-25T15:57-03:00",
    "pauta_atualizada_em": "2026-12-24T21:48-03:00",
-   "horas_sem_atualizar": 22.6,
+   "horas_sem_atualizar": 22.7,
    "principal": true,
    "manchetes": [
     {
@@ -804,7 +874,7 @@
    "ultima": "25/12 20h00",
    "ultima_iso": "2026-12-25T20:00-03:00",
    "pauta_atualizada_em": "2026-12-25T18:48-03:00",
-   "horas_sem_atualizar": 1.6,
+   "horas_sem_atualizar": 1.7,
    "principal": true,
    "manchetes": [
     {
@@ -825,7 +895,7 @@
    "ultima": "25/12 19h18",
    "ultima_iso": "2026-12-25T19:18-03:00",
    "pauta_atualizada_em": "2026-12-24T06:52-03:00",
-   "horas_sem_atualizar": 37.5,
+   "horas_sem_atualizar": 37.7,
    "principal": false,
    "manchetes": [
     {
@@ -837,20 +907,27 @@
    ]
   },
   "russia-ucrania-trega-natal": {
-   "n": 3,
-   "n_fontes": 3,
+   "n": 4,
+   "n_fontes": 4,
    "fontes": [
+    "cnn",
     "dw",
     "g1",
     "im"
    ],
-   "n_fontes_90min": 1,
-   "ultima": "25/12 19h35",
-   "ultima_iso": "2026-12-25T19:35-03:00",
+   "n_fontes_90min": 2,
+   "ultima": "25/12 20h29",
+   "ultima_iso": "2026-12-25T20:29-03:00",
    "pauta_atualizada_em": "2026-12-25T08:48-03:00",
-   "horas_sem_atualizar": 11.6,
+   "horas_sem_atualizar": 11.7,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Rússia retoma ataques com mísseis contra Ucrânia horas após o fim da trégua de Natal",
+     "url": "https://www.cnnbrasil.com.br/internacional/russia-retoma-ataques-com-misseis-contra-ucrania-horas-apos-o-fim-da-tregua-de-natal/",
+     "hora": "25/12 20h29"
+    },
     {
      "veiculo": "g1",
      "titulo": "Chega ao fim a trégua de Natal entre Ucrânia e Rússia",
@@ -881,7 +958,7 @@
    "ultima": "25/12 17h52",
    "ultima_iso": "2026-12-25T17:52-03:00",
    "pauta_atualizada_em": "2026-12-24T13:54-03:00",
-   "horas_sem_atualizar": 30.5,
+   "horas_sem_atualizar": 30.6,
    "principal": false,
    "manchetes": [
     {
@@ -903,7 +980,7 @@
    "ultima": "25/12 17h30",
    "ultima_iso": "2026-12-25T17:30-03:00",
    "pauta_atualizada_em": "2026-12-25T03:48-03:00",
-   "horas_sem_atualizar": 16.6,
+   "horas_sem_atualizar": 16.7,
    "principal": false,
    "manchetes": [
     {
@@ -930,7 +1007,7 @@
    "ultima": "25/12 18h11",
    "ultima_iso": "2026-12-25T18:11-03:00",
    "pauta_atualizada_em": "2026-12-25T14:48-03:00",
-   "horas_sem_atualizar": 5.6,
+   "horas_sem_atualizar": 5.7,
    "principal": true,
    "manchetes": [
     {
@@ -1327,7 +1404,7 @@
   "g1 Economia": "ok: 100 itens, 0 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 8 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
-  "ge": "ok: 100 itens, 64 nas últimas 10 h",
+  "ge": "ok: 100 itens, 65 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 8 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 12 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 14 nas últimas 10 h",
@@ -1344,7 +1421,7 @@
   "Estadão Internacional": "ok: 20 itens, 4 nas últimas 10 h",
   "O Globo": "ok: 100 itens, 41 nas últimas 10 h",
   "Valor Econômico": "ok: 100 itens, 16 nas últimas 10 h",
-  "Exame": "ok: 25 itens, 22 nas últimas 10 h",
+  "Exame": "ok: 25 itens, 21 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 5 nas últimas 10 h",
   "DW Brasil": "ok: 62 itens, 13 nas últimas 10 h",
