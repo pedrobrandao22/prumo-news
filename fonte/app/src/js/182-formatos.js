@@ -45,16 +45,11 @@ function ft182Tour(t){if(typeof t!=="string")return t;if(ft182Esc("enquete"))t=t
   if(ft182Esc("deperto"))t=t.replace(": comentários, relatos do que viram e análises.",": comentários e opiniões.");return t}
 try{if(ft182Esc("giro")){const c=NT124_TIPOS.find(t=>t[0]==="curtidas");if(c)c[2]="Nos seus posts e comentários (agrupadas)"}}catch(e){}
 
-if(FT182_EM1MIN){
-/* sem "Em 5 min": a bolinha some (CSS) e a lista vazia tira o "Em 5 min" da sequência dos giros de notícia */
-cincoLista=function(){return []};
-abrir5min=function(){try{if($("#layer").innerHTML)closeLayer()}catch(e){}go("capa");try{scrollTo({top:0,behavior:"smooth"})}catch(e){}};
-{const _ia182=igAbrir;igAbrir=function(sec){if(sec==="_5min"){abrir5min();return}return _ia182.apply(this,arguments)}}
-}
+/* sem "Em 5 min": a bolinha some (CSS) e a lista vazia tira o "Em 5 min" da sequência dos giros de notícia.
+   25/12 (enxugar): cincoLista, abrir5min e igAbrir olham FT182_EM1MIN dentro delas (055 e 021) */
 
 /* ===== 3. Quem noticiou: uma linha ===== */
-const ft182Esp0=espectroHTML;
-espectroHTML=function(){return ""};
+/* 25/12 (enxugar): ft182Esp0 mora no 158 e espectroHTML (vazia) no 006 */
 function ft182Faixa(es){const pos={esquerda:0,centro:1,publica:1,direita:2};const v=es.filter(e=>e in pos);if(v.length<2)return "";
   const ns=v.map(e=>pos[e]),a=Math.min.apply(null,ns),b=Math.max.apply(null,ns);
   if(a===b)return a===0?"só da esquerda":a===2?"só da direita":v.every(e=>e==="publica")?"só veículos públicos":"só do centro";

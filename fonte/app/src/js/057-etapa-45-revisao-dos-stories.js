@@ -13,8 +13,6 @@ document.addEventListener("visibilitychange",()=>{if(!ST||!$("#layer .story"))re
   else if(ST.pausouFundo){ST.pausouFundo=false;storyRetoma()}});
 /* "Em 5 min": mesmas notícias enquanto o story está aberto */
 var C5=null;
-{const _c5=cincoLista;cincoLista=function(){if(C5){const l=C5.map(pautaById).filter(Boolean);if(l.length)return l}const r=_c5.apply(this,arguments);if($("#layer .story")||(ST&&ST.sec==="_5min"))C5=r.map(p=>p.id);return r}}
-{const _ia45=igAbrir;igAbrir=function(sec){C5=null;if(sec==="_5min")C5=null;const r=_ia45.apply(this,arguments);if(sec==="_5min"&&ST&&ST.sec==="_5min")C5=ST.ids.slice();return r}}
 /* matéria aberta pelo story: ao fechar, volta ao mesmo story */
 var IG_VOLTA=null,IG_XMAT=0;
 document.addEventListener("click",e=>{if(e.target&&e.target.closest&&e.target.closest("#layer .mat [data-close],#layer .mat .mat-x,#layer .mat [data-voltar]"))IG_XMAT=Date.now()},true);
