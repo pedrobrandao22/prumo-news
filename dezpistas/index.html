@@ -885,7 +885,7 @@ function vGame(){
     const res=r.result||{};
     st=res.type==="win"?`<b>${esc(nm(res.by))}</b> acertou e andou ${res.pts} casas.${res.mpts?` O mediador ${esc(nm(r.med))} andou ${res.mpts}.`:""}`:res.type==="skip"?"A carta foi descartada.":"Ninguém acertou. Ninguém anda casas.";
     const nextMed=(r&&r.result&&r.result.type==="skip")&&S.order.includes(r.med)?r.med:S.order[(S.order.indexOf(r.med)+1)%S.order.length];
-    const canNext=mode==="local"||me===nextMed||(host&&(!isOnline(nextMed)||doneWait()));
+    const canNext=mode==="local"||me===nextMed||(host&&!isOnline(nextMed))||(!tv&&S.order.includes(me)&&doneWait());
     dock=canNext?`<div class="row"><button class="btn-gold" ${busyAI?"disabled":""} onclick="actNext(false)">Próxima carta</button>${sample?`<button ${busyAI?"disabled":""} onclick="actNext(true)">${busyAI?"Criando carta…":"Carta nova da IA"}</button>`:""}</div><p class="muted" style="font-size:.8rem;text-align:center">Próximo mediador: ${esc(nm(nextMed))}</p>`:`<p class="muted" style="text-align:center">Aguardando ${esc(nm(nextMed))} puxar a próxima carta.</p>`;
     const win=res.type==="win"?`<div class="shot ok"><div class="lbl">Chute certeiro</div><div class="who2">${avH(res.by)}${esc(nm(res.by))} chutou:</div><div class="txt2">“${esc(res.guess)}”</div><div class="verdict">Acertou! +${res.pts} casas</div></div>`:"";
     html+=win+`<div class="status"><span>${st}</span><span class="msg">${esc(S.msg||"")}</span></div>`+vRace(r)+vCard(r,false,true)+vHist(r);
@@ -1918,7 +1918,7 @@ setInterval(()=>{if(mode!=="online"||tv||!S||S.host!==me||S.status!=="playing")r
   else if(bad==="judge")commit(rp(endOrNext(r)));
   else commit(rp({pend:clearPend(r)}))},1500);
 /* 11. próxima carta: o próximo mediador puxa; o anfitrião só se ele sumir */
-let doneSeen={};function doneWait(){const k=S.cur;if(!doneSeen[k])doneSeen[k]=Date.now();return Date.now()-doneSeen[k]>15000}
+let doneSeen={};function doneWait(){const k=S.cur;if(!doneSeen[k])doneSeen[k]=Date.now();return Date.now()-doneSeen[k]>10000}
 /* 13. temas só pelo anfitrião */
 const _vOver13=vOver;vOver=function(){let h=_vOver13();if(mode==="online"&&S.host!==me)h=h.replace(/<button class="btn-sm" style="flex:0 0 auto" onclick="openThemes\(\)">[^<]*<\/button>/,"");return h};
 /* 15. anfitrião remove quem saiu, no lobby */
@@ -2032,6 +2032,15 @@ setInterval(()=>{if(mode!=="online"||tv||!S||S.host!==me||S.status!=="playing"||
 {const _vg25=vGame;vGame=function(){const g=_vg25();if(tv||innerWidth>=700||!g.html)return g;let k="";g.html=g.html.replace(/<div class="react">[\s\S]*?<\/div>/,m=>{k=m;return ""});if(k)g.html+=k;return g}}
 /* 26. desfazer depois de trocar o mediador não devolve a vez a quem virou mediador */
 {const _au26=actUndo;actUndo=function(){try{const r=R(),q=S.ud&&S.ud.prev&&S.ud.prev.rp;if(r&&q&&q.turn&&(q.turn===r.med||!S.order.includes(q.turn))){S=JSON.parse(JSON.stringify(S));const z=S.ud.prev.rp;z.turn=nextGuesser(r.med);if(z.phase!=="pick"&&z.phase!=="done"){z.phase="pick";z.pick=null;z.pend=Object.fromEntries(Object.keys(z.pend||{}).map(k=>[k,null]))}}}catch(e){}return _au26()}}
+/* 27. todos na mesma versão do app: quem está atrasado recarrega sozinho; botão de próxima carta nunca some */
+const DP_BUILD=202612251615;
+let x27w=false;setInterval(()=>{if(mode!=="online"||!S||S.status!=="playing"||view!=="game")return;const r=R();const w=!!(r&&r.phase==="done"&&doneWait());if(w!==x27w){x27w=w;render()}},1000);
+setInterval(()=>{if(mode!=="online"||!S||!S.names||!S.names[me]||!ref)return;const bv=+S.bv||0;
+  if(bv<DP_BUILD){if(!inflight)commit({bv:DP_BUILD});return}
+  if(bv<=DP_BUILD||!window.DP_SITE)return;
+  const a=document.activeElement;if(sheet||(a&&/INPUT|TEXTAREA/.test(a.tagName)&&a.value)||inflight)return;
+  let n=0;try{n=+(sessionStorage.getItem("dp_rl"+bv)||0);sessionStorage.setItem("dp_rl"+bv,n+1)}catch(e){n=9}
+  if(n>=2)return;location.replace(location.pathname+"?v="+bv+"."+n+"#"+code)},3000);
 /* ===================== INÍCIO ===================== */
 drafts.nm=store.get("dp_name")||"";
 db=undefined;render();
