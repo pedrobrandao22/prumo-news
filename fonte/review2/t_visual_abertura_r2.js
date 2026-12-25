@@ -35,5 +35,8 @@ const PROPS = ['display', 'position', 'visibility', 'opacity', 'color', 'backgro
     if (capa) await p.addInitScript(() => { try { localStorage.setItem('prumo-teste-capa', '1') } catch (e) {} });
     await p.addInitScript(() => { document.addEventListener('DOMContentLoaded', () => { window.__noDCL = { ok: window.__visualOk, folha: [...document.styleSheets].some(s => s.ownerNode && s.ownerNode.getAttribute && s.ownerNode.getAttribute('data-vis') === 't'), cls: document.documentElement.classList.contains('vis-ok') } }) });
     await p.goto(url, { waitUntil: 'load' }); await sleep(1500); const r = await p.evaluate(() => window.__noDCL);
+    // 24/12 noite: o completo vem DEPOIS do visual da abertura (ordem original das regras); antes dele, o × das folhas saía do lugar
+    const ordem = await p.evaluate(() => { const t = document.querySelector('link[data-vis="t"]'), a = [...document.querySelectorAll('style[data-vis="a"]')]; return !!t && a.length > 0 && a.every(x => x.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING) });
+    ok(ordem, `${nome}: o visual completo entra depois do visual da abertura, na ordem original`);
     ok(r && r.ok && r.folha && r.cls, `${nome}: o visual completo já está aplicado quando a página termina de ser lida`, JSON.stringify(r)); await ctx.close() }
   const R = U.resumo(); console.log(`\nRESUMO t_visual_abertura_r2: ${R.OKS} ok, ${R.FALHAS} falhas`); await b.close(); srv && srv.kill && srv.kill(); process.exit(R.FALHAS ? 1 : 0) })().catch(e => { console.error(e); process.exit(2) });
