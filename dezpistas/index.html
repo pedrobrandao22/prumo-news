@@ -359,11 +359,11 @@ body.tv .tile{aspect-ratio:auto;height:46px}
 
 <div id="app"></div>
 <div id="dock" class="dock" hidden><div class="dock-in" id="dockIn"></div></div>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"></script>
 <script>
 /* Dez Pistas no site do Prumo: liga o jogo ao Supabase do Prumo (tabela dp_docs + Realtime), sem login.
    Oferece ao jogo a mesma interface que ele usava dentro do Claude (window.claude.use("db"|"user"|"room"|"downloads")). */
+window.DP_SITE=true;
 (function(){
   const URL_SB="https://kkzcljusiotoklldaupg.supabase.co", KEY="sb_publishable_s1mSA4gcb2qs6kVRZYQZ-g_BsvwvdIA";
   const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -375,6 +375,12 @@ body.tv .tile{aspect-ratio:auto;height:46px}
   const rid=()=>Date.now().toString(36)+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>(b%36).toString(36)).join("");
   const err=(e)=>{const x=new Error((e&&e.message)||"erro");x.code=(e&&/permission|row-level|policy/i.test(e.message||""))?"invalid_argument":"upstream_error";return x};
   let chanN=0;
+  /* celular volta do bloqueio / rede cai: recarrega o que está aberto e confere de tempos em tempos */
+  const live=new Set();
+  const kick=()=>{try{const rt=sb&&sb.realtime;if(rt&&rt.isConnected&&!rt.isConnected())rt.connect()}catch(e){}live.forEach(x=>{x.last=Date.now();x.load()})};
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)kick()});
+  addEventListener("online",kick);addEventListener("pageshow",e=>{if(e.persisted)kick()});
+  setInterval(()=>{if(document.hidden)return;const t=Date.now();live.forEach(x=>{if(t-x.last>x.every){x.last=t;x.load()}})},2000);
   function docRef(path){
     return {
       id:path.split("/").pop(),
@@ -382,14 +388,16 @@ body.tv .tile{aspect-ratio:auto;height:46px}
       async set(d){const {error}=await client().from("dp_docs").upsert({path,coll:collOf(path),data:d,updated_at:new Date().toISOString()});if(error)throw err(error)},
       async update(p){const {error}=await client().rpc("dp_update",{p_path:path,p_patch:p});if(error)throw err(error)},
       async delete(){const {error}=await client().from("dp_docs").delete().eq("path",path);if(error)throw err(error)},
-      onSnapshot(fn,onErr){let alive=true,ver=0;
-        const load=async()=>{const v=++ver;try{const s=await this.get();if(alive&&v===ver)fn(s)}catch(e){if(alive&&onErr)onErr(e)}};
+      onSnapshot(fn,onErr){let alive=true,ver=0,lastJ=null,fails=0;
+        const deliver=s=>{const j=JSON.stringify(s.data()===undefined?null:s.data());if(j===lastJ)return;lastJ=j;fn(s)};
+        const load=async()=>{const v=++ver;try{const s=await this.get();fails=0;if(alive&&v===ver)deliver(s)}catch(e){if(alive&&onErr&&++fails>=3)onErr(e)}};
+        const reg={load,last:Date.now(),every:7000};live.add(reg);
         const ch=client().channel("dpdoc-"+(++chanN)+"-"+rid()).on("postgres_changes",{event:"*",schema:"public",table:"dp_docs",filter:"path=eq."+path},pl=>{
-          if(!alive)return;if(pl.eventType==="DELETE"){ver++;fn(snap(path,null));return}
-          const d=pl.new&&pl.new.data;if(d&&typeof d==="object"){ver++;fn(snap(path,d))}else load()})
+          if(!alive)return;reg.last=Date.now();if(pl.eventType==="DELETE"){ver++;deliver(snap(path,null));return}
+          const d=pl.new&&pl.new.data;if(d&&typeof d==="object"){ver++;deliver(snap(path,d))}else load()})
           .subscribe(st=>{if(st==="SUBSCRIBED")load();else if((st==="CHANNEL_ERROR"||st==="TIMED_OUT")&&alive)load()});
         load();
-        return ()=>{alive=false;try{client().removeChannel(ch)}catch(e){}}}
+        return ()=>{alive=false;live.delete(reg);try{client().removeChannel(ch)}catch(e){}}}
     }}
   function snap(path,data){return {id:path.split("/").pop(),exists:data!=null,data:()=>data==null?undefined:JSON.parse(JSON.stringify(data))}}
   function query(coll,ord,lim){
@@ -400,10 +408,11 @@ body.tv .tile{aspect-ratio:auto;height:46px}
       orderBy(f,dir){return query(coll,{f,dir},lim)},
       limit(n){return query(coll,ord,n)},
       get:run,
-      onSnapshot(fn,onErr){let alive=true,t=null;const load=async()=>{try{const r=await run();if(alive)fn(r)}catch(e){if(alive&&onErr)onErr(e)}};
-        const ch=client().channel("dpcol-"+(++chanN)+"-"+rid()).on("postgres_changes",{event:"*",schema:"public",table:"dp_docs",filter:"coll=eq."+coll},()=>{clearTimeout(t);t=setTimeout(load,120)})
+      onSnapshot(fn,onErr){let alive=true,t=null,lastJ=null;const load=async()=>{try{const r=await run();const j=JSON.stringify(r.docs.map(d=>[d.id,d.data()]));if(alive&&j!==lastJ){lastJ=j;fn(r)}}catch(e){if(alive&&onErr)onErr(e)}};
+        const reg={load,last:Date.now(),every:12000};live.add(reg);
+        const ch=client().channel("dpcol-"+(++chanN)+"-"+rid()).on("postgres_changes",{event:"*",schema:"public",table:"dp_docs",filter:"coll=eq."+coll},()=>{reg.last=Date.now();clearTimeout(t);t=setTimeout(load,120)})
           .subscribe(st=>{if(st==="SUBSCRIBED")load()});
-        load();return ()=>{alive=false;try{client().removeChannel(ch)}catch(e){}}},
+        load();return ()=>{alive=false;live.delete(reg);try{client().removeChannel(ch)}catch(e){}}},
       async add(d){const path=coll+"/"+rid();const {error}=await client().from("dp_docs").insert({path,coll,data:d});if(error)throw err(error);return docRef(path)},
       doc(id){return docRef(coll+"/"+id)}
     }}
@@ -434,6 +443,7 @@ body.tv .tile{aspect-ratio:auto;height:46px}
 })();
 
 </script>
+
 <script>
 /* ===================== CARTAS ===================== */
 const CATS={P:{n:"Pessoa",say:"Eu sou uma pessoa…",c:"var(--P)"},L:{n:"Lugar",say:"Eu sou um lugar…",c:"var(--L)"},C:{n:"Coisa",say:"Eu sou uma coisa…",c:"var(--C)"},A:{n:"Ano",say:"Eu sou um ano…",c:"var(--A)"},E:{n:"Esporte",say:"Eu sou do esporte…",c:"var(--E)",x:1},F:{n:"Comida",say:"Eu sou de comer ou beber…",c:"var(--F)",x:1},M:{n:"Música & TV",say:"Eu sou da música ou da TV…",c:"var(--M)",x:1}};
@@ -1916,6 +1926,35 @@ function allowedLv(){const L=S&&S.cfg&&Array.isArray(S.cfg.levels)?S.cfg.levels.
 function clampLv(w){if(!w)return w;const L=allowedLv();const pref={k:["f","m","d"],f:["f","m","d"],m:["m","f","d"],d:["d","m","f"]}[w]||["m","f","d"];const g=pref.find(x=>L.includes(x));return w==="k"&&g==="f"?"k":g}
 {const _pf15=pickFor;pickFor=function(deck,pos,want){return _pf15(deck,pos,clampLv(want))}}
 {const _cp15=cardPool;cardPool=function(cfg){const base=_cp15(cfg);if(!(cfg&&cfg.byAge))return base;const L=Array.isArray(cfg.levels)&&cfg.levels.length?cfg.levels:["f","m","d"];const f=base.filter(i=>L.includes(lvlOf(i)));return f.length?f:base}}
+/* 16. partidas reais: quem cai não trava o jogo, e quem volta não vira outro jogador */
+const x16off=u=>mode==="online"&&roomReady&&u&&u!==me&&everOnline.has(u)&&!online.has(u);
+const x16since={};
+function x16gone(u,ms){if(!x16off(u)){delete x16since[u];return false}x16since[u]=x16since[u]||Date.now();return Date.now()-x16since[u]>ms}
+setInterval(()=>{if(mode!=="online"||tv||!S||!S.order||!roomReady)return;
+  /* anfitrião caiu: o primeiro jogador conectado assume */
+  if(S.host&&S.host!==me&&x16gone(S.host,25000)){const first=S.order.find(u=>u===me||online.has(u));if(first===me){delete x16since[S.host];commit({host:me,msg:`${nm(S.host)} saiu. ${nm(me)} agora cuida da partida.`});return}}
+  if(S.status!=="playing"||S.host!==me)return;const r=R();if(!r||r.phase==="done")return;
+  /* mediador caiu com chute esperando conferência: outro jogador assume a carta */
+  const waiting=r.phase==="judge"||Object.values(r.pend||{}).some(Boolean);
+  if(waiting&&x16gone(r.med,20000)){const pendBy=new Set(Object.values(r.pend||{}).filter(Boolean).map(g=>g.u));
+    const cand=S.order.filter(u=>u!==r.med&&u!==r.turn&&(u===me||online.has(u)));const nu=cand.find(u=>!pendBy.has(u))||cand[0];
+    if(nu){const old=r.med;delete x16since[old];commit({msg:`${nm(old)} saiu. ${nm(nu)} assumiu como mediador desta carta.`,...rp({med:nu,tokens:{[nu]:null}})})}}
+},3000);
+/* entrar de novo com o mesmo nome: no site, volta para o mesmo lugar */
+const x16norm=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase();
+let x16skipDup=false;
+const _joinGame16=joinGame;joinGame=async function(){
+  const name=(drafts.nm||"").trim(),c=(drafts.jc||"").trim().toUpperCase();
+  if(!x16skipDup&&db&&me&&name&&c.length===4){try{const s=await db.doc("games/"+c).get();if(s.exists){const d=s.data()||{};const names=d.names||{};
+    if(!names[me]){const u2=Object.keys(names).find(u=>u!==me&&x16norm(names[u])===x16norm(name));
+      if(u2){const inGame=(d.order||[]).includes(u2)||d.status==="lobby";
+        if(window.DP_SITE&&inGame){openSheet(`<div class="eyebrow">Partida ${esc(c)}</div><p style="font-weight:600;font-size:1.05rem">Já tem <b>${esc(names[u2])}</b> nesta partida. É você voltando?</p><p class="muted" style="font-size:.9rem">Se for você, o app te coloca de volta no seu lugar, com seus pontos.</p><button class="btn-gold" onclick="x16reclaim('${u2}','${c}')">Sim, sou eu</button><button onclick="x16other()">Não, sou outra pessoa</button>`);return}
+        x16other(true);return}}}}catch(e){}}
+  x16skipDup=false;return _joinGame16()};
+function x16reclaim(u,c){if(!/^u_[\w-]{10,40}$/.test(u))return;try{localStorage.setItem("dp_uid",u);localStorage.setItem("dp_last",c)}catch(e){}location.hash=c;location.reload()}
+function x16other(silent){closeSheet();const base=(drafts.nm||"").trim();drafts.nm=base+" 2";try{store.set("dp_name",drafts.nm)}catch(e){}if(!silent)toast(`Você vai entrar como ${drafts.nm}.`);x16skipDup=true;joinGame()}
+/* voltar ao app depois de bloquear o celular: redesenha na hora */
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S)setTimeout(render,300)});
 /* ===================== INÍCIO ===================== */
 drafts.nm=store.get("dp_name")||"";
 db=undefined;render();
