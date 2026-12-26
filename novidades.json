@@ -1,20 +1,51 @@
 {
- "gerado": "2026-12-26T09:22-03:00",
+ "gerado": "2026-12-26T09:33-03:00",
  "desde": "2026-12-26T06:42-03:00",
  "feed_atualizado_em": "2026-12-26T09:12:00-03:00",
  "resumo": {
-  "manchetes": 215,
-  "assuntos_novos_relevantes": 2,
-  "assuntos_novos": 163,
+  "manchetes": 226,
+  "assuntos_novos_relevantes": 3,
+  "assuntos_novos": 175,
   "pautas_com_novidade": 10,
-  "pautas_com_novidade_3_fontes": 3,
+  "pautas_com_novidade_3_fontes": 2,
   "pautas_com_relatos": 12,
-  "acionar_itens": 1,
+  "acionar_itens": 2,
   "ja_avaliados": 0
  },
  "acionar": true,
- "acionar_motivo": "assunto novo: 3 veículos em 90 min (economia) — hoje só breve",
+ "acionar_motivo": "pauta principal incendio-casa-repouso-porto-belo-sc sem atualização há 3 h e 3 veículos com relatos novos; assunto novo: 3 veículos em 90 min (economia) — hoje só breve",
  "acionar_itens": [
+  {
+   "tipo": "pauta",
+   "pid": "incendio-casa-repouso-porto-belo-sc",
+   "titulo": "Incêndio em lar de idosos deixa ao menos 14 mortos em Santa Catarina",
+   "n_fontes": 3,
+   "motivo": "pauta principal incendio-casa-repouso-porto-belo-sc sem atualização há 3 h e 3 veículos com relatos novos",
+   "acao": "atualiza: incendio-casa-repouso-porto-belo-sc",
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Incêndio em lar de idosos deixa ao menos 14 mortos em Santa Catarina",
+     "url": "https://www.infomoney.com.br/mercados/incendio-em-lar-de-idosos-deixa-ao-menos-14-mortos-em-santa-catarina/",
+     "hora": "26/12 09h08",
+     "lide": "Fogo consumiu a Casa de Repouso Lírio do Campo em Porto Belo, no litoral norte de Santa Catarina; incêndio foi controlado, mas há risco de desabamento"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Veja o que se sabe sobre incêndio em casa de repouso que deixou 14 mortos em SC",
+     "url": "https://www.cnnbrasil.com.br/nacional/sul/sc/veja-o-que-se-sabe-sobre-incendio-em-casa-de-repouso-que-deixou-14-mortos-em-sc/",
+     "hora": "26/12 07h30",
+     "lide": "Tragédia ocorreu em Porto Belo, no litoral catarinense, na noite de Natal; sete pessoas foram resgatadas com vida e encaminhadas a hospitais"
+    },
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Incêndio deixa 14 mortos em casa de repouso no litoral norte de SC",
+     "url": "https://iclnoticias.com.br/incendio-mata-14-pessoas-casa-repousosc/",
+     "hora": "26/12 07h12",
+     "lide": "Incêndio em casa de repouso em Porto Belo (SC) mata 14 pessoas e deixa oito resgatadas com vida na noite de Natal"
+    }
+   ]
+  },
   {
    "tipo": "novo",
    "titulo": "Grupo Roupa Nova anuncia aposentadoria após 50 anos de carreira",
@@ -64,6 +95,40 @@
  ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
+  {
+   "assunto": "Como será a investigação para descobrir causa do incêndio que matou 14 em lar de idosos em SC",
+   "secao": "brasil",
+   "n_fontes": 3,
+   "fontes": [
+    "bbc",
+    "g1",
+    "icl"
+   ],
+   "ja_e_breve": true,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Como será a investigação para descobrir causa do incêndio que matou 14 em lar de idosos em SC",
+     "url": "https://g1.globo.com/sc/santa-catarina/noticia/2026/12/26/como-sera-investigacao-causa-incendio-14-mortos-lar-de-idosos.ghtml",
+     "hora": "26/12 08h46"
+    },
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Imagens mostram como ficou lar de idosos após incêndio que matou 14 pessoas em SC",
+     "url": "https://iclnoticias.com.br/imagens-mostram-como-ficou-lar-de-idosos/",
+     "hora": "26/12 08h36"
+    },
+    {
+     "veiculo": "BBC News Brasil",
+     "titulo": "Incêndio em lar de idosos em Santa Catarina: seis das 14 vítimas são identificadas",
+     "url": "https://www.bbc.com/portuguese/articles/cmx22y01ke2lo?at_medium=RSS&at_campaign=rss",
+     "hora": "26/12 07h42"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-26T08:46-03:00"
+  },
   {
    "assunto": "Grupo Roupa Nova anuncia aposentadoria após 50 anos de carreira",
    "secao": "economia",
@@ -159,6 +224,34 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-26T09:19-03:00"
+  },
+  {
+   "assunto": "AO VIVO: assista à entrevista coletiva sobre a tragédia que deixou 14 idosos mortos em Porto Belo, SC",
+   "secao": "brasil",
+   "n_fontes": 2,
+   "fontes": [
+    "g1",
+    "oglobo"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "AO VIVO: assista à entrevista coletiva sobre a tragédia que deixou 14 idosos mortos em Porto Belo, SC",
+     "url": "https://g1.globo.com/sc/santa-catarina/ao-vivo/ao-vivo-assista-a-entrevista-coletiva-sobre-a-tragedia-que-deixou-14-idosos-mortos-em-porto-belo-sc.ghtml",
+     "hora": "26/12 09h20"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Comandante dos bombeiros sobre fogo que deixou 14 mortos em lar de idosos em SC: 'Se propagou muito rápido'",
+     "url": "https://oglobo.globo.com/brasil/noticia/2026/12/26/comandante-dos-bombeiros-sobre-incendio-que-deixou-14-mortos-em-sc-fogo-se-propagou-muito-rapido.ghtml",
+     "hora": "26/12 08h38"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-26T09:20-03:00",
+   "lixo": true
   },
   {
    "assunto": "Ataque do Boko Haram mata 56 soldados no Chade; cerca de 200 integrantes do grupo também morrem",
@@ -387,6 +480,33 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-26T08:39-03:00"
+  },
+  {
+   "assunto": "Objeto abatido na Finlândia era míssil de cruzeiro russo, diz presidente do país",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "estadao",
+    "im"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Objeto abatido na Finlândia era míssil de cruzeiro russo, diz presidente do país",
+     "url": "https://www.infomoney.com.br/mundo/objeto-abatido-na-finlandia-era-missil-de-cruzeiro-russo-diz-presidente-do-pais/",
+     "hora": "26/12 09h25"
+    },
+    {
+     "veiculo": "Estadão Internacional",
+     "titulo": "Presidente da Finlândia diz que objeto abatido era míssil de cruzeiro russo",
+     "url": "https://www.estadao.com.br/internacional/presidente-da-finlandia-diz-que-objeto-abatido-era-missil-de-cruzeiro-russo-npr/",
+     "hora": "26/12 07h35"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-26T09:25-03:00"
   },
   {
    "assunto": "Paul McCartney, Jão, Madonna e mais: os dez melhores discos de 2026",
@@ -670,6 +790,26 @@
    "ultima_iso": "2026-12-26T09:12-03:00"
   },
   {
+   "assunto": "Aquário de Cuiabá funciona neste fim de semana com visitas livres e guiadas",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Aquário de Cuiabá funciona neste fim de semana com visitas livres e guiadas",
+     "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/26/aquario-de-cuiaba-funciona-neste-fim-de-semana-com-visitas-livres-e-guiadas.ghtml",
+     "hora": "26/12 09h28"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-26T09:28-03:00"
+  },
+  {
    "assunto": "Assista aos telejornais da TV Bahia",
    "secao": "esportes",
    "n_fontes": 1,
@@ -709,89 +849,21 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-26T09:07-03:00"
-  },
-  {
-   "assunto": "Atendimento domiciliar ganha espaço e movimenta R$ 12 bilhões",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "veja"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Veja",
-     "titulo": "Atendimento domiciliar ganha espaço e movimenta R$ 12 bilhões",
-     "url": "https://veja.abril.com.br/coluna/bem-estar/atendimento-domiciliar-ganha-espaco-e-movimenta-r-12-bilhoes/",
-     "hora": "26/12 08h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-26T08:00-03:00"
-  },
-  {
-   "assunto": "Ativos descontados abrem oportunidades para investir em 2027",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Ativos descontados abrem oportunidades para investir em 2027",
-     "url": "https://valor.globo.com/publicacoes/especiais/tendencias-do-futuro/noticia/2026/12/26/ativos-descontados-abrem-oportunidades-para-investir-em-2027.ghtml",
-     "hora": "26/12 09h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-26T09:00-03:00"
-  },
-  {
-   "assunto": "Banco do Brasil passa a vender chip virtual dos Correios; veja os preços",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "ex"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "Banco do Brasil passa a vender chip virtual dos Correios; veja os preços",
-     "url": "https://exame.com/tecnologia/examelab/banco-brasil-esim-correios-precos/",
-     "hora": "26/12 08h55"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-26T08:55-03:00"
-  },
-  {
-   "assunto": "Bebê de 1 ano e seis meses morre afogada em piscina na Bahia",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Bebê de 1 ano e seis meses morre afogada em piscina na Bahia",
-     "url": "https://g1.globo.com/ba/feira-de-santana-regiao/noticia/2026/12/26/bebe-morre-afogada-em-piscina-na-bahia.ghtml",
-     "hora": "26/12 09h18"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-26T09:18-03:00"
   }
  ],
  "em_pautas": {
+  "datafolha-avaliacao-congresso-negativa-32": {
+   "secao": "politica",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Datafolha: 32% dos brasileiros tem avaliação negativa do Congresso",
+     "url": "https://iclnoticias.com.br/datafolha-avaliacao-negativa-congresso/",
+     "hora": "26/12 07h06"
+    }
+   ]
+  },
   "incendio-casa-repouso-porto-belo-sc": {
    "secao": "brasil",
    "n_fontes": 5,
@@ -801,24 +873,6 @@
      "titulo": "Incêndio em lar de idosos deixa ao menos 14 mortos em Santa Catarina",
      "url": "https://www.infomoney.com.br/mercados/incendio-em-lar-de-idosos-deixa-ao-menos-14-mortos-em-santa-catarina/",
      "hora": "26/12 09h08"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Como será a investigação para descobrir causa do incêndio que matou 14 em lar de idosos em SC",
-     "url": "https://g1.globo.com/sc/santa-catarina/noticia/2026/12/26/como-sera-investigacao-causa-incendio-14-mortos-lar-de-idosos.ghtml",
-     "hora": "26/12 08h46"
-    },
-    {
-     "veiculo": "ICL Notícias",
-     "titulo": "Imagens mostram como ficou lar de idosos após incêndio que matou 14 pessoas em SC",
-     "url": "https://iclnoticias.com.br/imagens-mostram-como-ficou-lar-de-idosos/",
-     "hora": "26/12 08h36"
-    },
-    {
-     "veiculo": "BBC News Brasil",
-     "titulo": "Incêndio em lar de idosos deixa 14 mortos em Santa Catarina",
-     "url": "https://www.bbc.com/portuguese/articles/cmx22y01ke2lo?at_medium=RSS&at_campaign=rss",
-     "hora": "26/12 07h42"
     },
     {
      "veiculo": "Estadão Brasil",
@@ -837,24 +891,6 @@
      "titulo": "Veja o que se sabe sobre incêndio em casa de repouso que deixou 14 mortos em SC",
      "url": "https://www.cnnbrasil.com.br/nacional/sul/sc/veja-o-que-se-sabe-sobre-incendio-em-casa-de-repouso-que-deixou-14-mortos-em-sc/",
      "hora": "26/12 07h30"
-    },
-    {
-     "veiculo": "ICL Notícias",
-     "titulo": "Incêndio deixa 14 mortos em casa de repouso no litoral norte de SC",
-     "url": "https://iclnoticias.com.br/incendio-mata-14-pessoas-casa-repousosc/",
-     "hora": "26/12 07h12"
-    }
-   ]
-  },
-  "datafolha-avaliacao-congresso-negativa-32": {
-   "secao": "politica",
-   "n_fontes": 1,
-   "manchetes": [
-    {
-     "veiculo": "ICL Notícias",
-     "titulo": "Datafolha: 32% dos brasileiros tem avaliação negativa do Congresso",
-     "url": "https://iclnoticias.com.br/datafolha-avaliacao-negativa-congresso/",
-     "hora": "26/12 07h06"
     }
    ]
   },
@@ -906,9 +942,21 @@
     }
    ]
   },
+  "cuba-diaz-canel-inferno-invasao-eua": {
+   "secao": "mundo",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Saiba como é o USS Hershel “Woody” Williams, navio de guerra dos EUA avistado perto de Cuba",
+     "url": "https://www.cnnbrasil.com.br/internacional/saiba-como-e-o-uss-hershel-woody-williams-navio-de-guerra-dos-eua-avistado-perto-de-cuba/",
+     "hora": "26/12 08h00"
+    }
+   ]
+  },
   "nba-rodada-natal-lebron-21-jogo": {
    "secao": "esportes",
-   "n_fontes": 3,
+   "n_fontes": 2,
    "manchetes": [
     {
      "veiculo": "CNN Brasil",
@@ -927,24 +975,6 @@
      "titulo": "LeBron James e Bronny fazem história com primeiro duelo entre pai e filho na NBA",
      "url": "https://oglobo.globo.com/esportes/noticia/2026/12/26/lebron-james-e-bronny-fazem-historia-com-primeiro-duelo-entre-pai-e-filho-na-nba.ghtml",
      "hora": "26/12 08h10"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "LeBron James e Bronny protagonizam primeiro duelo entre pai e filho na NBA",
-     "url": "https://www.metropoles.com/esportes/lebron-james-e-bronny-protagonizam-primeiro-duelo-entre-pai-e-filho-na-nba",
-     "hora": "26/12 07h53"
-    }
-   ]
-  },
-  "cuba-diaz-canel-inferno-invasao-eua": {
-   "secao": "mundo",
-   "n_fontes": 1,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Saiba como é o USS Hershel “Woody” Williams, navio de guerra dos EUA avistado perto de Cuba",
-     "url": "https://www.cnnbrasil.com.br/internacional/saiba-como-e-o-uss-hershel-woody-williams-navio-de-guerra-dos-eua-avistado-perto-de-cuba/",
-     "hora": "26/12 08h00"
     }
    ]
   },
@@ -1020,7 +1050,7 @@
    "ultima": "26/12 08h00",
    "ultima_iso": "2026-12-26T08:00-03:00",
    "pauta_atualizada_em": "2026-12-26T06:52-03:00",
-   "horas_sem_atualizar": 2.5,
+   "horas_sem_atualizar": 2.7,
    "principal": true,
    "manchetes": [
     {
@@ -1043,7 +1073,7 @@
    "ultima": "26/12 08h33",
    "ultima_iso": "2026-12-26T08:33-03:00",
    "pauta_atualizada_em": "2026-12-26T06:52-03:00",
-   "horas_sem_atualizar": 2.5,
+   "horas_sem_atualizar": 2.7,
    "principal": true,
    "manchetes": [
     {
@@ -1076,7 +1106,7 @@
    "ultima": "26/12 08h46",
    "ultima_iso": "2026-12-26T08:46-03:00",
    "pauta_atualizada_em": "2026-12-25T18:48-03:00",
-   "horas_sem_atualizar": 14.6,
+   "horas_sem_atualizar": 14.8,
    "principal": false,
    "manchetes": [
     {
@@ -1097,7 +1127,7 @@
    "ultima": "26/12 08h55",
    "ultima_iso": "2026-12-26T08:55-03:00",
    "pauta_atualizada_em": "2026-12-23T10:48-03:00",
-   "horas_sem_atualizar": 70.6,
+   "horas_sem_atualizar": 70.8,
    "principal": false,
    "manchetes": [
     {
@@ -1120,7 +1150,7 @@
    "ultima": "26/12 08h36",
    "ultima_iso": "2026-12-26T08:36-03:00",
    "pauta_atualizada_em": "2026-12-26T06:52-03:00",
-   "horas_sem_atualizar": 2.5,
+   "horas_sem_atualizar": 2.7,
    "principal": true,
    "manchetes": [
     {
@@ -1153,7 +1183,7 @@
    "ultima": "26/12 06h00",
    "ultima_iso": "2026-12-26T06:00-03:00",
    "pauta_atualizada_em": "2026-12-24T13:54-03:00",
-   "horas_sem_atualizar": 43.5,
+   "horas_sem_atualizar": 43.7,
    "principal": false,
    "manchetes": [
     {
@@ -1174,7 +1204,7 @@
    "ultima": "26/12 08h44",
    "ultima_iso": "2026-12-26T08:44-03:00",
    "pauta_atualizada_em": "2026-12-25T18:48-03:00",
-   "horas_sem_atualizar": 14.6,
+   "horas_sem_atualizar": 14.8,
    "principal": false,
    "manchetes": [
     {
@@ -1201,7 +1231,7 @@
    "ultima": "26/12 07h06",
    "ultima_iso": "2026-12-26T07:06-03:00",
    "pauta_atualizada_em": "2026-12-25T14:48-03:00",
-   "horas_sem_atualizar": 18.6,
+   "horas_sem_atualizar": 18.8,
    "principal": false,
    "manchetes": [
     {
@@ -1222,7 +1252,7 @@
    "ultima": "26/12 08h14",
    "ultima_iso": "2026-12-26T08:14-03:00",
    "pauta_atualizada_em": "2026-12-25T20:25-03:00",
-   "horas_sem_atualizar": 13.0,
+   "horas_sem_atualizar": 13.1,
    "principal": false,
    "manchetes": [
     {
@@ -1244,7 +1274,7 @@
    "ultima": "26/12 08h12",
    "ultima_iso": "2026-12-26T08:12-03:00",
    "pauta_atualizada_em": "2026-12-25T21:13-03:00",
-   "horas_sem_atualizar": 12.2,
+   "horas_sem_atualizar": 12.3,
    "principal": false,
    "manchetes": [
     {
@@ -1262,19 +1292,18 @@
    ]
   },
   "incendio-casa-repouso-porto-belo-sc": {
-   "n": 4,
-   "n_fontes": 4,
+   "n": 3,
+   "n_fontes": 3,
    "fontes": [
-    "bbc",
     "cnn",
     "icl",
     "im"
    ],
-   "n_fontes_90min": 3,
+   "n_fontes_90min": 2,
    "ultima": "26/12 09h08",
    "ultima_iso": "2026-12-26T09:08-03:00",
    "pauta_atualizada_em": "2026-12-26T06:35-03:00",
-   "horas_sem_atualizar": 2.8,
+   "horas_sem_atualizar": 3.0,
    "principal": true,
    "manchetes": [
     {
@@ -1282,12 +1311,6 @@
      "titulo": "Incêndio em lar de idosos deixa ao menos 14 mortos em Santa Catarina",
      "url": "https://www.infomoney.com.br/mercados/incendio-em-lar-de-idosos-deixa-ao-menos-14-mortos-em-santa-catarina/",
      "hora": "26/12 09h08"
-    },
-    {
-     "veiculo": "BBC News Brasil",
-     "titulo": "Incêndio em lar de idosos deixa 14 mortos em Santa Catarina",
-     "url": "https://www.bbc.com/portuguese/articles/cmx22y01ke2lo?at_medium=RSS&at_campaign=rss",
-     "hora": "26/12 07h42"
     },
     {
      "veiculo": "CNN Brasil",
@@ -1315,7 +1338,7 @@
    "ultima": "26/12 09h12",
    "ultima_iso": "2026-12-26T09:12-03:00",
    "pauta_atualizada_em": "2026-12-26T05:12-03:00",
-   "horas_sem_atualizar": 4.2,
+   "horas_sem_atualizar": 4.4,
    "principal": false,
    "manchetes": [
     {
@@ -1649,14 +1672,14 @@
   "g1 Economia": "ok: 100 itens, 4 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 6 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
-  "ge": "ok: 100 itens, 30 nas últimas 10 h",
+  "ge": "ok: 100 itens, 32 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 1 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 2 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 6 nas últimas 10 h",
   "Folha Mundo": "ok: 100 itens, 3 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 0 nas últimas 10 h",
-  "InfoMoney": "ok: 10 itens, 8 nas últimas 10 h",
+  "InfoMoney": "ok: 10 itens, 9 nas últimas 10 h",
   "BBC News Brasil": "ok: 31 itens, 4 nas últimas 10 h",
   "Agência Senado": "ok: 15 itens, 0 nas últimas 10 h",
   "Agência Câmara": "ok: 20 itens, 0 nas últimas 10 h",
@@ -1664,7 +1687,7 @@
   "Estadão Economia": "ok: 20 itens, 1 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 3 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 5 nas últimas 10 h",
-  "O Globo": "ok: 100 itens, 82 nas últimas 10 h",
+  "O Globo": "ok: 100 itens, 83 nas últimas 10 h",
   "Valor Econômico": "ok: 100 itens, 8 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 9 nas últimas 10 h",
@@ -1677,6 +1700,6 @@
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
   "CartaCapital": "ok: 20 itens, 8 nas últimas 10 h",
   "Brasil de Fato": "ok: 99 itens, 4 nas últimas 10 h",
-  "ICL Notícias": "ok: 10 itens, 5 nas últimas 10 h"
+  "ICL Notícias": "ok: 10 itens, 6 nas últimas 10 h"
  }
 }
