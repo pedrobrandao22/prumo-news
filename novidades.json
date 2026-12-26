@@ -1,40 +1,47 @@
 {
- "gerado": "2026-12-26T11:09-03:00",
+ "gerado": "2026-12-26T11:20-03:00",
  "desde": "2026-12-26T10:38-03:00",
- "feed_atualizado_em": "2026-12-26T10:51:00-03:00",
+ "feed_atualizado_em": "2026-12-26T11:13:00-03:00",
  "resumo": {
-  "manchetes": 44,
-  "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 38,
-  "pautas_com_novidade": 2,
-  "pautas_com_novidade_3_fontes": 1,
-  "pautas_com_relatos": 13,
+  "manchetes": 87,
+  "assuntos_novos_relevantes": 1,
+  "assuntos_novos": 71,
+  "pautas_com_novidade": 5,
+  "pautas_com_novidade_3_fontes": 2,
+  "pautas_com_relatos": 16,
   "acionar_itens": 1,
   "ja_avaliados": 2
  },
  "acionar": true,
- "acionar_motivo": "pauta principal caso-master sem atualização há 4.3 h e 2 veículos com relatos novos",
+ "acionar_motivo": "pauta caso-master: 4 veículos em 90 min depois da última atualização",
  "acionar_itens": [
   {
    "tipo": "pauta",
    "pid": "caso-master",
-   "titulo": "Fachin vai ouvir Mendonça antes de decidir sobre pedido da PGR para tirá-lo do caso Master",
-   "n_fontes": 2,
-   "motivo": "pauta principal caso-master sem atualização há 4.3 h e 2 veículos com relatos novos",
+   "titulo": "Master: Fachin dá 5 dias para Mendonça se manifestar sobre relatoria no STF",
+   "n_fontes": 4,
+   "motivo": "pauta caso-master: 4 veículos em 90 min depois da última atualização",
    "acao": "atualiza: caso-master",
    "manchetes": [
     {
-     "veiculo": "g1 Política",
-     "titulo": "Fachin vai ouvir Mendonça antes de decidir sobre pedido da PGR para tirá-lo do caso Master",
-     "url": "https://g1.globo.com/economia/blog/ana-flor/post/2026/12/26/fachin-vai-ouvir-mendonca-antes-de-decidir-sobre-pedido-da-pgr-para-tira-lo-do-caso-master.ghtml",
-     "hora": "26/12 11h06"
+     "veiculo": "Metrópoles",
+     "titulo": "Master: Fachin dá 5 dias para Mendonça se manifestar sobre relatoria no STF",
+     "url": "https://www.metropoles.com/brasil/master-fachin-da-5-dias-para-mendonca-se-manifestar-sobre-relatoria-no-stf",
+     "hora": "26/12 11h15",
+     "lide": "PGR sugeriu que a Presidência do STF reassuma a relatoria do Master. Mendonça terá 5 dias a partir de 7 de janeiro"
     },
     {
-     "veiculo": "Revista Oeste",
-     "titulo": "Fachin dá 5 dias a Mendonça para se manifestar sobre pedido de afastamento do caso Master",
-     "url": "https://revistaoeste.com/no-ponto/fachin-da-5-dias-a-mendonca-para-se-manifestar-sobre-pedido-de-afastamento-do-caso-master/",
-     "hora": "26/12 10h53",
-     "lide": "Presidente do STF estabeleceu 7 de janeiro como início do prazo para o ministro se pronunciar sobre a solicitação da PGR"
+     "veiculo": "O Globo",
+     "titulo": "Fachin manda Mendonça se manifestar sobre pedido de Gonet para mudar relatoria do caso Master",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/12/26/fachin-manda-mendonca-se-manifestar-sobre-pedido-de-gonet-para-mudar-relatoria-do-caso-master.ghtml",
+     "hora": "26/12 11h10",
+     "lide": "Procuradoria defende que presidente do STF reassuma imediatamente, em caráter provisório, a supervisão de todos os procedimentos relacionados ao banco"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Fachin dá prazo para Mendonça se manifestar sobre pedido da PGR para tirá-lo do caso Master",
+     "url": "https://g1.globo.com/economia/blog/ana-flor/post/2026/12/26/fachin-vai-ouvir-mendonca-antes-de-decidir-sobre-pedido-da-pgr-para-tira-lo-do-caso-master.ghtml",
+     "hora": "26/12 11h06"
     }
    ]
   }
@@ -42,16 +49,23 @@
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Grupo apoiado pelo Irã ameaça embaixada dos EUA em Bagdá e ‘pede distância’ a moradores",
+   "assunto": "Grupo armado apoiado pelo Irã alerta moradores para ficarem longe da Embaixada dos EUA no Iraque",
    "secao": "mundo",
-   "n_fontes": 2,
+   "n_fontes": 3,
    "fontes": [
+    "cnn",
     "jp",
     "valor"
    ],
    "ja_e_breve": false,
-   "relevante": false,
+   "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Grupo armado apoiado pelo Irã alerta moradores para ficarem longe da Embaixada dos EUA no Iraque",
+     "url": "https://www.cnnbrasil.com.br/internacional/grupo-armado-apoiado-pelo-ira-alerta-moradores-para-ficarem-longe-da-embaixada-dos-eua-no-iraque/",
+     "hora": "26/12 11h11"
+    },
     {
      "veiculo": "Jovem Pan",
      "titulo": "Grupo apoiado pelo Irã ameaça embaixada dos EUA em Bagdá e ‘pede distância’ a moradores",
@@ -65,8 +79,55 @@
      "hora": "26/12 10h42"
     }
    ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-26T11:11-03:00"
+  },
+  {
+   "assunto": "'Todos tinham uma limitação': lar atingido por incêndio com 14 mortos em SC abrigava idosos acamados",
+   "secao": "brasil",
+   "n_fontes": 2,
+   "fontes": [
+    "g1",
+    "met"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "'Todos tinham uma limitação': lar atingido por incêndio com 14 mortos em SC abrigava idosos acamados",
+     "url": "https://g1.globo.com/sc/santa-catarina/noticia/2026/12/26/lar-atingido-incendio-14-mortos-sc-abrigava-idosos-acamados.ghtml",
+     "hora": "26/12 11h11"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "SC: maioria dos idosos era acamada e todos tinham limitação de mobilidade",
+     "url": "https://www.metropoles.com/brasil/sc-maioria-dos-idosos-era-acamada-e-todos-tinham-limitacao-de-mobilidade",
+     "hora": "26/12 10h58"
+    }
+   ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-26T10:48-03:00"
+   "ultima_iso": "2026-12-26T11:11-03:00"
+  },
+  {
+   "assunto": "Acidentes em rodovias do Sul de Minas deixam adolescente morto e mulher ferida",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Acidentes em rodovias do Sul de Minas deixam adolescente morto e mulher ferida",
+     "url": "https://g1.globo.com/mg/sul-de-minas/noticia/2026/12/26/acidentes-de-transito.ghtml",
+     "hora": "26/12 11h10"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-26T11:10-03:00"
   },
   {
    "assunto": "Almoce primeiro, discuta depois",
@@ -89,6 +150,27 @@
    "ultima_iso": "2026-12-26T11:00-03:00"
   },
   {
+   "assunto": "Assista ao EPTV1",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Assista ao EPTV1",
+     "url": "https://g1.globo.com/sp/ribeirao-preto-franca/ao-vivo/eptv1.ghtml",
+     "hora": "26/12 11h09"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-26T11:09-03:00",
+   "lixo": true
+  },
+  {
    "assunto": "Athletico tenta a contratação do goleiro Gabriel Batista, do Botafogo",
    "secao": "esportes",
    "n_fontes": 1,
@@ -107,6 +189,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-26T11:04-03:00"
+  },
+  {
+   "assunto": "Atlético-MG aposta em dupla bilionária para o Mineiro",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Atlético-MG aposta em dupla bilionária para o Mineiro",
+     "url": "https://www.cnnbrasil.com.br/esportes/futebol/atletico-mineiro/atletico-mg-aposta-em-dupla-bilionaria-para-o-mineiro/",
+     "hora": "26/12 11h16"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-26T11:16-03:00"
   },
   {
    "assunto": "Atlético-PB e Nacional de Patos anunciam amistoso para a pré-temporada de 2027; confira",
@@ -209,6 +311,26 @@
    "ultima_iso": "2026-12-26T10:46-03:00"
   },
   {
+   "assunto": "Cidade paulista registra ventos de 117 km/h durante fortes tempestades geradas pelo calor",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Cidade paulista registra ventos de 117 km/h durante fortes tempestades geradas pelo calor",
+     "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/cidade-paulista-registra-ventos-de-117-km-h-durante-fortes-tempestades-geradas-pelo-calor/",
+     "hora": "26/12 11h05"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-26T11:05-03:00"
+  },
+  {
    "assunto": "Com previsão de 41°C, Rio de Janeiro registra 36°C já pela manhã",
    "secao": null,
    "n_fontes": 1,
@@ -229,6 +351,126 @@
    "ultima_iso": "2026-12-26T10:45-03:00"
   },
   {
+   "assunto": "Como o fim das bets no Brasil impactou a vida de apostadores",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "folha"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "Como o fim das bets no Brasil impactou a vida de apostadores",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/como-o-fim-das-bets-no-brasil-impactou-a-vida-de-apostadores.shtml",
+     "hora": "26/12 11h16"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-26T11:16-03:00"
+  },
+  {
+   "assunto": "Câmeras flagram manobras no Natal e polícia apreende 11 motos em Toritama; novo 'rolezinho' é monitorado para o Ano-Novo",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Câmeras flagram manobras no Natal e polícia apreende 11 motos em Toritama; novo 'rolezinho' é monitorado para o Ano-Novo",
+     "url": "https://g1.globo.com/pe/caruaru-regiao/noticia/2026/12/26/cameras-flagram-manobras-no-natal-e-policia-apreende-11-motos-em-toritama-novo-rolezinho-e-monitorado-para-o-ano-novo.ghtml",
+     "hora": "26/12 11h17"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-26T11:17-03:00"
+  },
+  {
+   "assunto": "De 'Whisky a Go-Go' a 'Dona': relembre 10 músicas que marcaram a carreira do Roupa Nova, que anunciou aposentadoria",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "De 'Whisky a Go-Go' a 'Dona': relembre 10 músicas que marcaram a carreira do Roupa Nova, que anunciou aposentadoria",
+     "url": "https://g1.globo.com/pop-arte/musica/noticia/2026/12/26/de-whisky-a-go-go-a-dona-relembre-10-musicas-que-marcaram-a-carreira-do-roupa-nova-que-anunciou-aposentadoria.ghtml",
+     "hora": "26/12 11h02"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-26T11:02-03:00"
+  },
+  {
+   "assunto": "De churros de café a sorvete de matchá: 8 lugares para provar sobremesas inusitadas",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "ex"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "De churros de café a sorvete de matchá: 8 lugares para provar sobremesas inusitadas",
+     "url": "https://exame.com/casual/lugares-para-provar-sobremesas-inusitadas/",
+     "hora": "26/12 11h09"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-26T11:09-03:00"
+  },
+  {
+   "assunto": "De “Homem-Aranha” a “Jogos Vorazes”: veja as maiores bilheterias de 2026",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "De “Homem-Aranha” a “Jogos Vorazes”: veja as maiores bilheterias de 2026",
+     "url": "https://www.cnnbrasil.com.br/pop/cinema/de-homem-aranha-a-jogos-vorazes-veja-as-maiores-bilheterias-de-2026/",
+     "hora": "26/12 11h07"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-26T11:07-03:00"
+  },
+  {
+   "assunto": "Dieguinho, promessa do Corinthians, vira alvo de clubes da Série A",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Dieguinho, promessa do Corinthians, vira alvo de clubes da Série A",
+     "url": "https://www.cnnbrasil.com.br/esportes/futebol/corinthians/dieguinho-promessa-do-corinthians-vira-alvo-de-clubes-da-serie-a/",
+     "hora": "26/12 11h10"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-26T11:10-03:00"
+  },
+  {
    "assunto": "Ele lavava pratos e hoje tem uma fortuna de R$ 704 bilhões",
    "secao": null,
    "n_fontes": 1,
@@ -247,6 +489,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-26T10:45-03:00"
+  },
+  {
+   "assunto": "Em meio à onda de calor, 175 cidades de MG têm alerta de chuva de granizo",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Em meio à onda de calor, 175 cidades de MG têm alerta de chuva de granizo",
+     "url": "https://www.metropoles.com/minas-gerais/em-meio-a-onda-de-calor-175-cidades-de-mg-tem-alerta-de-chuva-de-granizo",
+     "hora": "26/12 11h13"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-26T11:13-03:00"
   },
   {
    "assunto": "Entregador por app é rendido com faca no pescoço e tem moto roubada, em Goiás; vídeo",
@@ -309,6 +571,26 @@
    "ultima_iso": "2026-12-26T10:54-03:00"
   },
   {
+   "assunto": "Exército dos EUA instalou aplicativo chinês com falha de segurança comprometedora, diz especialista",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Exército dos EUA instalou aplicativo chinês com falha de segurança comprometedora, diz especialista",
+     "url": "https://www.cnnbrasil.com.br/internacional/exercito-dos-eua-instalou-aplicativo-chines-com-falha-de-seguranca-comprometedora-diz-especialista/",
+     "hora": "26/12 11h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-26T11:00-03:00"
+  },
+  {
    "assunto": "Família procura por adolescente desaparecido em Vassouras",
    "secao": null,
    "n_fontes": 1,
@@ -349,6 +631,26 @@
    "ultima_iso": "2026-12-26T10:46-03:00"
   },
   {
+   "assunto": "Fim do Roupa Nova: relembre a ligação da banda com Ayrton Senna",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Fim do Roupa Nova: relembre a ligação da banda com Ayrton Senna",
+     "url": "https://www.metropoles.com/entretenimento/fim-do-roupa-nova-relembre-a-ligacao-da-banda-com-ayrton-senna",
+     "hora": "26/12 11h13"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-26T11:13-03:00"
+  },
+  {
    "assunto": "Finlândia diz que objeto abatido é “provavelmente” míssil russo",
    "secao": "mundo",
    "n_fontes": 1,
@@ -367,290 +669,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-26T11:01-03:00"
-  },
-  {
-   "assunto": "Game Pass: o que fazer quando acabam as horas para jogar na nuvem do Xbox",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "ex"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "Game Pass: o que fazer quando acabam as horas para jogar na nuvem do Xbox",
-     "url": "https://exame.com/tecnologia/examelab/xbox-na-nuvem-o-que-conferir-antes-de-comprar-horas-ou-assinar-o-game-pass/",
-     "hora": "26/12 11h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-26T11:00-03:00"
-  },
-  {
-   "assunto": "Governo Lula encomenda pesquisa sobre saída de governador do Piauí para assumir MEC",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "gp"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Gazeta do Povo República",
-     "titulo": "Governo Lula encomenda pesquisa sobre saída de governador do Piauí para assumir MEC",
-     "url": "https://www.gazetadopovo.com.br/republica/lula-pesquisa-saida-governador-piaui-para-assumir-mec/",
-     "hora": "26/12 10h44"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-26T10:44-03:00",
-   "pid_provavel": "datafolha-expectativa-4-mandato-lula-recorde"
-  },
-  {
-   "assunto": "Homem morre afogado após pular de píer no Rio Tietê",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Homem morre afogado após pular de píer no Rio Tietê",
-     "url": "https://g1.globo.com/sp/sao-jose-do-rio-preto-aracatuba/noticia/2026/12/26/homem-morre-afogado-apos-pular-de-pier-no-rio-tiete.ghtml",
-     "hora": "26/12 10h50"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-26T10:50-03:00"
-  },
-  {
-   "assunto": "Homem é preso com revólver e munições em Resende",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Homem é preso com revólver e munições em Resende",
-     "url": "https://g1.globo.com/rj/sul-do-rio-costa-verde/noticia/2026/12/26/homem-e-preso-com-revolver-e-municoes-em-resende.ghtml",
-     "hora": "26/12 10h58"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-26T10:58-03:00"
-  },
-  {
-   "assunto": "Influenciadora denuncia agressão da companheira durante viagem a Salvador; suspeita foi presa",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Influenciadora denuncia agressão da companheira durante viagem a Salvador; suspeita foi presa",
-     "url": "https://g1.globo.com/ba/bahia/noticia/2026/12/26/influenciadora-denuncia-agressao-em-salvador.ghtml",
-     "hora": "26/12 10h51"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-26T10:51-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Influenciadora sul-africana Sbahle Mpisane, de 33 anos, é encontrada morta em Joanesburgo",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Influenciadora sul-africana Sbahle Mpisane, de 33 anos, é encontrada morta em Joanesburgo",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/26/influenciadora-sul-africana-sbahle-mpisane-de-33-anos-e-encontrada-morta-em-joanesburgo.ghtml",
-     "hora": "26/12 10h51"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-26T10:51-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Irmã se revolta e rebate após Coaf apontar repasse atípico de Deolane",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Irmã se revolta e rebate após Coaf apontar repasse atípico de Deolane",
-     "url": "https://www.metropoles.com/colunas/deixa-baixo/irma-se-revolta-e-rebate-apos-coaf-apontar-repasse-atipico-de-deolane",
-     "hora": "26/12 11h02"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-26T11:02-03:00"
-  },
-  {
-   "assunto": "Isadora Cruz desponta para ser a nova ‘namoradinha’ do Brasil",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "veja"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Veja",
-     "titulo": "Isadora Cruz desponta para ser a nova ‘namoradinha’ do Brasil",
-     "url": "https://veja.abril.com.br/coluna/veja-gente/isadora-cruz-desponta-para-ser-a-nova-namoradinha-do-brasil/",
-     "hora": "26/12 11h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-26T11:00-03:00"
-  },
-  {
-   "assunto": "Jornalista da equipe do governador eleito pelo TO é preso após furar bloqueio com caminhonete, diz polícia",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Jornalista da equipe do governador eleito pelo TO é preso após furar bloqueio com caminhonete, diz polícia",
-     "url": "https://g1.globo.com/to/tocantins/noticia/2026/12/26/jornalista-da-equipe-do-governador-eleito-pelo-to-e-preso-apos-furar-bloqueio-com-caminhonete-diz-policia.ghtml",
-     "hora": "26/12 10h58"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-26T10:58-03:00"
-  },
-  {
-   "assunto": "Lula escolhe economista ligado ao PT para assessoria no Planalto",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Lula escolhe economista ligado ao PT para assessoria no Planalto",
-     "url": "https://oantagonista.com.br/brasil/lula-escolhe-economista-ligado-ao-pt-para-assessoria-no-planalto/",
-     "hora": "26/12 10h51"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-26T10:51-03:00"
-  },
-  {
-   "assunto": "Museu a céu aberto mistura jardim botânico e obras gigantes a 60 quilômetros de Belo Horizonte e pede pelo menos dois dias em Brumadinho",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Museu a céu aberto mistura jardim botânico e obras gigantes a 60 quilômetros de Belo Horizonte e pede pelo menos dois dias em Brumadinho",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/museu-a-ceu-aberto-mistura-jardim-botanico-e-obras-gigantes-a-60-quilometros-de-belo-horizonte-e-pede-pelo-menos-dois-dias-em-brumadinho/",
-     "hora": "26/12 10h43"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-26T10:43-03:00"
-  },
-  {
-   "assunto": "Onda de frio no Japão obriga o cancelamento de 117 voos das principais cias. aéreas",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "im"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Onda de frio no Japão obriga o cancelamento de 117 voos das principais cias. aéreas",
-     "url": "https://www.infomoney.com.br/mundo/onda-de-frio-no-japao-obriga-o-cancelamento-de-117-voos-das-principais-cias-aereas/",
-     "hora": "26/12 11h04"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-26T11:04-03:00"
-  },
-  {
-   "assunto": "Os novos ares na relação entre Gilmar e Kassio",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "oeste"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Os novos ares na relação entre Gilmar e Kassio",
-     "url": "https://revistaoeste.com/no-ponto/os-novos-ares-na-relacao-entre-gilmar-e-kassio/",
-     "hora": "26/12 10h38"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-26T10:38-03:00"
-  },
-  {
-   "assunto": "Polícia diz que uma funcionária estava na casa de repouso de SC no momento do incêndio",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "folha"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Cotidiano",
-     "titulo": "Polícia diz que uma funcionária estava na casa de repouso de SC no momento do incêndio",
-     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/policia-diz-que-uma-funcionaria-estava-na-casa-de-repouso-de-sc-no-momento-do-incendio.shtml",
-     "hora": "26/12 10h42"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-26T10:42-03:00",
-   "pid_provavel": "incendio-casa-repouso-porto-belo-sc"
   }
  ],
  "em_pautas": {
@@ -674,8 +692,20 @@
   },
   "caso-master": {
    "secao": "politica",
-   "n_fontes": 3,
+   "n_fontes": 6,
    "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Master: Fachin dá 5 dias para Mendonça se manifestar sobre relatoria no STF",
+     "url": "https://www.metropoles.com/brasil/master-fachin-da-5-dias-para-mendonca-se-manifestar-sobre-relatoria-no-stf",
+     "hora": "26/12 11h15"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Fachin manda Mendonça se manifestar sobre pedido de Gonet para mudar relatoria do caso Master",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/12/26/fachin-manda-mendonca-se-manifestar-sobre-pedido-de-gonet-para-mudar-relatoria-do-caso-master.ghtml",
+     "hora": "26/12 11h10"
+    },
     {
      "veiculo": "Jovem Pan",
      "titulo": "Fachin dá prazo para Mendonça se manifestar sobre pedido de afastamento da PGR",
@@ -683,46 +713,158 @@
      "hora": "26/12 11h09"
     },
     {
-     "veiculo": "g1 Política",
-     "titulo": "Fachin vai ouvir Mendonça antes de decidir sobre pedido da PGR para tirá-lo do caso Master",
+     "veiculo": "g1",
+     "titulo": "Fachin dá prazo para Mendonça se manifestar sobre pedido da PGR para tirá-lo do caso Master",
      "url": "https://g1.globo.com/economia/blog/ana-flor/post/2026/12/26/fachin-vai-ouvir-mendonca-antes-de-decidir-sobre-pedido-da-pgr-para-tira-lo-do-caso-master.ghtml",
      "hora": "26/12 11h06"
+    }
+   ]
+  },
+  "incendio-casa-repouso-porto-belo-sc": {
+   "secao": "brasil",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Cilindros de oxigênio podem ter agravado incêndio que provocou 14 mortes em SC",
+     "url": "https://iclnoticias.com.br/cilindros-de-oxigenio-podem-ter-agravado/",
+     "hora": "26/12 11h12"
+    }
+   ]
+  },
+  "cuba-diaz-canel-inferno-invasao-eua": {
+   "secao": "mundo",
+   "n_fontes": 3,
+   "manchetes": [
+    {
+     "veiculo": "Folha Mundo",
+     "titulo": "Navio de guerra dos EUA é avistado na costa de Cuba em meio a temor de ação militar",
+     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/navio-de-guerra-dos-eua-e-avistado-na-costa-de-cuba-em-meio-a-temor-de-acao-militar.shtml",
+     "hora": "26/12 11h18"
     },
     {
-     "veiculo": "Revista Oeste",
-     "titulo": "Fachin dá 5 dias a Mendonça para se manifestar sobre pedido de afastamento do caso Master",
-     "url": "https://revistaoeste.com/no-ponto/fachin-da-5-dias-a-mendonca-para-se-manifestar-sobre-pedido-de-afastamento-do-caso-master/",
-     "hora": "26/12 10h53"
+     "veiculo": "Estadão Internacional",
+     "titulo": "Navio de guerra dos EUA é avistado perto da costa de Cuba em meio a possível ataque contra a ilha",
+     "url": "https://www.estadao.com.br/internacional/navio-de-guerra-dos-eua-e-avistado-perto-da-costa-de-cuba-em-meio-a-possivel-ataque-contra-a-ilha-npr/",
+     "hora": "26/12 11h15"
+    },
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "Navio de guerra dos EUA surge perto de Cuba em meio a tensões",
+     "url": "https://www.cartacapital.com.br/mundo/navio-de-guerra-dos-eua-surge-perto-de-cuba-em-meio-a-tensoes/",
+     "hora": "26/12 11h14"
+    }
+   ]
+  },
+  "datafolha-avaliacao-congresso-negativa-32": {
+   "secao": "politica",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Avaliação negativa do STF cai para 40%, diz Datafolha",
+     "url": "https://www.poder360.com.br/poder-justica/avaliacao-negativa-do-stf-cai-para-40-diz-datafolha/",
+     "hora": "26/12 11h14"
     }
    ]
   }
  },
  "novos_relatos": {
   "caso-master": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 4,
+   "n_fontes": 4,
    "fontes": [
     "g1",
-    "oeste"
+    "met",
+    "oeste",
+    "oglobo"
    ],
-   "n_fontes_90min": 2,
-   "ultima": "26/12 11h06",
-   "ultima_iso": "2026-12-26T11:06-03:00",
+   "n_fontes_90min": 4,
+   "ultima": "26/12 11h15",
+   "ultima_iso": "2026-12-26T11:15-03:00",
    "pauta_atualizada_em": "2026-12-26T06:52-03:00",
-   "horas_sem_atualizar": 4.3,
+   "horas_sem_atualizar": 4.5,
    "principal": true,
    "manchetes": [
     {
-     "veiculo": "g1 Política",
-     "titulo": "Fachin vai ouvir Mendonça antes de decidir sobre pedido da PGR para tirá-lo do caso Master",
+     "veiculo": "Metrópoles",
+     "titulo": "Master: Fachin dá 5 dias para Mendonça se manifestar sobre relatoria no STF",
+     "url": "https://www.metropoles.com/brasil/master-fachin-da-5-dias-para-mendonca-se-manifestar-sobre-relatoria-no-stf",
+     "hora": "26/12 11h15"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Fachin manda Mendonça se manifestar sobre pedido de Gonet para mudar relatoria do caso Master",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/12/26/fachin-manda-mendonca-se-manifestar-sobre-pedido-de-gonet-para-mudar-relatoria-do-caso-master.ghtml",
+     "hora": "26/12 11h10"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Fachin dá prazo para Mendonça se manifestar sobre pedido da PGR para tirá-lo do caso Master",
      "url": "https://g1.globo.com/economia/blog/ana-flor/post/2026/12/26/fachin-vai-ouvir-mendonca-antes-de-decidir-sobre-pedido-da-pgr-para-tira-lo-do-caso-master.ghtml",
      "hora": "26/12 11h06"
     },
     {
      "veiculo": "Revista Oeste",
-     "titulo": "Fachin dá 5 dias a Mendonça para se manifestar sobre pedido de afastamento do caso Master",
+     "titulo": "Master: Fachin dá 5 dias a Mendonça para se manifestar sobre pedido de afastamento",
      "url": "https://revistaoeste.com/no-ponto/fachin-da-5-dias-a-mendonca-para-se-manifestar-sobre-pedido-de-afastamento-do-caso-master/",
      "hora": "26/12 10h53"
+    }
+   ]
+  },
+  "lula-troca-chanceler-itamaraty": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "26/12 09h22",
+   "ultima_iso": "2026-12-26T09:22-03:00",
+   "pauta_atualizada_em": "2026-12-26T06:52-03:00",
+   "horas_sem_atualizar": 4.5,
+   "principal": true,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "O governo Lula e as subvenções aos combustíveis",
+     "url": "https://oglobo.globo.com/blogs/lauro-jardim/post/2026/12/o-governo-lula-e-as-subvencoes-aos-combustiveis.ghtml",
+     "hora": "26/12 09h22"
+    }
+   ]
+  },
+  "cuba-diaz-canel-inferno-invasao-eua": {
+   "n": 3,
+   "n_fontes": 3,
+   "fontes": [
+    "cc",
+    "estadao",
+    "folha"
+   ],
+   "n_fontes_90min": 3,
+   "ultima": "26/12 11h18",
+   "ultima_iso": "2026-12-26T11:18-03:00",
+   "pauta_atualizada_em": "2026-12-26T10:48-03:00",
+   "horas_sem_atualizar": 0.5,
+   "principal": true,
+   "manchetes": [
+    {
+     "veiculo": "Folha Mundo",
+     "titulo": "Navio de guerra dos EUA é avistado na costa de Cuba em meio a temor de ação militar",
+     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/navio-de-guerra-dos-eua-e-avistado-na-costa-de-cuba-em-meio-a-temor-de-acao-militar.shtml",
+     "hora": "26/12 11h18"
+    },
+    {
+     "veiculo": "Estadão Internacional",
+     "titulo": "Navio de guerra dos EUA é avistado perto da costa de Cuba em meio a possível ataque contra a ilha",
+     "url": "https://www.estadao.com.br/internacional/navio-de-guerra-dos-eua-e-avistado-perto-da-costa-de-cuba-em-meio-a-possivel-ataque-contra-a-ilha-npr/",
+     "hora": "26/12 11h15"
+    },
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "Navio de guerra dos EUA surge perto de Cuba em meio a tensões",
+     "url": "https://www.cartacapital.com.br/mundo/navio-de-guerra-dos-eua-surge-perto-de-cuba-em-meio-a-tensoes/",
+     "hora": "26/12 11h14"
     }
    ]
   },
@@ -739,7 +881,7 @@
    "ultima": "26/12 11h04",
    "ultima_iso": "2026-12-26T11:04-03:00",
    "pauta_atualizada_em": "2026-12-26T06:52-03:00",
-   "horas_sem_atualizar": 4.3,
+   "horas_sem_atualizar": 4.5,
    "principal": true,
    "manchetes": [
     {
@@ -779,7 +921,7 @@
    "ultima": "26/12 09h56",
    "ultima_iso": "2026-12-26T09:56-03:00",
    "pauta_atualizada_em": "2026-12-25T18:48-03:00",
-   "horas_sem_atualizar": 16.4,
+   "horas_sem_atualizar": 16.5,
    "principal": false,
    "manchetes": [
     {
@@ -806,7 +948,7 @@
    "ultima": "26/12 08h55",
    "ultima_iso": "2026-12-26T08:55-03:00",
    "pauta_atualizada_em": "2026-12-23T10:48-03:00",
-   "horas_sem_atualizar": 72.4,
+   "horas_sem_atualizar": 72.5,
    "principal": false,
    "manchetes": [
     {
@@ -814,27 +956,6 @@
      "titulo": "Preocupação com inflação sobe 8 pontos em um ano e chega a 32% dos brasileiros, diz pesquisa",
      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/preocupacao-com-inflacao-sobe-8-pontos-em-um-ano-e-chega-a-32-dos-brasileiros-diz-pesquisa/",
      "hora": "26/12 08h55"
-    }
-   ]
-  },
-  "pm-folga-morre-assalto-morumbi": {
-   "n": 1,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "26/12 10h12",
-   "ultima_iso": "2026-12-26T10:12-03:00",
-   "pauta_atualizada_em": "2026-12-24T06:35-03:00",
-   "horas_sem_atualizar": 52.6,
-   "principal": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "PM da reserva é morto a tiros após reagir a assalto dentro de casa",
-     "url": "https://www.metropoles.com/distrito-federal/na-mira/pm-da-reserva-e-morto-a-tiros-apos-reagir-a-assalto-dentro-de-casa",
-     "hora": "26/12 10h12"
     }
    ]
   },
@@ -850,7 +971,7 @@
    "ultima": "26/12 09h40",
    "ultima_iso": "2026-12-26T09:40-03:00",
    "pauta_atualizada_em": "2026-12-26T06:52-03:00",
-   "horas_sem_atualizar": 4.3,
+   "horas_sem_atualizar": 4.5,
    "principal": true,
    "manchetes": [
     {
@@ -873,6 +994,27 @@
     }
    ]
   },
+  "bolsa-familia-calendario-2027-quatro-dias": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "26/12 10h32",
+   "ultima_iso": "2026-12-26T10:32-03:00",
+   "pauta_atualizada_em": "2026-12-24T13:54-03:00",
+   "horas_sem_atualizar": 45.4,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Governo muda calendário do Bolsa Família e concentra pagamentos em quatro dias úteis em 2027",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/26/governo-muda-calendario-do-bolsa-familia-e-concentra-pagamentos-em-quatro-dias-uteis-em-2027.ghtml",
+     "hora": "26/12 10h32"
+    }
+   ]
+  },
   "trinidad-tobago-rompe-relacoes-cuba": {
    "n": 1,
    "n_fontes": 1,
@@ -883,7 +1025,7 @@
    "ultima": "26/12 10h31",
    "ultima_iso": "2026-12-26T10:31-03:00",
    "pauta_atualizada_em": "2026-12-25T01:28-03:00",
-   "horas_sem_atualizar": 33.7,
+   "horas_sem_atualizar": 33.9,
    "principal": false,
    "manchetes": [
     {
@@ -904,7 +1046,7 @@
    "ultima": "26/12 08h44",
    "ultima_iso": "2026-12-26T08:44-03:00",
    "pauta_atualizada_em": "2026-12-25T18:48-03:00",
-   "horas_sem_atualizar": 16.4,
+   "horas_sem_atualizar": 16.5,
    "principal": false,
    "manchetes": [
     {
@@ -922,18 +1064,25 @@
    ]
   },
   "datafolha-avaliacao-congresso-negativa-32": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
-    "icl"
+    "icl",
+    "p360"
    ],
    "n_fontes_90min": 1,
-   "ultima": "26/12 07h06",
-   "ultima_iso": "2026-12-26T07:06-03:00",
+   "ultima": "26/12 11h14",
+   "ultima_iso": "2026-12-26T11:14-03:00",
    "pauta_atualizada_em": "2026-12-25T14:48-03:00",
-   "horas_sem_atualizar": 20.4,
+   "horas_sem_atualizar": 20.5,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Avaliação negativa do STF cai para 40%, diz Datafolha",
+     "url": "https://www.poder360.com.br/poder-justica/avaliacao-negativa-do-stf-cai-para-40-diz-datafolha/",
+     "hora": "26/12 11h14"
+    },
     {
      "veiculo": "ICL Notícias",
      "titulo": "Datafolha: 32% dos brasileiros tem avaliação negativa do Congresso",
@@ -952,7 +1101,7 @@
    "ultima": "26/12 08h14",
    "ultima_iso": "2026-12-26T08:14-03:00",
    "pauta_atualizada_em": "2026-12-25T20:25-03:00",
-   "horas_sem_atualizar": 14.7,
+   "horas_sem_atualizar": 14.9,
    "principal": false,
    "manchetes": [
     {
@@ -975,7 +1124,7 @@
    "ultima": "26/12 10h24",
    "ultima_iso": "2026-12-26T10:24-03:00",
    "pauta_atualizada_em": "2026-12-25T21:13-03:00",
-   "horas_sem_atualizar": 13.9,
+   "horas_sem_atualizar": 14.1,
    "principal": false,
    "manchetes": [
     {
@@ -998,6 +1147,27 @@
     }
    ]
   },
+  "incendio-casa-repouso-porto-belo-sc": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "icl"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "26/12 11h12",
+   "ultima_iso": "2026-12-26T11:12-03:00",
+   "pauta_atualizada_em": "2026-12-26T10:48-03:00",
+   "horas_sem_atualizar": 0.5,
+   "principal": true,
+   "manchetes": [
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Cilindros de oxigênio podem ter agravado incêndio que provocou 14 mortes em SC",
+     "url": "https://iclnoticias.com.br/cilindros-de-oxigenio-podem-ter-agravado/",
+     "hora": "26/12 11h12"
+    }
+   ]
+  },
   "equador-chuvas-el-nino-17-mortos": {
    "n": 3,
    "n_fontes": 3,
@@ -1010,7 +1180,7 @@
    "ultima": "26/12 09h12",
    "ultima_iso": "2026-12-26T09:12-03:00",
    "pauta_atualizada_em": "2026-12-26T05:12-03:00",
-   "horas_sem_atualizar": 6.0,
+   "horas_sem_atualizar": 6.1,
    "principal": false,
    "manchetes": [
     {
@@ -1043,7 +1213,7 @@
    "ultima": "26/12 10h08",
    "ultima_iso": "2026-12-26T10:08-03:00",
    "pauta_atualizada_em": "2026-12-26T10:08-03:00",
-   "horas_sem_atualizar": 1.0,
+   "horas_sem_atualizar": 1.2,
    "principal": false,
    "manchetes": [
     {
@@ -1354,14 +1524,20 @@
    "em": "2026-12-26T10:48-03:00"
   }
  ],
- "breves_no_feed": 37,
+ "breves_no_feed": 29,
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
-   "assunto": "Grupo apoiado pelo Irã ameaça embaixada dos EUA em Bagdá e ‘pede distância’ a moradores",
+   "assunto": "Grupo armado apoiado pelo Irã alerta moradores para ficarem longe da Embaixada dos EUA no Iraque",
    "secao": "mundo",
-   "n_fontes": 2,
+   "n_fontes": 3,
    "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Grupo armado apoiado pelo Irã alerta moradores para ficarem longe da Embaixada dos EUA no Iraque",
+     "url": "https://www.cnnbrasil.com.br/internacional/grupo-armado-apoiado-pelo-ira-alerta-moradores-para-ficarem-longe-da-embaixada-dos-eua-no-iraque/",
+     "hora": "26/12 11h11"
+    },
     {
      "veiculo": "Jovem Pan",
      "titulo": "Grupo apoiado pelo Irã ameaça embaixada dos EUA em Bagdá e ‘pede distância’ a moradores",
@@ -1377,22 +1553,22 @@
    ]
   }
  ],
- "ultima_rodada": "2026-12-26T10:51-03:00",
+ "ultima_rodada": "2026-12-26T11:13-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
-  "CNN Brasil": "ok: 60 itens, 35 nas últimas 10 h",
+  "CNN Brasil": "ok: 60 itens, 44 nas últimas 10 h",
   "Agência Brasil": "ok: 10 itens, 3 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
   "g1 Política": "ok: 100 itens, 2 nas últimas 10 h",
-  "g1 Economia": "ok: 100 itens, 3 nas últimas 10 h",
+  "g1 Economia": "ok: 100 itens, 4 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 7 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
-  "ge": "ok: 100 itens, 44 nas últimas 10 h",
+  "ge": "ok: 100 itens, 43 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 2 nas últimas 10 h",
-  "Folha Mercado": "ok: 100 itens, 3 nas últimas 10 h",
+  "Folha Mercado": "ok: 100 itens, 4 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 11 nas últimas 10 h",
-  "Folha Mundo": "ok: 100 itens, 4 nas últimas 10 h",
+  "Folha Mundo": "ok: 100 itens, 5 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 0 nas últimas 10 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 10 h",
@@ -1402,8 +1578,8 @@
   "Estadão Política": "ok: 20 itens, 5 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 1 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 3 nas últimas 10 h",
-  "Estadão Internacional": "ok: 20 itens, 4 nas últimas 10 h",
-  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
+  "Estadão Internacional": "ok: 20 itens, 5 nas últimas 10 h",
+  "O Globo": "ok: 100 itens, 79 nas últimas 10 h",
   "Valor Econômico": "ok: 100 itens, 13 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 14 nas últimas 10 h",
@@ -1414,8 +1590,8 @@
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 10 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 10 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
-  "CartaCapital": "ok: 20 itens, 11 nas últimas 10 h",
+  "CartaCapital": "ok: 20 itens, 12 nas últimas 10 h",
   "Brasil de Fato": "falhou: ParseError('junk after document element: line 5078, column 3')",
-  "ICL Notícias": "ok: 10 itens, 8 nas últimas 10 h"
+  "ICL Notícias": "ok: 10 itens, 10 nas últimas 10 h"
  }
 }
