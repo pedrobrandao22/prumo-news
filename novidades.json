@@ -1,20 +1,45 @@
 {
- "gerado": "2026-12-26T03:07-03:00",
- "desde": "2026-12-25T16:57-03:00",
+ "gerado": "2026-12-26T03:18-03:00",
+ "desde": "2026-12-25T17:08-03:00",
  "feed_atualizado_em": "2026-12-26T00:07:00-03:00",
  "resumo": {
-  "manchetes": 310,
+  "manchetes": 314,
   "assuntos_novos_relevantes": 3,
-  "assuntos_novos": 152,
-  "pautas_com_novidade": 10,
+  "assuntos_novos": 160,
+  "pautas_com_novidade": 11,
   "pautas_com_novidade_3_fontes": 2,
   "pautas_com_relatos": 10,
-  "acionar_itens": 0,
-  "ja_avaliados": 5
+  "acionar_itens": 1,
+  "ja_avaliados": 4
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (152 assuntos fora do feed, 10 pautas com relatos, 5 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "pauta principal senado-eua-restricoes-chips-china sem atualização há 29.5 h e 2 veículos com relatos novos",
+ "acionar_itens": [
+  {
+   "tipo": "pauta",
+   "pid": "senado-eua-restricoes-chips-china",
+   "titulo": "China reforça ameaça de retaliação se Trump sancionar restrições à exportação de chips",
+   "n_fontes": 2,
+   "motivo": "pauta principal senado-eua-restricoes-chips-china sem atualização há 29.5 h e 2 veículos com relatos novos",
+   "acao": "atualiza: senado-eua-restricoes-chips-china",
+   "manchetes": [
+    {
+     "veiculo": "Estadão Internacional",
+     "titulo": "China reforça ameaça de retaliação se Trump sancionar restrições à exportação de chips",
+     "url": "https://www.estadao.com.br/internacional/china-reforca-ameaca-retaliacao-trump-restricoes-exportacao-chips/",
+     "hora": "25/12 21h27",
+     "lide": "Porta-voz do governo chinês afirma que, se a legislação for implementada, causará ‘grandes choques e caos na cadeia de suprimentos internacional’"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "China ameaça retaliar EUA após Trump anunciar apoio à restrição de chips de IA",
+     "url": "https://www.cnnbrasil.com.br/internacional/china-ameaca-retaliar-eua-apos-trump-anunciar-apoio-a-restricao-de-chips-de-ia/",
+     "hora": "25/12 21h02",
+     "lide": "Projeto aprovado por unanimidade no Congresso americano prevê limitar exportação de chips avançados a adversários como China e Rússia"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
@@ -173,33 +198,6 @@
    "ultima_iso": "2026-12-25T21:17-03:00"
   },
   {
-   "assunto": "Ex-ministra de Dilma comandará comunicação de Trabuco na Fazenda",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "icl",
-    "oglobo"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Ex-ministra de Dilma comandará comunicação de Trabuco na Fazenda",
-     "url": "https://oglobo.globo.com/economia/noticia/2026/12/25/ex-ministra-de-dilma-comandara-comunicacao-de-trabuco-na-fazenda.ghtml",
-     "hora": "25/12 19h11"
-    },
-    {
-     "veiculo": "ICL Notícias",
-     "titulo": "Ex-ministra será chefe da comunicação da Fazenda sob Trabuco",
-     "url": "https://iclnoticias.com.br/economia/ex-ministra-chefe-comunicacao-trabuco/",
-     "hora": "25/12 17h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-25T19:11-03:00"
-  },
-  {
    "assunto": "Governo do Distrito Federal cria estatal para administrar reestruturação do BRB",
    "secao": "politica",
    "n_fontes": 2,
@@ -225,33 +223,6 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-25T17:49-03:00"
-  },
-  {
-   "assunto": "Homem é suspeito de matar ex-companheira a tiros na véspera de Natal em São Paulo",
-   "secao": "brasil",
-   "n_fontes": 2,
-   "fontes": [
-    "ex",
-    "folha"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Cotidiano",
-     "titulo": "Homem é suspeito de matar ex-companheira a tiros na véspera de Natal em São Paulo",
-     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/homem-e-suspeito-de-matar-ex-companheira-a-tiros-na-vespera-de-natal-em-sao-paulo.shtml",
-     "hora": "25/12 18h07"
-    },
-    {
-     "veiculo": "Exame",
-     "titulo": "São Paulo segue com 20 mil imóveis sem energia após chuvas na véspera de Natal",
-     "url": "https://exame.com/brasil/sao-paulo-segue-com-20-mil-imoveis-sem-energia-apos-chuvas-na-vespera-de-natal/",
-     "hora": "25/12 16h58"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-25T18:07-03:00"
   },
   {
    "assunto": "Horóscopo 2026: confira a previsão de hoje (26/12) para seu signo",
@@ -280,60 +251,6 @@
    "n_fontes_90min": 0,
    "ultima_iso": "2026-12-26T02:00-03:00",
    "lixo": true
-  },
-  {
-   "assunto": "Inmet emite alerta de tempestades no RS e mantém aviso de grande perigo para onda de calor em 2.257 cidades; veja previsão para o fim de semana",
-   "secao": "brasil",
-   "n_fontes": 2,
-   "fontes": [
-    "cnn",
-    "oglobo"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Inmet emite alerta de tempestades no RS e mantém aviso de grande perigo para onda de calor em 2.257 cidades; veja previsão para o fim de semana",
-     "url": "https://oglobo.globo.com/blogs/clima-extremo/post/2026/12/inmet-emite-alerta-de-tempestades-no-rs-e-mantem-aviso-de-grande-perigo-para-onda-de-calor-em-2257-cidades-veja-previsao-para-o-fim-de-semana.ghtml",
-     "hora": "26/12 00h00"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Onda de calor: Defesa Civil alerta para janeiro mais quente que a média em SP",
-     "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/onda-de-calor-defesa-civil-alerta-para-janeiro-mais-quente-que-a-media-em-sp/",
-     "hora": "25/12 17h01"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-26T00:00-03:00"
-  },
-  {
-   "assunto": "Jorginho Mello decreta luto após incêndio que matou 14 em lar de idosos",
-   "secao": "brasil",
-   "n_fontes": 2,
-   "fontes": [
-    "antag",
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Jorginho Mello decreta luto após incêndio que matou 14 em lar de idosos",
-     "url": "https://oglobo.globo.com/brasil/noticia/2026/12/25/jorginho-mello-decreta-luto-apos-incendio-que-matou-14-em-lar-de-idosos.ghtml",
-     "hora": "25/12 23h38"
-    },
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Jorginho Mello decreta luto em SC após incêndio em lar de idosos",
-     "url": "https://oantagonista.com.br/brasil/jorginho-mello-decreta-luto-em-sc-apos-incendio-em-lar-de-idosos/",
-     "hora": "25/12 23h12"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-25T23:38-03:00"
   },
   {
    "assunto": "Justiça ordena que Light restabeleça energia no Rio em até 24 horas",
@@ -442,33 +359,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-25T20:42-03:00"
-  },
-  {
-   "assunto": "Perdão de dívidas do MEI começa em janeiro; entenda as regras",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "ab",
-    "p360"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Poder360",
-     "titulo": "Perdão de dívidas do MEI começa em janeiro; entenda as regras",
-     "url": "https://www.poder360.com.br/poder-governo/perdao-de-dividas-do-mei-comeca-em-janeiro-entenda-as-regras/",
-     "hora": "25/12 22h23"
-    },
-    {
-     "veiculo": "Agência Brasil",
-     "titulo": "Perdão de dívidas do MEI: entenda quais débitos serão zerados em 2027",
-     "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/perdao-de-dividas-do-mei-entenda-quais-debitos-serao-zerados-em-2027",
-     "hora": "25/12 17h05"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-25T22:23-03:00"
   },
   {
    "assunto": "'Dexter: Ressurreição': que horas estreia o 10º episódio e último episódio da 2ª temporada?",
@@ -750,99 +640,109 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-26T02:00-03:00"
-  }
- ],
- "em_pautas": {
-  "cuba-diaz-canel-inferno-invasao-eua": {
-   "secao": "mundo",
-   "n_fontes": 4,
-   "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "EUA mudam rota de voos em Miami em meio a cerco a Cuba",
-     "url": "https://revistaoeste.com/mundo/eua-mudam-rota-voos-miami-cerco-cuba/",
-     "hora": "25/12 22h56"
-    },
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Navio de guerra dos EUA é avistado perto de Cuba; vídeo",
-     "url": "https://revistaoeste.com/mundo/navio-de-guerra-dos-eua-e-avistado-perto-de-cuba-video/",
-     "hora": "25/12 22h43"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Vídeo: Navio de guerra dos EUA é avistado perto de Cuba em meio a temores de possível ação militar contra a ilha",
-     "url": "https://www.cnnbrasil.com.br/internacional/navio-de-guerra-dos-eua-e-avistado-perto-de-cuba-em-meio-a-temores-de-possivel-acao-militar-contra-a-ilha/",
-     "hora": "25/12 22h40"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Navio de guerra dos EUA é flagrado próximo à costa de Cuba em meio à escalada de tensões",
-     "url": "https://jovempan.com.br/mundo/navio-de-guerra-dos-eua-e-flagrado-proximo-a-costa-de-cuba-em-meio-a-escalada-de-tensoes/",
-     "hora": "25/12 22h40"
-    },
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Cuba aciona sirenes e realiza exercícios em escolas diante de possível ação dos EUA",
-     "url": "https://revistaoeste.com/mundo/cuba-aciona-sirenes-exercicios-escolas-possivel-ataque-eua/",
-     "hora": "25/12 23h34"
-    }
-   ]
   },
-  "datafolha-avaliacao-congresso-negativa-32": {
-   "secao": "politica",
-   "n_fontes": 2,
+  {
+   "assunto": "Banco do Brasil passa a vender eSIM dos Correios por aplicativo",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
    "manchetes": [
     {
      "veiculo": "Poder360",
-     "titulo": "32% avaliam negativamente o Congresso, diz Datafolha",
-     "url": "https://www.poder360.com.br/poder-pesquisas/32-avaliam-negativamente-o-congresso-diz-datafolha/",
-     "hora": "25/12 18h11"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Desaprovação ao Congresso recua, mas é maior que no fim de 2022, aponta Datafolha",
-     "url": "https://valor.globo.com/politica/noticia/2026/12/25/desaprovacao-ao-congresso-recua-mas-e-maior-que-no-fim-de-2022-aponta-datafolha.ghtml",
-     "hora": "25/12 17h04"
-    },
-    {
-     "veiculo": "Folha Poder",
-     "titulo": "Datafolha: Avaliação negativa do STF recua para 40% após recorde histórico",
-     "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/datafolha-avaliacao-negativa-do-stf-recua-para-40-apos-recorde-historico.shtml",
-     "hora": "25/12 23h00"
+     "titulo": "Banco do Brasil passa a vender eSIM dos Correios por aplicativo",
+     "url": "https://www.poder360.com.br/poder-brasil/banco-do-brasil-passa-a-vender-esim-dos-correios-por-aplicativo/",
+     "hora": "25/12 22h41"
     }
-   ]
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-25T22:41-03:00"
   },
-  "russia-ucrania-trega-natal": {
-   "secao": "mundo",
-   "n_fontes": 2,
+  {
+   "assunto": "Bills frustram Natal dos Broncos e vencem duelo direto pela liderança da AFC",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Estadão Internacional",
-     "titulo": "Rússia lança mísseis contra a Ucrânia após fim da trégua de Natal",
-     "url": "https://www.estadao.com.br/internacional/russia-lanca-misseis-contra-a-ucrania-apos-fim-da-tregua-de-natal-npr/",
-     "hora": "26/12 00h16"
-    },
+     "veiculo": "ge",
+     "titulo": "Bills frustram Natal dos Broncos e vencem duelo direto pela liderança da AFC",
+     "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2026/12/25/bills-frustram-natal-dos-broncos-e-vencem-duelo-direto-pela-lideranca-da-afc.ghtml",
+     "hora": "25/12 22h24"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-25T22:24-03:00"
+  },
+  {
+   "assunto": "Bitcoin sobe 0,35% no dia e é negociado a US$ 49.365,47 nesta sexta-feira (25/12)",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "jp"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Bitcoin sobe 0,35% no dia e é negociado a US$ 49.365,47 nesta sexta-feira (25/12)",
+     "url": "https://jovempan.com.br/economia/bitcoin-hoje-25-12-2026/",
+     "hora": "25/12 18h02"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-25T18:02-03:00"
+  },
+  {
+   "assunto": "Bolsonaro apresenta melhora, mas ainda sente cansaço e fadiga, diz médico",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
     {
      "veiculo": "Revista Oeste",
-     "titulo": "Ucrânia é atacada por mísseis depois do fim da trégua de Natal",
-     "url": "https://revistaoeste.com/mundo/ucrania-e-atacada-por-misseis-depois-do-fim-de-tregua-de-natal/",
-     "hora": "25/12 23h59"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Rússia retoma ataques com mísseis contra Ucrânia horas após o fim da trégua de Natal",
-     "url": "https://www.cnnbrasil.com.br/internacional/russia-retoma-ataques-com-misseis-contra-ucrania-horas-apos-o-fim-da-tregua-de-natal/",
-     "hora": "25/12 20h29"
-    },
-    {
-     "veiculo": "g1 Mundo",
-     "titulo": "Chega ao fim a trégua de Natal entre Ucrânia e Rússia",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/25/chega-ao-fim-a-tregua-de-natal-entre-ucrania-e-russia.ghtml",
-     "hora": "25/12 19h35"
+     "titulo": "Bolsonaro apresenta melhora, mas ainda sente cansaço e fadiga, diz médico",
+     "url": "https://revistaoeste.com/politica/bolsonaro-apresenta-melhora-mas-ainda-sente-cansaco-e-fadiga-diz-medico/",
+     "hora": "25/12 23h01"
     }
-   ]
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-25T23:01-03:00"
   },
+  {
+   "assunto": "Brasil celebra o Natal sufocado por forte onda de calor",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "cc"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "Brasil celebra o Natal sufocado por forte onda de calor",
+     "url": "https://www.cartacapital.com.br/sociedade/brasil-celebra-o-natal-sufocado-por-forte-onda-de-calor/",
+     "hora": "25/12 17h31"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-25T17:31-03:00"
+  }
+ ],
+ "em_pautas": {
   "rio-calor-nivel-4-natal": {
    "secao": "brasil",
    "n_fontes": 3,
@@ -891,6 +791,54 @@
     }
    ]
   },
+  "datafolha-avaliacao-congresso-negativa-32": {
+   "secao": "politica",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "32% avaliam negativamente o Congresso, diz Datafolha",
+     "url": "https://www.poder360.com.br/poder-pesquisas/32-avaliam-negativamente-o-congresso-diz-datafolha/",
+     "hora": "25/12 18h11"
+    },
+    {
+     "veiculo": "Folha Poder",
+     "titulo": "Datafolha: Avaliação negativa do STF recua para 40% após recorde histórico",
+     "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/datafolha-avaliacao-negativa-do-stf-recua-para-40-apos-recorde-historico.shtml",
+     "hora": "25/12 23h00"
+    }
+   ]
+  },
+  "russia-ucrania-trega-natal": {
+   "secao": "mundo",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Internacional",
+     "titulo": "Rússia lança mísseis contra a Ucrânia após fim da trégua de Natal",
+     "url": "https://www.estadao.com.br/internacional/russia-lanca-misseis-contra-a-ucrania-apos-fim-da-tregua-de-natal-npr/",
+     "hora": "26/12 00h16"
+    },
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Ucrânia é atacada por mísseis depois do fim da trégua de Natal",
+     "url": "https://revistaoeste.com/mundo/ucrania-e-atacada-por-misseis-depois-do-fim-de-tregua-de-natal/",
+     "hora": "25/12 23h59"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Rússia retoma ataques com mísseis contra Ucrânia horas após o fim da trégua de Natal",
+     "url": "https://www.cnnbrasil.com.br/internacional/russia-retoma-ataques-com-misseis-contra-ucrania-horas-apos-o-fim-da-tregua-de-natal/",
+     "hora": "25/12 20h29"
+    },
+    {
+     "veiculo": "g1 Mundo",
+     "titulo": "Chega ao fim a trégua de Natal entre Ucrânia e Rússia",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/25/chega-ao-fim-a-tregua-de-natal-entre-ucrania-e-russia.ghtml",
+     "hora": "25/12 19h35"
+    }
+   ]
+  },
   "eua-china-prorrogam-tregua-comercial-6-meses": {
    "secao": "economia",
    "n_fontes": 2,
@@ -924,6 +872,24 @@
      "titulo": "Fachin analisa pedido de Paulo Gonet para assumir relatoria do caso Master",
      "url": "https://www.gazetadopovo.com.br/republica/fachin-analisa-pedido-de-paulo-gonet-para-assumir-relatoria-do-caso-master/",
      "hora": "25/12 19h41"
+    }
+   ]
+  },
+  "lula-live-janones-sabado-26": {
+   "secao": "politica",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Janones conta em Brasília como montou exército digital na campanha de Lula",
+     "url": "https://www.metropoles.com/metropoles-talks/janones-exercito",
+     "hora": "26/12 03h00"
+    },
+    {
+     "veiculo": "Poder360",
+     "titulo": "Lula anuncia nova live com Janones no sábado",
+     "url": "https://www.poder360.com.br/poder-governo/lula-anuncia-nova-live-com-janones-no-sabado/",
+     "hora": "25/12 20h23"
     }
    ]
   },
@@ -963,6 +929,42 @@
     }
    ]
   },
+  "cuba-diaz-canel-inferno-invasao-eua": {
+   "secao": "mundo",
+   "n_fontes": 3,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "EUA mudam rota de voos em Miami em meio a cerco a Cuba",
+     "url": "https://revistaoeste.com/mundo/eua-mudam-rota-voos-miami-cerco-cuba/",
+     "hora": "25/12 22h56"
+    },
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Navio de guerra dos EUA é avistado perto de Cuba; vídeo",
+     "url": "https://revistaoeste.com/mundo/navio-de-guerra-dos-eua-e-avistado-perto-de-cuba-video/",
+     "hora": "25/12 22h43"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Vídeo: Navio de guerra dos EUA é avistado perto de Cuba em meio a temores de possível ação militar contra a ilha",
+     "url": "https://www.cnnbrasil.com.br/internacional/navio-de-guerra-dos-eua-e-avistado-perto-de-cuba-em-meio-a-temores-de-possivel-acao-militar-contra-a-ilha/",
+     "hora": "25/12 22h40"
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Navio de guerra dos EUA é flagrado próximo à costa de Cuba em meio à escalada de tensões",
+     "url": "https://jovempan.com.br/mundo/navio-de-guerra-dos-eua-e-flagrado-proximo-a-costa-de-cuba-em-meio-a-escalada-de-tensoes/",
+     "hora": "25/12 22h40"
+    },
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Cuba aciona sirenes e realiza exercícios em escolas diante de possível ação dos EUA",
+     "url": "https://revistaoeste.com/mundo/cuba-aciona-sirenes-exercicios-escolas-possivel-ataque-eua/",
+     "hora": "25/12 23h34"
+    }
+   ]
+  },
   "reforma-tributaria-adiamento-pedido": {
    "secao": "politica",
    "n_fontes": 1,
@@ -987,7 +989,7 @@
    "ultima": "25/12 19h41",
    "ultima_iso": "2026-12-25T19:41-03:00",
    "pauta_atualizada_em": "2026-12-25T14:48-03:00",
-   "horas_sem_atualizar": 12.3,
+   "horas_sem_atualizar": 12.5,
    "principal": true,
    "manchetes": [
     {
@@ -1008,7 +1010,7 @@
    "ultima": "25/12 23h00",
    "ultima_iso": "2026-12-25T23:00-03:00",
    "pauta_atualizada_em": "2026-12-23T21:48-03:00",
-   "horas_sem_atualizar": 53.3,
+   "horas_sem_atualizar": 53.5,
    "principal": false,
    "manchetes": [
     {
@@ -1020,10 +1022,9 @@
    ]
   },
   "cuba-diaz-canel-inferno-invasao-eua": {
-   "n": 5,
-   "n_fontes": 3,
+   "n": 4,
+   "n_fontes": 2,
    "fontes": [
-    "icl",
     "jp",
     "oeste"
    ],
@@ -1031,7 +1032,7 @@
    "ultima": "25/12 23h34",
    "ultima_iso": "2026-12-25T23:34-03:00",
    "pauta_atualizada_em": "2026-12-25T06:52-03:00",
-   "horas_sem_atualizar": 20.3,
+   "horas_sem_atualizar": 20.4,
    "principal": true,
    "manchetes": [
     {
@@ -1057,12 +1058,6 @@
      "titulo": "Navio de guerra dos EUA é flagrado próximo à costa de Cuba em meio à escalada de tensões",
      "url": "https://jovempan.com.br/mundo/navio-de-guerra-dos-eua-e-flagrado-proximo-a-costa-de-cuba-em-meio-a-escalada-de-tensoes/",
      "hora": "25/12 22h40"
-    },
-    {
-     "veiculo": "ICL Notícias",
-     "titulo": "Cuba denuncia ‘guerra psicológica’ dos EUA para criar clima de ameaça militar",
-     "url": "https://iclnoticias.com.br/cuba-denuncia-guerra-psicologica-dos-eua/",
-     "hora": "25/12 17h01"
     }
    ]
   },
@@ -1077,7 +1072,7 @@
    "ultima": "25/12 21h27",
    "ultima_iso": "2026-12-25T21:27-03:00",
    "pauta_atualizada_em": "2026-12-24T21:48-03:00",
-   "horas_sem_atualizar": 29.3,
+   "horas_sem_atualizar": 29.5,
    "principal": true,
    "manchetes": [
     {
@@ -1105,7 +1100,7 @@
    "ultima": "26/12 02h40",
    "ultima_iso": "2026-12-26T02:40-03:00",
    "pauta_atualizada_em": "2026-12-25T18:48-03:00",
-   "horas_sem_atualizar": 8.3,
+   "horas_sem_atualizar": 8.5,
    "principal": true,
    "manchetes": [
     {
@@ -1133,7 +1128,7 @@
    "ultima": "26/12 02h00",
    "ultima_iso": "2026-12-26T02:00-03:00",
    "pauta_atualizada_em": "2026-12-24T06:52-03:00",
-   "horas_sem_atualizar": 44.3,
+   "horas_sem_atualizar": 44.4,
    "principal": false,
    "manchetes": [
     {
@@ -1161,7 +1156,7 @@
    "ultima": "26/12 00h16",
    "ultima_iso": "2026-12-26T00:16-03:00",
    "pauta_atualizada_em": "2026-12-25T21:48-03:00",
-   "horas_sem_atualizar": 5.3,
+   "horas_sem_atualizar": 5.5,
    "principal": false,
    "manchetes": [
     {
@@ -1188,7 +1183,7 @@
    "ultima": "25/12 17h30",
    "ultima_iso": "2026-12-25T17:30-03:00",
    "pauta_atualizada_em": "2026-12-25T03:48-03:00",
-   "horas_sem_atualizar": 23.3,
+   "horas_sem_atualizar": 23.5,
    "principal": false,
    "manchetes": [
     {
@@ -1210,7 +1205,7 @@
    "ultima": "25/12 23h00",
    "ultima_iso": "2026-12-25T23:00-03:00",
    "pauta_atualizada_em": "2026-12-25T14:48-03:00",
-   "horas_sem_atualizar": 12.3,
+   "horas_sem_atualizar": 12.5,
    "principal": true,
    "manchetes": [
     {
@@ -1237,7 +1232,7 @@
    "ultima": "25/12 21h13",
    "ultima_iso": "2026-12-25T21:13-03:00",
    "pauta_atualizada_em": "2026-12-25T21:13-03:00",
-   "horas_sem_atualizar": 5.9,
+   "horas_sem_atualizar": 6.1,
    "principal": false,
    "manchetes": [
     {
@@ -1433,14 +1428,6 @@
  ],
  "avaliados": [
   {
-   "tipo": "pauta",
-   "pid": "senado-eua-restricoes-chips-china",
-   "id": null,
-   "chave": null,
-   "n_fontes": 3,
-   "em": "2026-12-25T15:13-03:00"
-  },
-  {
    "tipo": "novo",
    "pid": null,
    "id": null,
@@ -1579,46 +1566,27 @@
      "hora": "25/12 17h40"
     }
    ]
-  },
-  {
-   "assunto": "Jorginho Mello decreta luto após incêndio que matou 14 em lar de idosos",
-   "secao": "brasil",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Jorginho Mello decreta luto após incêndio que matou 14 em lar de idosos",
-     "url": "https://oglobo.globo.com/brasil/noticia/2026/12/25/jorginho-mello-decreta-luto-apos-incendio-que-matou-14-em-lar-de-idosos.ghtml",
-     "hora": "25/12 23h38"
-    },
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Jorginho Mello decreta luto em SC após incêndio em lar de idosos",
-     "url": "https://oantagonista.com.br/brasil/jorginho-mello-decreta-luto-em-sc-apos-incendio-em-lar-de-idosos/",
-     "hora": "25/12 23h12"
-    }
-   ]
   }
  ],
  "ultima_rodada": "2026-12-26T00:07-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
   "CNN Brasil": "ok: 60 itens, 16 nas últimas 10 h",
-  "Agência Brasil": "ok: 10 itens, 2 nas últimas 10 h",
+  "Agência Brasil": "ok: 10 itens, 1 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
   "g1 Política": "ok: 100 itens, 1 nas últimas 10 h",
   "g1 Economia": "ok: 100 itens, 2 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 4 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
-  "ge": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
+  "ge": "ok: 100 itens, 15 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 2 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 11 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 6 nas últimas 10 h",
   "Folha Mundo": "ok: 100 itens, 5 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
-  "Folha Esporte": "ok: 100 itens, 2 nas últimas 10 h",
-  "InfoMoney": "ok: 10 itens, 3 nas últimas 10 h",
+  "Folha Esporte": "ok: 100 itens, 1 nas últimas 10 h",
+  "InfoMoney": "ok: 10 itens, 2 nas últimas 10 h",
   "BBC News Brasil": "ok: 31 itens, 1 nas últimas 10 h",
   "Agência Senado": "ok: 15 itens, 0 nas últimas 10 h",
   "Agência Câmara": "ok: 20 itens, 0 nas últimas 10 h",
@@ -1627,9 +1595,9 @@
   "Estadão Brasil": "ok: 20 itens, 3 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 2 nas últimas 10 h",
   "O Globo": "ok: 100 itens, 37 nas últimas 10 h",
-  "Valor Econômico": "ok: 100 itens, 5 nas últimas 10 h",
-  "Exame": "ok: 25 itens, 6 nas últimas 10 h",
-  "Veja": "ok: 20 itens, 4 nas últimas 10 h",
+  "Valor Econômico": "ok: 100 itens, 3 nas últimas 10 h",
+  "Exame": "ok: 25 itens, 3 nas últimas 10 h",
+  "Veja": "ok: 20 itens, 3 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 4 nas últimas 10 h",
   "DW Brasil": "ok: 62 itens, 7 nas últimas 10 h",
   "Gazeta do Povo República": "ok: 24 itens, 4 nas últimas 10 h",
@@ -1639,6 +1607,6 @@
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
   "CartaCapital": "ok: 20 itens, 12 nas últimas 10 h",
   "Brasil de Fato": "ok: 99 itens, 0 nas últimas 10 h",
-  "ICL Notícias": "ok: 10 itens, 5 nas últimas 10 h"
+  "ICL Notícias": "ok: 10 itens, 3 nas últimas 10 h"
  }
 }
