@@ -1,19 +1,19 @@
 {
- "gerado": "2026-12-26T11:30-03:00",
+ "gerado": "2026-12-26T11:41-03:00",
  "desde": "2026-12-26T10:38-03:00",
  "feed_atualizado_em": "2026-12-26T11:13:00-03:00",
  "resumo": {
-  "manchetes": 104,
-  "assuntos_novos_relevantes": 1,
-  "assuntos_novos": 83,
-  "pautas_com_novidade": 6,
+  "manchetes": 125,
+  "assuntos_novos_relevantes": 2,
+  "assuntos_novos": 100,
+  "pautas_com_novidade": 7,
   "pautas_com_novidade_3_fontes": 2,
   "pautas_com_relatos": 15,
-  "acionar_itens": 1,
+  "acionar_itens": 2,
   "ja_avaliados": 2
  },
  "acionar": true,
- "acionar_motivo": "pauta caso-master: 4 veículos em 90 min depois da última atualização",
+ "acionar_motivo": "pauta caso-master: 4 veículos em 90 min depois da última atualização; assunto novo: 4 veículos em 90 min (mundo)",
  "acionar_itens": [
   {
    "tipo": "pauta",
@@ -44,22 +44,83 @@
      "hora": "26/12 11h06"
     }
    ]
+  },
+  {
+   "tipo": "novo",
+   "titulo": "Milícia iraquiana alerta moradores para que se afastem da embaixada dos EUA em Bagdá",
+   "secao": "mundo",
+   "n_fontes": 4,
+   "motivo": "assunto novo: 4 veículos em 90 min (mundo)",
+   "chave": [
+    "afastem",
+    "alerta",
+    "ameaca",
+    "apoiado",
+    "armado",
+    "bagda",
+    "deixarem",
+    "distancia",
+    "embaixada",
+    "eua",
+    "ficarem",
+    "grupo",
+    "ira",
+    "iraque",
+    "iraquiana",
+    "longe",
+    "milicia",
+    "moradores",
+    "pede",
+    "proximos",
+    "regiao"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "Folha Mundo",
+     "titulo": "Milícia iraquiana alerta moradores para que se afastem da embaixada dos EUA em Bagdá",
+     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/milicia-iraquiana-alerta-moradores-para-que-se-afastem-da-embaixada-dos-eua-em-bagda.shtml",
+     "hora": "26/12 11h39",
+     "lide": "Kataib Hezbollah, apoiada pelo Irã, também ameaçou parceiros comerciais do primeiro-ministro iraquiano, aliado de Washington"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Grupo armado apoiado pelo Irã alerta moradores para ficarem longe da Embaixada dos EUA no Iraque",
+     "url": "https://www.cnnbrasil.com.br/internacional/grupo-armado-apoiado-pelo-ira-alerta-moradores-para-ficarem-longe-da-embaixada-dos-eua-no-iraque/",
+     "hora": "26/12 11h11",
+     "lide": "Kataib Hezbollah tem travado conflito com o governo iraquiano e fez ameaça à representação americana, afirmando que \"é hora de um acerto de contas\""
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Grupo apoiado pelo Irã ameaça embaixada dos EUA em Bagdá e ‘pede distância’ a moradores",
+     "url": "https://jovempan.com.br/mundo/grupo-apoiado-pelo-ira-ameaca-embaixada-dos-eua-em-bagda-e-pede-distancia-a-moradores/",
+     "hora": "26/12 10h48",
+     "lide": "Grupo iraquiano apoiado pelo Irã divulgou comunicado com ameaças; autoridades reforçaram a segurança em Bagdá"
+    }
+   ]
   }
  ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Grupo armado apoiado pelo Irã alerta moradores para ficarem longe da Embaixada dos EUA no Iraque",
+   "assunto": "Milícia iraquiana alerta moradores para que se afastem da embaixada dos EUA em Bagdá",
    "secao": "mundo",
-   "n_fontes": 3,
+   "n_fontes": 4,
    "fontes": [
     "cnn",
+    "folha",
     "jp",
     "valor"
    ],
    "ja_e_breve": false,
    "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "Folha Mundo",
+     "titulo": "Milícia iraquiana alerta moradores para que se afastem da embaixada dos EUA em Bagdá",
+     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/milicia-iraquiana-alerta-moradores-para-que-se-afastem-da-embaixada-dos-eua-em-bagda.shtml",
+     "hora": "26/12 11h39"
+    },
     {
      "veiculo": "CNN Brasil",
      "titulo": "Grupo armado apoiado pelo Irã alerta moradores para ficarem longe da Embaixada dos EUA no Iraque",
@@ -79,20 +140,27 @@
      "hora": "26/12 10h42"
     }
    ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-26T11:11-03:00"
+   "n_fontes_90min": 4,
+   "ultima_iso": "2026-12-26T11:39-03:00"
   },
   {
-   "assunto": "'Todos tinham uma limitação': lar atingido por incêndio com 14 mortos em SC abrigava idosos acamados",
+   "assunto": "Imprensa internacional repercute incêndio que deixou 14 mortos em lar de idosos em Santa Catarina",
    "secao": "brasil",
-   "n_fontes": 2,
+   "n_fontes": 4,
    "fontes": [
     "g1",
-    "met"
+    "met",
+    "oglobo"
    ],
    "ja_e_breve": true,
-   "relevante": false,
+   "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Imprensa internacional repercute incêndio que deixou 14 mortos em lar de idosos em Santa Catarina",
+     "url": "https://oglobo.globo.com/brasil/noticia/2026/12/26/imprensa-internacional-repercute-incendio-que-deixou-14-mortos-em-lar-de-idosos-em-santa-catarina.ghtml",
+     "hora": "26/12 11h29"
+    },
     {
      "veiculo": "g1",
      "titulo": "'Todos tinham uma limitação': lar atingido por incêndio com 14 mortos em SC abrigava idosos acamados",
@@ -104,10 +172,57 @@
      "titulo": "SC: maioria dos idosos era acamada e todos tinham limitação de mobilidade",
      "url": "https://www.metropoles.com/brasil/sc-maioria-dos-idosos-era-acamada-e-todos-tinham-limitacao-de-mobilidade",
      "hora": "26/12 10h58"
+    },
+    {
+     "veiculo": "Veja",
+     "titulo": "Lula lamenta incêndio que vitimou 14 idosos em Santa Catarina: “Muito triste”",
+     "url": "https://veja.abril.com.br/brasil/lula-lamenta-incendio-que-vitimou-14-idosos-em-santa-catarina-muito-triste/",
+     "hora": "26/12 11h38"
     }
    ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-26T11:11-03:00"
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-26T11:29-03:00"
+  },
+  {
+   "assunto": "5 países alertam turistas sobre violência e criminalidade no Brasil",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "5 países alertam turistas sobre violência e criminalidade no Brasil",
+     "url": "https://revistaoeste.com/mundo/5-paises-alertam-turistas-sobre-violencia-e-criminalidade-no-brasil/",
+     "hora": "26/12 11h42"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-26T11:42-03:00"
+  },
+  {
+   "assunto": "AO VIVO: Assista ao GR1",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "AO VIVO: Assista ao GR1",
+     "url": "https://g1.globo.com/pe/petrolina-regiao/ao-vivo/ao-vivo-assista-ao-gr1.ghtml",
+     "hora": "26/12 11h30"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-26T11:30-03:00",
+   "lixo": true
   },
   {
    "assunto": "Acidentes em rodovias do Sul de Minas deixam adolescente morto e mulher ferida",
@@ -128,6 +243,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-26T11:10-03:00"
+  },
+  {
+   "assunto": "Acompanhantes e servidor passam mal após jantar em hospital de Mossoró",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Acompanhantes e servidor passam mal após jantar em hospital de Mossoró",
+     "url": "https://g1.globo.com/rn/rio-grande-do-norte/noticia/2026/12/26/acompanhantes-e-servidor-passam-mal-apos-jantar-em-hospital-de-mossoro.ghtml",
+     "hora": "26/12 11h33"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-26T11:33-03:00"
   },
   {
    "assunto": "Almoce primeiro, discuta depois",
@@ -170,6 +305,48 @@
    "ultima_iso": "2026-12-26T11:12-03:00"
   },
   {
+   "assunto": "Assista ao Bahia Meio Dia",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Assista ao Bahia Meio Dia",
+     "url": "https://g1.globo.com/ba/bahia/ao-vivo/assista-aos-telejornais-da-tv-bahia.ghtml",
+     "hora": "26/12 11h37"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-26T11:37-03:00",
+   "lixo": true
+  },
+  {
+   "assunto": "Assista ao EPTV 1 Campinas ao vivo",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Assista ao EPTV 1 Campinas ao vivo",
+     "url": "https://g1.globo.com/sp/campinas-regiao/ao-vivo/veja-o-eptv-1-ao-vivo.ghtml",
+     "hora": "26/12 11h32"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-26T11:32-03:00",
+   "lixo": true
+  },
+  {
    "assunto": "Assista ao EPTV1",
    "secao": null,
    "n_fontes": 1,
@@ -183,11 +360,11 @@
      "veiculo": "g1",
      "titulo": "Assista ao EPTV1",
      "url": "https://g1.globo.com/sp/ribeirao-preto-franca/ao-vivo/eptv1.ghtml",
-     "hora": "26/12 11h09"
+     "hora": "26/12 11h37"
     }
    ],
    "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-26T11:09-03:00",
+   "ultima_iso": "2026-12-26T11:37-03:00",
    "lixo": true
   },
   {
@@ -289,6 +466,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-26T10:44-03:00"
+  },
+  {
+   "assunto": "Bombeiros fazem buscas por homem que desapareceu após ir a lagoa em Tejupá",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Bombeiros fazem buscas por homem que desapareceu após ir a lagoa em Tejupá",
+     "url": "https://g1.globo.com/sp/itapetininga-regiao/noticia/2026/12/26/bombeiros-fazem-buscas-por-homem-que-desapareceu-apos-ir-a-lagoa-em-tejupa.ghtml",
+     "hora": "26/12 11h36"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-26T11:36-03:00"
   },
   {
    "assunto": "Cachorro dos filhos de Deolane morre nos braços de um deles no Natal",
@@ -535,146 +732,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-26T11:07-03:00"
-  },
-  {
-   "assunto": "Dieguinho, promessa do Corinthians, vira alvo de clubes da Série A",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "cnn"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Dieguinho, promessa do Corinthians, vira alvo de clubes da Série A",
-     "url": "https://www.cnnbrasil.com.br/esportes/futebol/corinthians/dieguinho-promessa-do-corinthians-vira-alvo-de-clubes-da-serie-a/",
-     "hora": "26/12 11h10"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-26T11:10-03:00"
-  },
-  {
-   "assunto": "Ele lavava pratos e hoje tem uma fortuna de R$ 704 bilhões",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "ex"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "Ele lavava pratos e hoje tem uma fortuna de R$ 704 bilhões",
-     "url": "https://exame.com/tecnologia/ele-lavava-pratos-e-hoje-tem-uma-fortuna-de-r-704-bilhoes/",
-     "hora": "26/12 10h45"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-26T10:45-03:00"
-  },
-  {
-   "assunto": "Em meio à onda de calor, 175 cidades de MG têm alerta de chuva de granizo",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Em meio à onda de calor, 175 cidades de MG têm alerta de chuva de granizo",
-     "url": "https://www.metropoles.com/minas-gerais/em-meio-a-onda-de-calor-175-cidades-de-mg-tem-alerta-de-chuva-de-granizo",
-     "hora": "26/12 11h13"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-26T11:13-03:00"
-  },
-  {
-   "assunto": "Entregador por app é rendido com faca no pescoço e tem moto roubada, em Goiás; vídeo",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Entregador por app é rendido com faca no pescoço e tem moto roubada, em Goiás; vídeo",
-     "url": "https://g1.globo.com/go/goias/noticia/2026/12/26/entregador-por-app-e-rendido-com-faca-no-pescoco-e-tem-moto-roubada-em-goias-video.ghtml",
-     "hora": "26/12 10h41"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-26T10:41-03:00"
-  },
-  {
-   "assunto": "Esta cidade fluminense já embarcou o açúcar de 80 engenhos em caixas de madeira e hoje é a terra da primeira fruta do estado com selo de origem",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Esta cidade fluminense já embarcou o açúcar de 80 engenhos em caixas de madeira e hoje é a terra da primeira fruta do estado com selo de origem",
-     "url": "https://oantagonista.com.br/ladooa/turismo/esta-cidade-fluminense-ja-embarcou-o-acucar-de-80-engenhos-em-caixas-de-madeira-e-hoje-e-a-terra-da-primeira-fruta-do-estado-com-selo-de-origem/",
-     "hora": "26/12 11h23"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-26T11:23-03:00"
-  },
-  {
-   "assunto": "Estudante é morta com tiro no rosto dentro de carro; ex está foragido",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Estudante é morta com tiro no rosto dentro de carro; ex está foragido",
-     "url": "https://www.metropoles.com/colunas/mirelle-pinheiro/estudante-e-morta-com-tiro-no-rosto-dentro-de-carro-ex-marido-e-suspeito",
-     "hora": "26/12 10h47"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-26T10:47-03:00"
-  },
-  {
-   "assunto": "Ex-Ceará e Paraná Clube, goleiro Luís Carlos acerta com o Flamengo-PI para o Piauiense 2027",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Ex-Ceará e Paraná Clube, goleiro Luís Carlos acerta com o Flamengo-PI para o Piauiense 2027",
-     "url": "https://ge.globo.com/pi/futebol/noticia/2026/12/26/ex-ceara-e-parana-clube-goleiro-luis-carlos-acerta-com-o-flamengo-pi-para-o-piauiense-2027.ghtml",
-     "hora": "26/12 11h18"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-26T11:18-03:00"
   }
  ],
  "em_pautas": {
@@ -803,6 +860,18 @@
      "hora": "26/12 11h30"
     }
    ]
+  },
+  "bolsa-familia-calendario-2027-quatro-dias": {
+   "secao": "economia",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Bolsa Família: calendário muda e concentra pagamento em quatro dias úteis",
+     "url": "https://www.metropoles.com/brasil/bolsa-familia-calendario-muda-e-concentra-pagamento-em-quatro-dias-uteis",
+     "hora": "26/12 11h40"
+    }
+   ]
   }
  },
  "novos_relatos": {
@@ -819,7 +888,7 @@
    "ultima": "26/12 11h15",
    "ultima_iso": "2026-12-26T11:15-03:00",
    "pauta_atualizada_em": "2026-12-26T06:52-03:00",
-   "horas_sem_atualizar": 4.6,
+   "horas_sem_atualizar": 4.8,
    "principal": true,
    "manchetes": [
     {
@@ -858,7 +927,7 @@
    "ultima": "26/12 09h22",
    "ultima_iso": "2026-12-26T09:22-03:00",
    "pauta_atualizada_em": "2026-12-26T06:52-03:00",
-   "horas_sem_atualizar": 4.6,
+   "horas_sem_atualizar": 4.8,
    "principal": true,
    "manchetes": [
     {
@@ -881,7 +950,7 @@
    "ultima": "26/12 11h18",
    "ultima_iso": "2026-12-26T11:18-03:00",
    "pauta_atualizada_em": "2026-12-26T10:48-03:00",
-   "horas_sem_atualizar": 0.7,
+   "horas_sem_atualizar": 0.9,
    "principal": true,
    "manchetes": [
     {
@@ -917,7 +986,7 @@
    "ultima": "26/12 11h04",
    "ultima_iso": "2026-12-26T11:04-03:00",
    "pauta_atualizada_em": "2026-12-26T06:52-03:00",
-   "horas_sem_atualizar": 4.6,
+   "horas_sem_atualizar": 4.8,
    "principal": true,
    "manchetes": [
     {
@@ -957,7 +1026,7 @@
    "ultima": "26/12 09h56",
    "ultima_iso": "2026-12-26T09:56-03:00",
    "pauta_atualizada_em": "2026-12-25T18:48-03:00",
-   "horas_sem_atualizar": 16.7,
+   "horas_sem_atualizar": 16.9,
    "principal": false,
    "manchetes": [
     {
@@ -984,7 +1053,7 @@
    "ultima": "26/12 08h55",
    "ultima_iso": "2026-12-26T08:55-03:00",
    "pauta_atualizada_em": "2026-12-23T10:48-03:00",
-   "horas_sem_atualizar": 72.7,
+   "horas_sem_atualizar": 72.9,
    "principal": false,
    "manchetes": [
     {
@@ -1007,7 +1076,7 @@
    "ultima": "26/12 09h40",
    "ultima_iso": "2026-12-26T09:40-03:00",
    "pauta_atualizada_em": "2026-12-26T06:52-03:00",
-   "horas_sem_atualizar": 4.6,
+   "horas_sem_atualizar": 4.8,
    "principal": true,
    "manchetes": [
     {
@@ -1031,18 +1100,25 @@
    ]
   },
   "bolsa-familia-calendario-2027-quatro-dias": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
+    "met",
     "oglobo"
    ],
-   "n_fontes_90min": 1,
-   "ultima": "26/12 10h32",
-   "ultima_iso": "2026-12-26T10:32-03:00",
+   "n_fontes_90min": 2,
+   "ultima": "26/12 11h40",
+   "ultima_iso": "2026-12-26T11:40-03:00",
    "pauta_atualizada_em": "2026-12-24T13:54-03:00",
-   "horas_sem_atualizar": 45.6,
+   "horas_sem_atualizar": 45.8,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Bolsa Família: calendário muda e concentra pagamento em quatro dias úteis",
+     "url": "https://www.metropoles.com/brasil/bolsa-familia-calendario-muda-e-concentra-pagamento-em-quatro-dias-uteis",
+     "hora": "26/12 11h40"
+    },
     {
      "veiculo": "O Globo",
      "titulo": "Governo muda calendário do Bolsa Família e concentra pagamentos em quatro dias úteis em 2027",
@@ -1061,7 +1137,7 @@
    "ultima": "26/12 10h31",
    "ultima_iso": "2026-12-26T10:31-03:00",
    "pauta_atualizada_em": "2026-12-25T01:28-03:00",
-   "horas_sem_atualizar": 34.0,
+   "horas_sem_atualizar": 34.2,
    "principal": false,
    "manchetes": [
     {
@@ -1082,7 +1158,7 @@
    "ultima": "26/12 08h44",
    "ultima_iso": "2026-12-26T08:44-03:00",
    "pauta_atualizada_em": "2026-12-25T18:48-03:00",
-   "horas_sem_atualizar": 16.7,
+   "horas_sem_atualizar": 16.9,
    "principal": false,
    "manchetes": [
     {
@@ -1110,7 +1186,7 @@
    "ultima": "26/12 11h14",
    "ultima_iso": "2026-12-26T11:14-03:00",
    "pauta_atualizada_em": "2026-12-25T14:48-03:00",
-   "horas_sem_atualizar": 20.7,
+   "horas_sem_atualizar": 20.9,
    "principal": false,
    "manchetes": [
     {
@@ -1139,7 +1215,7 @@
    "ultima": "26/12 10h24",
    "ultima_iso": "2026-12-26T10:24-03:00",
    "pauta_atualizada_em": "2026-12-25T21:13-03:00",
-   "horas_sem_atualizar": 14.3,
+   "horas_sem_atualizar": 14.5,
    "principal": false,
    "manchetes": [
     {
@@ -1173,7 +1249,7 @@
    "ultima": "26/12 11h12",
    "ultima_iso": "2026-12-26T11:12-03:00",
    "pauta_atualizada_em": "2026-12-26T10:48-03:00",
-   "horas_sem_atualizar": 0.7,
+   "horas_sem_atualizar": 0.9,
    "principal": true,
    "manchetes": [
     {
@@ -1201,7 +1277,7 @@
    "ultima": "26/12 09h12",
    "ultima_iso": "2026-12-26T09:12-03:00",
    "pauta_atualizada_em": "2026-12-26T05:12-03:00",
-   "horas_sem_atualizar": 6.3,
+   "horas_sem_atualizar": 6.5,
    "principal": false,
    "manchetes": [
     {
@@ -1229,7 +1305,7 @@
    "ultima": "26/12 11h30",
    "ultima_iso": "2026-12-26T11:30-03:00",
    "pauta_atualizada_em": "2026-12-26T10:08-03:00",
-   "horas_sem_atualizar": 1.4,
+   "horas_sem_atualizar": 1.6,
    "principal": false,
    "manchetes": [
     {
@@ -1550,27 +1626,21 @@
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
-   "assunto": "Grupo armado apoiado pelo Irã alerta moradores para ficarem longe da Embaixada dos EUA no Iraque",
-   "secao": "mundo",
-   "n_fontes": 3,
+   "assunto": "Lula lamenta incêndio que vitimou 14 idosos em Santa Catarina: “Muito triste”",
+   "secao": "brasil",
+   "n_fontes": 2,
    "manchetes": [
     {
-     "veiculo": "CNN Brasil",
-     "titulo": "Grupo armado apoiado pelo Irã alerta moradores para ficarem longe da Embaixada dos EUA no Iraque",
-     "url": "https://www.cnnbrasil.com.br/internacional/grupo-armado-apoiado-pelo-ira-alerta-moradores-para-ficarem-longe-da-embaixada-dos-eua-no-iraque/",
-     "hora": "26/12 11h11"
+     "veiculo": "Veja",
+     "titulo": "Lula lamenta incêndio que vitimou 14 idosos em Santa Catarina: “Muito triste”",
+     "url": "https://veja.abril.com.br/brasil/lula-lamenta-incendio-que-vitimou-14-idosos-em-santa-catarina-muito-triste/",
+     "hora": "26/12 11h38"
     },
     {
-     "veiculo": "Jovem Pan",
-     "titulo": "Grupo apoiado pelo Irã ameaça embaixada dos EUA em Bagdá e ‘pede distância’ a moradores",
-     "url": "https://jovempan.com.br/mundo/grupo-apoiado-pelo-ira-ameaca-embaixada-dos-eua-em-bagda-e-pede-distancia-a-moradores/",
-     "hora": "26/12 10h48"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Milícia iraquiana alerta moradores próximos à embaixada dos EUA para deixarem a região",
-     "url": "https://valor.globo.com/mundo/noticia/2026/12/26/milcia-iraquiana-alerta-moradores-prximos-embaixada-dos-eua-para-deixarem-a-regio.ghtml",
-     "hora": "26/12 10h42"
+     "veiculo": "g1",
+     "titulo": "Lula presta solidariedade às vítimas e promete reforçar fiscalização em lares de idosos após incêndio em SC",
+     "url": "https://g1.globo.com/politica/noticia/2026/12/26/lula-diz-que-governo-esta-a-disposicao-e-promete-vistorias-em-lares-de-idosos-apos-incendio-em-sc.ghtml",
+     "hora": "26/12 11h27"
     }
    ]
   }
@@ -1582,7 +1652,7 @@
   "Agência Brasil": "ok: 10 itens, 3 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
-  "g1 Política": "ok: 100 itens, 2 nas últimas 10 h",
+  "g1 Política": "ok: 100 itens, 3 nas últimas 10 h",
   "g1 Economia": "ok: 100 itens, 4 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 7 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
@@ -1590,7 +1660,7 @@
   "Folha Poder": "ok: 100 itens, 2 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 4 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 11 nas últimas 10 h",
-  "Folha Mundo": "ok: 100 itens, 5 nas últimas 10 h",
+  "Folha Mundo": "ok: 100 itens, 6 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 0 nas últimas 10 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 10 h",
@@ -1601,10 +1671,10 @@
   "Estadão Economia": "ok: 20 itens, 1 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 3 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 5 nas últimas 10 h",
-  "O Globo": "ok: 100 itens, 80 nas últimas 10 h",
+  "O Globo": "ok: 100 itens, 81 nas últimas 10 h",
   "Valor Econômico": "ok: 100 itens, 14 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
-  "Veja": "ok: 20 itens, 14 nas últimas 10 h",
+  "Veja": "ok: 20 itens, 15 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 0 nas últimas 10 h",
   "DW Brasil": "ok: 68 itens, 7 nas últimas 10 h",
   "Gazeta do Povo República": "ok: 24 itens, 1 nas últimas 10 h",
