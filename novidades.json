@@ -1,28 +1,29 @@
 {
- "gerado": "2026-12-25T22:30-03:00",
+ "gerado": "2026-12-25T22:40-03:00",
  "desde": "2026-12-25T21:38-03:00",
  "feed_atualizado_em": "2026-12-25T22:13:00-03:00",
  "resumo": {
-  "manchetes": 31,
+  "manchetes": 38,
   "assuntos_novos_relevantes": 1,
-  "assuntos_novos": 26,
-  "pautas_com_novidade": 1,
+  "assuntos_novos": 28,
+  "pautas_com_novidade": 3,
   "pautas_com_novidade_3_fontes": 0,
   "pautas_com_relatos": 12,
-  "acionar_itens": 1,
-  "ja_avaliados": 3
+  "acionar_itens": 2,
+  "ja_avaliados": 2
  },
  "acionar": true,
- "acionar_motivo": "assunto novo: 5 veículos em 90 min (brasil) — hoje só breve",
+ "acionar_motivo": "assunto novo: 7 veículos em 90 min (brasil) — hoje só breve; pauta principal cuba-diaz-canel-inferno-invasao-eua sem atualização há 15.8 h e 2 veículos com relatos novos",
  "acionar_itens": [
   {
    "tipo": "novo",
-   "titulo": "Incêndio em casa de repouso deixa 13 mortos em SC",
+   "titulo": "Incêndio em casa de idosos deixa 13 mortos em Santa Catarina",
    "secao": "brasil",
-   "n_fontes": 5,
-   "motivo": "assunto novo: 5 veículos em 90 min (brasil) — hoje só breve",
+   "n_fontes": 7,
+   "motivo": "assunto novo: 7 veículos em 90 min (brasil) — hoje só breve",
    "chave": [
     "belo",
+    "bombeiros",
     "casa",
     "catarina",
     "deixa",
@@ -31,14 +32,24 @@
     "lar",
     "litoral",
     "mortos",
+    "mostra",
     "norte",
     "porto",
     "repouso",
-    "santa"
+    "santa",
+    "segundo",
+    "tragico"
    ],
    "ja_e_breve": true,
    "acao": "nova (e tire a breve do mesmo assunto)",
    "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Incêndio em casa de idosos deixa 13 mortos em Santa Catarina",
+     "url": "https://www.poder360.com.br/poder-brasil/incendio-em-casa-de-idosos-deixa-13-mortos-em-santa-catarina/",
+     "hora": "25/12 22h34",
+     "lide": "Bombeiros controlaram as chamas e resgataram 7 pessoas com vida em Porto Belo, no litoral norte do Estado. Leia no Poder360."
+    },
     {
      "veiculo": "Revista Oeste",
      "titulo": "Incêndio em casa de repouso deixa 13 mortos em SC",
@@ -52,13 +63,30 @@
      "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/incendio-deixa-13-mortos-em-casa-de-repouso-no-litoral-norte-de-sc.shtml",
      "hora": "25/12 22h26",
      "lide": "Ocorrência foi registrada às 19h24 desta sexta-feira (25), em Porto Belo"
+    }
+   ]
+  },
+  {
+   "tipo": "pauta",
+   "pid": "cuba-diaz-canel-inferno-invasao-eua",
+   "titulo": "Navio de guerra dos EUA é flagrado próximo à costa de Cuba em meio à escalada de tensões",
+   "n_fontes": 2,
+   "motivo": "pauta principal cuba-diaz-canel-inferno-invasao-eua sem atualização há 15.8 h e 2 veículos com relatos novos",
+   "acao": "atualiza: cuba-diaz-canel-inferno-invasao-eua",
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Navio de guerra dos EUA é flagrado próximo à costa de Cuba em meio à escalada de tensões",
+     "url": "https://jovempan.com.br/mundo/navio-de-guerra-dos-eua-e-flagrado-proximo-a-costa-de-cuba-em-meio-a-escalada-de-tensoes/",
+     "hora": "25/12 22h40",
+     "lide": "Embarcação foi avistada por passageiros de um cruzeiro na véspera de Natal; governo cubano intensificou preparativos militares diante da possibilidade de um ataque americano"
     },
     {
-     "veiculo": "Metrópoles",
-     "titulo": "Incêndio em lar de idosos deixa 13 mortos em Porto Belo, litoral de SC",
-     "url": "https://www.metropoles.com/brasil/incendio-em-lar-de-idosos-deixa-13-mortos-em-porto-belo-litoral-de-sc",
-     "hora": "25/12 22h25",
-     "lide": "Sete pessoas foram resgatadas com vida e encaminhadas ao hospital. Polícias Civil e Científica investigam a ocorrência"
+     "veiculo": "ICL Notícias",
+     "titulo": "Cuba denuncia ‘guerra psicológica’ dos EUA para criar clima de ameaça militar",
+     "url": "https://iclnoticias.com.br/cuba-denuncia-guerra-psicologica-dos-eua/",
+     "hora": "25/12 17h01",
+     "lide": "Chanceler cubano acusa EUA de alimentar temor de intervenção militar e cita reportagens sobre possível ataque à ilha"
     }
    ]
   }
@@ -66,19 +94,27 @@
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Incêndio em casa de repouso deixa 13 mortos em SC",
+   "assunto": "Incêndio em casa de idosos deixa 13 mortos em Santa Catarina",
    "secao": "brasil",
-   "n_fontes": 5,
+   "n_fontes": 7,
    "fontes": [
     "cnn",
+    "estadao",
     "folha",
     "jp",
     "met",
-    "oeste"
+    "oeste",
+    "p360"
    ],
    "ja_e_breve": true,
    "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Incêndio em casa de idosos deixa 13 mortos em Santa Catarina",
+     "url": "https://www.poder360.com.br/poder-brasil/incendio-em-casa-de-idosos-deixa-13-mortos-em-santa-catarina/",
+     "hora": "25/12 22h34"
+    },
     {
      "veiculo": "Revista Oeste",
      "titulo": "Incêndio em casa de repouso deixa 13 mortos em SC",
@@ -96,16 +132,10 @@
      "titulo": "Incêndio em lar de idosos deixa 13 mortos em Porto Belo, litoral de SC",
      "url": "https://www.metropoles.com/brasil/incendio-em-lar-de-idosos-deixa-13-mortos-em-porto-belo-litoral-de-sc",
      "hora": "25/12 22h25"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Incêndio em casa de repouso deixa 13 mortos em Porto Belo, em Santa Catarina",
-     "url": "https://jovempan.com.br/brasil/incendio-em-casa-de-repouso-deixa-13-mortos-em-porto-belo-em-santa-catarina/",
-     "hora": "25/12 22h09"
     }
    ],
-   "n_fontes_90min": 5,
-   "ultima_iso": "2026-12-25T22:29-03:00"
+   "n_fontes_90min": 7,
+   "ultima_iso": "2026-12-25T22:34-03:00"
   },
   {
    "assunto": "Baratas saindo pelo ralo no calor: as medidas que fecham o caminho e reduzem a infestação dentro de casa",
@@ -126,6 +156,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-25T21:43-03:00"
+  },
+  {
+   "assunto": "Bills frustram Natal dos Broncos e vencem duelo direto pela liderança da AFC",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Bills frustram Natal dos Broncos e vencem duelo direto pela liderança da AFC",
+     "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2026/12/25/bills-frustram-natal-dos-broncos-e-vencem-duelo-direto-pela-lideranca-da-afc.ghtml",
+     "hora": "25/12 22h24"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-25T22:24-03:00"
   },
   {
    "assunto": "Bolsonaro tem discreta melhora, mas ainda sofre com fadiga, diz médico",
@@ -366,6 +416,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-25T21:39-03:00"
+  },
+  {
+   "assunto": "Mulher acha na gaveta o vale-presente que ganhou no Natal, a loja diz que venceu e ela descobre que nem sempre o dinheiro está perdido",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Mulher acha na gaveta o vale-presente que ganhou no Natal, a loja diz que venceu e ela descobre que nem sempre o dinheiro está perdido",
+     "url": "https://oantagonista.com.br/ladooa/entretenimento/mulher-acha-na-gaveta-o-vale-presente-que-ganhou-no-natal-a-loja-diz-que-venceu-e-ela-descobre-que-nem-sempre-o-dinheiro-esta-perdido/",
+     "hora": "25/12 22h33"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-25T22:33-03:00"
   },
   {
    "assunto": "No verão, calor e maior exposição à radiação solar interferem na rotina de profissionais que trabalham ao ar livre",
@@ -621,21 +691,44 @@
      "hora": "25/12 22h11"
     }
    ]
+  },
+  "senado-eua-restricoes-chips-china": {
+   "secao": "mundo",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Estados Unidos e China travam nova batalha sobre comércio de chips de computador",
+     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/25/estados-unidos-e-china-travam-nova-batalha-sobre-comercio-de-chips-de-computador.ghtml",
+     "hora": "25/12 22h29"
+    }
+   ]
+  },
+  "cuba-diaz-canel-inferno-invasao-eua": {
+   "secao": "mundo",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Navio de guerra dos EUA é flagrado próximo à costa de Cuba em meio à escalada de tensões",
+     "url": "https://jovempan.com.br/mundo/navio-de-guerra-dos-eua-e-flagrado-proximo-a-costa-de-cuba-em-meio-a-escalada-de-tensoes/",
+     "hora": "25/12 22h40"
+    }
+   ]
   }
  },
  "novos_relatos": {
   "caso-master": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 1,
+   "n_fontes": 1,
    "fontes": [
-    "cnn",
     "gp"
    ],
    "n_fontes_90min": 1,
    "ultima": "25/12 19h41",
    "ultima_iso": "2026-12-25T19:41-03:00",
    "pauta_atualizada_em": "2026-12-25T14:48-03:00",
-   "horas_sem_atualizar": 7.7,
+   "horas_sem_atualizar": 7.9,
    "principal": true,
    "manchetes": [
     {
@@ -643,28 +736,29 @@
      "titulo": "Fachin analisa pedido de Paulo Gonet para assumir relatoria do caso Master",
      "url": "https://www.gazetadopovo.com.br/republica/fachin-analisa-pedido-de-paulo-gonet-para-assumir-relatoria-do-caso-master/",
      "hora": "25/12 19h41"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Pedido da PGR para Fachin reassumir relatoria do caso Master surpreende ala do STF",
-     "url": "https://www.cnnbrasil.com.br/politica/pedido-da-pgr-para-fachin-reassumir-relatoria-do-caso-master-surpreende-ala-do-stf/",
-     "hora": "25/12 16h29"
     }
    ]
   },
   "cuba-diaz-canel-inferno-invasao-eua": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
-    "icl"
+    "icl",
+    "jp"
    ],
    "n_fontes_90min": 1,
-   "ultima": "25/12 17h01",
-   "ultima_iso": "2026-12-25T17:01-03:00",
+   "ultima": "25/12 22h40",
+   "ultima_iso": "2026-12-25T22:40-03:00",
    "pauta_atualizada_em": "2026-12-25T06:52-03:00",
-   "horas_sem_atualizar": 15.6,
+   "horas_sem_atualizar": 15.8,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Navio de guerra dos EUA é flagrado próximo à costa de Cuba em meio à escalada de tensões",
+     "url": "https://jovempan.com.br/mundo/navio-de-guerra-dos-eua-e-flagrado-proximo-a-costa-de-cuba-em-meio-a-escalada-de-tensoes/",
+     "hora": "25/12 22h40"
+    },
     {
      "veiculo": "ICL Notícias",
      "titulo": "Cuba denuncia ‘guerra psicológica’ dos EUA para criar clima de ameaça militar",
@@ -674,19 +768,26 @@
    ]
   },
   "senado-eua-restricoes-chips-china": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 3,
+   "n_fontes": 3,
    "fontes": [
     "cnn",
-    "estadao"
+    "estadao",
+    "g1"
    ],
-   "n_fontes_90min": 2,
-   "ultima": "25/12 21h27",
-   "ultima_iso": "2026-12-25T21:27-03:00",
+   "n_fontes_90min": 3,
+   "ultima": "25/12 22h29",
+   "ultima_iso": "2026-12-25T22:29-03:00",
    "pauta_atualizada_em": "2026-12-24T21:48-03:00",
-   "horas_sem_atualizar": 24.7,
+   "horas_sem_atualizar": 24.9,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Estados Unidos e China travam nova batalha sobre comércio de chips de computador",
+     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/25/estados-unidos-e-china-travam-nova-batalha-sobre-comercio-de-chips-de-computador.ghtml",
+     "hora": "25/12 22h29"
+    },
     {
      "veiculo": "Estadão Internacional",
      "titulo": "China reforça ameaça de retaliação se Trump sancionar restrições à exportação de chips",
@@ -712,7 +813,7 @@
    "ultima": "25/12 21h13",
    "ultima_iso": "2026-12-25T21:13-03:00",
    "pauta_atualizada_em": "2026-12-25T18:48-03:00",
-   "horas_sem_atualizar": 3.7,
+   "horas_sem_atualizar": 3.9,
    "principal": true,
    "manchetes": [
     {
@@ -739,7 +840,7 @@
    "ultima": "25/12 19h18",
    "ultima_iso": "2026-12-25T19:18-03:00",
    "pauta_atualizada_em": "2026-12-24T06:52-03:00",
-   "horas_sem_atualizar": 39.6,
+   "horas_sem_atualizar": 39.8,
    "principal": false,
    "manchetes": [
     {
@@ -760,7 +861,7 @@
    "ultima": "25/12 22h11",
    "ultima_iso": "2026-12-25T22:11-03:00",
    "pauta_atualizada_em": "2026-12-24T06:35-03:00",
-   "horas_sem_atualizar": 39.9,
+   "horas_sem_atualizar": 40.1,
    "principal": false,
    "manchetes": [
     {
@@ -781,7 +882,7 @@
    "ultima": "25/12 17h52",
    "ultima_iso": "2026-12-25T17:52-03:00",
    "pauta_atualizada_em": "2026-12-24T13:54-03:00",
-   "horas_sem_atualizar": 32.6,
+   "horas_sem_atualizar": 32.8,
    "principal": false,
    "manchetes": [
     {
@@ -803,7 +904,7 @@
    "ultima": "25/12 17h30",
    "ultima_iso": "2026-12-25T17:30-03:00",
    "pauta_atualizada_em": "2026-12-25T03:48-03:00",
-   "horas_sem_atualizar": 18.7,
+   "horas_sem_atualizar": 18.9,
    "principal": false,
    "manchetes": [
     {
@@ -830,7 +931,7 @@
    "ultima": "25/12 20h40",
    "ultima_iso": "2026-12-25T20:40-03:00",
    "pauta_atualizada_em": "2026-12-25T18:48-03:00",
-   "horas_sem_atualizar": 3.7,
+   "horas_sem_atualizar": 3.9,
    "principal": false,
    "manchetes": [
     {
@@ -851,7 +952,7 @@
    "ultima": "25/12 18h11",
    "ultima_iso": "2026-12-25T18:11-03:00",
    "pauta_atualizada_em": "2026-12-25T14:48-03:00",
-   "horas_sem_atualizar": 7.7,
+   "horas_sem_atualizar": 7.9,
    "principal": true,
    "manchetes": [
     {
@@ -872,7 +973,7 @@
    "ultima": "25/12 20h25",
    "ultima_iso": "2026-12-25T20:25-03:00",
    "pauta_atualizada_em": "2026-12-25T20:25-03:00",
-   "horas_sem_atualizar": 2.1,
+   "horas_sem_atualizar": 2.3,
    "principal": false,
    "manchetes": [
     {
@@ -893,7 +994,7 @@
    "ultima": "25/12 21h13",
    "ultima_iso": "2026-12-25T21:13-03:00",
    "pauta_atualizada_em": "2026-12-25T21:13-03:00",
-   "horas_sem_atualizar": 1.3,
+   "horas_sem_atualizar": 1.5,
    "principal": false,
    "manchetes": [
     {
@@ -1281,15 +1382,15 @@
  "ultima_rodada": "2026-12-25T22:13-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
-  "CNN Brasil": "ok: 60 itens, 52 nas últimas 10 h",
-  "Agência Brasil": "ok: 10 itens, 8 nas últimas 10 h",
+  "CNN Brasil": "ok: 60 itens, 53 nas últimas 10 h",
+  "Agência Brasil": "ok: 10 itens, 7 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
-  "g1 Política": "ok: 100 itens, 2 nas últimas 10 h",
+  "g1 Política": "ok: 100 itens, 1 nas últimas 10 h",
   "g1 Economia": "ok: 100 itens, 0 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 8 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
-  "ge": "ok: 100 itens, 51 nas últimas 10 h",
+  "ge": "ok: 100 itens, 50 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 5 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 11 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 13 nas últimas 10 h",
@@ -1302,12 +1403,12 @@
   "Agência Câmara": "ok: 20 itens, 0 nas últimas 10 h",
   "Estadão Política": "ok: 20 itens, 2 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 4 nas últimas 10 h",
-  "Estadão Brasil": "ok: 20 itens, 4 nas últimas 10 h",
+  "Estadão Brasil": "ok: 20 itens, 5 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 3 nas últimas 10 h",
   "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
   "Valor Econômico": "ok: 100 itens, 9 nas últimas 10 h",
   "Exame": "ok: 25 itens, 13 nas últimas 10 h",
-  "Veja": "ok: 20 itens, 16 nas últimas 10 h",
+  "Veja": "ok: 20 itens, 14 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 5 nas últimas 10 h",
   "DW Brasil": "ok: 62 itens, 12 nas últimas 10 h",
   "Gazeta do Povo República": "ok: 26 itens, 9 nas últimas 10 h",
