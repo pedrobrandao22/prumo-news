@@ -1,22 +1,80 @@
 {
- "gerado": "2026-12-27T08:55-03:00",
+ "gerado": "2026-12-27T09:06-03:00",
  "desde": "2026-12-27T08:38-03:00",
  "feed_atualizado_em": "2026-12-27T08:50:00-03:00",
  "resumo": {
-  "manchetes": 17,
+  "manchetes": 42,
   "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 14,
-  "pautas_com_novidade": 2,
+  "assuntos_novos": 37,
+  "pautas_com_novidade": 3,
   "pautas_com_novidade_3_fontes": 0,
   "pautas_com_relatos": 6,
-  "acionar_itens": 0,
+  "acionar_itens": 1,
   "ja_avaliados": 0
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (14 assuntos fora do feed, 6 pautas com relatos)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "pauta principal incendio-casa-repouso-porto-belo-sc sem atualização há 14.3 h e 3 veículos com relatos novos",
+ "acionar_itens": [
+  {
+   "tipo": "pauta",
+   "pid": "incendio-casa-repouso-porto-belo-sc",
+   "titulo": "Polícia identifica todas as 14 vítimas do incêndio em casa de repouso em SC",
+   "n_fontes": 3,
+   "motivo": "pauta principal incendio-casa-repouso-porto-belo-sc sem atualização há 14.3 h e 3 veículos com relatos novos",
+   "acao": "atualiza: incendio-casa-repouso-porto-belo-sc",
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Polícia identifica todas as 14 vítimas do incêndio em casa de repouso em SC",
+     "url": "https://www.metropoles.com/brasil/policia-identifica-todas-as-14-vitimas-do-incendio-em-casa-de-repouso-em-sc",
+     "hora": "27/12 08h56"
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Porto Belo (SC) declara situação de emergência após incêndio em casa de repouso",
+     "url": "https://www.infomoney.com.br/brasil/porto-belo-sc-declara-situacao-de-emergencia-apos-incendio-em-casa-de-repouso/",
+     "hora": "27/12 08h15",
+     "lide": "A medida permite que órgãos e entidades municipais agilizem ações de resposta, segundo a prefeitura da cidade"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "O que falta esclarecer sobre o incêndio em casa de repouso que deixou 14 mortos em Santa Catarina",
+     "url": "https://oglobo.globo.com/brasil/noticia/2026/12/27/o-que-falta-esclarecer-sobre-o-incendio-em-casa-de-repouso-que-deixou-14-mortos-em-santa-catarina.ghtml",
+     "hora": "27/12 03h30",
+     "lide": "Maioria dos moradores vivia acamada e havia apenas uma funcionária no momento da tragédia"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
+  {
+   "assunto": "Satisfação de viver no Brasil cai a 52% e é a pior desde 2018, mostra Datafolha",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "cnn",
+    "oeste"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Satisfação de viver no Brasil cai a 52% e é a pior desde 2018, mostra Datafolha",
+     "url": "https://revistaoeste.com/brasil/satisfacao-de-viver-no-brasil-cai-a-52-e-e-a-pior-desde-2018-mostra-datafolha/",
+     "hora": "27/12 09h00"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Datafolha: 52% dizem estar satisfeitos em viver no Brasil, menor índice desde 2018",
+     "url": "https://www.cnnbrasil.com.br/nacional/brasil/datafolha-52-dizem-estar-satisfeitos-em-viver-no-brasil-menor-indice-desde-2018/",
+     "hora": "27/12 08h44"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-27T09:00-03:00"
+  },
   {
    "assunto": "A 23 km de Mucugê, uma vila baiana tem casas de pedra que parecem brotar da montanha e ganhou o apelido de Machu Picchu da Bahia",
    "secao": "esportes",
@@ -38,6 +96,26 @@
    "ultima_iso": "2026-12-27T08:43-03:00"
   },
   {
+   "assunto": "A rotina de limpeza do quarto infantil em cada fase da infância",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "A rotina de limpeza do quarto infantil em cada fase da infância",
+     "url": "https://www.cnnbrasil.com.br/comportamento/casa-e-decoracao/a-rotina-de-limpeza-do-quarto-infantil-em-cada-fase-da-infancia/",
+     "hora": "27/12 09h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-27T09:00-03:00"
+  },
+  {
    "assunto": "Advogado preso pela PF incitou ataques armados contra Lula e já ameaçou Dilma",
    "secao": null,
    "n_fontes": 1,
@@ -56,6 +134,66 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-27T08:45-03:00"
+  },
+  {
+   "assunto": "Alexandre de Moraes e a contagem regressiva no STF",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Alexandre de Moraes e a contagem regressiva no STF",
+     "url": "https://oglobo.globo.com/blogs/lauro-jardim/post/2026/12/alexandre-de-moraes-e-a-contagem-regressiva-no-stf.ghtml",
+     "hora": "27/12 09h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-27T09:00-03:00"
+  },
+  {
+   "assunto": "Além do aluguel de lojas: a aposta em publicidade que rendeu R$ 82 milhões à Allos em três meses",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "ex"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Além do aluguel de lojas: a aposta em publicidade que rendeu R$ 82 milhões à Allos em três meses",
+     "url": "https://exame.com/negocios/alem-do-aluguel-de-lojas-a-aposta-em-publicidade-que-rendeu-r-82-milhoes-a-allos-em-tres-meses/",
+     "hora": "27/12 09h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-27T09:00-03:00"
+  },
+  {
+   "assunto": "Análise: Como Putin consegue sustentar os mais de 500 mil soldados mortos na guerra da Ucrânia?",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Análise: Como Putin consegue sustentar os mais de 500 mil soldados mortos na guerra da Ucrânia?",
+     "url": "https://www.cnnbrasil.com.br/internacional/analise-como-putin-consegue-sustentar-os-mais-de-500-mil-soldados-mortos-na-guerra-da-ucrania/",
+     "hora": "27/12 09h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-27T09:00-03:00"
   },
   {
    "assunto": "Aprenda a fazer farofa de bacon com abacaxi e queijo coalho",
@@ -98,6 +236,26 @@
    "ultima_iso": "2026-12-27T08:51-03:00"
   },
   {
+   "assunto": "Bombeiros encontram corpos de criança e adolescente em barragem de Cubatão",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Bombeiros encontram corpos de criança e adolescente em barragem de Cubatão",
+     "url": "https://www.metropoles.com/sao-paulo/bombeiros-encontram-corpos-de-crianca-e-adolescente-em-barragem-de-cubatao",
+     "hora": "27/12 09h03"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-27T09:03-03:00"
+  },
+  {
    "assunto": "Bombeiros resgatam pintinhos de galinha-d'angola que caíram em bueiro em MG",
    "secao": "mundo",
    "n_fontes": 1,
@@ -116,6 +274,106 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-27T08:43-03:00"
+  },
+  {
+   "assunto": "Calor intenso provoca redemoinho no mar, vendaval e avanço da água sobre praias de SC",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "icl"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Calor intenso provoca redemoinho no mar, vendaval e avanço da água sobre praias de SC",
+     "url": "https://iclnoticias.com.br/calor-redemoinho-mar-vendaval-praias-sc/",
+     "hora": "27/12 09h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-27T09:00-03:00"
+  },
+  {
+   "assunto": "Clima extremo: semana em SP deve ter onda de calor de até 42ºc, chuvas e ventania",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "im"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Clima extremo: semana em SP deve ter onda de calor de até 42ºc, chuvas e ventania",
+     "url": "https://www.infomoney.com.br/brasil/clima-extremo-semana-em-sp-deve-ter-onda-de-calor-de-ate-42oc-chuvas-e-ventania/",
+     "hora": "27/12 09h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-27T09:00-03:00"
+  },
+  {
+   "assunto": "Como é o acordo que fez atacante retirar ação contra o Guarani na Justiça",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Como é o acordo que fez atacante retirar ação contra o Guarani na Justiça",
+     "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/guarani/noticia/2026/12/27/como-e-o-acordo-que-fez-atacante-retirar-acao-contra-o-guarani-na-justica.ghtml",
+     "hora": "27/12 09h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-27T09:00-03:00"
+  },
+  {
+   "assunto": "Congresso cria comissão sobre proteção de dados e IA",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Congresso cria comissão sobre proteção de dados e IA",
+     "url": "https://www.poder360.com.br/poder-congresso/congresso-cria-comissao-sobre-protecao-de-dados-e-ia/",
+     "hora": "27/12 09h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-27T09:00-03:00"
+  },
+  {
+   "assunto": "Contratação PJ: STF, governo e Congresso discutem mudanças que podem elevar custos em 2027",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "gp"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Gazeta do Povo Economia",
+     "titulo": "Contratação PJ: STF, governo e Congresso discutem mudanças que podem elevar custos em 2027",
+     "url": "https://www.gazetadopovo.com.br/economia/contratacao-pj-stf-governo-e-congresso-discutem-mudancas/",
+     "hora": "27/12 08h59"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-27T08:59-03:00"
   },
   {
    "assunto": "Controlador da CSN, Steinbruch teme virar 'o próximo Ometto' e se arma contra credores",
@@ -138,6 +396,26 @@
    "ultima_iso": "2026-12-27T08:40-03:00"
   },
   {
+   "assunto": "Farmacinha de Maquiné (RS) transforma trajetória de mulheres em audiolivro e exposição",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "bdf"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Brasil de Fato",
+     "titulo": "Farmacinha de Maquiné (RS) transforma trajetória de mulheres em audiolivro e exposição",
+     "url": "https://www.brasildefato.com.br/2026/12/27/farmacinha-de-maquine-rs-transforma-trajetoria-de-mulheres-em-audiolivro-e-exposicao/",
+     "hora": "27/12 09h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-27T09:00-03:00"
+  },
+  {
    "assunto": "Gigante de R$ 17 bilhões abre primeiro Fort Atacadista em São Paulo",
    "secao": null,
    "n_fontes": 1,
@@ -156,6 +434,66 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-27T08:44-03:00"
+  },
+  {
+   "assunto": "MST convoca mobilização em apoio ao regime de Cuba",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "MST convoca mobilização em apoio ao regime de Cuba",
+     "url": "https://oantagonista.com.br/brasil/mst-convoca-mobilizacao-em-apoio-ao-regime-de-cuba/",
+     "hora": "27/12 08h58"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-27T08:58-03:00"
+  },
+  {
+   "assunto": "Mais de 106 milhões de brasileiros estão sob onda de calor; previsão é de temporais neste domingo",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "icl"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Mais de 106 milhões de brasileiros estão sob onda de calor; previsão é de temporais neste domingo",
+     "url": "https://iclnoticias.com.br/mais-106-milhoes-brasileiros-onda-calor/",
+     "hora": "27/12 09h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-27T09:00-03:00"
+  },
+  {
+   "assunto": "Mark Carney, premiê do Canada, se destaca ao desafiar Donald Trump",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "veja"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Mark Carney, premiê do Canada, se destaca ao desafiar Donald Trump",
+     "url": "https://veja.abril.com.br/coluna/veja-gente/mark-carney-premie-do-canada-se-destaca-ao-desafiar-donald-trump/",
+     "hora": "27/12 09h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-27T09:00-03:00"
   },
   {
    "assunto": "Mongaguá inaugura Centro Médico de Especialidades e amplia leitos no Hospital Municipal",
@@ -198,6 +536,47 @@
    "ultima_iso": "2026-12-27T08:53-03:00"
   },
   {
+   "assunto": "PSG prepara oferta para contratar Kenan Yildiz, estrela da Juventus",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "PSG prepara oferta para contratar Kenan Yildiz, estrela da Juventus",
+     "url": "https://www.metropoles.com/esportes/psg-prepara-oferta-para-contratar-kenan-yildiz-estrela-da-juventus",
+     "hora": "27/12 08h55"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-27T08:55-03:00",
+   "lixo": true
+  },
+  {
+   "assunto": "Panerai celebra 100 anos com novos relógios de mergulho",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "ex"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Panerai celebra 100 anos com novos relógios de mergulho",
+     "url": "https://exame.com/casual/panerai-celebra-100-anos-com-novos-relogios-de-mergulho/",
+     "hora": "27/12 09h03"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-27T09:03-03:00"
+  },
+  {
    "assunto": "Queda de balão provoca incêndio em terminal de ônibus na zona leste de SP",
    "secao": "brasil",
    "n_fontes": 1,
@@ -219,85 +598,64 @@
    "pid_provavel": "incendio-casa-repouso-zona-leste-sp-feridos"
   },
   {
-   "assunto": "Simone Weil, filósofa francesa: a atenção é “a forma mais rara e mais pura de generosidade”, escrita numa carta de 1942",
-   "secao": null,
+   "assunto": "Retrospectiva 2026: Noroeste mantém vaga na elite paulista, mas fecha ano sem calendário para 2027",
+   "secao": "esportes",
    "n_fontes": 1,
    "fontes": [
-    "antag"
+    "ge"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "O Antagonista",
-     "titulo": "Simone Weil, filósofa francesa: a atenção é “a forma mais rara e mais pura de generosidade”, escrita numa carta de 1942",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/simone-weil-filosofa-francesa-a-atencao-e-a-forma-mais-rara-e-mais-pura-de-generosidade-escrita-numa-carta-de-1942/",
-     "hora": "27/12 08h53"
+     "veiculo": "ge",
+     "titulo": "Retrospectiva 2026: Noroeste mantém vaga na elite paulista, mas fecha ano sem calendário para 2027",
+     "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/noroeste/noticia/2026/12/27/retrospectiva-2026-noroeste-mantem-vaga-na-elite-paulista-mas-fecha-ano-sem-calendario-para-2027.ghtml",
+     "hora": "27/12 09h00"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-27T08:53-03:00"
+   "ultima_iso": "2026-12-27T09:00-03:00"
   },
   {
-   "assunto": "Tsunami meteorológico e tempestade de areia atingem o litoral de Santa Catarina",
-   "secao": "brasil",
+   "assunto": "Retrospectiva 2026: Serra Branca avança no cenário nacional e bate na trave por título estadual",
+   "secao": "esportes",
    "n_fontes": 1,
    "fontes": [
-    "jp"
+    "ge"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Jovem Pan",
-     "titulo": "Tsunami meteorológico e tempestade de areia atingem o litoral de Santa Catarina",
-     "url": "https://jovempan.com.br/brasil/tsunami-meteorologico-e-tempestade-de-areia-atingem-o-litoral-de-santa-catarina/",
-     "hora": "27/12 08h55"
+     "veiculo": "ge",
+     "titulo": "Retrospectiva 2026: Serra Branca avança no cenário nacional e bate na trave por título estadual",
+     "url": "https://ge.globo.com/pb/futebol/times/serra-branca/noticia/2026/12/27/retrospectiva-2026-serra-branca-avanca-no-cenario-nacional-e-bate-na-trave-por-titulo-estadual.ghtml",
+     "hora": "27/12 08h56"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-27T08:55-03:00"
+   "ultima_iso": "2026-12-27T08:56-03:00"
   },
   {
-   "assunto": "Vídeo: Maiara é pedida em casamento por Felipe Cavalliere",
-   "secao": null,
+   "assunto": "Retrospectiva 2026: Tocantinópolis vence o Estadual, mas amarga quedas precoces nas competições nacionais",
+   "secao": "esportes",
    "n_fontes": 1,
    "fontes": [
-    "met"
+    "ge"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Metrópoles",
-     "titulo": "Vídeo: Maiara é pedida em casamento por Felipe Cavalliere",
-     "url": "https://www.metropoles.com/celebridades/video-maiara-e-pedida-em-casamento-por-felipe-cavalliere",
-     "hora": "27/12 08h43"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-27T08:43-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Último domingo do ano tem Rio a 43°C e chuvas pelo país; veja a previsão",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "jp"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Último domingo do ano tem Rio a 43°C e chuvas pelo país; veja a previsão",
-     "url": "https://jovempan.com.br/brasil/ultimo-domingo-do-ano-tem-rio-a-43c-e-chuvas-pelo-pais-veja-a-previsao/",
-     "hora": "27/12 08h38"
+     "veiculo": "ge",
+     "titulo": "Retrospectiva 2026: Tocantinópolis vence o Estadual, mas amarga quedas precoces nas competições nacionais",
+     "url": "https://ge.globo.com/to/futebol/times/tocantinopolis/noticia/2026/12/27/retrospectiva-2026-tocantinopolis-vence-o-estadual-mas-amarga-quedas-precoces-nas-competicoes-nacionais.ghtml",
+     "hora": "27/12 09h00"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-27T08:38-03:00"
+   "ultima_iso": "2026-12-27T09:00-03:00"
   }
  ],
  "em_pautas": {
@@ -324,6 +682,18 @@
      "hora": "27/12 08h52"
     }
    ]
+  },
+  "incendio-casa-repouso-porto-belo-sc": {
+   "secao": "brasil",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Polícia identifica todas as 14 vítimas do incêndio em casa de repouso em SC",
+     "url": "https://www.metropoles.com/brasil/policia-identifica-todas-as-14-vitimas-do-incendio-em-casa-de-repouso-em-sc",
+     "hora": "27/12 08h56"
+    }
+   ]
   }
  },
  "novos_relatos": {
@@ -339,7 +709,7 @@
    "ultima": "27/12 08h52",
    "ultima_iso": "2026-12-27T08:52-03:00",
    "pauta_atualizada_em": "2026-12-27T06:52-03:00",
-   "horas_sem_atualizar": 2.1,
+   "horas_sem_atualizar": 2.2,
    "principal": true,
    "manchetes": [
     {
@@ -372,7 +742,7 @@
    "ultima": "27/12 03h00",
    "ultima_iso": "2026-12-27T03:00-03:00",
    "pauta_atualizada_em": "2026-12-26T18:48-03:00",
-   "horas_sem_atualizar": 14.1,
+   "horas_sem_atualizar": 14.3,
    "principal": false,
    "manchetes": [
     {
@@ -384,18 +754,32 @@
    ]
   },
   "incendio-casa-repouso-porto-belo-sc": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 3,
+   "n_fontes": 3,
    "fontes": [
+    "im",
+    "met",
     "oglobo"
    ],
-   "n_fontes_90min": 1,
-   "ultima": "27/12 03h30",
-   "ultima_iso": "2026-12-27T03:30-03:00",
+   "n_fontes_90min": 2,
+   "ultima": "27/12 08h56",
+   "ultima_iso": "2026-12-27T08:56-03:00",
    "pauta_atualizada_em": "2026-12-26T18:48-03:00",
-   "horas_sem_atualizar": 14.1,
+   "horas_sem_atualizar": 14.3,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Polícia identifica todas as 14 vítimas do incêndio em casa de repouso em SC",
+     "url": "https://www.metropoles.com/brasil/policia-identifica-todas-as-14-vitimas-do-incendio-em-casa-de-repouso-em-sc",
+     "hora": "27/12 08h56"
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Porto Belo (SC) declara situação de emergência após incêndio em casa de repouso",
+     "url": "https://www.infomoney.com.br/brasil/porto-belo-sc-declara-situacao-de-emergencia-apos-incendio-em-casa-de-repouso/",
+     "hora": "27/12 08h15"
+    },
     {
      "veiculo": "O Globo",
      "titulo": "O que falta esclarecer sobre o incêndio em casa de repouso que deixou 14 mortos em Santa Catarina",
@@ -414,7 +798,7 @@
    "ultima": "27/12 08h46",
    "ultima_iso": "2026-12-27T08:46-03:00",
    "pauta_atualizada_em": "2026-12-27T06:00-03:00",
-   "horas_sem_atualizar": 2.9,
+   "horas_sem_atualizar": 3.1,
    "principal": true,
    "manchetes": [
     {
@@ -435,7 +819,7 @@
    "ultima": "27/12 04h00",
    "ultima_iso": "2026-12-27T04:00-03:00",
    "pauta_atualizada_em": "2026-12-27T04:00-03:00",
-   "horas_sem_atualizar": 4.9,
+   "horas_sem_atualizar": 5.1,
    "principal": false,
    "manchetes": [
     {
@@ -456,7 +840,7 @@
    "ultima": "27/12 08h27",
    "ultima_iso": "2026-12-27T08:27-03:00",
    "pauta_atualizada_em": "2026-12-27T08:27-03:00",
-   "horas_sem_atualizar": 0.5,
+   "horas_sem_atualizar": 0.7,
    "principal": false,
    "manchetes": [
     {
@@ -769,8 +1153,8 @@
  "breves_sugeridas": [],
  "ultima_rodada": "2026-12-27T08:50-03:00",
  "fontes": {
-  "Poder360": "ok: 10 itens, 7 nas últimas 10 h",
-  "CNN Brasil": "ok: 60 itens, 23 nas últimas 10 h",
+  "Poder360": "ok: 10 itens, 8 nas últimas 10 h",
+  "CNN Brasil": "ok: 60 itens, 27 nas últimas 10 h",
   "Agência Brasil": "ok: 10 itens, 0 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
@@ -778,14 +1162,14 @@
   "g1 Economia": "ok: 100 itens, 4 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 6 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
-  "ge": "ok: 100 itens, 30 nas últimas 10 h",
+  "ge": "ok: 100 itens, 34 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 8 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 8 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 8 nas últimas 10 h",
-  "Folha Mundo": "ok: 100 itens, 6 nas últimas 10 h",
+  "Folha Mundo": "ok: 100 itens, 5 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 1 nas últimas 10 h",
-  "InfoMoney": "ok: 10 itens, 5 nas últimas 10 h",
+  "InfoMoney": "ok: 10 itens, 8 nas últimas 10 h",
   "BBC News Brasil": "ok: 31 itens, 2 nas últimas 10 h",
   "Agência Senado": "ok: 15 itens, 2 nas últimas 10 h",
   "Agência Câmara": "ok: 20 itens, 0 nas últimas 10 h",
@@ -795,17 +1179,17 @@
   "Estadão Internacional": "ok: 20 itens, 6 nas últimas 10 h",
   "O Globo": "ok: 100 itens, 100 nas últimas 10 h",
   "Valor Econômico": "ok: 100 itens, 9 nas últimas 10 h",
-  "Exame": "ok: 25 itens, 19 nas últimas 10 h",
-  "Veja": "ok: 20 itens, 3 nas últimas 10 h",
-  "Nexo": "ok: 20 itens, 1 nas últimas 10 h",
+  "Exame": "ok: 25 itens, 21 nas últimas 10 h",
+  "Veja": "ok: 20 itens, 4 nas últimas 10 h",
+  "Nexo": "ok: 20 itens, 0 nas últimas 10 h",
   "DW Brasil": "ok: 64 itens, 2 nas últimas 10 h",
   "Gazeta do Povo República": "ok: 24 itens, 0 nas últimas 10 h",
-  "Gazeta do Povo Economia": "ok: 24 itens, 2 nas últimas 10 h",
+  "Gazeta do Povo Economia": "ok: 24 itens, 3 nas últimas 10 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 10 h",
   "Jovem Pan": "ok: 10 itens, 6 nas últimas 10 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
   "CartaCapital": "ok: 20 itens, 6 nas últimas 10 h",
-  "Brasil de Fato": "ok: 99 itens, 1 nas últimas 10 h",
-  "ICL Notícias": "ok: 10 itens, 5 nas últimas 10 h"
+  "Brasil de Fato": "ok: 99 itens, 2 nas últimas 10 h",
+  "ICL Notícias": "ok: 10 itens, 8 nas últimas 10 h"
  }
 }
