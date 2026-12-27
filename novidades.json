@@ -1,20 +1,52 @@
 {
- "gerado": "2026-12-27T12:48-03:00",
+ "gerado": "2026-12-27T12:58-03:00",
  "desde": "2026-12-27T10:38-03:00",
  "feed_atualizado_em": "2026-12-27T11:13:00-03:00",
  "resumo": {
-  "manchetes": 212,
-  "assuntos_novos_relevantes": 1,
-  "assuntos_novos": 166,
+  "manchetes": 222,
+  "assuntos_novos_relevantes": 2,
+  "assuntos_novos": 171,
   "pautas_com_novidade": 9,
   "pautas_com_novidade_3_fontes": 2,
   "pautas_com_relatos": 11,
-  "acionar_itens": 0,
-  "ja_avaliados": 5
+  "acionar_itens": 1,
+  "ja_avaliados": 4
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (166 assuntos fora do feed, 11 pautas com relatos, 5 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "pauta principal cuba-diaz-canel-inferno-invasao-eua sem atualização há 6.1 h e 6 veículos com relatos novos",
+ "acionar_itens": [
+  {
+   "tipo": "pauta",
+   "pid": "cuba-diaz-canel-inferno-invasao-eua",
+   "titulo": "Bloco caribenho propõe mediação entre Cuba e EUA após deslocamento de aviões-tanque americanos à Flórida",
+   "n_fontes": 6,
+   "motivo": "pauta principal cuba-diaz-canel-inferno-invasao-eua sem atualização há 6.1 h e 6 veículos com relatos novos",
+   "acao": "atualiza: cuba-diaz-canel-inferno-invasao-eua",
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Bloco caribenho propõe mediação entre Cuba e EUA após deslocamento de aviões-tanque americanos à Flórida",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/27/bloco-caribenho-propoe-mediacao-entre-cuba-e-eua-apos-deslocamento-de-avioes-tanque-americanos-a-florida.ghtml",
+     "hora": "27/12 12h47",
+     "lide": "Bloco propõe interlocução diplomática para evitar confronto, enquanto Washington amplia movimentação militar perto da ilha"
+    },
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Parlamentares dos EUA criticam ameaças de Trump contra Cuba e alertam para risco de intervenção",
+     "url": "https://iclnoticias.com.br/parlamentares-eua-ameacas-trump-cuba/",
+     "hora": "27/12 12h00",
+     "lide": "Republicanos e democratas alertam que uma intervenção em Cuba sem aval do Congresso seria ilegal"
+    },
+    {
+     "veiculo": "Veja",
+     "titulo": "Aviões-tanque dos EUA se posicionam na Flórida, perto da costa de Cuba",
+     "url": "https://veja.abril.com.br/mundo/avioes-tanque-dos-eua-se-posicionam-na-florida-perto-da-costa-de-cuba/",
+     "hora": "27/12 10h07",
+     "lide": "Navios da Marinha comandada por Donald Trump foram vistos circulando os mares em torno de Cuba; presidente americano cogita invasão"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
@@ -61,14 +93,21 @@
   {
    "assunto": "Banco do Brasil anuncia pacote de apoio a vítimas das chuvas em MS",
    "secao": "brasil",
-   "n_fontes": 2,
+   "n_fontes": 3,
    "fontes": [
     "ab",
-    "im"
+    "im",
+    "valor"
    ],
    "ja_e_breve": false,
-   "relevante": false,
+   "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Banco do Brasil anuncia pacote de apoio a vítimas das chuvas em MS",
+     "url": "https://valor.globo.com/brasil/noticia/2026/12/27/banco-do-brasil-anuncia-pacote-de-apoio-a-vtimas-das-chuvas-em-ms.ghtml",
+     "hora": "27/12 12h54"
+    },
     {
      "veiculo": "InfoMoney",
      "titulo": "Banco do Brasil anuncia pacote de apoio a vítimas das chuvas em MS",
@@ -83,7 +122,7 @@
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-27T12:16-03:00"
+   "ultima_iso": "2026-12-27T12:54-03:00"
   },
   {
    "assunto": "Brasil é um país bom ou ótimo para viver para 52% da população, diz Datafolha",
@@ -111,6 +150,33 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-27T12:26-03:00"
+  },
+  {
+   "assunto": "Campo de Marte retoma voos comerciais 90 anos depois",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "ex",
+    "oeste"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Campo de Marte retoma voos comerciais 90 anos depois",
+     "url": "https://revistaoeste.com/brasil/campo-de-marte-retoma-voos-comerciais-90-anos-depois/",
+     "hora": "27/12 12h53"
+    },
+    {
+     "veiculo": "Exame",
+     "titulo": "Campo de Marte retoma voos comerciais em São Paulo após quase nove décadas",
+     "url": "https://exame.com/brasil/campo-de-marte-retoma-voos-comerciais-em-sao-paulo-apos-quase-nove-decadas/",
+     "hora": "27/12 11h13"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-27T12:53-03:00"
   },
   {
    "assunto": "Carlos Bolsonaro e Silas Malafaia protagonizam troca de indiretas nas redes sociais",
@@ -258,6 +324,33 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-27T11:56-03:00"
+  },
+  {
+   "assunto": "Edinho defende política econômica de Lula e diz que ajuste fiscal deve incluir revisão de privilégios",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "jp",
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Edinho defende política econômica de Lula e diz que ajuste fiscal deve incluir revisão de privilégios",
+     "url": "https://jovempan.com.br/politica/edinho-defende-politica-economica-de-lula-e-diz-que-ajuste-fiscal-deve-incluir-revisao-de-privilegios/",
+     "hora": "27/12 12h58"
+    },
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Folha critica política econômica de Lula e levanta risco de estagflação",
+     "url": "https://revistaoeste.com/imprensa/ifolha-i-critica-politica-economica-de-lula-e-levanta-risco-de-estagflacao/",
+     "hora": "27/12 11h50"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-27T12:58-03:00"
   },
   {
    "assunto": "Fachin nega “acordão” com Congresso e prevê decisão sobre investigar ministros até março",
@@ -447,26 +540,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-27T11:45-03:00"
-  },
-  {
-   "assunto": "Alckmin diz não haver decisão sobre levar o Coaf para a Segurança Pública",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "oeste"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Alckmin diz não haver decisão sobre levar o Coaf para a Segurança Pública",
-     "url": "https://revistaoeste.com/politica/alckmin-diz-nao-haver-decisao-sobre-levar-o-coaf-para-a-seguranca-publica/",
-     "hora": "27/12 11h05"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-27T11:05-03:00"
   },
   {
    "assunto": "Angra dos Reis registra primeiro caso de mpox",
@@ -669,6 +742,26 @@
    "ultima_iso": "2026-12-27T10:58-03:00"
   },
   {
+   "assunto": "Bombeiro morre durante combate a incêndio em loja no Méier; segundo militar está preso em subsolo",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Bombeiro morre durante combate a incêndio em loja no Méier; segundo militar está preso em subsolo",
+     "url": "https://oglobo.globo.com/rio/noticia/2026/12/27/loja-pega-fogo-na-dias-da-cruz-no-meier-e-o-segundo-incendio-na-rua-em-tres-dias.ghtml",
+     "hora": "27/12 12h34"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-27T12:34-03:00"
+  },
+  {
    "assunto": "Brasil pode acabar com as notas de R$ 50, R$ 100 e R$ 200? Entenda o projeto",
    "secao": "economia",
    "n_fontes": 1,
@@ -687,46 +780,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-27T12:46-03:00"
-  },
-  {
-   "assunto": "Brasileiros devem pagar mais para comer em 2027, alerta Abrasel",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oeste"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Brasileiros devem pagar mais para comer em 2027, alerta Abrasel",
-     "url": "https://revistaoeste.com/economia/brasileiros-devem-pagar-mais-para-comer-sob-lula-alerta-abrasel/",
-     "hora": "27/12 11h59"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-27T11:59-03:00"
-  },
-  {
-   "assunto": "Cafeicultores começam a receber indenizações por café desaparecido em cooperativa, em MG",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Cafeicultores começam a receber indenizações por café desaparecido em cooperativa, em MG",
-     "url": "https://g1.globo.com/mg/sul-de-minas/noticia/2026/12/27/cafeicultores-comecam-a-receber-indenizacoes-por-cafe-desaparecido-em-cooperativa-de-ibiraci-mg.ghtml",
-     "hora": "27/12 11h37"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-27T11:37-03:00"
   }
  ],
  "em_pautas": {
@@ -750,8 +803,14 @@
   },
   "onda-calor-alerta-vermelho-15-estados-df": {
    "secao": "brasil",
-   "n_fontes": 4,
+   "n_fontes": 5,
    "manchetes": [
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Inmet emite alerta vermelho para onda de calor em 10 estados e no DF",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/inmet-emite-alerta-vermelho-para-onda-de-calor-em-10-estados-e-no-df.shtml",
+     "hora": "27/12 12h55"
+    },
     {
      "veiculo": "g1",
      "titulo": "Inmet estende alerta de onda de calor até terça-feira (29) em 134 municípios baianos",
@@ -769,12 +828,6 @@
      "titulo": "Inmet estende alerta de calor extremo até terça-feira",
      "url": "https://oantagonista.com.br/brasil/inmet-estende-alerta-de-calor-extremo-ate-terca-feira/",
      "hora": "27/12 11h33"
-    },
-    {
-     "veiculo": "Veja",
-     "titulo": "Inmet coloca onze estados brasileiros em alerta para onda de calor",
-     "url": "https://veja.abril.com.br/brasil/inmet-coloca-onze-estados-brasileiros-em-alerta-para-onda-de-calor/",
-     "hora": "27/12 11h06"
     }
    ]
   },
@@ -853,6 +906,12 @@
      "titulo": "Parlamentares dos EUA criticam ameaças de Trump contra Cuba e alertam para risco de intervenção",
      "url": "https://iclnoticias.com.br/parlamentares-eua-ameacas-trump-cuba/",
      "hora": "27/12 12h00"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Bloco caribenho propõe mediação entre Cuba e EUA após deslocamento de aviões-tanque americanos à Flórida",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/27/bloco-caribenho-propoe-mediacao-entre-cuba-e-eua-apos-deslocamento-de-avioes-tanque-americanos-a-florida.ghtml",
+     "hora": "27/12 12h47"
     }
    ]
   },
@@ -892,7 +951,7 @@
    "ultima": "27/12 12h00",
    "ultima_iso": "2026-12-27T12:00-03:00",
    "pauta_atualizada_em": "2026-12-27T10:48-03:00",
-   "horas_sem_atualizar": 2.0,
+   "horas_sem_atualizar": 2.2,
    "principal": true,
    "manchetes": [
     {
@@ -913,7 +972,7 @@
    "ultima": "27/12 09h50",
    "ultima_iso": "2026-12-27T09:50-03:00",
    "pauta_atualizada_em": "2026-12-26T18:48-03:00",
-   "horas_sem_atualizar": 18.0,
+   "horas_sem_atualizar": 18.2,
    "principal": true,
    "manchetes": [
     {
@@ -925,22 +984,29 @@
    ]
   },
   "cuba-diaz-canel-inferno-invasao-eua": {
-   "n": 5,
-   "n_fontes": 5,
+   "n": 6,
+   "n_fontes": 6,
    "fontes": [
     "cc",
     "dw",
     "estadao",
     "icl",
+    "oglobo",
     "veja"
    ],
    "n_fontes_90min": 2,
-   "ultima": "27/12 12h00",
-   "ultima_iso": "2026-12-27T12:00-03:00",
+   "ultima": "27/12 12h47",
+   "ultima_iso": "2026-12-27T12:47-03:00",
    "pauta_atualizada_em": "2026-12-27T06:52-03:00",
-   "horas_sem_atualizar": 5.9,
+   "horas_sem_atualizar": 6.1,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Bloco caribenho propõe mediação entre Cuba e EUA após deslocamento de aviões-tanque americanos à Flórida",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/27/bloco-caribenho-propoe-mediacao-entre-cuba-e-eua-apos-deslocamento-de-avioes-tanque-americanos-a-florida.ghtml",
+     "hora": "27/12 12h47"
+    },
     {
      "veiculo": "ICL Notícias",
      "titulo": "Parlamentares dos EUA criticam ameaças de Trump contra Cuba e alertam para risco de intervenção",
@@ -985,7 +1051,7 @@
    "ultima": "27/12 11h01",
    "ultima_iso": "2026-12-27T11:01-03:00",
    "pauta_atualizada_em": "2026-12-26T18:48-03:00",
-   "horas_sem_atualizar": 18.0,
+   "horas_sem_atualizar": 18.2,
    "principal": false,
    "manchetes": [
     {
@@ -1018,7 +1084,7 @@
    "ultima": "27/12 11h47",
    "ultima_iso": "2026-12-27T11:47-03:00",
    "pauta_atualizada_em": "2026-12-25T21:13-03:00",
-   "horas_sem_atualizar": 39.6,
+   "horas_sem_atualizar": 39.8,
    "principal": false,
    "manchetes": [
     {
@@ -1041,7 +1107,7 @@
    "ultima": "27/12 11h00",
    "ultima_iso": "2026-12-27T11:00-03:00",
    "pauta_atualizada_em": "2026-12-26T18:48-03:00",
-   "horas_sem_atualizar": 18.0,
+   "horas_sem_atualizar": 18.2,
    "principal": true,
    "manchetes": [
     {
@@ -1077,7 +1143,7 @@
    "ultima": "27/12 11h48",
    "ultima_iso": "2026-12-27T11:48-03:00",
    "pauta_atualizada_em": "2026-12-26T18:33-03:00",
-   "horas_sem_atualizar": 18.3,
+   "horas_sem_atualizar": 18.4,
    "principal": false,
    "manchetes": [
     {
@@ -1117,7 +1183,7 @@
    "ultima": "27/12 12h21",
    "ultima_iso": "2026-12-27T12:21-03:00",
    "pauta_atualizada_em": "2026-12-26T21:48-03:00",
-   "horas_sem_atualizar": 15.0,
+   "horas_sem_atualizar": 15.2,
    "principal": true,
    "manchetes": [
     {
@@ -1135,20 +1201,27 @@
    ]
   },
   "onda-calor-alerta-vermelho-15-estados-df": {
-   "n": 3,
-   "n_fontes": 3,
+   "n": 4,
+   "n_fontes": 4,
    "fontes": [
     "antag",
+    "folha",
     "g1",
     "veja"
    ],
    "n_fontes_90min": 3,
-   "ultima": "27/12 11h42",
-   "ultima_iso": "2026-12-27T11:42-03:00",
+   "ultima": "27/12 12h55",
+   "ultima_iso": "2026-12-27T12:55-03:00",
    "pauta_atualizada_em": "2026-12-27T10:48-03:00",
-   "horas_sem_atualizar": 2.0,
+   "horas_sem_atualizar": 2.2,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Inmet emite alerta vermelho para onda de calor em 10 estados e no DF",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/inmet-emite-alerta-vermelho-para-onda-de-calor-em-10-estados-e-no-df.shtml",
+     "hora": "27/12 12h55"
+    },
     {
      "veiculo": "g1",
      "titulo": "Inmet estende alerta de onda de calor até terça-feira (29) em 134 municípios baianos",
@@ -1179,7 +1252,7 @@
    "ultima": "27/12 12h08",
    "ultima_iso": "2026-12-27T12:08-03:00",
    "pauta_atualizada_em": "2026-12-27T02:35-03:00",
-   "horas_sem_atualizar": 10.2,
+   "horas_sem_atualizar": 10.4,
    "principal": false,
    "manchetes": [
     {
@@ -1202,7 +1275,7 @@
    "ultima": "27/12 10h01",
    "ultima_iso": "2026-12-27T10:01-03:00",
    "pauta_atualizada_em": "2026-12-27T08:27-03:00",
-   "horas_sem_atualizar": 4.4,
+   "horas_sem_atualizar": 4.5,
    "principal": false,
    "manchetes": [
     {
@@ -1580,8 +1653,14 @@
   {
    "assunto": "Banco do Brasil anuncia pacote de apoio a vítimas das chuvas em MS",
    "secao": "brasil",
-   "n_fontes": 2,
+   "n_fontes": 3,
    "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Banco do Brasil anuncia pacote de apoio a vítimas das chuvas em MS",
+     "url": "https://valor.globo.com/brasil/noticia/2026/12/27/banco-do-brasil-anuncia-pacote-de-apoio-a-vtimas-das-chuvas-em-ms.ghtml",
+     "hora": "27/12 12h54"
+    },
     {
      "veiculo": "InfoMoney",
      "titulo": "Banco do Brasil anuncia pacote de apoio a vítimas das chuvas em MS",
@@ -1696,17 +1775,17 @@
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
   "CNN Brasil": "ok: 60 itens, 47 nas últimas 10 h",
-  "Agência Brasil": "ok: 10 itens, 4 nas últimas 10 h",
+  "Agência Brasil": "ok: 10 itens, 5 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
   "g1 Política": "ok: 100 itens, 0 nas últimas 10 h",
   "g1 Economia": "ok: 100 itens, 5 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 5 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
-  "ge": "ok: 100 itens, 48 nas últimas 10 h",
+  "ge": "ok: 100 itens, 49 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 6 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 7 nas últimas 10 h",
-  "Folha Cotidiano": "ok: 100 itens, 11 nas últimas 10 h",
+  "Folha Cotidiano": "ok: 100 itens, 12 nas últimas 10 h",
   "Folha Mundo": "ok: 100 itens, 5 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 1 nas últimas 10 h",
@@ -1719,7 +1798,7 @@
   "Estadão Brasil": "ok: 20 itens, 2 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 3 nas últimas 10 h",
   "O Globo": "ok: 100 itens, 100 nas últimas 10 h",
-  "Valor Econômico": "ok: 100 itens, 24 nas últimas 10 h",
+  "Valor Econômico": "ok: 100 itens, 26 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 10 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 0 nas últimas 10 h",
