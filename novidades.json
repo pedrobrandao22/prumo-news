@@ -1,27 +1,82 @@
 {
- "gerado": "2026-12-26T21:24-03:00",
+ "gerado": "2026-12-26T21:35-03:00",
  "desde": "2026-12-26T18:38-03:00",
  "feed_atualizado_em": "2026-12-26T19:14:00-03:00",
  "resumo": {
-  "manchetes": 151,
+  "manchetes": 157,
   "assuntos_novos_relevantes": 4,
-  "assuntos_novos": 120,
-  "pautas_com_novidade": 7,
+  "assuntos_novos": 125,
+  "pautas_com_novidade": 6,
   "pautas_com_novidade_3_fontes": 2,
   "pautas_com_relatos": 9,
-  "acionar_itens": 0,
-  "ja_avaliados": 1
+  "acionar_itens": 1,
+  "ja_avaliados": 0
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (120 assuntos fora do feed, 9 pautas com relatos, 1 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 4 veículos em 90 min (politica)",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "PF prende advogado em MG por incitar violência contra Lula",
+   "secao": "politica",
+   "n_fontes": 5,
+   "motivo": "assunto novo: 4 veículos em 90 min (politica)",
+   "chave": [
+    "advogado",
+    "ameacas",
+    "apoiadores",
+    "ataques",
+    "atentado",
+    "atos",
+    "divulgou",
+    "gdf",
+    "gerais",
+    "incitar",
+    "investigado",
+    "lula",
+    "minas",
+    "policias",
+    "posse",
+    "prende",
+    "prendem",
+    "preso",
+    "servidor",
+    "violencia"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "PF prende advogado em MG por incitar violência contra Lula",
+     "url": "https://www.poder360.com.br/poder-seguranca-publica/pf-prende-advogado-em-mg-por-incitar-violencia-contra-lula/",
+     "hora": "26/12 21h21",
+     "lide": "Matheus Diniz Sathler Garcia foi abordado pela PRF em ação conjunta com a Ficco/MG e levado à delegacia em Uberlândia. Leia no Poder360."
+    },
+    {
+     "veiculo": "Estadão Política",
+     "titulo": "PF prende advogado investigado por incitar ataques contra Lula e apoiadores na posse",
+     "url": "https://www.estadao.com.br/politica/blog-do-fausto-macedo/pf-prende-advogado-investigado-por-incitar-ataques-contra-lula-e-apoiadores-na-posse/",
+     "hora": "26/12 21h06",
+     "lide": "Matheus Diniz Sathler Garcia publicou vídeos convocando pessoas armadas a atirar contra o presidente e petistas; investigação identificou 15 alvos de uma rede que planejava ataques em Brasília"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Advogado preso por incitar atentado contra Lula é servidor do GDF",
+     "url": "https://www.metropoles.com/colunas/manoela-alcantara/advogado-preso-incitar-atentado-lula",
+     "hora": "26/12 20h38",
+     "lide": "Alvo da PF, advogado ingressou no governo do DF em 2021 e recebeu autorização para se afastar das atividades até 2028"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
    "assunto": "PF prende advogado em MG por incitar violência contra Lula",
-   "secao": null,
+   "secao": "politica",
    "n_fontes": 5,
    "fontes": [
+    "estadao",
     "g1",
     "met",
     "oglobo",
@@ -37,6 +92,12 @@
      "hora": "26/12 21h21"
     },
     {
+     "veiculo": "Estadão Política",
+     "titulo": "PF prende advogado investigado por incitar ataques contra Lula e apoiadores na posse",
+     "url": "https://www.estadao.com.br/politica/blog-do-fausto-macedo/pf-prende-advogado-investigado-por-incitar-ataques-contra-lula-e-apoiadores-na-posse/",
+     "hora": "26/12 21h06"
+    },
+    {
      "veiculo": "Metrópoles",
      "titulo": "Advogado preso por incitar atentado contra Lula é servidor do GDF",
      "url": "https://www.metropoles.com/colunas/manoela-alcantara/advogado-preso-incitar-atentado-lula",
@@ -49,19 +110,13 @@
      "hora": "26/12 20h04"
     },
     {
-     "veiculo": "g1",
-     "titulo": "Advogado que divulgou ameaças contra Lula e apoiadores é preso em Minas Gerais",
-     "url": "https://g1.globo.com/politica/noticia/2026/12/26/advogado-que-divulgou-ameacas-contra-lula-e-apoiadores-e-preso-em-minas-gerais.ghtml",
-     "hora": "26/12 19h47"
-    },
-    {
      "veiculo": "Veja",
      "titulo": "PF prende advogado que publicou vídeo convocando atentado contra Lula na posse",
      "url": "https://veja.abril.com.br/brasil/pf-prende-advogado-que-publicou-video-convocando-atentado-contra-lula-na-posse/",
      "hora": "26/12 20h28"
     }
    ],
-   "n_fontes_90min": 3,
+   "n_fontes_90min": 4,
    "ultima_iso": "2026-12-26T21:21-03:00"
   },
   {
@@ -165,6 +220,33 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-26T18:55-03:00"
+  },
+  {
+   "assunto": "Homem constrói a casa e descobre que um canto da sala ficou dentro do terreno do vizinho: a lei muda quando a invasão passa de 5%",
+   "secao": "brasil",
+   "n_fontes": 2,
+   "fontes": [
+    "antag",
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Homem constrói a casa e descobre que um canto da sala ficou dentro do terreno do vizinho: a lei muda quando a invasão passa de 5%",
+     "url": "https://oantagonista.com.br/ladooa/entretenimento/homem-constroi-a-casa-e-descobre-que-um-canto-da-sala-ficou-dentro-do-terreno-do-vizinho-a-lei-muda-quando-a-invasao-passa-de-5/",
+     "hora": "26/12 21h33"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Homem é morto a tiros dentro de casa no bairro Danilo Passos, em Divinópolis",
+     "url": "https://g1.globo.com/mg/centro-oeste/noticia/2026/12/26/homem-e-morto-a-tiros-dentro-de-casa-no-bairro-danilo-passos-em-divinopolis.ghtml",
+     "hora": "26/12 19h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-26T21:33-03:00"
   },
   {
    "assunto": "Netanyahu diz que Eisenkot entrega Israel a “apoiadores do terrorismo”",
@@ -332,6 +414,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-26T19:30-03:00"
+  },
+  {
+   "assunto": "Alistamento militar no ano dos 18: o que fazer pelo celular, quem perde o prazo e os documentos que travam sem o certificado em dia",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Alistamento militar no ano dos 18: o que fazer pelo celular, quem perde o prazo e os documentos que travam sem o certificado em dia",
+     "url": "https://oantagonista.com.br/ladooa/entretenimento/alistamento-militar-no-ano-dos-18-o-que-fazer-pelo-celular-quem-perde-o-prazo-e-os-documentos-que-travam-sem-o-certificado-em-dia/",
+     "hora": "26/12 21h23"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-26T21:23-03:00"
   },
   {
    "assunto": "Altos divulga primeiras imagens do uniforme principal para a temporada de 2027; veja",
@@ -542,26 +644,6 @@
    "ultima_iso": "2026-12-26T20:03-03:00"
   },
   {
-   "assunto": "Bolor no teto do banheiro mesmo com a casa limpa: o vapor que ninguém vê, o jeito seguro de tirar a mancha e quando o exaustor vira a melhor saída",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Bolor no teto do banheiro mesmo com a casa limpa: o vapor que ninguém vê, o jeito seguro de tirar a mancha e quando o exaustor vira a melhor saída",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/bolor-no-teto-do-banheiro-mesmo-com-a-casa-limpa-o-vapor-que-ninguem-ve-o-jeito-seguro-de-tirar-a-mancha-e-quando-o-exaustor-vira-a-melhor-saida/",
-     "hora": "26/12 19h03"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-26T19:03-03:00"
-  },
-  {
    "assunto": "Bombeiros fazem buscas por dois meninos em barragem de Cubatão; abastecimento será afetado",
    "secao": null,
    "n_fontes": 1,
@@ -580,6 +662,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-26T20:07-03:00"
+  },
+  {
+   "assunto": "Calor extremo pode sobrecarregar o coração, afetar os rins e colocar a vida em risco; veja como se proteger",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Calor extremo pode sobrecarregar o coração, afetar os rins e colocar a vida em risco; veja como se proteger",
+     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/26/calor-extremo-pode-sobrecarregar-o-coracao-afetar-os-rins-e-colocar-a-vida-em-risco-veja-como-se-proteger.ghtml",
+     "hora": "26/12 21h19"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-26T21:19-03:00"
   },
   {
    "assunto": "Calorão persiste em São Paulo no último domingo do ano apesar da chegada de frente fria; veja a previsão para domingo",
@@ -640,46 +742,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-26T18:59-03:00"
-  },
-  {
-   "assunto": "Colisão entre carro e caminhão-cegonha deixa dois mortos na MGC-418, em Carlos Chagas",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Colisão entre carro e caminhão-cegonha deixa dois mortos na MGC-418, em Carlos Chagas",
-     "url": "https://g1.globo.com/mg/vales-mg/noticia/2026/12/26/colisao-entre-carro-e-caminhao-cegonha-deixa-dois-mortos-na-mgc-418-em-carlos-chagas.ghtml",
-     "hora": "26/12 19h43"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-26T19:43-03:00"
-  },
-  {
-   "assunto": "Com calor intenso, morador de Ribeirão Preto (SP) consegue fritar ovo usando apenas a panela no asfalto; veja vídeo",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "cnn"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Com calor intenso, morador de Ribeirão Preto (SP) consegue fritar ovo usando apenas a panela no asfalto; veja vídeo",
-     "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/com-calor-intenso-morador-de-ribeirao-preto-sp-consegue-fritar-ovo-usando-apenas-a-panela-no-asfalto-veja-video/",
-     "hora": "26/12 19h54"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-26T19:54-03:00"
   }
  ],
  "em_pautas": {
@@ -737,18 +799,6 @@
     }
    ]
   },
-  "caso-master": {
-   "secao": "politica",
-   "n_fontes": 1,
-   "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Sanderson critica pedido de Gonet para tirar Mendonça do caso Master",
-     "url": "https://revistaoeste.com/politica/sanderson-critica-pedido-de-gonet-para-tirar-mendonca-do-caso-master/",
-     "hora": "26/12 18h57"
-    }
-   ]
-  },
   "alckmin-coaf-fazenda-banco-central": {
    "secao": "politica",
    "n_fontes": 1,
@@ -796,53 +846,39 @@
    "n_fontes": 2,
    "manchetes": [
     {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Justiça ordena que EBC explique como coibirá antissemitismo em show na posse de Lula",
+     "url": "https://www.gazetadopovo.com.br/republica/justica-ebc-explicar-antissemitismo-show-roger-waters-posse-lula/",
+     "hora": "26/12 21h29"
+    },
+    {
      "veiculo": "g1",
      "titulo": "Justiça manda EBC informar como será a transmissão do show de Roger Waters na posse de Lula",
      "url": "https://g1.globo.com/politica/noticia/2026/12/26/justica-manda-ebc-esclarecer-como-sera-a-transmissao-do-show-de-roger-waters-na-posse-de-lula.ghtml",
      "hora": "26/12 21h13"
-    },
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Governo Lula defende show de Roger Waters na posse",
-     "url": "https://oantagonista.com.br/brasil/governo-lula-defende-show-de-roger-waters-na-posse/",
-     "hora": "26/12 19h17"
     }
    ]
   }
  },
  "novos_relatos": {
   "caso-master": {
-   "n": 3,
-   "n_fontes": 3,
+   "n": 1,
+   "n_fontes": 1,
    "fontes": [
-    "ab",
-    "ex",
-    "oeste"
+    "ex"
    ],
-   "n_fontes_90min": 2,
-   "ultima": "26/12 18h57",
-   "ultima_iso": "2026-12-26T18:57-03:00",
+   "n_fontes_90min": 1,
+   "ultima": "26/12 16h17",
+   "ultima_iso": "2026-12-26T16:17-03:00",
    "pauta_atualizada_em": "2026-12-26T14:48-03:00",
-   "horas_sem_atualizar": 6.6,
+   "horas_sem_atualizar": 6.8,
    "principal": true,
    "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Sanderson critica pedido de Gonet para tirar Mendonça do caso Master",
-     "url": "https://revistaoeste.com/politica/sanderson-critica-pedido-de-gonet-para-tirar-mendonca-do-caso-master/",
-     "hora": "26/12 18h57"
-    },
     {
      "veiculo": "Exame",
      "titulo": "Fachin dá cinco dias para Mendonça se manifestar sobre relatoria do caso Master",
      "url": "https://exame.com/brasil/fachin-da-cinco-dias-para-mendonca-se-manifestar-sobre-relatoria-do-caso-master/",
      "hora": "26/12 16h17"
-    },
-    {
-     "veiculo": "Agência Brasil",
-     "titulo": "Caso Master: Fachin dá prazo de 5 dias para Mendonça rebater PGR",
-     "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/caso-master-fachin-da-prazo-de-5-dias-para-mendonca-rebater-pgr",
-     "hora": "26/12 15h24"
     }
    ]
   },
@@ -858,7 +894,7 @@
    "ultima": "26/12 20h49",
    "ultima_iso": "2026-12-26T20:49-03:00",
    "pauta_atualizada_em": "2026-12-26T18:48-03:00",
-   "horas_sem_atualizar": 2.6,
+   "horas_sem_atualizar": 2.8,
    "principal": true,
    "manchetes": [
     {
@@ -891,7 +927,7 @@
    "ultima": "26/12 16h58",
    "ultima_iso": "2026-12-26T16:58-03:00",
    "pauta_atualizada_em": "2026-12-26T06:52-03:00",
-   "horas_sem_atualizar": 14.5,
+   "horas_sem_atualizar": 14.7,
    "principal": false,
    "manchetes": [
     {
@@ -912,7 +948,7 @@
    "ultima": "26/12 19h03",
    "ultima_iso": "2026-12-26T19:03-03:00",
    "pauta_atualizada_em": "2026-12-26T18:48-03:00",
-   "horas_sem_atualizar": 2.6,
+   "horas_sem_atualizar": 2.8,
    "principal": true,
    "manchetes": [
     {
@@ -933,7 +969,7 @@
    "ultima": "26/12 19h09",
    "ultima_iso": "2026-12-26T19:09-03:00",
    "pauta_atualizada_em": "2026-12-26T18:48-03:00",
-   "horas_sem_atualizar": 2.6,
+   "horas_sem_atualizar": 2.8,
    "principal": true,
    "manchetes": [
     {
@@ -957,7 +993,7 @@
    "ultima": "26/12 17h56",
    "ultima_iso": "2026-12-26T17:56-03:00",
    "pauta_atualizada_em": "2026-12-26T14:22-03:00",
-   "horas_sem_atualizar": 7.0,
+   "horas_sem_atualizar": 7.2,
    "principal": false,
    "manchetes": [
     {
@@ -997,7 +1033,7 @@
    "ultima": "26/12 19h01",
    "ultima_iso": "2026-12-26T19:01-03:00",
    "pauta_atualizada_em": "2026-12-26T13:01-03:00",
-   "horas_sem_atualizar": 8.4,
+   "horas_sem_atualizar": 8.6,
    "principal": false,
    "manchetes": [
     {
@@ -1015,18 +1051,17 @@
    ]
   },
   "roger-waters-ebc-72-horas-show-posse": {
-   "n": 3,
-   "n_fontes": 3,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
-    "antag",
     "g1",
     "veja"
    ],
-   "n_fontes_90min": 2,
+   "n_fontes_90min": 1,
    "ultima": "26/12 21h13",
    "ultima_iso": "2026-12-26T21:13-03:00",
    "pauta_atualizada_em": "2026-12-26T18:33-03:00",
-   "horas_sem_atualizar": 2.9,
+   "horas_sem_atualizar": 3.0,
    "principal": false,
    "manchetes": [
     {
@@ -1034,12 +1069,6 @@
      "titulo": "Justiça manda EBC informar como será a transmissão do show de Roger Waters na posse de Lula",
      "url": "https://g1.globo.com/politica/noticia/2026/12/26/justica-manda-ebc-esclarecer-como-sera-a-transmissao-do-show-de-roger-waters-na-posse-de-lula.ghtml",
      "hora": "26/12 21h13"
-    },
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Governo Lula defende show de Roger Waters na posse",
-     "url": "https://oantagonista.com.br/brasil/governo-lula-defende-show-de-roger-waters-na-posse/",
-     "hora": "26/12 19h17"
     },
     {
      "veiculo": "Veja",
@@ -1061,7 +1090,7 @@
    "ultima": "26/12 20h34",
    "ultima_iso": "2026-12-26T20:34-03:00",
    "pauta_atualizada_em": "2026-12-26T18:04-03:00",
-   "horas_sem_atualizar": 3.3,
+   "horas_sem_atualizar": 3.5,
    "principal": false,
    "manchetes": [
     {
@@ -1576,40 +1605,60 @@
  ],
  "breves_no_feed": 31,
  "breves_faltam": 0,
- "breves_sugeridas": [],
+ "breves_sugeridas": [
+  {
+   "assunto": "Homem constrói a casa e descobre que um canto da sala ficou dentro do terreno do vizinho: a lei muda quando a invasão passa de 5%",
+   "secao": "brasil",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Homem constrói a casa e descobre que um canto da sala ficou dentro do terreno do vizinho: a lei muda quando a invasão passa de 5%",
+     "url": "https://oantagonista.com.br/ladooa/entretenimento/homem-constroi-a-casa-e-descobre-que-um-canto-da-sala-ficou-dentro-do-terreno-do-vizinho-a-lei-muda-quando-a-invasao-passa-de-5/",
+     "hora": "26/12 21h33"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Homem é morto a tiros dentro de casa no bairro Danilo Passos, em Divinópolis",
+     "url": "https://g1.globo.com/mg/centro-oeste/noticia/2026/12/26/homem-e-morto-a-tiros-dentro-de-casa-no-bairro-danilo-passos-em-divinopolis.ghtml",
+     "hora": "26/12 19h00"
+    }
+   ]
+  }
+ ],
  "ultima_rodada": "2026-12-26T19:14-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
-  "CNN Brasil": "ok: 60 itens, 60 nas últimas 10 h",
-  "Agência Brasil": "ok: 10 itens, 9 nas últimas 10 h",
+  "CNN Brasil": "ok: 60 itens, 56 nas últimas 10 h",
+  "Agência Brasil": "ok: 10 itens, 8 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
   "g1 Política": "ok: 100 itens, 5 nas últimas 10 h",
   "g1 Economia": "ok: 100 itens, 0 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 11 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
-  "ge": "ok: 100 itens, 69 nas últimas 10 h",
+  "ge": "ok: 100 itens, 68 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 12 nas últimas 10 h",
-  "Folha Mercado": "ok: 100 itens, 9 nas últimas 10 h",
+  "Folha Mercado": "ok: 100 itens, 8 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 17 nas últimas 10 h",
-  "Folha Mundo": "ok: 100 itens, 7 nas últimas 10 h",
+  "Folha Mundo": "ok: 100 itens, 6 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 4 nas últimas 10 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 10 h",
   "BBC News Brasil": "ok: 31 itens, 8 nas últimas 10 h",
   "Agência Senado": "ok: 15 itens, 0 nas últimas 10 h",
   "Agência Câmara": "ok: 20 itens, 0 nas últimas 10 h",
-  "Estadão Política": "ok: 20 itens, 6 nas últimas 10 h",
+  "Estadão Política": "ok: 20 itens, 7 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 6 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 11 nas últimas 10 h",
-  "Estadão Internacional": "ok: 20 itens, 10 nas últimas 10 h",
-  "O Globo": "ok: 100 itens, 46 nas últimas 10 h",
-  "Valor Econômico": "ok: 100 itens, 21 nas últimas 10 h",
-  "Exame": "ok: 25 itens, 22 nas últimas 10 h",
+  "Estadão Internacional": "ok: 20 itens, 9 nas últimas 10 h",
+  "O Globo": "ok: 100 itens, 45 nas últimas 10 h",
+  "Valor Econômico": "ok: 100 itens, 20 nas últimas 10 h",
+  "Exame": "ok: 25 itens, 21 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 9 nas últimas 10 h",
   "DW Brasil": "ok: 64 itens, 4 nas últimas 10 h",
-  "Gazeta do Povo República": "ok: 24 itens, 5 nas últimas 10 h",
+  "Gazeta do Povo República": "ok: 24 itens, 6 nas últimas 10 h",
   "Gazeta do Povo Economia": "ok: 24 itens, 6 nas últimas 10 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 10 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 10 h",
