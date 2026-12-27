@@ -1,33 +1,72 @@
 {
- "gerado": "2026-12-27T19:40-03:00",
+ "gerado": "2026-12-27T19:51-03:00",
  "desde": "2026-12-27T18:38-03:00",
  "feed_atualizado_em": "2026-12-27T19:13:00-03:00",
  "resumo": {
-  "manchetes": 63,
-  "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 49,
+  "manchetes": 73,
+  "assuntos_novos_relevantes": 1,
+  "assuntos_novos": 57,
   "pautas_com_novidade": 3,
   "pautas_com_novidade_3_fontes": 1,
-  "pautas_com_relatos": 15,
-  "acionar_itens": 0,
+  "pautas_com_relatos": 14,
+  "acionar_itens": 1,
   "ja_avaliados": 2
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (49 assuntos fora do feed, 15 pautas com relatos, 2 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "pauta senado-eua-restricoes-chips-china: 4 veículos em 90 min depois da última atualização",
+ "acionar_itens": [
+  {
+   "tipo": "pauta",
+   "pid": "senado-eua-restricoes-chips-china",
+   "titulo": "Trump diz que deixará lei sobre exportação de chips entrar em vigor sem assinatura e critica impacto na relação com China",
+   "n_fontes": 4,
+   "motivo": "pauta senado-eua-restricoes-chips-china: 4 veículos em 90 min depois da última atualização",
+   "acao": "atualiza: senado-eua-restricoes-chips-china",
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Trump diz que deixará lei sobre exportação de chips entrar em vigor sem assinatura e critica impacto na relação com China",
+     "url": "https://veja.abril.com.br/mundo/trump-diz-que-deixara-lei-sobre-exportacao-de-chips-entrar-em-vigor-sem-assinatura-e-critica-impacto-na-relacao-com-china/",
+     "hora": "27/12 19h51",
+     "lide": "Presidente dos EUA alega que projeto prejudicará agricultores, fabricantes de medicamentos e contribuintes"
+    },
+    {
+     "veiculo": "Gazeta do Povo Economia",
+     "titulo": "Trump desiste de sancionar lei que restringe exportação de chips avançados",
+     "url": "https://www.gazetadopovo.com.br/economia/trump-desiste-de-sancionar-lei-que-restringe-exportacao-de-chips-avancados/",
+     "hora": "27/12 19h00",
+     "lide": "Trump anunciou que não vai assinar a lei que restringe exportação de chips avançados. Segundo ele, a norma prejudica a relação com a China."
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Trump recua e diz que não assinará lei que restringe chips à China",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/27/trump-anuncia-que-nao-assinara-lei-sobre-exportacao-de-chips-china.ghtml",
+     "hora": "27/12 18h56",
+     "lide": "Presidente havia afirmado que sancionaria o projeto, mas mudou de posição e agora alega que a medida prejudica as relações comerciais com a China e ameaça o setor agrícola dos EUA."
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Dois bombeiros morrem durante combate a incêndio em loja no Rio",
+   "assunto": "Quem eram os bombeiros que morreram em incêndio em loja no Méier, na Zona Norte do Rio",
    "secao": "brasil",
-   "n_fontes": 2,
+   "n_fontes": 3,
    "fontes": [
+    "g1",
     "jp",
     "oeste"
    ],
    "ja_e_breve": true,
-   "relevante": false,
+   "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Quem eram os bombeiros que morreram em incêndio em loja no Méier, na Zona Norte do Rio",
+     "url": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/27/quem-eram-os-bombeiros-que-morreram-em-incendio-em-loja-no-meier-na-zona-norte-do-rio.ghtml",
+     "hora": "27/12 19h40"
+    },
     {
      "veiculo": "Jovem Pan",
      "titulo": "Dois bombeiros morrem durante combate a incêndio em loja no Rio",
@@ -41,8 +80,8 @@
      "hora": "27/12 19h15"
     }
    ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-27T19:27-03:00"
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-27T19:40-03:00"
   },
   {
    "assunto": "O balanço da saidinha de fim de ano em SP",
@@ -130,6 +169,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-27T19:00-03:00"
+  },
+  {
+   "assunto": "Adiamento da reforma prorroga CNPJ técnico para março",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Adiamento da reforma prorroga CNPJ técnico para março",
+     "url": "https://www.poder360.com.br/poder-economia/adiamento-da-reforma-prorroga-cnpj-tecnico-para-marco/",
+     "hora": "27/12 19h43"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-27T19:43-03:00"
   },
   {
    "assunto": "Atlético-PI acerta com atacante colombiana Maria Torres, ex-Santa Fé e Millonarios, para 2027",
@@ -290,6 +349,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-27T19:03-03:00"
+  },
+  {
+   "assunto": "Defesa Civil emite alerta severo para chuva forte em SP; há risco de granizo, alagamentos e ventania",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Defesa Civil emite alerta severo para chuva forte em SP; há risco de granizo, alagamentos e ventania",
+     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/27/defesa-civil-emite-alerta-severo-para-chuva-forte-em-sp-ha-risco-de-granizo-alagamentos-e-ventania.ghtml",
+     "hora": "27/12 19h41"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-27T19:41-03:00"
   },
   {
    "assunto": "Descubra o destino de férias mais caro do mundo; viagem custa R$ 153 mil",
@@ -492,6 +571,26 @@
    "ultima_iso": "2026-12-27T19:00-03:00"
   },
   {
+   "assunto": "Jararacuçu é encontrada atrás de freezer em quintal de casa no litoral de SP",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Jararacuçu é encontrada atrás de freezer em quintal de casa no litoral de SP",
+     "url": "https://g1.globo.com/sp/santos-regiao/noticia/2026/12/27/jararacucu-e-encontrada-atras-de-freezer-em-quintal-de-casa-no-litoral-de-sp.ghtml",
+     "hora": "27/12 19h43"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-27T19:43-03:00"
+  },
+  {
    "assunto": "Luana Piovani revela como abandono paterno afetou relacionamentos: “Medo”",
    "secao": null,
    "n_fontes": 1,
@@ -570,66 +669,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-27T18:58-03:00"
-  },
-  {
-   "assunto": "Mulher é barrada no restaurante por causa do cão-guia e descobre que a proibição pode custar até R$ 30 mil ao dono",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Mulher é barrada no restaurante por causa do cão-guia e descobre que a proibição pode custar até R$ 30 mil ao dono",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/mulher-e-barrada-no-restaurante-por-causa-do-cao-guia-e-descobre-que-a-proibicao-pode-custar-ate-r-30-mil-ao-dono/",
-     "hora": "27/12 18h53"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-27T18:53-03:00"
-  },
-  {
-   "assunto": "Mulher é levada à delegacia por pegar sofá direto em loja após não receber produto que comprou, em Goiás",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Mulher é levada à delegacia por pegar sofá direto em loja após não receber produto que comprou, em Goiás",
-     "url": "https://g1.globo.com/go/goias/noticia/2026/12/27/mulher-e-levada-a-delegacia-por-pegar-sofa-direto-em-loja-apos-nao-receber-produto-que-comprou-em-goias.ghtml",
-     "hora": "27/12 18h46"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-27T18:46-03:00"
-  },
-  {
-   "assunto": "Mulher é morta em casa no bairro Moreiras, em Mairinque",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Mulher é morta em casa no bairro Moreiras, em Mairinque",
-     "url": "https://g1.globo.com/sp/sorocaba-jundiai/noticia/2026/12/27/mulher-e-morta-em-casa-em-mairinque.ghtml",
-     "hora": "27/12 19h20"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-27T19:20-03:00"
   }
  ],
  "em_pautas": {
@@ -659,8 +698,14 @@
   },
   "senado-eua-restricoes-chips-china": {
    "secao": "mundo",
-   "n_fontes": 6,
+   "n_fontes": 7,
    "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Trump diz que deixará lei sobre exportação de chips entrar em vigor sem assinatura e critica impacto na relação com China",
+     "url": "https://veja.abril.com.br/mundo/trump-diz-que-deixara-lei-sobre-exportacao-de-chips-entrar-em-vigor-sem-assinatura-e-critica-impacto-na-relacao-com-china/",
+     "hora": "27/12 19h51"
+    },
     {
      "veiculo": "Folha Mercado",
      "titulo": "Trump diz que permitirá que projeto de lei sobre controle de exportações se torne lei sem sua assinatura",
@@ -675,15 +720,9 @@
     },
     {
      "veiculo": "Valor Econômico",
-     "titulo": "‘Não vou assinar’, diz Trump sobre projeto de lei que reforça controle de exportação de chips de IA",
+     "titulo": "Trump sinaliza que permitirá reforço de controle de exportações de chips de IA, mas afirma que não assinará lei",
      "url": "https://valor.globo.com/mundo/noticia/2026/12/27/nao-vou-assinar-diz-trump-sobre-projeto-de-lei-que-reforca-controle-de-exportacao-de-chips-de-ia.ghtml",
      "hora": "27/12 19h13"
-    },
-    {
-     "veiculo": "Gazeta do Povo Economia",
-     "titulo": "Trump desiste de sancionar lei que restringe exportação de chips avançados",
-     "url": "https://www.gazetadopovo.com.br/economia/trump-desiste-de-sancionar-lei-que-restringe-exportacao-de-chips-avancados/",
-     "hora": "27/12 19h00"
     }
    ]
   },
@@ -702,20 +741,27 @@
  },
  "novos_relatos": {
   "senado-eua-restricoes-chips-china": {
-   "n": 3,
-   "n_fontes": 3,
+   "n": 4,
+   "n_fontes": 4,
    "fontes": [
     "cnn",
     "g1",
-    "gp"
+    "gp",
+    "veja"
    ],
-   "n_fontes_90min": 3,
-   "ultima": "27/12 19h00",
-   "ultima_iso": "2026-12-27T19:00-03:00",
+   "n_fontes_90min": 4,
+   "ultima": "27/12 19h51",
+   "ultima_iso": "2026-12-27T19:51-03:00",
    "pauta_atualizada_em": "2026-12-26T06:52-03:00",
-   "horas_sem_atualizar": 36.8,
+   "horas_sem_atualizar": 37.0,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Trump diz que deixará lei sobre exportação de chips entrar em vigor sem assinatura e critica impacto na relação com China",
+     "url": "https://veja.abril.com.br/mundo/trump-diz-que-deixara-lei-sobre-exportacao-de-chips-entrar-em-vigor-sem-assinatura-e-critica-impacto-na-relacao-com-china/",
+     "hora": "27/12 19h51"
+    },
     {
      "veiculo": "Gazeta do Povo Economia",
      "titulo": "Trump desiste de sancionar lei que restringe exportação de chips avançados",
@@ -747,7 +793,7 @@
    "ultima": "27/12 18h01",
    "ultima_iso": "2026-12-27T18:01-03:00",
    "pauta_atualizada_em": "2026-12-27T14:48-03:00",
-   "horas_sem_atualizar": 4.9,
+   "horas_sem_atualizar": 5.1,
    "principal": false,
    "manchetes": [
     {
@@ -780,7 +826,7 @@
    "ultima": "27/12 14h07",
    "ultima_iso": "2026-12-27T14:07-03:00",
    "pauta_atualizada_em": "2026-12-25T21:13-03:00",
-   "horas_sem_atualizar": 46.5,
+   "horas_sem_atualizar": 46.6,
    "principal": false,
    "manchetes": [
     {
@@ -801,7 +847,7 @@
    "ultima": "27/12 14h46",
    "ultima_iso": "2026-12-27T14:46-03:00",
    "pauta_atualizada_em": "2026-12-26T18:48-03:00",
-   "horas_sem_atualizar": 24.9,
+   "horas_sem_atualizar": 25.1,
    "principal": true,
    "manchetes": [
     {
@@ -809,27 +855,6 @@
      "titulo": "Saiba quem são os 14 idosos que morreram no incêndio em casa de repouso em SC",
      "url": "https://www.estadao.com.br/brasil/saiba-quem-sao-os-14-idosos-que-morreram-no-incendio-em-casa-de-repouso-em-sc-npr/",
      "hora": "27/12 14h46"
-    }
-   ]
-  },
-  "equador-chuvas-el-nino-17-mortos": {
-   "n": 1,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "27/12 13h38",
-   "ultima_iso": "2026-12-27T13:38-03:00",
-   "pauta_atualizada_em": "2026-12-26T05:12-03:00",
-   "horas_sem_atualizar": 38.5,
-   "principal": false,
-   "manchetes": [
-    {
-     "veiculo": "g1 Mundo",
-     "titulo": "Naufrágio deixa 6 mortos e 3 desaparecidos no Equador; país sofre com chuvas extremas",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/27/naufragio-deixa-6-mortos-e-3-desaparecidos-no-equador-pais-sofre-com-chuvas-extremas.ghtml",
-     "hora": "27/12 13h38"
     }
    ]
   },
@@ -844,7 +869,7 @@
    "ultima": "27/12 17h00",
    "ultima_iso": "2026-12-27T17:00-03:00",
    "pauta_atualizada_em": "2026-12-26T14:22-03:00",
-   "horas_sem_atualizar": 29.3,
+   "horas_sem_atualizar": 29.5,
    "principal": false,
    "manchetes": [
     {
@@ -871,7 +896,7 @@
    "ultima": "27/12 15h24",
    "ultima_iso": "2026-12-27T15:24-03:00",
    "pauta_atualizada_em": "2026-12-27T14:48-03:00",
-   "horas_sem_atualizar": 4.9,
+   "horas_sem_atualizar": 5.1,
    "principal": false,
    "manchetes": [
     {
@@ -893,7 +918,7 @@
    "ultima": "27/12 18h07",
    "ultima_iso": "2026-12-27T18:07-03:00",
    "pauta_atualizada_em": "2026-12-26T21:48-03:00",
-   "horas_sem_atualizar": 21.9,
+   "horas_sem_atualizar": 22.1,
    "principal": true,
    "manchetes": [
     {
@@ -921,7 +946,7 @@
    "ultima": "27/12 18h51",
    "ultima_iso": "2026-12-27T18:51-03:00",
    "pauta_atualizada_em": "2026-12-27T10:48-03:00",
-   "horas_sem_atualizar": 8.9,
+   "horas_sem_atualizar": 9.1,
    "principal": true,
    "manchetes": [
     {
@@ -950,7 +975,7 @@
    "ultima": "27/12 18h35",
    "ultima_iso": "2026-12-27T18:35-03:00",
    "pauta_atualizada_em": "2026-12-27T14:48-03:00",
-   "horas_sem_atualizar": 4.9,
+   "horas_sem_atualizar": 5.1,
    "principal": false,
    "manchetes": [
     {
@@ -995,7 +1020,7 @@
    "ultima": "27/12 15h30",
    "ultima_iso": "2026-12-27T15:30-03:00",
    "pauta_atualizada_em": "2026-12-27T02:35-03:00",
-   "horas_sem_atualizar": 17.1,
+   "horas_sem_atualizar": 17.3,
    "principal": false,
    "manchetes": [
     {
@@ -1018,7 +1043,7 @@
    "ultima": "27/12 18h23",
    "ultima_iso": "2026-12-27T18:23-03:00",
    "pauta_atualizada_em": "2026-12-27T04:00-03:00",
-   "horas_sem_atualizar": 15.7,
+   "horas_sem_atualizar": 15.9,
    "principal": false,
    "manchetes": [
     {
@@ -1063,7 +1088,7 @@
    "ultima": "27/12 17h12",
    "ultima_iso": "2026-12-27T17:12-03:00",
    "pauta_atualizada_em": "2026-12-27T14:19-03:00",
-   "horas_sem_atualizar": 5.4,
+   "horas_sem_atualizar": 5.5,
    "principal": false,
    "manchetes": [
     {
@@ -1084,7 +1109,7 @@
    "ultima": "27/12 13h49",
    "ultima_iso": "2026-12-27T13:49-03:00",
    "pauta_atualizada_em": "2026-12-27T13:49-03:00",
-   "horas_sem_atualizar": 5.9,
+   "horas_sem_atualizar": 6.0,
    "principal": false,
    "manchetes": [
     {
@@ -1106,7 +1131,7 @@
    "ultima": "27/12 19h34",
    "ultima_iso": "2026-12-27T19:34-03:00",
    "pauta_atualizada_em": "2026-12-27T18:48-03:00",
-   "horas_sem_atualizar": 0.9,
+   "horas_sem_atualizar": 1.1,
    "principal": true,
    "manchetes": [
     {
@@ -1589,7 +1614,7 @@
   "g1 Economia": "ok: 100 itens, 2 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 20 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 1 nas últimas 10 h",
-  "ge": "ok: 100 itens, 85 nas últimas 10 h",
+  "ge": "ok: 100 itens, 86 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 8 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 8 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 15 nas últimas 10 h",
@@ -1603,8 +1628,8 @@
   "Estadão Política": "ok: 20 itens, 4 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 4 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 5 nas últimas 10 h",
-  "Estadão Internacional": "ok: 20 itens, 5 nas últimas 10 h",
-  "O Globo": "ok: 100 itens, 39 nas últimas 10 h",
+  "Estadão Internacional": "ok: 20 itens, 4 nas últimas 10 h",
+  "O Globo": "ok: 100 itens, 37 nas últimas 10 h",
   "Valor Econômico": "ok: 100 itens, 33 nas últimas 10 h",
   "Exame": "ok: 25 itens, 20 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
