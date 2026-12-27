@@ -1,20 +1,51 @@
 {
- "gerado": "2026-12-27T08:13-03:00",
+ "gerado": "2026-12-27T08:23-03:00",
  "desde": "2026-12-27T06:42-03:00",
  "feed_atualizado_em": "2026-12-27T07:13:00-03:00",
  "resumo": {
-  "manchetes": 124,
+  "manchetes": 133,
   "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 112,
+  "assuntos_novos": 118,
   "pautas_com_novidade": 2,
-  "pautas_com_novidade_3_fontes": 0,
+  "pautas_com_novidade_3_fontes": 1,
   "pautas_com_relatos": 6,
-  "acionar_itens": 0,
-  "ja_avaliados": 1
+  "acionar_itens": 1,
+  "ja_avaliados": 0
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (112 assuntos fora do feed, 6 pautas com relatos, 1 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "pauta principal hezbollah-comandante-militar-morto-israel sem atualização há 6 h e 5 veículos com relatos novos",
+ "acionar_itens": [
+  {
+   "tipo": "pauta",
+   "pid": "hezbollah-comandante-militar-morto-israel",
+   "titulo": "Israel lança onda de ataques no Líbano após matar comandante do Hezbollah",
+   "n_fontes": 5,
+   "motivo": "pauta principal hezbollah-comandante-militar-morto-israel sem atualização há 6 h e 5 veículos com relatos novos",
+   "acao": "atualiza: hezbollah-comandante-militar-morto-israel",
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Israel lança onda de ataques no Líbano após matar comandante do Hezbollah",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/27/israel-lanca-onda-de-ataques-no-libano-apos-matar-comandante-do-hezbollah.ghtml",
+     "hora": "27/12 08h19",
+     "lide": "Bombardeios atingiram o Vale do Bekaa, reduto do grupo extremista. Presidente libanês classificou a ação como"
+    },
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Israel elimina comandante militar do Hezbollah",
+     "url": "https://oantagonista.com.br/mundo/israel-elimina-comandante-militar-do-hezbollah/",
+     "hora": "27/12 08h17"
+    },
+    {
+     "veiculo": "Folha Mundo",
+     "titulo": "Israel mata comandante do Hezbollah no Líbano e intensifica ofensiva no país",
+     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/israel-mata-comandante-do-hezbollah-no-libano-e-intensifica-ofensiva-no-pais.shtml",
+     "hora": "27/12 07h45",
+     "lide": "Eisenkot celebra morte de Mohammed Ali Sharf, conhecido como Abu Issa, e sinaliza continuidade dos ataques"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
@@ -670,13 +701,31 @@
      "titulo": "Ditador de Cuba repete Maduro diante de ameaça dos EUA",
      "url": "https://oantagonista.com.br/mundo/ditador-de-cuba-repete-maduro-diante-de-ameaca-dos-eua/",
      "hora": "27/12 06h57"
+    },
+    {
+     "veiculo": "DW Brasil",
+     "titulo": "EUA mobilizam aviões militares perto de Cuba e elevam tensão",
+     "url": "https://www.dw.com/pt-br/eua-mobilizam-aviões-militares-perto-de-cuba-e-elevam-tensão/a-80300672?maca=bra-rss-br-all-1030-rdf",
+     "hora": "27/12 08h03"
     }
    ]
   },
   "hezbollah-comandante-militar-morto-israel": {
    "secao": "mundo",
-   "n_fontes": 1,
+   "n_fontes": 3,
    "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Israel lança onda de ataques no Líbano após matar comandante do Hezbollah",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/27/israel-lanca-onda-de-ataques-no-libano-apos-matar-comandante-do-hezbollah.ghtml",
+     "hora": "27/12 08h19"
+    },
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Israel elimina comandante militar do Hezbollah",
+     "url": "https://oantagonista.com.br/mundo/israel-elimina-comandante-militar-do-hezbollah/",
+     "hora": "27/12 08h17"
+    },
     {
      "veiculo": "Folha Mundo",
      "titulo": "Israel mata comandante do Hezbollah no Líbano e intensifica ofensiva no país",
@@ -688,17 +737,18 @@
  },
  "novos_relatos": {
   "cuba-diaz-canel-inferno-invasao-eua": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 3,
+   "n_fontes": 3,
    "fontes": [
     "antag",
-    "cc"
+    "cc",
+    "dw"
    ],
-   "n_fontes_90min": 2,
+   "n_fontes_90min": 3,
    "ultima": "27/12 08h12",
    "ultima_iso": "2026-12-27T08:12-03:00",
    "pauta_atualizada_em": "2026-12-27T06:52-03:00",
-   "horas_sem_atualizar": 1.4,
+   "horas_sem_atualizar": 1.5,
    "principal": true,
    "manchetes": [
     {
@@ -706,6 +756,12 @@
      "titulo": "Presidente de Cuba diz que a ilha não se renderá diante de uma agressão dos EUA",
      "url": "https://www.cartacapital.com.br/mundo/presidente-de-cuba-diz-que-a-ilha-nao-se-rendera-diante-de-uma-agressao-dos-eua/",
      "hora": "27/12 08h12"
+    },
+    {
+     "veiculo": "DW Brasil",
+     "titulo": "EUA mobilizam aviões militares perto de Cuba e elevam tensão",
+     "url": "https://www.dw.com/pt-br/eua-mobilizam-aviões-militares-perto-de-cuba-e-elevam-tensão/a-80300672?maca=bra-rss-br-all-1030-rdf",
+     "hora": "27/12 08h03"
     },
     {
      "veiculo": "O Antagonista",
@@ -725,7 +781,7 @@
    "ultima": "27/12 03h00",
    "ultima_iso": "2026-12-27T03:00-03:00",
    "pauta_atualizada_em": "2026-12-26T18:48-03:00",
-   "horas_sem_atualizar": 13.4,
+   "horas_sem_atualizar": 13.6,
    "principal": false,
    "manchetes": [
     {
@@ -746,7 +802,7 @@
    "ultima": "27/12 03h30",
    "ultima_iso": "2026-12-27T03:30-03:00",
    "pauta_atualizada_em": "2026-12-26T18:48-03:00",
-   "horas_sem_atualizar": 13.4,
+   "horas_sem_atualizar": 13.6,
    "principal": true,
    "manchetes": [
     {
@@ -758,20 +814,34 @@
    ]
   },
   "hezbollah-comandante-militar-morto-israel": {
-   "n": 3,
-   "n_fontes": 3,
+   "n": 5,
+   "n_fontes": 5,
    "fontes": [
+    "antag",
     "estadao",
     "folha",
+    "g1",
     "oglobo"
    ],
-   "n_fontes_90min": 2,
-   "ultima": "27/12 07h45",
-   "ultima_iso": "2026-12-27T07:45-03:00",
+   "n_fontes_90min": 3,
+   "ultima": "27/12 08h19",
+   "ultima_iso": "2026-12-27T08:19-03:00",
    "pauta_atualizada_em": "2026-12-27T02:21-03:00",
-   "horas_sem_atualizar": 5.9,
+   "horas_sem_atualizar": 6.0,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Israel lança onda de ataques no Líbano após matar comandante do Hezbollah",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/27/israel-lanca-onda-de-ataques-no-libano-apos-matar-comandante-do-hezbollah.ghtml",
+     "hora": "27/12 08h19"
+    },
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Israel elimina comandante militar do Hezbollah",
+     "url": "https://oantagonista.com.br/mundo/israel-elimina-comandante-militar-do-hezbollah/",
+     "hora": "27/12 08h17"
+    },
     {
      "veiculo": "Folha Mundo",
      "titulo": "Israel mata comandante do Hezbollah no Líbano e intensifica ofensiva no país",
@@ -802,7 +872,7 @@
    "ultima": "27/12 02h35",
    "ultima_iso": "2026-12-27T02:35-03:00",
    "pauta_atualizada_em": "2026-12-27T02:35-03:00",
-   "horas_sem_atualizar": 5.6,
+   "horas_sem_atualizar": 5.8,
    "principal": false,
    "manchetes": [
     {
@@ -823,7 +893,7 @@
    "ultima": "27/12 04h00",
    "ultima_iso": "2026-12-27T04:00-03:00",
    "pauta_atualizada_em": "2026-12-27T04:00-03:00",
-   "horas_sem_atualizar": 4.2,
+   "horas_sem_atualizar": 4.4,
    "principal": false,
    "manchetes": [
     {
@@ -1146,9 +1216,9 @@
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
   "g1 Política": "ok: 100 itens, 0 nas últimas 10 h",
   "g1 Economia": "ok: 100 itens, 4 nas últimas 10 h",
-  "g1 Mundo": "ok: 100 itens, 5 nas últimas 10 h",
+  "g1 Mundo": "ok: 100 itens, 6 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
-  "ge": "ok: 100 itens, 29 nas últimas 10 h",
+  "ge": "ok: 100 itens, 30 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 9 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 8 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 7 nas últimas 10 h",
@@ -1168,13 +1238,13 @@
   "Exame": "ok: 25 itens, 17 nas últimas 10 h",
   "Veja": "ok: 20 itens, 3 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 1 nas últimas 10 h",
-  "DW Brasil": "ok: 63 itens, 1 nas últimas 10 h",
+  "DW Brasil": "ok: 64 itens, 2 nas últimas 10 h",
   "Gazeta do Povo República": "ok: 24 itens, 0 nas últimas 10 h",
   "Gazeta do Povo Economia": "ok: 24 itens, 2 nas últimas 10 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 10 h",
   "Jovem Pan": "ok: 10 itens, 4 nas últimas 10 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
-  "CartaCapital": "ok: 20 itens, 5 nas últimas 10 h",
+  "CartaCapital": "ok: 20 itens, 6 nas últimas 10 h",
   "Brasil de Fato": "ok: 99 itens, 1 nas últimas 10 h",
   "ICL Notícias": "ok: 10 itens, 3 nas últimas 10 h"
  }
