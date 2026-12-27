@@ -1,35 +1,108 @@
 {
- "gerado": "2026-12-27T15:04-03:00",
+ "gerado": "2026-12-27T15:15-03:00",
  "desde": "2026-12-27T14:38-03:00",
- "feed_atualizado_em": "2026-12-27T14:52:00-03:00",
+ "feed_atualizado_em": "2026-12-27T15:13:00-03:00",
  "resumo": {
-  "manchetes": 47,
-  "assuntos_novos_relevantes": 1,
-  "assuntos_novos": 41,
-  "pautas_com_novidade": 1,
+  "manchetes": 60,
+  "assuntos_novos_relevantes": 2,
+  "assuntos_novos": 47,
+  "pautas_com_novidade": 3,
   "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 11,
-  "acionar_itens": 0,
+  "pautas_com_relatos": 13,
+  "acionar_itens": 1,
   "ja_avaliados": 3
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (41 assuntos fora do feed, 11 pautas com relatos, 3 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 5 veículos em 90 min (sem seção) — hoje só breve",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Governo Lula entrega espião russo em troca de brasileira presa por porte de drogas",
+   "secao": null,
+   "n_fontes": 5,
+   "motivo": "assunto novo: 5 veículos em 90 min (sem seção) — hoje só breve",
+   "chave": [
+    "acordo",
+    "apontado",
+    "atleta",
+    "brasil",
+    "brasileira",
+    "cidadao",
+    "cinco",
+    "consegue",
+    "detida",
+    "drogas",
+    "entrega",
+    "espiao",
+    "extradita",
+    "extraditou",
+    "governo",
+    "jogadora",
+    "leticia",
+    "libertacao",
+    "lula",
+    "meio",
+    "outros",
+    "porte",
+    "presa",
+    "presos",
+    "quase",
+    "retorna",
+    "russia",
+    "russo",
+    "troca",
+    "villar",
+    "volta"
+   ],
+   "ja_e_breve": true,
+   "acao": "nova (e tire a breve do mesmo assunto)",
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Governo Lula entrega espião russo em troca de brasileira presa por porte de drogas",
+     "url": "https://revistaoeste.com/politica/governo-lula-entrega-espiao-russo-em-troca-de-brasileira-presa-por-porte-de-drogas/",
+     "hora": "27/12 15h13",
+     "lide": "Nota oficial do MJSP e do Itamaraty omite identidade de Sergey Cherkasov e motivo da condenação de Letícia Villar na Rússia"
+    },
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Atleta brasileira retorna ao Brasil após quase um ano e meio detida na Rússia",
+     "url": "https://iclnoticias.com.br/atleta-brasileira-retorna-ao-brasil-apos-quase-um-ano-e-meio-detida-na-russia/",
+     "hora": "27/12 15h02",
+     "lide": "A atleta brasileira Letícia Villar e outros cinco cidadãos do país retornaram ao Brasil na manhã deste domingo (27), após permanecerem detidos na Rússia. Eles"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Brasil extradita russo apontado como espião e consegue libertação de atleta Letícia Villar e outros cinco presos na Rússia",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/27/leticia-villar-e-liberada-para-voltar-ao-brasil.ghtml",
+     "hora": "27/12 14h48",
+     "lide": "Jogadora de futebol de areia estava detida desde julho de 2025 e chegou a Brasília neste domingo; Serguei Tcherkasov cumpria pena no Brasil por falsidade ideológica e era apontado pela Polícia Federal como agente da inteligência russa"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Atleta brasileira retorna ao Brasil após quase um ano e meio detida na Rússia",
+   "assunto": "Governo Lula entrega espião russo em troca de brasileira presa por porte de drogas",
    "secao": null,
-   "n_fontes": 4,
+   "n_fontes": 5,
    "fontes": [
     "g1",
     "icl",
     "met",
+    "oeste",
     "oglobo"
    ],
-   "ja_e_breve": false,
+   "ja_e_breve": true,
    "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Governo Lula entrega espião russo em troca de brasileira presa por porte de drogas",
+     "url": "https://revistaoeste.com/politica/governo-lula-entrega-espiao-russo-em-troca-de-brasileira-presa-por-porte-de-drogas/",
+     "hora": "27/12 15h13"
+    },
     {
      "veiculo": "ICL Notícias",
      "titulo": "Atleta brasileira retorna ao Brasil após quase um ano e meio detida na Rússia",
@@ -47,28 +120,35 @@
      "titulo": "Atleta brasileira presa na Rússia retorna ao Brasil após acordo que extraditou cidadão russo",
      "url": "https://g1.globo.com/politica/noticia/2026/12/27/atleta-brasileira-presa-na-russia-retorna-ao-brasil-apos-acordo-com-autoridades-russas.ghtml",
      "hora": "27/12 14h48"
+    }
+   ],
+   "n_fontes_90min": 5,
+   "ultima_iso": "2026-12-27T15:13-03:00"
+  },
+  {
+   "assunto": "RJ: homem invade loja e é suspeito de provocar incêndio que matou bombeiros",
+   "secao": "brasil",
+   "n_fontes": 3,
+   "fontes": [
+    "g1",
+    "icl",
+    "met"
+   ],
+   "ja_e_breve": true,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "RJ: homem invade loja e é suspeito de provocar incêndio que matou bombeiros",
+     "url": "https://www.metropoles.com/colunas/mirelle-pinheiro/rj-homem-invade-loja-e-e-suspeito-de-provocar-incendio-que-matou-bombeiros",
+     "hora": "27/12 15h06"
     },
     {
      "veiculo": "Metrópoles",
-     "titulo": "Jogadora presa na Rússia volta ao Brasil após entrega de espião russo",
-     "url": "https://www.metropoles.com/brasil/jogadora-presa-na-russia-volta-ao-brasil-apos-troca-envolvendo-espiao-russo",
-     "hora": "27/12 14h38"
-    }
-   ],
-   "n_fontes_90min": 4,
-   "ultima_iso": "2026-12-27T15:02-03:00"
-  },
-  {
-   "assunto": "Incêndio de grandes proporções atinge loja no RJ e dois bombeiros morrem em combate",
-   "secao": "brasil",
-   "n_fontes": 2,
-   "fontes": [
-    "g1",
-    "icl"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
+     "titulo": "Há indícios de crime em incêndio que matou 2 bombeiros, diz prefeito do Rio",
+     "url": "https://www.metropoles.com/brasil/prefeito-do-rio-diz-que-ha-indicios-de-crime-em-incendio",
+     "hora": "27/12 15h00"
+    },
     {
      "veiculo": "ICL Notícias",
      "titulo": "Incêndio de grandes proporções atinge loja no RJ e dois bombeiros morrem em combate",
@@ -82,9 +162,35 @@
      "hora": "27/12 14h54"
     }
    ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-27T15:00-03:00",
-   "lixo": true
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-27T15:06-03:00"
+  },
+  {
+   "assunto": "Eisenkot fala em rigor contra violência em protestos em Israel",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "cnn",
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Eisenkot fala em rigor contra violência em protestos em Israel",
+     "url": "https://www.poder360.com.br/poder-internacional/eisenkot-fala-em-rigor-contra-violencia-em-protestos-em-israel/",
+     "hora": "27/12 14h54"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Premiê de Israel promete “mão firme” após violência em protestos contra governo",
+     "url": "https://www.cnnbrasil.com.br/internacional/premie-de-israel-promete-mao-firme-apos-violencia-em-protestos-contra-governo/",
+     "hora": "27/12 14h52"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-27T14:54-03:00"
   },
   {
    "assunto": "A 70 km de Passo Fundo, esta cidade gaúcha recebeu famílias holandesas em 1949 e tem um nome que pode ter saído de um arbusto com espinhos de 5 cm",
@@ -288,6 +394,26 @@
    "ultima_iso": "2026-12-27T14:44-03:00"
   },
   {
+   "assunto": "Casal é assaltado em saíde de festa, e suspeitos são presos pela polícia após baterem carro em perseguição na PB",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Casal é assaltado em saíde de festa, e suspeitos são presos pela polícia após baterem carro em perseguição na PB",
+     "url": "https://g1.globo.com/pb/paraiba/noticia/2026/12/27/casal-e-assaltado-em-saide-de-festa-e-suspeitos-sao-presos-pela-policia-apos-baterem-carro-em-perseguicao-na-pb.ghtml",
+     "hora": "27/12 15h06"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-27T15:06-03:00"
+  },
+  {
    "assunto": "Chile vai rever acordo entre Anglo American e Codelco após vazamentos em mina",
    "secao": "mundo",
    "n_fontes": 1,
@@ -306,6 +432,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-27T14:58-03:00"
+  },
+  {
+   "assunto": "Cliente contesta o preço do conserto, a oficina segura o carro no pátio e descobre que não pode usar o veículo como garantia",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Cliente contesta o preço do conserto, a oficina segura o carro no pátio e descobre que não pode usar o veículo como garantia",
+     "url": "https://oantagonista.com.br/ladooa/entretenimento/cliente-contesta-o-preco-do-conserto-a-oficina-segura-o-carro-no-patio-e-descobre-que-nao-pode-usar-o-veiculo-como-garantia/",
+     "hora": "27/12 15h13"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-27T15:13-03:00"
   },
   {
    "assunto": "Com mais de 40°C, cidades de SP, MS, SC e RJ lideram ranking de calor",
@@ -348,30 +494,24 @@
    "ultima_iso": "2026-12-27T14:56-03:00"
   },
   {
-   "assunto": "Crystal Palace x Arsenal - Campeonato Inglês 2026/27 - globoesporte.com",
-   "secao": "esportes",
+   "assunto": "Copo de vidro mais comum dos botecos foi criado em São Paulo em 1947 e acabou exposto em um dos museus mais famosos do mundo",
+   "secao": null,
    "n_fontes": 1,
    "fontes": [
-    "ge"
+    "antag"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "ge",
-     "titulo": "Crystal Palace x Arsenal - Campeonato Inglês 2026/27 - globoesporte.com",
-     "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-ingles/jogo/27-12-2026/crystal-palace-Arsenal.ghtml",
-     "hora": "27/12 15h01"
-    },
-    {
-     "veiculo": "ge",
-     "titulo": "Manchester United x Nottingham Forest - Campeonato Inglês 2026/27 - Ao vivo - globoesporte.com",
-     "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-ingles/jogo/27-12-2026/Manchesterunited-nottingham-forest.ghtml",
-     "hora": "27/12 15h00"
+     "veiculo": "O Antagonista",
+     "titulo": "Copo de vidro mais comum dos botecos foi criado em São Paulo em 1947 e acabou exposto em um dos museus mais famosos do mundo",
+     "url": "https://oantagonista.com.br/mundo/copo-de-vidro-mais-comum-dos-botecos-foi-criado-em-sao-paulo-em-1947-e-acabou-exposto-em-um-dos-museus-mais-famosos-do-mundo/",
+     "hora": "27/12 15h03"
     }
    ],
    "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-27T15:01-03:00",
+   "ultima_iso": "2026-12-27T15:03-03:00",
    "lixo": true
   },
   {
@@ -415,26 +555,6 @@
    "ultima_iso": "2026-12-27T14:58-03:00"
   },
   {
-   "assunto": "Eisenkot fala em rigor contra violência em protestos em Israel",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "p360"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Poder360",
-     "titulo": "Eisenkot fala em rigor contra violência em protestos em Israel",
-     "url": "https://www.poder360.com.br/poder-internacional/eisenkot-fala-em-rigor-contra-violencia-em-protestos-em-israel/",
-     "hora": "27/12 14h54"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-27T14:54-03:00"
-  },
-  {
    "assunto": "Esposa de tesoureiro do Comando Vermelho é presa enquanto fazia compras em shopping de Cuiabá",
    "secao": "brasil",
    "n_fontes": 1,
@@ -455,7 +575,7 @@
    "ultima_iso": "2026-12-27T15:02-03:00"
   },
   {
-   "assunto": "Estradas têm congestionamento na volta à SP e no caminho para as praias",
+   "assunto": "Estradas têm congestionamento na volta a SP e no caminho para as praias",
    "secao": null,
    "n_fontes": 1,
    "fontes": [
@@ -466,7 +586,7 @@
    "manchetes": [
     {
      "veiculo": "Metrópoles",
-     "titulo": "Estradas têm congestionamento na volta à SP e no caminho para as praias",
+     "titulo": "Estradas têm congestionamento na volta a SP e no caminho para as praias",
      "url": "https://www.metropoles.com/sao-paulo/estradas-tem-congestionamento-na-volta-a-sp-e-no-caminho-para-as-praias",
      "hora": "27/12 14h54"
     }
@@ -501,7 +621,7 @@
    "fontes": [
     "oglobo"
    ],
-   "ja_e_breve": false,
+   "ja_e_breve": true,
    "relevante": false,
    "manchetes": [
     {
@@ -533,6 +653,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-27T15:00-03:00"
+  },
+  {
+   "assunto": "Furiosa por demora no atendimento, mulher quebra TV de UPA do DF no tapa",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Furiosa por demora no atendimento, mulher quebra TV de UPA do DF no tapa",
+     "url": "https://www.metropoles.com/distrito-federal/furiosa-por-falta-de-atendimento-mulher-quebra-tv-de-upa-do-df-no-tapa",
+     "hora": "27/12 15h05"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-27T15:05-03:00"
   },
   {
    "assunto": "Guarda é detido suspeito de manter família em cárcere privado em Piracicaba, diz PM",
@@ -593,69 +733,33 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-27T14:45-03:00"
-  },
-  {
-   "assunto": "Homem morre com suspeita de intoxicação por inseticida em Araçatuba",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Homem morre com suspeita de intoxicação por inseticida em Araçatuba",
-     "url": "https://g1.globo.com/sp/sao-jose-do-rio-preto-aracatuba/noticia/2026/12/27/morte-suspeita-de-homem-em-aracatuba.ghtml",
-     "hora": "27/12 15h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-27T15:00-03:00"
-  },
-  {
-   "assunto": "Homem é preso suspeito de agredir esposa com socos, no Sertão da Paraíba",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Homem é preso suspeito de agredir esposa com socos, no Sertão da Paraíba",
-     "url": "https://g1.globo.com/pb/paraiba/noticia/2026/12/27/homem-e-preso-suspeito-de-agredir-esposa-com-socos-no-sertao-da-paraiba.ghtml",
-     "hora": "27/12 14h41"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-27T14:41-03:00"
-  },
-  {
-   "assunto": "Irã diz que manterá programa nuclear e afirma estar mais forte após ataques",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "im"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Irã diz que manterá programa nuclear e afirma estar mais forte após ataques",
-     "url": "https://www.infomoney.com.br/mundo/ira-diz-que-mantera-programa-nuclear-e-afirma-estar-mais-forte-apos-ataques/",
-     "hora": "27/12 15h01"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-27T15:01-03:00"
   }
  ],
  "em_pautas": {
+  "lula-davos-forum-economico-mundial-2027": {
+   "secao": "politica",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Lula viaja para Davos para apresentar ao mundo seus planos para o último mandato",
+     "url": "https://iclnoticias.com.br/lula-viaja-para-davos-para-apresentar-ao-mundo-seus-planos-para-o-ultimo-mandato/",
+     "hora": "27/12 14h40"
+    }
+   ]
+  },
+  "man-city-vence-newcastle-donnarumma-gols-bobos": {
+   "secao": "esportes",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "João Pedro faz hat-trick e Chelsea volta a vencer na Premier League",
+     "url": "https://www.cnnbrasil.com.br/esportes/futebol/futebol-internacional/futebol-ingles/joao-pedro-faz-hat-trick-e-chelsea-volta-a-vencer-na-premier-league/",
+     "hora": "27/12 14h44"
+    }
+   ]
+  },
   "incendio-casa-repouso-porto-belo-sc": {
    "secao": "brasil",
    "n_fontes": 1,
@@ -680,7 +784,7 @@
    "ultima": "27/12 12h00",
    "ultima_iso": "2026-12-27T12:00-03:00",
    "pauta_atualizada_em": "2026-12-27T10:48-03:00",
-   "horas_sem_atualizar": 4.3,
+   "horas_sem_atualizar": 4.5,
    "principal": true,
    "manchetes": [
     {
@@ -705,7 +809,7 @@
    "ultima": "27/12 13h31",
    "ultima_iso": "2026-12-27T13:31-03:00",
    "pauta_atualizada_em": "2026-12-27T06:52-03:00",
-   "horas_sem_atualizar": 8.2,
+   "horas_sem_atualizar": 8.4,
    "principal": true,
    "manchetes": [
     {
@@ -752,7 +856,7 @@
    "ultima": "27/12 14h32",
    "ultima_iso": "2026-12-27T14:32-03:00",
    "pauta_atualizada_em": "2026-12-25T21:13-03:00",
-   "horas_sem_atualizar": 41.9,
+   "horas_sem_atualizar": 42.0,
    "principal": false,
    "manchetes": [
     {
@@ -787,7 +891,7 @@
    "ultima": "27/12 14h46",
    "ultima_iso": "2026-12-27T14:46-03:00",
    "pauta_atualizada_em": "2026-12-26T18:48-03:00",
-   "horas_sem_atualizar": 20.3,
+   "horas_sem_atualizar": 20.5,
    "principal": true,
    "manchetes": [
     {
@@ -820,7 +924,7 @@
    "ultima": "27/12 13h38",
    "ultima_iso": "2026-12-27T13:38-03:00",
    "pauta_atualizada_em": "2026-12-26T05:12-03:00",
-   "horas_sem_atualizar": 33.9,
+   "horas_sem_atualizar": 34.1,
    "principal": false,
    "manchetes": [
     {
@@ -828,6 +932,27 @@
      "titulo": "Naufrágio deixa 6 mortos e 3 desaparecidos no Equador; país sofre com chuvas extremas",
      "url": "https://g1.globo.com/mundo/noticia/2026/12/27/naufragio-deixa-6-mortos-e-3-desaparecidos-no-equador-pais-sofre-com-chuvas-extremas.ghtml",
      "hora": "27/12 13h38"
+    }
+   ]
+  },
+  "lula-davos-forum-economico-mundial-2027": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "icl"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "27/12 14h40",
+   "ultima_iso": "2026-12-27T14:40-03:00",
+   "pauta_atualizada_em": "2026-12-26T14:22-03:00",
+   "horas_sem_atualizar": 24.9,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Lula viaja para Davos para apresentar ao mundo seus planos para o último mandato",
+     "url": "https://iclnoticias.com.br/lula-viaja-para-davos-para-apresentar-ao-mundo-seus-planos-para-o-ultimo-mandato/",
+     "hora": "27/12 14h40"
     }
    ]
   },
@@ -842,7 +967,7 @@
    "ultima": "27/12 12h21",
    "ultima_iso": "2026-12-27T12:21-03:00",
    "pauta_atualizada_em": "2026-12-26T21:48-03:00",
-   "horas_sem_atualizar": 17.3,
+   "horas_sem_atualizar": 17.5,
    "principal": true,
    "manchetes": [
     {
@@ -869,7 +994,7 @@
    "ultima": "27/12 13h11",
    "ultima_iso": "2026-12-27T13:11-03:00",
    "pauta_atualizada_em": "2026-12-27T10:48-03:00",
-   "horas_sem_atualizar": 4.3,
+   "horas_sem_atualizar": 4.5,
    "principal": true,
    "manchetes": [
     {
@@ -891,7 +1016,7 @@
    "ultima": "27/12 13h54",
    "ultima_iso": "2026-12-27T13:54-03:00",
    "pauta_atualizada_em": "2026-12-27T06:41-03:00",
-   "horas_sem_atualizar": 8.4,
+   "horas_sem_atualizar": 8.6,
    "principal": false,
    "manchetes": [
     {
@@ -918,7 +1043,7 @@
    "ultima": "27/12 12h08",
    "ultima_iso": "2026-12-27T12:08-03:00",
    "pauta_atualizada_em": "2026-12-27T02:35-03:00",
-   "horas_sem_atualizar": 12.5,
+   "horas_sem_atualizar": 12.7,
    "principal": false,
    "manchetes": [
     {
@@ -926,6 +1051,27 @@
      "titulo": "Premiê de Israel elogia forças de segurança por “eliminações bem-sucedidas” em Gaza e no Líbano",
      "url": "https://www.cnnbrasil.com.br/internacional/premie-de-israel-elogia-forcas-de-seguranca-por-eliminacoes-bem-sucedidas-em-gaza-e-no-libano/",
      "hora": "27/12 12h08"
+    }
+   ]
+  },
+  "man-city-vence-newcastle-donnarumma-gols-bobos": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "27/12 14h44",
+   "ultima_iso": "2026-12-27T14:44-03:00",
+   "pauta_atualizada_em": "2026-12-27T04:00-03:00",
+   "horas_sem_atualizar": 11.3,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "João Pedro faz hat-trick e Chelsea volta a vencer na Premier League",
+     "url": "https://www.cnnbrasil.com.br/esportes/futebol/futebol-internacional/futebol-ingles/joao-pedro-faz-hat-trick-e-chelsea-volta-a-vencer-na-premier-league/",
+     "hora": "27/12 14h44"
     }
    ]
   },
@@ -940,7 +1086,7 @@
    "ultima": "27/12 14h02",
    "ultima_iso": "2026-12-27T14:02-03:00",
    "pauta_atualizada_em": "2026-12-27T08:27-03:00",
-   "horas_sem_atualizar": 6.6,
+   "horas_sem_atualizar": 6.8,
    "principal": false,
    "manchetes": [
     {
@@ -967,7 +1113,7 @@
    "ultima": "27/12 13h49",
    "ultima_iso": "2026-12-27T13:49-03:00",
    "pauta_atualizada_em": "2026-12-27T13:49-03:00",
-   "horas_sem_atualizar": 1.3,
+   "horas_sem_atualizar": 1.4,
    "principal": false,
    "manchetes": [
     {
@@ -1335,13 +1481,33 @@
    "em": "2026-12-27T14:43-03:00"
   }
  ],
- "breves_no_feed": 38,
+ "breves_no_feed": 42,
  "breves_faltam": 0,
- "breves_sugeridas": [],
- "ultima_rodada": "2026-12-27T14:52-03:00",
+ "breves_sugeridas": [
+  {
+   "assunto": "Eisenkot fala em rigor contra violência em protestos em Israel",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Eisenkot fala em rigor contra violência em protestos em Israel",
+     "url": "https://www.poder360.com.br/poder-internacional/eisenkot-fala-em-rigor-contra-violencia-em-protestos-em-israel/",
+     "hora": "27/12 14h54"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Premiê de Israel promete “mão firme” após violência em protestos contra governo",
+     "url": "https://www.cnnbrasil.com.br/internacional/premie-de-israel-promete-mao-firme-apos-violencia-em-protestos-contra-governo/",
+     "hora": "27/12 14h52"
+    }
+   ]
+  }
+ ],
+ "ultima_rodada": "2026-12-27T15:13-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
-  "CNN Brasil": "ok: 60 itens, 50 nas últimas 10 h",
+  "CNN Brasil": "ok: 60 itens, 52 nas últimas 10 h",
   "Agência Brasil": "ok: 10 itens, 7 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
@@ -1349,10 +1515,10 @@
   "g1 Economia": "ok: 100 itens, 5 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 10 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 1 nas últimas 10 h",
-  "ge": "ok: 100 itens, 59 nas últimas 10 h",
+  "ge": "ok: 100 itens, 57 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 6 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 6 nas últimas 10 h",
-  "Folha Cotidiano": "ok: 100 itens, 14 nas últimas 10 h",
+  "Folha Cotidiano": "ok: 100 itens, 12 nas últimas 10 h",
   "Folha Mundo": "ok: 100 itens, 4 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 3 nas últimas 10 h",
@@ -1364,7 +1530,7 @@
   "Estadão Economia": "ok: 20 itens, 7 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 3 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 3 nas últimas 10 h",
-  "O Globo": "ok: 100 itens, 67 nas últimas 10 h",
+  "O Globo": "ok: 100 itens, 66 nas últimas 10 h",
   "Valor Econômico": "ok: 100 itens, 37 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 16 nas últimas 10 h",
