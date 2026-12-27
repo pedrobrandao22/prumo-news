@@ -1,43 +1,31 @@
 {
- "gerado": "2026-12-27T09:27-03:00",
+ "gerado": "2026-12-27T09:38-03:00",
  "desde": "2026-12-27T08:38-03:00",
  "feed_atualizado_em": "2026-12-27T09:13:00-03:00",
  "resumo": {
-  "manchetes": 69,
-  "assuntos_novos_relevantes": 1,
-  "assuntos_novos": 58,
-  "pautas_com_novidade": 3,
-  "pautas_com_novidade_3_fontes": 0,
+  "manchetes": 78,
+  "assuntos_novos_relevantes": 2,
+  "assuntos_novos": 64,
+  "pautas_com_novidade": 4,
+  "pautas_com_novidade_3_fontes": 1,
   "pautas_com_relatos": 6,
-  "acionar_itens": 0,
+  "acionar_itens": 1,
   "ja_avaliados": 1
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (58 assuntos fora do feed, 6 pautas com relatos, 1 já vistos por uma rodada)",
- "acionar_itens": [],
- "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
- "novos": [
+ "acionar": true,
+ "acionar_motivo": "pauta principal onda-calor-alerta-vermelho-15-estados-df sem atualização há 3.6 h e 2 veículos com relatos novos",
+ "acionar_itens": [
   {
-   "assunto": "Onda de calor persiste e 5 estados terão alertas simultâneos para baixa umidade do ar e tempestades",
-   "secao": null,
-   "n_fontes": 3,
-   "fontes": [
-    "estadao",
-    "g1",
-    "jp"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
+   "tipo": "pauta",
+   "pid": "onda-calor-alerta-vermelho-15-estados-df",
+   "titulo": "Inmet estende onda de calor até dia 29 e Brasil tem 98 milhões de pessoas sob alerta de grande perigo",
+   "n_fontes": 2,
+   "motivo": "pauta principal onda-calor-alerta-vermelho-15-estados-df sem atualização há 3.6 h e 2 veículos com relatos novos",
+   "acao": "atualiza: onda-calor-alerta-vermelho-15-estados-df",
    "manchetes": [
     {
-     "veiculo": "Estadão Brasil",
-     "titulo": "Onda de calor persiste e 5 estados terão alertas simultâneos para baixa umidade do ar e tempestades",
-     "url": "https://www.estadao.com.br/brasil/onda-de-calor-persiste-e-5-estados-terao-alertas-simultaneos-para-baixa-umidade-do-ar-e-tempestades-npr/",
-     "hora": "27/12 09h03"
-    },
-    {
      "veiculo": "g1",
-     "titulo": "Inmet estende aviso de onda de calor até terça-feira (29) para 10 estados e o Distrito Federal",
+     "titulo": "Inmet estende onda de calor até dia 29 e Brasil tem 98 milhões de pessoas sob alerta de grande perigo",
      "url": "https://g1.globo.com/meio-ambiente/noticia/2026/12/27/inmet-estende-aviso-de-onda-de-calor-ate-a-terca-feira-29-para-10-estados-e-o-distrito-federal.ghtml",
      "hora": "27/12 09h01"
     },
@@ -45,12 +33,82 @@
      "veiculo": "Jovem Pan",
      "titulo": "Inmet emite alerta vermelho de onda de calor para 11 estados; veja as cidades",
      "url": "https://jovempan.com.br/brasil/inmet-alerta-vermelho-onda-de-calor-27-12-2026/",
-     "hora": "27/12 08h46"
+     "hora": "27/12 08h46",
+     "lide": "Alerta vermelho de onda de calor vale das 8h45 de domingo (27/12) às 23h59 de terça-feira (29/12) para áreas de Goiás, de Minas Gerais, da Bahia, de São Paulo, de Mato Grosso do Sul, de Mato Grosso, do Rio de Janeiro, do Piauí, do Distrito Federal, do Paraná e do Tocantins."
+    }
+   ]
+  }
+ ],
+ "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
+ "novos": [
+  {
+   "assunto": "Satisfação em viver no Brasil cai a 52% e atinge menor nível desde 2018, mostra Datafolha",
+   "secao": null,
+   "n_fontes": 3,
+   "fontes": [
+    "cnn",
+    "ex",
+    "oeste"
+   ],
+   "ja_e_breve": true,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Satisfação em viver no Brasil cai a 52% e atinge menor nível desde 2018, mostra Datafolha",
+     "url": "https://exame.com/brasil/satisfacao-em-viver-no-brasil-cai-a-52-e-atinge-menor-nivel-desde-2018-mostra-datafolha/",
+     "hora": "27/12 09h28"
+    },
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Satisfação de viver no Brasil cai a 52% e é a pior desde 2018, mostra Datafolha",
+     "url": "https://revistaoeste.com/brasil/satisfacao-de-viver-no-brasil-cai-a-52-e-e-a-pior-desde-2018-mostra-datafolha/",
+     "hora": "27/12 09h00"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Datafolha: 52% dizem estar satisfeitos em viver no Brasil, menor índice desde 2018",
+     "url": "https://www.cnnbrasil.com.br/nacional/brasil/datafolha-52-dizem-estar-satisfeitos-em-viver-no-brasil-menor-indice-desde-2018/",
+     "hora": "27/12 08h44"
     }
    ],
    "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-27T09:03-03:00",
-   "pid_provavel": "onda-calor-alerta-vermelho-15-estados-df"
+   "ultima_iso": "2026-12-27T09:28-03:00"
+  },
+  {
+   "assunto": "Vídeo: Terminal de ônibus pega fogo após queda de balão na zona Leste de São Paulo",
+   "secao": "brasil",
+   "n_fontes": 3,
+   "fontes": [
+    "cnn",
+    "g1",
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Vídeo: Terminal de ônibus pega fogo após queda de balão na zona Leste de São Paulo",
+     "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/video-terminal-de-onibus-pega-fogo-apos-queda-de-balao-na-zona-leste-de-sao-paulo/",
+     "hora": "27/12 09h15"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Queda de balão provoca incêndio no Terminal São Mateus, na Zona Leste de SP",
+     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/27/queda-de-balao-provoca-incendio-no-terminal-sao-mateus-na-zona-leste-de-sp.ghtml",
+     "hora": "27/12 09h12"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Queda de balão provoca incêndio em terminal de ônibus na zona leste de SP",
+     "url": "https://www.metropoles.com/sao-paulo/queda-de-balao-provoca-incendio-em-terminal-de-onibus-na-zona-leste-de-sp",
+     "hora": "27/12 08h43"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-27T09:15-03:00",
+   "pid_provavel": "incendio-casa-repouso-zona-leste-sp-feridos"
   },
   {
    "assunto": "Litoral de Santa Catarina registra tsunami meteorológico e tempestade de areia",
@@ -78,60 +136,6 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-27T09:15-03:00"
-  },
-  {
-   "assunto": "Queda de balão provoca incêndio no Terminal São Mateus, na Zona Leste de SP",
-   "secao": "brasil",
-   "n_fontes": 2,
-   "fontes": [
-    "g1",
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Queda de balão provoca incêndio no Terminal São Mateus, na Zona Leste de SP",
-     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/27/queda-de-balao-provoca-incendio-no-terminal-sao-mateus-na-zona-leste-de-sp.ghtml",
-     "hora": "27/12 09h12"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Queda de balão provoca incêndio em terminal de ônibus na zona leste de SP",
-     "url": "https://www.metropoles.com/sao-paulo/queda-de-balao-provoca-incendio-em-terminal-de-onibus-na-zona-leste-de-sp",
-     "hora": "27/12 08h43"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-27T09:12-03:00"
-  },
-  {
-   "assunto": "Satisfação de viver no Brasil cai a 52% e é a pior desde 2018, mostra Datafolha",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "cnn",
-    "oeste"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Satisfação de viver no Brasil cai a 52% e é a pior desde 2018, mostra Datafolha",
-     "url": "https://revistaoeste.com/brasil/satisfacao-de-viver-no-brasil-cai-a-52-e-e-a-pior-desde-2018-mostra-datafolha/",
-     "hora": "27/12 09h00"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Datafolha: 52% dizem estar satisfeitos em viver no Brasil, menor índice desde 2018",
-     "url": "https://www.cnnbrasil.com.br/nacional/brasil/datafolha-52-dizem-estar-satisfeitos-em-viver-no-brasil-menor-indice-desde-2018/",
-     "hora": "27/12 08h44"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-27T09:00-03:00"
   },
   {
    "assunto": "A 23 km de Mucugê, uma vila baiana tem casas de pedra que parecem brotar da montanha e ganhou o apelido de Machu Picchu da Bahia",
@@ -294,6 +298,27 @@
    "ultima_iso": "2026-12-27T08:51-03:00"
   },
   {
+   "assunto": "Blush, brilho e nostalgia: 6 tendências de maquiagem que bombaram em 2026",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Blush, brilho e nostalgia: 6 tendências de maquiagem que bombaram em 2026",
+     "url": "https://www.metropoles.com/vida-e-estilo/zendaya-zara-larsson-tendencias-maquiagem-2026",
+     "hora": "27/12 09h29"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-27T09:29-03:00",
+   "lixo": true
+  },
+  {
    "assunto": "Bombeiros encontram corpos de criança e adolescente em barragem de Cubatão",
    "secao": null,
    "n_fontes": 1,
@@ -352,6 +377,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-27T09:01-03:00"
+  },
+  {
+   "assunto": "Busca por desaparecidos em barragem afeta fornecimento de água na Baixada",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Busca por desaparecidos em barragem afeta fornecimento de água na Baixada",
+     "url": "https://www.metropoles.com/sao-paulo/busca-por-desaparecidos-em-barragem-afeta-fornecimento-de-agua-na-baixada",
+     "hora": "27/12 09h27"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-27T09:27-03:00"
   },
   {
    "assunto": "Calor intenso provoca redemoinho no mar, vendaval e avanço da água sobre praias de SC",
@@ -632,26 +677,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-27T08:44-03:00"
-  },
-  {
-   "assunto": "Homem que matou o próprio irmão na frente da mãe é assassinado no DF",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Homem que matou o próprio irmão na frente da mãe é assassinado no DF",
-     "url": "https://www.metropoles.com/distrito-federal/homem-que-matou-o-proprio-irmao-na-frente-da-mae-e-assassinado-no-df",
-     "hora": "27/12 09h26"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-27T09:26-03:00"
   }
  ],
  "em_pautas": {
@@ -676,6 +701,30 @@
      "titulo": "Israel elimina comandante do Hezbollah; Líbano condena ataque em seu território",
      "url": "https://www.infomoney.com.br/mundo/israel-elimina-comandante-do-hezbollah-libano-condena-ataque-em-seu-territorio/",
      "hora": "27/12 08h55"
+    }
+   ]
+  },
+  "onda-calor-alerta-vermelho-15-estados-df": {
+   "secao": "brasil",
+   "n_fontes": 3,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Brasil",
+     "titulo": "Onda de calor persiste e 5 estados terão alertas simultâneos para baixa umidade do ar e tempestades",
+     "url": "https://www.estadao.com.br/brasil/onda-de-calor-persiste-e-5-estados-terao-alertas-simultaneos-para-baixa-umidade-do-ar-e-tempestades-npr/",
+     "hora": "27/12 09h03"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Inmet estende onda de calor até dia 29 e Brasil tem 98 milhões de pessoas sob alerta de grande perigo",
+     "url": "https://g1.globo.com/meio-ambiente/noticia/2026/12/27/inmet-estende-aviso-de-onda-de-calor-ate-a-terca-feira-29-para-10-estados-e-o-distrito-federal.ghtml",
+     "hora": "27/12 09h01"
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Inmet emite alerta vermelho de onda de calor para 11 estados; veja as cidades",
+     "url": "https://jovempan.com.br/brasil/inmet-alerta-vermelho-onda-de-calor-27-12-2026/",
+     "hora": "27/12 08h46"
     }
    ]
   },
@@ -723,7 +772,7 @@
    "ultima": "27/12 08h52",
    "ultima_iso": "2026-12-27T08:52-03:00",
    "pauta_atualizada_em": "2026-12-27T06:52-03:00",
-   "horas_sem_atualizar": 2.6,
+   "horas_sem_atualizar": 2.8,
    "principal": true,
    "manchetes": [
     {
@@ -757,7 +806,7 @@
    "ultima": "27/12 08h56",
    "ultima_iso": "2026-12-27T08:56-03:00",
    "pauta_atualizada_em": "2026-12-26T18:48-03:00",
-   "horas_sem_atualizar": 14.7,
+   "horas_sem_atualizar": 14.8,
    "principal": true,
    "manchetes": [
     {
@@ -784,7 +833,7 @@
    "ultima": "27/12 08h55",
    "ultima_iso": "2026-12-27T08:55-03:00",
    "pauta_atualizada_em": "2026-12-27T08:48-03:00",
-   "horas_sem_atualizar": 0.7,
+   "horas_sem_atualizar": 0.8,
    "principal": true,
    "manchetes": [
     {
@@ -796,18 +845,25 @@
    ]
   },
   "onda-calor-alerta-vermelho-15-estados-df": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
+    "g1",
     "jp"
    ],
-   "n_fontes_90min": 1,
-   "ultima": "27/12 08h46",
-   "ultima_iso": "2026-12-27T08:46-03:00",
+   "n_fontes_90min": 2,
+   "ultima": "27/12 09h01",
+   "ultima_iso": "2026-12-27T09:01-03:00",
    "pauta_atualizada_em": "2026-12-27T06:00-03:00",
-   "horas_sem_atualizar": 3.5,
+   "horas_sem_atualizar": 3.6,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Inmet estende onda de calor até dia 29 e Brasil tem 98 milhões de pessoas sob alerta de grande perigo",
+     "url": "https://g1.globo.com/meio-ambiente/noticia/2026/12/27/inmet-estende-aviso-de-onda-de-calor-ate-a-terca-feira-29-para-10-estados-e-o-distrito-federal.ghtml",
+     "hora": "27/12 09h01"
+    },
     {
      "veiculo": "Jovem Pan",
      "titulo": "Inmet emite alerta vermelho de onda de calor para 11 estados; veja as cidades",
@@ -826,7 +882,7 @@
    "ultima": "27/12 04h00",
    "ultima_iso": "2026-12-27T04:00-03:00",
    "pauta_atualizada_em": "2026-12-27T04:00-03:00",
-   "horas_sem_atualizar": 5.5,
+   "horas_sem_atualizar": 5.6,
    "principal": false,
    "manchetes": [
     {
@@ -848,7 +904,7 @@
    "ultima": "27/12 09h17",
    "ultima_iso": "2026-12-27T09:17-03:00",
    "pauta_atualizada_em": "2026-12-27T08:27-03:00",
-   "horas_sem_atualizar": 1.0,
+   "horas_sem_atualizar": 1.2,
    "principal": false,
    "manchetes": [
     {
@@ -1172,37 +1228,17 @@
  ],
  "breves_no_feed": 33,
  "breves_faltam": 0,
- "breves_sugeridas": [
-  {
-   "assunto": "Queda de balão provoca incêndio no Terminal São Mateus, na Zona Leste de SP",
-   "secao": "brasil",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Queda de balão provoca incêndio no Terminal São Mateus, na Zona Leste de SP",
-     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/27/queda-de-balao-provoca-incendio-no-terminal-sao-mateus-na-zona-leste-de-sp.ghtml",
-     "hora": "27/12 09h12"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Queda de balão provoca incêndio em terminal de ônibus na zona leste de SP",
-     "url": "https://www.metropoles.com/sao-paulo/queda-de-balao-provoca-incendio-em-terminal-de-onibus-na-zona-leste-de-sp",
-     "hora": "27/12 08h43"
-    }
-   ]
-  }
- ],
+ "breves_sugeridas": [],
  "ultima_rodada": "2026-12-27T09:13-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 8 nas últimas 10 h",
-  "CNN Brasil": "ok: 60 itens, 27 nas últimas 10 h",
+  "CNN Brasil": "ok: 60 itens, 28 nas últimas 10 h",
   "Agência Brasil": "ok: 10 itens, 0 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
   "g1 Política": "ok: 100 itens, 0 nas últimas 10 h",
   "g1 Economia": "ok: 100 itens, 5 nas últimas 10 h",
-  "g1 Mundo": "ok: 100 itens, 6 nas últimas 10 h",
+  "g1 Mundo": "ok: 100 itens, 7 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "ge": "ok: 100 itens, 36 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 3 nas últimas 10 h",
@@ -1220,8 +1256,8 @@
   "Estadão Brasil": "ok: 20 itens, 2 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 6 nas últimas 10 h",
   "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
-  "Valor Econômico": "ok: 100 itens, 9 nas últimas 10 h",
-  "Exame": "ok: 25 itens, 22 nas últimas 10 h",
+  "Valor Econômico": "ok: 100 itens, 10 nas últimas 10 h",
+  "Exame": "ok: 25 itens, 23 nas últimas 10 h",
   "Veja": "ok: 20 itens, 4 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 0 nas últimas 10 h",
   "DW Brasil": "ok: 65 itens, 3 nas últimas 10 h",
