@@ -163,13 +163,13 @@ async function medir(p, tela, disp) {
         return sem.length ? `${sem.length} sem imagem: ${sem.slice(0, 5).join(', ')}` : true });
       // link de notícia (o que chega pelo WhatsApp): abre o app já na matéria, sem conta
       await tenta('link-de-noticia-abre-a-materia', 'Link de notícia (m/) não abre a matéria', 'Link (m/)', async () => {
-        const r = await p.evaluate(async () => { const x = FEED.pautas[Math.min(2, FEED.pautas.length - 1)]; const ind = await (await fetch('m/indice.json?t=' + Date.now())).json(); return { sl: ind[x.id] || x.id, tit: (x.neutro || {}).titulo || '' } });
+        const r = await p.evaluate(async () => { const x = FEED.pautas[Math.min(2, FEED.pautas.length - 1)]; const ind = await (await fetch('m/indice.json?t=' + Date.now())).json(); return { sl: ind[x.id] || x.id, tit: (x.neutro || {}).titulo || '', tits: [(x.neutro || {}).titulo, (x.direita || {}).titulo, (x.esquerda || {}).titulo].filter(Boolean) } });
         const p2 = await A.ctx.newPage(); let okk = false;
         await p2.addInitScript(() => Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }));  // senão o app trata como robô e abre o Feed
         try { await p2.goto(URL + 'm/' + r.sl + '.html', { waitUntil: 'domcontentloaded', timeout: 45000 });
           // a página troca de endereço algumas vezes (m/… → /#m=id): consulta a cada segundo em vez de esperar numa página só
-          const alvoT = r.tit.replace(/\s+/g, ' ').slice(0, 30);
-          for (let k = 0; k < 25 && !okk; k++) { await p2.waitForTimeout(1000); try { okk = await p2.evaluate(t => ((document.getElementById('layer') || { innerText: '' }).innerText || '').replace(/\s+/g, ' ').includes(t), alvoT) } catch (e) {} } } finally { await p2.close() }
+          const alvos = (r.tits.length ? r.tits : [r.tit]).map(t => t.replace(/\s+/g, ' ').slice(0, 30));  // o app lembra o lado escolhido (Direita/Esquerda) na conversa anterior: a matéria abre com o título desse lado
+          for (let k = 0; k < 25 && !okk; k++) { await p2.waitForTimeout(1000); try { okk = await p2.evaluate(ts => { const tx = ((document.getElementById('layer') || { innerText: '' }).innerText || '').replace(/\s+/g, ' '); return ts.some(t => tx.includes(t)) }, alvos) } catch (e) {} } } finally { await p2.close() }
         return okk ? true : `o link m/${r.sl}.html não abriu a matéria em 25 s` });
       // com a conta de teste (segredos PRUMO_TESTE_EMAIL e PRUMO_TESTE_SENHA no GitHub; sem eles, estes itens não rodam)
       if (process.env.PRUMO_TESTE_EMAIL && process.env.PRUMO_TESTE_SENHA) {
