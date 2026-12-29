@@ -1,22 +1,140 @@
 {
- "gerado": "2026-12-29T09:05-03:00",
+ "gerado": "2026-12-29T09:16-03:00",
  "desde": "2026-12-29T08:38-03:00",
- "feed_atualizado_em": "2026-12-29T08:50:00-03:00",
+ "feed_atualizado_em": "2026-12-29T09:13:00-03:00",
  "resumo": {
-  "manchetes": 65,
-  "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 53,
+  "manchetes": 100,
+  "assuntos_novos_relevantes": 1,
+  "assuntos_novos": 76,
   "pautas_com_novidade": 4,
   "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 11,
-  "acionar_itens": 0,
+  "pautas_com_relatos": 10,
+  "acionar_itens": 1,
   "ja_avaliados": 2
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (53 assuntos fora do feed, 11 pautas com relatos, 2 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 6 veículos em 90 min (economia)",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Desemprego no Brasil cai para 5% em novembro, menor taxa da história",
+   "secao": "economia",
+   "n_fontes": 6,
+   "motivo": "assunto novo: 6 veículos em 90 min (economia)",
+   "chave": [
+    "bate",
+    "brasil",
+    "cai",
+    "desemprego",
+    "fica",
+    "historia",
+    "historica",
+    "ibge",
+    "menor",
+    "nivel",
+    "ocupacao",
+    "recorde",
+    "serie",
+    "taxa",
+    "trimestre"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Desemprego no Brasil cai para 5% em novembro, menor taxa da história",
+     "url": "https://exame.com/brasil/desemprego-no-brasil-cai-para-5-em-novembro-menor-taxa-da-historia/",
+     "hora": "29/12 09h11"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Desemprego cai para 5% em novembro e bate a menor taxa da série histórica",
+     "url": "https://www.metropoles.com/brasil/desemprego-cai-para-5-em-novembro-e-bate-a-menor-taxa-da-serie-historica",
+     "hora": "29/12 09h10",
+     "lide": "O resultado representa a menor taxa da série histórica, iniciada em 2012"
+    },
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "Desemprego fica em 5% até novembro, menor nível da série histórica, diz IBGE",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/desemprego-fica-em-5-ate-novembro-menor-nivel-da-serie-historica-diz-ibge.shtml",
+     "hora": "29/12 09h10",
+     "lide": "Indicador mostra queda de 0,3 ponto percentual em relação ao trimestre terminado em agosto e estabilidade a comparação anual"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
+  {
+   "assunto": "Desemprego no Brasil cai para 5% em novembro, menor taxa da história",
+   "secao": "economia",
+   "n_fontes": 6,
+   "fontes": [
+    "cnn",
+    "ex",
+    "folha",
+    "g1",
+    "met",
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Desemprego no Brasil cai para 5% em novembro, menor taxa da história",
+     "url": "https://exame.com/brasil/desemprego-no-brasil-cai-para-5-em-novembro-menor-taxa-da-historia/",
+     "hora": "29/12 09h11"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Desemprego cai para 5% em novembro e bate a menor taxa da série histórica",
+     "url": "https://www.metropoles.com/brasil/desemprego-cai-para-5-em-novembro-e-bate-a-menor-taxa-da-serie-historica",
+     "hora": "29/12 09h10"
+    },
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "Desemprego fica em 5% até novembro, menor nível da série histórica, diz IBGE",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/desemprego-fica-em-5-ate-novembro-menor-nivel-da-serie-historica-diz-ibge.shtml",
+     "hora": "29/12 09h10"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Brasil tem desemprego de 5,0% no trimestre até novembro, menor taxa da série histórica",
+     "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/desemprego-brasil-pnad-ibge-29-dezembro-2026/",
+     "hora": "29/12 09h01"
+    }
+   ],
+   "n_fontes_90min": 6,
+   "ultima_iso": "2026-12-29T09:11-03:00"
+  },
+  {
+   "assunto": "Dólar abre em queda de 0,23% e é cotado a R$ 5,6676 nesta terça-feira (29/12)",
+   "secao": "economia",
+   "n_fontes": 2,
+   "fontes": [
+    "g1",
+    "jp"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Dólar abre em queda de 0,23% e é cotado a R$ 5,6676 nesta terça-feira (29/12)",
+     "url": "https://jovempan.com.br/economia/dolar-abre-29-12-2026/",
+     "hora": "29/12 09h02"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Dólar abre em queda de olho no cenário externo e nos dados de desemprego no Brasil",
+     "url": "https://g1.globo.com/economia/noticia/2026/12/29/dolar-ibovespa.ghtml",
+     "hora": "29/12 09h00"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-29T09:02-03:00"
+  },
   {
    "assunto": "IGP-M desacelera menos do que o esperado em dezembro e acumula alta de 6,73% no ano",
    "secao": "economia",
@@ -25,7 +143,7 @@
     "folha",
     "im"
    ],
-   "ja_e_breve": false,
+   "ja_e_breve": true,
    "relevante": false,
    "manchetes": [
     {
@@ -43,6 +161,60 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-29T08:54-03:00"
+  },
+  {
+   "assunto": "MPRJ obtém prisão preventiva de homem que cobrou R$ 80 mil de turista por amendoim",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "met",
+    "veja"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "MPRJ obtém prisão preventiva de homem que cobrou R$ 80 mil de turista por amendoim",
+     "url": "https://veja.abril.com.br/brasil/mprj-obtem-prisao-preventiva-de-homem-que-cobrou-r-80-mil-de-turista-por-amendoim/",
+     "hora": "29/12 09h07"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Justiça mantém prisão de homem que cobrou R$ 79 mil por pacote de amendoim",
+     "url": "https://www.metropoles.com/brasil/justica-mantem-prisao-de-homem-que-cobrou-r-79-mil-por-pacote-de-amendoim",
+     "hora": "29/12 08h55"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-29T09:07-03:00"
+  },
+  {
+   "assunto": "Repetindo roteiro do Irã, Trump surpreende aliados, atrai a ira dos rivais e explica pouco sobre ataque a Cuba",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "estadao",
+    "oglobo"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Repetindo roteiro do Irã, Trump surpreende aliados, atrai a ira dos rivais e explica pouco sobre ataque a Cuba",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/29/repetindo-roteiro-do-ira-trump-surpreende-aliados-atrai-a-ira-dos-rivais-e-explica-pouco-sobre-ataque-a-cuba.ghtml",
+     "hora": "29/12 08h56"
+    },
+    {
+     "veiculo": "Estadão Internacional",
+     "titulo": "‘Eles farão o que nós mandarmos’: Ataque a Cuba reflete visão de Trump para as Américas",
+     "url": "https://www.estadao.com.br/internacional/ataque-cuba-reflete-visao-trump-americas/",
+     "hora": "29/12 08h54"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-29T08:56-03:00"
   },
   {
    "assunto": "Rio ainda tem mais de 38 mil clientes sem luz; Light promete instalar 100 geradores entre Copacabana e Ipanema",
@@ -133,6 +305,26 @@
    "ultima_iso": "2026-12-29T08:40-03:00"
   },
   {
+   "assunto": "Amapá confirma 2 novos casos de mpox e chega a 3 registros em 2026",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Amapá confirma 2 novos casos de mpox e chega a 3 registros em 2026",
+     "url": "https://g1.globo.com/ap/amapa/noticia/2026/12/29/amapa-confirma-2-novos-casos-de-mpox-e-chega-a-3-registros-em-2026.ghtml",
+     "hora": "29/12 09h10"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-29T09:10-03:00"
+  },
+  {
    "assunto": "Ana Castela posta foto com Jon Vlogs e agita rumores de namoro; veja",
    "secao": null,
    "n_fontes": 1,
@@ -151,6 +343,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-29T08:51-03:00"
+  },
+  {
+   "assunto": "Anielle Franco aciona PF e Câmara após ameaça de morte e estupro contra ela e filha de seis anos",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Anielle Franco aciona PF e Câmara após ameaça de morte e estupro contra ela e filha de seis anos",
+     "url": "https://oglobo.globo.com/blogs/lauro-jardim/post/2026/12/anielle-franco-aciona-pf-e-camara-apos-ameaca-de-morte-e-estupro-contra-ela-e-filha-de-seis-anos.ghtml",
+     "hora": "29/12 09h04"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-29T09:04-03:00"
   },
   {
    "assunto": "Após aposentadoria de Carlos Alberto de Nóbrega, esposa rebate acusações de interesse: 'Não posso usufruir'",
@@ -194,6 +406,46 @@
    "lixo": true
   },
   {
+   "assunto": "Atriz de Emily em Paris reage após cena de acidente da série viralizar",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Atriz de Emily em Paris reage após cena de acidente da série viralizar",
+     "url": "https://www.metropoles.com/entretenimento/atriz-de-emily-em-paris-reage-apos-cena-de-acidente-da-serie-viralizar",
+     "hora": "29/12 09h14"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-29T09:14-03:00"
+  },
+  {
+   "assunto": "Cenipa conclui apuração sobre pane em avião do CBMGO que resgataria criança",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Cenipa conclui apuração sobre pane em avião do CBMGO que resgataria criança",
+     "url": "https://www.metropoles.com/distrito-federal/entorno/cenipa-conclui-apuracao-sobre-pane-em-aviao-do-cbmgo-que-resgataria-crianca",
+     "hora": "29/12 09h13"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-29T09:13-03:00"
+  },
+  {
    "assunto": "China alerta que ataque contra Cuba pode ‘minar’ paz em toda a América Latina",
    "secao": "mundo",
    "n_fontes": 1,
@@ -214,6 +466,26 @@
    "ultima_iso": "2026-12-29T08:39-03:00"
   },
   {
+   "assunto": "China compra grandes volumes de soja dos EUA e se aproxima da meta de aquisição de 25 milhões de toneladas",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "China compra grandes volumes de soja dos EUA e se aproxima da meta de aquisição de 25 milhões de toneladas",
+     "url": "https://www.cnnbrasil.com.br/agro/china-compra-grandes-volumes-de-soja-dos-eua-e-se-aproxima-da-meta-de-aquisicao-de-25-milhoes-de-toneladas/",
+     "hora": "29/12 08h44"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-29T08:44-03:00"
+  },
+  {
    "assunto": "Cinco suspeitos por crimes de tráfico e tortura são presos no Sertão da Paraíba",
    "secao": "brasil",
    "n_fontes": 1,
@@ -232,6 +504,46 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-29T08:44-03:00"
+  },
+  {
+   "assunto": "Como a atuação da MRV amplia oportunidades para o corretor",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Como a atuação da MRV amplia oportunidades para o corretor",
+     "url": "https://www.cnnbrasil.com.br/economia/money/negocios/como-a-atuacao-da-mrv-amplia-oportunidades-para-o-corretor/",
+     "hora": "29/12 09h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-29T09:00-03:00"
+  },
+  {
+   "assunto": "Conheça Max, o cachorro que o papa Leão XIV ganhou de presente",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "estadao"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Internacional",
+     "titulo": "Conheça Max, o cachorro que o papa Leão XIV ganhou de presente",
+     "url": "https://www.estadao.com.br/internacional/conheca-max-o-cachorro-que-o-papa-leao-xiv-ganhou-de-presente-npr/",
+     "hora": "29/12 08h55"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-29T08:55-03:00"
   },
   {
    "assunto": "Contra a velha mentira das intervenções democráticas, só restou a ruptura",
@@ -294,26 +606,6 @@
    "ultima_iso": "2026-12-29T08:53-03:00"
   },
   {
-   "assunto": "Desemprego fica em 5% em novembro",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Desemprego fica em 5% em novembro",
-     "url": "https://g1.globo.com/economia/noticia/2026/12/29/desemprego-pnad-novembro.ghtml",
-     "hora": "29/12 09h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-29T09:00-03:00"
-  },
-  {
    "assunto": "Dinossauro de 8 metros é destaque de mostra inédita no Colinas",
    "secao": null,
    "n_fontes": 1,
@@ -374,87 +666,27 @@
    "ultima_iso": "2026-12-29T08:44-03:00"
   },
   {
-   "assunto": "Dólar abre de olho no cenário externo e nos dados de desemprego no Brasil",
+   "assunto": "FII GARE11 turbina carteira de escritórios em Brasília com compra de R$ 307 milhões",
    "secao": "economia",
    "n_fontes": 1,
    "fontes": [
-    "g1"
+    "im"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "g1",
-     "titulo": "Dólar abre de olho no cenário externo e nos dados de desemprego no Brasil",
-     "url": "https://g1.globo.com/economia/noticia/2026/12/29/dolar-ibovespa.ghtml",
-     "hora": "29/12 09h00"
+     "veiculo": "InfoMoney",
+     "titulo": "FII GARE11 turbina carteira de escritórios em Brasília com compra de R$ 307 milhões",
+     "url": "https://www.infomoney.com.br/onde-investir/gare11-compra-edificios-brasilia-307-milhoes/",
+     "hora": "29/12 09h07"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-29T09:00-03:00"
+   "ultima_iso": "2026-12-29T09:07-03:00"
   },
   {
-   "assunto": "Dólar abre em queda de 0,23% e é cotado a R$ 5,6676 nesta terça-feira (29/12)",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "jp"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Dólar abre em queda de 0,23% e é cotado a R$ 5,6676 nesta terça-feira (29/12)",
-     "url": "https://jovempan.com.br/economia/dolar-abre-29-12-2026/",
-     "hora": "29/12 09h02"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-29T09:02-03:00"
-  },
-  {
-   "assunto": "Flávio vê em ataque dos EUA chance de pôr fim à ditadura cubana",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "oeste"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Flávio vê em ataque dos EUA chance de pôr fim à ditadura cubana",
-     "url": "https://revistaoeste.com/politica/flavio-ve-em-ataque-dos-eua-chance-de-por-fim-a-ditadura-cubana/",
-     "hora": "29/12 08h47"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-29T08:47-03:00"
-  },
-  {
-   "assunto": "GDF sanciona lei que garante vagas de estacionamento a pessoas com Down",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "GDF sanciona lei que garante vagas de estacionamento a pessoas com Down",
-     "url": "https://www.metropoles.com/distrito-federal/gdf-sanciona-lei-que-garante-vagas-de-estacionamento-a-pessoas-com-down",
-     "hora": "29/12 09h03"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-29T09:03-03:00"
-  },
-  {
-   "assunto": "Guarda municipal salva bebê engasgado na noite de Natal, em Fortaleza; veja vídeo",
+   "assunto": "Faixa exclusiva de ônibus da Bezerra de Menezes será liberada para demais veículos no dia 31 de dezembro, em Fortaleza",
    "secao": "esportes",
    "n_fontes": 1,
    "fontes": [
@@ -465,180 +697,46 @@
    "manchetes": [
     {
      "veiculo": "g1",
-     "titulo": "Guarda municipal salva bebê engasgado na noite de Natal, em Fortaleza; veja vídeo",
-     "url": "https://g1.globo.com/ce/ceara/noticia/2026/12/29/guarda-municipal-salva-bebe-engasgado-na-noite-de-natal-em-fortaleza-veja-video.ghtml",
-     "hora": "29/12 08h41"
+     "titulo": "Faixa exclusiva de ônibus da Bezerra de Menezes será liberada para demais veículos no dia 31 de dezembro, em Fortaleza",
+     "url": "https://g1.globo.com/ce/ceara/noticia/2026/12/29/faixa-exclusiva-de-onibus-da-bezerra-de-menezes-sera-liberada-para-demais-veiculos-no-dia-31-de-dezembro-em-fortaleza.ghtml",
+     "hora": "29/12 09h06"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-29T08:41-03:00"
+   "ultima_iso": "2026-12-29T09:06-03:00"
   },
   {
-   "assunto": "Inadimplência em empresas atinge maior nível em uma década em meio a juros elevados",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "folha"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Mercado",
-     "titulo": "Inadimplência em empresas atinge maior nível em uma década em meio a juros elevados",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/inadimplencia-em-empresas-atinge-maior-nivel-em-uma-decada-em-meio-a-juros-elevados.shtml",
-     "hora": "29/12 08h48"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-29T08:48-03:00"
-  },
-  {
-   "assunto": "Inscrições para concurso da Seduc com 7,8 mil vagas começam nesta terça; veja como participar",
+   "assunto": "Falha de bateria: a assistência do seguro faz socorro no local?",
    "secao": null,
    "n_fontes": 1,
    "fontes": [
-    "g1"
+    "cnn"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "g1",
-     "titulo": "Inscrições para concurso da Seduc com 7,8 mil vagas começam nesta terça; veja como participar",
-     "url": "https://g1.globo.com/am/amazonas/noticia/2026/12/29/inscricoes-para-concurso-da-seduc-com-78-mil-vagas-comecam-nesta-terca-veja-como-participar.ghtml",
-     "hora": "29/12 08h56"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-29T08:56-03:00"
-  },
-  {
-   "assunto": "Janeiro deve ter temperaturas acima da média em boa parte do país; últimos dias de 2026 podem registrar novos recordes",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Janeiro deve ter temperaturas acima da média em boa parte do país; últimos dias de 2026 podem registrar novos recordes",
-     "url": "https://g1.globo.com/meio-ambiente/noticia/2026/12/29/janeiro-temperaturas-acima-da-media-ultimos-dias-de-2026-recordes.ghtml",
-     "hora": "29/12 08h44"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-29T08:44-03:00"
-  },
-  {
-   "assunto": "Jovem é assassinado a tiros na região da Matinha, em São José de Ribamar",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Jovem é assassinado a tiros na região da Matinha, em São José de Ribamar",
-     "url": "https://g1.globo.com/ma/maranhao/noticia/2026/12/29/jovem-e-assassinado-a-tiros-na-regiao-da-matinha-em-sao-jose-de-ribamar.ghtml",
-     "hora": "29/12 08h51"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-29T08:51-03:00"
-  },
-  {
-   "assunto": "Justiça mantém prisão de homem que cobrou R$ 79 mil por pacote de amendoim",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Justiça mantém prisão de homem que cobrou R$ 79 mil por pacote de amendoim",
-     "url": "https://www.metropoles.com/brasil/justica-mantem-prisao-de-homem-que-cobrou-r-79-mil-por-pacote-de-amendoim",
-     "hora": "29/12 08h55"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-29T08:55-03:00"
-  },
-  {
-   "assunto": "MBRF conquista o Triplo A do CDP pelo 2º ano consecutivo",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "MBRF conquista o Triplo A do CDP pelo 2º ano consecutivo",
-     "url": "https://valor.globo.com/conteudo-de-marca/mbrf/noticia/2026/12/29/mbrf-conquista-o-triplo-a-do-cdp-pelo-2o-ano-consecutivo.ghtml",
+     "veiculo": "CNN Brasil",
+     "titulo": "Falha de bateria: a assistência do seguro faz socorro no local?",
+     "url": "https://www.cnnbrasil.com.br/economia/falha-de-bateria-a-assistencia-do-seguro-faz-socorro-no-local/",
      "hora": "29/12 09h00"
     }
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-29T09:00-03:00"
-  },
-  {
-   "assunto": "MDIC abre investigação sobre dumping de exportações da China e dos EUA",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "im"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "MDIC abre investigação sobre dumping de exportações da China e dos EUA",
-     "url": "https://www.infomoney.com.br/economia/mdic-abre-investigacao-sobre-dumping-de-exportacoes-da-china-e-dos-eua/",
-     "hora": "29/12 08h53"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-29T08:53-03:00"
-  },
-  {
-   "assunto": "MG: BR-381 é interditada após caminhão-tanque pegar fogo e deixar um morto",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "MG: BR-381 é interditada após caminhão-tanque pegar fogo e deixar um morto",
-     "url": "https://www.metropoles.com/minas-gerais/mg-br-381-e-interditada-apos-caminhao-tanque-pegar-fogo-e-deixar-um-morto",
-     "hora": "29/12 08h40"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-29T08:40-03:00"
   }
  ],
  "em_pautas": {
   "cuba-diaz-canel-inferno-invasao-eua": {
    "secao": "mundo",
-   "n_fontes": 1,
+   "n_fontes": 2,
    "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Lula reforça papel de antagonista de Trump, e Brasil vai participar de reunião do Conselho de Segurança da ONU sobre ataque a Cuba",
+     "url": "https://g1.globo.com/politica/blog/valdo-cruz/post/2026/12/29/lula-reforca-papel-de-antagonista-de-trump-e-brasil-vai-participar-de-reuniao-do-conselho-de-seguranca-da-onu-sobre-ataque-a-cuba.ghtml",
+     "hora": "29/12 09h10"
+    },
     {
      "veiculo": "g1",
      "titulo": "Resumão diário #2273: Conselho de Segurança da ONU faz reunião de emergência sobre ataque dos EUA a Cuba; RJ sofre com falta de luz; multas de trânsito vão chegar por app em 2027; ",
@@ -656,13 +754,31 @@
      "titulo": "Frei Betto diz que Cuba tem direito a regime autoritário para se defender dos EUA",
      "url": "https://www.gazetadopovo.com.br/republica/frei-betto-diz-que-cuba-tem-direito-a-regime-autoritario-para-se-defender-dos-eua/",
      "hora": "29/12 08h51"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Líder opositor é detido em Cuba após ataques dos EUA, diz organização",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/29/lider-opositor-detido-em-cuba-apos-ataques-dos-estados-unidos.ghtml",
+     "hora": "29/12 09h13"
+    },
+    {
+     "veiculo": "Veja",
+     "titulo": "Vídeo: regime cubano detém líder opositor horas após ataques dos EUA",
+     "url": "https://veja.abril.com.br/mundo/video-regime-cubano-detem-lider-opositor-horas-apos-ataques-dos-eua/",
+     "hora": "29/12 09h06"
     }
    ]
   },
   "rio-calor-nivel-4-natal": {
    "secao": "brasil",
-   "n_fontes": 1,
+   "n_fontes": 2,
    "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Rio volta ao nível 4 de calor após seis dias no índice máximo; termômetros chegarão aos 40ºC na semana do réveillon",
+     "url": "https://oglobo.globo.com/rio/noticia/2026/12/29/rio-volta-ao-nivel-4-de-calor-apos-seis-dias-no-indice-maximo-termometros-chegarao-aos-40oc-na-semana-do-reveillon.ghtml",
+     "hora": "29/12 09h07"
+    },
     {
      "veiculo": "Veja",
      "titulo": "Após quase uma semana no nível mais alto, Rio volta ao Calor 4 e tem máxima de 37°C",
@@ -707,7 +823,7 @@
    "ultima": "29/12 06h00",
    "ultima_iso": "2026-12-29T06:00-03:00",
    "pauta_atualizada_em": "2026-12-27T10:48-03:00",
-   "horas_sem_atualizar": 46.3,
+   "horas_sem_atualizar": 46.5,
    "principal": false,
    "manchetes": [
     {
@@ -718,41 +834,26 @@
     }
    ]
   },
-  "lula-troca-chanceler-itamaraty": {
-   "n": 1,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "29/12 06h00",
-   "ultima_iso": "2026-12-29T06:00-03:00",
-   "pauta_atualizada_em": "2026-12-26T18:48-03:00",
-   "horas_sem_atualizar": 62.3,
-   "principal": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "'Meu mandato será um ministério da governabilidade', diz André Janones sobre papel no governo Lula em 2027",
-     "url": "https://g1.globo.com/mg/triangulo-mineiro/noticia/2026/12/29/meu-mandato-sera-um-ministerio-da-governabilidade-diz-andre-janones-sobre-papel-no-governo-lula-em-2027.ghtml",
-     "hora": "29/12 06h00"
-    }
-   ]
-  },
   "cuba-diaz-canel-inferno-invasao-eua": {
-   "n": 2,
+   "n": 3,
    "n_fontes": 2,
    "fontes": [
     "g1",
     "gp"
    ],
    "n_fontes_90min": 2,
-   "ultima": "29/12 08h54",
-   "ultima_iso": "2026-12-29T08:54-03:00",
+   "ultima": "29/12 09h13",
+   "ultima_iso": "2026-12-29T09:13-03:00",
    "pauta_atualizada_em": "2026-12-29T08:50-03:00",
-   "horas_sem_atualizar": 0.3,
+   "horas_sem_atualizar": 0.4,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Líder opositor é detido em Cuba após ataques dos EUA, diz organização",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/29/lider-opositor-detido-em-cuba-apos-ataques-dos-estados-unidos.ghtml",
+     "hora": "29/12 09h13"
+    },
     {
      "veiculo": "g1",
      "titulo": "Resumão diário #2273: Conselho de Segurança da ONU faz reunião de emergência sobre ataque dos EUA a Cuba; RJ sofre com falta de luz; multas de trânsito vão chegar por app em 2027; ",
@@ -768,20 +869,27 @@
    ]
   },
   "rio-calor-nivel-4-natal": {
-   "n": 3,
-   "n_fontes": 3,
+   "n": 4,
+   "n_fontes": 4,
    "fontes": [
     "cnn",
     "g1",
+    "oglobo",
     "veja"
    ],
    "n_fontes_90min": 3,
-   "ultima": "29/12 08h46",
-   "ultima_iso": "2026-12-29T08:46-03:00",
+   "ultima": "29/12 09h07",
+   "ultima_iso": "2026-12-29T09:07-03:00",
    "pauta_atualizada_em": "2026-12-29T06:52-03:00",
-   "horas_sem_atualizar": 2.2,
+   "horas_sem_atualizar": 2.4,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Rio volta ao nível 4 de calor após seis dias no índice máximo; termômetros chegarão aos 40ºC na semana do réveillon",
+     "url": "https://oglobo.globo.com/rio/noticia/2026/12/29/rio-volta-ao-nivel-4-de-calor-apos-seis-dias-no-indice-maximo-termometros-chegarao-aos-40oc-na-semana-do-reveillon.ghtml",
+     "hora": "29/12 09h07"
+    },
     {
      "veiculo": "Veja",
      "titulo": "Após quase uma semana no nível mais alto, Rio volta ao Calor 4 e tem máxima de 37°C",
@@ -813,7 +921,7 @@
    "ultima": "29/12 07h31",
    "ultima_iso": "2026-12-29T07:31-03:00",
    "pauta_atualizada_em": "2026-12-27T14:48-03:00",
-   "horas_sem_atualizar": 42.3,
+   "horas_sem_atualizar": 42.5,
    "principal": false,
    "manchetes": [
     {
@@ -840,7 +948,7 @@
    "ultima": "29/12 07h30",
    "ultima_iso": "2026-12-29T07:30-03:00",
    "pauta_atualizada_em": "2026-12-29T06:52-03:00",
-   "horas_sem_atualizar": 2.2,
+   "horas_sem_atualizar": 2.4,
    "principal": false,
    "manchetes": [
     {
@@ -861,7 +969,7 @@
    "ultima": "29/12 09h00",
    "ultima_iso": "2026-12-29T09:00-03:00",
    "pauta_atualizada_em": "2026-12-29T06:52-03:00",
-   "horas_sem_atualizar": 2.2,
+   "horas_sem_atualizar": 2.4,
    "principal": true,
    "manchetes": [
     {
@@ -883,7 +991,7 @@
    "ultima": "29/12 08h37",
    "ultima_iso": "2026-12-29T08:37-03:00",
    "pauta_atualizada_em": "2026-12-28T18:48-03:00",
-   "horas_sem_atualizar": 14.3,
+   "horas_sem_atualizar": 14.5,
    "principal": true,
    "manchetes": [
     {
@@ -912,7 +1020,7 @@
    "ultima": "29/12 09h02",
    "ultima_iso": "2026-12-29T09:02-03:00",
    "pauta_atualizada_em": "2026-12-28T18:48-03:00",
-   "horas_sem_atualizar": 14.3,
+   "horas_sem_atualizar": 14.5,
    "principal": true,
    "manchetes": [
     {
@@ -951,7 +1059,7 @@
    "ultima": "29/12 05h00",
    "ultima_iso": "2026-12-29T05:00-03:00",
    "pauta_atualizada_em": "2026-12-28T22:00-03:00",
-   "horas_sem_atualizar": 11.1,
+   "horas_sem_atualizar": 11.3,
    "principal": false,
    "manchetes": [
     {
@@ -978,7 +1086,7 @@
    "ultima": "29/12 04h06",
    "ultima_iso": "2026-12-29T04:06-03:00",
    "pauta_atualizada_em": "2026-12-29T04:06-03:00",
-   "horas_sem_atualizar": 5.0,
+   "horas_sem_atualizar": 5.2,
    "principal": false,
    "manchetes": [
     {
@@ -1264,45 +1372,45 @@
    "em": "2026-12-29T08:44-03:00"
   }
  ],
- "breves_no_feed": 29,
+ "breves_no_feed": 38,
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
-   "assunto": "IGP-M desacelera menos do que o esperado em dezembro e acumula alta de 6,73% no ano",
+   "assunto": "Dólar abre em queda de 0,23% e é cotado a R$ 5,6676 nesta terça-feira (29/12)",
    "secao": "economia",
    "n_fontes": 2,
    "manchetes": [
     {
-     "veiculo": "Folha Mercado",
-     "titulo": "IGP-M desacelera menos do que o esperado em dezembro e acumula alta de 6,73% no ano",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/igp-m-desacelera-menos-do-que-o-esperado-em-dezembro-e-acumula-alta-de-673-no-ano.shtml",
-     "hora": "29/12 08h54"
+     "veiculo": "Jovem Pan",
+     "titulo": "Dólar abre em queda de 0,23% e é cotado a R$ 5,6676 nesta terça-feira (29/12)",
+     "url": "https://jovempan.com.br/economia/dolar-abre-29-12-2026/",
+     "hora": "29/12 09h02"
     },
     {
-     "veiculo": "InfoMoney",
-     "titulo": "IGP-M desacelera menos do que o esperado em dezembro e acumula alta de 6,73% no ano",
-     "url": "https://www.infomoney.com.br/economia/igp-m-desacelera-menos-do-que-o-esperado-em-dezembro-e-acumula-alta-de-673-no-ano/",
-     "hora": "29/12 08h48"
+     "veiculo": "g1",
+     "titulo": "Dólar abre em queda de olho no cenário externo e nos dados de desemprego no Brasil",
+     "url": "https://g1.globo.com/economia/noticia/2026/12/29/dolar-ibovespa.ghtml",
+     "hora": "29/12 09h00"
     }
    ]
   }
  ],
- "ultima_rodada": "2026-12-29T08:50-03:00",
+ "ultima_rodada": "2026-12-29T09:13-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 6 nas últimas 10 h",
-  "CNN Brasil": "ok: 60 itens, 22 nas últimas 10 h",
+  "CNN Brasil": "ok: 60 itens, 29 nas últimas 10 h",
   "Agência Brasil": "ok: 10 itens, 3 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
-  "g1 Política": "ok: 100 itens, 1 nas últimas 10 h",
+  "g1 Política": "ok: 100 itens, 2 nas últimas 10 h",
   "g1 Economia": "ok: 100 itens, 6 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 19 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 1 nas últimas 10 h",
-  "ge": "ok: 100 itens, 47 nas últimas 10 h",
-  "Folha Poder": "ok: 100 itens, 6 nas últimas 10 h",
-  "Folha Mercado": "ok: 100 itens, 17 nas últimas 10 h",
-  "Folha Cotidiano": "ok: 100 itens, 8 nas últimas 10 h",
-  "Folha Mundo": "ok: 100 itens, 9 nas últimas 10 h",
+  "ge": "ok: 100 itens, 48 nas últimas 10 h",
+  "Folha Poder": "ok: 100 itens, 3 nas últimas 10 h",
+  "Folha Mercado": "ok: 100 itens, 10 nas últimas 10 h",
+  "Folha Cotidiano": "ok: 100 itens, 7 nas últimas 10 h",
+  "Folha Mundo": "ok: 100 itens, 3 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 1 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 0 nas últimas 10 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 10 h",
@@ -1312,7 +1420,7 @@
   "Estadão Política": "ok: 20 itens, 3 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 2 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 1 nas últimas 10 h",
-  "Estadão Internacional": "ok: 20 itens, 6 nas últimas 10 h",
+  "Estadão Internacional": "ok: 20 itens, 8 nas últimas 10 h",
   "O Globo": "ok: 100 itens, 100 nas últimas 10 h",
   "Valor Econômico": "ok: 100 itens, 81 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
