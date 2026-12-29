@@ -34,7 +34,9 @@ const U = require('../t_util'); const { ok, sleep, esperar } = U; const fs = req
     await p.evaluate(m => document.querySelector('#cpi-' + m + ' [data-cpmat]').click(), man); await sleep(400);
     const ab = await p.evaluate(() => { const el = document.querySelector('#layer .mat'); return el ? el.textContent : '' });
     const temDir = await p.evaluate(m => !!(pautaById(m).direita && pautaById(m).direita.titulo), man);
-    ok(temDir ? /sem enquadramento/.test(ab) : /Sem versão da/.test(ab), 'aberta mostra a versão do lado e o fato neutro (ou avisa que não há)');
+    // 29/12 (Pedro): a caixa "O fato, sem enquadramento" saiu; a neutra está a um toque, no "Ler como" do alto
+    const tom = await p.evaluate(m => { const el = document.querySelector('#layer .mat'); const b = el && el.querySelector('.mt229 [aria-pressed="true"]'); return { marcado: b ? b.dataset.lente : null, titulo: el ? el.querySelector('h1').textContent.trim() : '', esperado: ((pautaById(m).direita || {}).titulo || '').trim(), caixa: !!(el && el.querySelector('.cpx-neutro')) } }, man);
+    ok(temDir ? (tom.marcado === 'direita' && tom.titulo === tom.esperado && !tom.caixa) : (/Sem versão da/.test(ab) || tom.marcado === 'neutro'), 'aberta mostra a versão do lado, com "Direita" marcada no "Ler como" (ou a neutra, se não há versão)', JSON.stringify(tom));
     await p.screenshot({ path: D + n + '3-direita.png' });
     await p.evaluate(() => history.back()); await sleep(500);
     await p.evaluate(() => document.querySelector('#lp').click()); await sleep(200); await p.evaluate(() => document.querySelector('#lpm [data-lente="esquerda"]').click()); await sleep(400);

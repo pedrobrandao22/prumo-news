@@ -5,7 +5,10 @@ function marcarTermos(...a){
   while((m=re.exec(txt))){const k=m[2],ini=m.index+m[1].length;if(usados.has(k))continue;usados.add(k);const t=tipo.get(k);
     out+=esc(txt.slice(last,ini))+`<button type="button" class="gl ${t==="p"?"gp":""}" data-gl="${t}" data-k="${esc(k)}">${esc(k)}</button>`;last=ini+k.length}
   return out+esc(txt.slice(last))};
-  return marcarTermos$1.apply(this,a)}
+  /* 29/12 (layout): o termo é um botão, e o navegador podia quebrar a linha entre ele e a pontuação colada ("Daniel Vorcaro" no fim
+     de uma linha e "; Motta..." começando a seguinte). O termo e a pontuação vizinha agora andam juntos (.gl-nq não quebra). */
+  const r=marcarTermos$1.apply(this,a);
+  try{return String(r).replace(/([(“‘«"']{1,2})?(<button type="button" class="gl[^>]*>[^<]*<\/button>)([.,;:!?)”’»"'…]{1,3})?/gu,(t,antes,bt,depois)=>antes||depois?`<span class="gl-nq">${antes||""}${bt}${depois||""}</span>`:t)}catch(e){return r}}
 function abrirTermo(t,k){uso(t==="p"?"quem_e":"glossario");
   if(t==="p"){abrirPessoa(k)}
   else{const d=FEED.glossario?.[k];/* 19/11 tarde: termo fora da edição não abre caixa vazia */

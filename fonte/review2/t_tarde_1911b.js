@@ -127,10 +127,11 @@ const fecha = p => ev(p, () => { let i = 0; while (($('#layer2')?.innerHTML || $
 
   /* ---- noite (Pedro): matéria sem o "Em 30 segundos" repetido; "Como cada lado conta" no fim ---- */
   const ld = await ev(B, async () => { const p = FEED.pautas.find(x => x.direita && x.esquerda && x.neutro && x.neutro.texto); if (!p) return 'sem'; abrirMateria(p.id); await new Promise(r => setTimeout(r, 900));
-    const m = $('#layer .mat'), sec = m.querySelector('.ct210-ld'); const fim = sec && [...m.querySelectorAll('.cpx-bl b, .cpx-c b')].filter(b => sec.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_PRECEDING).length;
-    const t1 = sec && sec.querySelector('.ct210-ld-v h4').textContent; sec && sec.querySelector('[data-ct210lado="esquerda"]').click(); await new Promise(r => setTimeout(r, 100));
-    const t2 = sec && sec.querySelector('.ct210-ld-v h4').textContent; const r = { trinta: !!m.querySelector('.mat-30'), sec: !!sec, t1, t2, d: p.direita.titulo, e: p.esquerda.titulo, lente: lente() }; closeLayer(); return r });
-  ok(ld === 'sem' || (!ld.trinta && ld.sec && ld.t1 === ld.d && ld.t2 === ld.e && ld.lente === 'neutro'), 'matéria: sem o "Em 30 segundos" repetido; "Como cada lado conta" troca Direita/Esquerda ali mesmo, sem mudar a lente', ld);
+    /* 29/12 (Pedro): a caixa "Como cada lado conta" do fim saiu; a troca é pelo "Ler como" do alto, que redesenha a notícia no tom escolhido */
+    const m = $('#layer .mat'); const caixa = !!m.querySelector('.ct210-ld'); const h = () => $('#layer .mat h1').textContent.trim(); const bot = k => $(`#layer .mat .mt229 [data-lente="${k}"]`);
+    bot('direita').click(); await new Promise(r => setTimeout(r, 400)); const t1 = h(); bot('esquerda').click(); await new Promise(r => setTimeout(r, 400)); const t2 = h(); const vs = !!$('#layer .mat .mt229-vs') || !ct210LadoVeic(p, 'esquerda').length; bot('neutro').click(); await new Promise(r => setTimeout(r, 400));
+    const r = { trinta: !!$('#layer .mat .mat-30'), caixa, t1, t2, d: p.direita.titulo.trim(), e: p.esquerda.titulo.trim(), vs, lente: lente() }; closeLayer(); return r });
+  ok(ld === 'sem' || (!ld.trinta && !ld.caixa && ld.t1 === ld.d && ld.t2 === ld.e && ld.vs && ld.lente === 'neutro'), 'matéria: sem o "Em 30 segundos" repetido e sem a caixa dos lados no fim; o "Ler como" troca Direita/Esquerda e volta à Neutra', ld);
   const sem = await ev(B, async () => { const p = FEED.pautas.find(x => !x.direita && !x.esquerda && x.neutro && x.neutro.texto); if (!p) return 'sem'; abrirMateria(p.id); await new Promise(r => setTimeout(r, 700)); const r = !!$('#layer .ct210-ld'); closeLayer(); return r });
   ok(sem === 'sem' || sem === false, 'notícia sem versão de lado: nenhum bloco nem aviso');
 
