@@ -70,7 +70,12 @@ function abrirMateria(...a){
    Usa a mesma escolha da Capa (data-lente, 031): a notícia é redesenhada no lugar, com o título, o resumo e a matéria completa do lado.
    Só aparece quando a notícia tem versão de algum lado. semComparacao: a frase "A direita destaca…; a esquerda destaca…" sai do
    bloco "Como cada lado conta" (o Pedro não quer o texto narrando os lados). MT229.on=false volta ao aviso antigo. */
-var MT229={on:true,semComparacao:true};
+/* 29/12 (Pedro: "ficou esquisito ter uma outra caixa lá embaixo separando essas visões"): com o "Ler como" no alto, a caixa
+   "Como cada lado conta" do fim da matéria sai (semCaixa). O que só ela mostrava, os veículos daquele lado, vira uma linha
+   discreta no fim do texto quando a notícia está no tom Direita ou Esquerda. */
+var MT229={on:true,semComparacao:true,semCaixa:true};
+function mt229Veic(p,v){try{if(!MT229.on||!MT229.semCaixa||!v||!v.tem)return "";const vs=ct210LadoVeic(p,v.lado);if(!vs.length)return "";
+  return `<p class="mt229-vs">Nos veículos: ${vs.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.fonte)}</a>`).join(", ")}</p>`}catch(e){return ""}}
 function mt229Tom(p,L,v){
   const velho=()=>L!=="neutro"&&!v.tem?`<p class="cpx-ver">Sem versão da ${L}: os veículos contam do mesmo jeito.</p>`:v.tem?`<p class="cpx-ver"><i class="${v.lado}"></i>Versão da ${v.lado} · <button type="button" data-lente="neutro">ver a neutra</button></p>`:"";
   try{if(!MT229.on)return velho();
@@ -104,15 +109,17 @@ function mt202Monta(...a){
   if(!String(v.texto||"").trim())h+=`<div class="cpx-30 mat-30"><b>Em 30 segundos</b><ul>${pontosDe(p,L).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
   const corpo=mt227Corpo(p,v,L);
   h+=`<div class="mat-p${corpo.lado?" mt227":""}">${corpo.pars.map(x=>`<p>${marcarTermos(x)}</p>`).join("")}</div>`;
+  h+=mt229Veic(p,v);
   h+=mt226Curta(p,{texto:corpo.pars.join(" ")});h+=matCorBloco(p);h+=matVisuais(p);
-  if(v.tem&&n.texto)h+=`<div class="cpx-neutro"><b>O fato, sem enquadramento</b><p>${esc(n.texto)}</p></div>`;
+  /* 29/12: com o "Ler como" no alto, a caixa "O fato, sem enquadramento" (a neutra repetida embaixo da versão do lado) também sai */
+  if(v.tem&&n.texto&&!(MT229.on&&MT229.semCaixa))h+=`<div class="cpx-neutro"><b>O fato, sem enquadramento</b><p>${esc(n.texto)}</p></div>`;
   /* 19/11 noite: "Como cada lado conta" desceu para o fim da matéria (ct210LadosHTML) */
   const es=Array.isArray(p.essencial)?p.essencial.filter(x=>typeof x==="string"&&x):[];
   if(es.length)h+=`<div class="cpx-bl"><b>O essencial</b><ul>${es.slice(0,5).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
   if(p.contexto)h+=`<p class="cpx-c"><b>Contexto</b>${marcarTermos(p.contexto)}</p>`;
   if(p.proximo)h+=`<p class="cpx-c"><b>O que vem agora</b>${marcarTermos(p.proximo)}</p>`;
   h+=matTempo(p);
-  try{h+=ct210LadosHTML(p,L)}catch(e){}
+  try{if(!(MT229.on&&MT229.semCaixa))h+=ct210LadosHTML(p,L)}catch(e){}
   const ups=(Array.isArray(p.atualizacoes)?p.atualizacoes:[]).filter(x=>x&&x.texto).slice().sort((a,b)=>tms(b.hora)-tms(a.hora));
   if(ups.length)h+=`<div class="cpx-bl"><b>Atualizações</b><ul class="cpx-up">${ups.map(x=>`<li data-dt185-ref="${esc(dataSP(x.hora))}"><time>${esc(horaDia(x.hora))}</time>${esc(x.texto)}</li>`).join("")}</ul></div>`;
   const nx=matProx(p.id);h+=matRel(p,nx);
