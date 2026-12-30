@@ -1,19 +1,19 @@
 {
- "gerado": "2026-12-30T11:24-03:00",
+ "gerado": "2026-12-30T11:34-03:00",
  "desde": "2026-12-30T10:38-03:00",
  "feed_atualizado_em": "2026-12-30T11:14:00-03:00",
  "resumo": {
-  "manchetes": 159,
+  "manchetes": 181,
   "assuntos_novos_relevantes": 3,
-  "assuntos_novos": 105,
+  "assuntos_novos": 123,
   "pautas_com_novidade": 9,
-  "pautas_com_novidade_3_fontes": 1,
-  "pautas_com_relatos": 15,
-  "acionar_itens": 1,
+  "pautas_com_novidade_3_fontes": 2,
+  "pautas_com_relatos": 14,
+  "acionar_itens": 2,
   "ja_avaliados": 4
  },
  "acionar": true,
- "acionar_motivo": "assunto novo: 3 veículos em 90 min (economia)",
+ "acionar_motivo": "assunto novo: 3 veículos em 90 min (economia); pauta rio-calor-nivel-4-natal: 4 veículos em 90 min depois da última atualização",
  "acionar_itens": [
   {
    "tipo": "novo",
@@ -62,6 +62,37 @@
      "lide": "Investidores acompanhavam dados sobre as contas públicas nesta quinta; moeda americana avançava em meio à disputa pela formação da Ptax de fim de mês"
     }
    ]
+  },
+  {
+   "tipo": "pauta",
+   "pid": "rio-calor-nivel-4-natal",
+   "titulo": "Calor extremo: Força Nacional do SUS é acionada para atuar no Rio de Janeiro",
+   "n_fontes": 4,
+   "motivo": "pauta rio-calor-nivel-4-natal: 4 veículos em 90 min depois da última atualização",
+   "acao": "atualiza: rio-calor-nivel-4-natal",
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Calor extremo: Força Nacional do SUS é acionada para atuar no Rio de Janeiro",
+     "url": "https://veja.abril.com.br/saude/calor-extremo-forca-nacional-do-sus-e-acionada-para-atuar-no-rio-de-janeiro/",
+     "hora": "30/12 11h25",
+     "lide": "Equipes vão dar suporte à rede assistencial diante dos riscos das altas temperaturas para a saúde, principalmente dos idosos"
+    },
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "Ministério da Saúde mobiliza Força Nacional do SUS contra calor extremo no Rio",
+     "url": "https://www.cartacapital.com.br/sociedade/ministerio-da-saude-mobiliza-forca-nacional-do-sus-contra-calor-extremo-no-r/",
+     "hora": "30/12 11h14",
+     "lide": "Internações relacionadas às altas temperaturas aumentaram mais de 30% em 2026; equipes vão reforçar atendimento na capital e na região metropolitana"
+    },
+    {
+     "veiculo": "Agência Brasil",
+     "titulo": "Saúde aciona Força Nacional do SUS para enfrentar calor extremo no Rio",
+     "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/saude-aciona-forca-nacional-do-sus-para-enfrentar-calor-extremo-no-rio",
+     "hora": "30/12 10h48",
+     "lide": "Altas temperaturas vêm impactando, sobretudo, idosos e a população em situação de maior vulnerabilidade."
+    }
+   ]
   }
  ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
@@ -69,12 +100,11 @@
   {
    "assunto": "Brasil fecha 12.751 vagas formais em novembro, resultado pior que o esperado",
    "secao": null,
-   "n_fontes": 6,
+   "n_fontes": 5,
    "fontes": [
     "ex",
     "folha",
     "im",
-    "oglobo",
     "valor",
     "veja"
    ],
@@ -106,8 +136,42 @@
      "hora": "30/12 10h51"
     }
    ],
-   "n_fontes_90min": 6,
+   "n_fontes_90min": 5,
    "ultima_iso": "2026-12-30T11:11-03:00"
+  },
+  {
+   "assunto": "Anvisa determina recolhimento de lote de água Indaiá",
+   "secao": null,
+   "n_fontes": 3,
+   "fontes": [
+    "im",
+    "jp",
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Anvisa determina recolhimento de lote de água Indaiá",
+     "url": "https://jovempan.com.br/saude/anvisa-determina-recolhimento-de-lote-de-agua-indaia/",
+     "hora": "30/12 11h32"
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Anvisa determina recolhimento de lote de água Indaiá",
+     "url": "https://www.infomoney.com.br/brasil/anvisa-determina-recolhimento-de-lote-de-agua-indaia/",
+     "hora": "30/12 11h22"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Vistoria de rotina levou à suspensão de lote de água Indaiá com bactéria",
+     "url": "https://www.metropoles.com/distrito-federal/vistoria-de-rotina-levou-a-suspensao-de-lote-de-agua-indaia-com-bacteria",
+     "hora": "30/12 11h17"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-30T11:32-03:00"
   },
   {
    "assunto": "Bolsa opera em alta e dólar recua a R$ 5,68 no último pregão de 2026",
@@ -144,65 +208,97 @@
    "ultima_iso": "2026-12-30T11:00-03:00"
   },
   {
-   "assunto": "Palmeiras presta apoio a irmão de Diógenes, atleta do clube que estava em lancha que se acidentou",
-   "secao": "esportes",
-   "n_fontes": 3,
-   "fontes": [
-    "cnn",
-    "ge",
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Palmeiras presta apoio a irmão de Diógenes, atleta do clube que estava em lancha que se acidentou",
-     "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/30/palmeiras-presta-apoio-a-irmao-de-diogenes-atleta-do-clube-que-estava-em-lancha-que-se-acidentou.ghtml",
-     "hora": "30/12 11h13"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Morte de Diógenes: polícia apura se havia excesso de passageiros na lancha",
-     "url": "https://www.metropoles.com/sao-paulo/morte-de-diogenes-policia-apura-se-havia-excesso-de-passageiros-na-lancha",
-     "hora": "30/12 11h05"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Palmeiras lamenta morte de Diógenes e confirma que irmão do atleta, que atua na base do clube, também estava em lancha",
-     "url": "https://www.cnnbrasil.com.br/esportes/futebol/palmeiras/palmeiras-lamenta-morte-de-diogenes-e-confirma-que-irmao-do-atleta-que-atua-na-base-do-clube-tambem-estava-em-lancha/",
-     "hora": "30/12 10h42"
-    }
-   ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-30T11:13-03:00"
-  },
-  {
-   "assunto": "Anvisa determina recolhimento de lote de água Indaiá",
+   "assunto": "Anvisa suspende suplementos da marca Amazon Struthio",
    "secao": null,
    "n_fontes": 2,
    "fontes": [
-    "im",
+    "jp",
     "met"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "InfoMoney",
-     "titulo": "Anvisa determina recolhimento de lote de água Indaiá",
-     "url": "https://www.infomoney.com.br/brasil/anvisa-determina-recolhimento-de-lote-de-agua-indaia/",
-     "hora": "30/12 11h22"
+     "veiculo": "Jovem Pan",
+     "titulo": "Anvisa suspende suplementos da marca Amazon Struthio",
+     "url": "https://jovempan.com.br/saude/anvisa-suspende-suplementos-da-marca-amazon-struthio/",
+     "hora": "30/12 11h32"
     },
     {
      "veiculo": "Metrópoles",
-     "titulo": "Vistoria de rotina levou à suspensão de lote de água Indaiá com bactéria",
-     "url": "https://www.metropoles.com/distrito-federal/vistoria-de-rotina-levou-a-suspensao-de-lote-de-agua-indaia-com-bacteria",
-     "hora": "30/12 11h17"
+     "titulo": "Anvisa suspende suplemento da marca Amazon Struthio por irregularidades",
+     "url": "https://www.metropoles.com/saude/anvisa-suspende-suplemento-da-marca-amazon-struthio-por-irregularidades",
+     "hora": "30/12 10h45"
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-30T11:22-03:00"
+   "ultima_iso": "2026-12-30T11:32-03:00"
+  },
+  {
+   "assunto": "FT: Cinco gigantes de tecnologia devem investir mais que o restante do S&P 500",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "folha",
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "FT: Cinco gigantes de tecnologia devem investir mais que o restante do S&P 500",
+     "url": "https://valor.globo.com/empresas/noticia/2026/12/30/ft-cinco-gigantes-de-tecnologia-devem-investir-mais-que-o-restante-do-sp-500.ghtml",
+     "hora": "30/12 11h20"
+    },
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "Boom da IA leva cinco big techs a caminho de gastar mais que todo o restante do S&P 500 somado",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/ia/2026/12/boom-da-ia-leva-cinco-big-techs-a-caminho-de-gastar-mais-que-todo-o-restante-do-sp-500-somado.shtml",
+     "hora": "30/12 11h05"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-30T11:20-03:00"
+  },
+  {
+   "assunto": "Inmet emite alerta amarelo de chuvas intensas para 8 estados; veja as cidades",
+   "secao": "brasil",
+   "n_fontes": 2,
+   "fontes": [
+    "g1",
+    "jp"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Inmet emite alerta amarelo de chuvas intensas para 8 estados; veja as cidades",
+     "url": "https://jovempan.com.br/brasil/inmet-alerta-amarelo-chuvas-intensas-01-01-2027/",
+     "hora": "30/12 11h32"
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Inmet emite alerta amarelo de baixa umidade para 5 estados; veja as cidades",
+     "url": "https://jovempan.com.br/brasil/inmet-alerta-amarelo-baixa-umidade-01-01-2027/",
+     "hora": "30/12 11h32"
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Inmet emite alerta amarelo de tempestade para 5 estados; veja as cidades",
+     "url": "https://jovempan.com.br/brasil/inmet-alerta-amarelo-tempestade-01-01-2027/",
+     "hora": "30/12 11h32"
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Inmet emite alerta amarelo de chuvas intensas para 8 estados; veja as cidades",
+     "url": "https://jovempan.com.br/brasil/inmet-alerta-amarelo-chuvas-intensas-31-12-2026/",
+     "hora": "30/12 11h32"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-30T11:32-03:00"
   },
   {
    "assunto": "9 hábitos simples que podem ajudar você a viver mais e melhor, segundo a ciência",
@@ -223,6 +319,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-30T11:19-03:00"
+  },
+  {
+   "assunto": "A 31 km de Poços de Caldas, a Capital Mineira do Vinho tem sete vinícolas, herança italiana e um pico de 1.663 metros de onde se veem até nove cidades",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "A 31 km de Poços de Caldas, a Capital Mineira do Vinho tem sete vinícolas, herança italiana e um pico de 1.663 metros de onde se veem até nove cidades",
+     "url": "https://oantagonista.com.br/ladooa/turismo/a-31-km-de-pocos-de-caldas-a-capital-mineira-do-vinho-tem-sete-vinicolas-heranca-italiana-e-um-pico-de-1-663-metros-de-onde-se-veem-ate-nove-cidades/",
+     "hora": "30/12 11h23"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-30T11:23-03:00"
   },
   {
    "assunto": "A conversa que falta no PDI: 71% das empresas têm o plano, só 44% estruturam o feedback",
@@ -285,6 +401,27 @@
    "ultima_iso": "2026-12-30T11:13-03:00"
   },
   {
+   "assunto": "Aneel cobra explicações da Light por apagões prolongados no Rio",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Aneel cobra explicações da Light por apagões prolongados no Rio",
+     "url": "https://revistaoeste.com/brasil/aneel-cobra-explicacoes-da-light-por-apagoes-prolongados-no-rio/",
+     "hora": "30/12 11h25"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-30T11:25-03:00",
+   "pid_provavel": "rio-calor-nivel-4-natal"
+  },
+  {
    "assunto": "Ano Novo: veja o que abre e o que fecha no feriado em Goiás",
    "secao": null,
    "n_fontes": 1,
@@ -325,24 +462,24 @@
    "ultima_iso": "2026-12-30T10:57-03:00"
   },
   {
-   "assunto": "Anvisa suspende suplemento da marca Amazon Struthio por irregularidades",
+   "assunto": "Anvisa proíbe produtos de limpeza irregulares",
    "secao": null,
    "n_fontes": 1,
    "fontes": [
-    "met"
+    "jp"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Metrópoles",
-     "titulo": "Anvisa suspende suplemento da marca Amazon Struthio por irregularidades",
-     "url": "https://www.metropoles.com/saude/anvisa-suspende-suplemento-da-marca-amazon-struthio-por-irregularidades",
-     "hora": "30/12 10h45"
+     "veiculo": "Jovem Pan",
+     "titulo": "Anvisa proíbe produtos de limpeza irregulares",
+     "url": "https://jovempan.com.br/saude/anvisa-proibe-produtos-de-limpeza-irregulares/",
+     "hora": "30/12 11h32"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-30T10:45-03:00"
+   "ultima_iso": "2026-12-30T11:32-03:00"
   },
   {
    "assunto": "Após pagar faculdade com salário de gari, mulher faz ensaio para celebrar conquista: 'Antes da beca, existiu o uniforme'",
@@ -473,11 +610,11 @@
      "veiculo": "g1",
      "titulo": "Assista aos telejornais da TV Liberal",
      "url": "https://g1.globo.com/pa/para/ao-vivo/assista-aos-telejornais-da-tv-liberal.ghtml",
-     "hora": "30/12 11h07"
+     "hora": "30/12 11h27"
     }
    ],
    "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-30T11:07-03:00",
+   "ultima_iso": "2026-12-30T11:27-03:00",
    "lixo": true
   },
   {
@@ -561,24 +698,24 @@
    "ultima_iso": "2026-12-30T10:44-03:00"
   },
   {
-   "assunto": "Boom da IA leva cinco big techs a caminho de gastar mais que todo o restante do S&P 500 somado",
-   "secao": "economia",
+   "assunto": "Bitcoin recupera parte das perdas recentes e se aproxima dos US$ 49 mil",
+   "secao": null,
    "n_fontes": 1,
    "fontes": [
-    "folha"
+    "valor"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Folha Mercado",
-     "titulo": "Boom da IA leva cinco big techs a caminho de gastar mais que todo o restante do S&P 500 somado",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/ia/2026/12/boom-da-ia-leva-cinco-big-techs-a-caminho-de-gastar-mais-que-todo-o-restante-do-sp-500-somado.shtml",
-     "hora": "30/12 11h05"
+     "veiculo": "Valor Econômico",
+     "titulo": "Bitcoin recupera parte das perdas recentes e se aproxima dos US$ 49 mil",
+     "url": "https://valor.globo.com/financas/criptomoedas/noticia/2026/12/30/bitcoin-recupera-parte-das-perdas-recentes-e-se-aproxima-dos-us-49-mil.ghtml",
+     "hora": "30/12 11h22"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-30T11:05-03:00"
+   "ultima_iso": "2026-12-30T11:22-03:00"
   },
   {
    "assunto": "Brasil quer construir escudo antiaéreo em meio a tensões geopolíticas",
@@ -660,99 +797,24 @@
    "n_fontes_90min": 0,
    "ultima_iso": "2026-12-30T10:41-03:00",
    "lixo": true
-  },
-  {
-   "assunto": "Carreta de Mamografia oferece exames gratuitos no interior da BA; confira datas e locais",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Carreta de Mamografia oferece exames gratuitos no interior da BA; confira datas e locais",
-     "url": "https://g1.globo.com/ba/bahia/saudenabahia/noticia/2026/12/30/carreta-de-mamografia-oferece-exames-gratuitos-no-interior-da-ba-confira-datas-e-locais.ghtml",
-     "hora": "30/12 11h09"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-30T11:09-03:00"
-  },
-  {
-   "assunto": "Casa de Vidro do BBB chega ao Jockey Plaza Shopping em janeiro",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Casa de Vidro do BBB chega ao Jockey Plaza Shopping em janeiro",
-     "url": "https://g1.globo.com/pr/parana/especial-publicitario/jockey-plaza-shopping/jockey-plaza-shopping/noticia/2026/12/30/casa-de-vidro-do-bbb-chega-ao-jockey-plaza-shopping-em-janeiro.ghtml",
-     "hora": "30/12 10h39"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-30T10:39-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Chefe de IA da Meta pede desculpas após chamar humanos de ‘estúpidos’",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "veja"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Veja",
-     "titulo": "Chefe de IA da Meta pede desculpas após chamar humanos de ‘estúpidos’",
-     "url": "https://veja.abril.com.br/mundo/chefe-de-ia-da-meta-pede-desculpas-apos-chamar-humanos-de-estupidos/",
-     "hora": "30/12 11h21"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-30T11:21-03:00"
-  },
-  {
-   "assunto": "Cielo prometeu pagar R$ 3,8 bilhões em dividendos após OPA, mas já adiou prazo duas vezes",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Cielo prometeu pagar R$ 3,8 bilhões em dividendos após OPA, mas já adiou prazo duas vezes",
-     "url": "https://valor.globo.com/financas/noticia/2026/12/30/cielo-prometeu-pagar-r-38-bilhes-em-dividendos-aps-opa-mas-j-adiou-prazo-duas-vezes.ghtml",
-     "hora": "30/12 10h59"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-30T10:59-03:00"
   }
  ],
  "em_pautas": {
   "diogenes-goleiro-santos-desaparecido-acidente-lanchas-buzios": {
    "secao": "brasil",
-   "n_fontes": 9,
+   "n_fontes": 8,
    "manchetes": [
     {
-     "veiculo": "O Globo",
-     "titulo": "Empresas cancelam passeios de barco em Búzios após acidente que matou Diógenes e familiares",
-     "url": "https://oglobo.globo.com/rio/noticia/2026/12/30/empresas-cancelam-passeios-de-barco-em-buzios-apos-acidente-que-matou-diogenes-e-familiares.ghtml",
-     "hora": "30/12 10h57"
+     "veiculo": "g1",
+     "titulo": "Morre Diógenes: entenda a linha do tempo do acidente, desaparecimento e morte do goleiro do Santos",
+     "url": "https://g1.globo.com/rj/regiao-dos-lagos/noticia/2026/12/30/morre-diogenes-linha-do-tempo-do-acidente.ghtml",
+     "hora": "30/12 11h16"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Tarcísio lamenta morte de goleiro do Santos em acidente em Búzios: 'A dor dessa família é também a nossa'",
+     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/30/tarcisio-lamenta-morte-de-goleiro-do-santos-em-acidente-em-buzios-a-dor-dessa-familia-e-tambem-a-nossa.ghtml",
+     "hora": "30/12 11h13"
     },
     {
      "veiculo": "Veja",
@@ -767,10 +829,10 @@
      "hora": "30/12 10h48"
     },
     {
-     "veiculo": "CNN Brasil",
-     "titulo": "Goleiro do Santos e esposa publicaram fotos antes de acidente com lancha em Búzios",
-     "url": "https://www.cnnbrasil.com.br/nacional/sudeste/rj/goleiro-do-santos-e-esposa-publicaram-fotos-antes-de-acidente-com-lancha-em-buzios/",
-     "hora": "30/12 10h48"
+     "veiculo": "InfoMoney",
+     "titulo": "Santos decreta luto por morte de Diógenes; clubes brasileiros e Real Madrid lamentam",
+     "url": "https://www.infomoney.com.br/esportes/santos-decreta-luto-por-morte-de-diogenes-clubes-brasileiros-e-real-madrid-lamentam/",
+     "hora": "30/12 11h34"
     },
     {
      "veiculo": "ICL Notícias",
@@ -779,22 +841,16 @@
      "hora": "30/12 11h22"
     },
     {
-     "veiculo": "g1",
-     "titulo": "Morre Diógenes: entenda a linha do tempo do acidente, desaparecimento e morte do goleiro do Santos",
-     "url": "https://g1.globo.com/rj/regiao-dos-lagos/noticia/2026/12/30/morre-diogenes-linha-do-tempo-do-acidente.ghtml",
-     "hora": "30/12 11h16"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Tarcísio lamenta morte de goleiro do Santos em acidente em Búzios: 'A dor dessa família é também a nossa'",
-     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/30/tarcisio-lamenta-morte-de-goleiro-do-santos-em-acidente-em-buzios-a-dor-dessa-familia-e-tambem-a-nossa.ghtml",
-     "hora": "30/12 11h13"
-    },
-    {
      "veiculo": "Metrópoles",
      "titulo": "Jogadores do Santos lamentam morte de Diógenes nas redes sociais",
      "url": "https://www.metropoles.com/esportes/jogadores-do-santos-lamentam-morte-de-diogenes-nas-redes-sociais",
      "hora": "30/12 11h13"
+    },
+    {
+     "veiculo": "ge",
+     "titulo": "Gabriel Brazão, goleiro do Santos, lamenta morte do companheiro Diógenes: \"Fará muita falta\"",
+     "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/gabriel-brazao-do-santos-lamenta-morte-do-companheiro-diogenes-fara-muita-falta.ghtml",
+     "hora": "30/12 11h08"
     },
     {
      "veiculo": "Metrópoles",
@@ -810,16 +866,34 @@
     }
    ]
   },
+  "rio-calor-nivel-4-natal": {
+   "secao": "brasil",
+   "n_fontes": 3,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Calor extremo: Força Nacional do SUS é acionada para atuar no Rio de Janeiro",
+     "url": "https://veja.abril.com.br/saude/calor-extremo-forca-nacional-do-sus-e-acionada-para-atuar-no-rio-de-janeiro/",
+     "hora": "30/12 11h25"
+    },
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "Ministério da Saúde mobiliza Força Nacional do SUS contra calor extremo no Rio",
+     "url": "https://www.cartacapital.com.br/sociedade/ministerio-da-saude-mobiliza-forca-nacional-do-sus-contra-calor-extremo-no-r/",
+     "hora": "30/12 11h14"
+    },
+    {
+     "veiculo": "Agência Brasil",
+     "titulo": "Saúde aciona Força Nacional do SUS para enfrentar calor extremo no Rio",
+     "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/saude-aciona-forca-nacional-do-sus-para-enfrentar-calor-extremo-no-rio",
+     "hora": "30/12 10h48"
+    }
+   ]
+  },
   "esplanada-fechada-posse-lula-ate-6-janeiro": {
    "secao": "politica",
    "n_fontes": 1,
    "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Lula acompanha trocas de comando da Fazenda e da Casa Civil após posse",
-     "url": "https://www.metropoles.com/colunas/milena-teixeira/lula-acompanha-troca-de-comando-na-fazenda-e-na-casa-civil-apos-posse",
-     "hora": "30/12 10h41"
-    },
     {
      "veiculo": "Metrópoles",
      "titulo": "Roger Waters desembarca em Brasília para show na posse de Lula",
@@ -837,24 +911,6 @@
      "titulo": "Esplanada dos Ministérios terá trânsito bloqueado por sete dias para a posse de Lula",
      "url": "https://revistaoeste.com/politica/esplanada-dos-ministerios-fechada-posse-lula/",
      "hora": "30/12 11h09"
-    }
-   ]
-  },
-  "rio-calor-nivel-4-natal": {
-   "secao": "brasil",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "CartaCapital",
-     "titulo": "Ministério da Saúde mobiliza Força Nacional do SUS contra calor extremo no Rio",
-     "url": "https://www.cartacapital.com.br/sociedade/ministerio-da-saude-mobiliza-forca-nacional-do-sus-contra-calor-extremo-no-r/",
-     "hora": "30/12 11h14"
-    },
-    {
-     "veiculo": "Agência Brasil",
-     "titulo": "Saúde aciona Força Nacional do SUS para enfrentar calor extremo no Rio",
-     "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/saude-aciona-forca-nacional-do-sus-para-enfrentar-calor-extremo-no-rio",
-     "hora": "30/12 10h48"
     }
    ]
   },
@@ -933,23 +989,21 @@
  },
  "novos_relatos": {
   "cuba-diaz-canel-inferno-invasao-eua": {
-   "n": 9,
-   "n_fontes": 8,
+   "n": 7,
+   "n_fontes": 6,
    "fontes": [
     "ab",
     "cnn",
     "folha",
     "g1",
-    "jp",
     "oeste",
-    "oglobo",
     "veja"
    ],
-   "n_fontes_90min": 7,
+   "n_fontes_90min": 5,
    "ultima": "30/12 10h58",
    "ultima_iso": "2026-12-30T10:58-03:00",
    "pauta_atualizada_em": "2026-12-30T08:48-03:00",
-   "horas_sem_atualizar": 2.6,
+   "horas_sem_atualizar": 2.8,
    "principal": true,
    "manchetes": [
     {
@@ -983,10 +1037,10 @@
      "hora": "30/12 09h39"
     },
     {
-     "veiculo": "O Globo",
-     "titulo": "Papa pede 'diálogo construtivo' entre EUA e Cuba e defende a soberania nacional",
-     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/30/papa-pede-dialogo-construtivo-entre-eua-e-cuba-e-defende-a-soberania-nacional.ghtml",
-     "hora": "30/12 09h33"
+     "veiculo": "Agência Brasil",
+     "titulo": "Papa Leão XIV pede diálogo urgente entre EUA e Cuba",
+     "url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/papa-leao-xiv-pede-dialogo-urgente-entre-eua-e-cuba",
+     "hora": "30/12 09h28"
     }
    ]
   },
@@ -997,15 +1051,21 @@
     "ab",
     "cc",
     "g1",
-    "oglobo"
+    "veja"
    ],
-   "n_fontes_90min": 3,
-   "ultima": "30/12 11h14",
-   "ultima_iso": "2026-12-30T11:14-03:00",
+   "n_fontes_90min": 4,
+   "ultima": "30/12 11h25",
+   "ultima_iso": "2026-12-30T11:25-03:00",
    "pauta_atualizada_em": "2026-12-30T06:52-03:00",
-   "horas_sem_atualizar": 4.5,
+   "horas_sem_atualizar": 4.7,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Calor extremo: Força Nacional do SUS é acionada para atuar no Rio de Janeiro",
+     "url": "https://veja.abril.com.br/saude/calor-extremo-forca-nacional-do-sus-e-acionada-para-atuar-no-rio-de-janeiro/",
+     "hora": "30/12 11h25"
+    },
     {
      "veiculo": "CartaCapital",
      "titulo": "Ministério da Saúde mobiliza Força Nacional do SUS contra calor extremo no Rio",
@@ -1023,12 +1083,6 @@
      "titulo": "Alerta de grande perigo do Inmet prevê onda de calor até janeiro nas cidades do Sul do Rio e Costa Verde",
      "url": "https://g1.globo.com/rj/sul-do-rio-costa-verde/noticia/2026/12/30/alerta-de-grande-perigo-do-inmet-preve-onda-de-calor-ate-janeiro-nas-cidades-do-sul-do-rio-e-costa-verde.ghtml",
      "hora": "30/12 09h57"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Hot in Rio: como se dar bem com este calor insuportável",
-     "url": "https://oglobo.globo.com/rio/leo-aversa/coluna/2026/12/hot-in-rio-como-se-dar-bem-com-este-calor-insuportavel.ghtml",
-     "hora": "30/12 09h22"
     }
    ]
   },
@@ -1042,7 +1096,7 @@
    "ultima": "30/12 08h38",
    "ultima_iso": "2026-12-30T08:38-03:00",
    "pauta_atualizada_em": "2026-12-24T10:26-03:00",
-   "horas_sem_atualizar": 145.0,
+   "horas_sem_atualizar": 145.1,
    "principal": false,
    "manchetes": [
     {
@@ -1063,7 +1117,7 @@
    "ultima": "30/12 09h02",
    "ultima_iso": "2026-12-30T09:02-03:00",
    "pauta_atualizada_em": "2026-12-29T05:58-03:00",
-   "horas_sem_atualizar": 29.4,
+   "horas_sem_atualizar": 29.6,
    "principal": false,
    "manchetes": [
     {
@@ -1084,7 +1138,7 @@
    "ultima": "30/12 10h53",
    "ultima_iso": "2026-12-30T10:53-03:00",
    "pauta_atualizada_em": "2026-12-29T04:06-03:00",
-   "horas_sem_atualizar": 31.3,
+   "horas_sem_atualizar": 31.5,
    "principal": false,
    "manchetes": [
     {
@@ -1106,7 +1160,7 @@
    "ultima": "30/12 11h13",
    "ultima_iso": "2026-12-30T11:13-03:00",
    "pauta_atualizada_em": "2026-12-29T09:22-03:00",
-   "horas_sem_atualizar": 26.0,
+   "horas_sem_atualizar": 26.2,
    "principal": false,
    "manchetes": [
     {
@@ -1133,7 +1187,7 @@
    "ultima": "30/12 11h20",
    "ultima_iso": "2026-12-30T11:20-03:00",
    "pauta_atualizada_em": "2026-12-30T06:52-03:00",
-   "horas_sem_atualizar": 4.5,
+   "horas_sem_atualizar": 4.7,
    "principal": true,
    "manchetes": [
     {
@@ -1154,7 +1208,7 @@
    "ultima": "30/12 10h50",
    "ultima_iso": "2026-12-30T10:50-03:00",
    "pauta_atualizada_em": "2026-12-29T17:31-03:00",
-   "horas_sem_atualizar": 17.9,
+   "horas_sem_atualizar": 18.1,
    "principal": false,
    "manchetes": [
     {
@@ -1179,7 +1233,7 @@
    "ultima": "30/12 10h54",
    "ultima_iso": "2026-12-30T10:54-03:00",
    "pauta_atualizada_em": "2026-12-30T10:48-03:00",
-   "horas_sem_atualizar": 0.6,
+   "horas_sem_atualizar": 0.8,
    "principal": true,
    "manchetes": [
     {
@@ -1225,7 +1279,7 @@
    "ultima": "30/12 10h16",
    "ultima_iso": "2026-12-30T10:16-03:00",
    "pauta_atualizada_em": "2026-12-30T04:00-03:00",
-   "horas_sem_atualizar": 7.4,
+   "horas_sem_atualizar": 7.6,
    "principal": false,
    "manchetes": [
     {
@@ -1243,7 +1297,7 @@
    ]
   },
   "esplanada-fechada-posse-lula-ate-6-janeiro": {
-   "n": 4,
+   "n": 3,
    "n_fontes": 3,
    "fontes": [
     "folha",
@@ -1254,7 +1308,7 @@
    "ultima": "30/12 11h09",
    "ultima_iso": "2026-12-30T11:09-03:00",
    "pauta_atualizada_em": "2026-12-30T06:00-03:00",
-   "horas_sem_atualizar": 5.4,
+   "horas_sem_atualizar": 5.6,
    "principal": false,
    "manchetes": [
     {
@@ -1274,12 +1328,6 @@
      "titulo": "Roger Waters desembarca em Brasília para show na posse de Lula",
      "url": "https://www.metropoles.com/colunas/gustavo-zucchi/roger-waters-desembarca-em-brasilia-para-show-na-posse-de-lula",
      "hora": "30/12 10h49"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Lula acompanha trocas de comando da Fazenda e da Casa Civil após posse",
-     "url": "https://www.metropoles.com/colunas/milena-teixeira/lula-acompanha-troca-de-comando-na-fazenda-e-na-casa-civil-apos-posse",
-     "hora": "30/12 10h41"
     }
    ]
   },
@@ -1293,7 +1341,7 @@
    "ultima": "30/12 08h00",
    "ultima_iso": "2026-12-30T08:00-03:00",
    "pauta_atualizada_em": "2026-12-30T04:15-03:00",
-   "horas_sem_atualizar": 7.2,
+   "horas_sem_atualizar": 7.3,
    "principal": false,
    "manchetes": [
     {
@@ -1301,27 +1349,6 @@
      "titulo": "Multas de trânsito deixam de chegar pelos Correios como regra a partir de 1º de janeiro",
      "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/multas-de-transito-deixam-de-chegar-pelos-correios-como-regra-a-partir-de-1o-de-janeiro.shtml",
      "hora": "30/12 08h00"
-    }
-   ]
-  },
-  "f16-colidem-aeroporto-eua": {
-   "n": 1,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "30/12 05h20",
-   "ultima_iso": "2026-12-30T05:20-03:00",
-   "pauta_atualizada_em": "2026-12-30T05:20-03:00",
-   "horas_sem_atualizar": 6.1,
-   "principal": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Dois caças F-16 colidem e pegam fogo durante manobra em aeroporto nos EUA; vídeo",
-     "url": "https://oglobo.globo.com/mundo/epoca/noticia/2026/12/30/dois-cacas-f-16-colidem-e-pegam-fogo-durante-manobra-em-aeroporto-nos-eua-video.ghtml",
-     "hora": "30/12 05h20"
     }
    ]
   },
@@ -1335,7 +1362,7 @@
    "ultima": "30/12 06h33",
    "ultima_iso": "2026-12-30T06:33-03:00",
    "pauta_atualizada_em": "2026-12-30T06:33-03:00",
-   "horas_sem_atualizar": 4.9,
+   "horas_sem_atualizar": 5.0,
    "principal": false,
    "manchetes": [
     {
@@ -1356,7 +1383,7 @@
    "ultima": "30/12 11h11",
    "ultima_iso": "2026-12-30T11:11-03:00",
    "pauta_atualizada_em": "2026-12-30T10:48-03:00",
-   "horas_sem_atualizar": 0.6,
+   "horas_sem_atualizar": 0.8,
    "principal": false,
    "manchetes": [
     {
@@ -1684,33 +1711,7 @@
  ],
  "breves_no_feed": 30,
  "breves_faltam": 0,
- "breves_sugeridas": [
-  {
-   "assunto": "Palmeiras presta apoio a irmão de Diógenes, atleta do clube que estava em lancha que se acidentou",
-   "secao": "esportes",
-   "n_fontes": 3,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Palmeiras presta apoio a irmão de Diógenes, atleta do clube que estava em lancha que se acidentou",
-     "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/30/palmeiras-presta-apoio-a-irmao-de-diogenes-atleta-do-clube-que-estava-em-lancha-que-se-acidentou.ghtml",
-     "hora": "30/12 11h13"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Morte de Diógenes: polícia apura se havia excesso de passageiros na lancha",
-     "url": "https://www.metropoles.com/sao-paulo/morte-de-diogenes-policia-apura-se-havia-excesso-de-passageiros-na-lancha",
-     "hora": "30/12 11h05"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Palmeiras lamenta morte de Diógenes e confirma que irmão do atleta, que atua na base do clube, também estava em lancha",
-     "url": "https://www.cnnbrasil.com.br/esportes/futebol/palmeiras/palmeiras-lamenta-morte-de-diogenes-e-confirma-que-irmao-do-atleta-que-atua-na-base-do-clube-tambem-estava-em-lancha/",
-     "hora": "30/12 10h42"
-    }
-   ]
-  }
- ],
+ "breves_sugeridas": [],
  "ultima_rodada": "2026-12-30T11:14-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
@@ -1722,7 +1723,7 @@
   "g1 Economia": "ok: 100 itens, 9 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 18 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
-  "ge": "ok: 100 itens, 74 nas últimas 10 h",
+  "ge": "ok: 100 itens, 75 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 2 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 14 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 13 nas últimas 10 h",
@@ -1737,7 +1738,7 @@
   "Estadão Economia": "ok: 20 itens, 3 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 5 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 5 nas últimas 10 h",
-  "O Globo": "ok: 100 itens, 100 nas últimas 10 h",
+  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
   "Valor Econômico": "ok: 100 itens, 100 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
