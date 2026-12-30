@@ -1,20 +1,81 @@
 {
- "gerado": "2026-12-29T22:54-03:00",
+ "gerado": "2026-12-29T23:05-03:00",
  "desde": "2026-12-29T21:38-03:00",
  "feed_atualizado_em": "2026-12-29T22:13:00-03:00",
  "resumo": {
-  "manchetes": 70,
+  "manchetes": 78,
   "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 37,
+  "assuntos_novos": 42,
   "pautas_com_novidade": 7,
   "pautas_com_novidade_3_fontes": 2,
   "pautas_com_relatos": 15,
-  "acionar_itens": 0,
-  "ja_avaliados": 3
+  "acionar_itens": 2,
+  "ja_avaliados": 2
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (37 assuntos fora do feed, 15 pautas com relatos, 3 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "pauta cuba-diaz-canel-inferno-invasao-eua: 12 veículos em 90 min depois da última atualização; pauta diogenes-goleiro-santos-desaparecido-acidente-lanchas-buzios: 4 veículos em 90 min depois da última atualização",
+ "acionar_itens": [
+  {
+   "tipo": "pauta",
+   "pid": "cuba-diaz-canel-inferno-invasao-eua",
+   "titulo": "“Teremos uma Cuba livre”, diz Trump",
+   "n_fontes": 13,
+   "motivo": "pauta cuba-diaz-canel-inferno-invasao-eua: 12 veículos em 90 min depois da última atualização",
+   "acao": "atualiza: cuba-diaz-canel-inferno-invasao-eua",
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "“Teremos uma Cuba livre”, diz Trump",
+     "url": "https://www.poder360.com.br/poder-internacional/teremos-uma-cuba-livre-diz-trump/",
+     "hora": "29/12 22h52",
+     "lide": "O presidente dos Estados Unidos classificou o governo da ilha como um “regime comunista corrupto”. Leia no Poder360."
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Kim Jong-un critica ataque dos EUA contra Cuba mas elogia relação com Trump",
+     "url": "https://www.metropoles.com/mundo/kim-jong-un-critica-ataque-dos-eua-contra-cuba-mas-elogia-relacao-com-trump",
+     "hora": "29/12 22h17"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Imagens mostram o momento do bombardeio dos EUA a Cuba; governo prendeu opositores",
+     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/29/imagens-mostram-o-momento-do-bombardeio-dos-eua-a-cuba.ghtml",
+     "hora": "29/12 22h04",
+     "lide": "Bombas atingiram instalação militar, armazéns e um estaleiro na capital cubana. Governo da ilha afirma que ofensiva colocou em risco cerca de 6 mil moradores, incluindo crianças."
+    }
+   ]
+  },
+  {
+   "tipo": "pauta",
+   "pid": "diogenes-goleiro-santos-desaparecido-acidente-lanchas-buzios",
+   "titulo": "Neymar se manifesta sobre desaparecimento de goleiro do Santos em Búzios: 'Aparece, meu parceiro'",
+   "n_fontes": 4,
+   "motivo": "pauta diogenes-goleiro-santos-desaparecido-acidente-lanchas-buzios: 4 veículos em 90 min depois da última atualização",
+   "acao": "atualiza: diogenes-goleiro-santos-desaparecido-acidente-lanchas-buzios",
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Neymar se manifesta sobre desaparecimento de goleiro do Santos em Búzios: 'Aparece, meu parceiro'",
+     "url": "https://g1.globo.com/sp/santos-regiao/noticia/2026/12/29/neymar-se-manifesta-sobre-desaparecimento-de-goleiro-do-santos-em-buzios-aparece-meu-parceiro.ghtml",
+     "hora": "29/12 22h49",
+     "lide": "Atacante publicou mensagens de fé e apoio em meio às buscas por Diógenes, de 25 anos. Goleiro desapareceu após um acidente envolvendo duas lanchas no litoral do RJ."
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Mãe e filho de Diógenes morrem em acidente; goleiro segue desaparecido",
+     "url": "https://www.metropoles.com/esportes/mae-e-filho-de-diogenes-morrem-em-acidente-goleiro-esta-desaparecido",
+     "hora": "29/12 22h21"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Mãe, babá e filho do goleiro Diógenes morreram em acidente com lanchas em Búzios",
+     "url": "https://oglobo.globo.com/esportes/noticia/2026/12/29/mae-baba-e-filho-do-goleiro-diogenes-morreram-em-acidente-com-lanchas-em-buzios.ghtml",
+     "hora": "29/12 22h16",
+     "lide": "Delegado confirmou identidade das vítimas em entrevista à GloboNews"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
@@ -130,6 +191,33 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-29T22:25-03:00"
+  },
+  {
+   "assunto": "Onda de calor: temperatura na capital iguala marca mais alta em 83 anos",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "met",
+    "p360"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Onda de calor: temperatura na capital iguala marca mais alta em 83 anos",
+     "url": "https://www.metropoles.com/sao-paulo/onda-de-calor-temperatura-na-capital-mais-alta-em-83-anos",
+     "hora": "29/12 22h59"
+    },
+    {
+     "veiculo": "Poder360",
+     "titulo": "Com 37,2°C, São Paulo iguala recorde de calor para dezembro",
+     "url": "https://www.poder360.com.br/poder-brasil/com-372c-sao-paulo-iguala-recorde-de-calor-para-dezembro/",
+     "hora": "29/12 21h44"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-29T22:59-03:00"
   },
   {
    "assunto": "Trump diz que Marco Rubio mantém ‘conversas extremamente boas’ com Cuba",
@@ -346,26 +434,6 @@
    "ultima_iso": "2026-12-29T22:35-03:00"
   },
   {
-   "assunto": "Com 37,2°C, São Paulo iguala recorde de calor para dezembro",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "p360"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Poder360",
-     "titulo": "Com 37,2°C, São Paulo iguala recorde de calor para dezembro",
-     "url": "https://www.poder360.com.br/poder-brasil/com-372c-sao-paulo-iguala-recorde-de-calor-para-dezembro/",
-     "hora": "29/12 21h44"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-29T21:44-03:00"
-  },
-  {
    "assunto": "Comprador leva um carro com 60 mil km no painel e, na primeira revisão, o desgaste do volante conta uma história bem mais longa",
    "secao": null,
    "n_fontes": 1,
@@ -425,6 +493,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-29T21:59-03:00"
+  },
+  {
+   "assunto": "Desafios de boas-vindas ao Ano Novo",
+   "secao": "educacao",
+   "n_fontes": 1,
+   "fontes": [
+    "folha"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Educação",
+     "titulo": "Desafios de boas-vindas ao Ano Novo",
+     "url": "https://redir.folha.com.br/redir/online/educacao/rss091/*https://www1.folha.uol.com.br/colunas/marceloviana/2026/12/desafios-de-boas-vindas-ao-ano-novo.shtml",
+     "hora": "29/12 23h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-29T23:00-03:00"
   },
   {
    "assunto": "Desaparecimento de Diógenes: condutor de lancha é detido e pode responder por omissão de socorro",
@@ -567,6 +655,26 @@
    "ultima_iso": "2026-12-29T22:43-03:00"
   },
   {
+   "assunto": "Lei antidesmatamento da Europa começa a valer sob impasse no rastreamento do agro brasileiro",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "folha"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "Lei antidesmatamento da Europa começa a valer sob impasse no rastreamento do agro brasileiro",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/agro/2026/12/lei-antidesmatamento-da-europa-comeca-a-valer-sob-impasse-no-rastreamento-do-agro-brasileiro.shtml",
+     "hora": "29/12 23h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-29T23:00-03:00"
+  },
+  {
    "assunto": "Leonardo Jardim agradece à torcida do Flamengo: \"Ajudaram a ganhar nossos títulos\"",
    "secao": "esportes",
    "n_fontes": 1,
@@ -625,46 +733,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-29T22:27-03:00"
-  },
-  {
-   "assunto": "Neymar diz que Diógenes é forte e pede para goleiro do Santos: \"Aparece, meu parceiro\"",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Neymar diz que Diógenes é forte e pede para goleiro do Santos: \"Aparece, meu parceiro\"",
-     "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/29/neymar-diz-que-diogenes-e-forte-e-pede-para-goleiro-do-santos-aparece.ghtml",
-     "hora": "29/12 22h46"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-29T22:46-03:00"
-  },
-  {
-   "assunto": "Notificações de multas de trânsito passam a ser eletrônicas a partir de janeiro de 2027",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "cnn"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Notificações de multas de trânsito passam a ser eletrônicas a partir de janeiro de 2027",
-     "url": "https://www.cnnbrasil.com.br/nacional/brasil/notificacoes-de-multas-de-transito-passam-a-ser-eletronicas-a-partir-de-janeiro-de-2027/",
-     "hora": "29/12 21h40"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-29T21:40-03:00"
   }
  ],
  "em_pautas": {
@@ -742,8 +810,14 @@
   },
   "diogenes-goleiro-santos-desaparecido-acidente-lanchas-buzios": {
    "secao": "brasil",
-   "n_fontes": 4,
+   "n_fontes": 5,
    "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Neymar se manifesta sobre desaparecimento de goleiro do Santos em Búzios: 'Aparece, meu parceiro'",
+     "url": "https://g1.globo.com/sp/santos-regiao/noticia/2026/12/29/neymar-se-manifesta-sobre-desaparecimento-de-goleiro-do-santos-em-buzios-aparece-meu-parceiro.ghtml",
+     "hora": "29/12 22h49"
+    },
     {
      "veiculo": "g1",
      "titulo": "Piloto de lancha é preso após acidente com mortos em Búzios, no RJ",
@@ -761,12 +835,6 @@
      "titulo": "Mãe do goleiro Diógenes, filho de 11 meses do jogador e babá morrem em acidente com lancha em Búzios",
      "url": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/29/mae-filho-de-1-ano-e-baba-de-goleiro-do-santos-morrem-em-acidente-com-lancha-em-buzios.ghtml",
      "hora": "29/12 22h24"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Mãe e filho de Diógenes morrem em acidente; goleiro segue desaparecido",
-     "url": "https://www.metropoles.com/esportes/mae-e-filho-de-diogenes-morrem-em-acidente-goleiro-esta-desaparecido",
-     "hora": "29/12 22h21"
     }
    ]
   },
@@ -842,7 +910,7 @@
    "ultima": "29/12 19h55",
    "ultima_iso": "2026-12-29T19:55-03:00",
    "pauta_atualizada_em": "2026-12-29T18:48-03:00",
-   "horas_sem_atualizar": 4.1,
+   "horas_sem_atualizar": 4.3,
    "principal": true,
    "manchetes": [
     {
@@ -863,7 +931,7 @@
    "ultima": "29/12 20h47",
    "ultima_iso": "2026-12-29T20:47-03:00",
    "pauta_atualizada_em": "2026-12-29T18:48-03:00",
-   "horas_sem_atualizar": 4.1,
+   "horas_sem_atualizar": 4.3,
    "principal": false,
    "manchetes": [
     {
@@ -875,8 +943,8 @@
    ]
   },
   "cuba-diaz-canel-inferno-invasao-eua": {
-   "n": 16,
-   "n_fontes": 12,
+   "n": 17,
+   "n_fontes": 13,
    "fontes": [
     "antag",
     "cnn",
@@ -888,14 +956,15 @@
     "im",
     "met",
     "oeste",
+    "oglobo",
     "p360",
     "veja"
    ],
-   "n_fontes_90min": 11,
+   "n_fontes_90min": 12,
    "ultima": "29/12 22h52",
    "ultima_iso": "2026-12-29T22:52-03:00",
    "pauta_atualizada_em": "2026-12-29T18:48-03:00",
-   "horas_sem_atualizar": 4.1,
+   "horas_sem_atualizar": 4.3,
    "principal": true,
    "manchetes": [
     {
@@ -937,19 +1006,18 @@
    ]
   },
   "rio-calor-nivel-4-natal": {
-   "n": 4,
-   "n_fontes": 4,
+   "n": 3,
+   "n_fontes": 3,
    "fontes": [
     "cnn",
     "ex",
-    "folha",
-    "valor"
+    "folha"
    ],
    "n_fontes_90min": 2,
    "ultima": "29/12 21h49",
    "ultima_iso": "2026-12-29T21:49-03:00",
    "pauta_atualizada_em": "2026-12-29T06:52-03:00",
-   "horas_sem_atualizar": 16.0,
+   "horas_sem_atualizar": 16.2,
    "principal": false,
    "manchetes": [
     {
@@ -969,12 +1037,6 @@
      "titulo": "Com calor de até 40°C à vista, Rio enfrenta apagões em 140 bairros e sobrecarga na rede elétrica",
      "url": "https://exame.com/esg/com-calor-de-ate-40c-a-vista-rio-enfrenta-apagoes-em-140-bairros-e-sobrecarga-na-rede-eletrica/",
      "hora": "29/12 19h42"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Rio enfrenta falta de luz; diretor da Light admite falha na preparação para onda de calor",
-     "url": "https://valor.globo.com/brasil/noticia/2026/12/29/rio-enfrenta-falta-de-luz-diretor-da-light-admite-falha-na-preparacao-para-onda-de-calor.ghtml",
-     "hora": "29/12 16h51"
     }
    ]
   },
@@ -988,7 +1050,7 @@
    "ultima": "29/12 17h04",
    "ultima_iso": "2026-12-29T17:04-03:00",
    "pauta_atualizada_em": "2026-12-29T06:52-03:00",
-   "horas_sem_atualizar": 16.0,
+   "horas_sem_atualizar": 16.2,
    "principal": true,
    "manchetes": [
     {
@@ -1009,7 +1071,7 @@
    "ultima": "29/12 22h15",
    "ultima_iso": "2026-12-29T22:15-03:00",
    "pauta_atualizada_em": "2026-12-29T06:52-03:00",
-   "horas_sem_atualizar": 16.0,
+   "horas_sem_atualizar": 16.2,
    "principal": true,
    "manchetes": [
     {
@@ -1030,7 +1092,7 @@
    "ultima": "29/12 20h48",
    "ultima_iso": "2026-12-29T20:48-03:00",
    "pauta_atualizada_em": "2026-12-29T06:52-03:00",
-   "horas_sem_atualizar": 16.0,
+   "horas_sem_atualizar": 16.2,
    "principal": true,
    "manchetes": [
     {
@@ -1051,7 +1113,7 @@
    "ultima": "29/12 22h53",
    "ultima_iso": "2026-12-29T22:53-03:00",
    "pauta_atualizada_em": "2026-12-29T14:48-03:00",
-   "horas_sem_atualizar": 8.1,
+   "horas_sem_atualizar": 8.3,
    "principal": false,
    "manchetes": [
     {
@@ -1072,7 +1134,7 @@
    "ultima": "29/12 20h30",
    "ultima_iso": "2026-12-29T20:30-03:00",
    "pauta_atualizada_em": "2026-12-29T05:58-03:00",
-   "horas_sem_atualizar": 16.9,
+   "horas_sem_atualizar": 17.1,
    "principal": false,
    "manchetes": [
     {
@@ -1094,7 +1156,7 @@
    "ultima": "29/12 21h27",
    "ultima_iso": "2026-12-29T21:27-03:00",
    "pauta_atualizada_em": "2026-12-29T18:48-03:00",
-   "horas_sem_atualizar": 4.1,
+   "horas_sem_atualizar": 4.3,
    "principal": true,
    "manchetes": [
     {
@@ -1133,7 +1195,7 @@
    "ultima": "29/12 20h06",
    "ultima_iso": "2026-12-29T20:06-03:00",
    "pauta_atualizada_em": "2026-12-29T14:35-03:00",
-   "horas_sem_atualizar": 8.3,
+   "horas_sem_atualizar": 8.5,
    "principal": false,
    "manchetes": [
     {
@@ -1156,7 +1218,7 @@
    "ultima": "29/12 21h11",
    "ultima_iso": "2026-12-29T21:11-03:00",
    "pauta_atualizada_em": "2026-12-29T18:07-03:00",
-   "horas_sem_atualizar": 4.8,
+   "horas_sem_atualizar": 5.0,
    "principal": true,
    "manchetes": [
     {
@@ -1190,7 +1252,7 @@
    "ultima": "29/12 21h41",
    "ultima_iso": "2026-12-29T21:41-03:00",
    "pauta_atualizada_em": "2026-12-29T17:31-03:00",
-   "horas_sem_atualizar": 5.4,
+   "horas_sem_atualizar": 5.6,
    "principal": false,
    "manchetes": [
     {
@@ -1217,7 +1279,7 @@
    "ultima": "29/12 21h58",
    "ultima_iso": "2026-12-29T21:58-03:00",
    "pauta_atualizada_em": "2026-12-29T21:48-03:00",
-   "horas_sem_atualizar": 1.1,
+   "horas_sem_atualizar": 1.3,
    "principal": false,
    "manchetes": [
     {
@@ -1229,20 +1291,27 @@
    ]
   },
   "diogenes-goleiro-santos-desaparecido-acidente-lanchas-buzios": {
-   "n": 4,
-   "n_fontes": 3,
+   "n": 6,
+   "n_fontes": 4,
    "fontes": [
     "g1",
     "met",
+    "oglobo",
     "valor"
    ],
-   "n_fontes_90min": 3,
-   "ultima": "29/12 22h24",
-   "ultima_iso": "2026-12-29T22:24-03:00",
+   "n_fontes_90min": 4,
+   "ultima": "29/12 22h49",
+   "ultima_iso": "2026-12-29T22:49-03:00",
    "pauta_atualizada_em": "2026-12-29T21:48-03:00",
-   "horas_sem_atualizar": 1.1,
+   "horas_sem_atualizar": 1.3,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Neymar se manifesta sobre desaparecimento de goleiro do Santos em Búzios: 'Aparece, meu parceiro'",
+     "url": "https://g1.globo.com/sp/santos-regiao/noticia/2026/12/29/neymar-se-manifesta-sobre-desaparecimento-de-goleiro-do-santos-em-buzios-aparece-meu-parceiro.ghtml",
+     "hora": "29/12 22h49"
+    },
     {
      "veiculo": "g1",
      "titulo": "Mãe do goleiro Diógenes, filho de 11 meses do jogador e babá morrem em acidente com lancha em Búzios",
@@ -1254,6 +1323,12 @@
      "titulo": "Mãe e filho de Diógenes morrem em acidente; goleiro segue desaparecido",
      "url": "https://www.metropoles.com/esportes/mae-e-filho-de-diogenes-morrem-em-acidente-goleiro-esta-desaparecido",
      "hora": "29/12 22h21"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Mãe, babá e filho do goleiro Diógenes morreram em acidente com lanchas em Búzios",
+     "url": "https://oglobo.globo.com/esportes/noticia/2026/12/29/mae-baba-e-filho-do-goleiro-diogenes-morreram-em-acidente-com-lanchas-em-buzios.ghtml",
+     "hora": "29/12 22h16"
     },
     {
      "veiculo": "Valor Econômico",
@@ -2114,11 +2189,11 @@
   "g1 Mundo": "ok: 100 itens, 14 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "ge": "ok: 100 itens, 100 nas últimas 10 h",
-  "Folha Poder": "ok: 100 itens, 13 nas últimas 10 h",
+  "Folha Poder": "ok: 100 itens, 12 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 21 nas últimas 10 h",
-  "Folha Cotidiano": "ok: 100 itens, 16 nas últimas 10 h",
+  "Folha Cotidiano": "ok: 100 itens, 15 nas últimas 10 h",
   "Folha Mundo": "ok: 100 itens, 11 nas últimas 10 h",
-  "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
+  "Folha Educação": "ok: 100 itens, 1 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 5 nas últimas 10 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 10 h",
   "BBC News Brasil": "ok: 31 itens, 7 nas últimas 10 h",
@@ -2127,9 +2202,9 @@
   "Estadão Política": "ok: 20 itens, 20 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 12 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 9 nas últimas 10 h",
-  "Estadão Internacional": "ok: 20 itens, 6 nas últimas 10 h",
-  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
-  "Valor Econômico": "ok: 100 itens, 70 nas últimas 10 h",
+  "Estadão Internacional": "ok: 20 itens, 5 nas últimas 10 h",
+  "O Globo": "ok: 100 itens, 80 nas últimas 10 h",
+  "Valor Econômico": "ok: 100 itens, 69 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 3 nas últimas 10 h",
@@ -2140,7 +2215,7 @@
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 10 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
   "CartaCapital": "ok: 20 itens, 20 nas últimas 10 h",
-  "Brasil de Fato": "falhou: ParseError('junk after document element: line 4632, column 3')",
+  "Brasil de Fato": "falhou: ParseError('junk after document element: line 4610, column 3')",
   "ICL Notícias": "ok: 10 itens, 10 nas últimas 10 h"
  }
 }
