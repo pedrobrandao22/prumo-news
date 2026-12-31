@@ -1,25 +1,25 @@
 {
- "gerado": "2026-12-31T10:24-03:00",
+ "gerado": "2026-12-31T10:34-03:00",
  "desde": "2026-12-31T08:38-03:00",
  "feed_atualizado_em": "2026-12-31T09:14:00-03:00",
  "resumo": {
-  "manchetes": 259,
-  "assuntos_novos_relevantes": 5,
-  "assuntos_novos": 200,
+  "manchetes": 293,
+  "assuntos_novos_relevantes": 7,
+  "assuntos_novos": 226,
   "pautas_com_novidade": 7,
   "pautas_com_novidade_3_fontes": 1,
   "pautas_com_relatos": 10,
-  "acionar_itens": 2,
-  "ja_avaliados": 2
+  "acionar_itens": 3,
+  "ja_avaliados": 1
  },
  "acionar": true,
- "acionar_motivo": "assunto novo: 10 veículos em 90 min (politica) — hoje só breve; assunto novo: 3 veículos em 90 min (economia) — hoje só breve",
+ "acionar_motivo": "assunto novo: 10 veículos em 90 min (politica) — hoje só breve; pauta trump-sanciona-lei-carros-chineses-2042: 5 veículos em 90 min depois da última atualização; assunto novo: 3 veículos em 90 min (economia) — hoje só breve",
  "acionar_itens": [
   {
    "tipo": "novo",
-   "titulo": "Governo prorroga desoneração da gasolina até 31 de janeiro com custo de R$ 1,8 bi",
+   "titulo": "Governo prorroga desoneração da gasolina para até 31 de janeiro de 2027",
    "secao": "politica",
-   "n_fontes": 10,
+   "n_fontes": 11,
    "motivo": "assunto novo: 10 veículos em 90 min (politica) — hoje só breve",
    "chave": [
     "corte",
@@ -46,6 +46,13 @@
    "acao": "nova (e tire a breve do mesmo assunto)",
    "manchetes": [
     {
+     "veiculo": "Veja",
+     "titulo": "Governo prorroga desoneração da gasolina para até 31 de janeiro de 2027",
+     "url": "https://veja.abril.com.br/economia/governo-prorroga-desoneracao-da-gasolina-para-ate-31-de-janeiro-de-2027/",
+     "hora": "31/12 10h34",
+     "lide": "Fazenda acredita que impacto financeiro da medida será de 1,78 bilhão de reais"
+    },
+    {
      "veiculo": "ICL Notícias",
      "titulo": "Governo prorroga desoneração da gasolina até 31 de janeiro com custo de R$ 1,8 bi",
      "url": "https://iclnoticias.com.br/economia/governo-prorroga-desoneracao-da-gasolina-ate-31-de-janeiro-com-custo-de-r-18-bi/",
@@ -58,13 +65,36 @@
      "url": "https://revistaoeste.com/economia/governo-prorroga-mais-uma-vez-desoneracao-sobre-etanol-e-gasolina/",
      "hora": "31/12 09h57",
      "lide": "Medida referente a subsídios no setor de combustíveis será válida até o fim de janeiro"
+    }
+   ]
+  },
+  {
+   "tipo": "pauta",
+   "pid": "trump-sanciona-lei-carros-chineses-2042",
+   "titulo": "Trump assina lei que proíbe venda de carros chineses nos EUA até 2042",
+   "n_fontes": 6,
+   "motivo": "pauta trump-sanciona-lei-carros-chineses-2042: 5 veículos em 90 min depois da última atualização",
+   "acao": "atualiza: trump-sanciona-lei-carros-chineses-2042",
+   "manchetes": [
+    {
+     "veiculo": "BBC News Brasil",
+     "titulo": "Trump assina lei que proíbe venda de carros chineses nos EUA até 2042",
+     "url": "https://www.bbc.com/portuguese/articles/cmjeewkpkdd2o?at_medium=RSS&at_campaign=rss",
+     "hora": "31/12 10h25",
+     "lide": "A medida, uma das ações mais drásticas do governo Washington em relação à indústria automobilística em décadas, surge na sequência de preocupações com segurança nacional e empregos."
     },
     {
-     "veiculo": "Jovem Pan",
-     "titulo": "Governo Lula prorroga desoneração da gasolina até o fim de janeiro",
-     "url": "https://jovempan.com.br/economia/governo-lula-prorroga-desoneracao-da-gasolina-ate-o-fim-de-janeiro/",
-     "hora": "31/12 09h23",
-     "lide": "Decreto reduz de R$ 0,89 para R$ 0,79 o desconto por litro da gasolina; publicada no DOU nesta quinta-feira (31), medida abrange também o etanol"
+     "veiculo": "CartaCapital",
+     "titulo": "Trump assina lei que proíbe a venda de carros chineses nos EUA até 2042",
+     "url": "https://www.cartacapital.com.br/mundo/trump-assina-lei-que-proibe-a-venda-de-carros-chineses-nos-eua-ate-2042/",
+     "hora": "31/12 10h25",
+     "lide": "A medida foi criticada pelo governo chinês"
+    },
+    {
+     "veiculo": "Exame",
+     "titulo": "Trump sanciona lei que proíbe a venda de carros chineses nos EUA até 2042",
+     "url": "https://exame.com/mundo/trump-sanciona-lei-que-proibe-a-venda-de-carros-chineses-nos-eua-ate-2042/",
+     "hora": "31/12 09h24"
     }
    ]
   },
@@ -115,9 +145,9 @@
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Governo prorroga desoneração da gasolina até 31 de janeiro com custo de R$ 1,8 bi",
+   "assunto": "Governo prorroga desoneração da gasolina para até 31 de janeiro de 2027",
    "secao": "politica",
-   "n_fontes": 10,
+   "n_fontes": 11,
    "fontes": [
     "cnn",
     "ex",
@@ -128,11 +158,18 @@
     "oeste",
     "oglobo",
     "p360",
-    "valor"
+    "valor",
+    "veja"
    ],
    "ja_e_breve": true,
    "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Governo prorroga desoneração da gasolina para até 31 de janeiro de 2027",
+     "url": "https://veja.abril.com.br/economia/governo-prorroga-desoneracao-da-gasolina-para-ate-31-de-janeiro-de-2027/",
+     "hora": "31/12 10h34"
+    },
     {
      "veiculo": "ICL Notícias",
      "titulo": "Governo prorroga desoneração da gasolina até 31 de janeiro com custo de R$ 1,8 bi",
@@ -150,22 +187,17 @@
      "titulo": "Governo Lula prorroga desoneração da gasolina até o fim de janeiro",
      "url": "https://jovempan.com.br/economia/governo-lula-prorroga-desoneracao-da-gasolina-ate-o-fim-de-janeiro/",
      "hora": "31/12 09h23"
-    },
-    {
-     "veiculo": "Exame",
-     "titulo": "Governo reduz desconto da gasolina em R$ 0,10 por litro e mantém desoneração do etanol",
-     "url": "https://exame.com/brasil/governo-reduz-desconto-da-gasolina-em-r-010-por-litro-e-mantem-desoneracao-do-etanol/",
-     "hora": "31/12 09h23"
     }
    ],
    "n_fontes_90min": 10,
-   "ultima_iso": "2026-12-31T10:07-03:00"
+   "ultima_iso": "2026-12-31T10:34-03:00"
   },
   {
-   "assunto": "Paredes desbanca Messi e dupla do Palmeiras e é eleito Rei da América de 2026",
+   "assunto": "Paredes supera Messi e dupla do Palmeiras e é eleito Rei da América; confira a lista",
    "secao": "esportes",
-   "n_fontes": 4,
+   "n_fontes": 5,
    "fontes": [
+    "cnn",
     "folha",
     "ge",
     "jp",
@@ -174,6 +206,12 @@
    "ja_e_breve": false,
    "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Paredes supera Messi e dupla do Palmeiras e é eleito Rei da América; confira a lista",
+     "url": "https://www.cnnbrasil.com.br/esportes/futebol/futebol-internacional/paredes-supera-messi-e-dupla-do-palmeiras-e-e-eleito-rei-da-america-confira-a-lista/",
+     "hora": "31/12 10h14"
+    },
     {
      "veiculo": "Jovem Pan",
      "titulo": "Paredes desbanca Messi e dupla do Palmeiras e é eleito Rei da América de 2026",
@@ -191,16 +229,44 @@
      "titulo": "Paredes supera Messi e dupla do Palmeiras e é eleito Rei da América; veja lista",
      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/31/paredes-supera-messi-e-dupla-do-palmeiras-e-e-eleito-rei-da-america-veja-lista.ghtml",
      "hora": "31/12 08h55"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Rei da América: Abel Ferreira é eleito melhor técnico do continente em 2026",
-     "url": "https://www.metropoles.com/esportes/rei-da-america-abel-ferreira-e-eleito-melhor-tecnico-do-continente-em-2026",
-     "hora": "31/12 08h39"
     }
    ],
    "n_fontes_90min": 4,
-   "ultima_iso": "2026-12-31T09:51-03:00"
+   "ultima_iso": "2026-12-31T10:14-03:00"
+  },
+  {
+   "assunto": "Avalanche causa pelo menos 28 mortes na Caxemira indiana",
+   "secao": "mundo",
+   "n_fontes": 3,
+   "fontes": [
+    "cc",
+    "estadao",
+    "jp"
+   ],
+   "ja_e_breve": true,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "Avalanche causa pelo menos 28 mortes na Caxemira indiana",
+     "url": "https://www.cartacapital.com.br/mundo/avalanche-causa-pelo-menos-28-mortes-na-caxemira-indiana/",
+     "hora": "31/12 10h32"
+    },
+    {
+     "veiculo": "Estadão Internacional",
+     "titulo": "Avalanche na Caxemira indiana deixa ao menos 28 mortos",
+     "url": "https://www.estadao.com.br/internacional/avalanche-na-caxemira-indiana-deixa-ao-menos-28-mortos-npr/",
+     "hora": "31/12 09h48"
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Avalanche na Índia deixa ao menos 28 mortos e 60 desaparecidos",
+     "url": "https://jovempan.com.br/mundo/avalanche-india-mortos-desaparecidos/",
+     "hora": "31/12 08h48"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-31T10:32-03:00"
   },
   {
    "assunto": "EUA investigam advogada suspeita de seduzir diplomatas em operação de espionagem a serviço da China, diz New York Times",
@@ -236,6 +302,40 @@
    "n_fontes_90min": 3,
    "ultima_iso": "2026-12-31T10:00-03:00",
    "pid_provavel": "trump-avalia-nova-rodada-ataques-ira"
+  },
+  {
+   "assunto": "Réveillon em Copacabana: Falta luz e até gelo em Copacabana na contagem regressiva para 2027",
+   "secao": null,
+   "n_fontes": 3,
+   "fontes": [
+    "icl",
+    "oglobo",
+    "valor"
+   ],
+   "ja_e_breve": true,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Réveillon em Copacabana: Falta luz e até gelo em Copacabana na contagem regressiva para 2027",
+     "url": "https://oglobo.globo.com/rio/noticia/2026/12/31/reveillon-em-copacabana-falta-luz-e-ate-gelo-em-copacabana-na-contagem-regressiva-para-2027.ghtml",
+     "hora": "31/12 10h18"
+    },
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Rio chega à véspera do Réveillon com 36 mil clientes sem luz",
+     "url": "https://iclnoticias.com.br/rio-vespera-reveillon-36-mil-clientes-sem-luz/",
+     "hora": "31/12 09h12"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Na contagem regressiva para 2027, mais de 26 mil imóveis ainda estão sem luz no Rio de Janeiro",
+     "url": "https://valor.globo.com/brasil/noticia/2026/12/31/na-contagem-regressiva-para-2027-mais-de-26-mil-imoveis-ainda-estao-sem-luz-no-rio-de-janeiro.ghtml",
+     "hora": "31/12 08h55"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-31T10:18-03:00"
   },
   {
    "assunto": "Trump anuncia tarifa de 15% sobre o cobre refinado",
@@ -437,33 +537,6 @@
    "ultima_iso": "2026-12-31T10:06-03:00"
   },
   {
-   "assunto": "Avalanche na Caxemira indiana deixa ao menos 28 mortos",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "fontes": [
-    "estadao",
-    "jp"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Estadão Internacional",
-     "titulo": "Avalanche na Caxemira indiana deixa ao menos 28 mortos",
-     "url": "https://www.estadao.com.br/internacional/avalanche-na-caxemira-indiana-deixa-ao-menos-28-mortos-npr/",
-     "hora": "31/12 09h48"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Avalanche na Índia deixa ao menos 28 mortos e 60 desaparecidos",
-     "url": "https://jovempan.com.br/mundo/avalanche-india-mortos-desaparecidos/",
-     "hora": "31/12 08h48"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-31T09:48-03:00"
-  },
-  {
    "assunto": "Dono de lancha encosta perto dos banhistas para buscar a família na areia e descobre que a aproximação da praia tem regra e distância próprias",
    "secao": null,
    "n_fontes": 2,
@@ -495,6 +568,33 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-31T10:03-03:00"
+  },
+  {
+   "assunto": "Novo ministro da Justiça escolhe Bruno Salles para criar pasta de reforma do Judiciário e mulheres para quatro secretarias",
+   "secao": "politica",
+   "n_fontes": 2,
+   "fontes": [
+    "cnn",
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Novo ministro da Justiça escolhe Bruno Salles para criar pasta de reforma do Judiciário e mulheres para quatro secretarias",
+     "url": "https://www.cnnbrasil.com.br/politica/novo-ministro-da-justica-escolhe-bruno-salles-para-criar-pasta-de-reforma-do-judiciario-e-mulheres-para-quatro-secretarias/",
+     "hora": "31/12 10h25"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Novo ministro da Justiça escolhe seu número 2 na pasta",
+     "url": "https://www.metropoles.com/colunas/gustavo-zucchi/novo-ministro-da-justica-escolhe-seu-numero-2-na-pasta",
+     "hora": "31/12 10h10"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-31T10:25-03:00"
   },
   {
    "assunto": "Polícia Civil faz buscas contra dois vereadores em investigação por morte de prefeito no RJ",
@@ -551,31 +651,31 @@
    "ultima_iso": "2026-12-31T09:15-03:00"
   },
   {
-   "assunto": "Rio chega à véspera do Réveillon com 36 mil clientes sem luz",
-   "secao": null,
+   "assunto": "Sargento da PM é assassinado a tiros após discussão em bar de Alagoas",
+   "secao": "brasil",
    "n_fontes": 2,
    "fontes": [
-    "icl",
-    "valor"
+    "g1",
+    "met"
    ],
-   "ja_e_breve": true,
+   "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "ICL Notícias",
-     "titulo": "Rio chega à véspera do Réveillon com 36 mil clientes sem luz",
-     "url": "https://iclnoticias.com.br/rio-vespera-reveillon-36-mil-clientes-sem-luz/",
-     "hora": "31/12 09h12"
+     "veiculo": "Metrópoles",
+     "titulo": "Sargento da PM é assassinado a tiros após discussão em bar de Alagoas",
+     "url": "https://www.metropoles.com/colunas/mirelle-pinheiro/sargento-da-pm-e-assassinado-a-tiros-apos-discussao-em-bar-de-alagoas",
+     "hora": "31/12 10h24"
     },
     {
-     "veiculo": "Valor Econômico",
-     "titulo": "Na contagem regressiva para 2027, mais de 26 mil imóveis ainda estão sem luz no Rio de Janeiro",
-     "url": "https://valor.globo.com/brasil/noticia/2026/12/31/na-contagem-regressiva-para-2027-mais-de-26-mil-imoveis-ainda-estao-sem-luz-no-rio-de-janeiro.ghtml",
-     "hora": "31/12 08h55"
+     "veiculo": "g1",
+     "titulo": "Sargento da PM é morto a tiros após discussão em bar em Maceió; dois são presos",
+     "url": "https://g1.globo.com/al/alagoas/noticia/2026/12/31/sargento-da-pm-e-morto-a-tiros-apos-discussao-em-bar-em-maceio-dois-sao-presos.ghtml",
+     "hora": "31/12 09h21"
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-31T09:12-03:00"
+   "ultima_iso": "2026-12-31T10:24-03:00"
   },
   {
    "assunto": "São Silvestre 2026: quenianos vencem a prova, e brasileira garante lugar no pódio",
@@ -631,6 +731,26 @@
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-31T09:15-03:00",
    "lixo": true
+  },
+  {
+   "assunto": "'Dinner for one', o filme que é tradição do réveillon na Alemanha",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "'Dinner for one', o filme que é tradição do réveillon na Alemanha",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/31/dinner-for-one-filme-tradicao-reveillon-alemanha.ghtml",
+     "hora": "31/12 10h25"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T10:25-03:00"
   },
   {
    "assunto": "'Filme de terror': ventos de quase 70 km/h derrubam postes, árvores e deixam 3 mil imóveis sem energia em SC",
@@ -733,6 +853,26 @@
    "ultima_iso": "2026-12-31T10:21-03:00"
   },
   {
+   "assunto": "A cidade mineira tem a cachoeira mais alta do estado, casarões do ciclo do ouro e rios limpos a menos de 200 km de BH: Conceição do Mato Dentro",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "A cidade mineira tem a cachoeira mais alta do estado, casarões do ciclo do ouro e rios limpos a menos de 200 km de BH: Conceição do Mato Dentro",
+     "url": "https://oantagonista.com.br/ladooa/entretenimento/a-cidade-mineira-tem-a-cachoeira-mais-alta-do-estado-casaroes-do-ciclo-do-ouro-e-rios-limpos-a-menos-de-200-km-de-bh-conceicao-do-mato-dentro/",
+     "hora": "31/12 10h23"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T10:23-03:00"
+  },
+  {
    "assunto": "A primeira mesa do ano: um café da manhã para prolongar o encontro",
    "secao": null,
    "n_fontes": 1,
@@ -751,6 +891,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-31T09:00-03:00"
+  },
+  {
+   "assunto": "Abertas as inscrições para a corrida de 5 km dos 83 anos do São Raimundo em Santarém",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Abertas as inscrições para a corrida de 5 km dos 83 anos do São Raimundo em Santarém",
+     "url": "https://ge.globo.com/pa/santarem-regiao/futebol/times/sao-raimundo-pa/noticia/2026/12/31/abertas-as-inscricoes-para-a-corrida-de-5-km-dos-83-anos-do-sao-raimundo-em-santarem.ghtml",
+     "hora": "31/12 10h31"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T10:31-03:00"
   },
   {
    "assunto": "Ano-Novo com pets: veja cuidados para proteger cães e gatos de fogos e alimentos tóxicos",
@@ -773,27 +933,7 @@
    "ultima_iso": "2026-12-31T10:00-03:00"
   },
   {
-   "assunto": "Antes do show da virada, Simaria encontra Isabelle Nogueira em Manaus, prova comidas típicas e declara: 'Amo Manaus'",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Antes do show da virada, Simaria encontra Isabelle Nogueira em Manaus, prova comidas típicas e declara: 'Amo Manaus'",
-     "url": "https://g1.globo.com/am/amazonas/noticia/2026/12/31/antes-do-show-da-virada-simaria-encontra-isabelle-nogueira-em-manaus-prova-comidas-tipicas-e-declara-amo-manaus.ghtml",
-     "hora": "31/12 10h18"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T10:18-03:00"
-  },
-  {
-   "assunto": "Anvisa proíbe produtos de limpeza com problemas na fabricação e registro",
+   "assunto": "Ano-Novo: virada para 2027 já é celebrada em vários países do mundo",
    "secao": null,
    "n_fontes": 1,
    "fontes": [
@@ -804,93 +944,13 @@
    "manchetes": [
     {
      "veiculo": "Metrópoles",
-     "titulo": "Anvisa proíbe produtos de limpeza com problemas na fabricação e registro",
-     "url": "https://www.metropoles.com/saude/anvisa-proibe-produtos-de-limpeza-com-problemas-na-fabricacao-e-registro",
-     "hora": "31/12 09h59"
+     "titulo": "Ano-Novo: virada para 2027 já é celebrada em vários países do mundo",
+     "url": "https://www.metropoles.com/mundo/ano-novo-virada-para-2027-paises-do-mundo",
+     "hora": "31/12 10h23"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T09:59-03:00"
-  },
-  {
-   "assunto": "Após anúncio de Lula para o MEC, Rafael Fonteles relembra discurso do presidente: 'emocionado com as palavras'",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Após anúncio de Lula para o MEC, Rafael Fonteles relembra discurso do presidente: 'emocionado com as palavras'",
-     "url": "https://g1.globo.com/pi/piaui/noticia/2026/12/31/rafael-lula-mec.ghtml",
-     "hora": "31/12 09h27"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T09:27-03:00"
-  },
-  {
-   "assunto": "Após mais de dois meses de treinos, Real Soccer entra na reta final de preparação para a Copinha",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Após mais de dois meses de treinos, Real Soccer entra na reta final de preparação para a Copinha",
-     "url": "https://ge.globo.com/sp/tem-esporte/futebol/copa-sp-de-futebol-junior/noticia/2026/12/31/apos-mais-de-dois-meses-de-treinos-real-soccer-entra-na-reta-final-de-preparacao-para-a-copinha.ghtml",
-     "hora": "31/12 09h08"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T09:08-03:00"
-  },
-  {
-   "assunto": "Após oficializar 41 ministros, Lula anuncia primeira reunião ministerial do novo governo: 'Quero dizer o que espero de cada um'",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Após oficializar 41 ministros, Lula anuncia primeira reunião ministerial do novo governo: 'Quero dizer o que espero de cada um'",
-     "url": "https://oglobo.globo.com/politica/noticia/2026/12/31/apos-oficializar-41-ministros-lula-anuncia-primeira-reuniao-ministerial-do-novo-governo-quero-dizer-o-que-espero-de-cada-um.ghtml",
-     "hora": "31/12 09h42"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T09:42-03:00"
-  },
-  {
-   "assunto": "Astrologia 2027: previsões apontam mudanças nos relacionamentos e novos ciclos",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oeste"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Astrologia 2027: previsões apontam mudanças nos relacionamentos e novos ciclos",
-     "url": "https://revistaoeste.com/agronegocio/astrologia-2027-previsoes-apontam-mudancas-nos-relacionamentos-e-novos-ciclos/",
-     "hora": "31/12 09h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T09:00-03:00"
+   "ultima_iso": "2026-12-31T10:23-03:00"
   }
  ],
  "em_pautas": {
@@ -974,8 +1034,20 @@
   },
   "trump-sanciona-lei-carros-chineses-2042": {
    "secao": "economia",
-   "n_fontes": 3,
+   "n_fontes": 5,
    "manchetes": [
+    {
+     "veiculo": "BBC News Brasil",
+     "titulo": "Trump assina lei que proíbe venda de carros chineses nos EUA até 2042",
+     "url": "https://www.bbc.com/portuguese/articles/cmjeewkpkdd2o?at_medium=RSS&at_campaign=rss",
+     "hora": "31/12 10h25"
+    },
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "Trump assina lei que proíbe a venda de carros chineses nos EUA até 2042",
+     "url": "https://www.cartacapital.com.br/mundo/trump-assina-lei-que-proibe-a-venda-de-carros-chineses-nos-eua-ate-2042/",
+     "hora": "31/12 10h25"
+    },
     {
      "veiculo": "Exame",
      "titulo": "Trump sanciona lei que proíbe a venda de carros chineses nos EUA até 2042",
@@ -987,12 +1059,6 @@
      "titulo": "Trump sanciona lei que proíbe venda de carros chineses nos EUA até 2042",
      "url": "https://jovempan.com.br/mundo/trump-sanciona-lei-que-proibe-venda-de-carros-chineses-nos-eua-ate-2042/",
      "hora": "31/12 09h10"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Trump sanciona lei de segurança aérea após pior acidente de avião nos EUA em mais de 20 anos",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/31/trump-sanciona-lei-de-seguranca-aerea-nos-eua-apos-colisao-fatal-entre-aeronaves.ghtml",
-     "hora": "31/12 09h04"
     }
    ]
   },
@@ -1066,7 +1132,7 @@
    "ultima": "31/12 09h54",
    "ultima_iso": "2026-12-31T09:54-03:00",
    "pauta_atualizada_em": "2026-12-31T06:52-03:00",
-   "horas_sem_atualizar": 3.5,
+   "horas_sem_atualizar": 3.7,
    "principal": true,
    "manchetes": [
     {
@@ -1119,7 +1185,7 @@
    "ultima": "31/12 10h00",
    "ultima_iso": "2026-12-31T10:00-03:00",
    "pauta_atualizada_em": "2026-12-30T06:52-03:00",
-   "horas_sem_atualizar": 27.5,
+   "horas_sem_atualizar": 27.7,
    "principal": false,
    "manchetes": [
     {
@@ -1167,7 +1233,7 @@
    "ultima": "31/12 09h00",
    "ultima_iso": "2026-12-31T09:00-03:00",
    "pauta_atualizada_em": "2026-12-30T21:48-03:00",
-   "horas_sem_atualizar": 12.6,
+   "horas_sem_atualizar": 12.8,
    "principal": false,
    "manchetes": [
     {
@@ -1206,7 +1272,7 @@
    "ultima": "31/12 05h30",
    "ultima_iso": "2026-12-31T05:30-03:00",
    "pauta_atualizada_em": "2026-12-30T06:33-03:00",
-   "horas_sem_atualizar": 27.9,
+   "horas_sem_atualizar": 28.0,
    "principal": false,
    "manchetes": [
     {
@@ -1227,7 +1293,7 @@
    "ultima": "31/12 08h07",
    "ultima_iso": "2026-12-31T08:07-03:00",
    "pauta_atualizada_em": "2026-12-30T18:21-03:00",
-   "horas_sem_atualizar": 16.1,
+   "horas_sem_atualizar": 16.2,
    "principal": false,
    "manchetes": [
     {
@@ -1248,7 +1314,7 @@
    "ultima": "31/12 07h53",
    "ultima_iso": "2026-12-31T07:53-03:00",
    "pauta_atualizada_em": "2026-12-31T06:52-03:00",
-   "horas_sem_atualizar": 3.5,
+   "horas_sem_atualizar": 3.7,
    "principal": true,
    "manchetes": [
     {
@@ -1260,21 +1326,35 @@
    ]
   },
   "trump-sanciona-lei-carros-chineses-2042": {
-   "n": 4,
-   "n_fontes": 4,
+   "n": 6,
+   "n_fontes": 6,
    "fontes": [
+    "bbc",
+    "cc",
     "ex",
     "g1",
     "jp",
     "oglobo"
    ],
-   "n_fontes_90min": 4,
-   "ultima": "31/12 09h24",
-   "ultima_iso": "2026-12-31T09:24-03:00",
+   "n_fontes_90min": 5,
+   "ultima": "31/12 10h25",
+   "ultima_iso": "2026-12-31T10:25-03:00",
    "pauta_atualizada_em": "2026-12-31T04:12-03:00",
-   "horas_sem_atualizar": 6.2,
+   "horas_sem_atualizar": 6.4,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "BBC News Brasil",
+     "titulo": "Trump assina lei que proíbe venda de carros chineses nos EUA até 2042",
+     "url": "https://www.bbc.com/portuguese/articles/cmjeewkpkdd2o?at_medium=RSS&at_campaign=rss",
+     "hora": "31/12 10h25"
+    },
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "Trump assina lei que proíbe a venda de carros chineses nos EUA até 2042",
+     "url": "https://www.cartacapital.com.br/mundo/trump-assina-lei-que-proibe-a-venda-de-carros-chineses-nos-eua-ate-2042/",
+     "hora": "31/12 10h25"
+    },
     {
      "veiculo": "Exame",
      "titulo": "Trump sanciona lei que proíbe a venda de carros chineses nos EUA até 2042",
@@ -1312,7 +1392,7 @@
    "ultima": "31/12 09h46",
    "ultima_iso": "2026-12-31T09:46-03:00",
    "pauta_atualizada_em": "2026-12-31T00:29-03:00",
-   "horas_sem_atualizar": 9.9,
+   "horas_sem_atualizar": 10.1,
    "principal": false,
    "manchetes": [
     {
@@ -1339,7 +1419,7 @@
    "ultima": "31/12 10h04",
    "ultima_iso": "2026-12-31T10:04-03:00",
    "pauta_atualizada_em": "2026-12-31T02:52-03:00",
-   "horas_sem_atualizar": 7.5,
+   "horas_sem_atualizar": 7.7,
    "principal": false,
    "manchetes": [
     {
@@ -1361,7 +1441,7 @@
    "ultima": "31/12 09h31",
    "ultima_iso": "2026-12-31T09:31-03:00",
    "pauta_atualizada_em": "2026-12-30T23:11-03:00",
-   "horas_sem_atualizar": 11.2,
+   "horas_sem_atualizar": 11.4,
    "principal": false,
    "manchetes": [
     {
@@ -1629,10 +1709,16 @@
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
-   "assunto": "Paredes desbanca Messi e dupla do Palmeiras e é eleito Rei da América de 2026",
+   "assunto": "Paredes supera Messi e dupla do Palmeiras e é eleito Rei da América; confira a lista",
    "secao": "esportes",
-   "n_fontes": 4,
+   "n_fontes": 5,
    "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Paredes supera Messi e dupla do Palmeiras e é eleito Rei da América; confira a lista",
+     "url": "https://www.cnnbrasil.com.br/esportes/futebol/futebol-internacional/paredes-supera-messi-e-dupla-do-palmeiras-e-e-eleito-rei-da-america-confira-a-lista/",
+     "hora": "31/12 10h14"
+    },
     {
      "veiculo": "Jovem Pan",
      "titulo": "Paredes desbanca Messi e dupla do Palmeiras e é eleito Rei da América de 2026",
@@ -1650,12 +1736,25 @@
      "titulo": "Paredes supera Messi e dupla do Palmeiras e é eleito Rei da América; veja lista",
      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/31/paredes-supera-messi-e-dupla-do-palmeiras-e-e-eleito-rei-da-america-veja-lista.ghtml",
      "hora": "31/12 08h55"
+    }
+   ]
+  },
+  {
+   "assunto": "Novo ministro da Justiça escolhe Bruno Salles para criar pasta de reforma do Judiciário e mulheres para quatro secretarias",
+   "secao": "politica",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Novo ministro da Justiça escolhe Bruno Salles para criar pasta de reforma do Judiciário e mulheres para quatro secretarias",
+     "url": "https://www.cnnbrasil.com.br/politica/novo-ministro-da-justica-escolhe-bruno-salles-para-criar-pasta-de-reforma-do-judiciario-e-mulheres-para-quatro-secretarias/",
+     "hora": "31/12 10h25"
     },
     {
      "veiculo": "Metrópoles",
-     "titulo": "Rei da América: Abel Ferreira é eleito melhor técnico do continente em 2026",
-     "url": "https://www.metropoles.com/esportes/rei-da-america-abel-ferreira-e-eleito-melhor-tecnico-do-continente-em-2026",
-     "hora": "31/12 08h39"
+     "titulo": "Novo ministro da Justiça escolhe seu número 2 na pasta",
+     "url": "https://www.metropoles.com/colunas/gustavo-zucchi/novo-ministro-da-justica-escolhe-seu-numero-2-na-pasta",
+     "hora": "31/12 10h10"
     }
    ]
   },
@@ -1677,20 +1776,39 @@
      "hora": "31/12 09h12"
     }
    ]
+  },
+  {
+   "assunto": "Sargento da PM é assassinado a tiros após discussão em bar de Alagoas",
+   "secao": "brasil",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Sargento da PM é assassinado a tiros após discussão em bar de Alagoas",
+     "url": "https://www.metropoles.com/colunas/mirelle-pinheiro/sargento-da-pm-e-assassinado-a-tiros-apos-discussao-em-bar-de-alagoas",
+     "hora": "31/12 10h24"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Sargento da PM é morto a tiros após discussão em bar em Maceió; dois são presos",
+     "url": "https://g1.globo.com/al/alagoas/noticia/2026/12/31/sargento-da-pm-e-morto-a-tiros-apos-discussao-em-bar-em-maceio-dois-sao-presos.ghtml",
+     "hora": "31/12 09h21"
+    }
+   ]
   }
  ],
  "ultima_rodada": "2026-12-31T09:14-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
-  "CNN Brasil": "ok: 60 itens, 30 nas últimas 10 h",
+  "CNN Brasil": "ok: 60 itens, 36 nas últimas 10 h",
   "Agência Brasil": "ok: 10 itens, 6 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
   "g1 Política": "ok: 100 itens, 3 nas últimas 10 h",
   "g1 Economia": "ok: 100 itens, 6 nas últimas 10 h",
-  "g1 Mundo": "ok: 100 itens, 20 nas últimas 10 h",
+  "g1 Mundo": "ok: 100 itens, 22 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 2 nas últimas 10 h",
-  "ge": "ok: 100 itens, 73 nas últimas 10 h",
+  "ge": "ok: 100 itens, 79 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 3 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 15 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 13 nas últimas 10 h",
@@ -1698,7 +1816,7 @@
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 3 nas últimas 10 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 10 h",
-  "BBC News Brasil": "ok: 31 itens, 6 nas últimas 10 h",
+  "BBC News Brasil": "ok: 31 itens, 8 nas últimas 10 h",
   "Agência Senado": "ok: 15 itens, 0 nas últimas 10 h",
   "Agência Câmara": "ok: 20 itens, 0 nas últimas 10 h",
   "Estadão Política": "ok: 20 itens, 4 nas últimas 10 h",
@@ -1708,15 +1826,15 @@
   "O Globo": "ok: 100 itens, 100 nas últimas 10 h",
   "Valor Econômico": "ok: 100 itens, 29 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
-  "Veja": "ok: 20 itens, 17 nas últimas 10 h",
+  "Veja": "ok: 20 itens, 18 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 1 nas últimas 10 h",
   "DW Brasil": "ok: 51 itens, 5 nas últimas 10 h",
   "Gazeta do Povo República": "ok: 41 itens, 3 nas últimas 10 h",
-  "Gazeta do Povo Economia": "ok: 24 itens, 1 nas últimas 10 h",
+  "Gazeta do Povo Economia": "ok: 24 itens, 0 nas últimas 10 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 10 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 10 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
-  "CartaCapital": "ok: 20 itens, 9 nas últimas 10 h",
+  "CartaCapital": "ok: 20 itens, 11 nas últimas 10 h",
   "Brasil de Fato": "ok: 99 itens, 8 nas últimas 10 h",
   "ICL Notícias": "ok: 10 itens, 7 nas últimas 10 h"
  }
