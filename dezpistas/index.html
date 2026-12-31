@@ -382,6 +382,51 @@ body.tv .tile{aspect-ratio:auto;height:46px}
 .plist .p:has([onclick*="cycleTeam"]),.plist .p:has([onclick^="LT["]){flex-wrap:wrap;row-gap:8px}.plist .p:has([onclick^="LT["]) .x{margin-left:auto}
 table th{font-size:.62rem!important;letter-spacing:0!important;padding-left:3px!important;padding-right:3px!important}
 table td{padding-left:3px!important;padding-right:3px!important}}
+
+/* 39. celular compacto */
+@media(max-width:699px){
+#app{padding-top:max(8px,env(safe-area-inset-top))}
+.top{margin-bottom:6px}.top .btn-sm{min-height:38px;padding-top:6px;padding-bottom:6px}
+.scores{gap:5px;margin-bottom:6px;padding:1px 1px 3px}
+.sc{padding:4px 9px 4px 7px;font-size:.78rem;gap:5px}.sc .left{font-size:.68rem}.eye{font-size:.8rem;line-height:1}
+.tip{padding:8px 10px;margin-bottom:8px;font-size:.82rem;gap:8px}.tip .btn-sm{padding:6px 10px;min-height:36px}
+.st39{display:flex!important;flex-flow:row wrap;align-items:center;gap:2px 8px;padding:9px 12px!important;margin-bottom:8px!important}
+.st39>span{flex:1 1 auto;font-size:.95rem}.st39 .md39{order:5;flex:0 0 auto;font-size:.78rem;color:var(--fg-2)}.st39 .msg{order:6;flex:1 1 0;min-width:130px;font-size:.78rem}
+.st39 .nudge{order:2;margin:0;padding:5px 10px;min-height:36px;flex:0 0 auto}.st39 .tmr{font-size:.9rem}
+.card{padding:12px 13px!important}.card-h{margin-bottom:6px;padding-bottom:0}.card-h h2{font-size:1.1rem}
+.card .prog{margin:4px 0 6px}.card .say{font-size:.78rem;margin:0 0 4px}
+.answer.anstop{padding:8px 12px;margin:4px 0 6px}.answer.anstop .a{font-size:1.2rem;line-height:1.2}.answer.anstop .a+div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.74rem!important}
+.clues{gap:0}.clue{padding:6px 6px!important;gap:8px;min-height:0}.clue .txt{font-size:.93rem;line-height:1.3}.clue .num{width:26px;height:26px;min-width:26px;font-size:.78rem;border-radius:8px}
+.clue .who{display:none}.clue.last .who{display:block;font-size:.72rem}.clue.last .txt{font-size:1.02rem}.clue .flag{min-height:28px;padding:2px 6px}
+.ghosts summary{padding:8px 4px;font-size:.88rem}
+.mp39{padding:8px 0 0!important;background:none!important;border:0!important;box-shadow:none!important;margin:0!important}.mp39 .eyebrow,.mp39 p{display:none}
+.react{padding:8px 2px 6px;gap:6px;justify-content:center}.react button{width:38px;height:38px;min-height:38px;padding:0;font-size:1.05rem}
+.dock{padding-top:9px;padding-bottom:max(9px,env(safe-area-inset-bottom))}
+.dock-in:has(#g){display:flex;flex-flow:row wrap;gap:7px}.dock-in:has(#g) #g{flex:1 1 130px;min-width:0;margin:0;min-height:48px}.dock-in:has(#g) .row{flex:0 1 auto;margin:0;gap:7px;flex-wrap:nowrap}.dock-in:has(#g) .row button{padding:0 14px;min-height:48px;flex:0 0 auto}
+.dk39 b{display:block;font-size:.95rem;margin:0 0 7px;color:var(--accent)}.tl39{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}.tl39 .tile{min-height:42px;height:42px;padding:0;font-size:1rem;border-radius:11px;width:auto}
+}
+/* 40. chamada para quem está com a vez */
+.dock.vz40{box-shadow:0 -3px 0 var(--accent),0 -14px 30px color-mix(in srgb,var(--accent) 30%,transparent);animation:vz40 1.3s ease-in-out infinite alternate}
+@keyframes vz40{to{box-shadow:0 -5px 0 var(--accent),0 -18px 46px color-mix(in srgb,var(--accent) 60%,transparent)}}
+.dock.sh40 .dock-in{animation:sh40 .5s}@keyframes sh40{20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(5px)}}
+#vez40{position:fixed;inset:0;z-index:70;border:0;border-radius:0;width:100%;background:color-mix(in srgb,var(--accent) 94%,black);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:1.6rem;padding:28px;text-align:center;animation:v40in .2s}
+#vez40 span{font-size:4.6rem;animation:v40b .5s infinite alternate}#vez40 b{line-height:1.2}#vez40 small{opacity:.85;font-size:1rem;font-weight:500}
+@keyframes v40b{to{transform:translateY(-16px)}}@keyframes v40in{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.dock.vz40,.dock.sh40 .dock-in,#vez40 span{animation:none}}
+
+/* 39b. */
+@media(max-width:699px){
+.dock{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.tl39{grid-template-columns:repeat(8,minmax(0,1fr))}.tl39 .tile{min-width:0!important;width:100%!important;aspect-ratio:auto!important}
+.dl39{flex:1 0 100%;font-size:.85rem;font-weight:700;color:var(--accent);margin:0 0 -1px}.dk39 .tmr,.dl39 .tmr{float:right}
+.card{padding:10px 12px!important}.card .card-h{padding:0!important;margin:0 0 4px!important}.card .say{padding:0!important;margin:0 0 2px!important}
+.card>.clues,.card .ghosts .clues{padding:0!important;margin:2px 0 0!important}.card .ghosts{padding:0!important;margin:4px 0 0!important}
+.card .prog{margin:0 0 5px!important}.answer.anstop{margin:2px 0 6px!important}
+.clue{padding:5px 4px!important}.clue .flag{padding:0 4px;width:26px;opacity:.7}
+.st39>span:not(.md39):not(.msg){flex:1 1 0;min-width:0}.st39 .nudge{white-space:nowrap}.st39 .md39+*{}
+.st39::after{content:"";order:4;flex:0 0 100%;height:0}
+}
+@media(max-width:360px){#dockIn input{min-width:0!important;flex:1 1 90px!important;padding-left:10px;padding-right:6px}#dockIn .btn{padding-left:10px!important;padding-right:10px!important}}
 </style>
 
 <div id="app"></div>
@@ -403,10 +448,17 @@ window.DP_SITE=true;
   const err=(e)=>{const x=new Error((e&&e.message)||"erro");x.code=(e&&/permission|row-level|policy/i.test(e.message||""))?"invalid_argument":"upstream_error";return x};
   let chanN=0;
   /* celular volta do bloqueio / rede cai: recarrega o que está aberto e confere de tempos em tempos */
-  const live=new Set();
+  const live=new Set(),rooms={},closing={};
   const kick=()=>{try{const rt=sb&&sb.realtime;if(rt&&rt.isConnected&&!rt.isConnected())rt.connect()}catch(e){}live.forEach(x=>{x.last=Date.now();x.load()})};
-  document.addEventListener("visibilitychange",()=>{if(!document.hidden)kick()});
-  addEventListener("online",kick);addEventListener("pageshow",e=>{if(e.persisted)kick()});
+  /* conexão nova do zero: o iPhone mata a antiga em silêncio quando a tela bloqueia */
+  let lastFresh=0;
+  const fresh=()=>{if(Date.now()-lastFresh<4000||!sb)return;lastFresh=Date.now();const old=sb;sb=null;if(!client()){sb=old;return}
+    live.forEach(x=>{try{x.reopen()}catch(e){}});for(const k in rooms){try{rooms[k]._reopen()}catch(e){}}
+    setTimeout(()=>{try{old.removeAllChannels()}catch(e){}try{old.realtime.disconnect()}catch(e){}},50);kick()};
+  let hidAt=0,beat=Date.now();
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){hidAt=Date.now();return}if(hidAt&&Date.now()-hidAt>8000)fresh();else kick();hidAt=0});
+  addEventListener("online",()=>fresh());addEventListener("pageshow",e=>{if(e.persisted)fresh()});
+  setInterval(()=>{const t=Date.now();if(t-beat>12000&&!document.hidden)fresh();beat=t},2000);
   setInterval(()=>{if(document.hidden)return;const t=Date.now();live.forEach(x=>{if(t-x.last>x.every){x.last=t;x.load()}})},2000);
   function docRef(path){
     return {
@@ -419,10 +471,10 @@ window.DP_SITE=true;
         const deliver=s=>{const j=JSON.stringify(s.data()===undefined?null:s.data());if(j===lastJ)return;lastJ=j;fn(s)};
         const load=async()=>{const v=++ver;try{const s=await this.get();fails=0;if(alive&&v===ver)deliver(s)}catch(e){if(alive&&onErr&&++fails>=3)onErr(e)}};
         const reg={load,last:Date.now(),every:7000};live.add(reg);
-        const ch=client().channel("dpdoc-"+(++chanN)+"-"+rid()).on("postgres_changes",{event:"*",schema:"public",table:"dp_docs",filter:"path=eq."+path},pl=>{
+        let ch;const open=()=>{ch=client().channel("dpdoc-"+(++chanN)+"-"+rid()).on("postgres_changes",{event:"*",schema:"public",table:"dp_docs",filter:"path=eq."+path},pl=>{
           if(!alive)return;reg.last=Date.now();if(pl.eventType==="DELETE"){ver++;deliver(snap(path,null));return}
           const d=pl.new&&pl.new.data;if(d&&typeof d==="object"){ver++;deliver(snap(path,d))}else load()})
-          .subscribe(st=>{if(st==="SUBSCRIBED")load();else if((st==="CHANNEL_ERROR"||st==="TIMED_OUT")&&alive)load()});
+          .subscribe(st=>{if(st==="SUBSCRIBED")load();else if((st==="CHANNEL_ERROR"||st==="TIMED_OUT")&&alive)load()})};open();reg.reopen=open;
         load();
         return ()=>{alive=false;live.delete(reg);try{client().removeChannel(ch)}catch(e){}}}
     }}
@@ -437,8 +489,8 @@ window.DP_SITE=true;
       get:run,
       onSnapshot(fn,onErr){let alive=true,t=null,lastJ=null;const load=async()=>{try{const r=await run();const j=JSON.stringify(r.docs.map(d=>[d.id,d.data()]));if(alive&&j!==lastJ){lastJ=j;fn(r)}}catch(e){if(alive&&onErr)onErr(e)}};
         const reg={load,last:Date.now(),every:12000};live.add(reg);
-        const ch=client().channel("dpcol-"+(++chanN)+"-"+rid()).on("postgres_changes",{event:"*",schema:"public",table:"dp_docs",filter:"coll=eq."+coll},()=>{reg.last=Date.now();clearTimeout(t);t=setTimeout(load,120)})
-          .subscribe(st=>{if(st==="SUBSCRIBED")load()});
+        let ch;const open=()=>{ch=client().channel("dpcol-"+(++chanN)+"-"+rid()).on("postgres_changes",{event:"*",schema:"public",table:"dp_docs",filter:"coll=eq."+coll},()=>{reg.last=Date.now();clearTimeout(t);t=setTimeout(load,120)})
+          .subscribe(st=>{if(st==="SUBSCRIBED")load()})};open();reg.reopen=open;
         load();return ()=>{alive=false;live.delete(reg);try{client().removeChannel(ch)}catch(e){}}},
       async add(d){const path=coll+"/"+rid();const {error}=await client().from("dp_docs").insert({path,coll,data:d});if(error)throw err(error);return docRef(path)},
       doc(id){return docRef(coll+"/"+id)}
@@ -446,23 +498,30 @@ window.DP_SITE=true;
   const db={doc:docRef,collection:c=>query(c,null,null)};
   const user={id:async()=>uid,can:async()=>true,isOwner:()=>false,canEdit:()=>true,me:async()=>({id:uid}),profiles:async()=>({})};
   /* uma conexão por sala: entrar de novo reaproveita; sair e voltar espera a anterior fechar */
-  const rooms={},closing={};
   async function joinRoom(name){
     if(closing[name])await closing[name];
     if(rooms[name])return rooms[name];
-    const L={},peersCb=[];let peers=[];let mine={};
-    const ch=client().channel("dproom-"+name,{config:{broadcast:{self:false,ack:true},presence:{key:uid}}});
-    const list=()=>{const st=ch.presenceState();const out=[];for(const k in st){const m=(st[k]||[])[0]||{};out.push({by:k,presence:m.p||{},isMe:k===uid,kind:"viewer"})}return out};
-    ch.on("broadcast",{event:"m"},({payload})=>{if(!payload||!payload.t)return;(L[payload.t]||[]).forEach(f=>{try{f({topic:payload.t,data:payload.d,by:payload.by,isMe:payload.by===uid})}catch(e){}})});
-    ch.on("presence",{event:"sync"},()=>{peers=list();peersCb.forEach(f=>{try{f({peers})}catch(e){}})});
-    const ready=new Promise(res=>ch.subscribe(st=>{if(st==="SUBSCRIBED"){ch.track({p:mine}).catch(()=>{});res(true)}}));
+    const L={},peersCb=[];let peers=[],mine={},ch=null,own=null,ready,okAt=Date.now(),gone=false,opening=0;
+    const list=()=>{const st=ch.presenceState();const out=[];for(const k in st){const m=(st[k]||[]).slice(-1)[0]||{};out.push({by:k,presence:m.p||{},isMe:k===uid,kind:"viewer"})}return out};
+    const open=()=>{opening=Date.now();const c=client();own=c;const me=c.channel("dproom-"+name,{config:{broadcast:{self:false,ack:true},presence:{key:uid}}});ch=me;
+      me.on("broadcast",{event:"m"},({payload})=>{if(ch!==me||!payload||!payload.t)return;(L[payload.t]||[]).forEach(f=>{try{f({topic:payload.t,data:payload.d,by:payload.by,isMe:payload.by===uid})}catch(e){}})});
+      me.on("presence",{event:"sync"},()=>{if(ch!==me)return;peers=list();peersCb.forEach(f=>{try{f({peers})}catch(e){}})});
+      ready=new Promise(res=>me.subscribe(st=>{if(ch===me&&st==="SUBSCRIBED"){me.track({p:mine}).catch(()=>{});res(true)}}))};
+    const reopen=async()=>{if(gone)return;const o=ch,oc=own;opening=Date.now();if(o&&oc===sb){ch=null;try{await Promise.race([oc.removeChannel(o),new Promise(r=>setTimeout(r,1500))])}catch(e){}}if(!gone)open()};
+    open();
+    /* vigia: se eu mesmo não apareço na lista de presentes, refaço a conexão */
+    let retr=0;const watch=setInterval(()=>{if(gone||document.hidden)return;let ok=false;try{ok=!!(ch&&ch.state==="joined"&&ch.presenceState()[uid])}catch(e){}
+      if(ok){okAt=Date.now();retr=0;return}
+      if(ch&&ch.state==="joined"&&retr<1&&Date.now()-opening>3000){retr++;ch.track({p:mine}).catch(()=>{});return}
+      if(Date.now()-okAt>6000&&Date.now()-opening>8000){retr=0;reopen()}},2500);
+    const send=async pl=>{await Promise.race([ready,new Promise((_,r)=>setTimeout(()=>r(err({message:"sem conexão"})),6000))]);const r=await ch.send({type:"broadcast",event:"m",payload:pl});if(r!=="ok")throw err({message:"falha ao enviar"});return true};
     return rooms[name]={
-      emit:async(t,d)=>{await ready;const r=await ch.send({type:"broadcast",event:"m",payload:{t,d,by:uid}});if(r!=="ok")throw err({message:"falha ao enviar"});return true},
+      emit:(t,d)=>send({t,d,by:uid}),
       on:(t,f)=>{L[t]=[f];return ()=>{L[t]=(L[t]||[]).filter(x=>x!==f)}},
-      presence:p=>{mine=Object.assign({},mine,p||{});for(const k in mine)if(mine[k]==null)delete mine[k];ready.then(()=>ch.track({p:mine})).catch(()=>{})},
+      presence:p=>{mine=Object.assign({},mine,p||{});for(const k in mine)if(mine[k]==null)delete mine[k];ready.then(()=>ch&&ch.track({p:mine})).catch(()=>{})},
       onPeers:f=>{peersCb.push(f);try{f({peers})}catch(e){}return ()=>{}},
-      peers:()=>peers,
-      leave:()=>{if(rooms[name])delete rooms[name];peersCb.length=0;for(const k in L)delete L[k];closing[name]=Promise.race([Promise.resolve().then(()=>client().removeChannel(ch)).catch(()=>{}),new Promise(r=>setTimeout(r,2500))]).then(()=>{delete closing[name]})}
+      peers:()=>peers,_reopen:reopen,_kill:()=>{const o=ch;try{own.removeChannel(o)}catch(e){}},
+      leave:()=>{gone=true;clearInterval(watch);if(rooms[name])delete rooms[name];peersCb.length=0;for(const k in L)delete L[k];const o=ch,oc=own;closing[name]=Promise.race([Promise.resolve().then(()=>oc.removeChannel(o)).catch(()=>{}),new Promise(r=>setTimeout(r,2500))]).then(()=>{delete closing[name]})}
     }}
   const room={join:async n=>joinRoom(String(n).replace(/[^\w-]/g,"").slice(0,60))};
   const downloads={save:async({filename,data})=>{const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));const a=document.createElement("a");a.href=u;a.download=filename||"arquivo";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return {status:"saved"}}};
@@ -1143,8 +1202,8 @@ function onState(){ // eventos de transição (todo snapshot / render)
   if(S.status==="over"){const k="o"+S.cur+S.winner;if(lastOverKey!==k){if(lastOverKey)confetti(220);lastOverKey=k}return}
   if(!r)return;
   if(r.result&&r.result.type==="win"){const k="w"+S.cur;if(lastWinKey!==k){if(lastWinKey!==""||true)confetti(90);beep(880);lastWinKey=k}}
-  if(mode==="online"&&!tv){const k=S.cur+"|"+r.turn+"|"+r.turnAt;if(r.turn===me&&r.phase==="pick"&&lastTurnKey!==k){lastTurnKey=k;buzz([120,60,120]);beep(660);toast("Sua vez! Escolha um número.")}
-    const mk="m"+S.cur;if(r.med===me&&lastTurnKey!==mk&&r.phase==="pick"&&openCount(r)===0){lastTurnKey=mk;toast("Você é o mediador desta carta.")}}
+  if(mode==="online"&&!tv){const k=S.cur+"|"+r.turn+"|"+r.turnAt;if(r.turn===me&&r.phase==="pick"&&lastTurnKey!==k){lastTurnKey=k;buzz([120,60,120]);beep(660);if(!x39on())toast("Sua vez! Escolha um número.")}
+    const mk="m"+S.cur;if(r.med===me&&lastTurnKey!==mk&&r.phase==="pick"&&openCount(r)===0){lastTurnKey=mk;if(!x39on())toast("Você é o mediador desta carta.")}}
 }
 
 /* ---- dicas de primeira vez ---- */
@@ -1341,8 +1400,8 @@ const _wireRoom0=wireRoom;wireRoom=async function(){await _wireRoom0();if(!roomG
   try{roomG.onPeers(ch=>upd(ch.peers))}catch(e){}};
 function isOnline(u){return mode!=="online"||!roomReady||online.has(u)||u===me}
 setInterval(()=>{if(mode!=="online"||tv||!S||S.status!=="playing"||S.host!==me||!roomReady)return;const r=R();if(!r||!r.turn||r.phase==="done"||r.phase==="judge")return;
-  const u=r.turn;if(online.has(u)||!everOnline.has(u)){delete offSince[u];return}offSince[u]=offSince[u]||Date.now();
-  if(Date.now()-offSince[u]>20000){delete offSince[u];commit({msg:`${nm(u)} está offline e teve a vez pulada.`,...rp(endOrNext(r))})}},2000);
+  const u=r.turn;if(online.has(u)||!everOnline.has(u)||!x38eye()){delete offSince[u];return}offSince[u]=offSince[u]||Date.now();
+  if(Date.now()-offSince[u]>30000){delete offSince[u];commit({msg:`${nm(u)} está offline e teve a vez pulada.`,...rp(endOrNext(r))})}},2000);
 const _closeSheet0=closeSheet;closeSheet=function(){chatOpen=false;_closeSheet0()};
 const _attach1=attach;attach=function(c){_attach1(c);if(!tv)watchChat(c)};
 const _leave1=leave;leave=function(){if(chatUnsub){chatUnsub();chatUnsub=null}chatMsgs=[];roomReady=false;online=new Set();BN=null;sndPrev=null;_leave1()};
@@ -1880,7 +1939,7 @@ const _vChat12=vChat;vChat=function(){return _vChat12().replace('placeholder="Es
 let lastFocusKey="",lastViewKey="";
 const _render12b=render;render=function(){const vk=view+"|"+(showRules?1:0)+"|"+(S&&S.status||"");_render12b();if(vk!==lastViewKey){if(lastViewKey)try{scrollTo(0,0)}catch(e){}lastViewKey=vk}};
 
-const _render12=render;render=function(){_render12();try{if(!S||S.status!=="playing"||view!=="game"||showRules)return;const r=R();if(!r)return;
+const _render12=render;render=function(){_render12();try{if(!S||S.status!=="playing"||view!=="game"||showRules)return;const r=R();if(!r)return;if(x39on()){const fk=S.cur+"|"+openCount(r)+"|"+(r.phase==="done");if(fk!==lastFocusKey){if(lastFocusKey&&scrollY>4)scrollTo({top:0,behavior:"smooth"});lastFocusKey=fk}return}
   const my=isMe(r.turn)&&!(mode==="online"&&r.med===me);const key=S.cur+"|"+r.phase+"|"+r.last+"|"+r.turn;if(key===lastFocusKey)return;lastFocusKey=key;
   let el=null;if(my&&r.phase==="decide")el=document.querySelector("#app .clue.last");else if(my&&r.phase==="pick")el=document.querySelector("#app .tiles-wrap");
   if(el){const dock=document.getElementById("dock");const dh=dock&&!dock.hidden?dock.offsetHeight:0;const rc=el.getBoundingClientRect();if(rc.bottom>innerHeight-dh-8||rc.top<0)scrollBy({top:rc.top-Math.max(60,(innerHeight-dh-rc.height)/2),behavior:"smooth"})}}catch(e){}};
@@ -1968,7 +2027,7 @@ function clampLv(w){if(!w)return w;const L=allowedLv();const pref={k:["f","m","d
 {const _pf15=pickFor;pickFor=function(deck,pos,want){return _pf15(deck,pos,clampLv(want))}}
 {const _cp15=cardPool;cardPool=function(cfg){const base=_cp15(cfg);if(!(cfg&&cfg.byAge))return base;const L=Array.isArray(cfg.levels)&&cfg.levels.length?cfg.levels:["f","m","d"];const f=base.filter(i=>L.includes(lvlOf(i)));return f.length?f:base}}
 /* 16. partidas reais: quem cai não trava o jogo, e quem volta não vira outro jogador */
-const x16off=u=>mode==="online"&&roomReady&&u&&u!==me&&everOnline.has(u)&&!online.has(u);
+const x16off=u=>mode==="online"&&roomReady&&x38eye()&&u&&u!==me&&everOnline.has(u)&&!online.has(u);
 const x16since={};
 function x16gone(u,ms){if(u!==me&&awy(u)&&!online.has(u))return true;if(!x16off(u)){delete x16since[u];return false}x16since[u]=x16since[u]||Date.now();return Date.now()-x16since[u]>ms}
 setInterval(()=>{if(mode!=="online"||tv||!S||!S.order||!roomReady)return;
@@ -2018,7 +2077,7 @@ function morphNode(a,b){
   if(a.nodeType===3||a.nodeType===8){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return}
   if(a.nodeType!==1)return;
   const keepStyle=a.hasAttribute("data-to")&&a.getAttribute("data-to")===b.getAttribute("data-to");
-  for(const at of [...a.attributes]){if(!b.hasAttribute(at.name)&&!(keepStyle&&at.name==="style"))a.removeAttribute(at.name)}
+  for(const at of [...a.attributes]){if(!b.hasAttribute(at.name)&&!(keepStyle&&at.name==="style")&&!(at.name==="open"&&a.tagName==="DETAILS"))a.removeAttribute(at.name)}
   for(const at of [...b.attributes]){if(keepStyle&&at.name==="style")continue;if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value)}
   const tag=a.tagName;
   if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"){
@@ -2058,7 +2117,7 @@ setInterval(()=>{if(mode!=="online"||tv||!S||S.host!==me||S.status!=="playing"||
 /* 26. desfazer depois de trocar o mediador não devolve a vez a quem virou mediador */
 {const _au26=actUndo;actUndo=function(){try{const r=R(),q=S.ud&&S.ud.prev&&S.ud.prev.rp;if(r&&q&&q.turn&&(q.turn===r.med||!S.order.includes(q.turn))){S=JSON.parse(JSON.stringify(S));const z=S.ud.prev.rp;z.turn=nextGuesser(r.med);if(z.phase!=="pick"&&z.phase!=="done"){z.phase="pick";z.pick=null;z.pend=Object.fromEntries(Object.keys(z.pend||{}).map(k=>[k,null]))}}}catch(e){}return _au26()}}
 /* 27. todos na mesma versão do app: quem está atrasado recarrega sozinho; botão de próxima carta nunca some */
-const DP_BUILD=202612251835;
+const DP_BUILD=202612311908;
 let x27w=false;setInterval(()=>{if(mode!=="online"||!S||S.status!=="playing"||view!=="game")return;const r=R();const w=!!(r&&r.phase==="done"&&doneWait());if(w!==x27w){x27w=w;render()}},1000);
 setInterval(()=>{if(mode!=="online"||!S||!S.names||!S.names[me]||!ref)return;const bv=+S.bv||0;
   if(bv<DP_BUILD){if(!inflight)commit({bv:DP_BUILD});return}
@@ -2121,9 +2180,8 @@ function plAfter(u,skip){const o=S.order,n=o.length,i=o.indexOf(u);for(let k=1;k
 {const _lv35=leave;leave=function(){try{if(mode==="online"&&!tv&&ref&&S&&S.status==="playing"&&S.order&&S.order.includes(me))ref.update({away:{[me]:Date.now()},msg:`${nm(me)} saiu da partida.`}).catch(()=>{})}catch(e){}return _lv35()}}
 const x35off={};let x35me=0;
 setInterval(()=>{if(mode!=="online"||tv||!S||!S.order||!roomReady)return;
-  if(S.away&&S.away[me]&&!document.hidden&&S.names&&S.names[me]&&Date.now()-x35me>4000){x35me=Date.now();commit({away:{[me]:null},msg:`${nm(me)} voltou para a partida.`});return}
-  if(S.host!==me||S.status!=="playing")return;
-  for(const u of S.order){if(u===me||online.has(u)||!everOnline.has(u)){delete x35off[u];continue}x35off[u]=x35off[u]||Date.now();if(!awy(u)&&Date.now()-x35off[u]>75000){commit({away:{[u]:Date.now()}});return}}
+  if(S.host!==me||S.status!=="playing")return;if(!x38eye()){for(const k in x35off)delete x35off[k];return}
+  for(const u of S.order){if(u===me||online.has(u)||!everOnline.has(u)){delete x35off[u];continue}x35off[u]=x35off[u]||Date.now();if(!awy(u)&&Date.now()-x35off[u]>90000){commit({away:{[u]:Date.now()}});return}}
   const r=R();if(r&&r.turn&&awy(r.turn)&&!online.has(r.turn)&&["pick","decide","choose"].includes(r.phase)&&S.order.some(u=>u!==r.med&&!awy(u)))commit(rp(endOrNext(r)))},1500);
 /* 36. celular: Rever/Confirmar do mediador fica na barra de baixo, sempre à mão */
 {const _vg36=vGame;vGame=function(){const g=_vg36();if(mode!=="online"||tv||innerWidth>=700||!g.dock||!/Aguardando/.test(g.dock)||!undoOpen())return g;const u=vUndo();if(u&&g.html.includes(u)){g.html=g.html.replace(u,"");g.dock=u}return g}}
@@ -2131,6 +2189,56 @@ setInterval(()=>{if(mode!=="online"||tv||!S||!S.order||!roomReady)return;
 let x37in=null;setInterval(()=>{if(mode!=="online"||tv||!S||!S.names||!code){if(!code)x37in=null;return}
   if(S.names[me]){x37in=code;return}
   if(x37in===code&&S.status==="lobby"){x37in=null;leave();store.set("dp_last","");render();toast("O anfitrião tirou você desta partida.")}},1000);
+/* 38. presença confiável: vale a conexão ao vivo OU um sinal recente gravado na partida */
+let x38raw=new Set();const x38seen={},x38at={};let x38pin=0,x38last=0;
+function x38calc(){const n=new Set(x38raw);if(S&&S.alive)for(const u in S.alive){if(x38seen[u]!==S.alive[u]){const first=!(u in x38seen);x38seen[u]=S.alive[u];if(!first||Math.abs(Date.now()-S.alive[u])<60000)x38at[u]=Date.now()}if(x38at[u]&&Date.now()-x38at[u]<70000&&!(S.away&&S.away[u]))n.add(u)}
+  let same=n.size===online.size;if(same)for(const u of n)if(!online.has(u)){same=false;break}if(!same){online=n;n.forEach(u=>everOnline.add(u));render()}}
+{const _wr38=wireRoom;wireRoom=async function(){await _wr38();if(!roomG)return;const g=list=>{x38raw=new Set((list||[]).filter(p=>p.by).map(p=>p.by));x38calc()};try{g(roomG.peers());roomG.onPeers(ch=>g(ch.peers))}catch(e){}}}
+{const _lv38=leave;leave=function(){x38raw=new Set();for(const k in x38at)delete x38at[k];for(const k in x38seen)delete x38seen[k];x38pin=0;return _lv38()}}
+/* só quem está com a própria conexão boa pode dizer que outro caiu */
+function x38eye(){return !roomG||x38raw.has(me)}
+function x38back(){if(mode!=="online"||tv||!ref||!S||!S.names||!S.names[me]||document.hidden)return;const now=Date.now();
+  if(S.away&&S.away[me]){if(now-x38last<2500)return;x38last=now;x38pin=now+600000;commit({away:{[me]:null},alive:{[me]:now},msg:`${nm(me)} voltou para a partida.`});return}
+  if(S.status==="playing"&&S.order&&S.order.includes(me)&&(now<x38pin||!x38raw.has(me))&&now-x38last>25000){x38last=now;ref.update({alive:{[me]:now}}).catch(()=>{})}}
+setInterval(()=>{x38calc();x38back()},1500);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){setTimeout(x38back,400);setTimeout(x38back,3000)}});
+/* 39. celular com pouca rolagem: números e chute fixos embaixo, dica mais nova no topo, avisos compactos */
+const x39on=()=>!tv&&innerWidth<700;
+{const _vg39=vGame;vGame=function(){const g=_vg39();if(!x39on()||!g.html||!S||S.status!=="playing")return g;const r=R();if(!r)return g;
+  try{const t=document.createElement("template");t.innerHTML=g.html;const f=t.content,q=s=>f.querySelector(s);
+    f.querySelectorAll(".sc .tag").forEach(e=>{if(/mediador/i.test(e.textContent)){e.textContent="👁";e.className="eye";e.setAttribute("aria-label","mediador")}});
+    const st=q(".status");if(st){st.classList.add("st39");const m=st.firstElementChild;if(m&&/^Mediador:/.test(m.textContent.trim()))m.className="md39";const nd=st.querySelector(".nudge");if(nd)nd.textContent="⏰ Cutucar"}
+    let tm="";const mine=mode==="online"&&r.turn===me&&(r.phase==="pick"||r.phase==="decide");if(mine&&st){const x=st.querySelector("#tmr,.tmr");if(x)tm=x.outerHTML;st.remove()}
+    const say=q(".card .say");if(say){const b=say.querySelector("b");const n=openCount(r),N0=r.slots.length;say.innerHTML=(b?esc(b.textContent.replace(/^Carta \S+ para /,"Para ").replace(/\.$/,""))+" · ":"")+`${n} de ${N0} dicas abertas`}
+    const ul=q(".card > ul.clues");if(ul&&r.phase!=="done"){const l=ul.querySelector(".clue.last");if(l)ul.insertBefore(l,ul.firstChild)}
+    const tw=q(".tiles-wrap");if(tw){const pick=[...tw.querySelectorAll("button.tile.pick")];
+      if(pick.length&&!g.dock){g.dock=`<div class="dk39"><b>👉 Sua vez${mode==="online"?", "+esc(nm(me)):""}! Escolha uma dica ${tm}</b><div class="tl39">${pick.map(b=>b.outerHTML).join("")}</div></div>`;tw.remove()}
+      else if(!pick.length)tw.remove()}
+    const mp=q(".medpanel");if(mp)mp.classList.add("mp39");
+    const h=document.createElement("div");h.appendChild(f);g.html=h.innerHTML;
+    if(mine&&r.phase==="decide"&&g.dock)g.dock=`<div class="dl39">👉 Chute ou passe a vez ${tm}</div>`+g.dock;
+    if(g.dock)g.dock=g.dock.replace(/>Passar a vez</,">Passar<")
+  }catch(e){}return g}}
+/* dicas de primeira vez somem sozinhas depois de lidas */
+{const seen={};setInterval(()=>{document.querySelectorAll("#app .tip button").forEach(b=>{const m=/dp_tip_(\w+)/.exec(b.getAttribute("onclick")||"");if(!m)return;const k=m[1];seen[k]=seen[k]||Date.now();if(Date.now()-seen[k]>15000){store.set("dp_tip_"+k,"1");render()}})},3000)}
+
+/* 40. chama quem está com a vez até a pessoa agir */
+let x40k="",x40t=0,x40n=0,x40title="";
+function x40off(){const o=document.getElementById("vez40");if(o)o.remove()}
+function x40big(txt){if(document.getElementById("vez40")||sheet)return;const o=document.createElement("button");o.id="vez40";o.innerHTML=`<span>👉</span><b>${esc(txt)}</b><small>Toque para continuar</small>`;o.onclick=()=>{o.remove()};document.body.appendChild(o)}
+setInterval(()=>{const r=S&&R();const my=mode==="online"&&!tv&&r&&S.status==="playing"&&view==="game"&&r.turn===me&&["pick","decide","choose"].includes(r.phase);
+  const d=document.getElementById("dock");
+  if(!my){x40k="";x40off();if(x40title){document.title=x40title;x40title=""}if(d)d.classList.remove("vz40","sh40");
+    const w=document.querySelector(".st39 .w40");if(mode==="online"&&r&&r.turn&&S.status==="playing"&&["pick","decide","choose"].includes(r.phase)){}return}
+  const k=S.cur+"|"+r.phase+"|"+openCount(r)+"|"+r.turnAt;if(k!==x40k){x40k=k;x40t=Date.now();x40n=0;x40off()}
+  if(d)d.classList.add("vz40");
+  if(!x40title)x40title=document.title;document.title=Math.floor(Date.now()/1000)%2?"👉 SUA VEZ!":x40title;
+  const typing=(drafts.g||"").trim().length>0||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value);if(typing){x40t=Date.now()-0;x40n=0;return}
+  const w=(Date.now()-x40t)/1000,step=r.phase==="decide"?14:7;const n=Math.floor(w/step);
+  if(n>x40n){x40n=n;const msg=r.phase==="pick"?`${nm(me)}, escolha uma dica!`:r.phase==="choose"?`${nm(me)}, escolha um jogador!`:`${nm(me)}, chute ou passe a vez!`;
+    buzz([200,90,200,90,300]);beep(520);if(d){d.classList.remove("sh40");void d.offsetWidth;d.classList.add("sh40")}
+    if(n>=2&&r.phase!=="decide"||n>=3)x40big(msg);else toast(msg)}
+},1000);
 /* ===================== INÍCIO ===================== */
 drafts.nm=store.get("dp_name")||"";
 db=undefined;render();
