@@ -1,35 +1,95 @@
 {
- "gerado": "2026-12-31T16:00-03:00",
+ "gerado": "2026-12-31T16:10-03:00",
  "desde": "2026-12-31T14:38-03:00",
  "feed_atualizado_em": "2026-12-31T15:14:00-03:00",
  "resumo": {
-  "manchetes": 146,
+  "manchetes": 178,
   "assuntos_novos_relevantes": 2,
-  "assuntos_novos": 123,
-  "pautas_com_novidade": 5,
+  "assuntos_novos": 156,
+  "pautas_com_novidade": 6,
   "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 12,
-  "acionar_itens": 0,
+  "pautas_com_relatos": 13,
+  "acionar_itens": 1,
   "ja_avaliados": 3
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (123 assuntos fora do feed, 12 pautas com relatos, 3 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 4 veículos em 90 min (politica)",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Gleisi Hoffmann revela retirada de tumor do intestino e fala sobre assumir ministério: ‘Volto à ativa’",
+   "secao": "politica",
+   "n_fontes": 4,
+   "motivo": "assunto novo: 4 veículos em 90 min (politica)",
+   "chave": [
+    "agora",
+    "assumir",
+    "ativa",
+    "bem",
+    "cirurgia",
+    "correu",
+    "fala",
+    "fim",
+    "gleisi",
+    "hoffmann",
+    "intestinal",
+    "intestino",
+    "ministerio",
+    "quimioterapia",
+    "relata",
+    "retirada",
+    "retirar",
+    "revela",
+    "tudo",
+    "tumor",
+    "volto"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Gleisi Hoffmann revela retirada de tumor do intestino e fala sobre assumir ministério: ‘Volto à ativa’",
+     "url": "https://jovempan.com.br/politica/gleisi-hoffmann-revela-retirada-de-tumor-do-intestino-e-fala-sobre-assumir-ministerio-volto-a-ativa/",
+     "hora": "31/12 16h09",
+     "lide": "Deputada foi convidada pelo presidente Lula para ser ministra do Desenvolvimento e Assistência Social, Família e Combate à Fome a partir de 2027"
+    },
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Gleisi revela cirurgia para retirar tumor intestinal e fim da quimioterapia",
+     "url": "https://oantagonista.com.br/brasil/gleisi-revela-cirurgia-para-retirar-tumor-intestinal-e-fim-da-quimioterapia/",
+     "hora": "31/12 15h50"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Gleisi Hoffmann revela retirada de tumor do intestino: 'Agora eu volto à ativa'",
+     "url": "https://g1.globo.com/politica/noticia/2026/12/31/gleisi-hoffmann-revela-retirada-de-tumor-do-intestino-agora-eu-volto-a-ativa.ghtml",
+     "hora": "31/12 15h35",
+     "lide": "Gleisi Hoffmann revela retirada de tumor no intestino e fim da quimioterapia antes de assumir o Ministério do Desenvolvimento Social no governo Lula."
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Gleisi revela cirurgia para retirar tumor intestinal e fim da quimioterapia",
-   "secao": null,
+   "assunto": "Gleisi Hoffmann revela retirada de tumor do intestino e fala sobre assumir ministério: ‘Volto à ativa’",
+   "secao": "politica",
    "n_fontes": 4,
    "fontes": [
     "antag",
     "g1",
-    "met",
-    "oglobo"
+    "jp",
+    "met"
    ],
    "ja_e_breve": false,
    "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Gleisi Hoffmann revela retirada de tumor do intestino e fala sobre assumir ministério: ‘Volto à ativa’",
+     "url": "https://jovempan.com.br/politica/gleisi-hoffmann-revela-retirada-de-tumor-do-intestino-e-fala-sobre-assumir-ministerio-volto-a-ativa/",
+     "hora": "31/12 16h09"
+    },
     {
      "veiculo": "O Antagonista",
      "titulo": "Gleisi revela cirurgia para retirar tumor intestinal e fim da quimioterapia",
@@ -47,16 +107,10 @@
      "titulo": "Gleisi relata cirurgia para retirar tumor do intestino: \"Correu tudo bem\"",
      "url": "https://www.metropoles.com/brasil/gleisi-relata-cirurgia-para-retirar-tumor-do-intestino-correu-tudo-bem",
      "hora": "31/12 15h06"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "'Tive de fazer uma cirurgia de emergência': Gleisi Hoffmann anuncia retirada de tumor e retorno à atividade política",
-     "url": "https://oglobo.globo.com/politica/noticia/2026/12/31/tive-de-fazer-uma-cirurgia-de-emergencia-gleisi-anuncia-retirada-de-tumor-e-retorno-a-atividade-politica.ghtml",
-     "hora": "31/12 14h51"
     }
    ],
    "n_fontes_90min": 4,
-   "ultima_iso": "2026-12-31T15:50-03:00"
+   "ultima_iso": "2026-12-31T16:09-03:00"
   },
   {
    "assunto": "Endrick sofre fratura no pé e vai passar por cirurgia, anuncia Real Madrid",
@@ -93,10 +147,12 @@
    "ultima_iso": "2026-12-31T15:21-03:00"
   },
   {
-   "assunto": "Mega da Virada recebe apostas até as 22h de hoje; prêmio é R$ 1 bilhão",
+   "assunto": "Site e app da Caixa ficam fora do ar a poucas horas do fim das apostas da Mega da Virada",
    "secao": null,
-   "n_fontes": 3,
+   "n_fontes": 5,
    "fontes": [
+    "gp",
+    "icl",
     "jp",
     "oeste",
     "p360"
@@ -104,6 +160,18 @@
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Site e app da Caixa ficam fora do ar a poucas horas do fim das apostas da Mega da Virada",
+     "url": "https://iclnoticias.com.br/site-e-app-da-caixa-ficam-fora-do-ar-a-poucas/",
+     "hora": "31/12 16h06"
+    },
+    {
+     "veiculo": "Gazeta do Povo Economia",
+     "titulo": "Site e aplicativo da Caixa registram falhas e filas no último dia de apostas da Mega da Virada",
+     "url": "https://www.gazetadopovo.com.br/economia/site-aplicativo-caixa-instabilidade-apostas-mega-da-virada/",
+     "hora": "31/12 16h02"
+    },
     {
      "veiculo": "Jovem Pan",
      "titulo": "Mega da Virada recebe apostas até as 22h de hoje; prêmio é R$ 1 bilhão",
@@ -115,17 +183,38 @@
      "titulo": "Mega da Virada recebe apostas até as 22h desta 5ª feira",
      "url": "https://www.poder360.com.br/poder-brasil/mega-da-virada-recebe-apostas-ate-as-22h-desta-5a-feira/",
      "hora": "31/12 15h27"
-    },
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "App da Caixa sai do ar no último dia de apostas da Mega da Virada",
-     "url": "https://revistaoeste.com/tecnologia/app-da-caixa-sai-do-ar-no-ultimo-dia-de-apostas-da-mega-da-virada/",
-     "hora": "31/12 15h00"
     }
    ],
    "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-31T15:37-03:00",
+   "ultima_iso": "2026-12-31T16:06-03:00",
    "lixo": true
+  },
+  {
+   "assunto": "Ano novo, novos caminhos: 8 atitudes para encerrar ciclos amorosos antes de 2027",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "antag",
+    "cc"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Ano novo, novos caminhos: 8 atitudes para encerrar ciclos amorosos antes de 2027",
+     "url": "https://oantagonista.com.br/ladooa/variedades/ano-novo-novos-caminhos-8-atitudes-para-encerrar-ciclos-amorosos-antes-de-2027/",
+     "hora": "31/12 16h04"
+    },
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "Ano novo, novos caminhos: 8 atitudes para encerrar ciclos amorosos antes de 2027",
+     "url": "https://www.cartacapital.com.br/astrologia/ano-novo-novos-caminhos-8-atitudes-para-encerrar-ciclos-amorosos-antes-de-2027/",
+     "hora": "31/12 16h04"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-31T16:04-03:00"
   },
   {
    "assunto": "Após Natal sem luz, moradores do RS devem passar virada do ano também no escuro",
@@ -155,31 +244,59 @@
    "ultima_iso": "2026-12-31T15:09-03:00"
   },
   {
-   "assunto": "BRB diz que recebimento de Pix foi normalizado, mas envio continua fora do ar",
-   "secao": null,
+   "assunto": "Jorge Viana nega retrocesso ambiental e diz que buscará conselhos de Marina",
+   "secao": "politica",
    "n_fontes": 2,
    "fontes": [
-    "oglobo",
-    "p360"
+    "g1",
+    "met"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "O Globo",
-     "titulo": "BRB diz que recebimento de Pix foi normalizado, mas envio continua fora do ar",
-     "url": "https://oglobo.globo.com/economia/noticia/2026/12/31/brb-diz-que-recebimento-de-pix-foi-normalizado-mas-envio-continua-fora-do-ar.ghtml",
-     "hora": "31/12 15h21"
+     "veiculo": "Metrópoles",
+     "titulo": "Jorge Viana nega retrocesso ambiental e diz que buscará conselhos de Marina",
+     "url": "https://www.metropoles.com/brasil/jorge-viana-nega-retrocesso-ambiental-e-diz-que-buscara-conselhos-de-marina",
+     "hora": "31/12 16h06"
     },
     {
-     "veiculo": "Poder360",
-     "titulo": "BRB volta a receber Pix, mas mantém envio suspenso após ataque hacker",
-     "url": "https://www.poder360.com.br/poder-economia/brb-volta-a-receber-pix-mas-mantem-envio-suspenso-apos-ataque-hacker/",
-     "hora": "31/12 14h53"
+     "veiculo": "g1",
+     "titulo": "Substituto de Marina diz que 'não haverá retrocessos' na política ambiental e que espera contar com 'conselhos' de ex-ministra",
+     "url": "https://g1.globo.com/politica/noticia/2026/12/31/substituto-de-marina-diz-que-nao-havera-retrocessos-na-politica-ambiental-e-que-espera-contar-com-conselhos-de-ex-ministra.ghtml",
+     "hora": "31/12 15h39"
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-31T15:21-03:00"
+   "ultima_iso": "2026-12-31T16:06-03:00"
+  },
+  {
+   "assunto": "Jornal da Oeste, Segunda Edição: assista ao noticiário de 31/12/2026",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "g1",
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Jornal da Oeste, Segunda Edição: assista ao noticiário de 31/12/2026",
+     "url": "https://revistaoeste.com/videos/jornal-da-oeste/jornal-da-oeste-segunda-edicao-assista-ao-noticiario-de-31-12-2026/",
+     "hora": "31/12 16h00"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "VÍDEOS: Jornal Anhanguera 1ª Edição-TO de quinta-feira, 31 de dezembro de 2026",
+     "url": "https://g1.globo.com/to/tocantins/playlist/videos-jornal-anhanguera-1-edicao-to-de-quinta-feira-31-de-dezembro-de-2026.ghtml",
+     "hora": "31/12 15h59"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T16:00-03:00",
+   "lixo": true
   },
   {
    "assunto": "Morre Peter Walker, ator conhecido como Homem Marlboro, aos 99 anos",
@@ -236,37 +353,31 @@
    "ultima_iso": "2026-12-31T15:29-03:00"
   },
   {
-   "assunto": "Substituto de Marina diz que 'não haverá retrocessos' na política ambiental e que espera contar com 'conselhos' de ex-ministra",
-   "secao": "politica",
+   "assunto": "ONS prepara sistema para conter excesso de geração de energia",
+   "secao": null,
    "n_fontes": 2,
    "fontes": [
-    "g1",
-    "oglobo"
+    "cc",
+    "p360"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "g1",
-     "titulo": "Substituto de Marina diz que 'não haverá retrocessos' na política ambiental e que espera contar com 'conselhos' de ex-ministra",
-     "url": "https://g1.globo.com/politica/noticia/2026/12/31/substituto-de-marina-diz-que-nao-havera-retrocessos-na-politica-ambiental-e-que-espera-contar-com-conselhos-de-ex-ministra.ghtml",
-     "hora": "31/12 15h39"
+     "veiculo": "Poder360",
+     "titulo": "ONS prepara sistema para conter excesso de geração de energia",
+     "url": "https://www.poder360.com.br/poder-energia/ons-prepara-sistema-para-conter-excesso-de-geracao-de-energia/",
+     "hora": "31/12 16h00"
     },
     {
-     "veiculo": "g1",
-     "titulo": "“Fiquei muito honrado”, diz Jorge Viana sobre nomeação como ministro do Meio Ambiente",
-     "url": "https://g1.globo.com/ac/acre/noticia/2026/12/31/fiquei-muito-honrado-diz-jorge-viana-sobre-nomeacao-como-ministro-do-meio-ambiente-por-lula.ghtml",
-     "hora": "31/12 15h24"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Anunciado ministro do Meio Ambiente, Jorge Viana diz que não haverá retrocesso na política ambiental de Marina Silva",
-     "url": "https://oglobo.globo.com/politica/noticia/2026/12/31/anunciado-ministro-do-meio-ambiente-jorge-viana-diz-que-nao-havera-retrocesso-na-politica-ambiental-de-marina-silva.ghtml",
-     "hora": "31/12 15h16"
+     "veiculo": "CartaCapital",
+     "titulo": "ONS prepara novas medidas para controlar excedente de energia",
+     "url": "https://www.cartacapital.com.br/economia/ons-prepara-novas-medidas-para-controlar-excedente-de-energia/",
+     "hora": "31/12 15h42"
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-31T15:39-03:00"
+   "ultima_iso": "2026-12-31T16:00-03:00"
   },
   {
    "assunto": "2027 chegou: confira imagens da festa da virada ao redor do mundo",
@@ -449,26 +560,6 @@
    "ultima_iso": "2026-12-31T15:07-03:00"
   },
   {
-   "assunto": "Ao menos quatro bueiros espalham esgoto a menos de 100 metros do palco principal em Copacabana: 'Festa no meio do cocô'",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Ao menos quatro bueiros espalham esgoto a menos de 100 metros do palco principal em Copacabana: 'Festa no meio do cocô'",
-     "url": "https://oglobo.globo.com/rio/noticia/2026/12/31/ao-menos-quatro-bueiros-espalham-esgoto-a-menos-de-100-metros-do-palco-principal-em-copacabana-festa-no-meio-do-coco.ghtml",
-     "hora": "31/12 15h22"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T15:22-03:00"
-  },
-  {
    "assunto": "Aposentada volta das compras, encontra uma cerca de metal diante do portão que usava havia mais de 50 anos, e a Justiça dá razão a ela",
    "secao": null,
    "n_fontes": 1,
@@ -487,33 +578,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-31T15:33-03:00"
-  },
-  {
-   "assunto": "Apostar na Mega Sena da Virada: veja até quando jogar e o horário do sorteio",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Apostar na Mega Sena da Virada: veja até quando jogar e o horário do sorteio",
-     "url": "https://oglobo.globo.com/economia/noticia/2026/12/31/apostar-na-mega-sena-da-virada-veja-ate-quando-jogar-e-o-horario-do-sorteio.ghtml",
-     "hora": "31/12 15h42"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Como apostar na Mega da Virada pela internet: veja passo a passo para jogar online",
-     "url": "https://oglobo.globo.com/economia/noticia/2026/12/31/como-apostar-na-mega-da-virada-pela-internet-veja-passo-a-passo-para-jogar-online.ghtml",
-     "hora": "31/12 15h12"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T15:42-03:00",
-   "lixo": true
   },
   {
    "assunto": "App da Caixa apresenta instabilidade no último dia de 2026",
@@ -577,7 +641,7 @@
   },
   {
    "assunto": "Arrendatário planta na mesma terra há oito anos, fica sabendo da venda quando o novo dono aparece e descobre que tinha preferência na compra",
-   "secao": "brasil",
+   "secao": null,
    "n_fontes": 1,
    "fontes": [
     "antag"
@@ -590,22 +654,110 @@
      "titulo": "Arrendatário planta na mesma terra há oito anos, fica sabendo da venda quando o novo dono aparece e descobre que tinha preferência na compra",
      "url": "https://oantagonista.com.br/ladooa/entretenimento/arrendatario-planta-na-mesma-terra-ha-oito-anos-fica-sabendo-da-venda-pela-vizinhanca-e-descobre-que-tinha-preferencia-na-compra/",
      "hora": "31/12 15h43"
-    },
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Casa continua no nome do avô, morto há 22 anos, e a família descobre que precisa passar por dois inventários para vender",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/casa-continua-no-nome-do-avo-morto-ha-22-anos-e-a-familia-descobre-que-precisa-passar-por-dois-inventarios-para-vender/",
-     "hora": "31/12 15h38"
-    },
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Dono compra o apartamento vizinho para juntar os dois, derruba a parede do meio e descobre que uma das contas continua chegando em dobro",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/dono-compra-o-apartamento-vizinho-para-juntar-os-dois-derruba-a-parede-do-meio-e-descobre-que-uma-das-contas-continua-chegando-em-dobro/",
-     "hora": "31/12 14h53"
     }
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-31T15:43-03:00"
+  },
+  {
+   "assunto": "Athletic se despede de 20 jogadores no último dia de 2026; veja lista de saídas",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Athletic se despede de 20 jogadores no último dia de 2026; veja lista de saídas",
+     "url": "https://ge.globo.com/mg/zona-da-mata-centro-oeste/futebol/times/athletic-club/noticia/2026/12/31/athletic-se-despede-de-20-jogadores-no-ultimo-dia-de-2026-veja-lista-de-saidas.ghtml",
+     "hora": "31/12 14h46"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T14:46-03:00"
+  },
+  {
+   "assunto": "Atleta Raio, de Angra dos Reis, termina São Silvestre em 19º lugar no pelotão geral",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Atleta Raio, de Angra dos Reis, termina São Silvestre em 19º lugar no pelotão geral",
+     "url": "https://ge.globo.com/rj/sul-do-rio-costa-verde/noticia/2026/12/31/atleta-raio-de-angra-dos-reis-termina-sao-silvestre-em-19o-lugar-no-pelotao-geral.ghtml",
+     "hora": "31/12 15h57"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T15:57-03:00"
+  },
+  {
+   "assunto": "Ações de bancos encerram sequência recorde de quedas — a história aponta próximo passo inesperado",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "ex"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Ações de bancos encerram sequência recorde de quedas — a história aponta próximo passo inesperado",
+     "url": "https://exame.com/carreira/acoes-de-bancos-encerram-sequencia-recorde-de-quedas-a-historia-aponta-proximo-passo-inesperado/",
+     "hora": "31/12 16h05"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T16:05-03:00"
+  },
+  {
+   "assunto": "BRB volta a receber Pix, mas mantém envio suspenso após ataque hacker",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "BRB volta a receber Pix, mas mantém envio suspenso após ataque hacker",
+     "url": "https://www.poder360.com.br/poder-economia/brb-volta-a-receber-pix-mas-mantem-envio-suspenso-apos-ataque-hacker/",
+     "hora": "31/12 14h53"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T14:53-03:00"
+  },
+  {
+   "assunto": "BRT Metropolitano: passageiros denunciam fila e demora na linha para Castanhal na véspera de Ano-Novo",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "BRT Metropolitano: passageiros denunciam fila e demora na linha para Castanhal na véspera de Ano-Novo",
+     "url": "https://g1.globo.com/pa/para/noticia/2026/12/31/brt-metropolitano-passageiros-denunciam-fila-e-demora-na-linha-de-castanhal.ghtml",
+     "hora": "31/12 16h02"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T16:02-03:00"
   },
   {
    "assunto": "Britânico Tyson Fury é o boxeador com maior faturamento em 2026: R$ 697 milhões",
@@ -626,106 +778,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-31T15:15-03:00"
-  },
-  {
-   "assunto": "Busca pela imortalidade e um acidente que mudou a história: a curiosa origem dos fogos de artifício",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Busca pela imortalidade e um acidente que mudou a história: a curiosa origem dos fogos de artifício",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/31/busca-pela-imortalidade-deu-origem-aos-fogos-de-artificio.ghtml",
-     "hora": "31/12 15h13"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T15:13-03:00"
-  },
-  {
-   "assunto": "Caixa libera Saque Calamidade do FGTS de até R$ 6,2 mil para moradores de Santo Anastácio; veja como pedir",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Caixa libera Saque Calamidade do FGTS de até R$ 6,2 mil para moradores de Santo Anastácio; veja como pedir",
-     "url": "https://g1.globo.com/sp/presidente-prudente-e-regiao/noticia/2026/12/31/caixa-libera-saque-calamidade-do-fgts-de-ate-r-62-mil-para-moradores-de-santo-anastacio-veja-como-pedir.ghtml",
-     "hora": "31/12 15h32"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T15:32-03:00"
-  },
-  {
-   "assunto": "Celina define Takane na Novacap e Fernando Leite na Secretaria de Governo",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Celina define Takane na Novacap e Fernando Leite na Secretaria de Governo",
-     "url": "https://www.metropoles.com/colunas/grande-angular/celina-define-takane-na-novacap-e-fernando-leite-na-secretaria-de-governo",
-     "hora": "31/12 15h30"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T15:30-03:00"
-  },
-  {
-   "assunto": "Chile reconhece Rondônia como área livre de febre aftosa sem vacinação e peste suína clássica",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Chile reconhece Rondônia como área livre de febre aftosa sem vacinação e peste suína clássica",
-     "url": "https://g1.globo.com/ro/rondonia/noticia/2026/12/31/chile-reconhece-rondonia-como-area-livre-de-febre-aftosa-sem-vacinacao-e-peste-suina-classica.ghtml",
-     "hora": "31/12 15h03"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T15:03-03:00"
-  },
-  {
-   "assunto": "Colégio Tiradentes: Araxá, Ituiutaba Patrocínio e Paracatu terão escolas estaduais transformadas em militares até 2030; entenda",
-   "secao": "educacao",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Colégio Tiradentes: Araxá, Ituiutaba Patrocínio e Paracatu terão escolas estaduais transformadas em militares até 2030; entenda",
-     "url": "https://g1.globo.com/mg/triangulo-mineiro/noticia/2026/12/31/colegio-tiradentes-araxa-ituiutaba-patrocinio-e-paracatu-terao-escolas-estaduais-transformadas-em-militares-ate-2030-entenda.ghtml",
-     "hora": "31/12 15h41"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T15:41-03:00"
   }
  ],
  "em_pautas": {
@@ -733,18 +785,6 @@
    "secao": "brasil",
    "n_fontes": 1,
    "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Porto Alegre decreta emergência após vendaval devastar cidade; festa de Réveillon foi cancelada",
-     "url": "https://www.cnnbrasil.com.br/nacional/sul/rs/porto-alegre-decreta-emergencia-apos-vendaval-devastar-cidade-festa-de-reveillon-foi-cancelada/",
-     "hora": "31/12 15h08"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Temporal no Rio Grande do Sul deixa dois mortos, afeta 165 municípios e cancela réveillon em Porto Alegre",
-     "url": "https://oglobo.globo.com/brasil/noticia/2026/12/31/temporal-no-rio-grande-do-sul-deixa-dois-mortos-afeta-165-municipios-e-cancela-reveillon-em-porto-alegre.ghtml",
-     "hora": "31/12 14h38"
-    },
     {
      "veiculo": "Revista Oeste",
      "titulo": "Temporais no RS deixam mais de 1,2 milhão sem energia",
@@ -800,6 +840,18 @@
      "hora": "31/12 15h43"
     }
    ]
+  },
+  "explosao-predio-residencial-alemanha-oito-mortos": {
+   "secao": "mundo",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Avalanche deixa ao menos 31 mortos na Índia",
+     "url": "https://revistaoeste.com/mundo/avalanche-deixa-ao-menos-31-mortos-na-india/",
+     "hora": "31/12 16h10"
+    }
+   ]
   }
  },
  "novos_relatos": {
@@ -814,7 +866,7 @@
    "ultima": "31/12 15h14",
    "ultima_iso": "2026-12-31T15:14-03:00",
    "pauta_atualizada_em": "2026-12-30T14:52-03:00",
-   "horas_sem_atualizar": 25.1,
+   "horas_sem_atualizar": 25.3,
    "principal": false,
    "manchetes": [
     {
@@ -841,7 +893,7 @@
    "ultima": "31/12 13h46",
    "ultima_iso": "2026-12-31T13:46-03:00",
    "pauta_atualizada_em": "2026-12-31T06:52-03:00",
-   "horas_sem_atualizar": 9.1,
+   "horas_sem_atualizar": 9.3,
    "principal": true,
    "manchetes": [
     {
@@ -853,20 +905,21 @@
    ]
   },
   "cuba-diaz-canel-inferno-invasao-eua": {
-   "n": 7,
-   "n_fontes": 5,
+   "n": 8,
+   "n_fontes": 6,
    "fontes": [
+    "bdf",
     "estadao",
     "folha",
     "g1",
     "oeste",
     "valor"
    ],
-   "n_fontes_90min": 4,
+   "n_fontes_90min": 5,
    "ultima": "31/12 15h43",
    "ultima_iso": "2026-12-31T15:43-03:00",
    "pauta_atualizada_em": "2026-12-31T06:52-03:00",
-   "horas_sem_atualizar": 9.1,
+   "horas_sem_atualizar": 9.3,
    "principal": true,
    "manchetes": [
     {
@@ -874,6 +927,12 @@
      "titulo": "Cuba mobiliza militares nas ruas de Havana depois de ataque dos EUA",
      "url": "https://revistaoeste.com/mundo/cuba-mobiliza-militares-nas-ruas-de-havana-depois-de-ataque-dos-eua/",
      "hora": "31/12 15h43"
+    },
+    {
+     "veiculo": "Brasil de Fato",
+     "titulo": "Venezuela, Irã e Cuba: ataques militares dos EUA podem levar o mundo a uma ‘guerra generalizada’, alerta professor chinês",
+     "url": "https://www.brasildefato.com.br/2026/12/31/venezuela-ira-e-cuba-ataques-militares-dos-eua-podem-levar-o-mundo-a-uma-guerra-generalizada-alerta-professor-chines/",
+     "hora": "31/12 12h48"
     },
     {
      "veiculo": "Valor Econômico",
@@ -898,28 +957,21 @@
      "titulo": "Kim Jong-un enaltece arsenal e armas de longo alcance após ataque dos EUA a Cuba",
      "url": "https://www.estadao.com.br/internacional/kim-jong-un-enaltece-arsenal-e-armas-de-longo-alcance-apos-ataque-dos-eua-a-cuba/",
      "hora": "31/12 11h32"
-    },
-    {
-     "veiculo": "g1 Mundo",
-     "titulo": "EUA não têm indícios de que Cuba esteja desenvolvendo mísseis citados por Trump, diz agência",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/31/inteligencia-eua-nao-tem-indicios-cuba-desenvolvendo-misseis-diz-agencia.ghtml",
-     "hora": "31/12 11h07"
     }
    ]
   },
   "rio-calor-nivel-4-natal": {
-   "n": 4,
-   "n_fontes": 3,
+   "n": 3,
+   "n_fontes": 2,
    "fontes": [
     "cnn",
-    "folha",
     "g1"
    ],
    "n_fontes_90min": 1,
    "ultima": "31/12 15h16",
    "ultima_iso": "2026-12-31T15:16-03:00",
    "pauta_atualizada_em": "2026-12-30T06:52-03:00",
-   "horas_sem_atualizar": 33.1,
+   "horas_sem_atualizar": 33.3,
    "principal": false,
    "manchetes": [
     {
@@ -939,12 +991,6 @@
      "titulo": "Mortes por calor aumentam no Rio; idosos representam 87% dos óbitos",
      "url": "https://www.cnnbrasil.com.br/nacional/sudeste/rj/mortes-por-calor-aumentam-no-rio-idosos-representam-87-dos-obitos/",
      "hora": "31/12 11h31"
-    },
-    {
-     "veiculo": "Folha Cotidiano",
-     "titulo": "Praias da zona sul do Rio lotam durante a noite e a madrugada em meio ao calor de verão",
-     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/praias-da-zona-sul-do-rio-lotam-durante-a-noite-e-a-madrugada-em-meio-ao-calor-de-verao.shtml",
-     "hora": "31/12 10h00"
     }
    ]
   },
@@ -958,7 +1004,7 @@
    "ultima": "31/12 15h17",
    "ultima_iso": "2026-12-31T15:17-03:00",
    "pauta_atualizada_em": "2026-12-29T06:52-03:00",
-   "horas_sem_atualizar": 57.1,
+   "horas_sem_atualizar": 57.3,
    "principal": false,
    "manchetes": [
     {
@@ -980,7 +1026,7 @@
    "ultima": "31/12 11h00",
    "ultima_iso": "2026-12-31T11:00-03:00",
    "pauta_atualizada_em": "2026-12-30T21:48-03:00",
-   "horas_sem_atualizar": 18.2,
+   "horas_sem_atualizar": 18.4,
    "principal": false,
    "manchetes": [
     {
@@ -997,6 +1043,27 @@
     }
    ]
   },
+  "explosao-predio-residencial-alemanha-oito-mortos": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "oeste"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "31/12 16h10",
+   "ultima_iso": "2026-12-31T16:10-03:00",
+   "pauta_atualizada_em": "2026-12-30T05:47-03:00",
+   "horas_sem_atualizar": 34.4,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Avalanche deixa ao menos 31 mortos na Índia",
+     "url": "https://revistaoeste.com/mundo/avalanche-deixa-ao-menos-31-mortos-na-india/",
+     "hora": "31/12 16h10"
+    }
+   ]
+  },
   "bombardeio-russo-mineiros-presos-ucrania": {
    "n": 1,
    "n_fontes": 1,
@@ -1007,7 +1074,7 @@
    "ultima": "31/12 10h38",
    "ultima_iso": "2026-12-31T10:38-03:00",
    "pauta_atualizada_em": "2026-12-30T06:33-03:00",
-   "horas_sem_atualizar": 33.5,
+   "horas_sem_atualizar": 33.6,
    "principal": false,
    "manchetes": [
     {
@@ -1030,7 +1097,7 @@
    "ultima": "31/12 13h44",
    "ultima_iso": "2026-12-31T13:44-03:00",
    "pauta_atualizada_em": "2026-12-31T04:12-03:00",
-   "horas_sem_atualizar": 11.8,
+   "horas_sem_atualizar": 12.0,
    "principal": true,
    "manchetes": [
     {
@@ -1063,7 +1130,7 @@
    "ultima": "31/12 15h10",
    "ultima_iso": "2026-12-31T15:10-03:00",
    "pauta_atualizada_em": "2026-12-31T14:48-03:00",
-   "horas_sem_atualizar": 1.2,
+   "horas_sem_atualizar": 1.4,
    "principal": false,
    "manchetes": [
     {
@@ -1075,19 +1142,26 @@
    ]
   },
   "desoneracao-gasolina-prorrogada-31-janeiro-2027": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 3,
+   "n_fontes": 3,
    "fontes": [
     "ab",
+    "bdf",
     "gp"
    ],
    "n_fontes_90min": 2,
-   "ultima": "31/12 11h52",
-   "ultima_iso": "2026-12-31T11:52-03:00",
+   "ultima": "31/12 13h34",
+   "ultima_iso": "2026-12-31T13:34-03:00",
    "pauta_atualizada_em": "2026-12-31T10:48-03:00",
-   "horas_sem_atualizar": 5.2,
+   "horas_sem_atualizar": 5.4,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "Brasil de Fato",
+     "titulo": "Desoneração da gasolina é prorrogada até 31 de janeiro, com novo valor",
+     "url": "https://www.brasildefato.com.br/2026/12/31/desoneracao-da-gasolina-e-prorrogada-ate-31-de-janeiro-com-novo-valor/",
+     "hora": "31/12 13h34"
+    },
     {
      "veiculo": "Agência Brasil",
      "titulo": "Desoneração da gasolina é prorrogada até 31 de janeiro, com novo valor",
@@ -1103,17 +1177,16 @@
    ]
   },
   "trump-tarifa-cobre-refinado-15-por-cento-2027": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 1,
+   "n_fontes": 1,
    "fontes": [
-    "ab",
-    "oglobo"
+    "ab"
    ],
    "n_fontes_90min": 1,
    "ultima": "31/12 12h46",
    "ultima_iso": "2026-12-31T12:46-03:00",
    "pauta_atualizada_em": "2026-12-31T10:48-03:00",
-   "horas_sem_atualizar": 5.2,
+   "horas_sem_atualizar": 5.4,
    "principal": false,
    "manchetes": [
     {
@@ -1121,12 +1194,6 @@
      "titulo": "Trump impõe tarifa de 15% sobre importações de cobre refinado",
      "url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/trump-impoe-tarifa-de-15-sobre-importacoes-de-cobre-refinado",
      "hora": "31/12 12h46"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Aéreas americanas pedem que Trump não aplique tarifas sobre aviões brasileiros, diz agência Reuters",
-     "url": "https://oglobo.globo.com/economia/noticia/2026/12/31/aereas-americanas-pedem-que-trump-nao-aplique-tarifas-sobre-avioes-brasileiros-diz-agencia-reuters.ghtml",
-     "hora": "31/12 11h04"
     }
    ]
   },
@@ -1140,7 +1207,7 @@
    "ultima": "31/12 13h51",
    "ultima_iso": "2026-12-31T13:51-03:00",
    "pauta_atualizada_em": "2026-12-31T13:51-03:00",
-   "horas_sem_atualizar": 2.2,
+   "horas_sem_atualizar": 2.3,
    "principal": false,
    "manchetes": [
     {
@@ -1152,7 +1219,188 @@
    ]
   }
  },
- "fotos_livres": [],
+ "fotos_livres": [
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Prorrogada isenção de taxa de navegação de carga no Norte e Nordeste",
+   "materia": "https://www.camara.leg.br/noticias/1333303-prorrogada-isencao-de-taxa-de-navegacao-de-carga-no-norte-e-nordeste",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20200916115003900-768x442.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "30/12 19h19",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Nova lei garante fala da defesa no julgamento de habeas corpus",
+   "materia": "https://www.camara.leg.br/noticias/1333314-nova-lei-garante-fala-da-defesa-no-julgamento-de-habeas-corpus",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20230124113755455-768x512.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "30/12 18h18",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Nova lei garante assistência integral pelo SUS a vítimas de queimaduras",
+   "materia": "https://www.camara.leg.br/noticias/1333235-nova-lei-garante-assistencia-integral-pelo-sus-a-vitimas-de-queimaduras",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20210831142436930-768x512.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "30/12 17h02",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Formação da base aliada será decisiva para as votações na Câmara e no Senado",
+   "materia": "https://www.camara.leg.br/noticias/1333492-formacao-da-base-aliada-sera-decisiva-para-as-votacoes-na-camara-e-no-senado",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20261216113932379-768x473.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "30/12 16h50",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Orçamento de 2027 limita espaço para prioridades do novo governo",
+   "materia": "https://www.camara.leg.br/noticias/1332327-orcamento-de-2027-limita-espaco-para-prioridades-do-novo-governo",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20191121164234849-768x512.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "30/12 16h27",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Lei prorroga prazo para estados usarem recursos destinados à internet em escolas públicas",
+   "materia": "https://www.camara.leg.br/noticias/1333220-lei-prorroga-prazo-para-estados-usarem-recursos-destinados-a-internet-em-escolas-publicas",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20210427114601386-768x510.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "30/12 15h18",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Lei prorroga até 2030 incentivo à inovação pelo BNDES",
+   "materia": "https://www.camara.leg.br/noticias/1333336-lei-prorroga-ate-2030-incentivo-a-inovacao-pelo-bndes",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20190205111553077-jpg-9-494x329.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "30/12 15h18",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Toledo, no Paraná, recebe título de Capital Nacional da Proteína Animal",
+   "materia": "https://www.camara.leg.br/noticias/1333243-toledo-no-parana-recebe-titulo-de-capital-nacional-da-proteina-animal",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/rebanho-suino-768x512.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "30/12 15h18",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Lei concede prêmio de R$ 500 mil a jogadoras da seleção feminina de futebol da Copa de 1995",
+   "materia": "https://www.camara.leg.br/noticias/1333311-lei-concede-premio-de-r-500-mil-a-jogadoras-da-selecao-feminina-de-futebol-da-copa-de-1995",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20191111130741269-2-768x512.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "30/12 15h17",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "SUS deverá distribuir cordão de girassóis para identificar pessoas com deficiências ocultas",
+   "materia": "https://www.camara.leg.br/noticias/1333317-sus-devera-distribuir-cordao-de-girassois-para-identificar-pessoas-com-deficiencias-ocultas",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/gettyimages-1588539387-768x512.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "30/12 14h06",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Lei que institui contrato de primeiro emprego já está em vigor",
+   "materia": "https://www.camara.leg.br/noticias/1333211-lei-que-institui-contrato-de-primeiro-emprego-ja-esta-em-vigor",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/gettyimages-1210182430-768x512.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "30/12 13h54",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Ajuste fiscal deve dominar o debate econômico em 2027",
+   "materia": "https://www.camara.leg.br/noticias/1332328-ajuste-fiscal-deve-dominar-o-debate-economico-em-2027",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/gettyimages-2294388954-768x512.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "30/12 13h52",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Lei inclui educação financeira no currículo das escolas",
+   "materia": "https://www.camara.leg.br/noticias/1333218-lei-inclui-educacao-financeira-no-curriculo-das-escolas",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/img20230614131447972-768x512.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "30/12 12h55",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Lei cria Semana Nacional de Enfrentamento das Parasitoses Intestinais",
+   "materia": "https://www.camara.leg.br/noticias/1333202-lei-cria-semana-nacional-de-enfrentamento-das-parasitoses-intestinais",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/gettyimages-1993451390-768x512.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "30/12 12h00",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Dia da Diversidade Surda será celebrado em 10 de agosto",
+   "materia": "https://www.camara.leg.br/noticias/1333206-dia-da-diversidade-surda-sera-celebrado-em-10-de-agosto",
+   "img": "https://www.camara.leg.br/midias/image/2026/04/depositphotos-50006885-xl-768x513.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "30/12 11h59",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Romaria de Veranópolis (RS) ganha reconhecimento nacional",
+   "materia": "https://www.camara.leg.br/noticias/1333199-romaria-de-veranopolis-rs-ganha-reconhecimento-nacional",
+   "img": "https://www.camara.leg.br/midias/image/2026/12/imagem-materia-768x509.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "30/12 11h58",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Lei cria a Rota Turística Religiosa do Cariri, no Ceará",
+   "materia": "https://www.camara.leg.br/noticias/1333174-lei-cria-a-rota-turistica-religiosa-do-cariri-no-ceara",
+   "img": "https://www.camara.leg.br/midias/image/2026/07/depositphotos-361892552-xl-768x513.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "30/12 10h49",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Dia da Previdência Complementar será celebrado em 16 de abril",
+   "materia": "https://www.camara.leg.br/noticias/1333172-dia-da-previdencia-complementar-sera-celebrado-em-16-de-abril",
+   "img": "https://www.camara.leg.br/midias/image/2026/07/img20221026102606154-768x512.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "30/12 10h48",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Lei institui Dia de Conscientização sobre as Doenças do Sangue",
+   "materia": "https://www.camara.leg.br/noticias/1333170-lei-institui-dia-de-conscientizacao-sobre-as-doencas-do-sangue",
+   "img": "https://www.camara.leg.br/midias/image/2026/09/img20201126105500627-768x512.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "30/12 10h47",
+   "pid_sugerido": null
+  },
+  {
+   "veiculo": "Agência Câmara",
+   "titulo": "Projeto cria agência nacional para regular vestibulares",
+   "materia": "https://www.camara.leg.br/noticias/1312032-projeto-cria-agencia-nacional-para-regular-vestibulares",
+   "img": "https://www.camara.leg.br/midias/image/2026/10/img20260602160441751-2-768x473.jpg",
+   "credito": "Foto: Agência Câmara",
+   "hora": "30/12 09h22",
+   "pid_sugerido": null
+  }
+ ],
  "avaliados": [
   {
    "tipo": "pauta",
@@ -1301,27 +1549,21 @@
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
-   "assunto": "Substituto de Marina diz que 'não haverá retrocessos' na política ambiental e que espera contar com 'conselhos' de ex-ministra",
+   "assunto": "Jorge Viana nega retrocesso ambiental e diz que buscará conselhos de Marina",
    "secao": "politica",
    "n_fontes": 2,
    "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Jorge Viana nega retrocesso ambiental e diz que buscará conselhos de Marina",
+     "url": "https://www.metropoles.com/brasil/jorge-viana-nega-retrocesso-ambiental-e-diz-que-buscara-conselhos-de-marina",
+     "hora": "31/12 16h06"
+    },
     {
      "veiculo": "g1",
      "titulo": "Substituto de Marina diz que 'não haverá retrocessos' na política ambiental e que espera contar com 'conselhos' de ex-ministra",
      "url": "https://g1.globo.com/politica/noticia/2026/12/31/substituto-de-marina-diz-que-nao-havera-retrocessos-na-politica-ambiental-e-que-espera-contar-com-conselhos-de-ex-ministra.ghtml",
      "hora": "31/12 15h39"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "“Fiquei muito honrado”, diz Jorge Viana sobre nomeação como ministro do Meio Ambiente",
-     "url": "https://g1.globo.com/ac/acre/noticia/2026/12/31/fiquei-muito-honrado-diz-jorge-viana-sobre-nomeacao-como-ministro-do-meio-ambiente-por-lula.ghtml",
-     "hora": "31/12 15h24"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Anunciado ministro do Meio Ambiente, Jorge Viana diz que não haverá retrocesso na política ambiental de Marina Silva",
-     "url": "https://oglobo.globo.com/politica/noticia/2026/12/31/anunciado-ministro-do-meio-ambiente-jorge-viana-diz-que-nao-havera-retrocesso-na-politica-ambiental-de-marina-silva.ghtml",
-     "hora": "31/12 15h16"
     }
    ]
   }
@@ -1335,36 +1577,36 @@
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
   "g1 Política": "ok: 100 itens, 7 nas últimas 10 h",
   "g1 Economia": "ok: 100 itens, 2 nas últimas 10 h",
-  "g1 Mundo": "ok: 100 itens, 18 nas últimas 10 h",
+  "g1 Mundo": "ok: 100 itens, 16 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 2 nas últimas 10 h",
-  "ge": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
-  "Folha Poder": "ok: 100 itens, 9 nas últimas 10 h",
+  "ge": "ok: 100 itens, 100 nas últimas 10 h",
+  "Folha Poder": "ok: 100 itens, 8 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 13 nas últimas 10 h",
-  "Folha Cotidiano": "ok: 100 itens, 16 nas últimas 10 h",
-  "Folha Mundo": "ok: 100 itens, 6 nas últimas 10 h",
+  "Folha Cotidiano": "ok: 100 itens, 15 nas últimas 10 h",
+  "Folha Mundo": "ok: 100 itens, 5 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 4 nas últimas 10 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 10 h",
   "BBC News Brasil": "ok: 30 itens, 11 nas últimas 10 h",
   "Agência Senado": "ok: 15 itens, 0 nas últimas 10 h",
-  "Agência Câmara": "falhou: IncompleteRead(68939 bytes read, 5336 more expected)",
+  "Agência Câmara": "ok: 20 itens, 0 nas últimas 10 h",
   "Estadão Política": "ok: 20 itens, 4 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 8 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 3 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 5 nas últimas 10 h",
-  "O Globo": "ok: 100 itens, 98 nas últimas 10 h",
-  "Valor Econômico": "ok: 100 itens, 58 nas últimas 10 h",
+  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
+  "Valor Econômico": "ok: 100 itens, 55 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 3 nas últimas 10 h",
-  "DW Brasil": "ok: 51 itens, 8 nas últimas 10 h",
+  "DW Brasil": "ok: 50 itens, 8 nas últimas 10 h",
   "Gazeta do Povo República": "ok: 45 itens, 10 nas últimas 10 h",
-  "Gazeta do Povo Economia": "ok: 24 itens, 4 nas últimas 10 h",
+  "Gazeta do Povo Economia": "ok: 24 itens, 5 nas últimas 10 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 10 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 10 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
   "CartaCapital": "ok: 20 itens, 20 nas últimas 10 h",
-  "Brasil de Fato": "falhou: ParseError('junk after document element: line 5077, column 3')",
+  "Brasil de Fato": "ok: 99 itens, 23 nas últimas 10 h",
   "ICL Notícias": "ok: 10 itens, 10 nas últimas 10 h"
  }
 }
