@@ -1,20 +1,67 @@
 {
- "gerado": "2026-12-31T09:21-03:00",
+ "gerado": "2026-12-31T09:31-03:00",
  "desde": "2026-12-31T08:38-03:00",
  "feed_atualizado_em": "2026-12-31T09:14:00-03:00",
  "resumo": {
-  "manchetes": 105,
+  "manchetes": 120,
   "assuntos_novos_relevantes": 2,
-  "assuntos_novos": 79,
+  "assuntos_novos": 94,
   "pautas_com_novidade": 5,
-  "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 10,
-  "acionar_itens": 1,
-  "ja_avaliados": 2
+  "pautas_com_novidade_3_fontes": 1,
+  "pautas_com_relatos": 9,
+  "acionar_itens": 2,
+  "ja_avaliados": 1
  },
  "acionar": true,
- "acionar_motivo": "pauta jorge-viana-meio-ambiente-marina-fora-governo: 3 veículos em 90 min depois da última atualização",
+ "acionar_motivo": "assunto novo: 7 veículos em 90 min (politica) — hoje só breve; pauta jorge-viana-meio-ambiente-marina-fora-governo: 3 veículos em 90 min depois da última atualização",
  "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Governo Lula prorroga desoneração da gasolina até o fim de janeiro",
+   "secao": "politica",
+   "n_fontes": 7,
+   "motivo": "assunto novo: 7 veículos em 90 min (politica) — hoje só breve",
+   "chave": [
+    "corte",
+    "custo",
+    "desconto",
+    "desoneracao",
+    "etanol",
+    "federal",
+    "fim",
+    "gasolina",
+    "governo",
+    "litro",
+    "lula",
+    "mantem",
+    "prorroga",
+    "reduz"
+   ],
+   "ja_e_breve": true,
+   "acao": "nova (e tire a breve do mesmo assunto)",
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Governo Lula prorroga desoneração da gasolina até o fim de janeiro",
+     "url": "https://jovempan.com.br/economia/governo-lula-prorroga-desoneracao-da-gasolina-ate-o-fim-de-janeiro/",
+     "hora": "31/12 09h23",
+     "lide": "Decreto reduz de R$ 0,89 para R$ 0,79 o desconto por litro da gasolina; publicada no DOU nesta quinta-feira (31), medida abrange também o etanol"
+    },
+    {
+     "veiculo": "Exame",
+     "titulo": "Governo reduz desconto da gasolina em R$ 0,10 por litro e mantém desoneração do etanol",
+     "url": "https://exame.com/brasil/governo-reduz-desconto-da-gasolina-em-r-010-por-litro-e-mantem-desoneracao-do-etanol/",
+     "hora": "31/12 09h23"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Governo federal prorroga desoneração da gasolina até 31 de janeiro",
+     "url": "https://valor.globo.com/brasil/noticia/2026/12/31/governo-federal-prorroga-desoneracao-da-gasolina-ate-31-de-janeiro.ghtml",
+     "hora": "31/12 09h16",
+     "lide": "Desconto foi reduzido de R$ 0,89 por litro para R$ 0,79"
+    }
+   ]
+  },
   {
    "tipo": "pauta",
    "pid": "jorge-viana-meio-ambiente-marina-fora-governo",
@@ -49,20 +96,33 @@
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Governo federal prorroga desoneração da gasolina até 31 de janeiro",
-   "secao": "economia",
-   "n_fontes": 6,
+   "assunto": "Governo Lula prorroga desoneração da gasolina até o fim de janeiro",
+   "secao": "politica",
+   "n_fontes": 7,
    "fontes": [
     "cnn",
+    "ex",
     "folha",
+    "jp",
     "met",
-    "oglobo",
     "p360",
     "valor"
    ],
    "ja_e_breve": true,
    "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Governo Lula prorroga desoneração da gasolina até o fim de janeiro",
+     "url": "https://jovempan.com.br/economia/governo-lula-prorroga-desoneracao-da-gasolina-ate-o-fim-de-janeiro/",
+     "hora": "31/12 09h23"
+    },
+    {
+     "veiculo": "Exame",
+     "titulo": "Governo reduz desconto da gasolina em R$ 0,10 por litro e mantém desoneração do etanol",
+     "url": "https://exame.com/brasil/governo-reduz-desconto-da-gasolina-em-r-010-por-litro-e-mantem-desoneracao-do-etanol/",
+     "hora": "31/12 09h23"
+    },
     {
      "veiculo": "Valor Econômico",
      "titulo": "Governo federal prorroga desoneração da gasolina até 31 de janeiro",
@@ -71,25 +131,13 @@
     },
     {
      "veiculo": "Metrópoles",
-     "titulo": "Governo prorroga desoneração da gasolina até 31 de janeiro de 2027",
+     "titulo": "Governo prorroga desoneração da gasolina até 31/1, mas reduz desconto",
      "url": "https://www.metropoles.com/brasil/governo-prorroga-desoneracao-da-gasolina-ate-31-de-janeiro-de-2027",
      "hora": "31/12 09h07"
-    },
-    {
-     "veiculo": "Folha Mercado",
-     "titulo": "Governo prorroga desoneração da gasolina até 31 de janeiro com custo de R$ 1,8 bi",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/governo-prorroga-desoneracao-da-gasolina-ate-31-de-janeiro-com-custo-de-r-18-bi.shtml",
-     "hora": "31/12 09h03"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Governo prorroga desoneração da gasolina, mas reduz desconto. Veja quanto a medida deve custar",
-     "url": "https://oglobo.globo.com/blogs/miriam-leitao/post/2026/12/governo-prorroga-desoneracao-da-gasolina-mas-reduz-desconto-veja-quanto-a-medida-deve-custar.ghtml",
-     "hora": "31/12 08h59"
     }
    ],
-   "n_fontes_90min": 6,
-   "ultima_iso": "2026-12-31T09:16-03:00"
+   "n_fontes_90min": 7,
+   "ultima_iso": "2026-12-31T09:23-03:00"
   },
   {
    "assunto": "Paredes supera Messi e atletas do Palmeiras para ser coroado 'rei da América'",
@@ -152,61 +200,6 @@
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-31T09:04-03:00",
    "pid_provavel": "jorge-viana-meio-ambiente-marina-fora-governo"
-  },
-  {
-   "assunto": "Caso Ypê: Anvisa libera produtos fabricados a partir de janeiro de 2025",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "met",
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Caso Ypê: Anvisa libera produtos fabricados a partir de janeiro de 2025",
-     "url": "https://www.metropoles.com/saude/caso-ype-anvisa-libera-produtos-fabricados-a-partir-de-janeiro-de-2025",
-     "hora": "31/12 09h15"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Anvisa libera lava-louças e desinfetantes Ypê fabricados a partir de janeiro de 2025",
-     "url": "https://oglobo.globo.com/saude/noticia/2026/12/31/anvisa-libera-lava-loucas-e-desinfetantes-ype-fabricados-a-partir-de-janeiro-de-2025.ghtml",
-     "hora": "31/12 08h57"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-31T09:15-03:00"
-  },
-  {
-   "assunto": "Que horas é o sorteio da Mega da Virada 2026? Saiba como assistir",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "im",
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Que horas é o sorteio da Mega da Virada 2026? Saiba como assistir",
-     "url": "https://www.infomoney.com.br/consumo/sorteio-mega-da-virada-2026-onde-assistir/",
-     "hora": "31/12 09h00"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Que horas é o sorteio da Mega da Virada 2026? Veja se ainda dá tempo de apostar na mega-sena",
-     "url": "https://oglobo.globo.com/economia/noticia/2026/12/31/que-horas-e-o-sorteio-da-mega-da-virada-2026-veja-se-ainda-da-tempo-de-apostar-na-mega-sena.ghtml",
-     "hora": "31/12 09h00"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-31T09:00-03:00",
-   "lixo": true
   },
   {
    "assunto": "Rainha da América 2026: artilheira do Cruzeiro, Byanca Brasil amplia hegemonia do Brasil",
@@ -317,6 +310,34 @@
    "ultima_iso": "2026-12-31T09:10-03:00"
   },
   {
+   "assunto": "Vai chover na virada? Palmas tem previsão de pancadas de chuva e trovoadas no Réveillon",
+   "secao": "brasil",
+   "n_fontes": 2,
+   "fontes": [
+    "bdf",
+    "g1"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Vai chover na virada? Palmas tem previsão de pancadas de chuva e trovoadas no Réveillon",
+     "url": "https://g1.globo.com/to/tocantins/noticia/2026/12/31/vai-chover-na-virada-palmas-tem-previsao-de-pancadas-de-chuva-e-trovoadas-no-reveillon.ghtml",
+     "hora": "31/12 09h15"
+    },
+    {
+     "veiculo": "Brasil de Fato",
+     "titulo": "Virada do ano terá calor e risco de chuva em 17 capitais; veja a previsão do tempo para a chegada de 2027",
+     "url": "https://www.brasildefato.com.br/2026/12/31/virada-do-ano-tera-calor-e-risco-de-chuva-em-17-capitais-veja-a-previsao-do-tempo-para-a-chegada-de-2027/",
+     "hora": "31/12 08h53"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T09:15-03:00",
+   "lixo": true
+  },
+  {
    "assunto": "'Ficava com medo de não ter jeito', diz mãe de gêmeas unidas pelo abdômen separadas em Ribeirão Preto, SP",
    "secao": null,
    "n_fontes": 1,
@@ -337,6 +358,26 @@
    "ultima_iso": "2026-12-31T09:11-03:00"
   },
   {
+   "assunto": "'Filme de terror': ventos de quase 70 km/h derrubam postes, árvores e deixam 3 mil imóveis sem energia em SC",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "'Filme de terror': ventos de quase 70 km/h derrubam postes, árvores e deixam 3 mil imóveis sem energia em SC",
+     "url": "https://g1.globo.com/sc/santa-catarina/noticia/2026/12/31/filme-de-terror-ventos-de-quase-70-kmh-derrubam-postes-arvores.ghtml",
+     "hora": "31/12 09h20"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T09:20-03:00"
+  },
+  {
    "assunto": "'Tenho uma vida completamente diferente, mas aprendi a amá-la': o recomeço da dublê que perdeu um braço em 'Resident Evil'",
    "secao": null,
    "n_fontes": 1,
@@ -355,6 +396,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-31T09:06-03:00"
+  },
+  {
+   "assunto": "2027 será o ano em que a inteligência artificial vai sair da tela do celular?",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "ex"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "2027 será o ano em que a inteligência artificial vai sair da tela do celular?",
+     "url": "https://exame.com/tecnologia/2027-sera-o-ano-em-que-a-inteligencia-artificial-vai-sair-da-tela-do-celular/",
+     "hora": "31/12 09h24"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T09:24-03:00"
   },
   {
    "assunto": "A 59 km do Rio, esta cidade tem 46 km de praias, lagoas de água calma, farol de 1909 e a fazenda por onde Charles Darwin passou em 1832",
@@ -557,19 +618,39 @@
    "ultima_iso": "2026-12-31T09:13-03:00"
   },
   {
-   "assunto": "Botafogo e Flamengo entram em campo em Botsuana em foto de exposição no Horto",
-   "secao": "esportes",
+   "assunto": "Caminhão-tanque carregado com álcool tomba e provoca lentidão na BR-364 em MT",
+   "secao": null,
    "n_fontes": 1,
    "fontes": [
-    "oglobo"
+    "g1"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "O Globo",
-     "titulo": "Botafogo e Flamengo entram em campo em Botsuana em foto de exposição no Horto",
-     "url": "https://oglobo.globo.com/blogs/ancelmo-gois/post/2026/12/botafogo-e-flamengo-entram-em-campo-em-botsuana-em-foto-de-exposicao-no-horto.ghtml",
+     "veiculo": "g1",
+     "titulo": "Caminhão-tanque carregado com álcool tomba e provoca lentidão na BR-364 em MT",
+     "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/31/caminhao-tanque-carregado-com-alcool-tomba-e-provoca-lentidao-na-br-364-em-mt.ghtml",
+     "hora": "31/12 09h18"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T09:18-03:00"
+  },
+  {
+   "assunto": "Camisa branca com gola encardida: como lavar sem desgastar o tecido?",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Camisa branca com gola encardida: como lavar sem desgastar o tecido?",
+     "url": "https://www.cnnbrasil.com.br/comportamento/camisa-branca-com-gola-encardida-como-lavar-sem-desgastar-o-tecido/",
      "hora": "31/12 09h00"
     }
    ],
@@ -615,6 +696,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-31T09:03-03:00"
+  },
+  {
+   "assunto": "Caso Ypê: Anvisa libera produtos fabricados a partir de janeiro de 2025",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Caso Ypê: Anvisa libera produtos fabricados a partir de janeiro de 2025",
+     "url": "https://www.metropoles.com/saude/caso-ype-anvisa-libera-produtos-fabricados-a-partir-de-janeiro-de-2025",
+     "hora": "31/12 09h15"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T09:15-03:00"
   },
   {
    "assunto": "Cem bois são resgatados e cerca de 700 seguem ilhados após chuvas no RS",
@@ -675,67 +776,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-31T09:00-03:00"
-  },
-  {
-   "assunto": "Copacabana: confira os horários dos shows e onde assistir ao Réveillon 2027",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Copacabana: confira os horários dos shows e onde assistir ao Réveillon 2027",
-     "url": "https://www.metropoles.com/entretenimento/copacabana-confira-o-horarios-dos-shows-e-onde-assistir-ao-reveillon-2027",
-     "hora": "31/12 09h00"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-31T09:00-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Corpo decomposição é encontrado em apartamento no interior de SP",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Corpo decomposição é encontrado em apartamento no interior de SP",
-     "url": "https://g1.globo.com/sp/sorocaba-jundiai/noticia/2026/12/31/encontra-corpo-itatiba.ghtml",
-     "hora": "31/12 09h04"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T09:04-03:00"
-  },
-  {
-   "assunto": "Corredores amadores temem calor, mas celebram São Silvestre",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "im"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Corredores amadores temem calor, mas celebram São Silvestre",
-     "url": "https://www.infomoney.com.br/brasil/corredores-amadores-temem-calor-mas-celebram-sao-silvestre/",
-     "hora": "31/12 09h01"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T09:01-03:00"
   }
  ],
  "em_pautas": {
@@ -751,24 +791,6 @@
     }
    ]
   },
-  "cuba-diaz-canel-inferno-invasao-eua": {
-   "secao": "mundo",
-   "n_fontes": 1,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Avaliação da CIA conclui que drones de Cuba não conseguem chegar aos EUA e contradiz justificativa de Trump para ataques, diz CNN",
-     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/31/avaliacao-da-cia-conclui-que-drones-de-cuba-nao-conseguem-chegar-aos-eua-e-contradiz-justificativa-de-trump-para-ataques-diz-cnn.ghtml",
-     "hora": "31/12 08h49"
-    },
-    {
-     "veiculo": "BBC News Brasil",
-     "titulo": "'Em Cuba, quem manda não é um homem só': partido, militares e família Castro sob pressão máxima dos EUA",
-     "url": "https://www.bbc.com/portuguese/articles/cmy44l7llv49o?at_medium=RSS&at_campaign=rss",
-     "hora": "31/12 09h02"
-    }
-   ]
-  },
   "esplanada-fechada-posse-lula-ate-6-janeiro": {
    "secao": "politica",
    "n_fontes": 1,
@@ -781,10 +803,28 @@
     }
    ]
   },
+  "cuba-diaz-canel-inferno-invasao-eua": {
+   "secao": "mundo",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "BBC News Brasil",
+     "titulo": "'Em Cuba, quem manda não é um homem só': partido, militares e família Castro sob pressão máxima dos EUA",
+     "url": "https://www.bbc.com/portuguese/articles/cmy44l7llv49o?at_medium=RSS&at_campaign=rss",
+     "hora": "31/12 09h02"
+    }
+   ]
+  },
   "trump-sanciona-lei-carros-chineses-2042": {
    "secao": "economia",
-   "n_fontes": 2,
+   "n_fontes": 3,
    "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Trump sanciona lei que proíbe a venda de carros chineses nos EUA até 2042",
+     "url": "https://exame.com/mundo/trump-sanciona-lei-que-proibe-a-venda-de-carros-chineses-nos-eua-ate-2042/",
+     "hora": "31/12 09h24"
+    },
     {
      "veiculo": "Jovem Pan",
      "titulo": "Trump sanciona lei que proíbe venda de carros chineses nos EUA até 2042",
@@ -801,8 +841,14 @@
   },
   "rs-temporais-dois-mortos-porto-alegre-reveillon": {
    "secao": "brasil",
-   "n_fontes": 1,
+   "n_fontes": 2,
    "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Vídeo: palco do Réveillon de Porto Alegre desaba após ser atingidos por fortes ventos",
+     "url": "https://veja.abril.com.br/brasil/video-palco-do-reveillon-de-porto-alegre-desaba-apos-ser-atingidos-por-fortes-ventos/",
+     "hora": "31/12 09h28"
+    },
     {
      "veiculo": "ICL Notícias",
      "titulo": "RS: ciclone mata dois, deixa mais de 1,2 milhão sem luz e cancela Réveillon de Porto Alegre",
@@ -814,19 +860,18 @@
  },
  "novos_relatos": {
   "cuba-diaz-canel-inferno-invasao-eua": {
-   "n": 4,
-   "n_fontes": 4,
+   "n": 3,
+   "n_fontes": 3,
    "fontes": [
     "bbc",
     "cnn",
-    "g1",
-    "oglobo"
+    "g1"
    ],
-   "n_fontes_90min": 3,
+   "n_fontes_90min": 2,
    "ultima": "31/12 09h02",
    "ultima_iso": "2026-12-31T09:02-03:00",
    "pauta_atualizada_em": "2026-12-31T06:52-03:00",
-   "horas_sem_atualizar": 2.5,
+   "horas_sem_atualizar": 2.7,
    "principal": true,
    "manchetes": [
     {
@@ -834,12 +879,6 @@
      "titulo": "'Em Cuba, quem manda não é um homem só': partido, militares e família Castro sob pressão máxima dos EUA",
      "url": "https://www.bbc.com/portuguese/articles/cmy44l7llv49o?at_medium=RSS&at_campaign=rss",
      "hora": "31/12 09h02"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Avaliação da CIA conclui que drones de Cuba não conseguem chegar aos EUA e contradiz justificativa de Trump para ataques, diz CNN",
-     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/31/avaliacao-da-cia-conclui-que-drones-de-cuba-nao-conseguem-chegar-aos-eua-e-contradiz-justificativa-de-trump-para-ataques-diz-cnn.ghtml",
-     "hora": "31/12 08h49"
     },
     {
      "veiculo": "CNN Brasil",
@@ -852,39 +891,6 @@
      "titulo": "'Em Cuba, quem manda não é um homem só': partido, militares e família Castro sob pressão máxima dos EUA",
      "url": "https://g1.globo.com/mundo/noticia/2026/12/31/em-cuba-quem-manda-nao-e-um-homem-so-partido-militares-e-familia-castro-sob-pressao-maxima-dos-eua.ghtml",
      "hora": "31/12 07h19"
-    }
-   ]
-  },
-  "rio-calor-nivel-4-natal": {
-   "n": 3,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "31/12 07h00",
-   "ultima_iso": "2026-12-31T07:00-03:00",
-   "pauta_atualizada_em": "2026-12-30T06:52-03:00",
-   "horas_sem_atualizar": 26.5,
-   "principal": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Autor do Praça Onze Maravilha propõe um Rio com menos asfalto e mais árvores em meio à onda de calor",
-     "url": "https://oglobo.globo.com/blogs/ancelmo-gois/post/2026/12/autor-do-praca-onze-maravilha-propoe-um-rio-com-menos-asfalto-e-mais-arvores-em-meio-a-onda-de-calor.ghtml",
-     "hora": "31/12 07h00"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Calor intenso faz aumentar o número de mortes no Estado do Rio, diz secretaria",
-     "url": "https://oglobo.globo.com/rio/noticia/2026/12/31/calor-intenso-faz-aumentar-o-numero-de-mortes-no-estado-do-rio-diz-secretaria.ghtml",
-     "hora": "31/12 04h30"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Rio chega ao último dia do ano sob calor de 40°C e com milhares de imóveis sem luz",
-     "url": "https://oglobo.globo.com/rio/noticia/2026/12/31/rio-chega-ao-ultimo-dia-do-ano-sob-calor-de-40c-e-com-milhares-de-imoveis-sem-luz.ghtml",
-     "hora": "31/12 04h30"
     }
    ]
   },
@@ -901,7 +907,7 @@
    "ultima": "31/12 09h00",
    "ultima_iso": "2026-12-31T09:00-03:00",
    "pauta_atualizada_em": "2026-12-30T21:48-03:00",
-   "horas_sem_atualizar": 11.6,
+   "horas_sem_atualizar": 11.7,
    "principal": false,
    "manchetes": [
     {
@@ -940,7 +946,7 @@
    "ultima": "31/12 05h30",
    "ultima_iso": "2026-12-31T05:30-03:00",
    "pauta_atualizada_em": "2026-12-30T06:33-03:00",
-   "horas_sem_atualizar": 26.8,
+   "horas_sem_atualizar": 27.0,
    "principal": false,
    "manchetes": [
     {
@@ -961,7 +967,7 @@
    "ultima": "31/12 08h07",
    "ultima_iso": "2026-12-31T08:07-03:00",
    "pauta_atualizada_em": "2026-12-30T18:21-03:00",
-   "horas_sem_atualizar": 15.0,
+   "horas_sem_atualizar": 15.2,
    "principal": false,
    "manchetes": [
     {
@@ -984,7 +990,7 @@
    "ultima": "31/12 08h09",
    "ultima_iso": "2026-12-31T08:09-03:00",
    "pauta_atualizada_em": "2026-12-31T06:52-03:00",
-   "horas_sem_atualizar": 2.5,
+   "horas_sem_atualizar": 2.7,
    "principal": true,
    "manchetes": [
     {
@@ -1012,17 +1018,23 @@
    "n_fontes": 4,
    "fontes": [
     "cnn",
+    "ex",
     "g1",
-    "jp",
-    "oglobo"
+    "jp"
    ],
    "n_fontes_90min": 3,
-   "ultima": "31/12 09h10",
-   "ultima_iso": "2026-12-31T09:10-03:00",
+   "ultima": "31/12 09h24",
+   "ultima_iso": "2026-12-31T09:24-03:00",
    "pauta_atualizada_em": "2026-12-31T04:12-03:00",
-   "horas_sem_atualizar": 5.2,
+   "horas_sem_atualizar": 5.3,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Trump sanciona lei que proíbe a venda de carros chineses nos EUA até 2042",
+     "url": "https://exame.com/mundo/trump-sanciona-lei-que-proibe-a-venda-de-carros-chineses-nos-eua-ate-2042/",
+     "hora": "31/12 09h24"
+    },
     {
      "veiculo": "Jovem Pan",
      "titulo": "Trump sanciona lei que proíbe venda de carros chineses nos EUA até 2042",
@@ -1034,12 +1046,6 @@
      "titulo": "Trump sanciona lei de segurança aérea nos EUA após colisão fatal entre aeronaves",
      "url": "https://g1.globo.com/mundo/noticia/2026/12/31/trump-sanciona-lei-de-seguranca-aerea-nos-eua-apos-colisao-fatal-entre-aeronaves.ghtml",
      "hora": "31/12 09h04"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Trump sanciona lei que proíbe a entrada de carros chineses nos Estados Unidos",
-     "url": "https://oglobo.globo.com/economia/noticia/2026/12/31/trump-sanciona-lei-que-proibe-a-entrada-de-carros-chineses-nos-estados-unidos.ghtml",
-     "hora": "31/12 08h13"
     },
     {
      "veiculo": "CNN Brasil",
@@ -1059,7 +1065,7 @@
    "ultima": "31/12 08h01",
    "ultima_iso": "2026-12-31T08:01-03:00",
    "pauta_atualizada_em": "2026-12-31T00:29-03:00",
-   "horas_sem_atualizar": 8.9,
+   "horas_sem_atualizar": 9.0,
    "principal": false,
    "manchetes": [
     {
@@ -1080,7 +1086,7 @@
    "ultima": "31/12 07h41",
    "ultima_iso": "2026-12-31T07:41-03:00",
    "pauta_atualizada_em": "2026-12-31T05:59-03:00",
-   "horas_sem_atualizar": 3.4,
+   "horas_sem_atualizar": 3.5,
    "principal": false,
    "manchetes": [
     {
@@ -1102,7 +1108,7 @@
    "ultima": "31/12 09h12",
    "ultima_iso": "2026-12-31T09:12-03:00",
    "pauta_atualizada_em": "2026-12-30T23:11-03:00",
-   "horas_sem_atualizar": 10.2,
+   "horas_sem_atualizar": 10.3,
    "principal": false,
    "manchetes": [
     {
@@ -1585,7 +1591,7 @@
  "ultima_rodada": "2026-12-31T09:14-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
-  "CNN Brasil": "ok: 60 itens, 27 nas últimas 10 h",
+  "CNN Brasil": "ok: 60 itens, 29 nas últimas 10 h",
   "Agência Brasil": "ok: 10 itens, 5 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
@@ -1593,10 +1599,10 @@
   "g1 Economia": "ok: 100 itens, 9 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 17 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 2 nas últimas 10 h",
-  "ge": "ok: 100 itens, 66 nas últimas 10 h",
+  "ge": "ok: 100 itens, 67 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 4 nas últimas 10 h",
-  "Folha Mercado": "ok: 100 itens, 13 nas últimas 10 h",
-  "Folha Cotidiano": "ok: 100 itens, 8 nas últimas 10 h",
+  "Folha Mercado": "ok: 100 itens, 14 nas últimas 10 h",
+  "Folha Cotidiano": "ok: 100 itens, 9 nas últimas 10 h",
   "Folha Mundo": "ok: 100 itens, 3 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 3 nas últimas 10 h",
@@ -1608,10 +1614,10 @@
   "Estadão Economia": "ok: 20 itens, 2 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 1 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 5 nas últimas 10 h",
-  "O Globo": "ok: 100 itens, 100 nas últimas 10 h",
-  "Valor Econômico": "ok: 100 itens, 20 nas últimas 10 h",
+  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
+  "Valor Econômico": "ok: 100 itens, 21 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
-  "Veja": "ok: 20 itens, 12 nas últimas 10 h",
+  "Veja": "ok: 20 itens, 13 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 1 nas últimas 10 h",
   "DW Brasil": "ok: 52 itens, 4 nas últimas 10 h",
   "Gazeta do Povo República": "ok: 40 itens, 4 nas últimas 10 h",
