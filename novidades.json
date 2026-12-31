@@ -1,47 +1,49 @@
 {
- "gerado": "2026-12-31T15:07-03:00",
+ "gerado": "2026-12-31T15:18-03:00",
  "desde": "2026-12-31T14:38-03:00",
- "feed_atualizado_em": "2026-12-31T14:52:00-03:00",
+ "feed_atualizado_em": "2026-12-31T15:14:00-03:00",
  "resumo": {
-  "manchetes": 50,
+  "manchetes": 72,
   "assuntos_novos_relevantes": 0,
-  "assuntos_novos": 50,
-  "pautas_com_novidade": 0,
+  "assuntos_novos": 68,
+  "pautas_com_novidade": 2,
   "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 12,
-  "acionar_itens": 1,
-  "ja_avaliados": 2
+  "pautas_com_relatos": 14,
+  "acionar_itens": 0,
+  "ja_avaliados": 3
  },
- "acionar": true,
- "acionar_motivo": "pauta principal desoneracao-gasolina-prorrogada-31-janeiro-2027 sem atualização há 4.3 h e 2 veículos com relatos novos",
- "acionar_itens": [
-  {
-   "tipo": "pauta",
-   "pid": "desoneracao-gasolina-prorrogada-31-janeiro-2027",
-   "titulo": "Desoneração da gasolina é prorrogada até 31 de janeiro, com novo valor",
-   "n_fontes": 2,
-   "motivo": "pauta principal desoneracao-gasolina-prorrogada-31-janeiro-2027 sem atualização há 4.3 h e 2 veículos com relatos novos",
-   "acao": "atualiza: desoneracao-gasolina-prorrogada-31-janeiro-2027",
-   "manchetes": [
-    {
-     "veiculo": "Agência Brasil",
-     "titulo": "Desoneração da gasolina é prorrogada até 31 de janeiro, com novo valor",
-     "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/desoneracao-da-gasolina-e-prorrogada-ate-31-de-janeiro-com-novo-valor",
-     "hora": "31/12 11h52",
-     "lide": "O desconto, que antes era de R$ 0,89 por litro de gasolina A, passa a ser agora de R$ 0,79 por litro."
-    },
-    {
-     "veiculo": "Gazeta do Povo República",
-     "titulo": "Governo Lula reduz desconto na gasolina e mantém desoneração até janeiro",
-     "url": "https://www.gazetadopovo.com.br/republica/governo-lula-reduz-desconto-na-gasolina-e-mantem-desoneracao-ate-janeiro/",
-     "hora": "31/12 11h04",
-     "lide": "A redução do desconto na gasolina terá impacto fiscal de R$ 1,78 bilhão. Subsídios aos combustíveis já custaram cerca de R$ 75 bilhões."
-    }
-   ]
-  }
- ],
+ "acionar": false,
+ "acionar_motivo": "nada novo que acione (68 assuntos fora do feed, 14 pautas com relatos, 3 já vistos por uma rodada)",
+ "acionar_itens": [],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
+  {
+   "assunto": "Gleisi relata cirurgia para retirar tumor do intestino: \"Correu tudo bem\"",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "met",
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Gleisi relata cirurgia para retirar tumor do intestino: \"Correu tudo bem\"",
+     "url": "https://www.metropoles.com/brasil/gleisi-relata-cirurgia-para-retirar-tumor-do-intestino-correu-tudo-bem",
+     "hora": "31/12 15h06"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "'Tive de fazer uma cirurgia de emergência': Gleisi anuncia retirada de tumor e retorno à atividade política",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/12/31/tive-de-fazer-uma-cirurgia-de-emergencia-gleisi-anuncia-retirada-de-tumor-e-retorno-a-atividade-politica.ghtml",
+     "hora": "31/12 14h51"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-31T15:06-03:00"
+  },
   {
    "assunto": "A 997 metros de altitude, esta cidade mineira cercada de café é a porta do terceiro pico mais alto do Brasil, onde se sobe de madrugada para ver o sol nascer acima das nuvens",
    "secao": null,
@@ -83,6 +85,26 @@
    "ultima_iso": "2026-12-31T15:00-03:00"
   },
   {
+   "assunto": "Ao menos 60 fundos com R$ 38 bi foram usados em esquemas criminosos, diz Receita",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "folha"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "Ao menos 60 fundos com R$ 38 bi foram usados em esquemas criminosos, diz Receita",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/ao-menos-60-fundos-com-r-38-bi-foram-usados-em-esquemas-criminosos-diz-receita.shtml",
+     "hora": "31/12 15h07"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T15:07-03:00"
+  },
+  {
    "assunto": "App da Caixa sai do ar no último dia de apostas da Mega da Virada",
    "secao": null,
    "n_fontes": 1,
@@ -102,6 +124,26 @@
    "n_fontes_90min": 0,
    "ultima_iso": "2026-12-31T15:00-03:00",
    "lixo": true
+  },
+  {
+   "assunto": "Após Natal sem luz, moradores do RS devem passar virada do ano também no escuro",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Após Natal sem luz, moradores do RS devem passar virada do ano também no escuro",
+     "url": "https://g1.globo.com/rs/rio-grande-do-sul/noticia/2026/12/31/natal-sem-luz-moradores-rs-virada-do-ano-2026-2027.ghtml",
+     "hora": "31/12 15h09"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T15:09-03:00"
   },
   {
    "assunto": "Athletic se despede de 20 jogadores no último dia de 2026; veja lista de saídas",
@@ -144,6 +186,46 @@
    "ultima_iso": "2026-12-31T14:53-03:00"
   },
   {
+   "assunto": "Britânico Tyson Fury é o boxeador com maior faturamento em 2026: R$ 697 milhões",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "im"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Britânico Tyson Fury é o boxeador com maior faturamento em 2026: R$ 697 milhões",
+     "url": "https://www.infomoney.com.br/business/britanico-tyson-fury-e-o-boxeador-com-maior-faturamento-em-2026-r-697-milhoes/",
+     "hora": "31/12 15h15"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T15:15-03:00"
+  },
+  {
+   "assunto": "Busca pela imortalidade deu origem aos fogos de artifício",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1 Mundo",
+     "titulo": "Busca pela imortalidade deu origem aos fogos de artifício",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/31/busca-pela-imortalidade-deu-origem-aos-fogos-de-artificio.ghtml",
+     "hora": "31/12 15h13"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T15:13-03:00"
+  },
+  {
    "assunto": "Chile reconhece Rondônia como área livre de febre aftosa sem vacinação e peste suína clássica",
    "secao": "mundo",
    "n_fontes": 1,
@@ -162,6 +244,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-31T15:03-03:00"
+  },
+  {
+   "assunto": "Come até 14 horas por dia, nasce menor que um celular e tem um dedo que não é dedo: o urso que quase vive de uma planta só",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Come até 14 horas por dia, nasce menor que um celular e tem um dedo que não é dedo: o urso que quase vive de uma planta só",
+     "url": "https://oantagonista.com.br/mundo/come-ate-14-horas-por-dia-nasce-menor-que-um-celular-e-tem-um-dedo-que-nao-e-dedo-o-urso-que-quase-vive-de-uma-planta-so/",
+     "hora": "31/12 15h13"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T15:13-03:00"
   },
   {
    "assunto": "Comedouro elevado é melhor para cães e gatos? Veja quando usar",
@@ -205,6 +307,26 @@
    "lixo": true
   },
   {
+   "assunto": "Corpo de homem é encontrado em tanque na zona rural de Lagarto",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Corpo de homem é encontrado em tanque na zona rural de Lagarto",
+     "url": "https://g1.globo.com/se/sergipe/noticia/2026/12/31/corpo-de-homem-e-encontrado-em-tanque-na-zona-rural-de-lagarto.ghtml",
+     "hora": "31/12 15h07"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T15:07-03:00"
+  },
+  {
    "assunto": "Corredor participa da São Silvestre para homenagear pai morto e pede namorada em casamento durante corrida",
    "secao": null,
    "n_fontes": 1,
@@ -243,6 +365,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-31T14:44-03:00"
+  },
+  {
+   "assunto": "Cuba intensifica pressão sobre jornalistas independentes",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Cuba intensifica pressão sobre jornalistas independentes",
+     "url": "https://revistaoeste.com/imprensa/cuba-intensifica-pressao-sobre-jornalistas-independentes/",
+     "hora": "31/12 15h09"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T15:09-03:00"
   },
   {
    "assunto": "De terremotos a avalanches: desastres deixaram milhares de vítimas em 2026",
@@ -285,6 +427,26 @@
    "ultima_iso": "2026-12-31T14:53-03:00"
   },
   {
+   "assunto": "Dono de loja salta de prédio para escapar de fumaça durante incêndio em Sorriso (MT)",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Dono de loja salta de prédio para escapar de fumaça durante incêndio em Sorriso (MT)",
+     "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/31/dono-de-loja-salta-de-predio-para-escapar-de-fumaca-durante-incendio-em-sorriso-mt.ghtml",
+     "hora": "31/12 15h10"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T15:10-03:00"
+  },
+  {
    "assunto": "Duas praias brasileiras estão entre as 50 melhores do mundo; veja ranking",
    "secao": null,
    "n_fontes": 1,
@@ -303,6 +465,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-31T14:50-03:00"
+  },
+  {
+   "assunto": "Dívidas do MEI serão perdoadas automaticamente a partir desta sexta",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "icl"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Dívidas do MEI serão perdoadas automaticamente a partir desta sexta",
+     "url": "https://iclnoticias.com.br/dividas-do-mei-serao-perdoadas/",
+     "hora": "31/12 15h17"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T15:17-03:00"
   },
   {
    "assunto": "Endrick fratura metatarso e pode desfalcar o Real Madrid por até seis meses",
@@ -425,228 +607,52 @@
    "ultima_iso": "2026-12-31T14:49-03:00"
   },
   {
-   "assunto": "Frota de veículos elétricos cresce 393% em um ano no RN, aponta Detran",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Frota de veículos elétricos cresce 393% em um ano no RN, aponta Detran",
-     "url": "https://g1.globo.com/rn/rio-grande-do-norte/noticia/2026/12/31/frota-de-veiculos-eletricos-cresce-393percent-em-um-ano-no-rn-aponta-detran.ghtml",
-     "hora": "31/12 14h45"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T14:45-03:00"
-  },
-  {
-   "assunto": "Gleisi relata cirurgia para retirar tumor do intestino: \"Correu tudo bem\"",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Gleisi relata cirurgia para retirar tumor do intestino: \"Correu tudo bem\"",
-     "url": "https://www.metropoles.com/brasil/gleisi-relata-cirurgia-para-retirar-tumor-do-intestino-correu-tudo-bem",
-     "hora": "31/12 15h06"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T15:06-03:00"
-  },
-  {
-   "assunto": "Governo de SP autoriza uso de climatizadores em hospitais devido a onda de calor",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "cnn"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Governo de SP autoriza uso de climatizadores em hospitais devido a onda de calor",
-     "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/governo-de-sp-autoriza-uso-de-climatizadores-em-hospitais-devido-a-onda-de-calor/",
-     "hora": "31/12 14h56"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T14:56-03:00"
-  },
-  {
-   "assunto": "Hugo Motta pede proteção policial para Anielle Franco após ameaças",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "p360"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Poder360",
-     "titulo": "Hugo Motta pede proteção policial para Anielle Franco após ameaças",
-     "url": "https://www.poder360.com.br/poder-brasil/hugo-motta-pede-protecao-policial-para-anielle-franco-apos-ameacas/",
-     "hora": "31/12 15h02"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T15:02-03:00"
-  },
-  {
-   "assunto": "Irã diz estar pronto para nova guerra enquanto Trump avalia retomar ataques",
+   "assunto": "França suspende site de emissão de documentos de identidade após ataque cibernético",
    "secao": "mundo",
    "n_fontes": 1,
    "fontes": [
-    "valor"
+    "oglobo"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Valor Econômico",
-     "titulo": "Irã diz estar pronto para nova guerra enquanto Trump avalia retomar ataques",
-     "url": "https://valor.globo.com/mundo/noticia/2026/12/31/ir-diz-estar-pronto-para-nova-guerra-enquanto-trump-avalia-retomar-ataques.ghtml",
-     "hora": "31/12 14h53"
+     "veiculo": "O Globo",
+     "titulo": "França suspende site de emissão de documentos de identidade após ataque cibernético",
+     "url": "https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/31/franca-suspende-site-de-emissao-de-documentos-de-identidade-apos-ataque-cibernetico.ghtml",
+     "hora": "31/12 14h43"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T14:53-03:00",
-   "pid_provavel": "trump-avalia-nova-rodada-ataques-ira"
-  },
-  {
-   "assunto": "Janeiro terá calor acima da média e chuva irregular no Brasil, prevê Inmet",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "cnn"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Janeiro terá calor acima da média e chuva irregular no Brasil, prevê Inmet",
-     "url": "https://www.cnnbrasil.com.br/nacional/brasil/janeiro-tera-calor-acima-da-media-e-chuva-irregular-no-brasil-preve-inmet/",
-     "hora": "31/12 14h46"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T14:46-03:00"
-  },
-  {
-   "assunto": "Jornalista panamenho opina sobre Carlos Hernández, aposta do CRB para 2027; assista",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Jornalista panamenho opina sobre Carlos Hernández, aposta do CRB para 2027; assista",
-     "url": "https://ge.globo.com/al/futebol/times/crb/noticia/2026/12/31/jornalista-panamenho-opina-sobre-carlos-hernandez-aposta-do-crb-para-2027-assista.ghtml",
-     "hora": "31/12 14h47"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T14:47-03:00"
-  },
-  {
-   "assunto": "Lula empodera centrão no quarto mandato e entrega comando de 11 ministérios",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "cnn"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Lula empodera centrão no quarto mandato e entrega comando de 11 ministérios",
-     "url": "https://www.cnnbrasil.com.br/politica/lula-empodera-centrao-no-quarto-mandato-e-entrega-comando-de-11-ministerios/",
-     "hora": "31/12 14h47"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T14:47-03:00"
-  },
-  {
-   "assunto": "Lula recebe saraivada de críticas na internet após escantear Marina Silva e chamá-la de ‘cansada’",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "estadao"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Estadão Política",
-     "titulo": "Lula recebe saraivada de críticas na internet após escantear Marina Silva e chamá-la de ‘cansada’",
-     "url": "https://www.estadao.com.br/politica/lula-recebe-saraivada-de-criticas-na-internet-apos-escantear-marina-silva-e-chama-la-de-cansada/",
-     "hora": "31/12 14h57"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T14:57-03:00"
-  },
-  {
-   "assunto": "Marinha suspende passeios de barco em Arraial do Cabo após acidente de Diógenes em Búzios",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "estadao"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Estadão Brasil",
-     "titulo": "Marinha suspende passeios de barco em Arraial do Cabo após acidente de Diógenes em Búzios",
-     "url": "https://www.estadao.com.br/brasil/marinha-suspende-passeios-de-barco-em-arraial-do-cabo-apos-acidente-de-diogenes-em-buzios-npr/",
-     "hora": "31/12 14h58"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T14:58-03:00"
-  },
-  {
-   "assunto": "Milei usa IA para manipular foto com Trump e vira piada nas redes sociais",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "icl"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ICL Notícias",
-     "titulo": "Milei usa IA para manipular foto com Trump e vira piada nas redes sociais",
-     "url": "https://iclnoticias.com.br/milei-usa-ia-para-manipular-foto-com-trump/",
-     "hora": "31/12 14h41"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T14:41-03:00"
+   "ultima_iso": "2026-12-31T14:43-03:00"
   }
  ],
- "em_pautas": {},
+ "em_pautas": {
+  "rs-temporais-dois-mortos-porto-alegre-reveillon": {
+   "secao": "brasil",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Temporais no RS deixam mais de 1,2 milhão sem energia",
+     "url": "https://revistaoeste.com/brasil/temporais-no-rs-deixam-mais-de-12-milhao-sem-energia/",
+     "hora": "31/12 15h10"
+    }
+   ]
+  },
+  "reforma-tributaria-adiamento-pedido": {
+   "secao": "economia",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Reforma tributária terá cobrança adiada para março de 2027",
+     "url": "https://oantagonista.com.br/economia/reforma-tributaria-tera-cobranca-adiada-para-marco-de-2027/",
+     "hora": "31/12 15h17"
+    }
+   ]
+  }
+ },
  "novos_relatos": {
   "caso-master": {
    "n": 1,
@@ -658,7 +664,7 @@
    "ultima": "31/12 13h55",
    "ultima_iso": "2026-12-31T13:55-03:00",
    "pauta_atualizada_em": "2026-12-30T14:52-03:00",
-   "horas_sem_atualizar": 24.3,
+   "horas_sem_atualizar": 24.4,
    "principal": false,
    "manchetes": [
     {
@@ -679,7 +685,7 @@
    "ultima": "31/12 13h46",
    "ultima_iso": "2026-12-31T13:46-03:00",
    "pauta_atualizada_em": "2026-12-31T06:52-03:00",
-   "horas_sem_atualizar": 8.3,
+   "horas_sem_atualizar": 8.4,
    "principal": true,
    "manchetes": [
     {
@@ -691,10 +697,9 @@
    ]
   },
   "cuba-diaz-canel-inferno-invasao-eua": {
-   "n": 8,
-   "n_fontes": 5,
+   "n": 7,
+   "n_fontes": 4,
    "fontes": [
-    "bbc",
     "estadao",
     "folha",
     "g1",
@@ -704,7 +709,7 @@
    "ultima": "31/12 12h32",
    "ultima_iso": "2026-12-31T12:32-03:00",
    "pauta_atualizada_em": "2026-12-31T06:52-03:00",
-   "horas_sem_atualizar": 8.3,
+   "horas_sem_atualizar": 8.4,
    "principal": true,
    "manchetes": [
     {
@@ -757,7 +762,7 @@
    "ultima": "31/12 13h23",
    "ultima_iso": "2026-12-31T13:23-03:00",
    "pauta_atualizada_em": "2026-12-30T06:52-03:00",
-   "horas_sem_atualizar": 32.3,
+   "horas_sem_atualizar": 32.4,
    "principal": false,
    "manchetes": [
     {
@@ -780,6 +785,27 @@
     }
    ]
   },
+  "reforma-tributaria-adiamento-pedido": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "31/12 15h17",
+   "ultima_iso": "2026-12-31T15:17-03:00",
+   "pauta_atualizada_em": "2026-12-29T06:52-03:00",
+   "horas_sem_atualizar": 56.4,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Reforma tributária terá cobrança adiada para março de 2027",
+     "url": "https://oantagonista.com.br/economia/reforma-tributaria-tera-cobranca-adiada-para-marco-de-2027/",
+     "hora": "31/12 15h17"
+    }
+   ]
+  },
   "gilmar-tcdf-penduricalhos-15-dias": {
    "n": 1,
    "n_fontes": 1,
@@ -790,7 +816,7 @@
    "ultima": "31/12 13h44",
    "ultima_iso": "2026-12-31T13:44-03:00",
    "pauta_atualizada_em": "2026-12-29T10:31-03:00",
-   "horas_sem_atualizar": 52.6,
+   "horas_sem_atualizar": 52.8,
    "principal": false,
    "manchetes": [
     {
@@ -812,7 +838,7 @@
    "ultima": "31/12 11h00",
    "ultima_iso": "2026-12-31T11:00-03:00",
    "pauta_atualizada_em": "2026-12-30T21:48-03:00",
-   "horas_sem_atualizar": 17.3,
+   "horas_sem_atualizar": 17.5,
    "principal": false,
    "manchetes": [
     {
@@ -839,7 +865,7 @@
    "ultima": "31/12 10h38",
    "ultima_iso": "2026-12-31T10:38-03:00",
    "pauta_atualizada_em": "2026-12-30T06:33-03:00",
-   "horas_sem_atualizar": 32.6,
+   "horas_sem_atualizar": 32.8,
    "principal": false,
    "manchetes": [
     {
@@ -860,7 +886,7 @@
    "ultima": "31/12 11h44",
    "ultima_iso": "2026-12-31T11:44-03:00",
    "pauta_atualizada_em": "2026-12-30T18:21-03:00",
-   "horas_sem_atualizar": 20.8,
+   "horas_sem_atualizar": 21.0,
    "principal": false,
    "manchetes": [
     {
@@ -872,12 +898,10 @@
    ]
   },
   "trump-sanciona-lei-carros-chineses-2042": {
-   "n": 5,
-   "n_fontes": 5,
+   "n": 3,
+   "n_fontes": 3,
    "fontes": [
     "bbc",
-    "g1",
-    "oeste",
     "valor",
     "veja"
    ],
@@ -885,7 +909,7 @@
    "ultima": "31/12 13h44",
    "ultima_iso": "2026-12-31T13:44-03:00",
    "pauta_atualizada_em": "2026-12-31T04:12-03:00",
-   "horas_sem_atualizar": 10.9,
+   "horas_sem_atualizar": 11.1,
    "principal": true,
    "manchetes": [
     {
@@ -893,12 +917,6 @@
      "titulo": "Por que Trump assinou lei que proíbe venda de carros chineses nos EUA até 2042",
      "url": "https://www.bbc.com/portuguese/articles/cmjeewkpkdd2o?at_medium=RSS&at_campaign=rss",
      "hora": "31/12 13h44"
-    },
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "EUA sancionam lei que proíbe importação de carros chineses",
-     "url": "https://revistaoeste.com/mundo/eua-sancionam-lei-que-proibe-importacao-de-carros-chineses/",
-     "hora": "31/12 13h35"
     },
     {
      "veiculo": "Veja",
@@ -911,12 +929,27 @@
      "titulo": "Trump sanciona lei que proíbe carros chineses nos EUA ao menos até 2042",
      "url": "https://valor.globo.com/empresas/noticia/2026/12/31/trump-sanciona-lei-que-probe-carros-chineses-nos-eua-ao-menos-at-2042.ghtml",
      "hora": "31/12 11h24"
-    },
+    }
+   ]
+  },
+  "rs-temporais-dois-mortos-porto-alegre-reveillon": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "oeste"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "31/12 15h10",
+   "ultima_iso": "2026-12-31T15:10-03:00",
+   "pauta_atualizada_em": "2026-12-31T14:48-03:00",
+   "horas_sem_atualizar": 0.5,
+   "principal": false,
+   "manchetes": [
     {
-     "veiculo": "g1 Mundo",
-     "titulo": "Trump sanciona lei de segurança aérea após pior acidente de avião nos EUA em mais de 20 anos",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/31/trump-sanciona-lei-de-seguranca-aerea-nos-eua-apos-colisao-fatal-entre-aeronaves.ghtml",
-     "hora": "31/12 09h04"
+     "veiculo": "Revista Oeste",
+     "titulo": "Temporais no RS deixam mais de 1,2 milhão sem energia",
+     "url": "https://revistaoeste.com/brasil/temporais-no-rs-deixam-mais-de-12-milhao-sem-energia/",
+     "hora": "31/12 15h10"
     }
    ]
   },
@@ -931,7 +964,7 @@
    "ultima": "31/12 11h52",
    "ultima_iso": "2026-12-31T11:52-03:00",
    "pauta_atualizada_em": "2026-12-31T10:48-03:00",
-   "horas_sem_atualizar": 4.3,
+   "horas_sem_atualizar": 4.5,
    "principal": true,
    "manchetes": [
     {
@@ -949,16 +982,17 @@
    ]
   },
   "trump-tarifa-cobre-refinado-15-por-cento-2027": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
-    "ab"
+    "ab",
+    "oglobo"
    ],
    "n_fontes_90min": 1,
    "ultima": "31/12 12h46",
    "ultima_iso": "2026-12-31T12:46-03:00",
    "pauta_atualizada_em": "2026-12-31T10:48-03:00",
-   "horas_sem_atualizar": 4.3,
+   "horas_sem_atualizar": 4.5,
    "principal": false,
    "manchetes": [
     {
@@ -966,6 +1000,12 @@
      "titulo": "Trump impõe tarifa de 15% sobre importações de cobre refinado",
      "url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/trump-impoe-tarifa-de-15-sobre-importacoes-de-cobre-refinado",
      "hora": "31/12 12h46"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Aéreas americanas pedem que Trump não aplique tarifas sobre aviões brasileiros, diz agência Reuters",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/31/aereas-americanas-pedem-que-trump-nao-aplique-tarifas-sobre-avioes-brasileiros-diz-agencia-reuters.ghtml",
+     "hora": "31/12 11h04"
     }
    ]
   },
@@ -979,7 +1019,7 @@
    "ultima": "31/12 13h51",
    "ultima_iso": "2026-12-31T13:51-03:00",
    "pauta_atualizada_em": "2026-12-31T13:51-03:00",
-   "horas_sem_atualizar": 1.3,
+   "horas_sem_atualizar": 1.5,
    "principal": false,
    "manchetes": [
     {
@@ -1307,12 +1347,20 @@
    ],
    "n_fontes": 4,
    "em": "2026-12-31T14:46-03:00"
+  },
+  {
+   "tipo": "pauta",
+   "pid": "desoneracao-gasolina-prorrogada-31-janeiro-2027",
+   "id": null,
+   "chave": null,
+   "n_fontes": 2,
+   "em": "2026-12-31T15:07-03:00"
   }
  ],
- "breves_no_feed": 39,
+ "breves_no_feed": 31,
  "breves_faltam": 0,
  "breves_sugeridas": [],
- "ultima_rodada": "2026-12-31T14:52-03:00",
+ "ultima_rodada": "2026-12-31T15:14-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
   "CNN Brasil": "ok: 60 itens, 60 nas últimas 10 h",
@@ -1320,14 +1368,14 @@
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
   "g1 Política": "ok: 100 itens, 5 nas últimas 10 h",
-  "g1 Economia": "ok: 100 itens, 4 nas últimas 10 h",
+  "g1 Economia": "ok: 100 itens, 2 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 19 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 2 nas últimas 10 h",
   "ge": "ok: 100 itens, 100 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 9 nas últimas 10 h",
-  "Folha Mercado": "ok: 100 itens, 11 nas últimas 10 h",
-  "Folha Cotidiano": "ok: 100 itens, 19 nas últimas 10 h",
-  "Folha Mundo": "ok: 100 itens, 6 nas últimas 10 h",
+  "Folha Mercado": "ok: 100 itens, 12 nas últimas 10 h",
+  "Folha Cotidiano": "ok: 100 itens, 18 nas últimas 10 h",
+  "Folha Mundo": "ok: 100 itens, 7 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 3 nas últimas 10 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 10 h",
@@ -1338,14 +1386,14 @@
   "Estadão Economia": "ok: 20 itens, 9 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 4 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 6 nas últimas 10 h",
-  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
-  "Valor Econômico": "ok: 100 itens, 56 nas últimas 10 h",
+  "O Globo": "ok: 100 itens, 94 nas últimas 10 h",
+  "Valor Econômico": "ok: 100 itens, 57 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 3 nas últimas 10 h",
   "DW Brasil": "ok: 51 itens, 8 nas últimas 10 h",
   "Gazeta do Povo República": "ok: 45 itens, 9 nas últimas 10 h",
-  "Gazeta do Povo Economia": "ok: 24 itens, 3 nas últimas 10 h",
+  "Gazeta do Povo Economia": "ok: 24 itens, 4 nas últimas 10 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 10 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 10 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
