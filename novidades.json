@@ -1,28 +1,80 @@
 {
- "gerado": "2026-12-31T18:17-03:00",
+ "gerado": "2026-12-31T18:27-03:00",
  "desde": "2026-12-31T14:38-03:00",
  "feed_atualizado_em": "2026-12-31T17:27:00-03:00",
  "resumo": {
-  "manchetes": 336,
-  "assuntos_novos_relevantes": 10,
-  "assuntos_novos": 256,
-  "pautas_com_novidade": 9,
+  "manchetes": 237,
+  "assuntos_novos_relevantes": 9,
+  "assuntos_novos": 171,
+  "pautas_com_novidade": 8,
   "pautas_com_novidade_3_fontes": 0,
-  "pautas_com_relatos": 13,
-  "acionar_itens": 0,
+  "pautas_com_relatos": 12,
+  "acionar_itens": 1,
   "ja_avaliados": 4
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (256 assuntos fora do feed, 13 pautas com relatos, 4 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 6 veículos em 90 min (sem seção)",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Vorcaro recebe alta hospitalar e retorna à Papudinha",
+   "secao": null,
+   "n_fontes": 7,
+   "motivo": "assunto novo: 6 veículos em 90 min (sem seção)",
+   "chave": [
+    "abdominais",
+    "alta",
+    "brasilia",
+    "daniel",
+    "dores",
+    "espera",
+    "exames",
+    "hospital",
+    "hospitalar",
+    "internacao",
+    "internado",
+    "papudinha",
+    "passara",
+    "recebe",
+    "retorna",
+    "virada",
+    "volta",
+    "voltara",
+    "vorcaro"
+   ],
+   "pid_provavel": "caso-master",
+   "acao": "atualiza: caso-master (provável; confira que é o mesmo assunto)",
+   "manchetes": [
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Vorcaro recebe alta hospitalar e retorna à Papudinha",
+     "url": "https://www.gazetadopovo.com.br/republica/vorcaro-recebe-alta-hospitalar-e-retorna-a-papudinha/",
+     "hora": "31/12 18h15",
+     "lide": "Daniel Vorcaro recebeu alta hospitalar nesta quinta (31) e retorna à prisão, onde aguardará o resultado de uma biópsia."
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Daniel Vorcaro tem alta hospitalar depois de ser internado com dores abdominais",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/12/31/daniel-vorcaro-tem-alta-hospitalar-depois-de-ser-internado-com-dores-abdominais.ghtml",
+     "hora": "31/12 18h12",
+     "lide": "Vorcaro está preso preventivamente desde março deste ano. Ele já retornou para a Papudinha"
+    },
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Vorcaro recebe alta hospitalar e retorna à Papudinha",
+     "url": "https://oantagonista.com.br/brasil/vorcaro-recebe-alta-hospitalar-e-retorna-a-papudinha/",
+     "hora": "31/12 18h07"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Gleisi anuncia retirada de tumor no intestino",
+   "assunto": "Gleisi diz que tirou tumor do intestino e que encerrou quimioterapia",
    "secao": "politica",
-   "n_fontes": 13,
+   "n_fontes": 12,
    "fontes": [
-    "cc",
     "cnn",
     "estadao",
     "folha",
@@ -40,12 +92,6 @@
    "relevante": true,
    "manchetes": [
     {
-     "veiculo": "CartaCapital",
-     "titulo": "Gleisi anuncia retirada de tumor no intestino",
-     "url": "https://www.cartacapital.com.br/cartaexpressa/gleisi-anuncia-retirada-de-tumor-no-intestino/",
-     "hora": "31/12 18h13"
-    },
-    {
      "veiculo": "ICL Notícias",
      "titulo": "Gleisi diz que tirou tumor do intestino e que encerrou quimioterapia",
      "url": "https://iclnoticias.com.br/gleisi-diz-que-tirou-tumor-do-intestino/",
@@ -62,17 +108,67 @@
      "titulo": "Gleisi revela retirada de tumor no intestino e diz estar ‘de volta à ativa’",
      "url": "https://valor.globo.com/politica/noticia/2026/12/31/gleisi-revela-retirada-de-tumor-no-intestino-e-diz-estar-de-volta-ativa.ghtml",
      "hora": "31/12 17h12"
+    },
+    {
+     "veiculo": "Veja",
+     "titulo": "Antes de retorno à Esplanada, Gleisi revela retirada de tumor no intestino",
+     "url": "https://veja.abril.com.br/politica/antes-de-retorno-a-esplanada-gleisi-revela-retirada-de-tumor-no-intestino/",
+     "hora": "31/12 17h06"
     }
    ],
    "n_fontes_90min": 11,
-   "ultima_iso": "2026-12-31T18:13-03:00"
+   "ultima_iso": "2026-12-31T17:23-03:00"
+  },
+  {
+   "assunto": "Vorcaro recebe alta hospitalar e retorna à Papudinha",
+   "secao": null,
+   "n_fontes": 7,
+   "fontes": [
+    "antag",
+    "cnn",
+    "gp",
+    "met",
+    "oglobo",
+    "valor",
+    "veja"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Gazeta do Povo República",
+     "titulo": "Vorcaro recebe alta hospitalar e retorna à Papudinha",
+     "url": "https://www.gazetadopovo.com.br/republica/vorcaro-recebe-alta-hospitalar-e-retorna-a-papudinha/",
+     "hora": "31/12 18h15"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Daniel Vorcaro tem alta hospitalar depois de ser internado com dores abdominais",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/12/31/daniel-vorcaro-tem-alta-hospitalar-depois-de-ser-internado-com-dores-abdominais.ghtml",
+     "hora": "31/12 18h12"
+    },
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Vorcaro recebe alta hospitalar e retorna à Papudinha",
+     "url": "https://oantagonista.com.br/brasil/vorcaro-recebe-alta-hospitalar-e-retorna-a-papudinha/",
+     "hora": "31/12 18h07"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Vorcaro tem alta e voltará para a Papudinha após internação em Brasília",
+     "url": "https://valor.globo.com/financas/noticia/2026/12/31/vorcaro-tem-alta-e-voltar-para-a-papudinha-aps-internao-em-braslia.ghtml",
+     "hora": "31/12 18h01"
+    }
+   ],
+   "n_fontes_90min": 6,
+   "ultima_iso": "2026-12-31T18:15-03:00",
+   "pid_provavel": "caso-master"
   },
   {
    "assunto": "Jorge Viana promete não retroceder na política ambiental de Marina",
    "secao": "politica",
-   "n_fontes": 5,
+   "n_fontes": 7,
    "fontes": [
-    "cc",
     "estadao",
     "folha",
     "icl",
@@ -94,81 +190,16 @@
      "hora": "31/12 17h17"
     },
     {
-     "veiculo": "CartaCapital",
-     "titulo": "Jorge Viana pretende conversar com Marina: ‘Espero que ela seja minha conselheira’",
-     "url": "https://www.cartacapital.com.br/politica/jorge-viana-pretende-conversar-com-marina-espero-que-ela-seja-minha-conselheira/",
-     "hora": "31/12 16h42"
+     "veiculo": "Estadão Política",
+     "titulo": "Novo ministro do Meio Ambiente elogia Marina Silva após Lula ser criticado por escolha para a pasta",
+     "url": "https://www.estadao.com.br/politica/novo-ministro-do-meio-ambiente-elogia-marina-silva-apos-lula-ser-criticado-por-escolha-para-a-pasta-npr/",
+     "hora": "31/12 16h48"
     },
     {
      "veiculo": "Folha Cotidiano",
      "titulo": "Jorge Viana diz que não vai retroceder política ambiental após críticas a Lula por dispensar Marina",
      "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/ambiente/2026/12/jorge-viana-diz-que-nao-vai-retroceder-politica-ambiental-apos-criticas-a-lula-por-dispensar-marina.shtml",
      "hora": "31/12 16h37"
-    }
-   ],
-   "n_fontes_90min": 4,
-   "ultima_iso": "2026-12-31T18:02-03:00"
-  },
-  {
-   "assunto": "Vorcaro recebe alta hospitalar e retorna à Papudinha",
-   "secao": null,
-   "n_fontes": 5,
-   "fontes": [
-    "antag",
-    "cnn",
-    "met",
-    "valor",
-    "veja"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Vorcaro recebe alta hospitalar e retorna à Papudinha",
-     "url": "https://oantagonista.com.br/brasil/vorcaro-recebe-alta-hospitalar-e-retorna-a-papudinha/",
-     "hora": "31/12 18h07"
-    },
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Vorcaro tem alta e voltará para a Papudinha após internação em Brasília",
-     "url": "https://valor.globo.com/financas/noticia/2026/12/31/vorcaro-tem-alta-e-voltar-para-a-papudinha-aps-internao-em-braslia.ghtml",
-     "hora": "31/12 18h01"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Daniel Vorcaro recebe alta hospitalar e volta para a Papudinha",
-     "url": "https://www.cnnbrasil.com.br/politica/daniel-vorcaro-recebe-alta-hospitalar-nesta-quinta-feira-31/",
-     "hora": "31/12 17h45"
-    },
-    {
-     "veiculo": "Veja",
-     "titulo": "Daniel Vorcaro tem alta hospitalar e passará virada do ano na Papudinha",
-     "url": "https://veja.abril.com.br/politica/daniel-vorcaro-tem-alta-hospitalar-e-passara-virada-do-ano-na-papudinha/",
-     "hora": "31/12 16h52"
-    }
-   ],
-   "n_fontes_90min": 4,
-   "ultima_iso": "2026-12-31T18:07-03:00"
-  },
-  {
-   "assunto": "Novo ministro do Meio Ambiente elogia Marina Silva após Lula ser criticado por escolha para a pasta",
-   "secao": "politica",
-   "n_fontes": 4,
-   "fontes": [
-    "cnn",
-    "estadao",
-    "g1",
-    "oglobo"
-   ],
-   "ja_e_breve": true,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "Estadão Política",
-     "titulo": "Novo ministro do Meio Ambiente elogia Marina Silva após Lula ser criticado por escolha para a pasta",
-     "url": "https://www.estadao.com.br/politica/novo-ministro-do-meio-ambiente-elogia-marina-silva-apos-lula-ser-criticado-por-escolha-para-a-pasta-npr/",
-     "hora": "31/12 16h48"
     },
     {
      "veiculo": "CNN Brasil",
@@ -177,20 +208,20 @@
      "hora": "31/12 16h26"
     },
     {
-     "veiculo": "g1",
+     "veiculo": "g1 Política",
      "titulo": "Substituto de Marina diz que 'não haverá retrocessos' na política ambiental e que espera contar com 'conselhos' de ex-ministra",
      "url": "https://g1.globo.com/politica/noticia/2026/12/31/substituto-de-marina-diz-que-nao-havera-retrocessos-na-politica-ambiental-e-que-espera-contar-com-conselhos-de-ex-ministra.ghtml",
      "hora": "31/12 15h39"
     },
     {
-     "veiculo": "g1",
-     "titulo": "“Fiquei muito honrado”, diz Jorge Viana sobre nomeação como ministro do Meio Ambiente",
-     "url": "https://g1.globo.com/ac/acre/noticia/2026/12/31/fiquei-muito-honrado-diz-jorge-viana-sobre-nomeacao-como-ministro-do-meio-ambiente-por-lula.ghtml",
-     "hora": "31/12 15h24"
+     "veiculo": "O Globo",
+     "titulo": "Anunciado ministro do Meio Ambiente, Jorge Viana diz que não haverá retrocesso na política ambiental de Marina Silva",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/12/31/anunciado-ministro-do-meio-ambiente-jorge-viana-diz-que-nao-havera-retrocesso-na-politica-ambiental-de-marina-silva.ghtml",
+     "hora": "31/12 15h16"
     }
    ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-31T16:48-03:00"
+   "n_fontes_90min": 4,
+   "ultima_iso": "2026-12-31T18:02-03:00"
   },
   {
    "assunto": "Bolsas dos EUA fecham último pregão de 2026 em queda; S&P 500 sobe 6,1% no ano",
@@ -261,40 +292,6 @@
    "ultima_iso": "2026-12-31T17:18-03:00"
   },
   {
-   "assunto": "Endrick sofre fratura no pé e vai passar por cirurgia, anuncia Real Madrid",
-   "secao": null,
-   "n_fontes": 3,
-   "fontes": [
-    "cc",
-    "cnn",
-    "folha"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "Folha Esporte",
-     "titulo": "Endrick sofre fratura no pé e vai passar por cirurgia, anuncia Real Madrid",
-     "url": "https://redir.folha.com.br/redir/online/esporte/rss091/*https://www1.folha.uol.com.br/esporte/2026/12/endrick-sofre-fratura-no-pe-e-vai-passar-por-cirurgia-anuncia-real-madrid.shtml",
-     "hora": "31/12 15h21"
-    },
-    {
-     "veiculo": "CartaCapital",
-     "titulo": "Endrick será desfalque do Real Madrid por longo período; saiba o motivo",
-     "url": "https://www.cartacapital.com.br/esporte/endrick-sera-desfalque-do-real-madrid-por-longo-periodo-saiba-o-motivo/",
-     "hora": "31/12 15h10"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Endrick fratura metatarso e pode desfalcar o Real Madrid por até seis meses",
-     "url": "https://www.cnnbrasil.com.br/esportes/futebol/futebol-internacional/futebol-espanhol/endrick-fratura-metatarso-e-pode-desfalcar-o-real-madrid-por-ate-seis-meses/",
-     "hora": "31/12 14h39"
-    }
-   ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2026-12-31T15:21-03:00"
-  },
-  {
    "assunto": "Ganso se despede do Fluminense: 'Os ciclos se encerram, mas a história permanece e ninguém pode apagar'",
    "secao": "esportes",
    "n_fontes": 3,
@@ -329,47 +326,45 @@
    "ultima_iso": "2026-12-31T18:00-03:00"
   },
   {
-   "assunto": "Trump diz a TV que foi informado de risco de drones de Cuba atingirem seu resort em Mar-a-Lago",
-   "secao": "mundo",
+   "assunto": "Real Madrid anuncia acordo com JJ Gabriel, ex-promessa do Manchester United",
+   "secao": null,
    "n_fontes": 3,
    "fontes": [
-    "cc",
+    "cnn",
     "folha",
-    "g1"
+    "met"
    ],
    "ja_e_breve": false,
    "relevante": true,
    "manchetes": [
     {
-     "veiculo": "Folha Mundo",
-     "titulo": "Trump diz a TV que foi informado de risco de drones de Cuba atingirem seu resort em Mar-a-Lago",
-     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/trump-diz-a-tv-que-foi-informado-de-risco-de-drones-de-cuba-atingirem-seu-resort-em-mar-a-lago.shtml",
-     "hora": "31/12 18h03"
+     "veiculo": "Metrópoles",
+     "titulo": "Real Madrid anuncia acordo com JJ Gabriel, ex-promessa do Manchester United",
+     "url": "https://www.metropoles.com/esportes/real-madrid-anuncia-acordo-com-jj-gabriel-ex-promessa-do-manchester-united",
+     "hora": "31/12 16h58"
     },
     {
-     "veiculo": "g1",
-     "titulo": "Trump diz ter sido informado de que drones de Cuba poderiam ter como alvo sua propriedade, afirma TV",
-     "url": "https://g1.globo.com/mundo/noticia/2026/12/31/trump-diz-ter-sido-informado-de-que-drones-de-cuba-poderiam-ter-como-alvo-sua-propriedade-afirma-nbc.ghtml",
-     "hora": "31/12 17h44"
+     "veiculo": "Folha Esporte",
+     "titulo": "Endrick sofre fratura no pé e vai passar por cirurgia, anuncia Real Madrid",
+     "url": "https://redir.folha.com.br/redir/online/esporte/rss091/*https://www1.folha.uol.com.br/esporte/2026/12/endrick-sofre-fratura-no-pe-e-vai-passar-por-cirurgia-anuncia-real-madrid.shtml",
+     "hora": "31/12 15h21"
     },
     {
-     "veiculo": "CartaCapital",
-     "titulo": "Presidente de Cuba afirma que divergências com os EUA poderiam ser resolvidas com ‘diálogo respeitoso’",
-     "url": "https://www.cartacapital.com.br/mundo/presidente-de-cuba-afirma-que-divergencias-com-os-eua-poderiam-ser-resolvidas-com-dialogo-respeitoso/",
-     "hora": "31/12 16h23"
+     "veiculo": "CNN Brasil",
+     "titulo": "Endrick fratura metatarso e pode desfalcar o Real Madrid por até seis meses",
+     "url": "https://www.cnnbrasil.com.br/esportes/futebol/futebol-internacional/futebol-espanhol/endrick-fratura-metatarso-e-pode-desfalcar-o-real-madrid-por-ate-seis-meses/",
+     "hora": "31/12 14h39"
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-31T18:03-03:00",
-   "pid_provavel": "cuba-diaz-canel-inferno-invasao-eua"
+   "ultima_iso": "2026-12-31T16:58-03:00"
   },
   {
    "assunto": "Que horas encerram as apostas da Mega da Virada 2026?",
    "secao": "economia",
-   "n_fontes": 6,
+   "n_fontes": 5,
    "fontes": [
     "cnn",
-    "g1",
     "gp",
     "icl",
     "jp",
@@ -397,10 +392,10 @@
      "hora": "31/12 16h44"
     },
     {
-     "veiculo": "g1",
-     "titulo": "Apostadores de Teresópolis correm para fazer jogos da Mega da Virada, que tem prêmio estimado em mais de R$ 1 bilhão",
-     "url": "https://g1.globo.com/rj/regiao-serrana/noticia/2026/12/31/apostadores-de-teresopolis-correm-para-fazer-jogos-da-mega-da-virada-que-tem-premio-estimado-em-mais-de-r-1-bilhao.ghtml",
-     "hora": "31/12 16h44"
+     "veiculo": "ICL Notícias",
+     "titulo": "Site e app da Caixa ficam fora do ar a poucas horas do fim das apostas da Mega da Virada",
+     "url": "https://iclnoticias.com.br/site-e-app-da-caixa-ficam-fora-do-ar-a-poucas/",
+     "hora": "31/12 16h06"
     }
    ],
    "n_fontes_90min": 0,
@@ -419,7 +414,7 @@
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "g1",
+     "veiculo": "g1 Mundo",
      "titulo": "Ano Novo 2027: veja a virada pelo mundo",
      "url": "https://g1.globo.com/mundo/ao-vivo/ano-novo-2027.ghtml",
      "hora": "31/12 18h06"
@@ -433,39 +428,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-31T18:06-03:00"
-  },
-  {
-   "assunto": "Com calor até 8°C acima da média, ES pode ter máximas de 39º e chuvas no início do ano",
-   "secao": "brasil",
-   "n_fontes": 2,
-   "fontes": [
-    "cnn",
-    "g1"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Com calor até 8°C acima da média, ES pode ter máximas de 39º e chuvas no início do ano",
-     "url": "https://g1.globo.com/es/espirito-santo/noticia/2026/12/31/com-calor-ate-8c-acima-da-media-es-pode-ter-maximas-de-39o-e-chuvas-no-inicio-do-ano.ghtml",
-     "hora": "31/12 16h36"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Noite da virada do ano terá calor e poucas chances de chuva no noroeste de SP, diz meteorologista",
-     "url": "https://g1.globo.com/sp/sao-jose-do-rio-preto-aracatuba/noticia/2026/12/31/noite-da-virada-do-ano-tera-calor-e-poucas-chances-de-chuva-no-noroeste-de-sp-diz-meteorologista.ghtml",
-     "hora": "31/12 15h29"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Janeiro terá calor acima da média e chuva irregular no Brasil, prevê Inmet",
-     "url": "https://www.cnnbrasil.com.br/nacional/brasil/janeiro-tera-calor-acima-da-media-e-chuva-irregular-no-brasil-preve-inmet/",
-     "hora": "31/12 14h46"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-31T16:36-03:00"
   },
   {
    "assunto": "França suspende emissão de documentos on-line após ataque cibernético",
@@ -493,33 +455,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-31T18:11-03:00"
-  },
-  {
-   "assunto": "Governo de São Paulo sanciona orçamento de R$ 411,2 bilhões para 2027",
-   "secao": "economia",
-   "n_fontes": 2,
-   "fontes": [
-    "g1",
-    "im"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Governo de São Paulo sanciona orçamento de R$ 411,2 bilhões para 2027",
-     "url": "https://www.infomoney.com.br/politica/governo-de-sao-paulo-sanciona-orcamento-de-r-4112-bilhoes-para-2027/",
-     "hora": "31/12 18h08"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Governo de MG sanciona teto de gastos para 2027",
-     "url": "https://g1.globo.com/mg/minas-gerais/noticia/2026/12/31/mateus-simoes-sanciona-teto-de-gastos-que-cleitinho-tera-de-cumprir-em-minas.ghtml",
-     "hora": "31/12 16h47"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-31T18:08-03:00"
   },
   {
    "assunto": "Irã ameaça guerra “dolorosa” no Oriente Médio caso EUA realizem um novo ataque",
@@ -632,7 +567,7 @@
   {
    "assunto": "Petróleo dispara com Trump avaliando novos ataques ao Irã e Brent sobe 48% no ano",
    "secao": "mundo",
-   "n_fontes": 2,
+   "n_fontes": 3,
    "fontes": [
     "cnn",
     "valor"
@@ -657,39 +592,17 @@
      "titulo": "Irã diz estar pronto para nova guerra enquanto Trump avalia retomar ataques",
      "url": "https://valor.globo.com/mundo/noticia/2026/12/31/ir-diz-estar-pronto-para-nova-guerra-enquanto-trump-avalia-retomar-ataques.ghtml",
      "hora": "31/12 14h53"
+    },
+    {
+     "veiculo": "Gazeta do Povo Economia",
+     "titulo": "Ameaça de nova ofensiva contra o Irã faz petróleo disparar e fechar 2026 com Brent a US$ 90,33",
+     "url": "https://www.gazetadopovo.com.br/economia/ameaca-de-nova-ofensiva-contra-o-ira-faz-petroleo-disparar-e-fechar-2026-com-brent-a-us-9033/",
+     "hora": "31/12 18h00"
     }
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-31T18:13-03:00",
    "pid_provavel": "trump-avalia-nova-rodada-ataques-ira"
-  },
-  {
-   "assunto": "Rio Grande do Sul teve ciclone e frente fria antes de chuvas",
-   "secao": "brasil",
-   "n_fontes": 2,
-   "fontes": [
-    "estadao",
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Estadão Brasil",
-     "titulo": "Rio Grande do Sul teve ciclone e frente fria antes de chuvas",
-     "url": "https://www.estadao.com.br/brasil/rio-grande-do-sul-teve-ciclone-e-frente-fria-antes-de-chuvas-npr/",
-     "hora": "31/12 17h50"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "VÍDEO: De férias com a família, acreana relata medo durante ciclone no Rio Grande do Sul",
-     "url": "https://g1.globo.com/ac/acre/noticia/2026/12/31/video-de-ferias-com-a-familia-acreana-relata-medo-durante-ciclone-no-rio-grande-do-sul.ghtml",
-     "hora": "31/12 17h01"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T17:50-03:00",
-   "lixo": true
   },
   {
    "assunto": "Rio: bueiros transbordam esgoto perto do palco do Réveillon em Copacabana",
@@ -773,31 +686,31 @@
    "ultima_iso": "2026-12-31T16:13-03:00"
   },
   {
-   "assunto": "Simões sanciona lei para tarifa zero nos ônibus da Grande BH aos domingos",
-   "secao": "economia",
+   "assunto": "Trump diz a TV que foi informado de risco de drones de Cuba atingirem seu resort em Mar-a-Lago",
+   "secao": "mundo",
    "n_fontes": 2,
    "fontes": [
-    "g1",
-    "met"
+    "folha",
+    "g1"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Metrópoles",
-     "titulo": "Simões sanciona lei para tarifa zero nos ônibus da Grande BH aos domingos",
-     "url": "https://www.metropoles.com/minas-gerais/simoes-sanciona-lei-para-tarifa-zero-nos-onibus-da-grande-bh-aos-domingos",
-     "hora": "31/12 16h18"
+     "veiculo": "Folha Mundo",
+     "titulo": "Trump diz a TV que foi informado de risco de drones de Cuba atingirem seu resort em Mar-a-Lago",
+     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/trump-diz-a-tv-que-foi-informado-de-risco-de-drones-de-cuba-atingirem-seu-resort-em-mar-a-lago.shtml",
+     "hora": "31/12 18h03"
     },
     {
-     "veiculo": "g1",
-     "titulo": "Lei que prevê tarifa zero aos domingos em ônibus metropolitanos de MG é promulgada",
-     "url": "https://g1.globo.com/mg/minas-gerais/noticia/2026/12/31/lei-que-preve-tarifa-zero-aos-domingos-em-onibus-metropolitanos-de-mg-e-promulgada.ghtml",
-     "hora": "31/12 15h36"
+     "veiculo": "g1 Mundo",
+     "titulo": "Trump diz ter sido informado de que drones de Cuba poderiam ter como alvo sua propriedade, afirma TV",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/31/trump-diz-ter-sido-informado-de-que-drones-de-cuba-poderiam-ter-como-alvo-sua-propriedade-afirma-nbc.ghtml",
+     "hora": "31/12 17h44"
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-31T16:18-03:00"
+   "ultima_iso": "2026-12-31T18:03-03:00"
   },
   {
    "assunto": "\"Vai ser incrível\": Léo Santana convida público para Réveillon na Esplanada",
@@ -814,57 +727,10 @@
      "titulo": "\"Vai ser incrível\": Léo Santana convida público para Réveillon na Esplanada",
      "url": "https://www.metropoles.com/distrito-federal/vai-ser-incrivel-leo-santana-convida-publico-para-reveillon-na-esplanada",
      "hora": "31/12 17h42"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "TCDF revoga bloqueio de pagamento a Léo Santana por show no Réveillon do DF",
-     "url": "https://www.metropoles.com/colunas/grande-angular/tcdf-revoga-bloqueio-de-pagamento-a-leo-santana-por-show-no-reveillon-do-df",
-     "hora": "31/12 16h27"
     }
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-31T17:42-03:00"
-  },
-  {
-   "assunto": "1° Grito de Carnaval de Bezerros acontece nesta sexta, veja programação",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "1° Grito de Carnaval de Bezerros acontece nesta sexta, veja programação",
-     "url": "https://g1.globo.com/pe/caruaru-regiao/noticia/2026/12/31/1-grito-de-carnaval-de-bezerros-acontece-nesta-sexta-veja-programacao.ghtml",
-     "hora": "31/12 16h51"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T16:51-03:00"
-  },
-  {
-   "assunto": "2027: tarô e búzios revelam previsões de paciência e desafios para o Vale do São Francisco",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "2027: tarô e búzios revelam previsões de paciência e desafios para o Vale do São Francisco",
-     "url": "https://g1.globo.com/pe/petrolina-regiao/noticia/2026/12/31/previsoes-2027-vale-sao-francisco.ghtml",
-     "hora": "31/12 16h49"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2026-12-31T16:49-03:00",
-   "lixo": true
   },
   {
    "assunto": "A estratégia de Nunes Marques no STF para analisar os pedidos de revisão da condenação de Bolsonaro",
@@ -905,6 +771,106 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-31T17:48-03:00"
+  },
+  {
+   "assunto": "Acervo da Presidência ganha 36 obras de arte contemporâneas em 2026",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "folha"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Poder",
+     "titulo": "Acervo da Presidência ganha 36 obras de arte contemporâneas em 2026",
+     "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/colunas/painel/2026/12/acervo-da-presidencia-ganha-36-obras-de-arte-contemporaneas-em-2026.shtml",
+     "hora": "31/12 15h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T15:00-03:00"
+  },
+  {
+   "assunto": "Alckmin escolhe delegado que comandou plano anticrime no ES como nº 2 do Ministério da Segurança",
+   "secao": "politica",
+   "n_fontes": 1,
+   "fontes": [
+    "estadao"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Política",
+     "titulo": "Alckmin escolhe delegado que comandou plano anticrime no ES como nº 2 do Ministério da Segurança",
+     "url": "https://www.estadao.com.br/politica/alckmin-escolhe-delegado-que-comandou-plano-anticrime-no-es-como-n-2-do-ministerio-seguranca-npr/",
+     "hora": "31/12 17h24"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T17:24-03:00"
+  },
+  {
+   "assunto": "Além do protetor solar: 5 cuidados com a pele durante o verão",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Além do protetor solar: 5 cuidados com a pele durante o verão",
+     "url": "https://oantagonista.com.br/ladooa/variedades/alem-do-protetor-solar-5-cuidados-com-a-pele-durante-o-verao/",
+     "hora": "31/12 18h04"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T18:04-03:00"
+  },
+  {
+   "assunto": "Anac prorroga prazo para obras no Aeroporto de Fernando de Noronha",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "ab"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Agência Brasil",
+     "titulo": "Anac prorroga prazo para obras no Aeroporto de Fernando de Noronha",
+     "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/anac-prorroga-prazo-para-obras-no-aeroporto-de-fernando-de-noronha",
+     "hora": "31/12 16h44"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T16:44-03:00"
+  },
+  {
+   "assunto": "Ao menos 60 fundos com R$ 38 bi foram usados em esquemas criminosos, diz Receita",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "folha"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "Ao menos 60 fundos com R$ 38 bi foram usados em esquemas criminosos, diz Receita",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/ao-menos-60-fundos-com-r-38-bi-foram-usados-em-esquemas-criminosos-diz-receita.shtml",
+     "hora": "31/12 15h07"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T15:07-03:00"
   }
  ],
  "em_pautas": {
@@ -965,18 +931,6 @@
      "titulo": "Rio amplia horário para sepultamentos diante de alta nas mortes em meio ao calor",
      "url": "https://www.estadao.com.br/brasil/rio-amplia-horario-para-sepultamentos-diante-de-alta-nas-mortes-em-meio-ao-calor/",
      "hora": "31/12 16h14"
-    }
-   ]
-  },
-  "bolsonaro-pede-moraes-irmaos-michelle-virada": {
-   "secao": "politica",
-   "n_fontes": 1,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Moraes autoriza irmãos de Michelle a passarem Réveillon com Bolsonaro",
-     "url": "https://www.metropoles.com/colunas/manoela-alcantara/moraes-autoriza-irmaos-de-michelle-a-passarem-reveillon-com-bolsonaro",
-     "hora": "31/12 16h16"
     }
    ]
   },
@@ -1049,18 +1003,25 @@
  },
  "novos_relatos": {
   "caso-master": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
-    "gp"
+    "gp",
+    "oglobo"
    ],
    "n_fontes_90min": 1,
-   "ultima": "31/12 13h55",
-   "ultima_iso": "2026-12-31T13:55-03:00",
+   "ultima": "31/12 18h12",
+   "ultima_iso": "2026-12-31T18:12-03:00",
    "pauta_atualizada_em": "2026-12-30T14:52-03:00",
-   "horas_sem_atualizar": 27.4,
+   "horas_sem_atualizar": 27.6,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Daniel Vorcaro tem alta hospitalar depois de ser internado com dores abdominais",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/12/31/daniel-vorcaro-tem-alta-hospitalar-depois-de-ser-internado-com-dores-abdominais.ghtml",
+     "hora": "31/12 18h12"
+    },
     {
      "veiculo": "Gazeta do Povo República",
      "titulo": "Malafaia diz que Gonet quer “livrar cara” de Moraes ao pedir saída de Mendonça do caso Master",
@@ -1079,7 +1040,7 @@
    "ultima": "31/12 13h46",
    "ultima_iso": "2026-12-31T13:46-03:00",
    "pauta_atualizada_em": "2026-12-31T06:52-03:00",
-   "horas_sem_atualizar": 11.4,
+   "horas_sem_atualizar": 11.6,
    "principal": true,
    "manchetes": [
     {
@@ -1091,20 +1052,19 @@
    ]
   },
   "cuba-diaz-canel-inferno-invasao-eua": {
-   "n": 5,
-   "n_fontes": 5,
+   "n": 4,
+   "n_fontes": 4,
    "fontes": [
-    "cc",
     "cnn",
     "folha",
     "im",
     "valor"
    ],
-   "n_fontes_90min": 3,
+   "n_fontes_90min": 2,
    "ultima": "31/12 17h04",
    "ultima_iso": "2026-12-31T17:04-03:00",
    "pauta_atualizada_em": "2026-12-31T06:52-03:00",
-   "horas_sem_atualizar": 11.4,
+   "horas_sem_atualizar": 11.6,
    "principal": true,
    "manchetes": [
     {
@@ -1118,12 +1078,6 @@
      "titulo": "Cuba: Veículos militares e soldados ocupam ruas da capital dias após ataque dos EUA",
      "url": "https://www.infomoney.com.br/mundo/cuba-veiculos-militares-e-soldados-ocupam-ruas-da-capital-dias-apos-ataque-dos-eua/",
      "hora": "31/12 16h44"
-    },
-    {
-     "veiculo": "CartaCapital",
-     "titulo": "Presidente de Cuba afirma que divergências com os EUA poderiam ser resolvidas com ‘diálogo respeitoso’",
-     "url": "https://www.cartacapital.com.br/mundo/presidente-de-cuba-afirma-que-divergencias-com-os-eua-poderiam-ser-resolvidas-com-dialogo-respeitoso/",
-     "hora": "31/12 16h23"
     },
     {
      "veiculo": "Valor Econômico",
@@ -1150,7 +1104,7 @@
    "ultima": "31/12 17h42",
    "ultima_iso": "2026-12-31T17:42-03:00",
    "pauta_atualizada_em": "2026-12-30T06:52-03:00",
-   "horas_sem_atualizar": 35.4,
+   "horas_sem_atualizar": 35.6,
    "principal": false,
    "manchetes": [
     {
@@ -1177,7 +1131,7 @@
    "ultima": "31/12 17h41",
    "ultima_iso": "2026-12-31T17:41-03:00",
    "pauta_atualizada_em": "2026-12-29T06:52-03:00",
-   "horas_sem_atualizar": 59.4,
+   "horas_sem_atualizar": 59.6,
    "principal": false,
    "manchetes": [
     {
@@ -1200,7 +1154,7 @@
    "ultima": "31/12 18h00",
    "ultima_iso": "2026-12-31T18:00-03:00",
    "pauta_atualizada_em": "2026-12-30T21:48-03:00",
-   "horas_sem_atualizar": 20.5,
+   "horas_sem_atualizar": 20.7,
    "principal": false,
    "manchetes": [
     {
@@ -1233,7 +1187,7 @@
    "ultima": "31/12 17h37",
    "ultima_iso": "2026-12-31T17:37-03:00",
    "pauta_atualizada_em": "2026-12-30T12:54-03:00",
-   "horas_sem_atualizar": 29.4,
+   "horas_sem_atualizar": 29.6,
    "principal": false,
    "manchetes": [
     {
@@ -1254,7 +1208,7 @@
    "ultima": "31/12 13h44",
    "ultima_iso": "2026-12-31T13:44-03:00",
    "pauta_atualizada_em": "2026-12-31T04:12-03:00",
-   "horas_sem_atualizar": 14.1,
+   "horas_sem_atualizar": 14.3,
    "principal": true,
    "manchetes": [
     {
@@ -1275,7 +1229,7 @@
    "ultima": "31/12 18h13",
    "ultima_iso": "2026-12-31T18:13-03:00",
    "pauta_atualizada_em": "2026-12-31T14:48-03:00",
-   "horas_sem_atualizar": 3.5,
+   "horas_sem_atualizar": 3.7,
    "principal": false,
    "manchetes": [
     {
@@ -1296,7 +1250,7 @@
    "ultima": "31/12 16h55",
    "ultima_iso": "2026-12-31T16:55-03:00",
    "pauta_atualizada_em": "2026-12-31T02:52-03:00",
-   "horas_sem_atualizar": 15.4,
+   "horas_sem_atualizar": 15.6,
    "principal": false,
    "manchetes": [
     {
@@ -1304,27 +1258,6 @@
      "titulo": "Odebrecht: Panamá condena ex-presidente a 10 anos de prisão",
      "url": "https://revistaoeste.com/mundo/odebrecht-panama-condena-ex-presidente-a-10-anos-de-prisao/",
      "hora": "31/12 16h55"
-    }
-   ]
-  },
-  "bolsonaro-pede-moraes-irmaos-michelle-virada": {
-   "n": 1,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "31/12 16h16",
-   "ultima_iso": "2026-12-31T16:16-03:00",
-   "pauta_atualizada_em": "2026-12-31T14:48-03:00",
-   "horas_sem_atualizar": 3.5,
-   "principal": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Moraes autoriza irmãos de Michelle a passarem Réveillon com Bolsonaro",
-     "url": "https://www.metropoles.com/colunas/manoela-alcantara/moraes-autoriza-irmaos-de-michelle-a-passarem-reveillon-com-bolsonaro",
-     "hora": "31/12 16h16"
     }
    ]
   },
@@ -1339,7 +1272,7 @@
    "ultima": "31/12 17h22",
    "ultima_iso": "2026-12-31T17:22-03:00",
    "pauta_atualizada_em": "2026-12-31T10:48-03:00",
-   "horas_sem_atualizar": 7.5,
+   "horas_sem_atualizar": 7.7,
    "principal": false,
    "manchetes": [
     {
@@ -1366,7 +1299,7 @@
    "ultima": "31/12 17h13",
    "ultima_iso": "2026-12-31T17:13-03:00",
    "pauta_atualizada_em": "2026-12-31T13:51-03:00",
-   "horas_sem_atualizar": 4.4,
+   "horas_sem_atualizar": 4.6,
    "principal": false,
    "manchetes": [
     {
@@ -1850,6 +1783,31 @@
    ]
   },
   {
+   "assunto": "Jorge Viana diz que não haverá retrocessos na política ambiental e que contará com conselhos de Marina Silva",
+   "secao": "politica",
+   "n_fontes": 3,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Jorge Viana diz que não haverá retrocessos na política ambiental e que contará com conselhos de Marina Silva",
+     "url": "https://www.cnnbrasil.com.br/politica/jorge-viana-diz-que-nao-havera-retrocessos-na-politica-ambiental-e-que-contara-com-conselhos-de-marina-silva/",
+     "hora": "31/12 16h26"
+    },
+    {
+     "veiculo": "g1 Política",
+     "titulo": "Substituto de Marina diz que 'não haverá retrocessos' na política ambiental e que espera contar com 'conselhos' de ex-ministra",
+     "url": "https://g1.globo.com/politica/noticia/2026/12/31/substituto-de-marina-diz-que-nao-havera-retrocessos-na-politica-ambiental-e-que-espera-contar-com-conselhos-de-ex-ministra.ghtml",
+     "hora": "31/12 15h39"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Anunciado ministro do Meio Ambiente, Jorge Viana diz que não haverá retrocesso na política ambiental de Marina Silva",
+     "url": "https://oglobo.globo.com/politica/noticia/2026/12/31/anunciado-ministro-do-meio-ambiente-jorge-viana-diz-que-nao-havera-retrocesso-na-politica-ambiental-de-marina-silva.ghtml",
+     "hora": "31/12 15h16"
+    }
+   ]
+  },
+  {
    "assunto": "França suspende emissão de documentos on-line após ataque cibernético",
    "secao": "mundo",
    "n_fontes": 2,
@@ -1865,25 +1823,6 @@
      "titulo": "França suspende site de emissão de documentos de identidade após ataque cibernético",
      "url": "https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/31/franca-suspende-site-de-emissao-de-documentos-de-identidade-apos-ataque-cibernetico.ghtml",
      "hora": "31/12 14h43"
-    }
-   ]
-  },
-  {
-   "assunto": "Governo de São Paulo sanciona orçamento de R$ 411,2 bilhões para 2027",
-   "secao": "economia",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Governo de São Paulo sanciona orçamento de R$ 411,2 bilhões para 2027",
-     "url": "https://www.infomoney.com.br/politica/governo-de-sao-paulo-sanciona-orcamento-de-r-4112-bilhoes-para-2027/",
-     "hora": "31/12 18h08"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Governo de MG sanciona teto de gastos para 2027",
-     "url": "https://g1.globo.com/mg/minas-gerais/noticia/2026/12/31/mateus-simoes-sanciona-teto-de-gastos-que-cleitinho-tera-de-cumprir-em-minas.ghtml",
-     "hora": "31/12 16h47"
     }
    ]
   },
@@ -1964,21 +1903,21 @@
    ]
   },
   {
-   "assunto": "Simões sanciona lei para tarifa zero nos ônibus da Grande BH aos domingos",
-   "secao": "economia",
+   "assunto": "Trump diz a TV que foi informado de risco de drones de Cuba atingirem seu resort em Mar-a-Lago",
+   "secao": "mundo",
    "n_fontes": 2,
    "manchetes": [
     {
-     "veiculo": "Metrópoles",
-     "titulo": "Simões sanciona lei para tarifa zero nos ônibus da Grande BH aos domingos",
-     "url": "https://www.metropoles.com/minas-gerais/simoes-sanciona-lei-para-tarifa-zero-nos-onibus-da-grande-bh-aos-domingos",
-     "hora": "31/12 16h18"
+     "veiculo": "Folha Mundo",
+     "titulo": "Trump diz a TV que foi informado de risco de drones de Cuba atingirem seu resort em Mar-a-Lago",
+     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/trump-diz-a-tv-que-foi-informado-de-risco-de-drones-de-cuba-atingirem-seu-resort-em-mar-a-lago.shtml",
+     "hora": "31/12 18h03"
     },
     {
-     "veiculo": "g1",
-     "titulo": "Lei que prevê tarifa zero aos domingos em ônibus metropolitanos de MG é promulgada",
-     "url": "https://g1.globo.com/mg/minas-gerais/noticia/2026/12/31/lei-que-preve-tarifa-zero-aos-domingos-em-onibus-metropolitanos-de-mg-e-promulgada.ghtml",
-     "hora": "31/12 15h36"
+     "veiculo": "g1 Mundo",
+     "titulo": "Trump diz ter sido informado de que drones de Cuba poderiam ter como alvo sua propriedade, afirma TV",
+     "url": "https://g1.globo.com/mundo/noticia/2026/12/31/trump-diz-ter-sido-informado-de-que-drones-de-cuba-poderiam-ter-como-alvo-sua-propriedade-afirma-nbc.ghtml",
+     "hora": "31/12 17h44"
     }
    ]
   }
@@ -1989,10 +1928,10 @@
   "CNN Brasil": "ok: 60 itens, 60 nas últimas 10 h",
   "Agência Brasil": "ok: 10 itens, 10 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
-  "g1": "ok: 100 itens, 100 nas últimas 10 h",
+  "g1": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
   "g1 Política": "ok: 100 itens, 7 nas últimas 10 h",
   "g1 Economia": "ok: 100 itens, 1 nas últimas 10 h",
-  "g1 Mundo": "ok: 100 itens, 15 nas últimas 10 h",
+  "g1 Mundo": "ok: 100 itens, 16 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 2 nas últimas 10 h",
   "ge": "ok: 100 itens, 100 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 10 nas últimas 10 h",
@@ -2006,21 +1945,21 @@
   "Agência Senado": "ok: 15 itens, 0 nas últimas 10 h",
   "Agência Câmara": "ok: 20 itens, 0 nas últimas 10 h",
   "Estadão Política": "ok: 20 itens, 10 nas últimas 10 h",
-  "Estadão Economia": "ok: 20 itens, 10 nas últimas 10 h",
+  "Estadão Economia": "ok: 20 itens, 9 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 5 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 4 nas últimas 10 h",
   "O Globo": "ok: 100 itens, 84 nas últimas 10 h",
-  "Valor Econômico": "ok: 100 itens, 52 nas últimas 10 h",
+  "Valor Econômico": "ok: 100 itens, 53 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 3 nas últimas 10 h",
-  "DW Brasil": "ok: 48 itens, 5 nas últimas 10 h",
-  "Gazeta do Povo República": "ok: 41 itens, 12 nas últimas 10 h",
+  "DW Brasil": "ok: 56 itens, 6 nas últimas 10 h",
+  "Gazeta do Povo República": "ok: 42 itens, 13 nas últimas 10 h",
   "Gazeta do Povo Economia": "ok: 24 itens, 6 nas últimas 10 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 10 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 10 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
-  "CartaCapital": "ok: 20 itens, 20 nas últimas 10 h",
+  "CartaCapital": "falhou: <HTTPError 403: 'Forbidden'>",
   "Brasil de Fato": "falhou: ParseError('junk after document element: line 5077, column 3')",
   "ICL Notícias": "ok: 10 itens, 10 nas últimas 10 h"
  }
