@@ -1,31 +1,33 @@
 {
- "gerado": "2026-12-31T09:31-03:00",
+ "gerado": "2026-12-31T09:42-03:00",
  "desde": "2026-12-31T08:38-03:00",
  "feed_atualizado_em": "2026-12-31T09:14:00-03:00",
  "resumo": {
-  "manchetes": 120,
-  "assuntos_novos_relevantes": 2,
-  "assuntos_novos": 94,
-  "pautas_com_novidade": 5,
+  "manchetes": 156,
+  "assuntos_novos_relevantes": 3,
+  "assuntos_novos": 120,
+  "pautas_com_novidade": 6,
   "pautas_com_novidade_3_fontes": 1,
-  "pautas_com_relatos": 9,
-  "acionar_itens": 2,
+  "pautas_com_relatos": 10,
+  "acionar_itens": 3,
   "ja_avaliados": 1
  },
  "acionar": true,
- "acionar_motivo": "assunto novo: 7 veículos em 90 min (politica) — hoje só breve; pauta jorge-viana-meio-ambiente-marina-fora-governo: 3 veículos em 90 min depois da última atualização",
+ "acionar_motivo": "assunto novo: 8 veículos em 90 min (politica) — hoje só breve; pauta jorge-viana-meio-ambiente-marina-fora-governo: 3 veículos em 90 min depois da última atualização; assunto novo: 3 veículos em 90 min (economia) — hoje só breve",
  "acionar_itens": [
   {
    "tipo": "novo",
    "titulo": "Governo Lula prorroga desoneração da gasolina até o fim de janeiro",
    "secao": "politica",
-   "n_fontes": 7,
-   "motivo": "assunto novo: 7 veículos em 90 min (politica) — hoje só breve",
+   "n_fontes": 8,
+   "motivo": "assunto novo: 8 veículos em 90 min (politica) — hoje só breve",
    "chave": [
     "corte",
+    "custar",
     "custo",
     "desconto",
     "desoneracao",
+    "deve",
     "etanol",
     "federal",
     "fim",
@@ -34,7 +36,9 @@
     "litro",
     "lula",
     "mantem",
+    "medida",
     "prorroga",
+    "quanto",
     "reduz"
    ],
    "ja_e_breve": true,
@@ -91,6 +95,49 @@
      "lide": "Ex-ministra contestou declaração do presidente sobre sua saída do Ministério do Meio Ambiente; no novo mandado do petista, pasta será comandada por Jorge Viana"
     }
    ]
+  },
+  {
+   "tipo": "novo",
+   "titulo": "Trump anuncia tarifa de 15% sobre o cobre refinado",
+   "secao": "economia",
+   "n_fontes": 3,
+   "motivo": "assunto novo: 3 veículos em 90 min (economia) — hoje só breve",
+   "chave": [
+    "anuncia",
+    "cobre",
+    "dispara",
+    "impoe",
+    "importacoes",
+    "partir",
+    "preco",
+    "refinado",
+    "tarifa",
+    "trump"
+   ],
+   "ja_e_breve": true,
+   "acao": "nova (e tire a breve do mesmo assunto)",
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Trump anuncia tarifa de 15% sobre o cobre refinado",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/31/trump-anuncia-tarifa-de-15percent-sobre-o-cobre-refinado.ghtml",
+     "hora": "31/12 09h22",
+     "lide": "A taxação subirá para 30% em 2028.  O anúncio encerra um período turbulento de 18 meses, marcado pelo fluxo de enormes quantidades de cobre para os EUA em antecipação às tarifas"
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Trump impõe tarifa de 15% sobre importações de cobre refinado a partir de 2027",
+     "url": "https://www.infomoney.com.br/mercados/trump-impoe-tarifa-de-15-sobre-importacoes-de-cobre-refinado-a-partir-de-2027/",
+     "hora": "31/12 09h10",
+     "lide": "Medida também determina que alíquota subirá para 30% em 1º de janeiro de 2028"
+    },
+    {
+     "veiculo": "Exame",
+     "titulo": "Trump anuncia tarifa de 15% sobre as importações de cobre; preço dispara 12%",
+     "url": "https://exame.com/mundo/trump-anuncia-tarifa-de-15-sobre-as-importacoes-de-cobre-preco-dispara-12/",
+     "hora": "31/12 09h09"
+    }
+   ]
   }
  ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
@@ -98,13 +145,14 @@
   {
    "assunto": "Governo Lula prorroga desoneração da gasolina até o fim de janeiro",
    "secao": "politica",
-   "n_fontes": 7,
+   "n_fontes": 8,
    "fontes": [
     "cnn",
     "ex",
     "folha",
     "jp",
     "met",
+    "oglobo",
     "p360",
     "valor"
    ],
@@ -136,7 +184,7 @@
      "hora": "31/12 09h07"
     }
    ],
-   "n_fontes_90min": 7,
+   "n_fontes_90min": 8,
    "ultima_iso": "2026-12-31T09:23-03:00"
   },
   {
@@ -174,6 +222,40 @@
    "ultima_iso": "2026-12-31T09:15-03:00"
   },
   {
+   "assunto": "Trump anuncia tarifa de 15% sobre o cobre refinado",
+   "secao": "economia",
+   "n_fontes": 3,
+   "fontes": [
+    "ex",
+    "im",
+    "oglobo"
+   ],
+   "ja_e_breve": true,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Trump anuncia tarifa de 15% sobre o cobre refinado",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/31/trump-anuncia-tarifa-de-15percent-sobre-o-cobre-refinado.ghtml",
+     "hora": "31/12 09h22"
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Trump impõe tarifa de 15% sobre importações de cobre refinado a partir de 2027",
+     "url": "https://www.infomoney.com.br/mercados/trump-impoe-tarifa-de-15-sobre-importacoes-de-cobre-refinado-a-partir-de-2027/",
+     "hora": "31/12 09h10"
+    },
+    {
+     "veiculo": "Exame",
+     "titulo": "Trump anuncia tarifa de 15% sobre as importações de cobre; preço dispara 12%",
+     "url": "https://exame.com/mundo/trump-anuncia-tarifa-de-15-sobre-as-importacoes-de-cobre-preco-dispara-12/",
+     "hora": "31/12 09h09"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2026-12-31T09:22-03:00"
+  },
+  {
    "assunto": "'Concordar que estou cansada seria concordar que estou cansada de viver', diz Marina após ser preterida por Lula",
    "secao": "politica",
    "n_fontes": 2,
@@ -200,6 +282,61 @@
    "n_fontes_90min": 2,
    "ultima_iso": "2026-12-31T09:04-03:00",
    "pid_provavel": "jorge-viana-meio-ambiente-marina-fora-governo"
+  },
+  {
+   "assunto": "Caso Ypê: Anvisa libera produtos fabricados a partir de janeiro de 2025",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "met",
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Caso Ypê: Anvisa libera produtos fabricados a partir de janeiro de 2025",
+     "url": "https://www.metropoles.com/saude/caso-ype-anvisa-libera-produtos-fabricados-a-partir-de-janeiro-de-2025",
+     "hora": "31/12 09h15"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Anvisa libera lava-louças e desinfetantes Ypê fabricados a partir de janeiro de 2025",
+     "url": "https://oglobo.globo.com/saude/noticia/2026/12/31/anvisa-libera-lava-loucas-e-desinfetantes-ype-fabricados-a-partir-de-janeiro-de-2025.ghtml",
+     "hora": "31/12 08h57"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2026-12-31T09:15-03:00"
+  },
+  {
+   "assunto": "Que horas é o sorteio da Mega da Virada 2026? Saiba como assistir",
+   "secao": null,
+   "n_fontes": 2,
+   "fontes": [
+    "im",
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Que horas é o sorteio da Mega da Virada 2026? Saiba como assistir",
+     "url": "https://www.infomoney.com.br/consumo/sorteio-mega-da-virada-2026-onde-assistir/",
+     "hora": "31/12 09h00"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Que horas é o sorteio da Mega da Virada 2026? Veja se ainda dá tempo de apostar na mega-sena",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/31/que-horas-e-o-sorteio-da-mega-da-virada-2026-veja-se-ainda-da-tempo-de-apostar-na-mega-sena.ghtml",
+     "hora": "31/12 09h00"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2026-12-31T09:00-03:00",
+   "lixo": true
   },
   {
    "assunto": "Rainha da América 2026: artilheira do Cruzeiro, Byanca Brasil amplia hegemonia do Brasil",
@@ -283,33 +420,6 @@
    "ultima_iso": "2026-12-31T09:13-03:00"
   },
   {
-   "assunto": "Trump impõe tarifa de 15% sobre importações de cobre refinado a partir de 2027",
-   "secao": "economia",
-   "n_fontes": 2,
-   "fontes": [
-    "ex",
-    "im"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Trump impõe tarifa de 15% sobre importações de cobre refinado a partir de 2027",
-     "url": "https://www.infomoney.com.br/mercados/trump-impoe-tarifa-de-15-sobre-importacoes-de-cobre-refinado-a-partir-de-2027/",
-     "hora": "31/12 09h10"
-    },
-    {
-     "veiculo": "Exame",
-     "titulo": "Trump anuncia tarifa de 15% sobre as importações de cobre; preço dispara 12%",
-     "url": "https://exame.com/mundo/trump-anuncia-tarifa-de-15-sobre-as-importacoes-de-cobre-preco-dispara-12/",
-     "hora": "31/12 09h09"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2026-12-31T09:10-03:00"
-  },
-  {
    "assunto": "Vai chover na virada? Palmas tem previsão de pancadas de chuva e trovoadas no Réveillon",
    "secao": "brasil",
    "n_fontes": 2,
@@ -336,26 +446,6 @@
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-31T09:15-03:00",
    "lixo": true
-  },
-  {
-   "assunto": "'Ficava com medo de não ter jeito', diz mãe de gêmeas unidas pelo abdômen separadas em Ribeirão Preto, SP",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "'Ficava com medo de não ter jeito', diz mãe de gêmeas unidas pelo abdômen separadas em Ribeirão Preto, SP",
-     "url": "https://g1.globo.com/sp/ribeirao-preto-franca/noticia/2026/12/31/ficava-com-medo-de-nao-ter-jeito-diz-mae-de-gemeas-unidas-pelo-abdomen-separadas-em-ribeirao-preto-sp.ghtml",
-     "hora": "31/12 09h11"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T09:11-03:00"
   },
   {
    "assunto": "'Filme de terror': ventos de quase 70 km/h derrubam postes, árvores e deixam 3 mil imóveis sem energia em SC",
@@ -456,6 +546,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2026-12-31T09:00-03:00"
+  },
+  {
+   "assunto": "Após anuncio de Lula para o MEC, Rafael Fonteles relembra discurso do presidente: 'emocionado com as palavras'",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Após anuncio de Lula para o MEC, Rafael Fonteles relembra discurso do presidente: 'emocionado com as palavras'",
+     "url": "https://g1.globo.com/pi/piaui/noticia/2026/12/31/rafael-lula-mec.ghtml",
+     "hora": "31/12 09h27"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T09:27-03:00"
   },
   {
    "assunto": "Após mais de dois meses de treinos, Real Soccer entra na reta final de preparação para a Copinha",
@@ -618,6 +728,26 @@
    "ultima_iso": "2026-12-31T09:13-03:00"
   },
   {
+   "assunto": "Botafogo e Flamengo entram em campo em Botsuana em foto de exposição no Horto",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Botafogo e Flamengo entram em campo em Botsuana em foto de exposição no Horto",
+     "url": "https://oglobo.globo.com/blogs/ancelmo-gois/post/2026/12/botafogo-e-flamengo-entram-em-campo-em-botsuana-em-foto-de-exposicao-no-horto.ghtml",
+     "hora": "31/12 09h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2026-12-31T09:00-03:00"
+  },
+  {
    "assunto": "Caminhão-tanque carregado com álcool tomba e provoca lentidão na BR-364 em MT",
    "secao": null,
    "n_fontes": 1,
@@ -698,96 +828,72 @@
    "ultima_iso": "2026-12-31T09:03-03:00"
   },
   {
-   "assunto": "Caso Ypê: Anvisa libera produtos fabricados a partir de janeiro de 2025",
+   "assunto": "Cartórios começam a usar IA por mais segurança em precatórios",
    "secao": null,
    "n_fontes": 1,
    "fontes": [
-    "met"
+    "ex"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Metrópoles",
-     "titulo": "Caso Ypê: Anvisa libera produtos fabricados a partir de janeiro de 2025",
-     "url": "https://www.metropoles.com/saude/caso-ype-anvisa-libera-produtos-fabricados-a-partir-de-janeiro-de-2025",
-     "hora": "31/12 09h15"
+     "veiculo": "Exame",
+     "titulo": "Cartórios começam a usar IA por mais segurança em precatórios",
+     "url": "https://exame.com/future-of-money/cartorios-comecam-a-usar-ia-por-mais-seguranca-em-precatorios/",
+     "hora": "31/12 09h30"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T09:15-03:00"
-  },
-  {
-   "assunto": "Cem bois são resgatados e cerca de 700 seguem ilhados após chuvas no RS",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Cem bois são resgatados e cerca de 700 seguem ilhados após chuvas no RS",
-     "url": "https://g1.globo.com/rs/rio-grande-do-sul/noticia/2026/12/31/enchente-fronteira-oeste-rs-resgate-bois-ilhados.ghtml",
-     "hora": "31/12 08h47"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T08:47-03:00"
-  },
-  {
-   "assunto": "Colega junta dinheiro para o bolão da firma, registra tudo no próprio nome e a equipe descobre que print vale mais que confiança",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Colega junta dinheiro para o bolão da firma, registra tudo no próprio nome e a equipe descobre que print vale mais que confiança",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/colega-junta-dinheiro-para-o-bolao-da-firma-registra-tudo-no-proprio-nome-e-a-equipe-descobre-que-print-vale-mais-que-confianca/",
-     "hora": "31/12 08h38"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T08:38-03:00"
-  },
-  {
-   "assunto": "Confira a logística da viagem e treinos do Batalhão para a Copinha 2027",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Confira a logística da viagem e treinos do Batalhão para a Copinha 2027",
-     "url": "https://ge.globo.com/to/futebol/times/batalhao/noticia/2026/12/31/confira-a-logistica-da-viagem-e-treinos-do-batalhao-para-a-copinha-2027.ghtml",
-     "hora": "31/12 09h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2026-12-31T09:00-03:00"
+   "ultima_iso": "2026-12-31T09:30-03:00"
   }
  ],
  "em_pautas": {
   "mega-da-virada-mp-premios-justica": {
    "secao": "economia",
-   "n_fontes": 1,
+   "n_fontes": 2,
    "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Prêmio de mais de R$ 1 bi: veja prazos da Mega da Virada",
+     "url": "https://www.poder360.com.br/poder-brasil/premio-de-mais-de-r-1-bi-veja-prazos-da-mega-da-virada/",
+     "hora": "31/12 09h32"
+    },
     {
      "veiculo": "g1",
      "titulo": "Mega da Virada: Bolão com histórico de prêmios de cerca de R$ 9 milhões aposta R$ 14 milhões",
      "url": "https://g1.globo.com/go/goias/noticia/2026/12/31/mega-da-virada-bolao-com-historico-de-premios-aposta-r-14-milhoes-para-tentar-ganhar-r-1-bilhao.ghtml",
      "hora": "31/12 08h41"
+    }
+   ]
+  },
+  "cuba-diaz-canel-inferno-invasao-eua": {
+   "secao": "mundo",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "CIA põe em xeque versão de Trump sobre ameaça de drones cubanos, diz site",
+     "url": "https://exame.com/mundo/cia-poe-em-xeque-versao-de-trump-sobre-ameaca-de-drones-cubanos-diz-site/",
+     "hora": "31/12 09h33"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Avaliação da CIA conclui que drones de Cuba não conseguem chegar aos EUA e contradiz justificativa de Trump para ataques, diz CNN",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/31/avaliacao-da-cia-conclui-que-drones-de-cuba-nao-conseguem-chegar-aos-eua-e-contradiz-justificativa-de-trump-para-ataques-diz-cnn.ghtml",
+     "hora": "31/12 08h49"
+    },
+    {
+     "veiculo": "BBC News Brasil",
+     "titulo": "'Em Cuba, quem manda não é um homem só': partido, militares e família Castro sob pressão máxima dos EUA",
+     "url": "https://www.bbc.com/portuguese/articles/cmy44l7llv49o?at_medium=RSS&at_campaign=rss",
+     "hora": "31/12 09h02"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Médicos cubanos que vivem no ES relatam apreensão de familiares após ataque dos EUA a Cuba",
+     "url": "https://g1.globo.com/es/espirito-santo/noticia/2026/12/31/medicos-cubanos-que-vivem-no-es-relatam-preocupacao-de-familiares-apos-ataque-dos-eua.ghtml",
+     "hora": "31/12 09h28"
     }
    ]
   },
@@ -800,18 +906,6 @@
      "titulo": "Da mentira sobre Cuba à posse de Lula: as contradições de Donald Trump",
      "url": "https://www.metropoles.com/blog-do-noblat/da-mentira-sobre-cuba-a-posse-de-lula-as-contradicoes-de-donald-trump",
      "hora": "31/12 09h00"
-    }
-   ]
-  },
-  "cuba-diaz-canel-inferno-invasao-eua": {
-   "secao": "mundo",
-   "n_fontes": 1,
-   "manchetes": [
-    {
-     "veiculo": "BBC News Brasil",
-     "titulo": "'Em Cuba, quem manda não é um homem só': partido, militares e família Castro sob pressão máxima dos EUA",
-     "url": "https://www.bbc.com/portuguese/articles/cmy44l7llv49o?at_medium=RSS&at_campaign=rss",
-     "hora": "31/12 09h02"
     }
    ]
   },
@@ -833,7 +927,7 @@
     },
     {
      "veiculo": "g1",
-     "titulo": "Trump sanciona lei de segurança aérea nos EUA após colisão fatal entre aeronaves",
+     "titulo": "Trump sanciona lei de segurança aérea após pior acidente de avião nos EUA em mais de 20 anos",
      "url": "https://g1.globo.com/mundo/noticia/2026/12/31/trump-sanciona-lei-de-seguranca-aerea-nos-eua-apos-colisao-fatal-entre-aeronaves.ghtml",
      "hora": "31/12 09h04"
     }
@@ -856,29 +950,54 @@
      "hora": "31/12 09h12"
     }
    ]
+  },
+  "rio-calor-nivel-4-natal": {
+   "secao": "brasil",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Onda de calor eleva atendimentos de emergência e mortes no Rio de Janeiro",
+     "url": "https://revistaoeste.com/brasil/onda-de-calor-mortes-rio-de-janeiro/",
+     "hora": "31/12 09h42"
+    }
+   ]
   }
  },
  "novos_relatos": {
   "cuba-diaz-canel-inferno-invasao-eua": {
-   "n": 3,
-   "n_fontes": 3,
+   "n": 5,
+   "n_fontes": 4,
    "fontes": [
     "bbc",
     "cnn",
-    "g1"
+    "g1",
+    "oglobo"
    ],
-   "n_fontes_90min": 2,
-   "ultima": "31/12 09h02",
-   "ultima_iso": "2026-12-31T09:02-03:00",
+   "n_fontes_90min": 3,
+   "ultima": "31/12 09h28",
+   "ultima_iso": "2026-12-31T09:28-03:00",
    "pauta_atualizada_em": "2026-12-31T06:52-03:00",
-   "horas_sem_atualizar": 2.7,
+   "horas_sem_atualizar": 2.8,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Médicos cubanos que vivem no ES relatam apreensão de familiares após ataque dos EUA a Cuba",
+     "url": "https://g1.globo.com/es/espirito-santo/noticia/2026/12/31/medicos-cubanos-que-vivem-no-es-relatam-preocupacao-de-familiares-apos-ataque-dos-eua.ghtml",
+     "hora": "31/12 09h28"
+    },
     {
      "veiculo": "BBC News Brasil",
      "titulo": "'Em Cuba, quem manda não é um homem só': partido, militares e família Castro sob pressão máxima dos EUA",
      "url": "https://www.bbc.com/portuguese/articles/cmy44l7llv49o?at_medium=RSS&at_campaign=rss",
      "hora": "31/12 09h02"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Avaliação da CIA conclui que drones de Cuba não conseguem chegar aos EUA e contradiz justificativa de Trump para ataques, diz CNN",
+     "url": "https://oglobo.globo.com/mundo/noticia/2026/12/31/avaliacao-da-cia-conclui-que-drones-de-cuba-nao-conseguem-chegar-aos-eua-e-contradiz-justificativa-de-trump-para-ataques-diz-cnn.ghtml",
+     "hora": "31/12 08h49"
     },
     {
      "veiculo": "CNN Brasil",
@@ -891,6 +1010,46 @@
      "titulo": "'Em Cuba, quem manda não é um homem só': partido, militares e família Castro sob pressão máxima dos EUA",
      "url": "https://g1.globo.com/mundo/noticia/2026/12/31/em-cuba-quem-manda-nao-e-um-homem-so-partido-militares-e-familia-castro-sob-pressao-maxima-dos-eua.ghtml",
      "hora": "31/12 07h19"
+    }
+   ]
+  },
+  "rio-calor-nivel-4-natal": {
+   "n": 4,
+   "n_fontes": 2,
+   "fontes": [
+    "oeste",
+    "oglobo"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "31/12 09h42",
+   "ultima_iso": "2026-12-31T09:42-03:00",
+   "pauta_atualizada_em": "2026-12-30T06:52-03:00",
+   "horas_sem_atualizar": 26.8,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Onda de calor eleva atendimentos de emergência e mortes no Rio de Janeiro",
+     "url": "https://revistaoeste.com/brasil/onda-de-calor-mortes-rio-de-janeiro/",
+     "hora": "31/12 09h42"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Autor do Praça Onze Maravilha propõe um Rio com menos asfalto e mais árvores em meio à onda de calor",
+     "url": "https://oglobo.globo.com/blogs/ancelmo-gois/post/2026/12/autor-do-praca-onze-maravilha-propoe-um-rio-com-menos-asfalto-e-mais-arvores-em-meio-a-onda-de-calor.ghtml",
+     "hora": "31/12 07h00"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Calor intenso faz aumentar o número de mortes no Estado do Rio, diz secretaria",
+     "url": "https://oglobo.globo.com/rio/noticia/2026/12/31/calor-intenso-faz-aumentar-o-numero-de-mortes-no-estado-do-rio-diz-secretaria.ghtml",
+     "hora": "31/12 04h30"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Rio chega ao último dia do ano sob calor de 40°C e com milhares de imóveis sem luz",
+     "url": "https://oglobo.globo.com/rio/noticia/2026/12/31/rio-chega-ao-ultimo-dia-do-ano-sob-calor-de-40c-e-com-milhares-de-imoveis-sem-luz.ghtml",
+     "hora": "31/12 04h30"
     }
    ]
   },
@@ -907,7 +1066,7 @@
    "ultima": "31/12 09h00",
    "ultima_iso": "2026-12-31T09:00-03:00",
    "pauta_atualizada_em": "2026-12-30T21:48-03:00",
-   "horas_sem_atualizar": 11.7,
+   "horas_sem_atualizar": 11.9,
    "principal": false,
    "manchetes": [
     {
@@ -946,7 +1105,7 @@
    "ultima": "31/12 05h30",
    "ultima_iso": "2026-12-31T05:30-03:00",
    "pauta_atualizada_em": "2026-12-30T06:33-03:00",
-   "horas_sem_atualizar": 27.0,
+   "horas_sem_atualizar": 27.2,
    "principal": false,
    "manchetes": [
     {
@@ -967,7 +1126,7 @@
    "ultima": "31/12 08h07",
    "ultima_iso": "2026-12-31T08:07-03:00",
    "pauta_atualizada_em": "2026-12-30T18:21-03:00",
-   "horas_sem_atualizar": 15.2,
+   "horas_sem_atualizar": 15.4,
    "principal": false,
    "manchetes": [
     {
@@ -990,7 +1149,7 @@
    "ultima": "31/12 08h09",
    "ultima_iso": "2026-12-31T08:09-03:00",
    "pauta_atualizada_em": "2026-12-31T06:52-03:00",
-   "horas_sem_atualizar": 2.7,
+   "horas_sem_atualizar": 2.8,
    "principal": true,
    "manchetes": [
     {
@@ -1014,19 +1173,20 @@
    ]
   },
   "trump-sanciona-lei-carros-chineses-2042": {
-   "n": 4,
-   "n_fontes": 4,
+   "n": 5,
+   "n_fontes": 5,
    "fontes": [
     "cnn",
     "ex",
     "g1",
-    "jp"
+    "jp",
+    "oglobo"
    ],
-   "n_fontes_90min": 3,
+   "n_fontes_90min": 4,
    "ultima": "31/12 09h24",
    "ultima_iso": "2026-12-31T09:24-03:00",
    "pauta_atualizada_em": "2026-12-31T04:12-03:00",
-   "horas_sem_atualizar": 5.3,
+   "horas_sem_atualizar": 5.5,
    "principal": false,
    "manchetes": [
     {
@@ -1043,9 +1203,15 @@
     },
     {
      "veiculo": "g1",
-     "titulo": "Trump sanciona lei de segurança aérea nos EUA após colisão fatal entre aeronaves",
+     "titulo": "Trump sanciona lei de segurança aérea após pior acidente de avião nos EUA em mais de 20 anos",
      "url": "https://g1.globo.com/mundo/noticia/2026/12/31/trump-sanciona-lei-de-seguranca-aerea-nos-eua-apos-colisao-fatal-entre-aeronaves.ghtml",
      "hora": "31/12 09h04"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Trump sanciona lei que proíbe a entrada de carros chineses nos Estados Unidos",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/31/trump-sanciona-lei-que-proibe-a-entrada-de-carros-chineses-nos-estados-unidos.ghtml",
+     "hora": "31/12 08h13"
     },
     {
      "veiculo": "CNN Brasil",
@@ -1065,7 +1231,7 @@
    "ultima": "31/12 08h01",
    "ultima_iso": "2026-12-31T08:01-03:00",
    "pauta_atualizada_em": "2026-12-31T00:29-03:00",
-   "horas_sem_atualizar": 9.0,
+   "horas_sem_atualizar": 9.2,
    "principal": false,
    "manchetes": [
     {
@@ -1086,7 +1252,7 @@
    "ultima": "31/12 07h41",
    "ultima_iso": "2026-12-31T07:41-03:00",
    "pauta_atualizada_em": "2026-12-31T05:59-03:00",
-   "horas_sem_atualizar": 3.5,
+   "horas_sem_atualizar": 3.7,
    "principal": false,
    "manchetes": [
     {
@@ -1108,7 +1274,7 @@
    "ultima": "31/12 09h12",
    "ultima_iso": "2026-12-31T09:12-03:00",
    "pauta_atualizada_em": "2026-12-30T23:11-03:00",
-   "horas_sem_atualizar": 10.3,
+   "horas_sem_atualizar": 10.5,
    "principal": false,
    "manchetes": [
     {
@@ -1595,13 +1761,13 @@
   "Agência Brasil": "ok: 10 itens, 5 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
-  "g1 Política": "ok: 100 itens, 4 nas últimas 10 h",
+  "g1 Política": "ok: 100 itens, 3 nas últimas 10 h",
   "g1 Economia": "ok: 100 itens, 9 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 17 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 2 nas últimas 10 h",
-  "ge": "ok: 100 itens, 67 nas últimas 10 h",
-  "Folha Poder": "ok: 100 itens, 4 nas últimas 10 h",
-  "Folha Mercado": "ok: 100 itens, 14 nas últimas 10 h",
+  "ge": "ok: 100 itens, 66 nas últimas 10 h",
+  "Folha Poder": "ok: 100 itens, 3 nas últimas 10 h",
+  "Folha Mercado": "ok: 100 itens, 15 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 9 nas últimas 10 h",
   "Folha Mundo": "ok: 100 itens, 3 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
@@ -1614,8 +1780,8 @@
   "Estadão Economia": "ok: 20 itens, 2 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 1 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 5 nas últimas 10 h",
-  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
-  "Valor Econômico": "ok: 100 itens, 21 nas últimas 10 h",
+  "O Globo": "ok: 100 itens, 100 nas últimas 10 h",
+  "Valor Econômico": "ok: 100 itens, 22 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 13 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 1 nas últimas 10 h",
@@ -1625,7 +1791,7 @@
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 10 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 10 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
-  "CartaCapital": "ok: 20 itens, 7 nas últimas 10 h",
+  "CartaCapital": "ok: 20 itens, 8 nas últimas 10 h",
   "Brasil de Fato": "ok: 99 itens, 7 nas últimas 10 h",
   "ICL Notícias": "ok: 10 itens, 6 nas últimas 10 h"
  }
