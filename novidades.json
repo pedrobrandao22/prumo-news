@@ -1,69 +1,20 @@
 {
- "gerado": "2027-01-01T09:04-03:00",
+ "gerado": "2027-01-01T09:15-03:00",
  "desde": "2027-01-01T06:42-03:00",
- "feed_atualizado_em": "2027-01-01T07:13:00-03:00",
+ "feed_atualizado_em": "2027-01-01T09:14:00-03:00",
  "resumo": {
-  "manchetes": 157,
+  "manchetes": 160,
   "assuntos_novos_relevantes": 1,
-  "assuntos_novos": 123,
+  "assuntos_novos": 125,
   "pautas_com_novidade": 5,
   "pautas_com_novidade_3_fontes": 1,
   "pautas_com_relatos": 7,
-  "acionar_itens": 1,
-  "ja_avaliados": 1
+  "acionar_itens": 0,
+  "ja_avaliados": 2
  },
- "acionar": true,
- "acionar_motivo": "assunto novo: 4 veículos em 90 min (brasil)",
- "acionar_itens": [
-  {
-   "tipo": "novo",
-   "titulo": "Desabamento em festa de Réveillon deixa uma pessoa morta e cinco feridas em Salvador",
-   "secao": "brasil",
-   "n_fontes": 4,
-   "motivo": "assunto novo: 4 veículos em 90 min (brasil)",
-   "chave": [
-    "cinco",
-    "deixa",
-    "desabamento",
-    "durante",
-    "feridas",
-    "feridos",
-    "festa",
-    "ficam",
-    "medica",
-    "morre",
-    "morta",
-    "mulher",
-    "pessoa",
-    "pessoas",
-    "reveillon",
-    "salvador"
-   ],
-   "acao": "nova",
-   "manchetes": [
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Desabamento em festa de Réveillon deixa uma pessoa morta e cinco feridas em Salvador",
-     "url": "https://jovempan.com.br/brasil/desabamento-festa-reveillon-morte-feridos-salvador/",
-     "hora": "01/01 08h55",
-     "lide": "Segundo a prefeitura da cidade, o platô superior do local cedeu e atingiu outra estrutura, onde várias pessoas estavam abrigadas na chuva no momento do acidente"
-    },
-    {
-     "veiculo": "ICL Notícias",
-     "titulo": "Mulher morre e 12 pessoas ficam feridas após desabamento em festa de Réveillon em Salvador",
-     "url": "https://iclnoticias.com.br/mulher-morre-desabamento-reveillon-em-salvador/",
-     "hora": "01/01 08h34",
-     "lide": "Uma festa de Réveillon terminou em tragédia na noite de quinta-feira (31), em Salvador, na Bahia. O desabamento de uma estrutura no Blue Praia Bar, localizado"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Médica de 27 anos morre após desabamento em festa de Réveillon em Salvador",
-     "url": "https://www.metropoles.com/brasil/medica-de-27-anos-morre-apos-desabamento-em-festa-de-reveillon-em-salvador",
-     "hora": "01/01 08h00"
-    }
-   ]
-  }
- ],
+ "acionar": false,
+ "acionar_motivo": "nada novo que acione (125 assuntos fora do feed, 7 pautas com relatos, 2 já vistos por uma rodada)",
+ "acionar_itens": [],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
@@ -76,7 +27,7 @@
     "met",
     "oeste"
    ],
-   "ja_e_breve": false,
+   "ja_e_breve": true,
    "relevante": true,
    "manchetes": [
     {
@@ -116,13 +67,12 @@
   {
    "assunto": "Mega da Virada 2026: sorteio de R$ 1 bilhão ocorre às 11h; veja como assistir",
    "secao": null,
-   "n_fontes": 6,
+   "n_fontes": 5,
    "fontes": [
     "ab",
     "ex",
     "g1",
     "icl",
-    "jp",
     "oeste"
    ],
    "ja_e_breve": false,
@@ -141,16 +91,16 @@
      "hora": "01/01 08h18"
     },
     {
-     "veiculo": "Jovem Pan",
-     "titulo": "Mega-Sena da Virada sorteia prêmio de R$ 1 bilhão nesta sexta-feira",
-     "url": "https://jovempan.com.br/brasil/mega-sena-da-virada-sorteia-premio-de-r-1-bilhao-nesta-sexta-feira/",
-     "hora": "01/01 07h49"
-    },
-    {
      "veiculo": "Revista Oeste",
      "titulo": "Mega da Virada pode pagar R$ 1 bilhão nesta sexta-feira",
      "url": "https://revistaoeste.com/economia/mega-da-virada-pode-pagar-r-1-bilhao-nesta-sexta-feira/",
      "hora": "01/01 07h25"
+    },
+    {
+     "veiculo": "Agência Brasil",
+     "titulo": "Mega-Sena da Virada sorteia hoje prêmio de R$ 1 bilhão",
+     "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/mega-sena-da-virada-sorteia-hoje-premio-de-r-1-bilhao",
+     "hora": "01/01 07h12"
     }
    ],
    "n_fontes_90min": 0,
@@ -165,7 +115,7 @@
     "estadao",
     "met"
    ],
-   "ja_e_breve": false,
+   "ja_e_breve": true,
    "relevante": false,
    "manchetes": [
     {
@@ -185,6 +135,33 @@
    "ultima_iso": "2027-01-01T08:36-03:00"
   },
   {
+   "assunto": "Ano de eleições decisivas pode ter profundo impacto na União Europeia",
+   "secao": "politica",
+   "n_fontes": 2,
+   "fontes": [
+    "dw",
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Ano de eleições decisivas pode ter profundo impacto na União Europeia",
+     "url": "https://g1.globo.com/mundo/noticia/2027/01/01/ano-de-eleicoes-decisivas-pode-ter-profundo-impacto-na-uniao-europeia.ghtml",
+     "hora": "01/01 09h05"
+    },
+    {
+     "veiculo": "DW Brasil",
+     "titulo": "Ano de eleições decisivas pode ter profundo impacto na UE",
+     "url": "https://www.dw.com/pt-br/ano-de-eleições-decisivas-pode-ter-profundo-impacto-na-ue/a-80270547?maca=bra-rss-br-all-1030-rdf",
+     "hora": "01/01 07h35"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-01T09:05-03:00"
+  },
+  {
    "assunto": "As eleições de 2027: Milei perde na Argentina? Le Pen ganha na França?",
    "secao": "mundo",
    "n_fontes": 2,
@@ -192,7 +169,7 @@
     "im",
     "veja"
    ],
-   "ja_e_breve": false,
+   "ja_e_breve": true,
    "relevante": false,
    "manchetes": [
     {
@@ -219,7 +196,7 @@
     "g1",
     "jp"
    ],
-   "ja_e_breve": false,
+   "ja_e_breve": true,
    "relevante": false,
    "manchetes": [
     {
@@ -273,7 +250,7 @@
     "g1",
     "oeste"
    ],
-   "ja_e_breve": false,
+   "ja_e_breve": true,
    "relevante": false,
    "manchetes": [
     {
@@ -300,7 +277,7 @@
     "g1",
     "veja"
    ],
-   "ja_e_breve": false,
+   "ja_e_breve": true,
    "relevante": false,
    "manchetes": [
     {
@@ -354,7 +331,7 @@
     "met",
     "p360"
    ],
-   "ja_e_breve": false,
+   "ja_e_breve": true,
    "relevante": false,
    "manchetes": [
     {
@@ -374,24 +351,31 @@
    "ultima_iso": "2027-01-01T08:13-03:00"
   },
   {
-   "assunto": "\"Já ouvi falar\", diz atacante inscrito como \"Max Verstappen\" na Copinha ao ser perguntado sobre piloto da F1",
-   "secao": "esportes",
-   "n_fontes": 1,
+   "assunto": "Velório do goleiro Diógenes será realizado nesta sexta-feira, em Santos",
+   "secao": null,
+   "n_fontes": 2,
    "fontes": [
-    "ge"
+    "bbc",
+    "jp"
    ],
-   "ja_e_breve": false,
+   "ja_e_breve": true,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "ge",
-     "titulo": "\"Já ouvi falar\", diz atacante inscrito como \"Max Verstappen\" na Copinha ao ser perguntado sobre piloto da F1",
-     "url": "https://ge.globo.com/to/futebol/times/batalhao/noticia/2027/01/01/ja-ouvi-falar-diz-atacante-inscrito-como-max-verstappen-na-copinha-ao-ser-perguntado-sobre-piloto-da-f1.ghtml",
-     "hora": "01/01 08h00"
+     "veiculo": "Jovem Pan",
+     "titulo": "Velório do goleiro Diógenes será realizado nesta sexta-feira, em Santos",
+     "url": "https://jovempan.com.br/brasil/velorio-do-goleiro-diogenes-sera-realizado-nesta-sexta-feira-em-santos/",
+     "hora": "01/01 09h08"
+    },
+    {
+     "veiculo": "BBC News Brasil",
+     "titulo": "Diógenes, goleiro do Santos morto em acidente de lancha, é velado por familiares",
+     "url": "https://www.bbc.com/portuguese/articles/cqpvv4ge2v9yo?at_medium=RSS&at_campaign=rss",
+     "hora": "01/01 07h55"
     }
    ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-01T08:00-03:00"
+   "n_fontes_90min": 2,
+   "ultima_iso": "2027-01-01T09:08-03:00"
   },
   {
    "assunto": "'Estava sem um tostão': idosa acha jogo na rua e ganha dinheiro para tentar a sorte na Mega da Virada",
@@ -415,7 +399,7 @@
    "lixo": true
   },
   {
-   "assunto": "'Filme de terror': motorista de aplicativo relata pânico e dor durante resgate de 7 horas em cachoeira em Monte Alto",
+   "assunto": "'Filme de terror': motorista de aplicativo relata pânico e dor durante resgate de 7 horas em cachoeira no interior de SP",
    "secao": null,
    "n_fontes": 1,
    "fontes": [
@@ -426,13 +410,33 @@
    "manchetes": [
     {
      "veiculo": "g1",
-     "titulo": "'Filme de terror': motorista de aplicativo relata pânico e dor durante resgate de 7 horas em cachoeira em Monte Alto",
+     "titulo": "'Filme de terror': motorista de aplicativo relata pânico e dor durante resgate de 7 horas em cachoeira no interior de SP",
      "url": "https://g1.globo.com/sp/ribeirao-preto-franca/noticia/2027/01/01/filme-de-terror-motorista-de-aplicativo-relata-panico-e-dor-durante-resgate-de-7-horas-em-cachoeira-em-monte-alto.ghtml",
      "hora": "01/01 08h43"
     }
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2027-01-01T08:43-03:00"
+  },
+  {
+   "assunto": "5 filmes para assistir nos cinemas em janeiro",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "5 filmes para assistir nos cinemas em janeiro",
+     "url": "https://www.metropoles.com/entretenimento/5-filmes-para-assistir-nos-cinemas-em-janeiro",
+     "hora": "01/01 09h05"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-01T09:05-03:00"
   },
   {
    "assunto": "A aventura das palavras em três tempos e três livros",
@@ -536,33 +540,13 @@
    "ultima_iso": "2027-01-01T08:34-03:00"
   },
   {
-   "assunto": "Ano de eleições decisivas pode ter profundo impacto na UE",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "dw"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "DW Brasil",
-     "titulo": "Ano de eleições decisivas pode ter profundo impacto na UE",
-     "url": "https://www.dw.com/pt-br/ano-de-eleições-decisivas-pode-ter-profundo-impacto-na-ue/a-80270547?maca=bra-rss-br-all-1030-rdf",
-     "hora": "01/01 07h35"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-01T07:35-03:00"
-  },
-  {
    "assunto": "Ataques de Israel matam 12 pessoas em Gaza, entre elas duas crianças, dizem autoridades palestinas",
    "secao": "mundo",
    "n_fontes": 1,
    "fontes": [
     "g1"
    ],
-   "ja_e_breve": false,
+   "ja_e_breve": true,
    "relevante": false,
    "manchetes": [
     {
@@ -614,26 +598,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2027-01-01T08:03-03:00"
-  },
-  {
-   "assunto": "Bengals vencem Ravens de virada em pleno Réveillon e garantem título da AFC Norte na NFL",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Bengals vencem Ravens de virada em pleno Réveillon e garantem título da AFC Norte na NFL",
-     "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2027/01/01/bengals-vencem-ravens-de-virada-em-pleno-reveillon-e-garantem-titulo-da-afc-norte-na-nfl.ghtml",
-     "hora": "01/01 08h48"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-01T08:48-03:00"
   },
   {
    "assunto": "Brasileiros 60+ fazem planos para 2027 e muitos outros anos",
@@ -847,7 +811,7 @@
     },
     {
      "veiculo": "Folha Mercado",
-     "titulo": "China promete retaliar contra lei dos EUA que proíbe carros chineses",
+     "titulo": "China promete retaliar lei dos EUA que proíbe carros chineses",
      "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2027/01/china-promete-retaliar-contra-lei-dos-eua-que-proibe-carros-chineses.shtml",
      "hora": "01/01 08h54"
     },
@@ -872,7 +836,7 @@
    "ultima": "01/01 09h00",
    "ultima_iso": "2027-01-01T09:00-03:00",
    "pauta_atualizada_em": "2027-01-01T06:52-03:00",
-   "horas_sem_atualizar": 2.2,
+   "horas_sem_atualizar": 2.4,
    "principal": true,
    "manchetes": [
     {
@@ -899,7 +863,7 @@
    "ultima": "01/01 08h00",
    "ultima_iso": "2027-01-01T08:00-03:00",
    "pauta_atualizada_em": "2026-12-29T06:52-03:00",
-   "horas_sem_atualizar": 74.2,
+   "horas_sem_atualizar": 74.4,
    "principal": false,
    "manchetes": [
     {
@@ -926,7 +890,7 @@
    "ultima": "01/01 06h00",
    "ultima_iso": "2027-01-01T06:00-03:00",
    "pauta_atualizada_em": "2026-12-30T21:48-03:00",
-   "horas_sem_atualizar": 35.3,
+   "horas_sem_atualizar": 35.5,
    "principal": false,
    "manchetes": [
     {
@@ -947,7 +911,7 @@
    "ultima": "01/01 07h16",
    "ultima_iso": "2027-01-01T07:16-03:00",
    "pauta_atualizada_em": "2026-12-30T12:54-03:00",
-   "horas_sem_atualizar": 44.2,
+   "horas_sem_atualizar": 44.4,
    "principal": false,
    "manchetes": [
     {
@@ -970,7 +934,7 @@
    "ultima": "01/01 08h54",
    "ultima_iso": "2027-01-01T08:54-03:00",
    "pauta_atualizada_em": "2027-01-01T06:52-03:00",
-   "horas_sem_atualizar": 2.2,
+   "horas_sem_atualizar": 2.4,
    "principal": true,
    "manchetes": [
     {
@@ -981,7 +945,7 @@
     },
     {
      "veiculo": "Folha Mercado",
-     "titulo": "China promete retaliar contra lei dos EUA que proíbe carros chineses",
+     "titulo": "China promete retaliar lei dos EUA que proíbe carros chineses",
      "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2027/01/china-promete-retaliar-contra-lei-dos-eua-que-proibe-carros-chineses.shtml",
      "hora": "01/01 08h54"
     },
@@ -1003,12 +967,12 @@
    "ultima": "01/01 04h45",
    "ultima_iso": "2027-01-01T04:45-03:00",
    "pauta_atualizada_em": "2027-01-01T04:45-03:00",
-   "horas_sem_atualizar": 4.3,
+   "horas_sem_atualizar": 4.5,
    "principal": false,
    "manchetes": [
     {
      "veiculo": "g1",
-     "titulo": "Pai, filho e genro morrem após explosão de artefato improvisado durante comemoração de Ano-Novo no ABC",
+     "titulo": "Pai, filho e genro morrem após explosão de artefato durante comemoração de Ano-Novo no ABC; VÍDEO",
      "url": "https://g1.globo.com/sp/sao-paulo/noticia/2027/01/01/pai-e-filho-morrem-apos-explosao-de-artefato-improvisado-durante-comemoracao-de-ano-novo-na-grande-sp.ghtml",
      "hora": "01/01 04h45"
     }
@@ -1025,7 +989,7 @@
    "ultima": "01/01 08h49",
    "ultima_iso": "2027-01-01T08:49-03:00",
    "pauta_atualizada_em": "2026-12-31T23:54-03:00",
-   "horas_sem_atualizar": 9.2,
+   "horas_sem_atualizar": 9.4,
    "principal": false,
    "manchetes": [
     {
@@ -1096,27 +1060,52 @@
    "chave": null,
    "n_fontes": 3,
    "em": "2027-01-01T06:56-03:00"
+  },
+  {
+   "tipo": "novo",
+   "pid": null,
+   "id": null,
+   "chave": [
+    "cinco",
+    "deixa",
+    "desabamento",
+    "durante",
+    "feridas",
+    "feridos",
+    "festa",
+    "ficam",
+    "medica",
+    "morre",
+    "morta",
+    "mulher",
+    "pessoa",
+    "pessoas",
+    "reveillon",
+    "salvador"
+   ],
+   "n_fontes": 4,
+   "em": "2027-01-01T09:04-03:00"
   }
  ],
- "breves_no_feed": 29,
+ "breves_no_feed": 32,
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
-   "assunto": "As eleições de 2027: Milei perde na Argentina? Le Pen ganha na França?",
-   "secao": "mundo",
+   "assunto": "Ano de eleições decisivas pode ter profundo impacto na União Europeia",
+   "secao": "politica",
    "n_fontes": 2,
    "manchetes": [
     {
-     "veiculo": "Veja",
-     "titulo": "As eleições de 2027: Milei perde na Argentina? Le Pen ganha na França?",
-     "url": "https://veja.abril.com.br/coluna/mundialista/as-eleicoes-de-2027-milei-perde-na-argentina-le-pen-ganha-na-franca/",
-     "hora": "01/01 08h29"
+     "veiculo": "g1",
+     "titulo": "Ano de eleições decisivas pode ter profundo impacto na União Europeia",
+     "url": "https://g1.globo.com/mundo/noticia/2027/01/01/ano-de-eleicoes-decisivas-pode-ter-profundo-impacto-na-uniao-europeia.ghtml",
+     "hora": "01/01 09h05"
     },
     {
-     "veiculo": "InfoMoney",
-     "titulo": "De Milei à França, 6 eleições de 2027 que podem afetar o Brasil e os mercados",
-     "url": "https://www.infomoney.com.br/mundo/de-milei-a-franca-6-eleicoes-de-2027-que-podem-afetar-o-brasil-e-os-mercados/",
-     "hora": "01/01 07h00"
+     "veiculo": "DW Brasil",
+     "titulo": "Ano de eleições decisivas pode ter profundo impacto na UE",
+     "url": "https://www.dw.com/pt-br/ano-de-eleições-decisivas-pode-ter-profundo-impacto-na-ue/a-80270547?maca=bra-rss-br-all-1030-rdf",
+     "hora": "01/01 07h35"
     }
    ]
   },
@@ -1138,45 +1127,26 @@
      "hora": "01/01 08h17"
     }
    ]
-  },
-  {
-   "assunto": "Temporais afetaram mais de 880 mil pessoas, diz Defesa Civil do RS",
-   "secao": "brasil",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "Poder360",
-     "titulo": "Temporais afetaram mais de 880 mil pessoas, diz Defesa Civil do RS",
-     "url": "https://www.poder360.com.br/poder-brasil/temporais-afetaram-mais-de-880-mil-pessoas-diz-defesa-civil-do-rs/",
-     "hora": "01/01 08h13"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Temporais afetam 881 mil pessoas, deixam mortos e atingem 173 cidades do RS",
-     "url": "https://www.metropoles.com/brasil/temporais-afetam-881-mil-pessoas-deixam-mortos-e-atingem-173-cidades-do-rs",
-     "hora": "01/01 07h36"
-    }
-   ]
   }
  ],
- "ultima_rodada": "2027-01-01T08:48-03:00",
+ "ultima_rodada": "2027-01-01T09:14-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 6 nas últimas 10 h",
-  "CNN Brasil": "ok: 60 itens, 25 nas últimas 10 h",
+  "CNN Brasil": "ok: 60 itens, 24 nas últimas 10 h",
   "Agência Brasil": "ok: 10 itens, 3 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
   "g1 Política": "ok: 100 itens, 0 nas últimas 10 h",
   "g1 Economia": "ok: 100 itens, 13 nas últimas 10 h",
-  "g1 Mundo": "ok: 100 itens, 11 nas últimas 10 h",
+  "g1 Mundo": "ok: 100 itens, 12 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 1 nas últimas 10 h",
-  "ge": "ok: 100 itens, 33 nas últimas 10 h",
-  "Folha Poder": "ok: 100 itens, 3 nas últimas 10 h",
-  "Folha Mercado": "ok: 100 itens, 10 nas últimas 10 h",
+  "ge": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
+  "Folha Poder": "ok: 100 itens, 1 nas últimas 10 h",
+  "Folha Mercado": "ok: 100 itens, 9 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 8 nas últimas 10 h",
-  "Folha Mundo": "ok: 100 itens, 4 nas últimas 10 h",
+  "Folha Mundo": "ok: 100 itens, 2 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
-  "Folha Esporte": "ok: 100 itens, 1 nas últimas 10 h",
+  "Folha Esporte": "ok: 100 itens, 0 nas últimas 10 h",
   "InfoMoney": "ok: 10 itens, 6 nas últimas 10 h",
   "BBC News Brasil": "ok: 30 itens, 3 nas últimas 10 h",
   "Agência Senado": "ok: 15 itens, 0 nas últimas 10 h",
@@ -1184,10 +1154,10 @@
   "Estadão Política": "ok: 20 itens, 2 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 1 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 1 nas últimas 10 h",
-  "Estadão Internacional": "ok: 20 itens, 5 nas últimas 10 h",
+  "Estadão Internacional": "ok: 20 itens, 6 nas últimas 10 h",
   "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
-  "Valor Econômico": "ok: 100 itens, 5 nas últimas 10 h",
-  "Exame": "ok: 25 itens, 17 nas últimas 10 h",
+  "Valor Econômico": "ok: 100 itens, 6 nas últimas 10 h",
+  "Exame": "ok: 25 itens, 18 nas últimas 10 h",
   "Veja": "ok: 20 itens, 12 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 0 nas últimas 10 h",
   "DW Brasil": "ok: 53 itens, 3 nas últimas 10 h",
