@@ -1,28 +1,35 @@
 {
- "gerado": "2027-01-01T15:51-03:00",
+ "gerado": "2027-01-01T16:01-03:00",
  "desde": "2027-01-01T14:38-03:00",
  "feed_atualizado_em": "2027-01-01T15:14:00-03:00",
  "resumo": {
-  "manchetes": 126,
+  "manchetes": 143,
   "assuntos_novos_relevantes": 1,
-  "assuntos_novos": 97,
-  "pautas_com_novidade": 7,
+  "assuntos_novos": 109,
+  "pautas_com_novidade": 8,
   "pautas_com_novidade_3_fontes": 2,
-  "pautas_com_relatos": 13,
-  "acionar_itens": 1,
+  "pautas_com_relatos": 14,
+  "acionar_itens": 2,
   "ja_avaliados": 2
  },
  "acionar": true,
- "acionar_motivo": "pauta esplanada-fechada-posse-lula-ate-6-janeiro: 7 veículos em 90 min depois da última atualização",
+ "acionar_motivo": "pauta esplanada-fechada-posse-lula-ate-6-janeiro: 7 veículos em 90 min depois da última atualização; pauta lula-veta-ldo-regra-congresso-judiciario-meta-fiscal: 3 veículos em 90 min depois da última atualização",
  "acionar_itens": [
   {
    "tipo": "pauta",
    "pid": "esplanada-fechada-posse-lula-ate-6-janeiro",
-   "titulo": "Crusoé: Trabalhador sofre queda durante montagem de estrutura para posse de Lula",
-   "n_fontes": 8,
+   "titulo": "Trabalhador cai durante montagem de estrutura para posse de Lula",
+   "n_fontes": 9,
    "motivo": "pauta esplanada-fechada-posse-lula-ate-6-janeiro: 7 veículos em 90 min depois da última atualização",
    "acao": "atualiza: esplanada-fechada-posse-lula-ate-6-janeiro",
    "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Trabalhador cai durante montagem de estrutura para posse de Lula",
+     "url": "https://www.infomoney.com.br/politica/trabalhador-cai-durante-montagem-de-estrutura-para-posse-de-lula/",
+     "hora": "01/01 15h56",
+     "lide": "O trabalhador recebeu os primeiros socorros de brigadistas da empresa responsável pela obra e do Palácio do Planalto que estavam no local"
+    },
     {
      "veiculo": "O Antagonista",
      "titulo": "Crusoé: Trabalhador sofre queda durante montagem de estrutura para posse de Lula",
@@ -35,13 +42,35 @@
      "url": "https://www.cnnbrasil.com.br/politica/trabalhador-e-internado-apos-sofrer-queda-durante-montagem-de-estrutura-para-a-posse-de-lula/",
      "hora": "01/01 14h53",
      "lide": "Em nota, assessoria do governo federal informou que o homem recebeu primeiros socorros no local e que a PF foi acionada para \"esclarecimentos das circunstâncias do acidente\""
+    }
+   ]
+  },
+  {
+   "tipo": "pauta",
+   "pid": "lula-veta-ldo-regra-congresso-judiciario-meta-fiscal",
+   "titulo": "Lula veta regra que pouparia Congresso e Judiciário de cortes adicionais de gastos",
+   "n_fontes": 3,
+   "motivo": "pauta lula-veta-ldo-regra-congresso-judiciario-meta-fiscal: 3 veículos em 90 min depois da última atualização",
+   "acao": "atualiza: lula-veta-ldo-regra-congresso-judiciario-meta-fiscal",
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Lula veta regra que pouparia Congresso e Judiciário de cortes adicionais de gastos",
+     "url": "https://oantagonista.com.br/economia/lula-veta-regra-que-pouparia-congresso-e-judiciario-de-cortes-adicionais-de-gastos/",
+     "hora": "01/01 15h53"
     },
     {
-     "veiculo": "Metrópoles",
-     "titulo": "Trabalhador sofre queda durante montagem de estrutura para posse de Lula",
-     "url": "https://www.metropoles.com/brasil/trabalhador-sofre-queda-durante-montagem-de-estrutura-para-posse-de-lula",
-     "hora": "01/01 14h46",
-     "lide": "Homem foi encaminhado ao hospital e possui quadro estável. Está internado no Hospital de Base, localizado na Asa Sul"
+     "veiculo": "Valor Econômico",
+     "titulo": "Lula veta regra do Orçamento que pouparia Congresso e Judiciário de cortes para cumprir meta fiscal",
+     "url": "https://valor.globo.com/politica/noticia/2027/01/01/lula-veta-regra-do-oramento-que-pouparia-congresso-e-judicirio-de-cortes-para-cumprir-meta-fiscal.ghtml",
+     "hora": "01/01 15h40",
+     "lide": "O presidente também vetou trechos da LDO que tratam de emendas parlamentares, os recursos que cada deputado e senador pode indicar no orçamento da União para determinado projeto, obra ou serviço"
+    },
+    {
+     "veiculo": "Exame",
+     "titulo": "Lula veta regra da LDO que livrava Congresso e Judiciário de cortes para meta fiscal",
+     "url": "https://exame.com/brasil/lula-veta-regra-da-ldo-que-livrava-congresso-e-judiciario-de-cortes-para-meta-fiscal/",
+     "hora": "01/01 14h42"
     }
    ]
   }
@@ -49,7 +78,7 @@
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "“Acabei de perder um filho”, diz preparador do Santos sobre goleiro",
+   "assunto": "Filho de babá da família de Diógenes diz que mãe morreu cuidando de bebê: 'Amava aquele menino'",
    "secao": "esportes",
    "n_fontes": 3,
    "fontes": [
@@ -60,6 +89,12 @@
    "ja_e_breve": true,
    "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Filho de babá da família de Diógenes diz que mãe morreu cuidando de bebê: 'Amava aquele menino'",
+     "url": "https://g1.globo.com/sp/santos-regiao/noticia/2027/01/01/filho-de-baba-vitima-de-acidente-de-lancha-com-familia-de-diogenes-diz-que-mae-morreu-cuidando-de-bebe.ghtml",
+     "hora": "01/01 15h54"
+    },
     {
      "veiculo": "Metrópoles",
      "titulo": "“Acabei de perder um filho”, diz preparador do Santos sobre goleiro",
@@ -77,16 +112,10 @@
      "titulo": "Veja imagens do local onde Diógenes e família foram sepultados em Santos",
      "url": "https://g1.globo.com/sp/santos-regiao/noticia/2027/01/01/veja-imagens-do-local-onde-diogenes-e-familia-foram-sepultados-em-santos.ghtml",
      "hora": "01/01 15h23"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Goleiro Diógenes, mãe e filho bebê são sepultados em cerimônia marcada por comoção em Santos",
-     "url": "https://g1.globo.com/sp/santos-regiao/noticia/2027/01/01/goleiro-diogenes-mae-e-filho-bebe-sao-sepultados-em-cerimonia-marcada-por-comocao-em-santos.ghtml",
-     "hora": "01/01 14h59"
     }
    ],
    "n_fontes_90min": 3,
-   "ultima_iso": "2027-01-01T15:34-03:00"
+   "ultima_iso": "2027-01-01T15:54-03:00"
   },
   {
    "assunto": "Acidente entre dois veículos deixa uma pessoa ferida e interdita rodovia em Avaré",
@@ -190,6 +219,33 @@
    "lixo": true
   },
   {
+   "assunto": "Rubio x Vance: o que o ataque a Cuba projeta para a sucessão de Trump",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "bbc",
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Rubio x Vance: o que o ataque a Cuba projeta para a sucessão de Trump",
+     "url": "https://g1.globo.com/mundo/noticia/2027/01/01/rubio-x-vance-o-que-o-ataque-a-cuba-projeta-para-a-sucessao-de-trump.ghtml",
+     "hora": "01/01 15h54"
+    },
+    {
+     "veiculo": "BBC News Brasil",
+     "titulo": "Rubio x Vance: o que o ataque a Cuba projeta para a sucessão de Trump",
+     "url": "https://www.bbc.com/portuguese/articles/cwlyy8v0rdygo?at_medium=RSS&at_campaign=rss",
+     "hora": "01/01 14h41"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2027-01-01T15:54-03:00"
+  },
+  {
    "assunto": "'Não deu pra ver': Forte neblina esconde fogos de artifício e decepciona turistas em Gramado; VÍDEO",
    "secao": null,
    "n_fontes": 1,
@@ -210,6 +266,27 @@
    "ultima_iso": "2027-01-01T15:30-03:00"
   },
   {
+   "assunto": "'Sentença de morte', mar agitado e um só colete, o que dizem depoimentos do caso Diógenes",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "folha"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "'Sentença de morte', mar agitado e um só colete, o que dizem depoimentos do caso Diógenes",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2027/01/sentenca-de-morte-mar-agitado-e-um-so-colete-o-que-dizem-depoimentos-do-caso-diogenes.shtml",
+     "hora": "01/01 15h52"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-01T15:52-03:00",
+   "pid_provavel": "diogenes-goleiro-santos-desaparecido-acidente-lanchas-buzios"
+  },
+  {
    "assunto": "Abastecimento de água: Justiça determina que Sabesp normalize serviço em Caçapava em até 24 horas",
    "secao": null,
    "n_fontes": 1,
@@ -228,6 +305,46 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2027-01-01T15:06-03:00"
+  },
+  {
+   "assunto": "Adolescente de 17 anos morre no Paraná e certidão de óbito mostra dengue como causa",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Adolescente de 17 anos morre no Paraná e certidão de óbito mostra dengue como causa",
+     "url": "https://g1.globo.com/pr/norte-noroeste/noticia/2027/01/01/morte-adolescente-londrina-parana.ghtml",
+     "hora": "01/01 15h51"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-01T15:51-03:00"
+  },
+  {
+   "assunto": "Advogado é baleado em frente à garagem de casa em Vila Velha; esposa também foi atingida",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Advogado é baleado em frente à garagem de casa em Vila Velha; esposa também foi atingida",
+     "url": "https://g1.globo.com/es/espirito-santo/noticia/2027/01/01/advogado-e-baleado-em-frente-a-garagem-de-casa-em-vila-velha-esposa-tambem-foi-atingida.ghtml",
+     "hora": "01/01 15h52"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-01T15:52-03:00"
   },
   {
    "assunto": "Apartamento é destruído em incêndio na véspera de Ano Novo no Acre; VÍDEO",
@@ -636,94 +753,19 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2027-01-01T15:06-03:00"
-  },
-  {
-   "assunto": "Cristiano Ronaldo para no travessão, Al-Hilal vence clássico e abre seis pontos na liderança",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Cristiano Ronaldo para no travessão, Al-Hilal vence clássico e abre seis pontos na liderança",
-     "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-saudita/jogo/01-01-2027/al-nassr-sau-alhilal.ghtml",
-     "hora": "01/01 15h36"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-01T15:36-03:00"
-  },
-  {
-   "assunto": "Crusoé: Celina exonera secretários e comissionados do DF e bloqueia 20% dos cargos",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Crusoé: Celina exonera secretários e comissionados do DF e bloqueia 20% dos cargos",
-     "url": "https://oantagonista.com.br/brasil/crusoe-celina-exonera-secretarios-e-comissionados-do-df-e-bloqueia-20-dos-cargos/",
-     "hora": "01/01 15h27"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-01T15:27-03:00",
-   "pid_provavel": "celina-leao-exonera-comissionados-gdf-2027"
-  },
-  {
-   "assunto": "Crusoé: Celina oficializa desligamento de 5 coronéis da PMDF condenados pelo 8/1",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Crusoé: Celina oficializa desligamento de 5 coronéis da PMDF condenados pelo 8/1",
-     "url": "https://oantagonista.com.br/brasil/crusoe-celina-oficializa-desligamento-de-5-coroneis-da-pmdf-condenados-pelo-8-1/",
-     "hora": "01/01 15h35"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-01T15:35-03:00"
-  },
-  {
-   "assunto": "Cubanos começam 2027 com apreensão após ataque dos EUA; regime reforça presença militar",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "folha"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Mundo",
-     "titulo": "Cubanos começam 2027 com apreensão após ataque dos EUA; regime reforça presença militar",
-     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2027/01/cubanos-comecam-2027-com-apreensao-apos-ataque-dos-eua-regime-reforca-presenca-militar.shtml",
-     "hora": "01/01 14h42"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-01T14:42-03:00"
   }
  ],
  "em_pautas": {
   "esplanada-fechada-posse-lula-ate-6-janeiro": {
    "secao": "politica",
-   "n_fontes": 5,
+   "n_fontes": 6,
    "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Trabalhador cai durante montagem de estrutura para posse de Lula",
+     "url": "https://www.infomoney.com.br/politica/trabalhador-cai-durante-montagem-de-estrutura-para-posse-de-lula/",
+     "hora": "01/01 15h56"
+    },
     {
      "veiculo": "O Antagonista",
      "titulo": "Crusoé: Trabalhador sofre queda durante montagem de estrutura para posse de Lula",
@@ -741,19 +783,19 @@
      "titulo": "Trabalhador sofre queda durante montagem de estrutura para posse de Lula",
      "url": "https://www.metropoles.com/brasil/trabalhador-sofre-queda-durante-montagem-de-estrutura-para-posse-de-lula",
      "hora": "01/01 14h46"
-    },
-    {
-     "veiculo": "Estadão Política",
-     "titulo": "Trabalhador cai durante montagem de estrutura para posse de Lula",
-     "url": "https://www.estadao.com.br/politica/trabalhador-cai-durante-montagem-de-estrutura-para-posse-de-lula/",
-     "hora": "01/01 14h43"
     }
    ]
   },
   "lula-veta-ldo-regra-congresso-judiciario-meta-fiscal": {
    "secao": "politica",
-   "n_fontes": 4,
+   "n_fontes": 5,
    "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Lula veta regra que pouparia Congresso e Judiciário de cortes adicionais de gastos",
+     "url": "https://oantagonista.com.br/economia/lula-veta-regra-que-pouparia-congresso-e-judiciario-de-cortes-adicionais-de-gastos/",
+     "hora": "01/01 15h53"
+    },
     {
      "veiculo": "Folha Mercado",
      "titulo": "Lula veta proteção a corte de gastos no Legislativo e Judiciário",
@@ -771,12 +813,6 @@
      "titulo": "Lula veta trecho na LDO que permitia a ex-parlamentares manter controle sobre emendas",
      "url": "https://www.infomoney.com.br/politica/lula-veta-trecho-na-ldo-que-permitia-a-ex-parlamentares-manter-controle-sobre-emendas/",
      "hora": "01/01 15h20"
-    },
-    {
-     "veiculo": "Exame",
-     "titulo": "Lula veta regra da LDO que livrava Congresso e Judiciário de cortes para meta fiscal",
-     "url": "https://exame.com/brasil/lula-veta-regra-da-ldo-que-livrava-congresso-e-judiciario-de-cortes-para-meta-fiscal/",
-     "hora": "01/01 14h42"
     }
    ]
   },
@@ -845,6 +881,18 @@
      "hora": "01/01 15h44"
     }
    ]
+  },
+  "rio-calor-nivel-4-natal": {
+   "secao": "brasil",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Mais de 40 mil imóveis iniciam 2027 sem luz no Rio de Janeiro",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2027/01/mais-de-40-mil-imoveis-iniciam-2027-sem-luz-no-rio-de-janeiro.shtml",
+     "hora": "01/01 15h58"
+    }
+   ]
   }
  },
  "novos_relatos": {
@@ -858,7 +906,7 @@
    "ultima": "01/01 14h59",
    "ultima_iso": "2027-01-01T14:59-03:00",
    "pauta_atualizada_em": "2027-01-01T14:48-03:00",
-   "horas_sem_atualizar": 1.1,
+   "horas_sem_atualizar": 1.2,
    "principal": true,
    "manchetes": [
     {
@@ -866,6 +914,27 @@
      "titulo": "Exclusivo: Carta da inteligência dos EUA não considera drones de Cuba ameaça direta ao território americano",
      "url": "https://www.cnnbrasil.com.br/internacional/carta-da-inteligencia-dos-eua-nao-considera-drones-de-cuba-ameaca-direta-ao-territorio-americano/",
      "hora": "01/01 14h59"
+    }
+   ]
+  },
+  "rio-calor-nivel-4-natal": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "folha"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "01/01 15h58",
+   "ultima_iso": "2027-01-01T15:58-03:00",
+   "pauta_atualizada_em": "2027-01-01T06:52-03:00",
+   "horas_sem_atualizar": 9.2,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Mais de 40 mil imóveis iniciam 2027 sem luz no Rio de Janeiro",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2027/01/mais-de-40-mil-imoveis-iniciam-2027-sem-luz-no-rio-de-janeiro.shtml",
+     "hora": "01/01 15h58"
     }
    ]
   },
@@ -879,7 +948,7 @@
    "ultima": "01/01 11h38",
    "ultima_iso": "2027-01-01T11:38-03:00",
    "pauta_atualizada_em": "2027-01-01T06:52-03:00",
-   "horas_sem_atualizar": 9.0,
+   "horas_sem_atualizar": 9.2,
    "principal": true,
    "manchetes": [
     {
@@ -904,7 +973,7 @@
    "ultima": "01/01 14h50",
    "ultima_iso": "2027-01-01T14:50-03:00",
    "pauta_atualizada_em": "2027-01-01T10:48-03:00",
-   "horas_sem_atualizar": 5.1,
+   "horas_sem_atualizar": 5.2,
    "principal": false,
    "manchetes": [
     {
@@ -940,25 +1009,32 @@
    ]
   },
   "esplanada-fechada-posse-lula-ate-6-janeiro": {
-   "n": 8,
-   "n_fontes": 8,
+   "n": 9,
+   "n_fontes": 9,
    "fontes": [
     "ab",
     "antag",
     "cnn",
     "estadao",
+    "im",
     "jp",
     "met",
     "valor",
     "veja"
    ],
    "n_fontes_90min": 7,
-   "ultima": "01/01 15h09",
-   "ultima_iso": "2027-01-01T15:09-03:00",
+   "ultima": "01/01 15h56",
+   "ultima_iso": "2027-01-01T15:56-03:00",
    "pauta_atualizada_em": "2026-12-30T21:48-03:00",
-   "horas_sem_atualizar": 42.1,
+   "horas_sem_atualizar": 42.2,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Trabalhador cai durante montagem de estrutura para posse de Lula",
+     "url": "https://www.infomoney.com.br/politica/trabalhador-cai-durante-montagem-de-estrutura-para-posse-de-lula/",
+     "hora": "01/01 15h56"
+    },
     {
      "veiculo": "O Antagonista",
      "titulo": "Crusoé: Trabalhador sofre queda durante montagem de estrutura para posse de Lula",
@@ -988,12 +1064,6 @@
      "titulo": "Trabalhador sofre acidente em obra de estrutura onde Lula discursará na posse",
      "url": "https://valor.globo.com/brasil/noticia/2027/01/01/trabalhador-sofre-acidente-em-obra-de-estrutura-onde-lula-discursar-na-posse.ghtml",
      "hora": "01/01 14h40"
-    },
-    {
-     "veiculo": "Veja",
-     "titulo": "Trabalhador sofre acidente durante montagem de estrutura para posse de Lula",
-     "url": "https://veja.abril.com.br/brasil/trabalhador-sofre-acidente-durante-montagem-de-estrutura-para-posse-de-lula/",
-     "hora": "01/01 14h22"
     }
    ]
   },
@@ -1008,7 +1078,7 @@
    "ultima": "01/01 14h28",
    "ultima_iso": "2027-01-01T14:28-03:00",
    "pauta_atualizada_em": "2027-01-01T06:52-03:00",
-   "horas_sem_atualizar": 9.0,
+   "horas_sem_atualizar": 9.2,
    "principal": true,
    "manchetes": [
     {
@@ -1035,7 +1105,7 @@
    "ultima": "01/01 14h45",
    "ultima_iso": "2027-01-01T14:45-03:00",
    "pauta_atualizada_em": "2027-01-01T06:52-03:00",
-   "horas_sem_atualizar": 9.0,
+   "horas_sem_atualizar": 9.2,
    "principal": false,
    "manchetes": [
     {
@@ -1056,7 +1126,7 @@
    "ultima": "01/01 12h33",
    "ultima_iso": "2027-01-01T12:33-03:00",
    "pauta_atualizada_em": "2026-12-31T10:48-03:00",
-   "horas_sem_atualizar": 29.1,
+   "horas_sem_atualizar": 29.2,
    "principal": false,
    "manchetes": [
     {
@@ -1079,7 +1149,7 @@
    "ultima": "01/01 12h31",
    "ultima_iso": "2027-01-01T12:31-03:00",
    "pauta_atualizada_em": "2027-01-01T04:45-03:00",
-   "horas_sem_atualizar": 11.1,
+   "horas_sem_atualizar": 11.3,
    "principal": false,
    "manchetes": [
     {
@@ -1112,7 +1182,7 @@
    "ultima": "01/01 15h44",
    "ultima_iso": "2027-01-01T15:44-03:00",
    "pauta_atualizada_em": "2026-12-31T23:54-03:00",
-   "horas_sem_atualizar": 16.0,
+   "horas_sem_atualizar": 16.1,
    "principal": false,
    "manchetes": [
     {
@@ -1133,7 +1203,7 @@
    "ultima": "01/01 10h11",
    "ultima_iso": "2027-01-01T10:11-03:00",
    "pauta_atualizada_em": "2026-12-31T21:45-03:00",
-   "horas_sem_atualizar": 18.1,
+   "horas_sem_atualizar": 18.3,
    "principal": false,
    "manchetes": [
     {
@@ -1154,7 +1224,7 @@
    "ultima": "01/01 11h43",
    "ultima_iso": "2027-01-01T11:43-03:00",
    "pauta_atualizada_em": "2027-01-01T10:19-03:00",
-   "horas_sem_atualizar": 5.5,
+   "horas_sem_atualizar": 5.7,
    "principal": false,
    "manchetes": [
     {
@@ -1176,7 +1246,7 @@
    "ultima": "01/01 15h18",
    "ultima_iso": "2027-01-01T15:18-03:00",
    "pauta_atualizada_em": "2027-01-01T14:28-03:00",
-   "horas_sem_atualizar": 1.4,
+   "horas_sem_atualizar": 1.6,
    "principal": false,
    "manchetes": [
     {
@@ -1194,19 +1264,26 @@
    ]
   },
   "lula-veta-ldo-regra-congresso-judiciario-meta-fiscal": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 3,
+   "n_fontes": 3,
    "fontes": [
+    "antag",
     "ex",
     "valor"
    ],
-   "n_fontes_90min": 2,
-   "ultima": "01/01 15h40",
-   "ultima_iso": "2027-01-01T15:40-03:00",
+   "n_fontes_90min": 3,
+   "ultima": "01/01 15h53",
+   "ultima_iso": "2027-01-01T15:53-03:00",
    "pauta_atualizada_em": "2027-01-01T14:42-03:00",
-   "horas_sem_atualizar": 1.2,
+   "horas_sem_atualizar": 1.3,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Lula veta regra que pouparia Congresso e Judiciário de cortes adicionais de gastos",
+     "url": "https://oantagonista.com.br/economia/lula-veta-regra-que-pouparia-congresso-e-judiciario-de-cortes-adicionais-de-gastos/",
+     "hora": "01/01 15h53"
+    },
     {
      "veiculo": "Valor Econômico",
      "titulo": "Lula veta regra do Orçamento que pouparia Congresso e Judiciário de cortes para cumprir meta fiscal",
@@ -1730,6 +1807,25 @@
      "hora": "01/01 15h07"
     }
    ]
+  },
+  {
+   "assunto": "Rubio x Vance: o que o ataque a Cuba projeta para a sucessão de Trump",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Rubio x Vance: o que o ataque a Cuba projeta para a sucessão de Trump",
+     "url": "https://g1.globo.com/mundo/noticia/2027/01/01/rubio-x-vance-o-que-o-ataque-a-cuba-projeta-para-a-sucessao-de-trump.ghtml",
+     "hora": "01/01 15h54"
+    },
+    {
+     "veiculo": "BBC News Brasil",
+     "titulo": "Rubio x Vance: o que o ataque a Cuba projeta para a sucessão de Trump",
+     "url": "https://www.bbc.com/portuguese/articles/cwlyy8v0rdygo?at_medium=RSS&at_campaign=rss",
+     "hora": "01/01 14h41"
+    }
+   ]
   }
  ],
  "ultima_rodada": "2027-01-01T15:14-03:00",
@@ -1741,12 +1837,12 @@
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
   "g1 Política": "ok: 100 itens, 1 nas últimas 10 h",
   "g1 Economia": "ok: 100 itens, 1 nas últimas 10 h",
-  "g1 Mundo": "ok: 100 itens, 11 nas últimas 10 h",
+  "g1 Mundo": "ok: 100 itens, 13 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
-  "ge": "ok: 100 itens, 78 nas últimas 10 h",
+  "ge": "ok: 100 itens, 79 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 5 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 14 nas últimas 10 h",
-  "Folha Cotidiano": "ok: 100 itens, 8 nas últimas 10 h",
+  "Folha Cotidiano": "ok: 100 itens, 10 nas últimas 10 h",
   "Folha Mundo": "ok: 100 itens, 4 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 1 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 6 nas últimas 10 h",
@@ -1757,20 +1853,20 @@
   "Estadão Política": "ok: 20 itens, 4 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 5 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 5 nas últimas 10 h",
-  "Estadão Internacional": "ok: 20 itens, 5 nas últimas 10 h",
+  "Estadão Internacional": "ok: 20 itens, 6 nas últimas 10 h",
   "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
   "Valor Econômico": "ok: 100 itens, 34 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 3 nas últimas 10 h",
-  "DW Brasil": "ok: 54 itens, 10 nas últimas 10 h",
-  "Gazeta do Povo República": "ok: 36 itens, 3 nas últimas 10 h",
+  "DW Brasil": "ok: 53 itens, 10 nas últimas 10 h",
+  "Gazeta do Povo República": "ok: 30 itens, 4 nas últimas 10 h",
   "Gazeta do Povo Economia": "ok: 24 itens, 4 nas últimas 10 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 10 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 10 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
   "CartaCapital": "falhou: <HTTPError 403: 'Forbidden'>",
-  "Brasil de Fato": "falhou: ParseError('junk after document element: line 5027, column 3')",
+  "Brasil de Fato": "falhou: ParseError('junk after document element: line 5025, column 3')",
   "ICL Notícias": "ok: 10 itens, 7 nas últimas 10 h"
  }
 }
