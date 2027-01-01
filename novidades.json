@@ -1,19 +1,19 @@
 {
- "gerado": "2027-01-01T12:18-03:00",
+ "gerado": "2027-01-01T12:29-03:00",
  "desde": "2027-01-01T10:38-03:00",
  "feed_atualizado_em": "2027-01-01T11:14:00-03:00",
  "resumo": {
-  "manchetes": 233,
-  "assuntos_novos_relevantes": 2,
-  "assuntos_novos": 158,
-  "pautas_com_novidade": 8,
-  "pautas_com_novidade_3_fontes": 1,
+  "manchetes": 254,
+  "assuntos_novos_relevantes": 3,
+  "assuntos_novos": 168,
+  "pautas_com_novidade": 7,
+  "pautas_com_novidade_3_fontes": 2,
   "pautas_com_relatos": 12,
-  "acionar_itens": 1,
+  "acionar_itens": 2,
   "ja_avaliados": 1
  },
  "acionar": true,
- "acionar_motivo": "assunto novo: 3 veículos em 90 min (economia)",
+ "acionar_motivo": "assunto novo: 3 veículos em 90 min (economia); pauta fachin-regra-guerra-liminares-stf: 3 veículos em 90 min depois da última atualização",
  "acionar_itens": [
   {
    "tipo": "novo",
@@ -56,10 +56,76 @@
      "lide": "Corte representa uma queda de R$ 1,41 por litro em relação a dezembro; volumes solicitados pelas distribuidoras para janeiro estão confirmados"
     }
    ]
+  },
+  {
+   "tipo": "pauta",
+   "pid": "fachin-regra-guerra-liminares-stf",
+   "titulo": "Fux propõe extinguir Turmas do STF e restringir decisões monocráticas",
+   "n_fontes": 3,
+   "motivo": "pauta fachin-regra-guerra-liminares-stf: 3 veículos em 90 min depois da última atualização",
+   "acao": "atualiza: fachin-regra-guerra-liminares-stf",
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Fux propõe extinguir Turmas do STF e restringir decisões monocráticas",
+     "url": "https://www.metropoles.com/brasil/fux-propoe-extinguir-turmas-do-stf-e-restringir-decisoes-monocraticas",
+     "hora": "01/01 12h28",
+     "lide": "Proposta de Fux para alterar o regimento interno do Supremo Tribunal Federal prevê ainda a criação de uma Comissão de Ética"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Fux sugere fim das turmas do STF, limite para decisões individuais e mudança em sistema de votação do plenário",
+     "url": "https://oglobo.globo.com/politica/noticia/2027/01/01/fux-sugere-fim-das-turmas-do-stf-limite-para-decisoes-individuais-e-mudanca-em-sistema-de-votacao-do-plenario.ghtml",
+     "hora": "01/01 12h04",
+     "lide": "Ministro do Supremo diz que propostas são para tentar solucionar “dificuldades institucionais”"
+    },
+    {
+     "veiculo": "Veja",
+     "titulo": "A proposta de Fux para acabar com as turmas do STF",
+     "url": "https://veja.abril.com.br/politica/a-proposta-de-fux-para-acabar-com-as-turmas-do-stf/",
+     "hora": "01/01 12h01",
+     "lide": "Ministro apresentou a Fachin sugestões de mudanças no Regimento Interno da Corte"
+    }
+   ]
   }
  ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
+  {
+   "assunto": "Novo vídeo registra estrondo de explosão que matou pai, filho e genro durante comemoração de Ano-Novo no ABC",
+   "secao": "brasil",
+   "n_fontes": 3,
+   "fontes": [
+    "estadao",
+    "g1",
+    "icl"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Novo vídeo registra estrondo de explosão que matou pai, filho e genro durante comemoração de Ano-Novo no ABC",
+     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2027/01/01/novo-video-registra-estrondo-de-explosao-que-matou-pai-filho-e-genro-durante-comemoracao-de-ano-novo-no-abc.ghtml",
+     "hora": "01/01 11h45"
+    },
+    {
+     "veiculo": "Estadão Brasil",
+     "titulo": "Explosão de artefatos pirotécnicos mata pai, filho e genro em São Bernardo do Campo",
+     "url": "https://www.estadao.com.br/brasil/explosao-de-artefatos-pirotecnicos-mata-tres-pessoas-em-sao-bernardo-do-campo/",
+     "hora": "01/01 11h35"
+    },
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Pai, filho e genro morrem ao detonar artefato em comemoração de Ano-Novo",
+     "url": "https://iclnoticias.com.br/pai-filho-e-genro-morrem-ao-detonar-artefato/",
+     "hora": "01/01 10h58"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2027-01-01T11:45-03:00",
+   "pid_provavel": "explosao-artefato-sao-bernardo-ano-novo"
+  },
   {
    "assunto": "Petrobras reduz preço do querosene de avião",
    "secao": "economia",
@@ -129,8 +195,8 @@
    "ultima_iso": "2027-01-01T11:30-03:00"
   },
   {
-   "assunto": "Mega da Virada: apostas de Goiás acertam cinco números e levam juntas mais de R$ 1,4 milhão; veja números",
-   "secao": null,
+   "assunto": "De onde são os vencedores da Mega da Virada",
+   "secao": "esportes",
    "n_fontes": 12,
    "fontes": [
     "ab",
@@ -150,62 +216,44 @@
    "relevante": false,
    "manchetes": [
     {
+     "veiculo": "Veja",
+     "titulo": "De onde são os vencedores da Mega da Virada",
+     "url": "https://veja.abril.com.br/economia/de-onde-sao-os-vencedores-da-mega-da-virada/",
+     "hora": "01/01 12h26"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Saiba de onde são os ganhadores da Mega da Virada",
+     "url": "https://www.metropoles.com/brasil/saiba-de-onde-sao-os-ganhadores-da-mega-da-virada",
+     "hora": "01/01 12h26"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Mega da Virada 2026: confira os números sorteados",
+     "url": "https://g1.globo.com/loterias/sorteios-caixa/ao-vivo/resultado-loterias-caixa.ghtml",
+     "hora": "01/01 12h24"
+    },
+    {
      "veiculo": "g1",
      "titulo": "Mega da Virada: apostas de Goiás acertam cinco números e levam juntas mais de R$ 1,4 milhão; veja números",
      "url": "https://g1.globo.com/go/goias/noticia/2027/01/01/mega-da-virada-apostas-de-goias-acertam-cinco-numeros-e-levam-juntas-mais-de-r-14-milhao-veja-numeros.ghtml",
      "hora": "01/01 12h10"
     },
     {
-     "veiculo": "g1",
-     "titulo": "Bolão com apostadores de São João de Meriti, no RJ, acerta seis números e leva prêmio de R$ 129 milhões da Mega da Virada",
-     "url": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2027/01/01/bolao-rj-premio-mega-da-virada.ghtml",
-     "hora": "01/01 12h06"
-    },
-    {
      "veiculo": "InfoMoney",
-     "titulo": "Mega da Virada 2026: quanto ganha quem acerta 4 números?",
-     "url": "https://www.infomoney.com.br/consumo/mega-da-virada-2026-quanto-ganha-quem-acerta-quatro-numeros/",
+     "titulo": "Prêmio da Mega da Virada fica abaixo do previsto pela 1ª vez em 10 anos; entenda",
+     "url": "https://www.infomoney.com.br/consumo/premio-da-mega-da-virada-fica-abaixo-do-previsto-pela-1a-vez-em-10-anos-entenda/",
      "hora": "01/01 12h05"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Bolão de Colinas, no MA, acerta os seis números da Mega da Virada e ganha R$ 129,3 milhões",
-     "url": "https://g1.globo.com/ma/maranhao/noticia/2027/01/01/bolao-de-colinas-no-ma-acerta-os-seis-numeros-da-mega-da-virada-e-ganha-r-1293-milhoes.ghtml",
-     "hora": "01/01 12h00"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Sete apostas dividem prêmio de R$ 905 milhões da Mega da Virada",
-     "url": "https://www.metropoles.com/brasil/sete-apostas-dividem-premio-de-r-905-milhoes-da-mega-da-virada",
-     "hora": "01/01 12h06"
-    },
-    {
-     "veiculo": "Exame",
-     "titulo": "Renda fixa, ações ou imóveis? Como investir o prêmio de R$ 1 bilhão da Mega da Virada",
-     "url": "https://exame.com/invest/minhas-financas/renda-fixa-acoes-ou-imoveis-como-investir-o-premio-de-r-1-bilhao-da-mega-da-virada/",
-     "hora": "01/01 12h00"
-    },
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Sete apostas acertam as 6 dezenas da Mega da Virada e dividirão quase R$ 1 bilhão",
-     "url": "https://revistaoeste.com/economia/sete-apostas-acertam-as-6-dezenas-da-mega-da-virada-e-dividirao-quase-r-1-bilhao/",
-     "hora": "01/01 11h59"
     },
     {
      "veiculo": "Jovem Pan",
      "titulo": "Resultado da Mega-Sena 3100 (1/1): 7 apostas acertam e levam R$ 129,3 milhões cada",
      "url": "https://jovempan.com.br/economia/resultado-da-mega-sena-3100/",
      "hora": "01/01 12h02"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Mega da Virada 2026: com prêmio principal de R$ 905 milhões, veja os valores destinados à sena, quina e quadra",
-     "url": "https://oglobo.globo.com/economia/noticia/2027/01/01/mega-da-virada-2026-veja-os-valores-destinados-aos-ganhadores-da-sena-quina-e-quadra.ghtml",
-     "hora": "01/01 11h24"
     }
    ],
    "n_fontes_90min": 0,
-   "ultima_iso": "2027-01-01T12:10-03:00",
+   "ultima_iso": "2027-01-01T12:26-03:00",
    "lixo": true
   },
   {
@@ -294,33 +342,6 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2027-01-01T12:06-03:00"
-  },
-  {
-   "assunto": "Novo vídeo registra estrondo de explosão que matou pai, filho e genro durante comemoração de Ano-Novo no ABC",
-   "secao": "brasil",
-   "n_fontes": 2,
-   "fontes": [
-    "g1",
-    "icl"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Novo vídeo registra estrondo de explosão que matou pai, filho e genro durante comemoração de Ano-Novo no ABC",
-     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2027/01/01/novo-video-registra-estrondo-de-explosao-que-matou-pai-filho-e-genro-durante-comemoracao-de-ano-novo-no-abc.ghtml",
-     "hora": "01/01 11h45"
-    },
-    {
-     "veiculo": "ICL Notícias",
-     "titulo": "Pai, filho e genro morrem ao detonar artefato em comemoração de Ano-Novo",
-     "url": "https://iclnoticias.com.br/pai-filho-e-genro-morrem-ao-detonar-artefato/",
-     "hora": "01/01 10h58"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2027-01-01T11:45-03:00"
   },
   {
    "assunto": "Richarlison desembarca na Turquia para iniciar trajetória no Trabzonspor",
@@ -435,6 +456,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2027-01-01T11:00-03:00"
+  },
+  {
+   "assunto": "A 842 metros de altitude, a Suíça Pernambucana já marcou 9°C em pleno Nordeste, tem sete colinas e um relógio feito de flores",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "A 842 metros de altitude, a Suíça Pernambucana já marcou 9°C em pleno Nordeste, tem sete colinas e um relógio feito de flores",
+     "url": "https://oantagonista.com.br/ladooa/turismo/a-842-metros-de-altitude-a-suica-pernambucana-ja-marcou-9c-em-pleno-nordeste-tem-sete-colinas-e-um-relogio-feito-de-flores/",
+     "hora": "01/01 12h23"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-01T12:23-03:00"
   },
   {
    "assunto": "A conquista do penta, que fará 25 anos em 2027, teve uma união poucas vezes vista entre jogadores",
@@ -760,27 +801,6 @@
    "n_fontes_90min": 0,
    "ultima_iso": "2027-01-01T11:45-03:00",
    "lixo": true
-  },
-  {
-   "assunto": "Assista ao JRO1 desta sexta-feira, 1",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Assista ao JRO1 desta sexta-feira, 1",
-     "url": "https://g1.globo.com/ro/rondonia/ao-vivo/assista-ao-jro1-desta-sexta-feira-1.ghtml",
-     "hora": "01/01 11h55"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2027-01-01T11:55-03:00",
-   "lixo": true
   }
  ],
  "em_pautas": {
@@ -850,18 +870,6 @@
     }
    ]
   },
-  "explosao-artefato-sao-bernardo-ano-novo": {
-   "secao": "brasil",
-   "n_fontes": 1,
-   "manchetes": [
-    {
-     "veiculo": "Estadão Brasil",
-     "titulo": "Explosão de artefatos pirotécnicos mata três pessoas em São Bernardo do Campo",
-     "url": "https://www.estadao.com.br/brasil/explosao-de-artefatos-pirotecnicos-mata-tres-pessoas-em-sao-bernardo-do-campo/",
-     "hora": "01/01 11h35"
-    }
-   ]
-  },
   "esplanada-fechada-posse-lula-ate-6-janeiro": {
    "secao": "politica",
    "n_fontes": 1,
@@ -895,13 +903,25 @@
      "titulo": "Raúl Castro afirma que Cuba 'superará os obstáculos', enquanto Trump diz que os Castros podem deixar o país",
      "url": "https://www.bbc.com/portuguese/articles/cmgjj82nz1wyo?at_medium=RSS&at_campaign=rss",
      "hora": "01/01 11h52"
+    },
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Cuba sinaliza abertura ao diálogo com os EUA depois de ataque",
+     "url": "https://revistaoeste.com/mundo/cuba-sinaliza-abertura-ao-dialogo-com-os-eua-depois-de-ataque/",
+     "hora": "01/01 12h19"
     }
    ]
   },
   "fachin-regra-guerra-liminares-stf": {
    "secao": "politica",
-   "n_fontes": 2,
+   "n_fontes": 3,
    "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Fux propõe extinguir Turmas do STF e restringir decisões monocráticas",
+     "url": "https://www.metropoles.com/brasil/fux-propoe-extinguir-turmas-do-stf-e-restringir-decisoes-monocraticas",
+     "hora": "01/01 12h28"
+    },
     {
      "veiculo": "O Globo",
      "titulo": "Fux sugere fim das turmas do STF, limite para decisões individuais e mudança em sistema de votação do plenário",
@@ -919,18 +939,25 @@
  },
  "novos_relatos": {
   "cuba-diaz-canel-inferno-invasao-eua": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
-    "bbc"
+    "bbc",
+    "oeste"
    ],
-   "n_fontes_90min": 1,
-   "ultima": "01/01 11h52",
-   "ultima_iso": "2027-01-01T11:52-03:00",
+   "n_fontes_90min": 2,
+   "ultima": "01/01 12h19",
+   "ultima_iso": "2027-01-01T12:19-03:00",
    "pauta_atualizada_em": "2027-01-01T10:48-03:00",
-   "horas_sem_atualizar": 1.5,
+   "horas_sem_atualizar": 1.7,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Cuba sinaliza abertura ao diálogo com os EUA depois de ataque",
+     "url": "https://revistaoeste.com/mundo/cuba-sinaliza-abertura-ao-dialogo-com-os-eua-depois-de-ataque/",
+     "hora": "01/01 12h19"
+    },
     {
      "veiculo": "BBC News Brasil",
      "titulo": "Raúl Castro afirma que Cuba 'superará os obstáculos', enquanto Trump diz que os Castros podem deixar o país",
@@ -949,7 +976,7 @@
    "ultima": "01/01 11h04",
    "ultima_iso": "2027-01-01T11:04-03:00",
    "pauta_atualizada_em": "2027-01-01T06:52-03:00",
-   "horas_sem_atualizar": 5.4,
+   "horas_sem_atualizar": 5.6,
    "principal": false,
    "manchetes": [
     {
@@ -970,7 +997,7 @@
    "ultima": "01/01 08h00",
    "ultima_iso": "2027-01-01T08:00-03:00",
    "pauta_atualizada_em": "2026-12-29T06:52-03:00",
-   "horas_sem_atualizar": 77.4,
+   "horas_sem_atualizar": 77.6,
    "principal": false,
    "manchetes": [
     {
@@ -982,19 +1009,26 @@
    ]
   },
   "fachin-regra-guerra-liminares-stf": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 3,
+   "n_fontes": 3,
    "fontes": [
+    "met",
     "oglobo",
     "veja"
    ],
-   "n_fontes_90min": 2,
-   "ultima": "01/01 12h04",
-   "ultima_iso": "2027-01-01T12:04-03:00",
+   "n_fontes_90min": 3,
+   "ultima": "01/01 12h28",
+   "ultima_iso": "2027-01-01T12:28-03:00",
    "pauta_atualizada_em": "2027-01-01T10:48-03:00",
-   "horas_sem_atualizar": 1.5,
+   "horas_sem_atualizar": 1.7,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Fux propõe extinguir Turmas do STF e restringir decisões monocráticas",
+     "url": "https://www.metropoles.com/brasil/fux-propoe-extinguir-turmas-do-stf-e-restringir-decisoes-monocraticas",
+     "hora": "01/01 12h28"
+    },
     {
      "veiculo": "O Globo",
      "titulo": "Fux sugere fim das turmas do STF, limite para decisões individuais e mudança em sistema de votação do plenário",
@@ -1020,7 +1054,7 @@
    "ultima": "01/01 12h11",
    "ultima_iso": "2027-01-01T12:11-03:00",
    "pauta_atualizada_em": "2027-01-01T10:48-03:00",
-   "horas_sem_atualizar": 1.5,
+   "horas_sem_atualizar": 1.7,
    "principal": true,
    "manchetes": [
     {
@@ -1047,7 +1081,7 @@
    "ultima": "01/01 11h38",
    "ultima_iso": "2027-01-01T11:38-03:00",
    "pauta_atualizada_em": "2026-12-30T21:48-03:00",
-   "horas_sem_atualizar": 38.5,
+   "horas_sem_atualizar": 38.7,
    "principal": false,
    "manchetes": [
     {
@@ -1072,7 +1106,7 @@
    "ultima": "01/01 12h08",
    "ultima_iso": "2027-01-01T12:08-03:00",
    "pauta_atualizada_em": "2027-01-01T06:52-03:00",
-   "horas_sem_atualizar": 5.4,
+   "horas_sem_atualizar": 5.6,
    "principal": true,
    "manchetes": [
     {
@@ -1117,7 +1151,7 @@
    "ultima": "01/01 09h16",
    "ultima_iso": "2027-01-01T09:16-03:00",
    "pauta_atualizada_em": "2026-12-31T10:48-03:00",
-   "horas_sem_atualizar": 25.5,
+   "horas_sem_atualizar": 25.7,
    "principal": false,
    "manchetes": [
     {
@@ -1139,12 +1173,12 @@
    "ultima": "01/01 11h35",
    "ultima_iso": "2027-01-01T11:35-03:00",
    "pauta_atualizada_em": "2027-01-01T04:45-03:00",
-   "horas_sem_atualizar": 7.6,
+   "horas_sem_atualizar": 7.7,
    "principal": false,
    "manchetes": [
     {
      "veiculo": "Estadão Brasil",
-     "titulo": "Explosão de artefatos pirotécnicos mata três pessoas em São Bernardo do Campo",
+     "titulo": "Explosão de artefatos pirotécnicos mata pai, filho e genro em São Bernardo do Campo",
      "url": "https://www.estadao.com.br/brasil/explosao-de-artefatos-pirotecnicos-mata-tres-pessoas-em-sao-bernardo-do-campo/",
      "hora": "01/01 11h35"
     },
@@ -1167,7 +1201,7 @@
    "ultima": "01/01 08h49",
    "ultima_iso": "2027-01-01T08:49-03:00",
    "pauta_atualizada_em": "2026-12-31T23:54-03:00",
-   "horas_sem_atualizar": 12.4,
+   "horas_sem_atualizar": 12.6,
    "principal": false,
    "manchetes": [
     {
@@ -1194,7 +1228,7 @@
    "ultima": "01/01 10h11",
    "ultima_iso": "2027-01-01T10:11-03:00",
    "pauta_atualizada_em": "2026-12-31T21:45-03:00",
-   "horas_sem_atualizar": 14.6,
+   "horas_sem_atualizar": 14.7,
    "principal": false,
    "manchetes": [
     {
@@ -1216,7 +1250,7 @@
    "ultima": "01/01 11h43",
    "ultima_iso": "2027-01-01T11:43-03:00",
    "pauta_atualizada_em": "2027-01-01T10:19-03:00",
-   "horas_sem_atualizar": 2.0,
+   "horas_sem_atualizar": 2.2,
    "principal": false,
    "manchetes": [
     {
@@ -1590,25 +1624,6 @@
    ]
   },
   {
-   "assunto": "Novo vídeo registra estrondo de explosão que matou pai, filho e genro durante comemoração de Ano-Novo no ABC",
-   "secao": "brasil",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Novo vídeo registra estrondo de explosão que matou pai, filho e genro durante comemoração de Ano-Novo no ABC",
-     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2027/01/01/novo-video-registra-estrondo-de-explosao-que-matou-pai-filho-e-genro-durante-comemoracao-de-ano-novo-no-abc.ghtml",
-     "hora": "01/01 11h45"
-    },
-    {
-     "veiculo": "ICL Notícias",
-     "titulo": "Pai, filho e genro morrem ao detonar artefato em comemoração de Ano-Novo",
-     "url": "https://iclnoticias.com.br/pai-filho-e-genro-morrem-ao-detonar-artefato/",
-     "hora": "01/01 10h58"
-    }
-   ]
-  },
-  {
    "assunto": "Richarlison desembarca na Turquia para iniciar trajetória no Trabzonspor",
    "secao": "mundo",
    "n_fontes": 2,
@@ -1658,13 +1673,13 @@
   "g1 Economia": "ok: 100 itens, 4 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 10 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
-  "ge": "ok: 100 itens, 60 nas últimas 10 h",
+  "ge": "ok: 100 itens, 63 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 2 nas últimas 10 h",
-  "Folha Mercado": "ok: 100 itens, 15 nas últimas 10 h",
-  "Folha Cotidiano": "ok: 100 itens, 13 nas últimas 10 h",
+  "Folha Mercado": "ok: 100 itens, 16 nas últimas 10 h",
+  "Folha Cotidiano": "ok: 100 itens, 12 nas últimas 10 h",
   "Folha Mundo": "ok: 100 itens, 3 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 1 nas últimas 10 h",
-  "Folha Esporte": "ok: 100 itens, 1 nas últimas 10 h",
+  "Folha Esporte": "ok: 100 itens, 2 nas últimas 10 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 10 h",
   "BBC News Brasil": "ok: 30 itens, 6 nas últimas 10 h",
   "Agência Senado": "ok: 15 itens, 0 nas últimas 10 h",
@@ -1676,10 +1691,10 @@
   "O Globo": "ok: 100 itens, 94 nas últimas 10 h",
   "Valor Econômico": "ok: 100 itens, 14 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
-  "Veja": "ok: 20 itens, 17 nas últimas 10 h",
-  "Nexo": "ok: 20 itens, 2 nas últimas 10 h",
+  "Veja": "ok: 20 itens, 18 nas últimas 10 h",
+  "Nexo": "ok: 20 itens, 3 nas últimas 10 h",
   "DW Brasil": "ok: 53 itens, 8 nas últimas 10 h",
-  "Gazeta do Povo República": "ok: 39 itens, 2 nas últimas 10 h",
+  "Gazeta do Povo República": "ok: 36 itens, 3 nas últimas 10 h",
   "Gazeta do Povo Economia": "ok: 24 itens, 3 nas últimas 10 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 10 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 10 h",
