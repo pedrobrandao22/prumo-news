@@ -1,34 +1,90 @@
 {
- "gerado": "2027-01-01T08:52-03:00",
+ "gerado": "2027-01-01T09:04-03:00",
  "desde": "2027-01-01T06:42-03:00",
  "feed_atualizado_em": "2027-01-01T07:13:00-03:00",
  "resumo": {
-  "manchetes": 154,
+  "manchetes": 157,
   "assuntos_novos_relevantes": 1,
-  "assuntos_novos": 117,
+  "assuntos_novos": 123,
   "pautas_com_novidade": 5,
-  "pautas_com_novidade_3_fontes": 0,
+  "pautas_com_novidade_3_fontes": 1,
   "pautas_com_relatos": 7,
-  "acionar_itens": 0,
-  "ja_avaliados": 0
+  "acionar_itens": 1,
+  "ja_avaliados": 1
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (117 assuntos fora do feed, 7 pautas com relatos)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 4 veículos em 90 min (brasil)",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Desabamento em festa de Réveillon deixa uma pessoa morta e cinco feridas em Salvador",
+   "secao": "brasil",
+   "n_fontes": 4,
+   "motivo": "assunto novo: 4 veículos em 90 min (brasil)",
+   "chave": [
+    "cinco",
+    "deixa",
+    "desabamento",
+    "durante",
+    "feridas",
+    "feridos",
+    "festa",
+    "ficam",
+    "medica",
+    "morre",
+    "morta",
+    "mulher",
+    "pessoa",
+    "pessoas",
+    "reveillon",
+    "salvador"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Desabamento em festa de Réveillon deixa uma pessoa morta e cinco feridas em Salvador",
+     "url": "https://jovempan.com.br/brasil/desabamento-festa-reveillon-morte-feridos-salvador/",
+     "hora": "01/01 08h55",
+     "lide": "Segundo a prefeitura da cidade, o platô superior do local cedeu e atingiu outra estrutura, onde várias pessoas estavam abrigadas na chuva no momento do acidente"
+    },
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Mulher morre e 12 pessoas ficam feridas após desabamento em festa de Réveillon em Salvador",
+     "url": "https://iclnoticias.com.br/mulher-morre-desabamento-reveillon-em-salvador/",
+     "hora": "01/01 08h34",
+     "lide": "Uma festa de Réveillon terminou em tragédia na noite de quinta-feira (31), em Salvador, na Bahia. O desabamento de uma estrutura no Blue Praia Bar, localizado"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Médica de 27 anos morre após desabamento em festa de Réveillon em Salvador",
+     "url": "https://www.metropoles.com/brasil/medica-de-27-anos-morre-apos-desabamento-em-festa-de-reveillon-em-salvador",
+     "hora": "01/01 08h00"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Mulher morre e 12 pessoas ficam feridas após desabamento em festa de Réveillon em Salvador",
+   "assunto": "Desabamento em festa de Réveillon deixa uma pessoa morta e cinco feridas em Salvador",
    "secao": "brasil",
-   "n_fontes": 3,
+   "n_fontes": 5,
    "fontes": [
     "icl",
+    "jp",
     "met",
     "oeste"
    ],
    "ja_e_breve": false,
    "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Desabamento em festa de Réveillon deixa uma pessoa morta e cinco feridas em Salvador",
+     "url": "https://jovempan.com.br/brasil/desabamento-festa-reveillon-morte-feridos-salvador/",
+     "hora": "01/01 08h55"
+    },
     {
      "veiculo": "ICL Notícias",
      "titulo": "Mulher morre e 12 pessoas ficam feridas após desabamento em festa de Réveillon em Salvador",
@@ -48,14 +104,14 @@
      "hora": "01/01 07h52"
     },
     {
-     "veiculo": "Metrópoles",
-     "titulo": "Desabamento em festa de Réveillon deixa uma pessoa morta em Salvador",
-     "url": "https://www.metropoles.com/brasil/desabamento-em-festa-de-reveillon-deixa-uma-pessoa-morta-em-salvador",
-     "hora": "01/01 06h44"
+     "veiculo": "g1",
+     "titulo": "Conheça beach club de Salvador onde médica morreu e 12 pessoas ficaram feridas no Réveillon; ingresso custou mais de R$ 1 mil",
+     "url": "https://g1.globo.com/ba/bahia/noticia/2027/01/01/conheca-beach-club-de-salvador-onde-medica-morreu-e-12-pessoas-ficaram-feridas-no-reveillon.ghtml",
+     "hora": "01/01 08h09"
     }
    ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2027-01-01T08:34-03:00"
+   "n_fontes_90min": 4,
+   "ultima_iso": "2027-01-01T08:55-03:00"
   },
   {
    "assunto": "Mega da Virada 2026: sorteio de R$ 1 bilhão ocorre às 11h; veja como assistir",
@@ -95,30 +151,6 @@
      "titulo": "Mega da Virada pode pagar R$ 1 bilhão nesta sexta-feira",
      "url": "https://revistaoeste.com/economia/mega-da-virada-pode-pagar-r-1-bilhao-nesta-sexta-feira/",
      "hora": "01/01 07h25"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Mega da Virada 2026 ao vivo: veja que horas é o sorteio e como assistir",
-     "url": "https://oglobo.globo.com/economia/noticia/2027/01/01/mega-da-virada-2026-ao-vivo-veja-que-horas-e-o-sorteio-e-como-assistir.ghtml",
-     "hora": "01/01 08h44"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Resultado da Mega da Virada 2026: veja como acompanhar ao vivo",
-     "url": "https://oglobo.globo.com/economia/noticia/2027/01/01/resultado-da-mega-da-virada-2026-veja-como-acompanhar-ao-vivo.ghtml",
-     "hora": "01/01 08h00"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Mega da Virada 2026: acompanhe ao vivo o sorteio no g1",
-     "url": "https://g1.globo.com/loterias/sorteios-caixa/ao-vivo/resultado-loterias-caixa.ghtml",
-     "hora": "01/01 07h55"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Números da Mega da Virada: veja que horas é o sorteio e como acompanhar",
-     "url": "https://oglobo.globo.com/economia/noticia/2027/01/01/numeros-da-mega-da-virada-veja-que-horas-e-o-sorteio-e-como-acompanhar.ghtml",
-     "hora": "01/01 07h44"
     }
    ],
    "n_fontes_90min": 0,
@@ -234,121 +266,6 @@
    "ultima_iso": "2027-01-01T07:30-03:00"
   },
   {
-   "assunto": "De benefício do INSS ao PIS/Pasep, veja o que muda com o salário mínimo de R$ 1.743 que entra em vigor hoje",
-   "secao": "economia",
-   "n_fontes": 2,
-   "fontes": [
-    "jp",
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "De benefício do INSS ao PIS/Pasep, veja o que muda com o salário mínimo de R$ 1.743 que entra em vigor hoje",
-     "url": "https://oglobo.globo.com/economia/noticia/2027/01/01/de-beneficio-do-inss-ao-pispasep-veja-o-que-muda-com-o-salario-minimo-de-r-1743-que-entra-em-vigor-hoje.ghtml",
-     "hora": "01/01 08h20"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Novo limite de faturamento do MEI entra em vigor nesta sexta-feira (1º); veja o que muda",
-     "url": "https://jovempan.com.br/economia/novo-limite-de-faturamento-do-mei-entra-em-vigor-nesta-sexta-feira-1o-veja-o-que-muda/",
-     "hora": "01/01 07h30"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2027-01-01T08:20-03:00"
-  },
-  {
-   "assunto": "Diógenes, goleiro do Santos morto em acidente de lancha, é velado por familiares",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "bbc",
-    "oglobo"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "BBC News Brasil",
-     "titulo": "Diógenes, goleiro do Santos morto em acidente de lancha, é velado por familiares",
-     "url": "https://www.bbc.com/portuguese/articles/cqpvv4ge2v9yo?at_medium=RSS&at_campaign=rss",
-     "hora": "01/01 07h55"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "'Tô esperando o abraço de vocês': esposa de goleiro do Santos morto em Búzios faz homenagem ao marido e ao filho no Réveillon",
-     "url": "https://oglobo.globo.com/rio/noticia/2027/01/01/to-esperando-o-abraco-de-voces-esposa-de-goleiro-do-santos-morto-em-buzios-faz-homenagem-ao-marido-e-ao-filho-no-reveillon.ghtml",
-     "hora": "01/01 07h11"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2027-01-01T07:55-03:00"
-  },
-  {
-   "assunto": "Ecovias integra gestão de 2.459 km de rodovias em Uberlândia",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "oglobo",
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Ecovias integra gestão de 2.459 km de rodovias em Uberlândia",
-     "url": "https://valor.globo.com/patrocinado/dino/noticia/2027/01/01/ecovias-integra-gestao-de-2459-km-de-rodovias-em-uberlandia-1.ghtml",
-     "hora": "01/01 08h00"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Ecovias integra gestão de 2.459 km de rodovias em Uberlândia",
-     "url": "https://oglobo.globo.com/patrocinado/dino/noticia/2027/01/01/ecovias-integra-gestao-de-2459-km-de-rodovias-em-uberlandia-1.ghtml",
-     "hora": "01/01 08h00"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2027-01-01T08:00-03:00"
-  },
-  {
-   "assunto": "Licença-paternidade: 64 empresas oferecem períodos de afastamento acima do previsto em lei; veja quais",
-   "secao": "economia",
-   "n_fontes": 2,
-   "fontes": [
-    "g1",
-    "oglobo"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Licença-paternidade: 64 empresas oferecem períodos de afastamento acima do previsto em lei; veja quais",
-     "url": "https://oglobo.globo.com/economia/noticia/2027/01/01/licenca-paternidade-64-empresas-oferecem-periodos-de-afastamento-acima-do-previsto-em-lei-veja-quais.ghtml",
-     "hora": "01/01 08h00"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Salário-paternidade passa a valer neste ano; veja quem tem direito e como solicitar no Amapá",
-     "url": "https://g1.globo.com/ap/amapa/noticia/2027/01/01/salario-paternidade-passa-a-valer-neste-ano-veja-quem-tem-direito-e-como-solicitar-no-amapa.ghtml",
-     "hora": "01/01 07h00"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Licença-paternidade: afastamento de 10 dias para os pais começa a valer hoje; veja quem tem direito",
-     "url": "https://oglobo.globo.com/economia/noticia/2027/01/01/licenca-paternidade-afastamento-de-10-dias-para-os-pais-comeca-a-valer-hoje-veja-quem-tem-direito.ghtml",
-     "hora": "01/01 07h00"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2027-01-01T08:00-03:00",
-   "pid_provavel": "lei-reciprocidade-uniao-europeia-agro"
-  },
-  {
    "assunto": "Multidão celebra chegada de 2027 com shows e queima de fogos em São Luís",
    "secao": null,
    "n_fontes": 2,
@@ -403,6 +320,33 @@
    "ultima_iso": "2027-01-01T07:22-03:00"
   },
   {
+   "assunto": "Salário mínimo de R$ 1.743 entra em vigor nesta 6ª feira",
+   "secao": "economia",
+   "n_fontes": 2,
+   "fontes": [
+    "jp",
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Salário mínimo de R$ 1.743 entra em vigor nesta 6ª feira",
+     "url": "https://www.poder360.com.br/poder-economia/salario-minimo-de-r-1-743-entra-em-vigor-nesta-6a-feira/",
+     "hora": "01/01 08h56"
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Novo salário mínimo de R$ 1.743 começa a valer nesta sexta-feira",
+     "url": "https://jovempan.com.br/economia/novo-salario-minimo-de-r-1-743-comeca-a-valer-nesta-sexta-feira/",
+     "hora": "01/01 08h17"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2027-01-01T08:56-03:00"
+  },
+  {
    "assunto": "Temporais afetaram mais de 880 mil pessoas, diz Defesa Civil do RS",
    "secao": "brasil",
    "n_fontes": 2,
@@ -428,6 +372,26 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2027-01-01T08:13-03:00"
+  },
+  {
+   "assunto": "\"Já ouvi falar\", diz atacante inscrito como \"Max Verstappen\" na Copinha ao ser perguntado sobre piloto da F1",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "\"Já ouvi falar\", diz atacante inscrito como \"Max Verstappen\" na Copinha ao ser perguntado sobre piloto da F1",
+     "url": "https://ge.globo.com/to/futebol/times/batalhao/noticia/2027/01/01/ja-ouvi-falar-diz-atacante-inscrito-como-max-verstappen-na-copinha-ao-ser-perguntado-sobre-piloto-da-f1.ghtml",
+     "hora": "01/01 08h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-01T08:00-03:00"
   },
   {
    "assunto": "'Estava sem um tostão': idosa acha jogo na rua e ganha dinheiro para tentar a sorte na Mega da Virada",
@@ -511,6 +475,26 @@
    "ultima_iso": "2027-01-01T08:00-03:00"
   },
   {
+   "assunto": "Agro, energia e cidades: o que o Brasil precisa fazer para crescer de forma sustentável em 2027",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "ex"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Agro, energia e cidades: o que o Brasil precisa fazer para crescer de forma sustentável em 2027",
+     "url": "https://exame.com/esg/agro-energia-e-cidades-o-que-o-brasil-precisa-fazer-para-crescer-de-forma-sustentavel-em-2027/",
+     "hora": "01/01 09h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-01T09:00-03:00"
+  },
+  {
    "assunto": "Al-Nassr x Al-Hilal: onde assistir, horário e escalações do clássico saudita",
    "secao": "mundo",
    "n_fontes": 1,
@@ -550,27 +534,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2027-01-01T08:34-03:00"
-  },
-  {
-   "assunto": "Ana Paula Siebert escolhe look prata de R$ 15 mil para o réveillon: 'pronta para um 2027 brilhante'",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Ana Paula Siebert escolhe look prata de R$ 15 mil para o réveillon: 'pronta para um 2027 brilhante'",
-     "url": "https://oglobo.globo.com/ela/noticia/2027/01/01/ana-paula-siebert-escolhe-look-prata-de-r-15-mil-para-o-reveillon-pronta-para-um-2027-brilhante.ghtml",
-     "hora": "01/01 07h33"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2027-01-01T07:33-03:00",
-   "lixo": true
   },
   {
    "assunto": "Ano de eleições decisivas pode ter profundo impacto na UE",
@@ -653,6 +616,26 @@
    "ultima_iso": "2027-01-01T08:03-03:00"
   },
   {
+   "assunto": "Bengals vencem Ravens de virada em pleno Réveillon e garantem título da AFC Norte na NFL",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Bengals vencem Ravens de virada em pleno Réveillon e garantem título da AFC Norte na NFL",
+     "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2027/01/01/bengals-vencem-ravens-de-virada-em-pleno-reveillon-e-garantem-titulo-da-afc-norte-na-nfl.ghtml",
+     "hora": "01/01 08h48"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-01T08:48-03:00"
+  },
+  {
    "assunto": "Brasileiros 60+ fazem planos para 2027 e muitos outros anos",
    "secao": null,
    "n_fontes": 1,
@@ -671,46 +654,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2027-01-01T07:30-03:00"
-  },
-  {
-   "assunto": "Campeão brasileiro pelo Flamengo, Freitas agora sonha com a Libertadores",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Campeão brasileiro pelo Flamengo, Freitas agora sonha com a Libertadores",
-     "url": "https://oglobo.globo.com/esportes/futebol/flamengo/noticia/2027/01/01/campeao-brasileiro-pelo-flamengo-freitas-agora-sonha-com-a-libertadores.ghtml",
-     "hora": "01/01 07h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-01T07:00-03:00"
-  },
-  {
-   "assunto": "Carnavalesco Leandro Vieira será tema de bloco de carnaval",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Carnavalesco Leandro Vieira será tema de bloco de carnaval",
-     "url": "https://oglobo.globo.com/blogs/ancelmo-gois/post/2027/01/carnavalesco-leandro-vieira-sera-tema-de-bloco-de-carnaval.ghtml",
-     "hora": "01/01 07h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-01T07:00-03:00"
   },
   {
    "assunto": "Celina Leão publica decretão para exonerar todos comissionados do GDF",
@@ -746,6 +689,66 @@
      "veiculo": "InfoMoney",
      "titulo": "Certificações financeiras mudam em 2027; veja o que profissionais precisam saber",
      "url": "https://www.infomoney.com.br/advisor/certificacoes-assessores-consultores-2027/",
+     "hora": "01/01 08h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-01T08:00-03:00"
+  },
+  {
+   "assunto": "Chuva no RS: mais de 130 mil imóveis seguem sem luz após tempestade que deixou dois mortos e 17 feridos",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Chuva no RS: mais de 130 mil imóveis seguem sem luz após tempestade que deixou dois mortos e 17 feridos",
+     "url": "https://g1.globo.com/rs/rio-grande-do-sul/noticia/2027/01/01/temporais-rs-mortes-falta-luz.ghtml",
+     "hora": "01/01 07h24"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-01T07:24-03:00"
+  },
+  {
+   "assunto": "Colisão entre carro e ônibus deixa via bloqueada, em João Pessoa",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Colisão entre carro e ônibus deixa via bloqueada, em João Pessoa",
+     "url": "https://g1.globo.com/pb/paraiba/noticia/2027/01/01/colisao-entre-carro-e-onibus-deixa-via-bloqueada-em-joao-pessoa.ghtml",
+     "hora": "01/01 08h08"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-01T08:08-03:00"
+  },
+  {
+   "assunto": "Como o Rio tem seduzido chefs estrangeiros",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Como o Rio tem seduzido chefs estrangeiros",
+     "url": "https://valor.globo.com/eu-e/noticia/2027/01/01/como-o-rio-tem-seduzido-chefs-estrangeiros.ghtml",
      "hora": "01/01 08h00"
     }
    ],
@@ -789,18 +792,6 @@
    "n_fontes": 2,
    "manchetes": [
     {
-     "veiculo": "Estadão Internacional",
-     "titulo": "‘Venceremos todos os obstáculos’, afirma Raúl Castro em sua primeira mensagem após ataque dos EUA",
-     "url": "https://www.estadao.com.br/internacional/venceremos-todos-os-obstaculos-afirma-raul-castro-em-sua-primeira-mensagem-apos-ataque-dos-eua/",
-     "hora": "01/01 08h03"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Raúl Castro afirma que Cuba vencerá 'todos os obstáculos' em primeira mensagem após ataque dos EUA",
-     "url": "https://oglobo.globo.com/mundo/noticia/2027/01/01/raul-castro-afirma-que-cuba-vencera-todos-os-obstaculos-em-primeira-mensagem-apos-ataque-dos-eua.ghtml",
-     "hora": "01/01 07h42"
-    },
-    {
      "veiculo": "g1",
      "titulo": "EUA tentaram derrubar governos 23 vezes na América Latina durante a Guerra Fria; Brasil está na lista",
      "url": "https://g1.globo.com/mundo/noticia/2027/01/01/o-historico-de-intervencoes-dos-eua-na-america-latina.ghtml",
@@ -811,6 +802,18 @@
      "titulo": "Como a América Latina volta a se dividir por causa dos EUA e de Cuba",
      "url": "https://www.bbc.com/portuguese/articles/cr1eeg8p91xjo?at_medium=RSS&at_campaign=rss",
      "hora": "01/01 07h43"
+    },
+    {
+     "veiculo": "Veja",
+     "titulo": "A primeira manifestação de Raúl Castro após o ataque dos EUA a Cuba",
+     "url": "https://veja.abril.com.br/mundo/a-primeira-manifestacao-de-raul-castro-apos-o-ataque-dos-eua-a-cuba/",
+     "hora": "01/01 09h00"
+    },
+    {
+     "veiculo": "Estadão Internacional",
+     "titulo": "‘Venceremos todos os obstáculos’, afirma Raúl Castro em sua primeira mensagem após ataque dos EUA",
+     "url": "https://www.estadao.com.br/internacional/venceremos-todos-os-obstaculos-afirma-raul-castro-em-sua-primeira-mensagem-apos-ataque-dos-eua/",
+     "hora": "01/01 08h03"
     }
    ]
   },
@@ -834,8 +837,20 @@
   },
   "trump-sanciona-lei-carros-chineses-2042": {
    "secao": "economia",
-   "n_fontes": 1,
+   "n_fontes": 3,
    "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "China promete retaliar EUA por veto a carros chineses",
+     "url": "https://revistaoeste.com/mundo/china-promete-retaliar-eua-por-veto-a-carros-chineses/",
+     "hora": "01/01 08h54"
+    },
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "China promete retaliar contra lei dos EUA que proíbe carros chineses",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2027/01/china-promete-retaliar-contra-lei-dos-eua-que-proibe-carros-chineses.shtml",
+     "hora": "01/01 08h54"
+    },
     {
      "veiculo": "g1",
      "titulo": "Por que Trump assinou lei que proíbe venda de carros chineses nos EUA até 2042",
@@ -851,41 +866,40 @@
    "n_fontes": 2,
    "fontes": [
     "bbc",
-    "oglobo"
+    "veja"
    ],
    "n_fontes_90min": 2,
-   "ultima": "01/01 07h43",
-   "ultima_iso": "2027-01-01T07:43-03:00",
+   "ultima": "01/01 09h00",
+   "ultima_iso": "2027-01-01T09:00-03:00",
    "pauta_atualizada_em": "2027-01-01T06:52-03:00",
-   "horas_sem_atualizar": 2.0,
+   "horas_sem_atualizar": 2.2,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "A primeira manifestação de Raúl Castro após o ataque dos EUA a Cuba",
+     "url": "https://veja.abril.com.br/mundo/a-primeira-manifestacao-de-raul-castro-apos-o-ataque-dos-eua-a-cuba/",
+     "hora": "01/01 09h00"
+    },
     {
      "veiculo": "BBC News Brasil",
      "titulo": "Como a América Latina volta a se dividir por causa dos EUA e de Cuba",
      "url": "https://www.bbc.com/portuguese/articles/cr1eeg8p91xjo?at_medium=RSS&at_campaign=rss",
      "hora": "01/01 07h43"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Raúl Castro afirma que Cuba vencerá 'todos os obstáculos' em primeira mensagem após ataque dos EUA",
-     "url": "https://oglobo.globo.com/mundo/noticia/2027/01/01/raul-castro-afirma-que-cuba-vencera-todos-os-obstaculos-em-primeira-mensagem-apos-ataque-dos-eua.ghtml",
-     "hora": "01/01 07h42"
     }
    ]
   },
   "reforma-tributaria-adiamento-pedido": {
-   "n": 3,
-   "n_fontes": 2,
+   "n": 2,
+   "n_fontes": 1,
    "fontes": [
-    "ex",
-    "oglobo"
+    "ex"
    ],
    "n_fontes_90min": 1,
    "ultima": "01/01 08h00",
    "ultima_iso": "2027-01-01T08:00-03:00",
    "pauta_atualizada_em": "2026-12-29T06:52-03:00",
-   "horas_sem_atualizar": 74.0,
+   "horas_sem_atualizar": 74.2,
    "principal": false,
    "manchetes": [
     {
@@ -899,12 +913,6 @@
      "titulo": "Reforma tributária faz empresários reavaliarem holdings patrimoniais",
      "url": "https://exame.com/bussola/reforma-tributaria-faz-empresarios-reavaliarem-holdings-patrimoniais/",
      "hora": "01/01 07h00"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Reforma Tributária: secretário da Receita esclarece as principais dúvidas",
-     "url": "https://oglobo.globo.com/economia/noticia/2027/01/01/reforma-tributaria-secretario-da-receita-esclarece-as-principais-duvidas.ghtml",
-     "hora": "01/01 04h00"
     }
    ]
   },
@@ -918,7 +926,7 @@
    "ultima": "01/01 06h00",
    "ultima_iso": "2027-01-01T06:00-03:00",
    "pauta_atualizada_em": "2026-12-30T21:48-03:00",
-   "horas_sem_atualizar": 35.1,
+   "horas_sem_atualizar": 35.3,
    "principal": false,
    "manchetes": [
     {
@@ -939,7 +947,7 @@
    "ultima": "01/01 07h16",
    "ultima_iso": "2027-01-01T07:16-03:00",
    "pauta_atualizada_em": "2026-12-30T12:54-03:00",
-   "horas_sem_atualizar": 44.0,
+   "horas_sem_atualizar": 44.2,
    "principal": false,
    "manchetes": [
     {
@@ -951,18 +959,32 @@
    ]
   },
   "trump-sanciona-lei-carros-chineses-2042": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 3,
+   "n_fontes": 3,
    "fontes": [
-    "g1"
+    "folha",
+    "g1",
+    "oeste"
    ],
-   "n_fontes_90min": 1,
-   "ultima": "01/01 08h14",
-   "ultima_iso": "2027-01-01T08:14-03:00",
+   "n_fontes_90min": 3,
+   "ultima": "01/01 08h54",
+   "ultima_iso": "2027-01-01T08:54-03:00",
    "pauta_atualizada_em": "2027-01-01T06:52-03:00",
-   "horas_sem_atualizar": 2.0,
+   "horas_sem_atualizar": 2.2,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "China promete retaliar EUA por veto a carros chineses",
+     "url": "https://revistaoeste.com/mundo/china-promete-retaliar-eua-por-veto-a-carros-chineses/",
+     "hora": "01/01 08h54"
+    },
+    {
+     "veiculo": "Folha Mercado",
+     "titulo": "China promete retaliar contra lei dos EUA que proíbe carros chineses",
+     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2027/01/china-promete-retaliar-contra-lei-dos-eua-que-proibe-carros-chineses.shtml",
+     "hora": "01/01 08h54"
+    },
     {
      "veiculo": "g1",
      "titulo": "Por que Trump assinou lei que proíbe venda de carros chineses nos EUA até 2042",
@@ -981,7 +1003,7 @@
    "ultima": "01/01 04h45",
    "ultima_iso": "2027-01-01T04:45-03:00",
    "pauta_atualizada_em": "2027-01-01T04:45-03:00",
-   "horas_sem_atualizar": 4.1,
+   "horas_sem_atualizar": 4.3,
    "principal": false,
    "manchetes": [
     {
@@ -1003,7 +1025,7 @@
    "ultima": "01/01 08h49",
    "ultima_iso": "2027-01-01T08:49-03:00",
    "pauta_atualizada_em": "2026-12-31T23:54-03:00",
-   "horas_sem_atualizar": 9.0,
+   "horas_sem_atualizar": 9.2,
    "principal": false,
    "manchetes": [
     {
@@ -1080,37 +1102,6 @@
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
-   "assunto": "Mulher morre e 12 pessoas ficam feridas após desabamento em festa de Réveillon em Salvador",
-   "secao": "brasil",
-   "n_fontes": 3,
-   "manchetes": [
-    {
-     "veiculo": "ICL Notícias",
-     "titulo": "Mulher morre e 12 pessoas ficam feridas após desabamento em festa de Réveillon em Salvador",
-     "url": "https://iclnoticias.com.br/mulher-morre-desabamento-reveillon-em-salvador/",
-     "hora": "01/01 08h34"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Médica de 27 anos morre após desabamento em festa de Réveillon em Salvador",
-     "url": "https://www.metropoles.com/brasil/medica-de-27-anos-morre-apos-desabamento-em-festa-de-reveillon-em-salvador",
-     "hora": "01/01 08h00"
-    },
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Mulher morre e 12 ficam feridos em desabamento durante festa de Réveillon em Salvador",
-     "url": "https://revistaoeste.com/brasil/mulher-morre-e-12-ficam-feridos-em-desabamento-durante-festa-de-reveillon-em-salvador/",
-     "hora": "01/01 07h52"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Desabamento em festa de Réveillon deixa uma pessoa morta em Salvador",
-     "url": "https://www.metropoles.com/brasil/desabamento-em-festa-de-reveillon-deixa-uma-pessoa-morta-em-salvador",
-     "hora": "01/01 06h44"
-    }
-   ]
-  },
-  {
    "assunto": "As eleições de 2027: Milei perde na Argentina? Le Pen ganha na França?",
    "secao": "mundo",
    "n_fontes": 2,
@@ -1130,21 +1121,21 @@
    ]
   },
   {
-   "assunto": "De benefício do INSS ao PIS/Pasep, veja o que muda com o salário mínimo de R$ 1.743 que entra em vigor hoje",
+   "assunto": "Salário mínimo de R$ 1.743 entra em vigor nesta 6ª feira",
    "secao": "economia",
    "n_fontes": 2,
    "manchetes": [
     {
-     "veiculo": "O Globo",
-     "titulo": "De benefício do INSS ao PIS/Pasep, veja o que muda com o salário mínimo de R$ 1.743 que entra em vigor hoje",
-     "url": "https://oglobo.globo.com/economia/noticia/2027/01/01/de-beneficio-do-inss-ao-pispasep-veja-o-que-muda-com-o-salario-minimo-de-r-1743-que-entra-em-vigor-hoje.ghtml",
-     "hora": "01/01 08h20"
+     "veiculo": "Poder360",
+     "titulo": "Salário mínimo de R$ 1.743 entra em vigor nesta 6ª feira",
+     "url": "https://www.poder360.com.br/poder-economia/salario-minimo-de-r-1-743-entra-em-vigor-nesta-6a-feira/",
+     "hora": "01/01 08h56"
     },
     {
      "veiculo": "Jovem Pan",
-     "titulo": "Novo limite de faturamento do MEI entra em vigor nesta sexta-feira (1º); veja o que muda",
-     "url": "https://jovempan.com.br/economia/novo-limite-de-faturamento-do-mei-entra-em-vigor-nesta-sexta-feira-1o-veja-o-que-muda/",
-     "hora": "01/01 07h30"
+     "titulo": "Novo salário mínimo de R$ 1.743 começa a valer nesta sexta-feira",
+     "url": "https://jovempan.com.br/economia/novo-salario-minimo-de-r-1-743-comeca-a-valer-nesta-sexta-feira/",
+     "hora": "01/01 08h17"
     }
    ]
   },
@@ -1170,18 +1161,18 @@
  ],
  "ultima_rodada": "2027-01-01T08:48-03:00",
  "fontes": {
-  "Poder360": "ok: 10 itens, 5 nas últimas 10 h",
-  "CNN Brasil": "ok: 60 itens, 26 nas últimas 10 h",
+  "Poder360": "ok: 10 itens, 6 nas últimas 10 h",
+  "CNN Brasil": "ok: 60 itens, 25 nas últimas 10 h",
   "Agência Brasil": "ok: 10 itens, 3 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
   "g1 Política": "ok: 100 itens, 0 nas últimas 10 h",
   "g1 Economia": "ok: 100 itens, 13 nas últimas 10 h",
-  "g1 Mundo": "ok: 100 itens, 12 nas últimas 10 h",
+  "g1 Mundo": "ok: 100 itens, 11 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 1 nas últimas 10 h",
-  "ge": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
+  "ge": "ok: 100 itens, 33 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 3 nas últimas 10 h",
-  "Folha Mercado": "ok: 100 itens, 9 nas últimas 10 h",
+  "Folha Mercado": "ok: 100 itens, 10 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 8 nas últimas 10 h",
   "Folha Mundo": "ok: 100 itens, 4 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
@@ -1194,19 +1185,19 @@
   "Estadão Economia": "ok: 20 itens, 1 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 1 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 5 nas últimas 10 h",
-  "O Globo": "ok: 100 itens, 87 nas últimas 10 h",
+  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
   "Valor Econômico": "ok: 100 itens, 5 nas últimas 10 h",
-  "Exame": "ok: 25 itens, 15 nas últimas 10 h",
-  "Veja": "ok: 20 itens, 11 nas últimas 10 h",
+  "Exame": "ok: 25 itens, 17 nas últimas 10 h",
+  "Veja": "ok: 20 itens, 12 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 0 nas últimas 10 h",
-  "DW Brasil": "ok: 52 itens, 2 nas últimas 10 h",
+  "DW Brasil": "ok: 53 itens, 3 nas últimas 10 h",
   "Gazeta do Povo República": "ok: 43 itens, 2 nas últimas 10 h",
   "Gazeta do Povo Economia": "ok: 24 itens, 1 nas últimas 10 h",
-  "Revista Oeste": "ok: 10 itens, 7 nas últimas 10 h",
+  "Revista Oeste": "ok: 10 itens, 8 nas últimas 10 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 10 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
   "CartaCapital": "falhou: <HTTPError 403: 'Forbidden'>",
-  "Brasil de Fato": "falhou: ParseError('junk after document element: line 5040, column 3')",
+  "Brasil de Fato": "ok: 99 itens, 1 nas últimas 10 h",
   "ICL Notícias": "ok: 10 itens, 5 nas últimas 10 h"
  }
 }
