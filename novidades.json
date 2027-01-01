@@ -1,62 +1,98 @@
 {
- "gerado": "2027-01-01T12:08-03:00",
+ "gerado": "2027-01-01T12:18-03:00",
  "desde": "2027-01-01T10:38-03:00",
  "feed_atualizado_em": "2027-01-01T11:14:00-03:00",
  "resumo": {
-  "manchetes": 200,
+  "manchetes": 233,
   "assuntos_novos_relevantes": 2,
-  "assuntos_novos": 144,
-  "pautas_com_novidade": 7,
-  "pautas_com_novidade_3_fontes": 0,
+  "assuntos_novos": 158,
+  "pautas_com_novidade": 8,
+  "pautas_com_novidade_3_fontes": 1,
   "pautas_com_relatos": 12,
-  "acionar_itens": 0,
+  "acionar_itens": 1,
   "ja_avaliados": 1
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (144 assuntos fora do feed, 12 pautas com relatos, 1 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "assunto novo: 3 veículos em 90 min (economia)",
+ "acionar_itens": [
+  {
+   "tipo": "novo",
+   "titulo": "Petrobras reduz preço do querosene de avião",
+   "secao": "economia",
+   "n_fontes": 3,
+   "motivo": "assunto novo: 3 veículos em 90 min (economia)",
+   "chave": [
+    "aviacao",
+    "aviao",
+    "desta",
+    "medios",
+    "partir",
+    "petrobras",
+    "preco",
+    "precos",
+    "querosene",
+    "reduz"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Petrobras reduz preço do querosene de avião",
+     "url": "https://revistaoeste.com/economia/petrobras-reduz-preco-do-querosene-de-aviao/",
+     "hora": "01/01 12h12",
+     "lide": "Novo valor entra em vigor a partir desta sexta-feira, 1º"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Petrobras reduz preços médios do querosene de aviação em 20,9% a partir desta sexta",
+     "url": "https://valor.globo.com/brasil/noticia/2027/01/01/petrobras-reduz-precos-medios-do-querosene-de-aviacao-em-209percent-a-partir-desta-sexta.ghtml",
+     "hora": "01/01 11h22"
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Petrobras reduz preço do querosene de aviação em 20,9% a partir desta sexta",
+     "url": "https://jovempan.com.br/economia/petrobras-reduz-preco-do-querosene-de-aviacao-em-209-a-partir-desta-sexta/",
+     "hora": "01/01 11h17",
+     "lide": "Corte representa uma queda de R$ 1,41 por litro em relação a dezembro; volumes solicitados pelas distribuidoras para janeiro estão confirmados"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Jogadores do Santos e ex-colegas prestam homenagens em velório de Diógenes",
-   "secao": "esportes",
-   "n_fontes": 4,
+   "assunto": "Petrobras reduz preço do querosene de avião",
+   "secao": "economia",
+   "n_fontes": 3,
    "fontes": [
-    "cnn",
-    "folha",
-    "ge",
-    "met"
+    "jp",
+    "oeste",
+    "valor"
    ],
    "ja_e_breve": false,
    "relevante": true,
    "manchetes": [
     {
-     "veiculo": "ge",
-     "titulo": "Jogadores do Santos e ex-colegas prestam homenagens em velório de Diógenes",
-     "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2027/01/01/jogadores-do-santos-e-ex-companheiros-prestam-homenagens-em-velorio-de-diogenes.ghtml",
-     "hora": "01/01 11h59"
+     "veiculo": "Revista Oeste",
+     "titulo": "Petrobras reduz preço do querosene de avião",
+     "url": "https://revistaoeste.com/economia/petrobras-reduz-preco-do-querosene-de-aviao/",
+     "hora": "01/01 12h12"
     },
     {
-     "veiculo": "Folha Cotidiano",
-     "titulo": "Velório de Diógenes começa em Santos e terá presença de Neymar",
-     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2027/01/velorio-de-diogenes-comeca-em-santos-e-tera-presenca-de-neymar.shtml",
-     "hora": "01/01 11h56"
+     "veiculo": "Valor Econômico",
+     "titulo": "Petrobras reduz preços médios do querosene de aviação em 20,9% a partir desta sexta",
+     "url": "https://valor.globo.com/brasil/noticia/2027/01/01/petrobras-reduz-precos-medios-do-querosene-de-aviacao-em-209percent-a-partir-desta-sexta.ghtml",
+     "hora": "01/01 11h22"
     },
     {
-     "veiculo": "CNN Brasil",
-     "titulo": "Emocionado, presidente do Santos confirma homenagem ao goleiro Diógenes na Copinha",
-     "url": "https://www.cnnbrasil.com.br/esportes/futebol/santos/emocionado-presidente-do-santos-confirma-homenagem-ao-goleiro-diogenes-na-copinha/",
-     "hora": "01/01 11h47"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Presidente do Santos chora e anuncia homenagem a goleiro Diógenes",
-     "url": "https://www.metropoles.com/sao-paulo/presidente-do-santos-chora-e-anuncia-homenagem-a-goleiro-diogenes",
-     "hora": "01/01 11h44"
+     "veiculo": "Jovem Pan",
+     "titulo": "Petrobras reduz preço do querosene de aviação em 20,9% a partir desta sexta",
+     "url": "https://jovempan.com.br/economia/petrobras-reduz-preco-do-querosene-de-aviacao-em-209-a-partir-desta-sexta/",
+     "hora": "01/01 11h17"
     }
    ],
-   "n_fontes_90min": 4,
-   "ultima_iso": "2027-01-01T11:59-03:00"
+   "n_fontes_90min": 3,
+   "ultima_iso": "2027-01-01T12:12-03:00"
   },
   {
    "assunto": "Vai completar 18 anos no Reino Unido em 2027? Você nunca poderá comprar cigarros",
@@ -93,12 +129,11 @@
    "ultima_iso": "2027-01-01T11:30-03:00"
   },
   {
-   "assunto": "Mega da Virada 2026: quanto ganha quem acerta 4 números?",
-   "secao": "economia",
+   "assunto": "Mega da Virada: apostas de Goiás acertam cinco números e levam juntas mais de R$ 1,4 milhão; veja números",
+   "secao": null,
    "n_fontes": 12,
    "fontes": [
     "ab",
-    "cnn",
     "ex",
     "folha",
     "g1",
@@ -107,12 +142,25 @@
     "jp",
     "met",
     "oeste",
+    "oglobo",
     "p360",
     "veja"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Mega da Virada: apostas de Goiás acertam cinco números e levam juntas mais de R$ 1,4 milhão; veja números",
+     "url": "https://g1.globo.com/go/goias/noticia/2027/01/01/mega-da-virada-apostas-de-goias-acertam-cinco-numeros-e-levam-juntas-mais-de-r-14-milhao-veja-numeros.ghtml",
+     "hora": "01/01 12h10"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Bolão com apostadores de São João de Meriti, no RJ, acerta seis números e leva prêmio de R$ 129 milhões da Mega da Virada",
+     "url": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2027/01/01/bolao-rj-premio-mega-da-virada.ghtml",
+     "hora": "01/01 12h06"
+    },
     {
      "veiculo": "InfoMoney",
      "titulo": "Mega da Virada 2026: quanto ganha quem acerta 4 números?",
@@ -126,6 +174,12 @@
      "hora": "01/01 12h00"
     },
     {
+     "veiculo": "Metrópoles",
+     "titulo": "Sete apostas dividem prêmio de R$ 905 milhões da Mega da Virada",
+     "url": "https://www.metropoles.com/brasil/sete-apostas-dividem-premio-de-r-905-milhoes-da-mega-da-virada",
+     "hora": "01/01 12h06"
+    },
+    {
      "veiculo": "Exame",
      "titulo": "Renda fixa, ações ou imóveis? Como investir o prêmio de R$ 1 bilhão da Mega da Virada",
      "url": "https://exame.com/invest/minhas-financas/renda-fixa-acoes-ou-imoveis-como-investir-o-premio-de-r-1-bilhao-da-mega-da-virada/",
@@ -136,25 +190,7 @@
      "titulo": "Sete apostas acertam as 6 dezenas da Mega da Virada e dividirão quase R$ 1 bilhão",
      "url": "https://revistaoeste.com/economia/sete-apostas-acertam-as-6-dezenas-da-mega-da-virada-e-dividirao-quase-r-1-bilhao/",
      "hora": "01/01 11h59"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2027-01-01T12:05-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Resultado da Mega-Sena 3100 (1/1): 7 apostas acertam e levam R$ 129,3 milhões cada",
-   "secao": null,
-   "n_fontes": 4,
-   "fontes": [
-    "ex",
-    "g1",
-    "im",
-    "jp"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
+    },
     {
      "veiculo": "Jovem Pan",
      "titulo": "Resultado da Mega-Sena 3100 (1/1): 7 apostas acertam e levam R$ 129,3 milhões cada",
@@ -162,61 +198,14 @@
      "hora": "01/01 12h02"
     },
     {
-     "veiculo": "g1",
-     "titulo": "Mega da Virada: bolão feito em Biguaçu (SC), na Grande Florianópolis, vai dividir R$ 129,3 milhões",
-     "url": "https://g1.globo.com/sc/santa-catarina/noticia/2027/01/01/mega-da-virada-bolao-feito-em-biguacu-sc-na-grande-florianopolis-vai-dividir-129-milhoes.ghtml",
-     "hora": "01/01 12h02"
-    },
-    {
-     "veiculo": "Exame",
-     "titulo": "Mega da Virada 2026: veja o resultado do sorteio de R$ 905 milhões",
-     "url": "https://exame.com/invest/minhas-financas/mega-da-virada-2026-veja-o-resultado-do-sorteio-de-r-905-milhoes/",
-     "hora": "01/01 11h14"
-    },
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Mega da Virada: começa o sorteio da premiação bilionária; assista",
-     "url": "https://www.infomoney.com.br/consumo/sorteio-mega-da-virada-2026-onde-assistir/",
-     "hora": "01/01 11h04"
+     "veiculo": "O Globo",
+     "titulo": "Mega da Virada 2026: com prêmio principal de R$ 905 milhões, veja os valores destinados à sena, quina e quadra",
+     "url": "https://oglobo.globo.com/economia/noticia/2027/01/01/mega-da-virada-2026-veja-os-valores-destinados-aos-ganhadores-da-sena-quina-e-quadra.ghtml",
+     "hora": "01/01 11h24"
     }
    ],
    "n_fontes_90min": 0,
-   "ultima_iso": "2027-01-01T12:02-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Prêmio da Mega da Virada fica abaixo do previsto pela 1ª vez em 10 anos; entenda",
-   "secao": "esportes",
-   "n_fontes": 3,
-   "fontes": [
-    "g1",
-    "im",
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Prêmio da Mega da Virada fica abaixo do previsto pela 1ª vez em 10 anos; entenda",
-     "url": "https://www.infomoney.com.br/consumo/premio-da-mega-da-virada-fica-abaixo-do-previsto-pela-1a-vez-em-10-anos-entenda/",
-     "hora": "01/01 12h05"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Bolão com 100 apostadores de Fortaleza leva prêmio milionário da Mega da Virada",
-     "url": "https://g1.globo.com/ce/ceara/noticia/2027/01/01/bolao-com-100-apostadores-leva-premio-da-mega-da-virada.ghtml",
-     "hora": "01/01 11h49"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Prêmio da Mega da Virada fica abaixo da projeção feita pela Caixa",
-     "url": "https://www.metropoles.com/brasil/premio-da-mega-da-virada-fica-abaixo-da-projecao-feita-pela-caixa",
-     "hora": "01/01 11h45"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2027-01-01T12:05-03:00",
+   "ultima_iso": "2027-01-01T12:10-03:00",
    "lixo": true
   },
   {
@@ -274,6 +263,39 @@
    "ultima_iso": "2027-01-01T12:01-03:00"
   },
   {
+   "assunto": "Ex-Santos, atacante Guilherme lamenta morte de Diógenes: 'Tinha algo muito único'",
+   "secao": "esportes",
+   "n_fontes": 2,
+   "fontes": [
+    "g1",
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Ex-Santos, atacante Guilherme lamenta morte de Diógenes: 'Tinha algo muito único'",
+     "url": "https://g1.globo.com/sp/santos-regiao/noticia/2027/01/01/ex-santos-atacante-guilherme-lamenta-morte-de-diogenes-tinha-algo-muito-unico.ghtml",
+     "hora": "01/01 12h06"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Presidente do Santos FC lamenta morte de Diógenes: 'Perda muito dolorida para todos nós'",
+     "url": "https://g1.globo.com/sp/santos-regiao/noticia/2027/01/01/presidente-do-santos-fc-lamenta-morte-de-diogenes-perda-muito-dolorida-para-todos-nos.ghtml",
+     "hora": "01/01 11h12"
+    },
+    {
+     "veiculo": "ge",
+     "titulo": "Serginho Chulapa lamenta \"perda irreparável\" de Diógenes, do Santos",
+     "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2027/01/01/serginho-chulapa-lamenta-perda-irreparavel-de-diogenes-do-santos.ghtml",
+     "hora": "01/01 11h02"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2027-01-01T12:06-03:00"
+  },
+  {
    "assunto": "Novo vídeo registra estrondo de explosão que matou pai, filho e genro durante comemoração de Ano-Novo no ABC",
    "secao": "brasil",
    "n_fontes": 2,
@@ -299,60 +321,6 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2027-01-01T11:45-03:00"
-  },
-  {
-   "assunto": "Petrobras reduz preços médios do querosene de aviação em 20,9% a partir desta sexta",
-   "secao": "economia",
-   "n_fontes": 2,
-   "fontes": [
-    "jp",
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Petrobras reduz preços médios do querosene de aviação em 20,9% a partir desta sexta",
-     "url": "https://valor.globo.com/brasil/noticia/2027/01/01/petrobras-reduz-precos-medios-do-querosene-de-aviacao-em-209percent-a-partir-desta-sexta.ghtml",
-     "hora": "01/01 11h22"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Petrobras reduz preço do querosene de aviação em 20,9% a partir desta sexta",
-     "url": "https://jovempan.com.br/economia/petrobras-reduz-preco-do-querosene-de-aviacao-em-209-a-partir-desta-sexta/",
-     "hora": "01/01 11h17"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2027-01-01T11:22-03:00"
-  },
-  {
-   "assunto": "Presidente do Santos FC lamenta morte de Diógenes: 'Perda muito dolorida para todos nós'",
-   "secao": "esportes",
-   "n_fontes": 2,
-   "fontes": [
-    "g1",
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Presidente do Santos FC lamenta morte de Diógenes: 'Perda muito dolorida para todos nós'",
-     "url": "https://g1.globo.com/sp/santos-regiao/noticia/2027/01/01/presidente-do-santos-fc-lamenta-morte-de-diogenes-perda-muito-dolorida-para-todos-nos.ghtml",
-     "hora": "01/01 11h12"
-    },
-    {
-     "veiculo": "ge",
-     "titulo": "Serginho Chulapa lamenta \"perda irreparável\" de Diógenes, do Santos",
-     "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2027/01/01/serginho-chulapa-lamenta-perda-irreparavel-de-diogenes-do-santos.ghtml",
-     "hora": "01/01 11h02"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2027-01-01T11:12-03:00"
   },
   {
    "assunto": "Richarlison desembarca na Turquia para iniciar trajetória no Trabzonspor",
@@ -382,6 +350,33 @@
    "ultima_iso": "2027-01-01T11:55-03:00"
   },
   {
+   "assunto": "Réveillon 2027: operação da prefeitura apreende 12 toneladas de gelo e quase mil garrafas de vidro em Copacabana",
+   "secao": "brasil",
+   "n_fontes": 2,
+   "fontes": [
+    "g1",
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Réveillon 2027: operação da prefeitura apreende 12 toneladas de gelo e quase mil garrafas de vidro em Copacabana",
+     "url": "https://oglobo.globo.com/rio/noticia/2027/01/01/reveillon-2027-operacao-da-prefeitura-apreende-12-toneladas-de-gelo-e-quase-mil-garrafas-de-vidro-em-copacabana.ghtml",
+     "hora": "01/01 11h44"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Comlurb recolhe 1.250 toneladas de lixo no réveillon em Copacabana",
+     "url": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2027/01/01/comlurb-recolhe-toneladas-de-lixo-no-reveillon.ghtml",
+     "hora": "01/01 11h37"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2027-01-01T11:44-03:00"
+  },
+  {
    "assunto": "\"Para mostrar que Rondônia não é estado pequeno\": Isadora Costa troca o receio da água por viagens e pódios na natação",
    "secao": "esportes",
    "n_fontes": 1,
@@ -400,6 +395,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2027-01-01T11:09-03:00"
+  },
+  {
+   "assunto": "1º de janeiro: 6 erros que podem piorar a ressaca no primeiro dia do ano",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "1º de janeiro: 6 erros que podem piorar a ressaca no primeiro dia do ano",
+     "url": "https://oglobo.globo.com/saude/noticia/2027/01/01/1o-de-janeiro-6-erros-que-podem-piorar-a-ressaca-no-primeiro-dia-do-ano.ghtml",
+     "hora": "01/01 11h47"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-01T11:47-03:00"
   },
   {
    "assunto": "2027 será um ano melhor na opinião de 58% e pior para 21%, diz Datafolha",
@@ -585,6 +600,26 @@
    "ultima_iso": "2027-01-01T10:57-03:00"
   },
   {
+   "assunto": "Apaixonadas! Bella Campos e namorada top model usam anéis de compromisso",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Apaixonadas! Bella Campos e namorada top model usam anéis de compromisso",
+     "url": "https://oglobo.globo.com/retratos-da-vida/noticia/2027/01/01/apaixonadas-bella-campos-e-namorada-top-model-usam-aneis-de-compromisso.ghtml",
+     "hora": "01/01 11h51"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-01T11:51-03:00"
+  },
+  {
    "assunto": "Aprenda a fazer o caldo 'cabeça de galo' para curar a ressaca da festa de fim de ano",
    "secao": null,
    "n_fontes": 1,
@@ -746,59 +781,54 @@
    "n_fontes_90min": 0,
    "ultima_iso": "2027-01-01T11:55-03:00",
    "lixo": true
-  },
-  {
-   "assunto": "Assista ao Link Vanguarda ao vivo no g1",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Assista ao Link Vanguarda ao vivo no g1",
-     "url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/ao-vivo/assista-ao-link-vanguarda-ao-vivo-no-g1.ghtml",
-     "hora": "01/01 11h32"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2027-01-01T11:32-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Associação de prefeitos pede ao STF que inclua chefes de facções no indulto de Natal de Lula",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "gp"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Gazeta do Povo República",
-     "titulo": "Associação de prefeitos pede ao STF que inclua chefes de facções no indulto de Natal de Lula",
-     "url": "https://www.gazetadopovo.com.br/republica/associacao-de-prefeitos-pede-ao-stf-que-inclua-chefes-de-faccoes-no-indulto-de-natal-de-lula/",
-     "hora": "01/01 10h50"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-01T10:50-03:00"
   }
  ],
  "em_pautas": {
   "trump-sanciona-lei-carros-chineses-2042": {
    "secao": "economia",
-   "n_fontes": 1,
+   "n_fontes": 2,
    "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Pequim anuncia ‘contramedidas’ após proibição à venda de carros chineses nos EUA",
+     "url": "https://jovempan.com.br/mundo/pequim-anuncia-contramedidas-apos-proibicao-a-venda-de-carros-chineses-nos-eua/",
+     "hora": "01/01 12h08"
+    },
     {
      "veiculo": "Poder360",
      "titulo": "China diz que retaliará EUA após proibição de carros chineses",
      "url": "https://www.poder360.com.br/poder-china/china-diz-que-retaliara-eua-apos-proibicao-de-carros-chineses/",
      "hora": "01/01 10h49"
+    }
+   ]
+  },
+  "diogenes-goleiro-santos-desaparecido-acidente-lanchas-buzios": {
+   "secao": "brasil",
+   "n_fontes": 5,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Corpo de Diógenes, goleiro do Santos, é velado nesta 6ª",
+     "url": "https://www.poder360.com.br/poder-gente/corpo-de-diogenes-goleiro-do-santos-e-velado-nesta-6a/",
+     "hora": "01/01 12h11"
+    },
+    {
+     "veiculo": "ge",
+     "titulo": "Jogadores do Santos e ex-colegas prestam homenagens em velório de Diógenes",
+     "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2027/01/01/jogadores-do-santos-e-ex-companheiros-prestam-homenagens-em-velorio-de-diogenes.ghtml",
+     "hora": "01/01 11h59"
+    },
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Velório de Diógenes começa em Santos e terá presença de Neymar",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2027/01/velorio-de-diogenes-comeca-em-santos-e-tera-presenca-de-neymar.shtml",
+     "hora": "01/01 11h56"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Emocionado, presidente do Santos confirma homenagem ao goleiro Diógenes na Copinha",
+     "url": "https://www.cnnbrasil.com.br/esportes/futebol/santos/emocionado-presidente-do-santos-confirma-homenagem-ao-goleiro-diogenes-na-copinha/",
+     "hora": "01/01 11h47"
     }
    ]
   },
@@ -870,8 +900,14 @@
   },
   "fachin-regra-guerra-liminares-stf": {
    "secao": "politica",
-   "n_fontes": 1,
+   "n_fontes": 2,
    "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Fux sugere fim das turmas do STF, limite para decisões individuais e mudança em sistema de votação do plenário",
+     "url": "https://oglobo.globo.com/politica/noticia/2027/01/01/fux-sugere-fim-das-turmas-do-stf-limite-para-decisoes-individuais-e-mudanca-em-sistema-de-votacao-do-plenario.ghtml",
+     "hora": "01/01 12h04"
+    },
     {
      "veiculo": "Veja",
      "titulo": "A proposta de Fux para acabar com as turmas do STF",
@@ -892,7 +928,7 @@
    "ultima": "01/01 11h52",
    "ultima_iso": "2027-01-01T11:52-03:00",
    "pauta_atualizada_em": "2027-01-01T10:48-03:00",
-   "horas_sem_atualizar": 1.3,
+   "horas_sem_atualizar": 1.5,
    "principal": true,
    "manchetes": [
     {
@@ -913,7 +949,7 @@
    "ultima": "01/01 11h04",
    "ultima_iso": "2027-01-01T11:04-03:00",
    "pauta_atualizada_em": "2027-01-01T06:52-03:00",
-   "horas_sem_atualizar": 5.3,
+   "horas_sem_atualizar": 5.4,
    "principal": false,
    "manchetes": [
     {
@@ -934,7 +970,7 @@
    "ultima": "01/01 08h00",
    "ultima_iso": "2027-01-01T08:00-03:00",
    "pauta_atualizada_em": "2026-12-29T06:52-03:00",
-   "horas_sem_atualizar": 77.3,
+   "horas_sem_atualizar": 77.4,
    "principal": false,
    "manchetes": [
     {
@@ -946,18 +982,25 @@
    ]
   },
   "fachin-regra-guerra-liminares-stf": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
+    "oglobo",
     "veja"
    ],
-   "n_fontes_90min": 1,
-   "ultima": "01/01 12h01",
-   "ultima_iso": "2027-01-01T12:01-03:00",
+   "n_fontes_90min": 2,
+   "ultima": "01/01 12h04",
+   "ultima_iso": "2027-01-01T12:04-03:00",
    "pauta_atualizada_em": "2027-01-01T10:48-03:00",
-   "horas_sem_atualizar": 1.3,
+   "horas_sem_atualizar": 1.5,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Fux sugere fim das turmas do STF, limite para decisões individuais e mudança em sistema de votação do plenário",
+     "url": "https://oglobo.globo.com/politica/noticia/2027/01/01/fux-sugere-fim-das-turmas-do-stf-limite-para-decisoes-individuais-e-mudanca-em-sistema-de-votacao-do-plenario.ghtml",
+     "hora": "01/01 12h04"
+    },
     {
      "veiculo": "Veja",
      "titulo": "A proposta de Fux para acabar com as turmas do STF",
@@ -967,18 +1010,25 @@
    ]
   },
   "diogenes-goleiro-santos-desaparecido-acidente-lanchas-buzios": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
-    "cnn"
+    "cnn",
+    "p360"
    ],
-   "n_fontes_90min": 1,
-   "ultima": "01/01 10h58",
-   "ultima_iso": "2027-01-01T10:58-03:00",
+   "n_fontes_90min": 2,
+   "ultima": "01/01 12h11",
+   "ultima_iso": "2027-01-01T12:11-03:00",
    "pauta_atualizada_em": "2027-01-01T10:48-03:00",
-   "horas_sem_atualizar": 1.3,
+   "horas_sem_atualizar": 1.5,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Corpo de Diógenes, goleiro do Santos, é velado nesta 6ª",
+     "url": "https://www.poder360.com.br/poder-gente/corpo-de-diogenes-goleiro-do-santos-e-velado-nesta-6a/",
+     "hora": "01/01 12h11"
+    },
     {
      "veiculo": "CNN Brasil",
      "titulo": "Velório do goleiro Diógenes acontece nesta sexta-feira (1°) em Santos",
@@ -997,7 +1047,7 @@
    "ultima": "01/01 11h38",
    "ultima_iso": "2027-01-01T11:38-03:00",
    "pauta_atualizada_em": "2026-12-30T21:48-03:00",
-   "horas_sem_atualizar": 38.3,
+   "horas_sem_atualizar": 38.5,
    "principal": false,
    "manchetes": [
     {
@@ -1009,21 +1059,28 @@
    ]
   },
   "trump-sanciona-lei-carros-chineses-2042": {
-   "n": 4,
-   "n_fontes": 4,
+   "n": 5,
+   "n_fontes": 5,
    "fontes": [
     "cnn",
     "folha",
     "g1",
+    "jp",
     "p360"
    ],
    "n_fontes_90min": 2,
-   "ultima": "01/01 10h49",
-   "ultima_iso": "2027-01-01T10:49-03:00",
+   "ultima": "01/01 12h08",
+   "ultima_iso": "2027-01-01T12:08-03:00",
    "pauta_atualizada_em": "2027-01-01T06:52-03:00",
-   "horas_sem_atualizar": 5.3,
+   "horas_sem_atualizar": 5.4,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Pequim anuncia ‘contramedidas’ após proibição à venda de carros chineses nos EUA",
+     "url": "https://jovempan.com.br/mundo/pequim-anuncia-contramedidas-apos-proibicao-a-venda-de-carros-chineses-nos-eua/",
+     "hora": "01/01 12h08"
+    },
     {
      "veiculo": "Poder360",
      "titulo": "China diz que retaliará EUA após proibição de carros chineses",
@@ -1060,7 +1117,7 @@
    "ultima": "01/01 09h16",
    "ultima_iso": "2027-01-01T09:16-03:00",
    "pauta_atualizada_em": "2026-12-31T10:48-03:00",
-   "horas_sem_atualizar": 25.3,
+   "horas_sem_atualizar": 25.5,
    "principal": false,
    "manchetes": [
     {
@@ -1082,7 +1139,7 @@
    "ultima": "01/01 11h35",
    "ultima_iso": "2027-01-01T11:35-03:00",
    "pauta_atualizada_em": "2027-01-01T04:45-03:00",
-   "horas_sem_atualizar": 7.4,
+   "horas_sem_atualizar": 7.6,
    "principal": false,
    "manchetes": [
     {
@@ -1110,7 +1167,7 @@
    "ultima": "01/01 08h49",
    "ultima_iso": "2027-01-01T08:49-03:00",
    "pauta_atualizada_em": "2026-12-31T23:54-03:00",
-   "horas_sem_atualizar": 12.2,
+   "horas_sem_atualizar": 12.4,
    "principal": false,
    "manchetes": [
     {
@@ -1137,7 +1194,7 @@
    "ultima": "01/01 10h11",
    "ultima_iso": "2027-01-01T10:11-03:00",
    "pauta_atualizada_em": "2026-12-31T21:45-03:00",
-   "horas_sem_atualizar": 14.4,
+   "horas_sem_atualizar": 14.6,
    "principal": false,
    "manchetes": [
     {
@@ -1159,7 +1216,7 @@
    "ultima": "01/01 11h43",
    "ultima_iso": "2027-01-01T11:43-03:00",
    "pauta_atualizada_em": "2027-01-01T10:19-03:00",
-   "horas_sem_atualizar": 1.8,
+   "horas_sem_atualizar": 2.0,
    "principal": false,
    "manchetes": [
     {
@@ -1508,33 +1565,27 @@
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
-   "assunto": "Jogadores do Santos e ex-colegas prestam homenagens em velório de Diógenes",
+   "assunto": "Ex-Santos, atacante Guilherme lamenta morte de Diógenes: 'Tinha algo muito único'",
    "secao": "esportes",
-   "n_fontes": 4,
+   "n_fontes": 2,
    "manchetes": [
     {
+     "veiculo": "g1",
+     "titulo": "Ex-Santos, atacante Guilherme lamenta morte de Diógenes: 'Tinha algo muito único'",
+     "url": "https://g1.globo.com/sp/santos-regiao/noticia/2027/01/01/ex-santos-atacante-guilherme-lamenta-morte-de-diogenes-tinha-algo-muito-unico.ghtml",
+     "hora": "01/01 12h06"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Presidente do Santos FC lamenta morte de Diógenes: 'Perda muito dolorida para todos nós'",
+     "url": "https://g1.globo.com/sp/santos-regiao/noticia/2027/01/01/presidente-do-santos-fc-lamenta-morte-de-diogenes-perda-muito-dolorida-para-todos-nos.ghtml",
+     "hora": "01/01 11h12"
+    },
+    {
      "veiculo": "ge",
-     "titulo": "Jogadores do Santos e ex-colegas prestam homenagens em velório de Diógenes",
-     "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2027/01/01/jogadores-do-santos-e-ex-companheiros-prestam-homenagens-em-velorio-de-diogenes.ghtml",
-     "hora": "01/01 11h59"
-    },
-    {
-     "veiculo": "Folha Cotidiano",
-     "titulo": "Velório de Diógenes começa em Santos e terá presença de Neymar",
-     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2027/01/velorio-de-diogenes-comeca-em-santos-e-tera-presenca-de-neymar.shtml",
-     "hora": "01/01 11h56"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Emocionado, presidente do Santos confirma homenagem ao goleiro Diógenes na Copinha",
-     "url": "https://www.cnnbrasil.com.br/esportes/futebol/santos/emocionado-presidente-do-santos-confirma-homenagem-ao-goleiro-diogenes-na-copinha/",
-     "hora": "01/01 11h47"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Presidente do Santos chora e anuncia homenagem a goleiro Diógenes",
-     "url": "https://www.metropoles.com/sao-paulo/presidente-do-santos-chora-e-anuncia-homenagem-a-goleiro-diogenes",
-     "hora": "01/01 11h44"
+     "titulo": "Serginho Chulapa lamenta \"perda irreparável\" de Diógenes, do Santos",
+     "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2027/01/01/serginho-chulapa-lamenta-perda-irreparavel-de-diogenes-do-santos.ghtml",
+     "hora": "01/01 11h02"
     }
    ]
   },
@@ -1558,44 +1609,6 @@
    ]
   },
   {
-   "assunto": "Petrobras reduz preços médios do querosene de aviação em 20,9% a partir desta sexta",
-   "secao": "economia",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Petrobras reduz preços médios do querosene de aviação em 20,9% a partir desta sexta",
-     "url": "https://valor.globo.com/brasil/noticia/2027/01/01/petrobras-reduz-precos-medios-do-querosene-de-aviacao-em-209percent-a-partir-desta-sexta.ghtml",
-     "hora": "01/01 11h22"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Petrobras reduz preço do querosene de aviação em 20,9% a partir desta sexta",
-     "url": "https://jovempan.com.br/economia/petrobras-reduz-preco-do-querosene-de-aviacao-em-209-a-partir-desta-sexta/",
-     "hora": "01/01 11h17"
-    }
-   ]
-  },
-  {
-   "assunto": "Presidente do Santos FC lamenta morte de Diógenes: 'Perda muito dolorida para todos nós'",
-   "secao": "esportes",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Presidente do Santos FC lamenta morte de Diógenes: 'Perda muito dolorida para todos nós'",
-     "url": "https://g1.globo.com/sp/santos-regiao/noticia/2027/01/01/presidente-do-santos-fc-lamenta-morte-de-diogenes-perda-muito-dolorida-para-todos-nos.ghtml",
-     "hora": "01/01 11h12"
-    },
-    {
-     "veiculo": "ge",
-     "titulo": "Serginho Chulapa lamenta \"perda irreparável\" de Diógenes, do Santos",
-     "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2027/01/01/serginho-chulapa-lamenta-perda-irreparavel-de-diogenes-do-santos.ghtml",
-     "hora": "01/01 11h02"
-    }
-   ]
-  },
-  {
    "assunto": "Richarlison desembarca na Turquia para iniciar trajetória no Trabzonspor",
    "secao": "mundo",
    "n_fontes": 2,
@@ -1613,12 +1626,31 @@
      "hora": "01/01 10h41"
     }
    ]
+  },
+  {
+   "assunto": "Réveillon 2027: operação da prefeitura apreende 12 toneladas de gelo e quase mil garrafas de vidro em Copacabana",
+   "secao": "brasil",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Réveillon 2027: operação da prefeitura apreende 12 toneladas de gelo e quase mil garrafas de vidro em Copacabana",
+     "url": "https://oglobo.globo.com/rio/noticia/2027/01/01/reveillon-2027-operacao-da-prefeitura-apreende-12-toneladas-de-gelo-e-quase-mil-garrafas-de-vidro-em-copacabana.ghtml",
+     "hora": "01/01 11h44"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Comlurb recolhe 1.250 toneladas de lixo no réveillon em Copacabana",
+     "url": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2027/01/01/comlurb-recolhe-toneladas-de-lixo-no-reveillon.ghtml",
+     "hora": "01/01 11h37"
+    }
+   ]
   }
  ],
  "ultima_rodada": "2027-01-01T11:14-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
-  "CNN Brasil": "ok: 60 itens, 47 nas últimas 10 h",
+  "CNN Brasil": "ok: 60 itens, 46 nas últimas 10 h",
   "Agência Brasil": "ok: 10 itens, 8 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
@@ -1637,15 +1669,15 @@
   "BBC News Brasil": "ok: 30 itens, 6 nas últimas 10 h",
   "Agência Senado": "ok: 15 itens, 0 nas últimas 10 h",
   "Agência Câmara": "ok: 20 itens, 0 nas últimas 10 h",
-  "Estadão Política": "ok: 20 itens, 2 nas últimas 10 h",
+  "Estadão Política": "ok: 20 itens, 3 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 2 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 4 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 5 nas últimas 10 h",
-  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
-  "Valor Econômico": "ok: 100 itens, 13 nas últimas 10 h",
+  "O Globo": "ok: 100 itens, 94 nas últimas 10 h",
+  "Valor Econômico": "ok: 100 itens, 14 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
-  "Veja": "ok: 20 itens, 16 nas últimas 10 h",
-  "Nexo": "ok: 20 itens, 0 nas últimas 10 h",
+  "Veja": "ok: 20 itens, 17 nas últimas 10 h",
+  "Nexo": "ok: 20 itens, 2 nas últimas 10 h",
   "DW Brasil": "ok: 53 itens, 8 nas últimas 10 h",
   "Gazeta do Povo República": "ok: 39 itens, 2 nas últimas 10 h",
   "Gazeta do Povo Economia": "ok: 24 itens, 3 nas últimas 10 h",
