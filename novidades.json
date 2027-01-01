@@ -1,19 +1,19 @@
 {
- "gerado": "2027-01-01T20:05-03:00",
+ "gerado": "2027-01-01T20:16-03:00",
  "desde": "2027-01-01T18:38-03:00",
  "feed_atualizado_em": "2027-01-01T19:14:00-03:00",
  "resumo": {
-  "manchetes": 119,
-  "assuntos_novos_relevantes": 4,
-  "assuntos_novos": 88,
+  "manchetes": 136,
+  "assuntos_novos_relevantes": 5,
+  "assuntos_novos": 99,
   "pautas_com_novidade": 4,
   "pautas_com_novidade_3_fontes": 0,
   "pautas_com_relatos": 11,
-  "acionar_itens": 2,
+  "acionar_itens": 3,
   "ja_avaliados": 1
  },
  "acionar": true,
- "acionar_motivo": "pauta cuba-diaz-canel-inferno-invasao-eua: 4 veículos em 90 min depois da última atualização; assunto novo: 5 veículos em 90 min (mundo)",
+ "acionar_motivo": "pauta cuba-diaz-canel-inferno-invasao-eua: 4 veículos em 90 min depois da última atualização; assunto novo: 6 veículos em 90 min (mundo); pauta principal trump-avalia-nova-rodada-ataques-ira sem atualização há 13.4 h e 2 veículos com relatos novos",
  "acionar_itens": [
   {
    "tipo": "pauta",
@@ -48,12 +48,13 @@
   },
   {
    "tipo": "novo",
-   "titulo": "Explosões são registradas em cidades do Irã em meio a ameaças dos EUA",
+   "titulo": "Explosões são ouvidas em Teerã e outras cidades do Irã, diz mídia local",
    "secao": "mundo",
-   "n_fontes": 5,
-   "motivo": "assunto novo: 5 veículos em 90 min (mundo)",
+   "n_fontes": 6,
+   "motivo": "assunto novo: 6 veículos em 90 min (mundo)",
    "chave": [
     "ameacas",
+    "capital",
     "causa",
     "cidades",
     "cresce",
@@ -64,12 +65,14 @@
     "incluindo",
     "ira",
     "iranianas",
+    "local",
     "masshad",
     "meio",
     "midia",
     "outras",
     "ouvidas",
     "pais",
+    "registra",
     "registradas",
     "relata",
     "teera",
@@ -78,6 +81,12 @@
    ],
    "acao": "nova",
    "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Explosões são ouvidas em Teerã e outras cidades do Irã, diz mídia local",
+     "url": "https://exame.com/mundo/explosoes-sao-ouvidas-em-teera-e-outras-cidades-do-ira-diz-midia-local/",
+     "hora": "01/01 20h11"
+    },
     {
      "veiculo": "Metrópoles",
      "titulo": "Explosões são registradas em cidades do Irã em meio a ameaças dos EUA",
@@ -90,13 +99,30 @@
      "url": "https://oglobo.globo.com/mundo/noticia/2027/01/01/ira-relata-explosoes-na-segunda-maior-cidade-do-pais.ghtml",
      "hora": "01/01 19h44",
      "lide": "Relatos de moradores e agências de notícias apontam três detonações em Mashhad; canal ligado à Guarda Revolucionária mencionou uma suposta tentativa de assassinato de autoridade"
+    }
+   ]
+  },
+  {
+   "tipo": "pauta",
+   "pid": "trump-avalia-nova-rodada-ataques-ira",
+   "titulo": "EUA e Israel lançam novos ataques contra o Irã",
+   "n_fontes": 2,
+   "motivo": "pauta principal trump-avalia-nova-rodada-ataques-ira sem atualização há 13.4 h e 2 veículos com relatos novos",
+   "acao": "atualiza: trump-avalia-nova-rodada-ataques-ira",
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "EUA e Israel lançam novos ataques contra o Irã",
+     "url": "https://jovempan.com.br/mundo/eua-e-israel-lancam-novos-ataques-contra-o-ira/",
+     "hora": "01/01 20h16",
+     "lide": "Explosões foram ouvidas em Teerã, Mashhad e Isfahan, onde ficam algumas das principais instalações nucleares do país; Exército israelense alerta para possível retaliação"
     },
     {
-     "veiculo": "g1",
-     "titulo": "Explosões são registradas em Teerã",
-     "url": "https://g1.globo.com/mundo/noticia/2027/01/01/explosoes-sao-registradas-em-teera-diz-midia-estatal-iraniana.ghtml",
-     "hora": "01/01 19h41",
-     "lide": "Segundo a TV estatal iraniana e a agência Mehr, defesas aéreas foram acionadas na capital na madrugada de sábado (2); repórter do Axios afirma que ataque em Mashhad foi uma tentativa de assassinato de Israel contra um líder sênior do Irã."
+     "veiculo": "Poder360",
+     "titulo": "Trump diz não ter planos “iminentes” de nova ofensiva contra Irã",
+     "url": "https://www.poder360.com.br/poder-internacional/trump-diz-nao-ter-planos-iminentes-de-nova-ofensiva-contra-ira/",
+     "hora": "01/01 18h06",
+     "lide": "Republicano afirma que regime iraniano está “se comportando mal”; guerra iniciada em fevereiro segue sem acordo de paz. Leia no Poder360."
     }
    ]
   }
@@ -104,12 +130,13 @@
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Explosões são registradas em cidades do Irã em meio a ameaças dos EUA",
+   "assunto": "Explosões são ouvidas em Teerã e outras cidades do Irã, diz mídia local",
    "secao": "mundo",
-   "n_fontes": 5,
+   "n_fontes": 6,
    "fontes": [
     "cnn",
     "estadao",
+    "ex",
     "g1",
     "met",
     "oglobo"
@@ -117,6 +144,12 @@
    "ja_e_breve": false,
    "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Explosões são ouvidas em Teerã e outras cidades do Irã, diz mídia local",
+     "url": "https://exame.com/mundo/explosoes-sao-ouvidas-em-teera-e-outras-cidades-do-ira-diz-midia-local/",
+     "hora": "01/01 20h11"
+    },
     {
      "veiculo": "Metrópoles",
      "titulo": "Explosões são registradas em cidades do Irã em meio a ameaças dos EUA",
@@ -131,19 +164,13 @@
     },
     {
      "veiculo": "g1",
-     "titulo": "Explosões são registradas em Teerã",
+     "titulo": "Irã registra explosões na capital Teerã",
      "url": "https://g1.globo.com/mundo/noticia/2027/01/01/explosoes-sao-registradas-em-teera-diz-midia-estatal-iraniana.ghtml",
      "hora": "01/01 19h41"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Mídia estatal do Irã relata explosões em Teerã e Masshad; causa não foi determinada",
-     "url": "https://www.cnnbrasil.com.br/internacional/explosoes-ira-meshed/",
-     "hora": "01/01 19h27"
     }
    ],
-   "n_fontes_90min": 5,
-   "ultima_iso": "2027-01-01T19:51-03:00"
+   "n_fontes_90min": 6,
+   "ultima_iso": "2027-01-01T20:11-03:00"
   },
   {
    "assunto": "Acidente entre dois carros deixa motoristas feridos na BR-010 em Imperatriz",
@@ -215,6 +242,40 @@
    "pid_provavel": "rio-calor-nivel-4-natal"
   },
   {
+   "assunto": "EUA e Israel lançam novos ataques contra o Irã",
+   "secao": "mundo",
+   "n_fontes": 3,
+   "fontes": [
+    "cnn",
+    "jp",
+    "valor"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "EUA e Israel lançam novos ataques contra o Irã",
+     "url": "https://jovempan.com.br/mundo/eua-e-israel-lancam-novos-ataques-contra-o-ira/",
+     "hora": "01/01 20h16"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "EUA e Israel lançam novos ataques aéreos contra o Irã, dizem fontes",
+     "url": "https://www.cnnbrasil.com.br/internacional/eua-e-israel-lancam-novos-ataques-aereos-contra-o-ira-dizem-fontes/",
+     "hora": "01/01 20h08"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "EUA e Israel lançam novos ataques ao Irã, relata agência",
+     "url": "https://valor.globo.com/mundo/noticia/2027/01/01/eua-e-israel-lanam-novos-ataques-ao-ir-relata-agncia.ghtml",
+     "hora": "01/01 20h07"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2027-01-01T20:16-03:00"
+  },
+  {
    "assunto": "Morte de goleiro do Santos: Justiça mantém prisão de piloto de lancha",
    "secao": "brasil",
    "n_fontes": 3,
@@ -249,6 +310,60 @@
    "ultima_iso": "2027-01-01T19:42-03:00"
   },
   {
+   "assunto": "Caso Eloá: condenado pelo sequestro e assassinato da jovem, Lindemberg é recapturado pela PM em SP",
+   "secao": "brasil",
+   "n_fontes": 2,
+   "fontes": [
+    "cnn",
+    "folha"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Caso Eloá: condenado pelo sequestro e assassinato da jovem, Lindemberg é recapturado pela PM em SP",
+     "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/caso-eloa-condenado-pelo-sequestro-e-assassinato-da-jovem-lindemberg-e-recapturado-pela-pm-em-sp/",
+     "hora": "01/01 20h06"
+    },
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "PM prende Lindemberg, do caso Eloá, após saída temporária ser revogada",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2027/01/pm-prende-lindemberg-do-caso-eloa-apos-saida-temporaria-ser-revogada.shtml",
+     "hora": "01/01 18h49"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2027-01-01T20:06-03:00"
+  },
+  {
+   "assunto": "Novas regras antidoping entram em vigor no esporte paralímpico; veja o que muda",
+   "secao": "economia",
+   "n_fontes": 2,
+   "fontes": [
+    "ge",
+    "oeste"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Novas regras antidoping entram em vigor no esporte paralímpico; veja o que muda",
+     "url": "https://ge.globo.com/paralimpiadas/noticia/2027/01/01/novas-regras-antidoping-entram-em-vigor-no-esporte-paralimpico-veja-o-que-muda.ghtml",
+     "hora": "01/01 20h03"
+    },
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Novas regras para cartões de crédito entram em vigor",
+     "url": "https://revistaoeste.com/economia/novas-regras-para-cartoes-de-credito-entram-em-vigor/",
+     "hora": "01/01 19h36"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2027-01-01T20:03-03:00"
+  },
+  {
    "assunto": "Quem era médica que morreu após desabamento durante festa de Réveillon em Salvador",
    "secao": "brasil",
    "n_fontes": 2,
@@ -280,6 +395,33 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2027-01-01T19:30-03:00"
+  },
+  {
+   "assunto": "Sirenes são acionadas em Israel para alerta preventivo, diz exército",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "cnn",
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Sirenes são acionadas em Israel para alerta preventivo, diz exército",
+     "url": "https://www.cnnbrasil.com.br/internacional/sirenes-sao-acionadas-em-israel-para-alerta-preventivo-diz-exercito/",
+     "hora": "01/01 20h11"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Israel aciona sirenes de alerta diante da possibilidade de lançamento de mísseis",
+     "url": "https://g1.globo.com/mundo/noticia/2027/01/01/israel-sirenes-alerta.ghtml",
+     "hora": "01/01 20h10"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2027-01-01T20:11-03:00"
   },
   {
    "assunto": "40 anos da TV Cabo Branco: Edilane Araújo relembra estreia ao vivo e trajetória na emissora",
@@ -667,124 +809,44 @@
    "ultima_iso": "2027-01-01T19:02-03:00"
   },
   {
-   "assunto": "Cachorro grisalho nem sempre é sinal de velhice: veja por que os pelos brancos aparecem",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Cachorro grisalho nem sempre é sinal de velhice: veja por que os pelos brancos aparecem",
-     "url": "https://oantagonista.com.br/ladooa/variedades/cachorro-grisalho-nem-sempre-e-sinal-de-velhice-veja-por-que-os-pelos-brancos-aparecem/",
-     "hora": "01/01 19h04"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-01T19:04-03:00"
-  },
-  {
-   "assunto": "Caminhão explode em Nova York e fere oito pessoas",
+   "assunto": "Brasil parabeniza chefe interina da ONU, mas lamenta falta de consenso",
    "secao": "mundo",
    "n_fontes": 1,
    "fontes": [
-    "folha"
+    "met"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Folha Mundo",
-     "titulo": "Caminhão explode em Nova York e fere oito pessoas",
-     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2027/01/caminhao-explode-em-nova-york-e-fere-oito-pessoas.shtml",
-     "hora": "01/01 19h24"
+     "veiculo": "Metrópoles",
+     "titulo": "Brasil parabeniza chefe interina da ONU, mas lamenta falta de consenso",
+     "url": "https://www.metropoles.com/brasil/brasil-parabeniza-chefe-interina-da-onu-mas-lamenta-falta-de-consenso",
+     "hora": "01/01 20h05"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-01T19:24-03:00"
+   "ultima_iso": "2027-01-01T20:05-03:00"
   },
   {
-   "assunto": "Casa é destruída por incêndio em Redenção; ex-companheiro é suspeito de tentar matar mulher e filhos",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Casa é destruída por incêndio em Redenção; ex-companheiro é suspeito de tentar matar mulher e filhos",
-     "url": "https://g1.globo.com/pa/para/noticia/2027/01/01/casa-e-destruida-por-incendio-em-redencao-ex-companheiro-e-suspeito-de-tentar-matar-mulher-e-filhos.ghtml",
-     "hora": "01/01 19h15"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-01T19:15-03:00"
-  },
-  {
-   "assunto": "Casal de Suzano acompanha primeira missa do papa Leão XIV em 2027",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Casal de Suzano acompanha primeira missa do papa Leão XIV em 2027",
-     "url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2027/01/01/casal-de-suzano-acompanha-primeira-missa-do-papa-leao-xiv-em-2027.ghtml",
-     "hora": "01/01 18h53"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-01T18:53-03:00"
-  },
-  {
-   "assunto": "Casos violentos de antissemitismo crescem 66% no mundo em 2026",
+   "assunto": "CNN e Itatiaia transmitem Troyes x Rennes pela Ligue 1; saiba mais",
    "secao": null,
    "n_fontes": 1,
    "fontes": [
-    "oeste"
+    "cnn"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Revista Oeste",
-     "titulo": "Casos violentos de antissemitismo crescem 66% no mundo em 2026",
-     "url": "https://revistaoeste.com/mundo/casos-violentos-de-antissemitismo-crescem-66-no-mundo-em-2026/",
-     "hora": "01/01 19h50"
+     "veiculo": "CNN Brasil",
+     "titulo": "CNN e Itatiaia transmitem Troyes x Rennes pela Ligue 1; saiba mais",
+     "url": "https://www.cnnbrasil.com.br/esportes/futebol/futebol-internacional/cnn-e-itatiaia-transmitem-troyes-x-rennes-pela-ligue-1-saiba-mais/",
+     "hora": "01/01 20h10"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-01T19:50-03:00"
-  },
-  {
-   "assunto": "Chefe procura funcionário na folga e descobre que ali a empresa deve deixar o trabalhador em paz no descanso",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Chefe procura funcionário na folga e descobre que ali a empresa deve deixar o trabalhador em paz no descanso",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/chefe-procura-funcionario-na-folga-e-descobre-que-ali-a-empresa-deve-deixar-o-trabalhador-em-paz-no-descanso/",
-     "hora": "01/01 18h43"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-01T18:43-03:00"
+   "ultima_iso": "2027-01-01T20:10-03:00"
   }
  ],
  "em_pautas": {
@@ -881,7 +943,7 @@
    "ultima": "01/01 19h13",
    "ultima_iso": "2027-01-01T19:13-03:00",
    "pauta_atualizada_em": "2027-01-01T18:50-03:00",
-   "horas_sem_atualizar": 1.3,
+   "horas_sem_atualizar": 1.4,
    "principal": true,
    "manchetes": [
     {
@@ -922,7 +984,7 @@
    "ultima": "01/01 19h44",
    "ultima_iso": "2027-01-01T19:44-03:00",
    "pauta_atualizada_em": "2027-01-01T06:52-03:00",
-   "horas_sem_atualizar": 13.2,
+   "horas_sem_atualizar": 13.4,
    "principal": false,
    "manchetes": [
     {
@@ -955,7 +1017,7 @@
    "ultima": "01/01 14h21",
    "ultima_iso": "2027-01-01T14:21-03:00",
    "pauta_atualizada_em": "2026-12-29T06:52-03:00",
-   "horas_sem_atualizar": 85.2,
+   "horas_sem_atualizar": 85.4,
    "principal": false,
    "manchetes": [
     {
@@ -967,17 +1029,16 @@
    ]
   },
   "fachin-regra-guerra-liminares-stf": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 1,
+   "n_fontes": 1,
    "fontes": [
-    "estadao",
-    "jp"
+    "estadao"
    ],
    "n_fontes_90min": 1,
    "ultima": "01/01 18h00",
    "ultima_iso": "2027-01-01T18:00-03:00",
    "pauta_atualizada_em": "2027-01-01T10:48-03:00",
-   "horas_sem_atualizar": 9.3,
+   "horas_sem_atualizar": 9.5,
    "principal": false,
    "manchetes": [
     {
@@ -985,12 +1046,6 @@
      "titulo": "Juristas elogiam proposta de Fux de limitar decisões individuais, mas criticam fim de Turmas do STF",
      "url": "https://www.estadao.com.br/politica/juristas-elogiam-proposta-de-fux-de-limitar-decisoes-individuais-mas-criticam-fim-de-turmas-do-stf/",
      "hora": "01/01 18h00"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Fux propõe extinguir turmas do STF e limitar decisões individuais",
-     "url": "https://jovempan.com.br/politica/fux-propoe-extinguir-turmas-do-stf-e-limitar-decisoes-individuais/",
-     "hora": "01/01 16h26"
     }
    ]
   },
@@ -1004,7 +1059,7 @@
    "ultima": "01/01 14h28",
    "ultima_iso": "2027-01-01T14:28-03:00",
    "pauta_atualizada_em": "2027-01-01T06:52-03:00",
-   "horas_sem_atualizar": 13.2,
+   "horas_sem_atualizar": 13.4,
    "principal": true,
    "manchetes": [
     {
@@ -1016,18 +1071,25 @@
    ]
   },
   "trump-avalia-nova-rodada-ataques-ira": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
+    "jp",
     "p360"
    ],
    "n_fontes_90min": 1,
-   "ultima": "01/01 18h06",
-   "ultima_iso": "2027-01-01T18:06-03:00",
+   "ultima": "01/01 20h16",
+   "ultima_iso": "2027-01-01T20:16-03:00",
    "pauta_atualizada_em": "2027-01-01T06:52-03:00",
-   "horas_sem_atualizar": 13.2,
+   "horas_sem_atualizar": 13.4,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "EUA e Israel lançam novos ataques contra o Irã",
+     "url": "https://jovempan.com.br/mundo/eua-e-israel-lancam-novos-ataques-contra-o-ira/",
+     "hora": "01/01 20h16"
+    },
     {
      "veiculo": "Poder360",
      "titulo": "Trump diz não ter planos “iminentes” de nova ofensiva contra Irã",
@@ -1046,7 +1108,7 @@
    "ultima": "01/01 15h44",
    "ultima_iso": "2027-01-01T15:44-03:00",
    "pauta_atualizada_em": "2026-12-31T23:54-03:00",
-   "horas_sem_atualizar": 20.2,
+   "horas_sem_atualizar": 20.4,
    "principal": false,
    "manchetes": [
     {
@@ -1067,7 +1129,7 @@
    "ultima": "01/01 19h23",
    "ultima_iso": "2027-01-01T19:23-03:00",
    "pauta_atualizada_em": "2027-01-01T10:19-03:00",
-   "horas_sem_atualizar": 9.8,
+   "horas_sem_atualizar": 10.0,
    "principal": false,
    "manchetes": [
     {
@@ -1090,7 +1152,7 @@
    "ultima": "01/01 18h23",
    "ultima_iso": "2027-01-01T18:23-03:00",
    "pauta_atualizada_em": "2027-01-01T14:28-03:00",
-   "horas_sem_atualizar": 5.6,
+   "horas_sem_atualizar": 5.8,
    "principal": false,
    "manchetes": [
     {
@@ -1139,7 +1201,7 @@
    "ultima": "01/01 18h30",
    "ultima_iso": "2027-01-01T18:30-03:00",
    "pauta_atualizada_em": "2027-01-01T14:42-03:00",
-   "horas_sem_atualizar": 5.4,
+   "horas_sem_atualizar": 5.6,
    "principal": false,
    "manchetes": [
     {
@@ -1185,7 +1247,7 @@
    "ultima": "01/01 19h56",
    "ultima_iso": "2027-01-01T19:56-03:00",
    "pauta_atualizada_em": "2027-01-01T13:33-03:00",
-   "horas_sem_atualizar": 6.5,
+   "horas_sem_atualizar": 6.7,
    "principal": false,
    "manchetes": [
     {
@@ -1674,25 +1736,45 @@
  ],
  "breves_no_feed": 31,
  "breves_faltam": 0,
- "breves_sugeridas": [],
+ "breves_sugeridas": [
+  {
+   "assunto": "Sirenes são acionadas em Israel para alerta preventivo, diz exército",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Sirenes são acionadas em Israel para alerta preventivo, diz exército",
+     "url": "https://www.cnnbrasil.com.br/internacional/sirenes-sao-acionadas-em-israel-para-alerta-preventivo-diz-exercito/",
+     "hora": "01/01 20h11"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Israel aciona sirenes de alerta diante da possibilidade de lançamento de mísseis",
+     "url": "https://g1.globo.com/mundo/noticia/2027/01/01/israel-sirenes-alerta.ghtml",
+     "hora": "01/01 20h10"
+    }
+   ]
+  }
+ ],
  "ultima_rodada": "2027-01-01T19:14-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
-  "CNN Brasil": "ok: 60 itens, 58 nas últimas 10 h",
+  "CNN Brasil": "ok: 60 itens, 60 nas últimas 10 h",
   "Agência Brasil": "ok: 10 itens, 10 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
   "g1 Política": "ok: 100 itens, 2 nas últimas 10 h",
   "g1 Economia": "ok: 100 itens, 1 nas últimas 10 h",
-  "g1 Mundo": "ok: 100 itens, 8 nas últimas 10 h",
+  "g1 Mundo": "ok: 100 itens, 10 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
-  "ge": "ok: 100 itens, 93 nas últimas 10 h",
+  "ge": "ok: 100 itens, 90 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 7 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 14 nas últimas 10 h",
-  "Folha Cotidiano": "ok: 100 itens, 11 nas últimas 10 h",
+  "Folha Cotidiano": "ok: 100 itens, 9 nas últimas 10 h",
   "Folha Mundo": "ok: 100 itens, 8 nas últimas 10 h",
-  "Folha Educação": "ok: 100 itens, 1 nas últimas 10 h",
-  "Folha Esporte": "ok: 100 itens, 6 nas últimas 10 h",
+  "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
+  "Folha Esporte": "ok: 100 itens, 5 nas últimas 10 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 10 h",
   "BBC News Brasil": "ok: 30 itens, 6 nas últimas 10 h",
   "Agência Senado": "ok: 15 itens, 0 nas últimas 10 h",
@@ -1703,11 +1785,11 @@
   "Estadão Internacional": "ok: 20 itens, 9 nas últimas 10 h",
   "O Globo": "ok: 100 itens, 73 nas últimas 10 h",
   "Valor Econômico": "ok: 100 itens, 35 nas últimas 10 h",
-  "Exame": "ok: 25 itens, 23 nas últimas 10 h",
+  "Exame": "ok: 25 itens, 22 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 3 nas últimas 10 h",
-  "DW Brasil": "ok: 54 itens, 10 nas últimas 10 h",
-  "Gazeta do Povo República": "ok: 28 itens, 6 nas últimas 10 h",
+  "DW Brasil": "ok: 54 itens, 8 nas últimas 10 h",
+  "Gazeta do Povo República": "ok: 28 itens, 5 nas últimas 10 h",
   "Gazeta do Povo Economia": "ok: 24 itens, 5 nas últimas 10 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 10 h",
   "Jovem Pan": "ok: 10 itens, 10 nas últimas 10 h",
