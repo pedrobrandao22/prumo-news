@@ -1,213 +1,63 @@
 {
- "gerado": "2027-01-02T08:45-03:00",
- "desde": "2027-01-02T06:42-03:00",
- "feed_atualizado_em": "2027-01-02T07:13:00-03:00",
+ "gerado": "2027-01-02T08:56-03:00",
+ "desde": "2027-01-02T08:38-03:00",
+ "feed_atualizado_em": "2027-01-02T08:50:00-03:00",
  "resumo": {
-  "manchetes": 141,
+  "manchetes": 24,
   "assuntos_novos_relevantes": 1,
-  "assuntos_novos": 103,
-  "pautas_com_novidade": 8,
-  "pautas_com_novidade_3_fontes": 2,
-  "pautas_com_relatos": 9,
-  "acionar_itens": 2,
-  "ja_avaliados": 1
+  "assuntos_novos": 17,
+  "pautas_com_novidade": 1,
+  "pautas_com_novidade_3_fontes": 0,
+  "pautas_com_relatos": 8,
+  "acionar_itens": 0,
+  "ja_avaliados": 3
  },
- "acionar": true,
- "acionar_motivo": "pauta trump-159-locais-ira-rejeita-acordo: 4 veículos em 90 min depois da última atualização; pauta principal embaixadas-eua-iraque-arabia-saudita-drones sem atualização há 3.3 h e 3 veículos com relatos novos",
- "acionar_itens": [
-  {
-   "tipo": "pauta",
-   "pid": "trump-159-locais-ira-rejeita-acordo",
-   "titulo": "Trump divulga mapa com 159 locais atingidos no Irã",
-   "n_fontes": 5,
-   "motivo": "pauta trump-159-locais-ira-rejeita-acordo: 4 veículos em 90 min depois da última atualização",
-   "acao": "atualiza: trump-159-locais-ira-rejeita-acordo",
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Trump divulga mapa com 159 locais atingidos no Irã",
-     "url": "https://oantagonista.com.br/mundo/trump-divulga-mapa-com-159-locais-atingidos-no-ira/",
-     "hora": "02/01 08h44"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Trump afirma que ataques ao Irã atingiram 159 locais em 27 províncias",
-     "url": "https://jovempan.com.br/mundo/trump-afirma-que-ataques-ao-ira-atingiram-159-locais-em-27-provincias/",
-     "hora": "02/01 07h27",
-     "lide": "Bombardeio conjunto de EUA e Israel foi retomado nessa sexta-feira (1º) e provocou ameaça de retaliação por parte do país persa"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Trump diz ter atingido 159 locais no Irã; veja MAPA",
-     "url": "https://www.cnnbrasil.com.br/internacional/trump-diz-ter-atingido-159-locais-no-ira-veja-mapa/",
-     "hora": "02/01 07h23",
-     "lide": "Publicação acontece após as novas ofensivas americanas e israelenses contra Teerã"
-    }
-   ]
-  },
-  {
-   "tipo": "pauta",
-   "pid": "embaixadas-eua-iraque-arabia-saudita-drones",
-   "titulo": "Embaixada dos EUA na Arábia Saudita é atingida por drones em meio à ofensiva contra o Irã",
-   "n_fontes": 3,
-   "motivo": "pauta principal embaixadas-eua-iraque-arabia-saudita-drones sem atualização há 3.3 h e 3 veículos com relatos novos",
-   "acao": "atualiza: embaixadas-eua-iraque-arabia-saudita-drones",
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "Embaixada dos EUA na Arábia Saudita é atingida por drones em meio à ofensiva contra o Irã",
-     "url": "https://exame.com/mundo/embaixada-dos-eua-na-arabia-saudita-e-atinginda-por-drones-em-meio-a-ofensiva-contra-o-ira/",
-     "hora": "02/01 08h19"
-    },
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Embaixadas dos EUA no Iraque e na Arábia Saudita são alvos de drones",
-     "url": "https://revistaoeste.com/mundo/embaixadas-dos-eua-no-iraque-e-na-arabia-saudita-sao-alvos-de-drones/",
-     "hora": "02/01 07h05",
-     "lide": "Washington e Israel retomaram ofensiva contra o Irã na sexta-feira 1º"
-    },
-    {
-     "veiculo": "Estadão Internacional",
-     "titulo": "Embaixadas dos EUA no Iraque e Arábia Saudita são atingidas por drones após onda de ataques ao Irã",
-     "url": "https://www.estadao.com.br/internacional/embaixadas-eua-arabia-saudita-iraque-ataques-npr/",
-     "hora": "02/01 05h30",
-     "lide": "Ataques aconteceram neste sábado, 2, após EUA e Israel lançarem uma nova ofensiva contra os iranianos"
-    }
-   ]
-  }
- ],
+ "acionar": false,
+ "acionar_motivo": "nada novo que acione (17 assuntos fora do feed, 8 pautas com relatos, 3 já vistos por uma rodada)",
+ "acionar_itens": [],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "EUA voltam a bombardear o Irã, dizem ter atingido o líder supremo e Trump fala em algo 'raramente visto'",
+   "assunto": "Irã reporta 97 mortos e centenas de feridos após ataques dos EUA e Israel",
    "secao": "mundo",
    "n_fontes": 5,
    "fontes": [
-    "bbc",
-    "g1",
-    "icl",
+    "ex",
+    "folha",
+    "jp",
     "met",
     "oeste"
    ],
-   "ja_e_breve": false,
+   "ja_e_breve": true,
    "relevante": true,
    "manchetes": [
     {
-     "veiculo": "BBC News Brasil",
-     "titulo": "EUA voltam a bombardear o Irã, dizem ter atingido o líder supremo e Trump fala em algo 'raramente visto'",
-     "url": "https://www.bbc.com/portuguese/articles/cmd662n1wq4eo?at_medium=RSS&at_campaign=rss",
-     "hora": "02/01 08h44"
+     "veiculo": "Exame",
+     "titulo": "Irã reporta 97 mortos e centenas de feridos após ataques dos EUA e Israel",
+     "url": "https://exame.com/mundo/ira-97-mortos-feridos-ataques-eua-israel/",
+     "hora": "02/01 08h53"
     },
     {
-     "veiculo": "ICL Notícias",
-     "titulo": "Ministro iraniano afirma que Mojtaba Khamenei está vivo após ataque dos EUA e de Israel",
-     "url": "https://iclnoticias.com.br/ministro-iraniano-afirma-que-mojtaba-khamenei-esta-vivo-apos-ataque-dos-eua-e-de-israel/",
-     "hora": "02/01 08h44"
+     "veiculo": "Folha Mundo",
+     "titulo": "EUA e Israel cometeram erro de cálculo, e resposta será esmagadora, diz Irã",
+     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2027/01/eua-e-israel-cometeram-erro-de-calculo-e-resposta-sera-esmagadora-diz-ira.shtml",
+     "hora": "02/01 08h48"
     },
     {
      "veiculo": "Metrópoles",
-     "titulo": "Após Trump levantar hipótese de morte, Irã diz que líder supremo está vivo",
-     "url": "https://www.metropoles.com/mundo/apos-trump-sugerir-chance-de-morte-ira-diz-que-lider-supremo-esta-vivo",
-     "hora": "02/01 07h46"
+     "titulo": "Alvo de ataques, Irã bombardeia aliados dos EUA no Oriente Médio",
+     "url": "https://www.metropoles.com/mundo/alvo-de-ataques-ira-bombardeia-aliados-dos-eua-no-oriente-medio",
+     "hora": "02/01 08h45"
     },
     {
      "veiculo": "Revista Oeste",
-     "titulo": "Ex-ministro iraniano ligado a pesquisas sobre armas nucleares morre em ataque",
-     "url": "https://revistaoeste.com/mundo/ex-ministro-iraniano-ligado-a-pesquisas-sobre-armas-nucleares-morre-em-ataque/",
-     "hora": "02/01 07h22"
+     "titulo": "Líderes mundiais repercutem ataques de EUA e Israel ao Irã",
+     "url": "https://revistaoeste.com/mundo/lideres-mundiais-repercutem-ataques-de-eua-e-israel-ao-ira/",
+     "hora": "02/01 08h39"
     }
    ],
    "n_fontes_90min": 5,
-   "ultima_iso": "2027-01-02T08:44-03:00",
-   "pid_provavel": "trump-159-locais-ira-rejeita-acordo"
-  },
-  {
-   "assunto": "Manifestante joga tinta vermelha no quadro 'A Noite Estrelada', de Van Gogh, em Nova York",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "fontes": [
-    "antag",
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Manifestante joga tinta vermelha no quadro 'A Noite Estrelada', de Van Gogh, em Nova York",
-     "url": "https://g1.globo.com/mundo/noticia/2027/01/02/manifestante-joga-tinta-vermelha-no-quadro-a-noite-estrelada-de-van-gogh-em-nova-york.ghtml",
-     "hora": "02/01 07h49"
-    },
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Manifestante anti-Israel joga tinta sobre quadro de Van Gogh",
-     "url": "https://oantagonista.com.br/mundo/manifestante-anti-israel-joga-tinta-sobre-quadro-de-van-gogh/",
-     "hora": "02/01 07h42"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2027-01-02T07:49-03:00"
-  },
-  {
-   "assunto": "'Brasil gasta muito mais com beleza do que o PIB sugeriria', diz presidente da Unilever",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "folha"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Mercado",
-     "titulo": "'Brasil gasta muito mais com beleza do que o PIB sugeriria', diz presidente da Unilever",
-     "url": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2027/01/brasil-gasta-muito-mais-com-beleza-do-que-o-pib-sugeriria-diz-presidente-da-unilever.shtml",
-     "hora": "02/01 07h00"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2027-01-02T07:00-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "'Geração livre do fumo': Reino Unido proíbe venda de cigarro para menores de 18 anos; entenda",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "'Geração livre do fumo': Reino Unido proíbe venda de cigarro para menores de 18 anos; entenda",
-     "url": "https://oglobo.globo.com/saude/noticia/2027/01/02/geracao-livre-do-fumo-reino-unido-proibe-venda-de-cigarro-para-menores-de-18-anos-entenda.ghtml",
-     "hora": "02/01 07h53"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T07:53-03:00"
-  },
-  {
-   "assunto": "'Ouvi barulho de algo quebrando', conta neurocirurgiã atingida durante desabamento em festa de réveillon em Salvador",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "'Ouvi barulho de algo quebrando', conta neurocirurgiã atingida durante desabamento em festa de réveillon em Salvador",
-     "url": "https://g1.globo.com/ba/bahia/noticia/2027/01/02/mulher-atingida-durante-desabamento-em-festa-de-reveillon-em-salvador-fala-sobre-acidente.ghtml",
-     "hora": "02/01 08h08"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T08:08-03:00"
+   "ultima_iso": "2027-01-02T08:53-03:00"
   },
   {
    "assunto": "A 15ª melhor cidade do Brasil em qualidade de vida foi desenhada antes de ter moradores e ganhou o nome de uma música",
@@ -230,48 +80,8 @@
    "ultima_iso": "2027-01-02T08:43-03:00"
   },
   {
-   "assunto": "Aeroportos de Dubai cancelam voos depois de ataques ao Irã",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "oeste"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Aeroportos de Dubai cancelam voos depois de ataques ao Irã",
-     "url": "https://revistaoeste.com/mundo/aeroportos-de-dubai-registram-cancelamentos-de-voos-depois-de-ataques-ao-ira/",
-     "hora": "02/01 06h57"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T06:57-03:00"
-  },
-  {
-   "assunto": "Afundaram 36 tubos de 4.500 toneladas no leito de um rio da Argentina, e por dentro deles passam carros e caminhões há 57 anos",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Afundaram 36 tubos de 4.500 toneladas no leito de um rio da Argentina, e por dentro deles passam carros e caminhões há 57 anos",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/afundaram-36-tubos-de-4-500-toneladas-no-leito-de-um-rio-da-argentina-e-por-dentro-deles-passam-carros-e-caminhoes-ha-57-anos/",
-     "hora": "02/01 08h23"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T08:23-03:00"
-  },
-  {
-   "assunto": "Agropecuarista diz que achava que mãe era bem cuidada em instituição onde idosos foram encontrados amarrados a camas: 'Revoltante’",
-   "secao": null,
+   "assunto": "Aldo Clemente toma posse como presidente da Câmara de Natal para o biênio 2027–2028",
+   "secao": "politica",
    "n_fontes": 1,
    "fontes": [
     "g1"
@@ -281,73 +91,13 @@
    "manchetes": [
     {
      "veiculo": "g1",
-     "titulo": "Agropecuarista diz que achava que mãe era bem cuidada em instituição onde idosos foram encontrados amarrados a camas: 'Revoltante’",
-     "url": "https://g1.globo.com/sp/sao-jose-do-rio-preto-aracatuba/noticia/2027/01/02/agropecuarista-diz-que-achava-que-mae-era-bem-cuidada-em-instituicao-onde-idosos-foram-encontrados-amarrados-a-camas-revoltante.ghtml",
-     "hora": "02/01 08h00"
+     "titulo": "Aldo Clemente toma posse como presidente da Câmara de Natal para o biênio 2027–2028",
+     "url": "https://g1.globo.com/rn/rio-grande-do-norte/noticia/2027/01/02/aldo-clemente-toma-posse-como-presidente-da-camara-de-natal-para-o-bienio-2027-2028.ghtml",
+     "hora": "02/01 08h43"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T08:00-03:00"
-  },
-  {
-   "assunto": "Agência nuclear da ONU confirma bombardeios contra usina nuclear do Irã",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Agência nuclear da ONU confirma bombardeios contra usina nuclear do Irã",
-     "url": "https://www.metropoles.com/mundo/agencia-nuclear-da-onu-confirma-bombardeios-contra-usina-nuclear-do-ira",
-     "hora": "02/01 06h58"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T06:58-03:00"
-  },
-  {
-   "assunto": "Aline Fanju fala do diagnóstico de mieloma múltiplo, da preparação para transplante e do apoio da família",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Aline Fanju fala do diagnóstico de mieloma múltiplo, da preparação para transplante e do apoio da família",
-     "url": "https://oglobo.globo.com/play/entrevistas/noticia/2027/01/02/aline-fanju-fala-do-diagnostico-de-mieloma-multiplo-da-preparacao-para-transplante-e-do-apoio-da-familia.ghtml",
-     "hora": "02/01 06h55"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T06:55-03:00"
-  },
-  {
-   "assunto": "Allianz: susto do mercado com as eleições limita potencial de recuperação do real",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Allianz: susto do mercado com as eleições limita potencial de recuperação do real",
-     "url": "https://valor.globo.com/financas/intraday/post/2027/01/allianz-susto-do-mercado-com-as-eleicoes-limita-potencial-de-recuperacao-do-real.ghtml",
-     "hora": "02/01 08h03"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T08:03-03:00"
+   "ultima_iso": "2027-01-02T08:43-03:00"
   },
   {
    "assunto": "América-SP x Athletic Club - Copa São Paulo de Futebol Júnior 2027 - Ao vivo - globoesporte.com",
@@ -363,32 +113,12 @@
      "veiculo": "ge",
      "titulo": "América-SP x Athletic Club - Copa São Paulo de Futebol Júnior 2027 - Ao vivo - globoesporte.com",
      "url": "https://ge.globo.com/mg/zona-da-mata-centro-oeste/futebol/copa-sp-de-futebol-junior/jogo/02-01-2027/america-sp-athletic-club.ghtml",
-     "hora": "02/01 08h34"
+     "hora": "02/01 08h52"
     }
    ],
    "n_fontes_90min": 0,
-   "ultima_iso": "2027-01-02T08:34-03:00",
+   "ultima_iso": "2027-01-02T08:52-03:00",
    "lixo": true
-  },
-  {
-   "assunto": "Anac prorroga prazo para obras no Aeroporto de Fernando de Noronha",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "p360"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Poder360",
-     "titulo": "Anac prorroga prazo para obras no Aeroporto de Fernando de Noronha",
-     "url": "https://www.poder360.com.br/poder-infra/anac-prorroga-prazo-para-obras-no-aeroporto-de-fernando-de-noronha/",
-     "hora": "02/01 08h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T08:00-03:00"
   },
   {
    "assunto": "Arsenal x Ipswich - Campeonato Inglês 2026/27 - globoesporte.com",
@@ -412,8 +142,8 @@
    "lixo": true
   },
   {
-   "assunto": "Assista aos telejornais da TV Bahia",
-   "secao": "esportes",
+   "assunto": "Ataques ao Irã: FOTOS e VÍDEOS vídeos mostram bombardeios e retaliação do país",
+   "secao": "mundo",
    "n_fontes": 1,
    "fontes": [
     "g1"
@@ -423,59 +153,17 @@
    "manchetes": [
     {
      "veiculo": "g1",
-     "titulo": "Assista aos telejornais da TV Bahia",
-     "url": "https://g1.globo.com/ba/bahia/ao-vivo/assista-aos-telejornais-da-tv-bahia.ghtml",
-     "hora": "02/01 07h52"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2027-01-02T07:52-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Bancos redirecionam gastos de tecnologia para segurança cibernética",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "im"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Bancos redirecionam gastos de tecnologia para segurança cibernética",
-     "url": "https://www.infomoney.com.br/business/bancos-redirecionam-gastos-de-tecnologia-para-seguranca-cibernetica/",
-     "hora": "02/01 08h30"
+     "titulo": "Ataques ao Irã: FOTOS e VÍDEOS vídeos mostram bombardeios e retaliação do país",
+     "url": "https://g1.globo.com/mundo/noticia/2027/01/02/ataques-ao-ira-fotos-e-videos-videos-mostram-bombardeios-e-retaliacao-do-pais.ghtml",
+     "hora": "02/01 08h45"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T08:30-03:00"
+   "ultima_iso": "2027-01-02T08:45-03:00"
   },
   {
-   "assunto": "Brighton x Manchester United: saiba onde assistir ao jogo da Premier League",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Brighton x Manchester United: saiba onde assistir ao jogo da Premier League",
-     "url": "https://www.metropoles.com/esportes/brighton-x-manchester-united-saiba-onde-assistir-ao-jogo-da-premier-league",
-     "hora": "02/01 07h22"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2027-01-02T07:22-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Caso Julieta Hernández: família processa Amazonas e pede R$ 2 milhões por falhas na investigação",
-   "secao": null,
+   "assunto": "Avião pousa sem trem de pouso dianteiro e deixa ao menos três feridos nos EUA; vídeo",
+   "secao": "mundo",
    "n_fontes": 1,
    "fontes": [
     "oglobo"
@@ -485,36 +173,16 @@
    "manchetes": [
     {
      "veiculo": "O Globo",
-     "titulo": "Caso Julieta Hernández: família processa Amazonas e pede R$ 2 milhões por falhas na investigação",
-     "url": "https://oglobo.globo.com/blogs/lauro-jardim/post/2027/01/caso-julieta-hernandez-familia-processa-amazonas-e-pede-r-2-milhoes-por-falhas-na-investigacao.ghtml",
-     "hora": "02/01 07h21"
+     "titulo": "Avião pousa sem trem de pouso dianteiro e deixa ao menos três feridos nos EUA; vídeo",
+     "url": "https://oglobo.globo.com/mundo/epoca/noticia/2027/01/02/aviao-pousa-sem-trem-de-pouso-dianteiro-e-deixa-ao-menos-tres-feridos-nos-eua-video.ghtml",
+     "hora": "02/01 08h55"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T07:21-03:00"
+   "ultima_iso": "2027-01-02T08:55-03:00"
   },
   {
-   "assunto": "Casos de síndrome respiratória aguda grave por covid aumentam",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "p360"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Poder360",
-     "titulo": "Casos de síndrome respiratória aguda grave por covid aumentam",
-     "url": "https://www.poder360.com.br/poder-saude/casos-de-sindrome-respiratoria-aguda-grave-por-covid-aumentam/",
-     "hora": "02/01 07h50"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T07:50-03:00"
-  },
-  {
-   "assunto": "Cebolinha sai da feira em pé, ganha copo com água na janela e deita amarela antes do omelete de domingo",
+   "assunto": "Castelo japonês confunde invasor com labirinto, escapa de bomba e parece uma garça prestes a levantar voo",
    "secao": null,
    "n_fontes": 1,
    "fontes": [
@@ -525,116 +193,16 @@
    "manchetes": [
     {
      "veiculo": "O Antagonista",
-     "titulo": "Cebolinha sai da feira em pé, ganha copo com água na janela e deita amarela antes do omelete de domingo",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/cebolinha-sai-da-feira-em-pe-ganha-copo-com-agua-na-janela-e-deita-amarela-antes-do-omelete-de-domingo/",
-     "hora": "02/01 08h13"
+     "titulo": "Castelo japonês confunde invasor com labirinto, escapa de bomba e parece uma garça prestes a levantar voo",
+     "url": "https://oantagonista.com.br/ladooa/entretenimento/castelo-japones-confunde-invasor-com-labirinto-escapa-de-bomba-e-parece-uma-garca-prestes-a-levantar-voo/",
+     "hora": "02/01 08h53"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T08:13-03:00"
+   "ultima_iso": "2027-01-02T08:53-03:00"
   },
   {
-   "assunto": "Celina Leão canta com dupla sertaneja no Réveillon da Esplanada",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Celina Leão canta com dupla sertaneja no Réveillon da Esplanada",
-     "url": "https://www.metropoles.com/distrito-federal/celina-leao-canta-com-dupla-sertaneja-no-reveillon-da-esplanada",
-     "hora": "02/01 08h22"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T08:22-03:00"
-  },
-  {
-   "assunto": "Chanceler chinês traça prioridades da política externa para 2027",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "p360"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Poder360",
-     "titulo": "Chanceler chinês traça prioridades da política externa para 2027",
-     "url": "https://www.poder360.com.br/poder-china/chanceler-chines-traca-prioridades-da-politica-externa-para-2027/",
-     "hora": "02/01 07h20"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T07:20-03:00"
-  },
-  {
-   "assunto": "China condena ataques ao Irã e União Europeia pede contenção; veja repercussão internacional",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "ex"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "China condena ataques ao Irã e União Europeia pede contenção; veja repercussão internacional",
-     "url": "https://exame.com/mundo/china-condena-ataques-ao-ira-e-uniao-europeia-pede-contencao-veja-repercussao/",
-     "hora": "02/01 08h14"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T08:14-03:00"
-  },
-  {
-   "assunto": "Com entrada gratuita e diária a R$ 50, Camping Municipal de Avaré se prepara para receber 15 mil turistas em janeiro",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Com entrada gratuita e diária a R$ 50, Camping Municipal de Avaré se prepara para receber 15 mil turistas em janeiro",
-     "url": "https://g1.globo.com/sp/itapetininga-regiao/noticia/2027/01/02/com-entrada-gratuita-e-diaria-a-r-50-camping-municipal-de-avare-se-prepara-para-receber-15-mil-turistas-em-janeiro.ghtml",
-     "hora": "02/01 08h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T08:00-03:00"
-  },
-  {
-   "assunto": "Como organizar as finanças em 2027: gastos invisíveis podem pesar no bolso",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "ex"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "Como organizar as finanças em 2027: gastos invisíveis podem pesar no bolso",
-     "url": "https://exame.com/invest/minhas-financas/como-organizar-as-financas-em-2027-gastos-invisiveis-podem-pesar-no-bolso/",
-     "hora": "02/01 08h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T08:00-03:00"
-  },
-  {
-   "assunto": "Copinha 2027: Campo Grande-MS estreia no torneio após título inédito; veja elenco",
+   "assunto": "Espanyol x Barcelona - Campeonato Espanhol 2026/27 - globoesporte.com",
    "secao": "esportes",
    "n_fontes": 1,
    "fontes": [
@@ -645,56 +213,57 @@
    "manchetes": [
     {
      "veiculo": "ge",
-     "titulo": "Copinha 2027: Campo Grande-MS estreia no torneio após título inédito; veja elenco",
-     "url": "https://ge.globo.com/ms/futebol/copa-sp-de-futebol-junior/noticia/2027/01/02/copinha-2027-campo-grande-ms-estreia-no-torneio-apos-titulo-inedito-veja-elenco.ghtml",
-     "hora": "02/01 08h00"
+     "titulo": "Espanyol x Barcelona - Campeonato Espanhol 2026/27 - globoesporte.com",
+     "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/jogo/02-01-2027/Espanyol-barcelona.ghtml",
+     "hora": "02/01 08h40"
     }
    ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T08:00-03:00"
+   "n_fontes_90min": 0,
+   "ultima_iso": "2027-01-02T08:40-03:00",
+   "lixo": true
   },
   {
-   "assunto": "Copinha: veja ranking dos maiores campeões da competição",
+   "assunto": "Homem mata tio de 81 anos com tiro no rosto durante Réveillon em MT",
    "secao": null,
    "n_fontes": 1,
    "fontes": [
-    "cnn"
+    "met"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "CNN Brasil",
-     "titulo": "Copinha: veja ranking dos maiores campeões da competição",
-     "url": "https://www.cnnbrasil.com.br/esportes/futebol/copinha-veja-ranking-dos-maiores-campeoes-da-competicao/",
-     "hora": "02/01 08h00"
+     "veiculo": "Metrópoles",
+     "titulo": "Homem mata tio de 81 anos com tiro no rosto durante Réveillon em MT",
+     "url": "https://www.metropoles.com/colunas/mirelle-pinheiro/homem-mata-tio-de-81-anos-com-tiro-no-rosto-durante-reveillon-em-mt",
+     "hora": "02/01 08h48"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T08:00-03:00"
+   "ultima_iso": "2027-01-02T08:48-03:00"
   },
   {
-   "assunto": "Cuba livre? Calma, precisamos consultar os especialistas",
+   "assunto": "Israel confirma grande ataque contra instalação nuclear do Irã",
    "secao": "mundo",
    "n_fontes": 1,
    "fontes": [
-    "oeste"
+    "ex"
    ],
-   "ja_e_breve": false,
+   "ja_e_breve": true,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Revista Oeste",
-     "titulo": "Cuba livre? Calma, precisamos consultar os especialistas",
-     "url": "https://revistaoeste.com/mundo/cuba-livre-calma-precisamos-consultar-os-especialistas/",
-     "hora": "02/01 08h00"
+     "veiculo": "Exame",
+     "titulo": "Israel confirma grande ataque contra instalação nuclear do Irã",
+     "url": "https://exame.com/mundo/israel-ataque-instalacao-nuclear-natanz-ira/",
+     "hora": "02/01 08h44"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T08:00-03:00"
+   "ultima_iso": "2027-01-02T08:44-03:00"
   },
   {
-   "assunto": "Cão fica preso entre rochas ao fugir de fogos de artifício e é resgatado pelos bombeiros no Ceará; vídeo",
+   "assunto": "Mulher morre e criança fica ferida após serem baleadas em Alagoas; suspeito morre em confronto com a PM",
    "secao": "brasil",
    "n_fontes": 1,
    "fontes": [
@@ -705,175 +274,127 @@
    "manchetes": [
     {
      "veiculo": "g1",
-     "titulo": "Cão fica preso entre rochas ao fugir de fogos de artifício e é resgatado pelos bombeiros no Ceará; vídeo",
-     "url": "https://g1.globo.com/ce/ceara/noticia/2027/01/02/cao-fica-preso-entre-rochas-ao-fugir-de-fogos-de-artificio-e-e-resgatado-pelos-bombeiros-no-ceara-video.ghtml",
-     "hora": "02/01 08h37"
+     "titulo": "Mulher morre e criança fica ferida após serem baleadas em Alagoas; suspeito morre em confronto com a PM",
+     "url": "https://g1.globo.com/al/alagoas/noticia/2027/01/02/mulher-morre-e-crianca-fica-ferida-apos-serem-baleadas-em-alagoas-suspeito-morre-em-confronto-com-a-pm.ghtml",
+     "hora": "02/01 08h39"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T08:37-03:00"
+   "ultima_iso": "2027-01-02T08:39-03:00"
+  },
+  {
+   "assunto": "Simaria pausa show e pede fim de área VIP: “Público perto de mim”",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Simaria pausa show e pede fim de área VIP: “Público perto de mim”",
+     "url": "https://www.metropoles.com/celebridades/simaria-pausa-show-e-pede-fim-de-area-vip-publico-perto-de-mim",
+     "hora": "02/01 08h45"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-02T08:45-03:00"
+  },
+  {
+   "assunto": "Sport x Decisão - Campeonato Pernambucano 2026/2027 - globoesporte.com",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "ge"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "ge",
+     "titulo": "Sport x Decisão - Campeonato Pernambucano 2026/2027 - globoesporte.com",
+     "url": "https://ge.globo.com/pe/futebol/campeonato-pernambucano/jogo/02-01-2027/sport-decisao.ghtml",
+     "hora": "02/01 08h40"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2027-01-02T08:40-03:00",
+   "lixo": true
+  },
+  {
+   "assunto": "Trabalhos secretos no deserto: plano de inteligência descobriu a reconstrução da maior usina nuclear do Irã",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Trabalhos secretos no deserto: plano de inteligência descobriu a reconstrução da maior usina nuclear do Irã",
+     "url": "https://www.cnnbrasil.com.br/internacional/trabalhos-secretos-no-deserto-plano-de-inteligencia-descobriu-a-reconstrucao-da-maior-usina-nuclear-do-ira/",
+     "hora": "02/01 08h44"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-02T08:44-03:00"
+  },
+  {
+   "assunto": "Veja momento que repórter é atingida no Iraque durante entrada ao vivo",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Veja momento que repórter é atingida no Iraque durante entrada ao vivo",
+     "url": "https://www.cnnbrasil.com.br/internacional/veja-momento-que-reporter-e-atingida-no-iraque-durante-entrada-ao-vivo/",
+     "hora": "02/01 08h40"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2027-01-02T08:40-03:00",
+   "lixo": true
+  },
+  {
+   "assunto": "Viúva de Lito Sousa anuncia volta de canal do piloto sobre aviões com um novo nome: 'Ele vai continuar vivo'",
+   "secao": "esportes",
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Viúva de Lito Sousa anuncia volta de canal do piloto sobre aviões com um novo nome: 'Ele vai continuar vivo'",
+     "url": "https://oglobo.globo.com/cultura/noticia/2027/01/02/viuva-de-lito-sousa-anuncia-volta-de-canal-do-piloto-sobre-avioes-com-um-novo-nome-ele-vai-continuar-vivo.ghtml",
+     "hora": "02/01 08h45"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-02T08:45-03:00"
   }
  ],
  "em_pautas": {
-  "trump-avalia-nova-rodada-ataques-ira": {
-   "secao": "mundo",
-   "n_fontes": 11,
-   "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Líderes mundiais repercutem ataques de EUA e Israel ao Irã",
-     "url": "https://revistaoeste.com/mundo/lideres-mundiais-repercutem-ataques-de-eua-e-israel-ao-ira/",
-     "hora": "02/01 08h39"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Irã pede reunião de emergência da ONU após ataques de EUA e Israel",
-     "url": "https://jovempan.com.br/mundo/ira-pede-reuniao-de-emergencia-da-onu-apos-ataques-de-eua-e-israel/",
-     "hora": "02/01 08h38"
-    },
-    {
-     "veiculo": "Veja",
-     "titulo": "O que se sabe sobre os novos ataques de EUA e Israel ao Irã",
-     "url": "https://veja.abril.com.br/mundo/o-que-se-sabe-sobre-os-novos-ataques-de-eua-e-israel-ao-ira/",
-     "hora": "02/01 08h37"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "SIGA: EUA e Israel retomam ataques de larga escala contra o Irã",
-     "url": "https://g1.globo.com/mundo/ao-vivo/eua-ataque-ira.ghtml",
-     "hora": "02/01 08h36"
-    }
-   ]
-  },
   "trump-159-locais-ira-rejeita-acordo": {
    "secao": "mundo",
-   "n_fontes": 5,
+   "n_fontes": 1,
    "manchetes": [
     {
      "veiculo": "O Antagonista",
      "titulo": "Trump divulga mapa com 159 locais atingidos no Irã",
      "url": "https://oantagonista.com.br/mundo/trump-divulga-mapa-com-159-locais-atingidos-no-ira/",
      "hora": "02/01 08h44"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Análise: Pouca coisa aconteceu como Trump queria no Irã, e novos ataques não devem mudar isso",
-     "url": "https://oglobo.globo.com/mundo/noticia/2027/01/02/analise-pouca-coisa-aconteceu-como-trump-queria-no-ira-e-novos-ataques-nao-devem-mudar-isso.ghtml",
-     "hora": "02/01 08h35"
-    },
-    {
-     "veiculo": "Folha Mundo",
-     "titulo": "Trump diz que 159 locais foram atingidos no Irã e divulga mapa da ofensiva",
-     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2027/01/trump-diz-que-159-locais-foram-atingidos-no-ira-e-divulga-mapa-da-ofensiva.shtml",
-     "hora": "02/01 08h18"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Trump afirma que ataques ao Irã atingiram 159 locais em 27 províncias",
-     "url": "https://jovempan.com.br/mundo/trump-afirma-que-ataques-ao-ira-atingiram-159-locais-em-27-provincias/",
-     "hora": "02/01 07h27"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Trump diz ter atingido 159 locais no Irã; veja MAPA",
-     "url": "https://www.cnnbrasil.com.br/internacional/trump-diz-ter-atingido-159-locais-no-ira-veja-mapa/",
-     "hora": "02/01 07h23"
-    },
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Trump divulga mapa com 159 locais atacados pelos EUA no Irã; veja",
-     "url": "https://revistaoeste.com/mundo/trump-divulga-mapa-com-159-locais-atacados-pelos-eua-no-ira-veja/",
-     "hora": "02/01 07h21"
-    }
-   ]
-  },
-  "embaixadas-eua-iraque-arabia-saudita-drones": {
-   "secao": "mundo",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "Embaixada dos EUA na Arábia Saudita é atingida por drones em meio à ofensiva contra o Irã",
-     "url": "https://exame.com/mundo/embaixada-dos-eua-na-arabia-saudita-e-atinginda-por-drones-em-meio-a-ofensiva-contra-o-ira/",
-     "hora": "02/01 08h19"
-    },
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Embaixadas dos EUA no Iraque e na Arábia Saudita são alvos de drones",
-     "url": "https://revistaoeste.com/mundo/embaixadas-dos-eua-no-iraque-e-na-arabia-saudita-sao-alvos-de-drones/",
-     "hora": "02/01 07h05"
-    }
-   ]
-  },
-  "eua-usam-mae-de-todas-as-bombas-ira": {
-   "secao": "mundo",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "Poder360",
-     "titulo": "EUA usam “mãe de todas as bombas” pela 1ª vez contra o Irã",
-     "url": "https://www.poder360.com.br/poder-internacional/eua-usam-mae-de-todas-as-bombas-pela-1a-vez-contra-o-ira/",
-     "hora": "02/01 08h24"
-    },
-    {
-     "veiculo": "ICL Notícias",
-     "titulo": "EUA usaram ‘mãe de todas as bombas’ em novo ataque contra o Irã",
-     "url": "https://iclnoticias.com.br/eua-mae-de-todas-as-bombas-contra-o-ira/",
-     "hora": "02/01 07h19"
-    }
-   ]
-  },
-  "cuba-diaz-canel-inferno-invasao-eua": {
-   "secao": "mundo",
-   "n_fontes": 1,
-   "manchetes": [
-    {
-     "veiculo": "Poder360",
-     "titulo": "EUA dizem que Cuba depende da China para desenvolver drones",
-     "url": "https://www.poder360.com.br/poder-internacional/eua-dizem-que-cuba-depende-da-china-para-desenvolver-drones/",
-     "hora": "02/01 07h43"
-    }
-   ]
-  },
-  "rio-calor-nivel-4-natal": {
-   "secao": "brasil",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Três dias após tempestade com duas mortes, mais de 80 mil imóveis seguem sem luz no RS",
-     "url": "https://g1.globo.com/rs/rio-grande-do-sul/noticia/2027/01/02/temporais-rio-grande-sul-falta-energia-mortes-rs.ghtml",
-     "hora": "02/01 07h54"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Apagão no Rio: cidade ainda tem mais de 30 mil imóveis sem luz; mais um bueiro explode em Copacabana",
-     "url": "https://oglobo.globo.com/rio/noticia/2027/01/02/apagao-no-rio-cidade-ainda-tem-mais-de-30-mil-imoveis-sem-luz-mais-um-bueiro-explode-em-copacabana.ghtml",
-     "hora": "02/01 07h51"
-    }
-   ]
-  },
-  "copinha-2027-comeca-sabado-quatro-jogos": {
-   "secao": "esportes",
-   "n_fontes": 1,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Por que promessa marfinense do Santos pula a Copinha e começa o ano no profissional",
-     "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2027/01/02/por-que-promessa-marfinense-do-santos-pula-a-copinha-e-comeca-o-ano-no-profissional.ghtml",
-     "hora": "02/01 08h00"
-    }
-   ]
-  },
-  "caso-master": {
-   "secao": "politica",
-   "n_fontes": 1,
-   "manchetes": [
-    {
-     "veiculo": "Veja",
-     "titulo": "Após causar terremoto econômico e político, caso Master entra em fase decisiva em 2027",
-     "url": "https://veja.abril.com.br/politica/apos-causar-terremoto-economico-e-politico-caso-master-entra-em-fase-decisiva-em-2027/",
-     "hora": "02/01 08h00"
     }
    ]
   }
@@ -889,7 +410,7 @@
    "ultima": "02/01 08h00",
    "ultima_iso": "2027-01-02T08:00-03:00",
    "pauta_atualizada_em": "2027-01-01T18:50-03:00",
-   "horas_sem_atualizar": 13.9,
+   "horas_sem_atualizar": 14.1,
    "principal": true,
    "manchetes": [
     {
@@ -910,7 +431,7 @@
    "ultima": "02/01 07h43",
    "ultima_iso": "2027-01-02T07:43-03:00",
    "pauta_atualizada_em": "2027-01-01T21:48-03:00",
-   "horas_sem_atualizar": 11.0,
+   "horas_sem_atualizar": 11.1,
    "principal": true,
    "manchetes": [
     {
@@ -931,7 +452,7 @@
    "ultima": "02/01 07h51",
    "ultima_iso": "2027-01-02T07:51-03:00",
    "pauta_atualizada_em": "2027-01-01T06:52-03:00",
-   "horas_sem_atualizar": 25.9,
+   "horas_sem_atualizar": 26.1,
    "principal": false,
    "manchetes": [
     {
@@ -939,40 +460,6 @@
      "titulo": "Apagão no Rio: cidade ainda tem mais de 30 mil imóveis sem luz; mais um bueiro explode em Copacabana",
      "url": "https://oglobo.globo.com/rio/noticia/2027/01/02/apagao-no-rio-cidade-ainda-tem-mais-de-30-mil-imoveis-sem-luz-mais-um-bueiro-explode-em-copacabana.ghtml",
      "hora": "02/01 07h51"
-    }
-   ]
-  },
-  "trump-avalia-nova-rodada-ataques-ira": {
-   "n": 3,
-   "n_fontes": 2,
-   "fontes": [
-    "g1",
-    "oglobo"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "02/01 08h36",
-   "ultima_iso": "2027-01-02T08:36-03:00",
-   "pauta_atualizada_em": "2027-01-02T06:42-03:00",
-   "horas_sem_atualizar": 2.1,
-   "principal": true,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "SIGA: EUA e Israel retomam ataques de larga escala contra o Irã",
-     "url": "https://g1.globo.com/mundo/ao-vivo/eua-ataque-ira.ghtml",
-     "hora": "02/01 08h36"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Países relatam mortes após retomada de ataques de EUA e Israel contra o Irã",
-     "url": "https://g1.globo.com/mundo/noticia/2027/01/02/paises-relatam-mortes-apos-retomada-de-ataques-de-eua-e-israel-contra-o-ira.ghtml",
-     "hora": "02/01 08h30"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "China condena ofensiva e Alemanha convoca conselho de segurança; veja reações aos ataques dos EUA e de Israel contra o Irã",
-     "url": "https://oglobo.globo.com/mundo/noticia/2027/01/02/china-condena-ofensiva-e-alemanha-convoca-conselho-de-seguranca-veja-reacoes-aos-ataques-dos-eua-e-de-israel-contra-o-ira.ghtml",
-     "hora": "02/01 06h42"
     }
    ]
   },
@@ -986,7 +473,7 @@
    "ultima": "02/01 03h30",
    "ultima_iso": "2027-01-02T03:30-03:00",
    "pauta_atualizada_em": "2027-01-01T14:42-03:00",
-   "horas_sem_atualizar": 18.1,
+   "horas_sem_atualizar": 18.2,
    "principal": false,
    "manchetes": [
     {
@@ -1008,7 +495,7 @@
    "ultima": "02/01 08h24",
    "ultima_iso": "2027-01-02T08:24-03:00",
    "pauta_atualizada_em": "2027-01-01T23:47-03:00",
-   "horas_sem_atualizar": 9.0,
+   "horas_sem_atualizar": 9.2,
    "principal": false,
    "manchetes": [
     {
@@ -1037,7 +524,7 @@
    "ultima": "02/01 08h19",
    "ultima_iso": "2027-01-02T08:19-03:00",
    "pauta_atualizada_em": "2027-01-02T05:30-03:00",
-   "horas_sem_atualizar": 3.3,
+   "horas_sem_atualizar": 3.4,
    "principal": true,
    "manchetes": [
     {
@@ -1074,7 +561,7 @@
    "ultima": "02/01 08h44",
    "ultima_iso": "2027-01-02T08:44-03:00",
    "pauta_atualizada_em": "2027-01-02T06:32-03:00",
-   "horas_sem_atualizar": 2.2,
+   "horas_sem_atualizar": 2.4,
    "principal": true,
    "manchetes": [
     {
@@ -1120,7 +607,7 @@
    "ultima": "02/01 08h00",
    "ultima_iso": "2027-01-02T08:00-03:00",
    "pauta_atualizada_em": "2027-01-02T05:00-03:00",
-   "horas_sem_atualizar": 3.8,
+   "horas_sem_atualizar": 3.9,
    "principal": false,
    "manchetes": [
     {
@@ -1414,43 +901,39 @@
    "chave": null,
    "n_fontes": 5,
    "em": "2027-01-02T06:49-03:00"
+  },
+  {
+   "tipo": "pauta",
+   "pid": "trump-159-locais-ira-rejeita-acordo",
+   "id": null,
+   "chave": null,
+   "n_fontes": 5,
+   "em": "2027-01-02T08:45-03:00"
+  },
+  {
+   "tipo": "pauta",
+   "pid": "embaixadas-eua-iraque-arabia-saudita-drones",
+   "id": null,
+   "chave": null,
+   "n_fontes": 3,
+   "em": "2027-01-02T08:45-03:00"
   }
  ],
  "breves_no_feed": 28,
  "breves_faltam": 0,
- "breves_sugeridas": [
-  {
-   "assunto": "Manifestante joga tinta vermelha no quadro 'A Noite Estrelada', de Van Gogh, em Nova York",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Manifestante joga tinta vermelha no quadro 'A Noite Estrelada', de Van Gogh, em Nova York",
-     "url": "https://g1.globo.com/mundo/noticia/2027/01/02/manifestante-joga-tinta-vermelha-no-quadro-a-noite-estrelada-de-van-gogh-em-nova-york.ghtml",
-     "hora": "02/01 07h49"
-    },
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Manifestante anti-Israel joga tinta sobre quadro de Van Gogh",
-     "url": "https://oantagonista.com.br/mundo/manifestante-anti-israel-joga-tinta-sobre-quadro-de-van-gogh/",
-     "hora": "02/01 07h42"
-    }
-   ]
-  }
- ],
- "ultima_rodada": "2027-01-02T07:13-03:00",
+ "breves_sugeridas": [],
+ "ultima_rodada": "2027-01-02T08:50-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
-  "CNN Brasil": "ok: 60 itens, 42 nas últimas 10 h",
+  "CNN Brasil": "ok: 60 itens, 45 nas últimas 10 h",
   "Agência Brasil": "ok: 10 itens, 0 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
   "g1 Política": "ok: 100 itens, 2 nas últimas 10 h",
   "g1 Economia": "ok: 100 itens, 4 nas últimas 10 h",
-  "g1 Mundo": "ok: 100 itens, 17 nas últimas 10 h",
+  "g1 Mundo": "ok: 100 itens, 18 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 1 nas últimas 10 h",
-  "ge": "ok: 100 itens, 47 nas últimas 10 h",
+  "ge": "ok: 100 itens, 48 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 3 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 7 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 2 nas últimas 10 h",
@@ -1465,16 +948,16 @@
   "Estadão Economia": "ok: 20 itens, 1 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 1 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 6 nas últimas 10 h",
-  "O Globo": "ok: 100 itens, 78 nas últimas 10 h",
+  "O Globo": "ok: 100 itens, 80 nas últimas 10 h",
   "Valor Econômico": "ok: 100 itens, 9 nas últimas 10 h",
-  "Exame": "ok: 25 itens, 12 nas últimas 10 h",
-  "Veja": "ok: 20 itens, 9 nas últimas 10 h",
+  "Exame": "ok: 25 itens, 14 nas últimas 10 h",
+  "Veja": "ok: 20 itens, 8 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 2 nas últimas 10 h",
   "DW Brasil": "ok: 56 itens, 1 nas últimas 10 h",
   "Gazeta do Povo República": "ok: 28 itens, 0 nas últimas 10 h",
   "Gazeta do Povo Economia": "ok: 24 itens, 1 nas últimas 10 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 10 h",
-  "Jovem Pan": "ok: 10 itens, 6 nas últimas 10 h",
+  "Jovem Pan": "ok: 10 itens, 5 nas últimas 10 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
   "CartaCapital": "falhou: <HTTPError 403: 'Forbidden'>",
   "Brasil de Fato": "falhou: ParseError('junk after document element: line 5056, column 3')",
