@@ -1,19 +1,19 @@
 {
- "gerado": "2027-01-01T21:31-03:00",
+ "gerado": "2027-01-01T21:42-03:00",
  "desde": "2027-01-01T18:38-03:00",
  "feed_atualizado_em": "2027-01-01T19:14:00-03:00",
  "resumo": {
-  "manchetes": 230,
-  "assuntos_novos_relevantes": 7,
-  "assuntos_novos": 145,
+  "manchetes": 237,
+  "assuntos_novos_relevantes": 8,
+  "assuntos_novos": 151,
   "pautas_com_novidade": 5,
   "pautas_com_novidade_3_fontes": 2,
   "pautas_com_relatos": 10,
-  "acionar_itens": 3,
+  "acionar_itens": 4,
   "ja_avaliados": 1
  },
  "acionar": true,
- "acionar_motivo": "assunto novo: 9 veículos em 90 min (mundo); pauta cuba-diaz-canel-inferno-invasao-eua: 4 veículos em 90 min depois da última atualização; pauta trump-avalia-nova-rodada-ataques-ira: 4 veículos em 90 min depois da última atualização",
+ "acionar_motivo": "assunto novo: 9 veículos em 90 min (mundo); pauta cuba-diaz-canel-inferno-invasao-eua: 4 veículos em 90 min depois da última atualização; pauta trump-avalia-nova-rodada-ataques-ira: 4 veículos em 90 min depois da última atualização (+1)",
  "acionar_itens": [
   {
    "tipo": "novo",
@@ -144,6 +144,61 @@
      "hora": "01/01 20h30"
     }
    ]
+  },
+  {
+   "tipo": "novo",
+   "titulo": "Irã contra-ataca com mísseis; Israel aciona sirenes e explosões são ouvidas em Tel Aviv",
+   "secao": "mundo",
+   "n_fontes": 4,
+   "motivo": "assunto novo: 4 veículos em 90 min (mundo)",
+   "chave": [
+    "aciona",
+    "aerea",
+    "ataca",
+    "ataque",
+    "ativa",
+    "aviv",
+    "defesa",
+    "detecta",
+    "dispara",
+    "explosoes",
+    "ira",
+    "israel",
+    "lanca",
+    "misseis",
+    "ouvidas",
+    "pede",
+    "populacao",
+    "proteger",
+    "revida",
+    "sirenes",
+    "sistema",
+    "sistemas",
+    "tel",
+    "vindos"
+   ],
+   "acao": "nova",
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Irã contra-ataca com mísseis; Israel aciona sirenes e explosões são ouvidas em Tel Aviv",
+     "url": "https://exame.com/mundo/ira-contra-ataca-com-misseis-israel-aciona-sirenes-e-explosoes-sao-ouvidas-em-tel-aviv/",
+     "hora": "01/01 21h36"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Irã revida e lança mísseis contra Israel, que ativa sistema de defesa aérea",
+     "url": "https://www.metropoles.com/mundo/ira-revida-e-lanca-misseis-contra-israel-que-ativa-sistema-de-defesa-aerea",
+     "hora": "01/01 21h00"
+    },
+    {
+     "veiculo": "Estadão Internacional",
+     "titulo": "Irã dispara mísseis contra Israel após ataque; explosões são ouvidas em Tel Aviv",
+     "url": "https://www.estadao.com.br/internacional/ira-dispara-misseis-contra-israel-apos-ataque-explosoes-sao-ouvidas-em-tel-aviv/",
+     "hora": "01/01 20h51",
+     "lide": "Sirenes soam em todo o País, com cidadãos israelenses correndo para abrigos"
+    }
+   ]
   }
  ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
@@ -196,6 +251,47 @@
    "pid_provavel": "trump-avalia-nova-rodada-ataques-ira"
   },
   {
+   "assunto": "Irã contra-ataca com mísseis; Israel aciona sirenes e explosões são ouvidas em Tel Aviv",
+   "secao": "mundo",
+   "n_fontes": 4,
+   "fontes": [
+    "cnn",
+    "estadao",
+    "ex",
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Irã contra-ataca com mísseis; Israel aciona sirenes e explosões são ouvidas em Tel Aviv",
+     "url": "https://exame.com/mundo/ira-contra-ataca-com-misseis-israel-aciona-sirenes-e-explosoes-sao-ouvidas-em-tel-aviv/",
+     "hora": "01/01 21h36"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Irã revida e lança mísseis contra Israel, que ativa sistema de defesa aérea",
+     "url": "https://www.metropoles.com/mundo/ira-revida-e-lanca-misseis-contra-israel-que-ativa-sistema-de-defesa-aerea",
+     "hora": "01/01 21h00"
+    },
+    {
+     "veiculo": "Estadão Internacional",
+     "titulo": "Irã dispara mísseis contra Israel após ataque; explosões são ouvidas em Tel Aviv",
+     "url": "https://www.estadao.com.br/internacional/ira-dispara-misseis-contra-israel-apos-ataque-explosoes-sao-ouvidas-em-tel-aviv/",
+     "hora": "01/01 20h51"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Israel detecta mísseis vindos do Irã, aciona sistemas de defesa e pede para população se proteger",
+     "url": "https://www.cnnbrasil.com.br/internacional/israel-detecta-misseis-vindos-do-ira/",
+     "hora": "01/01 20h28"
+    }
+   ],
+   "n_fontes_90min": 4,
+   "ultima_iso": "2027-01-01T21:36-03:00"
+  },
+  {
    "assunto": "EUA voltam a atacar o Irã: relembre o histórico da guerra iniciada em 2026",
    "secao": "mundo",
    "n_fontes": 5,
@@ -242,6 +338,41 @@
    "ultima_iso": "2027-01-01T20:52-03:00"
   },
   {
+   "assunto": "Goleiro Diógenes, morto em acidente de lancha em Búzios, é enterrado em Santos",
+   "secao": "brasil",
+   "n_fontes": 3,
+   "fontes": [
+    "folha",
+    "g1",
+    "oglobo"
+   ],
+   "ja_e_breve": true,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Goleiro Diógenes, morto em acidente de lancha em Búzios, é enterrado em Santos",
+     "url": "https://g1.globo.com/jornal-nacional/noticia/2027/01/01/goleiro-diogenes-morto-em-acidente-de-lancha-em-buzios-e-enterrado-em-santos.ghtml",
+     "hora": "01/01 21h37"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Piloto da lancha envolvida no acidente que causou morte do goleiro Diógenes e mais três pessoas tem prisão preventiva decretada",
+     "url": "https://oglobo.globo.com/rio/noticia/2027/01/01/piloto-da-lancha-envolvida-no-acidente-que-causou-morte-do-goleiro-diogenes-e-mais-tres-pessoas-tem-prisao-preventiva-decretada.ghtml",
+     "hora": "01/01 19h29"
+    },
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Justiça do Rio mantém prisão de piloto de lancha envolvida em acidente que matou goleiro do Santos",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2027/01/justica-do-rio-mantem-prisao-de-piloto-de-lancha-envolvida-em-acidente-que-matou-goleiro-do-santos.shtml",
+     "hora": "01/01 18h50"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2027-01-01T21:37-03:00",
+   "pid_provavel": "diogenes-goleiro-santos-desaparecido-acidente-lanchas-buzios"
+  },
+  {
    "assunto": "Homem morre em acidente entre motos aquáticas durante o Réveillon no litoral de SP; VÍDEO",
    "secao": "brasil",
    "n_fontes": 3,
@@ -280,40 +411,6 @@
    ],
    "n_fontes_90min": 3,
    "ultima_iso": "2027-01-01T21:11-03:00"
-  },
-  {
-   "assunto": "Irã revida e lança mísseis contra Israel, que ativa sistema de defesa aérea",
-   "secao": "mundo",
-   "n_fontes": 3,
-   "fontes": [
-    "cnn",
-    "estadao",
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Irã revida e lança mísseis contra Israel, que ativa sistema de defesa aérea",
-     "url": "https://www.metropoles.com/mundo/ira-revida-e-lanca-misseis-contra-israel-que-ativa-sistema-de-defesa-aerea",
-     "hora": "01/01 21h00"
-    },
-    {
-     "veiculo": "Estadão Internacional",
-     "titulo": "Irã dispara mísseis contra Israel após ataque; explosões são ouvidas em Tel Aviv",
-     "url": "https://www.estadao.com.br/internacional/ira-dispara-misseis-contra-israel-apos-ataque-explosoes-sao-ouvidas-em-tel-aviv/",
-     "hora": "01/01 20h51"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Israel detecta mísseis vindos do Irã, aciona sistemas de defesa e pede para população se proteger",
-     "url": "https://www.cnnbrasil.com.br/internacional/israel-detecta-misseis-vindos-do-ira/",
-     "hora": "01/01 20h28"
-    }
-   ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2027-01-01T21:00-03:00"
   },
   {
    "assunto": "Premiê britânico pediu a Trump que buscasse alternativas aos ataques contra o Irã",
@@ -452,6 +549,39 @@
    "ultima_iso": "2027-01-01T21:29-03:00"
   },
   {
+   "assunto": "Líderes do Reino Unido e da Arábia Saudita tentaram convencer Trump a não retomar guerra com o Irã",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "cnn",
+    "estadao"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Internacional",
+     "titulo": "Líderes do Reino Unido e da Arábia Saudita tentaram convencer Trump a não retomar guerra com o Irã",
+     "url": "https://www.estadao.com.br/internacional/lideres-do-reino-unido-e-da-arabia-saudita-tentaram-convencer-trump-a-nao-retomar-guerra-com-o-ira/",
+     "hora": "01/01 21h28"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Trump tomou decisão de retomar guerra com Irã na véspera do Ano Novo, dizem fontes",
+     "url": "https://www.cnnbrasil.com.br/internacional/trump-decidiu-retomar-guerra-com-ira-na-vespera-do-ano-novo-dizem-fontes/",
+     "hora": "01/01 21h03"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Guerra contra o Irã dividiu os principais assessores de Trump; entenda",
+     "url": "https://www.cnnbrasil.com.br/internacional/guerra-contra-o-ira-dividiu-os-principais-assessores-de-trump-entenda/",
+     "hora": "01/01 21h00"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2027-01-01T21:28-03:00"
+  },
+  {
    "assunto": "Mulher morre após carro perder controle em ultrapassagem na BR-381, na Grande BH; VÍDEO",
    "secao": null,
    "n_fontes": 2,
@@ -504,33 +634,6 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2027-01-01T21:09-03:00"
-  },
-  {
-   "assunto": "Piloto da lancha envolvida no acidente que causou morte do goleiro Diógenes e mais três pessoas tem prisão preventiva decretada",
-   "secao": "brasil",
-   "n_fontes": 2,
-   "fontes": [
-    "folha",
-    "oglobo"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Piloto da lancha envolvida no acidente que causou morte do goleiro Diógenes e mais três pessoas tem prisão preventiva decretada",
-     "url": "https://oglobo.globo.com/rio/noticia/2027/01/01/piloto-da-lancha-envolvida-no-acidente-que-causou-morte-do-goleiro-diogenes-e-mais-tres-pessoas-tem-prisao-preventiva-decretada.ghtml",
-     "hora": "01/01 19h29"
-    },
-    {
-     "veiculo": "Folha Cotidiano",
-     "titulo": "Justiça do Rio mantém prisão de piloto de lancha envolvida em acidente que matou goleiro do Santos",
-     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2027/01/justica-do-rio-mantem-prisao-de-piloto-de-lancha-envolvida-em-acidente-que-matou-goleiro-do-santos.shtml",
-     "hora": "01/01 18h50"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2027-01-01T19:29-03:00"
   },
   {
    "assunto": "Quem era médica que morreu após desabamento durante festa de Réveillon em Salvador",
@@ -889,26 +992,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2027-01-01T19:24-03:00"
-  },
-  {
-   "assunto": "BRB segue com Pix fora do ar pelo 3º dia seguido após ocorrência de segurança",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "valor"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "BRB segue com Pix fora do ar pelo 3º dia seguido após ocorrência de segurança",
-     "url": "https://valor.globo.com/financas/noticia/2027/01/01/brb-segue-com-pix-fora-do-ar-pelo-3-dia-seguido-aps-ocorrncia-de-segurana.ghtml",
-     "hora": "01/01 18h59"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-01T18:59-03:00"
   }
  ],
  "em_pautas": {
@@ -1020,7 +1103,7 @@
     },
     {
      "veiculo": "Estadão Internacional",
-     "titulo": "Ataque dos EUA e de Israel teria como alvo o líder supremo do Irã, Mojtaba Khamenei",
+     "titulo": "Ataques de EUA e Israel atingiram líder supremo e integrantes do alto escalão do Irã",
      "url": "https://www.estadao.com.br/internacional/ataque-dos-eua-e-de-israel-lider-supremo-do-ira-mojtaba-khamenei/",
      "hora": "01/01 20h58"
     },
@@ -1066,7 +1149,7 @@
    "ultima": "01/01 21h00",
    "ultima_iso": "2027-01-01T21:00-03:00",
    "pauta_atualizada_em": "2027-01-01T18:50-03:00",
-   "horas_sem_atualizar": 2.7,
+   "horas_sem_atualizar": 2.9,
    "principal": true,
    "manchetes": [
     {
@@ -1119,7 +1202,7 @@
    "ultima": "01/01 19h44",
    "ultima_iso": "2027-01-01T19:44-03:00",
    "pauta_atualizada_em": "2027-01-01T06:52-03:00",
-   "horas_sem_atualizar": 14.7,
+   "horas_sem_atualizar": 14.8,
    "principal": false,
    "manchetes": [
     {
@@ -1152,7 +1235,7 @@
    "ultima": "01/01 18h00",
    "ultima_iso": "2027-01-01T18:00-03:00",
    "pauta_atualizada_em": "2027-01-01T10:48-03:00",
-   "horas_sem_atualizar": 10.7,
+   "horas_sem_atualizar": 10.9,
    "principal": false,
    "manchetes": [
     {
@@ -1176,7 +1259,7 @@
    "ultima": "01/01 21h17",
    "ultima_iso": "2027-01-01T21:17-03:00",
    "pauta_atualizada_em": "2027-01-01T06:52-03:00",
-   "horas_sem_atualizar": 14.7,
+   "horas_sem_atualizar": 14.8,
    "principal": true,
    "manchetes": [
     {
@@ -1221,7 +1304,7 @@
    "ultima": "01/01 21h20",
    "ultima_iso": "2027-01-01T21:20-03:00",
    "pauta_atualizada_em": "2026-12-31T14:48-03:00",
-   "horas_sem_atualizar": 30.7,
+   "horas_sem_atualizar": 30.9,
    "principal": false,
    "manchetes": [
     {
@@ -1242,7 +1325,7 @@
    "ultima": "01/01 15h44",
    "ultima_iso": "2027-01-01T15:44-03:00",
    "pauta_atualizada_em": "2026-12-31T23:54-03:00",
-   "horas_sem_atualizar": 21.6,
+   "horas_sem_atualizar": 21.8,
    "principal": false,
    "manchetes": [
     {
@@ -1263,7 +1346,7 @@
    "ultima": "01/01 19h23",
    "ultima_iso": "2027-01-01T19:23-03:00",
    "pauta_atualizada_em": "2027-01-01T10:19-03:00",
-   "horas_sem_atualizar": 11.2,
+   "horas_sem_atualizar": 11.4,
    "principal": false,
    "manchetes": [
     {
@@ -1284,7 +1367,7 @@
    "ultima": "01/01 18h23",
    "ultima_iso": "2027-01-01T18:23-03:00",
    "pauta_atualizada_em": "2027-01-01T14:28-03:00",
-   "horas_sem_atualizar": 7.1,
+   "horas_sem_atualizar": 7.2,
    "principal": false,
    "manchetes": [
     {
@@ -1319,7 +1402,7 @@
    "ultima": "01/01 16h31",
    "ultima_iso": "2027-01-01T16:31-03:00",
    "pauta_atualizada_em": "2027-01-01T14:42-03:00",
-   "horas_sem_atualizar": 6.8,
+   "horas_sem_atualizar": 7.0,
    "principal": false,
    "manchetes": [
     {
@@ -1353,7 +1436,7 @@
    "ultima": "01/01 19h56",
    "ultima_iso": "2027-01-01T19:56-03:00",
    "pauta_atualizada_em": "2027-01-01T13:33-03:00",
-   "horas_sem_atualizar": 8.0,
+   "horas_sem_atualizar": 8.2,
    "principal": false,
    "manchetes": [
     {
@@ -1844,31 +1927,6 @@
    ]
   },
   {
-   "assunto": "Irã revida e lança mísseis contra Israel, que ativa sistema de defesa aérea",
-   "secao": "mundo",
-   "n_fontes": 3,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Irã revida e lança mísseis contra Israel, que ativa sistema de defesa aérea",
-     "url": "https://www.metropoles.com/mundo/ira-revida-e-lanca-misseis-contra-israel-que-ativa-sistema-de-defesa-aerea",
-     "hora": "01/01 21h00"
-    },
-    {
-     "veiculo": "Estadão Internacional",
-     "titulo": "Irã dispara mísseis contra Israel após ataque; explosões são ouvidas em Tel Aviv",
-     "url": "https://www.estadao.com.br/internacional/ira-dispara-misseis-contra-israel-apos-ataque-explosoes-sao-ouvidas-em-tel-aviv/",
-     "hora": "01/01 20h51"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Israel detecta mísseis vindos do Irã, aciona sistemas de defesa e pede para população se proteger",
-     "url": "https://www.cnnbrasil.com.br/internacional/israel-detecta-misseis-vindos-do-ira/",
-     "hora": "01/01 20h28"
-    }
-   ]
-  },
-  {
    "assunto": "Premiê britânico pediu a Trump que buscasse alternativas aos ataques contra o Irã",
    "secao": "mundo",
    "n_fontes": 3,
@@ -1932,6 +1990,31 @@
    ]
   },
   {
+   "assunto": "Líderes do Reino Unido e da Arábia Saudita tentaram convencer Trump a não retomar guerra com o Irã",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Internacional",
+     "titulo": "Líderes do Reino Unido e da Arábia Saudita tentaram convencer Trump a não retomar guerra com o Irã",
+     "url": "https://www.estadao.com.br/internacional/lideres-do-reino-unido-e-da-arabia-saudita-tentaram-convencer-trump-a-nao-retomar-guerra-com-o-ira/",
+     "hora": "01/01 21h28"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Trump tomou decisão de retomar guerra com Irã na véspera do Ano Novo, dizem fontes",
+     "url": "https://www.cnnbrasil.com.br/internacional/trump-decidiu-retomar-guerra-com-ira-na-vespera-do-ano-novo-dizem-fontes/",
+     "hora": "01/01 21h03"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Guerra contra o Irã dividiu os principais assessores de Trump; entenda",
+     "url": "https://www.cnnbrasil.com.br/internacional/guerra-contra-o-ira-dividiu-os-principais-assessores-de-trump-entenda/",
+     "hora": "01/01 21h00"
+    }
+   ]
+  },
+  {
    "assunto": "Petróleo: o que esperar dos preços após novo ataque dos EUA ao Irã",
    "secao": "mundo",
    "n_fontes": 2,
@@ -1962,7 +2045,7 @@
   "g1 Economia": "ok: 100 itens, 0 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 14 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
-  "ge": "ok: 100 itens, 81 nas últimas 10 h",
+  "ge": "ok: 100 itens, 78 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 8 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 10 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 7 nas últimas 10 h",
@@ -1975,10 +2058,10 @@
   "Agência Câmara": "ok: 20 itens, 0 nas últimas 10 h",
   "Estadão Política": "ok: 20 itens, 7 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 6 nas últimas 10 h",
-  "Estadão Brasil": "ok: 20 itens, 7 nas últimas 10 h",
-  "Estadão Internacional": "ok: 20 itens, 11 nas últimas 10 h",
-  "O Globo": "ok: 100 itens, 61 nas últimas 10 h",
-  "Valor Econômico": "ok: 100 itens, 33 nas últimas 10 h",
+  "Estadão Brasil": "ok: 20 itens, 6 nas últimas 10 h",
+  "Estadão Internacional": "ok: 20 itens, 12 nas últimas 10 h",
+  "O Globo": "ok: 100 itens, 60 nas últimas 10 h",
+  "Valor Econômico": "ok: 100 itens, 32 nas últimas 10 h",
   "Exame": "ok: 25 itens, 18 nas últimas 10 h",
   "Veja": "ok: 20 itens, 20 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 3 nas últimas 10 h",
@@ -1990,6 +2073,6 @@
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
   "CartaCapital": "falhou: <HTTPError 403: 'Forbidden'>",
   "Brasil de Fato": "falhou: ParseError('junk after document element: line 5025, column 3')",
-  "ICL Notícias": "ok: 10 itens, 8 nas últimas 10 h"
+  "ICL Notícias": "ok: 10 itens, 7 nas últimas 10 h"
  }
 }
