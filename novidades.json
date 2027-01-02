@@ -1,34 +1,79 @@
 {
- "gerado": "2027-01-02T11:22-03:00",
+ "gerado": "2027-01-02T11:32-03:00",
  "desde": "2027-01-02T10:38-03:00",
  "feed_atualizado_em": "2027-01-02T11:13:00-03:00",
  "resumo": {
-  "manchetes": 119,
-  "assuntos_novos_relevantes": 1,
-  "assuntos_novos": 82,
+  "manchetes": 149,
+  "assuntos_novos_relevantes": 2,
+  "assuntos_novos": 103,
   "pautas_com_novidade": 3,
   "pautas_com_novidade_3_fontes": 1,
   "pautas_com_relatos": 12,
-  "acionar_itens": 0,
-  "ja_avaliados": 2
+  "acionar_itens": 1,
+  "ja_avaliados": 3
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (82 assuntos fora do feed, 12 pautas com relatos, 2 já vistos por uma rodada)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "pauta trump-avalia-nova-rodada-ataques-ira: 5 veículos em 90 min depois da última atualização",
+ "acionar_itens": [
+  {
+   "tipo": "pauta",
+   "pid": "trump-avalia-nova-rodada-ataques-ira",
+   "titulo": "Israel divulga novos vídeos de ataques contra o Irã",
+   "n_fontes": 5,
+   "motivo": "pauta trump-avalia-nova-rodada-ataques-ira: 5 veículos em 90 min depois da última atualização",
+   "acao": "atualiza: trump-avalia-nova-rodada-ataques-ira",
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Israel divulga novos vídeos de ataques contra o Irã",
+     "url": "https://oantagonista.com.br/mundo/israel-divulga-novos-videos-de-ataques-contra-o-ira/",
+     "hora": "02/01 11h28"
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Rússia diz que ataques dos EUA e de Israel ao Irã arruinaram esforços de paz",
+     "url": "https://www.infomoney.com.br/mercados/russia-diz-que-ataques-dos-eua-e-de-israel-ao-ira-arruinaram-esforcos-de-paz/",
+     "hora": "02/01 11h27",
+     "lide": "Em comunicado, o ministério também acusou ​os EUA e Israel de terem deliberadamente atacado a infraestrutura de ‌energia nuclear do ​Irã"
+    },
+    {
+     "veiculo": "Poder360",
+     "titulo": "Ataques dos EUA e de Israel deixam 97 mortos e 389 feridos, diz Irã",
+     "url": "https://www.poder360.com.br/poder-internacional/ataques-dos-eua-e-de-israel-deixam-97-mortos-e-389-feridos-diz-ira/",
+     "hora": "02/01 11h23",
+     "lide": "Ministério da Saúde iraniano informa que 215 pessoas permanecem hospitalizadas; presidente promete resposta “esmagadora”. Leia no Poder360."
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Irã revela acordo secreto para liberar Estreito de Ormuz antes de novos ataques dos EUA",
+   "assunto": "Tráfego no Estreito de Ormuz volta a parar depois de ataques ao Irã",
    "secao": "mundo",
-   "n_fontes": 3,
+   "n_fontes": 5,
    "fontes": [
+    "antag",
     "cnn",
     "met",
+    "oeste",
     "veja"
    ],
    "ja_e_breve": true,
    "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Tráfego no Estreito de Ormuz volta a parar depois de ataques ao Irã",
+     "url": "https://revistaoeste.com/mundo/trafego-no-estreito-de-ormuz-volta-a-parar-depois-de-ataques-ao-ira/",
+     "hora": "02/01 11h31"
+    },
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Israel divulga novos vídeos de ataques contra o Irã",
+     "url": "https://oantagonista.com.br/mundo/israel-divulga-novos-videos-de-ataques-contra-o-ira/",
+     "hora": "02/01 11h28"
+    },
     {
      "veiculo": "CNN Brasil",
      "titulo": "Irã revela acordo secreto para liberar Estreito de Ormuz antes de novos ataques dos EUA",
@@ -40,16 +85,45 @@
      "titulo": "O impacto no tráfego aéreo internacional dos ataques do Irã no Oriente Médio",
      "url": "https://veja.abril.com.br/mundo/o-impacto-no-trafego-aereo-internacional-dos-ataques-do-ira-no-oriente-medio/",
      "hora": "02/01 10h50"
+    }
+   ],
+   "n_fontes_90min": 5,
+   "ultima_iso": "2027-01-02T11:31-03:00",
+   "pid_provavel": "trump-avalia-nova-rodada-ataques-ira"
+  },
+  {
+   "assunto": "Horas depois retomar guerra contra o Irã, Trump defende os ataques, sem detalhar, mais uma vez, seus objetivos",
+   "secao": "mundo",
+   "n_fontes": 3,
+   "fontes": [
+    "g1",
+    "oglobo",
+    "valor"
+   ],
+   "ja_e_breve": true,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Horas depois retomar guerra contra o Irã, Trump defende os ataques, sem detalhar, mais uma vez, seus objetivos",
+     "url": "https://oglobo.globo.com/mundo/noticia/2027/01/02/horas-depois-retomar-guerra-contra-o-ira-trump-defende-os-ataques-sem-detalhar-mais-uma-vez-seus-objetivos.ghtml",
+     "hora": "02/01 11h24"
     },
     {
-     "veiculo": "Metrópoles",
-     "titulo": "Estreito de Ormuz tem tráfego paralisado após ataques ao Irã",
-     "url": "https://www.metropoles.com/mundo/estreito-de-ormuz-tem-trafego-paralisado-apos-ataques-ao-ira",
-     "hora": "02/01 10h41"
+     "veiculo": "g1",
+     "titulo": "Trump fala sobre retomada dos ataques contra o Irã",
+     "url": "https://g1.globo.com/mundo/noticia/2027/01/02/trump-coletiva-retomada-ataques-ira.ghtml",
+     "hora": "02/01 11h22"
+    },
+    {
+     "veiculo": "Valor Econômico",
+     "titulo": "Novos ataques de Trump ao Irã põem à prova poder dos democratas de conter suas ambições militares",
+     "url": "https://valor.globo.com/mundo/noticia/2027/01/02/novos-ataques-de-trump-ao-ir-pem-prova-poder-dos-democratas-de-conter-suas-ambies-militares.ghtml",
+     "hora": "02/01 11h12"
     }
    ],
    "n_fontes_90min": 3,
-   "ultima_iso": "2027-01-02T11:14-03:00"
+   "ultima_iso": "2027-01-02T11:24-03:00"
   },
   {
    "assunto": "Conflito no Oriente Médio pode deixar mundo mais perto de recessão, alerta economista",
@@ -63,7 +137,7 @@
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "g1 Economia",
+     "veiculo": "g1",
      "titulo": "Conflito no Oriente Médio pode deixar mundo mais perto de recessão, alerta economista",
      "url": "https://g1.globo.com/economia/noticia/2027/01/02/conflito-no-oriente-medio-pode-deixar-mundo-mais-perto-de-recessao-alerta-economista.ghtml",
      "hora": "02/01 11h14"
@@ -132,6 +206,33 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2027-01-02T11:08-03:00"
+  },
+  {
+   "assunto": "Quem é o aiatolá Mojtaba Khamenei, líder supremo do Irã",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "met",
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Quem é o aiatolá Mojtaba Khamenei, líder supremo do Irã",
+     "url": "https://revistaoeste.com/mundo/quem-e-o-aiatola-mojtaba-khamenei-lider-supremo-do-ira/",
+     "hora": "02/01 11h32"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Chanceler do Irã não falou com líder supremo, mas confia que ele está bem",
+     "url": "https://www.metropoles.com/mundo/chanceler-do-ira-nao-falou-com-lider-supremo-mas-confia-que-ele-esta-bem",
+     "hora": "02/01 11h24"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2027-01-02T11:32-03:00"
   },
   {
    "assunto": "São Paulo anuncia a contratação de Patrick, ex-zagueiro do Novorizontino",
@@ -209,6 +310,26 @@
    "pid_provavel": "celina-leao-exonera-comissionados-gdf-2027"
   },
   {
+   "assunto": "A reação da Rússia aos novos ataques dos Estados Unidos contra o Irã",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "veja"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "A reação da Rússia aos novos ataques dos Estados Unidos contra o Irã",
+     "url": "https://veja.abril.com.br/mundo/a-reacao-da-russia-aos-novos-ataques-dos-estados-unidos-contra-o-ira/",
+     "hora": "02/01 11h23"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-02T11:23-03:00"
+  },
+  {
    "assunto": "ANÁLISE: Busca por legado, Epstein, política interna... As razões que levam Trump a apostar na guerra",
    "secao": "mundo",
    "n_fontes": 1,
@@ -229,6 +350,27 @@
    "ultima_iso": "2027-01-02T11:12-03:00"
   },
   {
+   "assunto": "AO VIVO: Assista ao GR1",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "AO VIVO: Assista ao GR1",
+     "url": "https://g1.globo.com/pe/petrolina-regiao/ao-vivo/ao-vivo-assista-ao-gr1.ghtml",
+     "hora": "02/01 11h27"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2027-01-02T11:27-03:00",
+   "lixo": true
+  },
+  {
    "assunto": "Acidente na Ponte Presidente Dutra mata motociclista e deixa ferido em Petrolina",
    "secao": "brasil",
    "n_fontes": 1,
@@ -247,6 +389,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2027-01-02T10:40-03:00"
+  },
+  {
+   "assunto": "Acima de 1.200 metros: quatro cidades brasileiras para fugir do calor de janeiro",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Acima de 1.200 metros: quatro cidades brasileiras para fugir do calor de janeiro",
+     "url": "https://oantagonista.com.br/ladooa/turismo/acima-de-1-200-metros-quatro-cidades-brasileiras-para-fugir-do-calor-de-janeiro/",
+     "hora": "02/01 11h23"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-02T11:23-03:00"
   },
   {
    "assunto": "Amazonas renova com Bernardo Daciolo, promessa da base, até 2028",
@@ -349,6 +511,46 @@
    "ultima_iso": "2027-01-02T11:10-03:00"
   },
   {
+   "assunto": "Asfalto fica em pedaços após enxurrada arrancar pavimentação de rua durante temporal que fez lago transbordar em Campo Grande",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Asfalto fica em pedaços após enxurrada arrancar pavimentação de rua durante temporal que fez lago transbordar em Campo Grande",
+     "url": "https://g1.globo.com/ms/mato-grosso-do-sul/noticia/2027/01/02/asfalto-fica-em-pedacos-apos-enxurrada-arrancar-pavimentacao-de-rua-durante-temporal-que-fez-lago-transbordar-em-campo-grande.ghtml",
+     "hora": "02/01 11h23"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-02T11:23-03:00"
+  },
+  {
+   "assunto": "Assembleia Legislativa de Roraima convoca 220 aprovados em concurso",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Assembleia Legislativa de Roraima convoca 220 aprovados em concurso",
+     "url": "https://g1.globo.com/rr/roraima/noticia/2027/01/02/assembleia-legislativa-de-roraima-convoca-220-aprovados-em-concurso.ghtml",
+     "hora": "02/01 11h24"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-02T11:24-03:00"
+  },
+  {
    "assunto": "Assentado vende o lote que recebeu do governo, assina um papel de gaveta e descobre que a terra não podia mudar de dono por dez anos",
    "secao": "politica",
    "n_fontes": 1,
@@ -367,6 +569,27 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2027-01-02T10:53-03:00"
+  },
+  {
+   "assunto": "Assista ao EPTV1",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Assista ao EPTV1",
+     "url": "https://g1.globo.com/sp/ribeirao-preto-franca/ao-vivo/eptv1.ghtml",
+     "hora": "02/01 11h23"
+    }
+   ],
+   "n_fontes_90min": 0,
+   "ultima_iso": "2027-01-02T11:23-03:00",
+   "lixo": true
   },
   {
    "assunto": "Ativista contra morte de crianças em Gaza joga tinta em quadro de Van Gogh",
@@ -449,6 +672,26 @@
    "ultima_iso": "2027-01-02T10:58-03:00"
   },
   {
+   "assunto": "Bombou no g1: genro leva galho de mexerica para sogra acamada colher frutos no interior de SP",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Bombou no g1: genro leva galho de mexerica para sogra acamada colher frutos no interior de SP",
+     "url": "https://g1.globo.com/sp/sao-carlos-regiao/noticia/2027/01/02/bombou-no-g1-genro-leva-galho-de-mexerica-para-sogra-acamada-colher-frutos-no-interior-de-sp-reveja.ghtml",
+     "hora": "02/01 11h24"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-02T11:24-03:00"
+  },
+  {
    "assunto": "Botafogo anuncia rescisão de contrato em comum acordo com Medina",
    "secao": "esportes",
    "n_fontes": 1,
@@ -469,7 +712,7 @@
    "ultima_iso": "2027-01-02T10:39-03:00"
   },
   {
-   "assunto": "Botafogo anuncia venda de Vitinho para o Cruzeiro",
+   "assunto": "Brighton deslancha no segundo tempo, vence United e é vice-líder da Premier League",
    "secao": "esportes",
    "n_fontes": 1,
    "fontes": [
@@ -480,223 +723,55 @@
    "manchetes": [
     {
      "veiculo": "ge",
-     "titulo": "Botafogo anuncia venda de Vitinho para o Cruzeiro",
-     "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/02/botafogo-acerta-venda-de-vitinho-para-o-cruzeiro.ghtml",
-     "hora": "02/01 11h00"
+     "titulo": "Brighton deslancha no segundo tempo, vence United e é vice-líder da Premier League",
+     "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-ingles/noticia/2027/01/02/brighton-deslancha-no-segundo-tempo-vence-united-e-e-vice-lider-da-premier-league.ghtml",
+     "hora": "02/01 11h27"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T11:00-03:00"
-  },
-  {
-   "assunto": "Capricórnio em janeiro: romance low profile e chances de turbinar a renda",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Capricórnio em janeiro: romance low profile e chances de turbinar a renda",
-     "url": "https://www.metropoles.com/vida-e-estilo/capricornio-em-janeiro-romance-low-profile-e-chances-de-turbinar-a-renda",
-     "hora": "02/01 11h14"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T11:14-03:00"
-  },
-  {
-   "assunto": "Carro com pneus murchos ocupa a mesma vaga da rua há sete meses, e os moradores querem saber quem pode mandar retirar",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Carro com pneus murchos ocupa a mesma vaga da rua há sete meses, e os moradores querem saber quem pode mandar retirar",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/carro-com-pneus-murchos-ocupa-a-mesma-vaga-da-rua-ha-sete-meses-e-os-moradores-querem-saber-quem-pode-mandar-retirar/",
-     "hora": "02/01 11h13"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T11:13-03:00"
-  },
-  {
-   "assunto": "Celina anula nomeação de delegado da PCDF investigado por agredir ex-mulher",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Celina anula nomeação de delegado da PCDF investigado por agredir ex-mulher",
-     "url": "https://www.metropoles.com/distrito-federal/na-mira/celina-anula-nomeacao-de-delegado-da-pcdf-investigado-por-agredir-ex-mulher",
-     "hora": "02/01 11h10"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T11:10-03:00"
-  },
-  {
-   "assunto": "Centrad depende de duas obras para ocupação total, diz Celina Leão",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Centrad depende de duas obras para ocupação total, diz Celina Leão",
-     "url": "https://www.metropoles.com/distrito-federal/centrad-depende-de-duas-obras-para-ocupacao-total-diz-celina-leao",
-     "hora": "02/01 11h06"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T11:06-03:00"
-  },
-  {
-   "assunto": "Chuva no RS: motorista morre após caminhonete ser arrastada por enxurrada",
-   "secao": "brasil",
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Chuva no RS: motorista morre após caminhonete ser arrastada por enxurrada",
-     "url": "https://g1.globo.com/rs/rio-grande-do-sul/noticia/2027/01/02/motorista-morre-caminhonete-arrastada-cacique-doble.ghtml",
-     "hora": "02/01 10h50"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T10:50-03:00"
-  },
-  {
-   "assunto": "Cidade do sul de Minas onde viveu Nhá Chica mistura fé, serra alta e cachoeiras para quem gosta de estrada de terra: Baependi",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Cidade do sul de Minas onde viveu Nhá Chica mistura fé, serra alta e cachoeiras para quem gosta de estrada de terra: Baependi",
-     "url": "https://oantagonista.com.br/ladooa/entretenimento/cidade-do-sul-de-minas-onde-viveu-nha-chica-mistura-fe-serra-alta-e-cachoeiras-para-quem-gosta-de-estrada-de-terra-baependi/",
-     "hora": "02/01 10h43"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T10:43-03:00"
-  },
-  {
-   "assunto": "Com mais de 30 atrações, Banda do DJ Evandro Jr. abre Carnaval de Manaus neste sábado",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Com mais de 30 atrações, Banda do DJ Evandro Jr. abre Carnaval de Manaus neste sábado",
-     "url": "https://g1.globo.com/am/amazonas/noticia/2027/01/02/com-mais-de-30-atracoes-banda-do-dj-evandro-jr-abre-carnaval-de-manaus-neste-sabado.ghtml",
-     "hora": "02/01 10h55"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T10:55-03:00"
-  },
-  {
-   "assunto": "Copinha 2027: veja jogadores para ficar de olho na competição",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Copinha 2027: veja jogadores para ficar de olho na competição",
-     "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/copa-sp-de-futebol-junior/noticia/2027/01/02/copinha-2027-veja-jogadores-para-ficar-de-olho-na-competicao.ghtml",
-     "hora": "02/01 11h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T11:00-03:00"
-  },
-  {
-   "assunto": "Crusoé: Viana segue se explicando por substituir Marina",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Crusoé: Viana segue se explicando por substituir Marina",
-     "url": "https://oantagonista.com.br/brasil/crusoe-viana-segue-se-explicando-por-substituir-marina/",
-     "hora": "02/01 11h16"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T11:16-03:00"
+   "ultima_iso": "2027-01-02T11:27-03:00"
   }
  ],
  "em_pautas": {
   "trump-avalia-nova-rodada-ataques-ira": {
    "secao": "mundo",
-   "n_fontes": 3,
+   "n_fontes": 5,
    "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Trump diz que ataques dos EUA buscam eliminar ameaça de ‘regime fanático e terrorista’ no Irã",
+     "url": "https://jovempan.com.br/mundo/donald-trump-estados-unidos-ira-israel-ataques/",
+     "hora": "02/01 11h31"
+    },
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "EUA identificam 19 planos do Irã para assassinar Trump e autoridades norte-americanas",
+     "url": "https://revistaoeste.com/mundo/planos-do-ira-assassinar-trump/",
+     "hora": "02/01 10h40"
+    },
+    {
+     "veiculo": "BBC News Brasil",
+     "titulo": "O que é a 'Mãe de Todas as Bombas' e qual o poder da arma dos EUA usada em ataques ao Irã",
+     "url": "https://www.bbc.com/portuguese/articles/cq9vvg24p4d7o?at_medium=RSS&at_campaign=rss",
+     "hora": "02/01 11h28"
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Rússia diz que ataques dos EUA e de Israel ao Irã arruinaram esforços de paz",
+     "url": "https://www.infomoney.com.br/mercados/russia-diz-que-ataques-dos-eua-e-de-israel-ao-ira-arruinaram-esforcos-de-paz/",
+     "hora": "02/01 11h27"
+    },
+    {
+     "veiculo": "Poder360",
+     "titulo": "Ataques dos EUA e de Israel deixam 97 mortos e 389 feridos, diz Irã",
+     "url": "https://www.poder360.com.br/poder-internacional/ataques-dos-eua-e-de-israel-deixam-97-mortos-e-389-feridos-diz-ira/",
+     "hora": "02/01 11h23"
+    },
     {
      "veiculo": "g1",
      "titulo": "O que sabemos sobre os mais recentes ataques dos EUA e de Israel ao Irã",
      "url": "https://g1.globo.com/mundo/noticia/2027/01/02/o-que-sabemos-sobre-os-mais-recentes-ataques-dos-eua-e-de-israel-ao-ira.ghtml",
      "hora": "02/01 11h09"
-    },
-    {
-     "veiculo": "ICL Notícias",
-     "titulo": "Lideranças do Irã prometem ‘vingar sangue’ e dizem que ataques aos EUA vão continuar",
-     "url": "https://iclnoticias.com.br/liderancas-do-ira-prometem-vingar-sangue-e-dizem-que-ataques-aos-eua-vao-continuar/",
-     "hora": "02/01 11h09"
-    },
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Nova onda ataques entre Estados Unidos e Irã deixa mais de 100 mortos",
-     "url": "https://www.infomoney.com.br/mundo/nova-onda-ataques-entre-estados-unidos-e-ira-deixa-mais-de-100-mortos/",
-     "hora": "02/01 11h05"
-    },
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Preço do petróleo deve disparar para US$100 após ataques dos EUA ao Irã",
-     "url": "https://www.infomoney.com.br/mercados/preco-do-petroleo-deve-disparar-para-us100-apos-ataques-dos-eua-ao-ira/",
-     "hora": "02/01 10h46"
     }
    ]
   },
@@ -736,7 +811,7 @@
    "ultima": "02/01 08h00",
    "ultima_iso": "2027-01-02T08:00-03:00",
    "pauta_atualizada_em": "2027-01-01T18:50-03:00",
-   "horas_sem_atualizar": 16.5,
+   "horas_sem_atualizar": 16.7,
    "principal": true,
    "manchetes": [
     {
@@ -757,7 +832,7 @@
    "ultima": "02/01 10h17",
    "ultima_iso": "2027-01-02T10:17-03:00",
    "pauta_atualizada_em": "2027-01-01T06:52-03:00",
-   "horas_sem_atualizar": 28.5,
+   "horas_sem_atualizar": 28.7,
    "principal": false,
    "manchetes": [
     {
@@ -784,7 +859,7 @@
    "ultima": "02/01 10h29",
    "ultima_iso": "2027-01-02T10:29-03:00",
    "pauta_atualizada_em": "2027-01-01T18:50-03:00",
-   "horas_sem_atualizar": 16.5,
+   "horas_sem_atualizar": 16.7,
    "principal": false,
    "manchetes": [
     {
@@ -796,19 +871,40 @@
    ]
   },
   "trump-avalia-nova-rodada-ataques-ira": {
-   "n": 2,
-   "n_fontes": 2,
+   "n": 5,
+   "n_fontes": 5,
    "fontes": [
+    "antag",
     "g1",
-    "icl"
+    "icl",
+    "im",
+    "p360"
    ],
-   "n_fontes_90min": 2,
-   "ultima": "02/01 11h09",
-   "ultima_iso": "2027-01-02T11:09-03:00",
+   "n_fontes_90min": 5,
+   "ultima": "02/01 11h28",
+   "ultima_iso": "2027-01-02T11:28-03:00",
    "pauta_atualizada_em": "2027-01-02T10:48-03:00",
-   "horas_sem_atualizar": 0.6,
+   "horas_sem_atualizar": 0.7,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Israel divulga novos vídeos de ataques contra o Irã",
+     "url": "https://oantagonista.com.br/mundo/israel-divulga-novos-videos-de-ataques-contra-o-ira/",
+     "hora": "02/01 11h28"
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Rússia diz que ataques dos EUA e de Israel ao Irã arruinaram esforços de paz",
+     "url": "https://www.infomoney.com.br/mercados/russia-diz-que-ataques-dos-eua-e-de-israel-ao-ira-arruinaram-esforcos-de-paz/",
+     "hora": "02/01 11h27"
+    },
+    {
+     "veiculo": "Poder360",
+     "titulo": "Ataques dos EUA e de Israel deixam 97 mortos e 389 feridos, diz Irã",
+     "url": "https://www.poder360.com.br/poder-internacional/ataques-dos-eua-e-de-israel-deixam-97-mortos-e-389-feridos-diz-ira/",
+     "hora": "02/01 11h23"
+    },
     {
      "veiculo": "g1",
      "titulo": "O que sabemos sobre os mais recentes ataques dos EUA e de Israel ao Irã",
@@ -833,7 +929,7 @@
    "ultima": "02/01 10h55",
    "ultima_iso": "2027-01-02T10:55-03:00",
    "pauta_atualizada_em": "2027-01-01T04:30-03:00",
-   "horas_sem_atualizar": 30.9,
+   "horas_sem_atualizar": 31.0,
    "principal": false,
    "manchetes": [
     {
@@ -854,7 +950,7 @@
    "ultima": "02/01 11h01",
    "ultima_iso": "2027-01-02T11:01-03:00",
    "pauta_atualizada_em": "2027-01-01T14:42-03:00",
-   "horas_sem_atualizar": 20.7,
+   "horas_sem_atualizar": 20.8,
    "principal": false,
    "manchetes": [
     {
@@ -875,7 +971,7 @@
    "ultima": "02/01 09h12",
    "ultima_iso": "2027-01-02T09:12-03:00",
    "pauta_atualizada_em": "2027-01-01T13:33-03:00",
-   "horas_sem_atualizar": 21.8,
+   "horas_sem_atualizar": 22.0,
    "principal": false,
    "manchetes": [
     {
@@ -887,9 +983,10 @@
    ]
   },
   "eua-usam-mae-de-todas-as-bombas-ira": {
-   "n": 6,
-   "n_fontes": 5,
+   "n": 7,
+   "n_fontes": 6,
    "fontes": [
+    "bbc",
     "cnn",
     "icl",
     "jp",
@@ -897,12 +994,18 @@
     "veja"
    ],
    "n_fontes_90min": 4,
-   "ultima": "02/01 10h31",
-   "ultima_iso": "2027-01-02T10:31-03:00",
+   "ultima": "02/01 11h28",
+   "ultima_iso": "2027-01-02T11:28-03:00",
    "pauta_atualizada_em": "2027-01-01T23:47-03:00",
-   "horas_sem_atualizar": 11.6,
+   "horas_sem_atualizar": 11.8,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "BBC News Brasil",
+     "titulo": "O que é a 'Mãe de Todas as Bombas' e qual o poder da arma dos EUA usada em ataques ao Irã",
+     "url": "https://www.bbc.com/portuguese/articles/cq9vvg24p4d7o?at_medium=RSS&at_campaign=rss",
+     "hora": "02/01 11h28"
+    },
     {
      "veiculo": "CNN Brasil",
      "titulo": "Sem tocar o chão para devastar 9 quarteirões: como funciona a “Mãe de Todas as Bombas” usada pelos EUA no Irã",
@@ -932,12 +1035,6 @@
      "titulo": "EUA usam “mãe de todas as bombas” pela 1ª vez contra o Irã",
      "url": "https://www.poder360.com.br/poder-internacional/eua-usam-mae-de-todas-as-bombas-pela-1a-vez-contra-o-ira/",
      "hora": "02/01 08h24"
-    },
-    {
-     "veiculo": "ICL Notícias",
-     "titulo": "EUA usaram ‘mãe de todas as bombas’ em novo ataque contra o Irã",
-     "url": "https://iclnoticias.com.br/eua-mae-de-todas-as-bombas-contra-o-ira/",
-     "hora": "02/01 07h19"
     }
    ]
   },
@@ -952,7 +1049,7 @@
    "ultima": "02/01 08h19",
    "ultima_iso": "2027-01-02T08:19-03:00",
    "pauta_atualizada_em": "2027-01-02T05:30-03:00",
-   "horas_sem_atualizar": 5.9,
+   "horas_sem_atualizar": 6.0,
    "principal": true,
    "manchetes": [
     {
@@ -979,7 +1076,7 @@
    "ultima": "02/01 07h23",
    "ultima_iso": "2027-01-02T07:23-03:00",
    "pauta_atualizada_em": "2027-01-02T06:32-03:00",
-   "horas_sem_atualizar": 4.8,
+   "horas_sem_atualizar": 5.0,
    "principal": true,
    "manchetes": [
     {
@@ -1000,7 +1097,7 @@
    "ultima": "02/01 10h28",
    "ultima_iso": "2027-01-02T10:28-03:00",
    "pauta_atualizada_em": "2027-01-02T06:40-03:00",
-   "horas_sem_atualizar": 4.7,
+   "horas_sem_atualizar": 4.9,
    "principal": false,
    "manchetes": [
     {
@@ -1021,7 +1118,7 @@
    "ultima": "02/01 08h00",
    "ultima_iso": "2027-01-02T08:00-03:00",
    "pauta_atualizada_em": "2027-01-02T05:00-03:00",
-   "horas_sem_atualizar": 6.4,
+   "horas_sem_atualizar": 6.5,
    "principal": false,
    "manchetes": [
     {
@@ -1377,7 +1474,27 @@
  ],
  "breves_no_feed": 33,
  "breves_faltam": 0,
- "breves_sugeridas": [],
+ "breves_sugeridas": [
+  {
+   "assunto": "Quem é o aiatolá Mojtaba Khamenei, líder supremo do Irã",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Quem é o aiatolá Mojtaba Khamenei, líder supremo do Irã",
+     "url": "https://revistaoeste.com/mundo/quem-e-o-aiatola-mojtaba-khamenei-lider-supremo-do-ira/",
+     "hora": "02/01 11h32"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Chanceler do Irã não falou com líder supremo, mas confia que ele está bem",
+     "url": "https://www.metropoles.com/mundo/chanceler-do-ira-nao-falou-com-lider-supremo-mas-confia-que-ele-esta-bem",
+     "hora": "02/01 11h24"
+    }
+   ]
+  }
+ ],
  "ultima_rodada": "2027-01-02T11:13-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
@@ -1387,7 +1504,7 @@
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
   "g1 Política": "ok: 100 itens, 2 nas últimas 10 h",
   "g1 Economia": "ok: 100 itens, 4 nas últimas 10 h",
-  "g1 Mundo": "ok: 100 itens, 21 nas últimas 10 h",
+  "g1 Mundo": "ok: 100 itens, 22 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 1 nas últimas 10 h",
   "ge": "ok: 100 itens, 77 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 1 nas últimas 10 h",
@@ -1397,17 +1514,17 @@
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 0 nas últimas 10 h",
   "InfoMoney": "ok: 10 itens, 10 nas últimas 10 h",
-  "BBC News Brasil": "ok: 30 itens, 4 nas últimas 10 h",
+  "BBC News Brasil": "ok: 30 itens, 5 nas últimas 10 h",
   "Agência Senado": "ok: 15 itens, 0 nas últimas 10 h",
   "Agência Câmara": "ok: 20 itens, 0 nas últimas 10 h",
   "Estadão Política": "ok: 20 itens, 3 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 1 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 1 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 10 nas últimas 10 h",
-  "O Globo": "ok: 100 itens, 83 nas últimas 10 h",
-  "Valor Econômico": "ok: 100 itens, 20 nas últimas 10 h",
-  "Exame": "ok: 25 itens, 24 nas últimas 10 h",
-  "Veja": "ok: 20 itens, 17 nas últimas 10 h",
+  "O Globo": "ok: 100 itens, 84 nas últimas 10 h",
+  "Valor Econômico": "ok: 100 itens, 22 nas últimas 10 h",
+  "Exame": "ok: 25 itens, 25 nas últimas 10 h",
+  "Veja": "ok: 20 itens, 18 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 1 nas últimas 10 h",
   "DW Brasil": "ok: 54 itens, 2 nas últimas 10 h",
   "Gazeta do Povo República": "ok: 24 itens, 2 nas últimas 10 h",
@@ -1417,6 +1534,6 @@
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
   "CartaCapital": "ok: 20 itens, 8 nas últimas 10 h",
   "Brasil de Fato": "ok: 99 itens, 5 nas últimas 10 h",
-  "ICL Notícias": "ok: 10 itens, 6 nas últimas 10 h"
+  "ICL Notícias": "ok: 10 itens, 7 nas últimas 10 h"
  }
 }
