@@ -1,20 +1,52 @@
 {
- "gerado": "2027-01-02T07:43-03:00",
+ "gerado": "2027-01-02T07:53-03:00",
  "desde": "2027-01-02T06:42-03:00",
  "feed_atualizado_em": "2027-01-02T07:13:00-03:00",
  "resumo": {
-  "manchetes": 60,
+  "manchetes": 71,
   "assuntos_novos_relevantes": 1,
-  "assuntos_novos": 44,
-  "pautas_com_novidade": 4,
+  "assuntos_novos": 51,
+  "pautas_com_novidade": 5,
   "pautas_com_novidade_3_fontes": 1,
   "pautas_com_relatos": 7,
-  "acionar_itens": 0,
+  "acionar_itens": 1,
   "ja_avaliados": 0
  },
- "acionar": false,
- "acionar_motivo": "nada novo que acione (44 assuntos fora do feed, 7 pautas com relatos)",
- "acionar_itens": [],
+ "acionar": true,
+ "acionar_motivo": "pauta trump-159-locais-ira-rejeita-acordo: 4 veículos em 90 min depois da última atualização",
+ "acionar_itens": [
+  {
+   "tipo": "pauta",
+   "pid": "trump-159-locais-ira-rejeita-acordo",
+   "titulo": "Trump afirma que ataques ao Irã atingiram 159 locais em 27 províncias",
+   "n_fontes": 4,
+   "motivo": "pauta trump-159-locais-ira-rejeita-acordo: 4 veículos em 90 min depois da última atualização",
+   "acao": "atualiza: trump-159-locais-ira-rejeita-acordo",
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Trump afirma que ataques ao Irã atingiram 159 locais em 27 províncias",
+     "url": "https://jovempan.com.br/mundo/trump-afirma-que-ataques-ao-ira-atingiram-159-locais-em-27-provincias/",
+     "hora": "02/01 07h27",
+     "lide": "Bombardeio conjunto de EUA e Israel foi retomado nessa sexta-feira (1º) e provocou ameaça de retaliação por parte do país persa"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Trump diz ter atingido 159 locais no Irã; veja MAPA",
+     "url": "https://www.cnnbrasil.com.br/internacional/trump-diz-ter-atingido-159-locais-no-ira-veja-mapa/",
+     "hora": "02/01 07h23",
+     "lide": "Publicação acontece após as novas ofensivas americanas e israelenses contra Teerã"
+    },
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Trump divulga mapa com 159 locais atacados pelos EUA no Irã; veja",
+     "url": "https://revistaoeste.com/mundo/trump-divulga-mapa-com-159-locais-atacados-pelos-eua-no-ira-veja/",
+     "hora": "02/01 07h21",
+     "lide": "Entre os alvos, estão regiões da capital Teerã e cidades como Isfahan, Bushehr, Hamadan e Kermanshah"
+    }
+   ]
+  }
+ ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
@@ -50,6 +82,33 @@
    ],
    "n_fontes_90min": 3,
    "ultima_iso": "2027-01-02T07:22-03:00"
+  },
+  {
+   "assunto": "Manifestante joga tinta vermelha no quadro 'A Noite Estrelada', de Van Gogh, em Nova York",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "antag",
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Manifestante joga tinta vermelha no quadro 'A Noite Estrelada', de Van Gogh, em Nova York",
+     "url": "https://g1.globo.com/mundo/noticia/2027/01/02/manifestante-joga-tinta-vermelha-no-quadro-a-noite-estrelada-de-van-gogh-em-nova-york.ghtml",
+     "hora": "02/01 07h49"
+    },
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Manifestante anti-Israel joga tinta sobre quadro de Van Gogh",
+     "url": "https://oantagonista.com.br/mundo/manifestante-anti-israel-joga-tinta-sobre-quadro-de-van-gogh/",
+     "hora": "02/01 07h42"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2027-01-02T07:49-03:00"
   },
   {
    "assunto": "'Brasil gasta muito mais com beleza do que o PIB sugeriria', diz presidente da Unilever",
@@ -133,6 +192,26 @@
    "ultima_iso": "2027-01-02T06:55-03:00"
   },
   {
+   "assunto": "Após Trump levantar hipótese de morte, Irã diz que líder supremo está vivo",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Após Trump levantar hipótese de morte, Irã diz que líder supremo está vivo",
+     "url": "https://www.metropoles.com/mundo/apos-trump-sugerir-chance-de-morte-ira-diz-que-lider-supremo-esta-vivo",
+     "hora": "02/01 07h46"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-02T07:46-03:00"
+  },
+  {
    "assunto": "Assista ao Bom Dia Sábado",
    "secao": null,
    "n_fontes": 1,
@@ -213,6 +292,26 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2027-01-02T07:21-03:00"
+  },
+  {
+   "assunto": "Casos de síndrome respiratória aguda grave por covid aumentam",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "p360"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Casos de síndrome respiratória aguda grave por covid aumentam",
+     "url": "https://www.poder360.com.br/poder-saude/casos-de-sindrome-respiratoria-aguda-grave-por-covid-aumentam/",
+     "hora": "02/01 07h50"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-02T07:50-03:00"
   },
   {
    "assunto": "Chanceler chinês traça prioridades da política externa para 2027",
@@ -415,6 +514,46 @@
    "ultima_iso": "2027-01-02T06:50-03:00"
   },
   {
+   "assunto": "Idosa morre após ser arremessada de carro durante capotamento em Girau do Ponciano",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Idosa morre após ser arremessada de carro durante capotamento em Girau do Ponciano",
+     "url": "https://g1.globo.com/al/alagoas/noticia/2027/01/02/idosa-morre-apos-ser-arremessada-de-carro-durante-capotamento-em-girau-do-ponciano.ghtml",
+     "hora": "02/01 07h46"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-02T07:46-03:00"
+  },
+  {
+   "assunto": "Ilha aparece no meio do rio, dois vizinhos já discutem onde passa a cerca e descobrem que a água decide quem fica com a terra",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Ilha aparece no meio do rio, dois vizinhos já discutem onde passa a cerca e descobrem que a água decide quem fica com a terra",
+     "url": "https://oantagonista.com.br/ladooa/entretenimento/ilha-aparece-no-meio-do-rio-dois-vizinhos-ja-discutem-onde-passa-a-cerca-e-descobrem-que-a-agua-decide-quem-fica-com-a-terra/",
+     "hora": "02/01 07h43"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-02T07:43-03:00"
+  },
+  {
    "assunto": "Irã ameaça paralisar economia dos EUA “por muitos anos”",
    "secao": "mundo",
    "n_fontes": 1,
@@ -473,26 +612,6 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2027-01-02T07:00-03:00"
-  },
-  {
-   "assunto": "Manifestante anti-Israel joga tinta sobre quadro de Van Gogh",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "antag"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Manifestante anti-Israel joga tinta sobre quadro de Van Gogh",
-     "url": "https://oantagonista.com.br/mundo/manifestante-anti-israel-joga-tinta-sobre-quadro-de-van-gogh/",
-     "hora": "02/01 07h42"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T07:42-03:00"
   },
   {
    "assunto": "Maquiador de famosos é homem encontrado morto em frente a hospital em SP",
@@ -555,93 +674,19 @@
    "n_fontes_90min": 0,
    "ultima_iso": "2027-01-02T06:56-03:00",
    "lixo": true
-  },
-  {
-   "assunto": "Mercado imobiliário de São Paulo cresce quase sete vezes mais que o do Rio",
-   "secao": "economia",
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Mercado imobiliário de São Paulo cresce quase sete vezes mais que o do Rio",
-     "url": "https://oglobo.globo.com/blogs/ancelmo-gois/post/2027/01/mercado-imobiliario-de-sao-paulo-cresce-quase-sete-vezes-mais-que-o-do-rio.ghtml",
-     "hora": "02/01 07h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T07:00-03:00"
-  },
-  {
-   "assunto": "NBA: Wembanyama brilha e Spurs atropelam Wizards em primeiro jogo de 2027",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "NBA: Wembanyama brilha e Spurs atropelam Wizards em primeiro jogo de 2027",
-     "url": "https://www.metropoles.com/esportes/nba-wembanyama-brilha-e-spurs-atropelam-wizards-em-primeiro-jogo-de-2027",
-     "hora": "02/01 07h06"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T07:06-03:00"
-  },
-  {
-   "assunto": "NR-1: os riscos que passam a exigir atenção do RH",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "ex"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "NR-1: os riscos que passam a exigir atenção do RH",
-     "url": "https://exame.com/bussola/sindrome-de-estocolmo-e-outros-riscos-que-o-rh-precisara-monitorar-com-a-nova-nr-1/",
-     "hora": "02/01 07h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T07:00-03:00"
-  },
-  {
-   "assunto": "Nota 0: conteúdos incompletos na HBO Max.",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Nota 0: conteúdos incompletos na HBO Max.",
-     "url": "https://oglobo.globo.com/play/noticia/2027/01/02/nota-0-conteudos-incompletos-na-hbo-max.ghtml",
-     "hora": "02/01 06h43"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T06:43-03:00"
   }
  ],
  "em_pautas": {
   "trump-avalia-nova-rodada-ataques-ira": {
    "secao": "mundo",
-   "n_fontes": 8,
+   "n_fontes": 9,
    "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Líder supremo do Irã sobrevive a ataques de EUA e Israel, diz jornal",
+     "url": "https://jovempan.com.br/mundo/lider-supremo-do-ira-sobrevive-a-ataques-de-eua-e-israel-diz-jornal/",
+     "hora": "02/01 07h50"
+    },
     {
      "veiculo": "g1",
      "titulo": "SIGA: EUA e Israel retomam ataques de larga escala contra o Irã",
@@ -659,12 +704,6 @@
      "titulo": "Presidente do Irã acusa EUA e Israel de tentarem ‘subjugar o país’ após novos ataques",
      "url": "https://www.estadao.com.br/internacional/presidente-do-ira-acusa-eua-e-israel-de-tentarem-subjugar-o-pais-apos-novos-ataques-npr/",
      "hora": "02/01 07h13"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Novos ataques dos EUA contra o Irã deixam ao menos oito mortos",
-     "url": "https://www.metropoles.com/mundo/ira-mortes-apos-novos-ataques-dos-eua-e-israel",
-     "hora": "02/01 07h11"
     }
    ]
   },
@@ -683,6 +722,12 @@
      "titulo": "Irã diz à CNN que ataques visam “desviar a atenção” de fracassos de Trump",
      "url": "https://www.cnnbrasil.com.br/internacional/ira-diz-a-cnn-que-ataques-visam-desviar-a-atencao-de-fracassos-de-trump/",
      "hora": "02/01 06h48"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Trump diz ter atingido 159 locais no Irã; veja MAPA",
+     "url": "https://www.cnnbrasil.com.br/internacional/trump-diz-ter-atingido-159-locais-no-ira-veja-mapa/",
+     "hora": "02/01 07h23"
     },
     {
      "veiculo": "Revista Oeste",
@@ -715,27 +760,39 @@
      "hora": "02/01 07h19"
     }
    ]
+  },
+  "cuba-diaz-canel-inferno-invasao-eua": {
+   "secao": "mundo",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "EUA dizem que Cuba depende da China para desenvolver drones",
+     "url": "https://www.poder360.com.br/poder-internacional/eua-dizem-que-cuba-depende-da-china-para-desenvolver-drones/",
+     "hora": "02/01 07h43"
+    }
+   ]
   }
  },
  "novos_relatos": {
-  "esplanada-fechada-posse-lula-ate-6-janeiro": {
+  "cuba-diaz-canel-inferno-invasao-eua": {
    "n": 1,
    "n_fontes": 1,
    "fontes": [
-    "met"
+    "p360"
    ],
    "n_fontes_90min": 1,
-   "ultima": "02/01 04h30",
-   "ultima_iso": "2027-01-02T04:30-03:00",
-   "pauta_atualizada_em": "2027-01-01T18:50-03:00",
-   "horas_sem_atualizar": 12.9,
-   "principal": false,
+   "ultima": "02/01 07h43",
+   "ultima_iso": "2027-01-02T07:43-03:00",
+   "pauta_atualizada_em": "2027-01-01T21:48-03:00",
+   "horas_sem_atualizar": 10.1,
+   "principal": true,
    "manchetes": [
     {
-     "veiculo": "Metrópoles",
-     "titulo": "Flores, telões, comes e bebes: os bastidores da posse de Lula no Planalto",
-     "url": "https://www.metropoles.com/brasil/flores-teloes-comes-e-bebes-os-bastidores-da-posse-de-lula-no-planalto",
-     "hora": "02/01 04h30"
+     "veiculo": "Poder360",
+     "titulo": "EUA dizem que Cuba depende da China para desenvolver drones",
+     "url": "https://www.poder360.com.br/poder-internacional/eua-dizem-que-cuba-depende-da-china-para-desenvolver-drones/",
+     "hora": "02/01 07h43"
     }
    ]
   },
@@ -750,7 +807,7 @@
    "ultima": "02/01 07h33",
    "ultima_iso": "2027-01-02T07:33-03:00",
    "pauta_atualizada_em": "2027-01-02T06:42-03:00",
-   "horas_sem_atualizar": 1.0,
+   "horas_sem_atualizar": 1.2,
    "principal": true,
    "manchetes": [
     {
@@ -777,7 +834,7 @@
    "ultima": "02/01 03h30",
    "ultima_iso": "2027-01-02T03:30-03:00",
    "pauta_atualizada_em": "2027-01-01T14:42-03:00",
-   "horas_sem_atualizar": 17.0,
+   "horas_sem_atualizar": 17.2,
    "principal": false,
    "manchetes": [
     {
@@ -798,7 +855,7 @@
    "ultima": "02/01 07h19",
    "ultima_iso": "2027-01-02T07:19-03:00",
    "pauta_atualizada_em": "2027-01-01T23:47-03:00",
-   "horas_sem_atualizar": 7.9,
+   "horas_sem_atualizar": 8.1,
    "principal": false,
    "manchetes": [
     {
@@ -820,7 +877,7 @@
    "ultima": "02/01 07h05",
    "ultima_iso": "2027-01-02T07:05-03:00",
    "pauta_atualizada_em": "2027-01-02T05:30-03:00",
-   "horas_sem_atualizar": 2.2,
+   "horas_sem_atualizar": 2.4,
    "principal": true,
    "manchetes": [
     {
@@ -838,18 +895,19 @@
    ]
   },
   "trump-159-locais-ira-rejeita-acordo": {
-   "n": 3,
-   "n_fontes": 3,
+   "n": 4,
+   "n_fontes": 4,
    "fontes": [
+    "cnn",
     "jp",
     "met",
     "oeste"
    ],
-   "n_fontes_90min": 3,
+   "n_fontes_90min": 4,
    "ultima": "02/01 07h27",
    "ultima_iso": "2027-01-02T07:27-03:00",
    "pauta_atualizada_em": "2027-01-02T06:32-03:00",
-   "horas_sem_atualizar": 1.2,
+   "horas_sem_atualizar": 1.4,
    "principal": true,
    "manchetes": [
     {
@@ -857,6 +915,12 @@
      "titulo": "Trump afirma que ataques ao Irã atingiram 159 locais em 27 províncias",
      "url": "https://jovempan.com.br/mundo/trump-afirma-que-ataques-ao-ira-atingiram-159-locais-em-27-provincias/",
      "hora": "02/01 07h27"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Trump diz ter atingido 159 locais no Irã; veja MAPA",
+     "url": "https://www.cnnbrasil.com.br/internacional/trump-diz-ter-atingido-159-locais-no-ira-veja-mapa/",
+     "hora": "02/01 07h23"
     },
     {
      "veiculo": "Revista Oeste",
@@ -882,7 +946,7 @@
    "ultima": "02/01 05h00",
    "ultima_iso": "2027-01-02T05:00-03:00",
    "pauta_atualizada_em": "2027-01-02T05:00-03:00",
-   "horas_sem_atualizar": 2.7,
+   "horas_sem_atualizar": 2.9,
    "principal": false,
    "manchetes": [
     {
@@ -1199,18 +1263,37 @@
      "hora": "02/01 07h01"
     }
    ]
+  },
+  {
+   "assunto": "Manifestante joga tinta vermelha no quadro 'A Noite Estrelada', de Van Gogh, em Nova York",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Manifestante joga tinta vermelha no quadro 'A Noite Estrelada', de Van Gogh, em Nova York",
+     "url": "https://g1.globo.com/mundo/noticia/2027/01/02/manifestante-joga-tinta-vermelha-no-quadro-a-noite-estrelada-de-van-gogh-em-nova-york.ghtml",
+     "hora": "02/01 07h49"
+    },
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Manifestante anti-Israel joga tinta sobre quadro de Van Gogh",
+     "url": "https://oantagonista.com.br/mundo/manifestante-anti-israel-joga-tinta-sobre-quadro-de-van-gogh/",
+     "hora": "02/01 07h42"
+    }
+   ]
   }
  ],
  "ultima_rodada": "2027-01-02T07:13-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
-  "CNN Brasil": "ok: 60 itens, 54 nas últimas 10 h",
+  "CNN Brasil": "ok: 60 itens, 53 nas últimas 10 h",
   "Agência Brasil": "ok: 10 itens, 0 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
   "g1 Política": "ok: 100 itens, 2 nas últimas 10 h",
-  "g1 Economia": "ok: 100 itens, 2 nas últimas 10 h",
-  "g1 Mundo": "ok: 100 itens, 13 nas últimas 10 h",
+  "g1 Economia": "ok: 100 itens, 3 nas últimas 10 h",
+  "g1 Mundo": "ok: 100 itens, 14 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 1 nas últimas 10 h",
   "ge": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
   "Folha Poder": "ok: 100 itens, 3 nas últimas 10 h",
@@ -1226,15 +1309,15 @@
   "Estadão Política": "ok: 20 itens, 3 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 2 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 1 nas últimas 10 h",
-  "Estadão Internacional": "ok: 20 itens, 10 nas últimas 10 h",
-  "O Globo": "ok: 100 itens, 75 nas últimas 10 h",
+  "Estadão Internacional": "ok: 20 itens, 9 nas últimas 10 h",
+  "O Globo": "ok: 100 itens, 76 nas últimas 10 h",
   "Valor Econômico": "ok: 100 itens, 6 nas últimas 10 h",
-  "Exame": "ok: 25 itens, 6 nas últimas 10 h",
+  "Exame": "ok: 25 itens, 5 nas últimas 10 h",
   "Veja": "ok: 20 itens, 7 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 2 nas últimas 10 h",
   "DW Brasil": "ok: 56 itens, 1 nas últimas 10 h",
   "Gazeta do Povo República": "ok: 28 itens, 0 nas últimas 10 h",
-  "Gazeta do Povo Economia": "ok: 24 itens, 2 nas últimas 10 h",
+  "Gazeta do Povo Economia": "ok: 24 itens, 1 nas últimas 10 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 10 h",
   "Jovem Pan": "ok: 10 itens, 6 nas últimas 10 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
