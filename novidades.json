@@ -1,759 +1,165 @@
 {
- "gerado": "2027-01-02T06:49-03:00",
- "desde": "2027-01-01T20:39-03:00",
- "feed_atualizado_em": "2027-01-02T00:14:00-03:00",
+ "gerado": "2027-01-02T07:00-03:00",
+ "desde": "2027-01-02T06:42-03:00",
+ "feed_atualizado_em": "2027-01-02T06:59:00-03:00",
  "resumo": {
-  "manchetes": 429,
-  "assuntos_novos_relevantes": 8,
-  "assuntos_novos": 253,
-  "pautas_com_novidade": 3,
+  "manchetes": 17,
+  "assuntos_novos_relevantes": 0,
+  "assuntos_novos": 13,
+  "pautas_com_novidade": 1,
   "pautas_com_novidade_3_fontes": 1,
-  "pautas_com_relatos": 4,
-  "acionar_itens": 1,
-  "ja_avaliados": 1
+  "pautas_com_relatos": 6,
+  "acionar_itens": 0,
+  "ja_avaliados": 0
  },
- "acionar": true,
- "acionar_motivo": "pauta principal trump-avalia-nova-rodada-ataques-ira sem atualização há 9 h e 5 veículos com relatos novos",
- "acionar_itens": [
-  {
-   "tipo": "pauta",
-   "pid": "trump-avalia-nova-rodada-ataques-ira",
-   "titulo": "China condena ofensiva e Alemanha convoca conselho de segurança; veja reações aos ataques dos EUA e de Israel contra o Irã",
-   "n_fontes": 5,
-   "motivo": "pauta principal trump-avalia-nova-rodada-ataques-ira sem atualização há 9 h e 5 veículos com relatos novos",
-   "acao": "atualiza: trump-avalia-nova-rodada-ataques-ira",
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "China condena ofensiva e Alemanha convoca conselho de segurança; veja reações aos ataques dos EUA e de Israel contra o Irã",
-     "url": "https://oglobo.globo.com/mundo/noticia/2027/01/02/china-condena-ofensiva-e-alemanha-convoca-conselho-de-seguranca-veja-reacoes-aos-ataques-dos-eua-e-de-israel-contra-o-ira.ghtml",
-     "hora": "02/01 06h42",
-     "lide": "Retomada dos bombardeios americanos e israelenses mobiliza a comunidade internacional; países do Oriente Médio são alvos de ofensiva iraniana em retaliação"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "SIGA: EUA e Israel retomam ataques de larga escala contra o Irã",
-     "url": "https://g1.globo.com/mundo/ao-vivo/eua-ataque-ira.ghtml",
-     "hora": "02/01 06h40",
-     "lide": "Teerã e demais cidades iranianas registraram bombardeio. O regime iraniano respondeu lançando mísseis contra Israel e atacando os países vizinhos no Oriente Médio."
-    },
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "O que diz o relatório de inteligência dos EUA para legitimar a ofensiva contra o Irã",
-     "url": "https://www.infomoney.com.br/mundo/casa-branca-relatorio-inteligencia-operacoes-ira/",
-     "hora": "02/01 04h15",
-     "lide": "Casa Branca divulga relatório desclassificado que acusa o Irã de ampliar operações terroristas no mundo e modela efeitos de armas químicas em Tel Aviv"
-    }
-   ]
-  }
- ],
+ "acionar": false,
+ "acionar_motivo": "nada novo que acione (13 assuntos fora do feed, 6 pautas com relatos)",
+ "acionar_itens": [],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "EUA usam 'mãe de todas as bombas' pela 1ª vez no Irã; veja vídeo",
+   "assunto": "Aeroportos de Dubai cancelam voos depois de ataques ao Irã",
    "secao": "mundo",
-   "n_fontes": 6,
+   "n_fontes": 1,
    "fontes": [
-    "cnn",
-    "dw",
-    "estadao",
-    "folha",
     "oeste"
    ],
    "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "Folha Mundo",
-     "titulo": "EUA usam 'mãe de todas as bombas' pela 1ª vez no Irã; veja vídeo",
-     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2027/01/eua-usaram-mae-de-todas-as-bombas-pela-1a-vez-no-ira-dizem-militares.shtml",
-     "hora": "01/01 23h45"
-    },
-    {
-     "veiculo": "DW Brasil",
-     "titulo": "EUA lançam \"mãe de todas as bombas\" no Irã",
-     "url": "https://www.dw.com/pt-br/eua-lançam-mãe-de-todas-as-bombas-no-irã/a-80334286?maca=bra-rss-br-all-1030-rdf",
-     "hora": "01/01 23h16"
-    },
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "EUA lançam ‘mãe de todas as bombas’ contra o Irã",
-     "url": "https://revistaoeste.com/mundo/eua-lancam-mae-de-todas-as-bombas-contra-o-ira/",
-     "hora": "01/01 23h02"
-    },
-    {
-     "veiculo": "Estadão Internacional",
-     "titulo": "EUA usaram ‘mãe de todas as bombas’ em ataque ao Irã",
-     "url": "https://www.estadao.com.br/internacional/eua-usaram-mae-de-todas-as-bombas-em-ataque-ao-ira/",
-     "hora": "01/01 22h52"
-    },
-    {
-     "veiculo": "g1 Mundo",
-     "titulo": "EUA usam 'mãe de todas as bombas' contra o Irã; veja VÍDEO do ataque e conheça a arma",
-     "url": "https://g1.globo.com/mundo/noticia/2027/01/01/eua-usam-mae-de-todas-as-bombas-contra-o-ira-saiba-detalhes-sobre-a-arma.ghtml",
-     "hora": "01/01 23h47"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Ministério das Relações Exteriores do Irã diz que ataque dos EUA é “violação flagrante” da Carta da ONU",
-     "url": "https://www.cnnbrasil.com.br/internacional/ministerio-das-relacoes-exteriores-do-ira-diz-que-ataque-dos-eua-e-violacao-flagrante-da-carta-da-onu/",
-     "hora": "01/01 23h40"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Diplomatas iranianos na ONU classificam ataques EUA-Israel como “flagrante violação do direito internacional”",
-     "url": "https://www.cnnbrasil.com.br/internacional/diplomatas-iranianos-na-onu-classificam-ataques-eua-israel-como-flagrante-violacao-do-direito-internacional/",
-     "hora": "01/01 21h58"
-    }
-   ],
-   "n_fontes_90min": 5,
-   "ultima_iso": "2027-01-01T23:45-03:00"
-  },
-  {
-   "assunto": "Agência nuclear da ONU busca informações após ataque a instalação no Irã",
-   "secao": "mundo",
-   "n_fontes": 5,
-   "fontes": [
-    "cnn",
-    "estadao",
-    "g1",
-    "oeste"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Agência nuclear da ONU busca informações após ataque a instalação no Irã",
-     "url": "https://g1.globo.com/mundo/noticia/2027/01/02/agencia-nuclear-da-onu-monitora-situacao-apos-ataque-a-instalacao-no-ira.ghtml",
-     "hora": "02/01 03h23"
-    },
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Ataque ao Irã: agência anuncia morte de integrante da cúpula do regime",
-     "url": "https://revistaoeste.com/mundo/ataque-ao-ira-agencia-anuncia-morte-de-integrante-da-cupula-do-regime/",
-     "hora": "02/01 00h12"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Ex-negociador nuclear do Irã é morto em ataque, diz mídia iraniana",
-     "url": "https://www.cnnbrasil.com.br/internacional/ex-negociador-nuclear-do-ira-e-morto-em-ataque-diz-midia-iraniana/",
-     "hora": "01/01 23h13"
-    },
-    {
-     "veiculo": "Estadão Internacional",
-     "titulo": "Eisenkot diz que ataque ao Irã foi contra sua capacidade nuclear e não busca mudança de regime",
-     "url": "https://www.estadao.com.br/internacional/eisenkot-diz-que-ataque-ao-ira-foi-contra-sua-capacidade-nuclear-e-nao-busca-mudanca-de-regime/",
-     "hora": "01/01 22h26"
-    },
-    {
-     "veiculo": "Folha Mundo",
-     "titulo": "O que é a 'Montanha da Picareta', instalação nuclear iraniana que Trump ameaça atacar",
-     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2027/01/o-que-e-a-montanha-da-picareta-instalacao-nuclear-iraniana-que-trump-ameaca-atacar.shtml",
-     "hora": "02/01 00h40"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2027-01-02T03:23-03:00"
-  },
-  {
-   "assunto": "Embaixada dos Estados Unidos na Arábia Saudita é atingida por drones",
-   "secao": "mundo",
-   "n_fontes": 4,
-   "fontes": [
-    "cnn",
-    "estadao",
-    "g1",
-    "oglobo"
-   ],
-   "ja_e_breve": true,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Embaixada dos Estados Unidos na Arábia Saudita é atingida por drones",
-     "url": "https://oglobo.globo.com/mundo/noticia/2027/01/02/embaixada-dos-estados-unidos-na-arabia-saudita-e-atingida-por-drones.ghtml",
-     "hora": "02/01 05h21"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Embaixadas dos EUA no Iraque e na Arábia Saudita são alvos de ataques com drones, dizem agências",
-     "url": "https://g1.globo.com/mundo/noticia/2027/01/02/embaixadas-dos-eua-no-iraque-e-na-arabia-saudita-sao-alvos-de-ataques-com-drones-dizem-agencias.ghtml",
-     "hora": "02/01 05h02"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Arábia Saudita, Emirados Árabes Unidos e Kuwait respondem a ataques aéreos",
-     "url": "https://www.cnnbrasil.com.br/noticias/arabia-saudita-emirados-arabes-unidos-e-kuwait-respondem-a-ataques-aereos/",
-     "hora": "01/01 23h08"
-    },
-    {
-     "veiculo": "Estadão Internacional",
-     "titulo": "Explosões são ouvidas em Dubai após Irã prometer retaliação; Arábia Saudita e Kuwait relatam mísseis",
-     "url": "https://www.estadao.com.br/internacional/explosoes-sao-ouvidas-em-dubai-apos-ira-falar-que-retaliacao-nao-tera-limites-npr/",
-     "hora": "01/01 21h39"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2027-01-02T05:21-03:00",
-   "pid_provavel": "trump-avalia-nova-rodada-ataques-ira"
-  },
-  {
-   "assunto": "Guerra dos EUA contra Irã dura 10 meses e tem ao menos 3.600 mortos",
-   "secao": "mundo",
-   "n_fontes": 3,
-   "fontes": [
-    "cnn",
-    "im",
-    "p360"
-   ],
-   "ja_e_breve": true,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "Poder360",
-     "titulo": "Guerra dos EUA contra Irã dura 10 meses e tem ao menos 3.600 mortos",
-     "url": "https://www.poder360.com.br/poder-internacional/guerra-dos-eua-contra-ira-dura-10-meses-e-tem-ao-menos-3-600-mortos/",
-     "hora": "02/01 06h00"
-    },
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "O que diz o relatório de inteligência dos EUA para legitimar a ofensiva contra o Irã",
-     "url": "https://www.infomoney.com.br/mundo/casa-branca-relatorio-inteligencia-operacoes-ira/",
-     "hora": "02/01 04h15"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Relatório de inteligência dos EUA indica que Irã continua a aprimorar meios para promover guerra química e biológica",
-     "url": "https://www.cnnbrasil.com.br/internacional/relatorio-de-inteligencia-dos-eua-indica-que-ira-continua-a-aprimorar-meios-para-promover-guerra-quimica-e-biologica/",
-     "hora": "02/01 00h13"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T06:00-03:00",
-   "pid_provavel": "trump-avalia-nova-rodada-ataques-ira"
-  },
-  {
-   "assunto": "Israel detecta lançamento de mísseis do Irã e aciona defesa aérea",
-   "secao": "mundo",
-   "n_fontes": 3,
-   "fontes": [
-    "oeste",
-    "oglobo",
-    "veja"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
+   "relevante": false,
    "manchetes": [
     {
      "veiculo": "Revista Oeste",
-     "titulo": "Israel detecta lançamento de mísseis do Irã e aciona defesa aérea",
-     "url": "https://revistaoeste.com/mundo/israel-detecta-lancamento-de-misseis-do-ira-e-aciona-defesa-aerea/",
-     "hora": "01/01 22h47"
-    },
-    {
-     "veiculo": "Veja",
-     "titulo": "Irã responde a ataque lançando mísseis contra Jerusalém; Israel fecha espaço aéreo",
-     "url": "https://veja.abril.com.br/mundo/ira-responde-a-ataque-lancando-misseis-contra-jerusalem-israel-fecha-espaco-aereo/",
-     "hora": "01/01 22h28"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Irã responde ataque com mísseis contra Jerusalém",
-     "url": "https://oglobo.globo.com/mundo/noticia/2027/01/01/ira-responde-ataque-com-misseis-contra-jerusalem.ghtml",
-     "hora": "01/01 20h47"
+     "titulo": "Aeroportos de Dubai cancelam voos depois de ataques ao Irã",
+     "url": "https://revistaoeste.com/mundo/aeroportos-de-dubai-registram-cancelamentos-de-voos-depois-de-ataques-ao-ira/",
+     "hora": "02/01 06h57"
     }
    ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2027-01-01T22:47-03:00",
-   "pid_provavel": "trump-avalia-nova-rodada-ataques-ira"
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-02T06:57-03:00"
   },
   {
-   "assunto": "Líder democrata promete mobilizar Senado para barrar guerra com o Irã",
-   "secao": "mundo",
-   "n_fontes": 3,
-   "fontes": [
-    "folha",
-    "jp",
-    "oglobo"
-   ],
-   "ja_e_breve": true,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "Folha Mundo",
-     "titulo": "Líder democrata promete mobilizar Senado para barrar guerra com o Irã",
-     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2027/01/lider-democrata-promete-mobilizar-senado-para-barrar-guerra-com-o-ira.shtml",
-     "hora": "01/01 22h34"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Líder dos democratas diz que Senado usará todos os instrumentos constitucionais para encerrar a guerra com o Irã",
-     "url": "https://oglobo.globo.com/mundo/noticia/2027/01/01/lider-dos-democratas-diz-que-senado-usara-todos-os-instrumentos-constitucionais-para-encerrar-a-guerra-com-o-ira.ghtml",
-     "hora": "01/01 21h31"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Democratas prometem agir para encerrar guerra no Irã na próxima semana",
-     "url": "https://jovempan.com.br/mundo/democratas-prometem-agir-para-encerrar-guerra-no-ira-na-proxima-semana/",
-     "hora": "01/01 20h47"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2027-01-01T22:34-03:00"
-  },
-  {
-   "assunto": "Concursos públicos no Amazonas: veja editais previstos e vagas para 2027",
+   "assunto": "Assista ao Bom Dia Sábado",
    "secao": null,
-   "n_fontes": 2,
+   "n_fontes": 1,
    "fontes": [
-    "g1",
-    "oglobo"
+    "g1"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
      "veiculo": "g1",
-     "titulo": "Concursos públicos no Amazonas: veja editais previstos e vagas para 2027",
-     "url": "https://g1.globo.com/am/amazonas/noticia/2027/01/02/concursos-publicos-no-amazonas-veja-editais-previstos-e-vagas-para-2027.ghtml",
-     "hora": "02/01 05h00"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Concursos públicos 2027: veja editais publicados, provas previstas e seleções esperadas",
-     "url": "https://oglobo.globo.com/economia/concurso-publico/noticia/2027/01/02/concursos-publicos-2027-veja-editais-publicados-provas-previstas-e-selecoes-esperadas.ghtml",
-     "hora": "02/01 04h00"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2027-01-02T05:00-03:00"
-  },
-  {
-   "assunto": "Copinha 2027 começa neste sábado (2); veja jogos do dia",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "cnn",
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Copinha 2027 começa neste sábado (2); veja jogos do dia",
-     "url": "https://www.cnnbrasil.com.br/esportes/futebol/copinha-2027-comeca-neste-sabado-2-veja-jogos-do-dia/",
-     "hora": "02/01 05h00"
-    },
-    {
-     "veiculo": "ge",
-     "titulo": "Copinha 2027 começa neste sábado com quatro jogos; veja tudo sobre o torneio",
-     "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/copa-sp-de-futebol-junior/noticia/2027/01/02/copinha-2027-comeca-neste-sabado-com-quatro-jogos-veja-tudo-sobre-o-torneio.ghtml",
-     "hora": "02/01 00h01"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T05:00-03:00"
-  },
-  {
-   "assunto": "Frente fria chega e traz risco de pancadas de chuva para o primeiro fim de semana de 2027 no Vale do Paraíba e região",
-   "secao": "brasil",
-   "n_fontes": 2,
-   "fontes": [
-    "g1",
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Frente fria chega e traz risco de pancadas de chuva para o primeiro fim de semana de 2027 no Vale do Paraíba e região",
-     "url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2027/01/02/frente-fria-chega-e-traz-risco-de-pancadas-de-chuva-para-o-primeiro-fim-de-semana-de-2027-no-vale-do-paraiba-e-regiao.ghtml",
-     "hora": "02/01 06h00"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Rio, SP e MG tem alerta de tempestade no primeiro fim de semana do ano; veja a previsão para todo o Brasil",
-     "url": "https://oglobo.globo.com/blogs/clima-extremo/post/2027/01/rio-sp-e-mg-tem-alerta-de-tempestade-no-primeiro-fim-de-semana-do-ano-veja-a-previsao-para-todo-o-brasil.ghtml",
-     "hora": "02/01 00h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T06:00-03:00"
-  },
-  {
-   "assunto": "Governo estima R$ 495,6 bilhões para programas sociais em 2027",
-   "secao": "politica",
-   "n_fontes": 2,
-   "fontes": [
-    "g1",
-    "p360"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Poder360",
-     "titulo": "Governo estima R$ 495,6 bilhões para programas sociais em 2027",
-     "url": "https://www.poder360.com.br/poder-economia/governo-estima-r-4956-bilhoes-para-programas-sociais-em-2027/",
-     "hora": "02/01 06h00"
-    },
-    {
-     "veiculo": "Poder360",
-     "titulo": "Governo mira superavit de R$ 73 bilhões em 2027",
-     "url": "https://www.poder360.com.br/poder-economia/governo-mira-superavit-de-r-73-bilhoes-em-2027/",
-     "hora": "02/01 06h00"
-    },
-    {
-     "veiculo": "g1 Política",
-     "titulo": "Governo paga R$ 46,1 bilhões em emendas parlamentares em 2026; valor é recorde",
-     "url": "https://g1.globo.com/politica/noticia/2027/01/02/governo-paga-r-461-bilhoes-em-emendas-parlamentares-em-2026-valor-e-recorde.ghtml",
-     "hora": "02/01 00h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T06:00-03:00"
-  },
-  {
-   "assunto": "Guerra no Irã se intensifica com ataques no Golfo e ameaças ao transporte de petróleo",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "fontes": [
-    "cnn",
-    "folha"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Mundo",
-     "titulo": "Guerra no Irã se intensifica com ataques no Golfo e ameaças ao transporte de petróleo",
-     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2027/01/guerra-no-ira-se-intensifica-com-ataques-no-golfo-e-ameacas-ao-transporte-de-petroleo.shtml",
-     "hora": "02/01 06h40"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Ataques ao Irã ameaçam provocar novo salto do petróleo, além de “ciclo de hostilidades crescentes em toda região”, dizem analistas",
-     "url": "https://www.cnnbrasil.com.br/economia/money/mercado/ataques-ao-ira-ameacam-provocar-novo-salto-do-petroleo-alem-de-ciclo-de-hostilidades-crescentes-em-toda-regiao-dizem-analistas/",
-     "hora": "01/01 23h26"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T06:40-03:00"
-  },
-  {
-   "assunto": "Horóscopo 2027: confira a previsão de hoje (2/1) para seu signo",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "met",
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Horóscopo 2027: confira a previsão de hoje (2/1) para seu signo",
-     "url": "https://www.metropoles.com/vida-e-estilo/horoscopo/horoscopo-2027-confira-a-previsao-de-hoje-2-1-para-seu-signo",
-     "hora": "02/01 02h00"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Horóscopo de hoje: veja previsão para seu signo no dia 02/01",
-     "url": "https://oglobo.globo.com/cultura/horoscopo/noticia/2027/01/02/horoscopo-de-hoje-veja-previsao-para-seu-signo-no-dia-0201.ghtml",
-     "hora": "02/01 00h01"
+     "titulo": "Assista ao Bom Dia Sábado",
+     "url": "https://g1.globo.com/ba/bahia/ao-vivo/assista-aos-telejornais-da-tv-bahia.ghtml",
+     "hora": "02/01 06h43"
     }
    ],
    "n_fontes_90min": 0,
-   "ultima_iso": "2027-01-02T02:00-03:00",
+   "ultima_iso": "2027-01-02T06:43-03:00",
    "lixo": true
   },
   {
-   "assunto": "Israel fecha espaço aéreo após ataques ao Irã e suspende voos no país",
+   "assunto": "Brasil amplia mercados para o agro na África e na América Central",
    "secao": "mundo",
-   "n_fontes": 3,
-   "fontes": [
-    "cnn",
-    "folha"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Mundo",
-     "titulo": "Israel fecha espaço aéreo após ataques ao Irã e suspende voos no país",
-     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2027/01/israel-fecha-espaco-aereo-apos-ataques-ao-ira-e-suspende-voos-no-pais.shtml",
-     "hora": "01/01 21h47"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Espaço aéreo do Irã está fechado e hospitais operam em alerta máximo",
-     "url": "https://www.cnnbrasil.com.br/internacional/espaco-aereo-do-ira-esta-fechado-e-hospitais-operam-em-alerta-maximo/",
-     "hora": "01/01 20h56"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Premiê britânico pediu a Trump que buscasse alternativas aos ataques contra o Irã",
-     "url": "https://jovempan.com.br/mundo/premie-britanico-diz-a-trump-que-e-preciso-considerar-todas-as-alternativas-a-acao-militar-no-ira/",
-     "hora": "01/01 20h50"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2027-01-01T21:47-03:00"
-  },
-  {
-   "assunto": "Lula deve um aceno à base",
-   "secao": "politica",
-   "n_fontes": 2,
-   "fontes": [
-    "estadao",
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Lula deve um aceno à base",
-     "url": "https://oglobo.globo.com/opiniao/flavia-oliveira/coluna/2027/01/lula-deve-um-aceno-a-base.ghtml",
-     "hora": "02/01 00h05"
-    },
-    {
-     "veiculo": "Estadão Política",
-     "titulo": "Janones sai em defesa de Lula: ‘Ninguém deve nada a ninguém’",
-     "url": "https://www.estadao.com.br/politica/janones-sai-em-defesa-de-lula-ninguem-deve-nada-a-ninguem/",
-     "hora": "01/01 21h45"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T00:05-03:00"
-  },
-  {
-   "assunto": "Líderes do Reino Unido e da Arábia Saudita tentaram convencer Trump a não retomar guerra com o Irã",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "fontes": [
-    "cnn",
-    "estadao"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Estadão Internacional",
-     "titulo": "Líderes do Reino Unido e da Arábia Saudita tentaram convencer Trump a não retomar guerra com o Irã",
-     "url": "https://www.estadao.com.br/internacional/lideres-do-reino-unido-e-da-arabia-saudita-tentaram-convencer-trump-a-nao-retomar-guerra-com-o-ira/",
-     "hora": "01/01 21h28"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Trump tomou decisão de retomar guerra com Irã na véspera do Ano Novo, dizem fontes",
-     "url": "https://www.cnnbrasil.com.br/internacional/trump-decidiu-retomar-guerra-com-ira-na-vespera-do-ano-novo-dizem-fontes/",
-     "hora": "01/01 21h03"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Guerra contra o Irã dividiu os principais assessores de Trump; entenda",
-     "url": "https://www.cnnbrasil.com.br/internacional/guerra-contra-o-ira-dividiu-os-principais-assessores-de-trump-entenda/",
-     "hora": "01/01 21h00"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2027-01-01T21:28-03:00"
-  },
-  {
-   "assunto": "Países do Golfo relatam interceptações enquanto Irã afirma ter atacado instalações militares dos EUA",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "fontes": [
-    "cnn",
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Países do Golfo relatam interceptações enquanto Irã afirma ter atacado instalações militares dos EUA",
-     "url": "https://www.cnnbrasil.com.br/internacional/paises-do-golfo-relatam-interceptacoes-enquanto-ira-afirma-ter-atacado-instalacoes-militares-dos-eua/",
-     "hora": "02/01 02h25"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Cuba admite fabricar drones militares em instalações alvos dos EUA, mas nega ameaça",
-     "url": "https://oglobo.globo.com/mundo/noticia/2027/01/01/cuba-admite-fabricar-drones-militares-em-instalacoes-alvos-dos-eua-mas-nega-ameaca.ghtml",
-     "hora": "01/01 23h13"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "EUA têm como alvo instalações químicas e nucleares no Irã; drones e mísseis também são destruídos",
-     "url": "https://www.cnnbrasil.com.br/internacional/eua-tem-como-alvo-instalacoes-quimicas-e-nucleares-alem-de-instalacoes-relacionadas-a-drones-e-misseis-no-ira/",
-     "hora": "01/01 21h33"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T02:25-03:00",
-   "pid_provavel": "trump-investigacoes-federais-cuba-lei-guerra-fria"
-  },
-  {
-   "assunto": "Trump publica mapa de ataques ao Irã, com 159 locais atingidos",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "fontes": [
-    "g1",
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Trump publica mapa de ataques ao Irã, com 159 locais atingidos",
-     "url": "https://www.metropoles.com/mundo/trump-publica-mapa-de-ataques-ao-ira-com-159-locais-atingidos",
-     "hora": "02/01 06h32"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Trump diz ter atingido 159 locais no Irã; veja MAPA",
-     "url": "https://g1.globo.com/mundo/noticia/2027/01/02/trump-diz-ter-atingido-159-locais-ira-mapa.ghtml",
-     "hora": "02/01 05h57"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2027-01-02T06:32-03:00"
-  },
-  {
-   "assunto": "Trump rechaça acordo com Irã: ‘Dei todas as oportunidades a eles’",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "fontes": [
-    "estadao",
-    "oeste"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Trump rechaça acordo com Irã: ‘Dei todas as oportunidades a eles’",
-     "url": "https://revistaoeste.com/mundo/trump-rechaca-acordo-com-ira-dei-todas-as-oportunidades-a-eles/",
-     "hora": "02/01 06h23"
-    },
-    {
-     "veiculo": "Estadão Internacional",
-     "titulo": "Em entrevista, Trump diz que quer vitória sobre o Irã, não um acordo: ‘Dei todas as oportunidades’",
-     "url": "https://www.estadao.com.br/internacional/entrevista-trump-ira-npr/",
-     "hora": "02/01 02h49"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T06:23-03:00"
-  },
-  {
-   "assunto": "'Cadê meu filho?': primo relata as últimas palavras de Diógenes após pular no mar à procura do bebê e sumir ao ser atingido por onda",
-   "secao": null,
    "n_fontes": 1,
    "fontes": [
-    "g1"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "'Cadê meu filho?': primo relata as últimas palavras de Diógenes após pular no mar à procura do bebê e sumir ao ser atingido por onda",
-     "url": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2027/01/02/cade-meu-filho-primo-relata-as-ultimas-palavras-de-diogenes-apos-pular-no-mar-a-procura-do-bebe-e-sumir-ao-ser-atingido-por-onda.ghtml",
-     "hora": "02/01 03h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T03:00-03:00"
-  },
-  {
-   "assunto": "'Compensar' festas com dietas severas pode causar fadiga, dores de cabeça e desidratação, alertam nutricionistas",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
+    "p360"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "O Globo",
-     "titulo": "'Compensar' festas com dietas severas pode causar fadiga, dores de cabeça e desidratação, alertam nutricionistas",
-     "url": "https://oglobo.globo.com/saude/noticia/2027/01/02/compensar-festas-com-dietas-severas-pode-causar-fadiga-dores-de-cabeca-e-desidratacao-alertam-nutricionistas.ghtml",
-     "hora": "02/01 03h30"
+     "veiculo": "Poder360",
+     "titulo": "Brasil amplia mercados para o agro na África e na América Central",
+     "url": "https://www.poder360.com.br/poder-economia/brasil-amplia-mercados-para-o-agro-na-africa-e-na-america-central/",
+     "hora": "02/01 06h45"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T03:30-03:00"
+   "ultima_iso": "2027-01-02T06:45-03:00"
   },
   {
-   "assunto": "'Grande conquista': pescadora de 25 anos captura peixe gigante de 76 quilos em SC; VÍDEO",
-   "secao": null,
+   "assunto": "Eleição na França coloca orçamento europeu e acordo com Mercosul em debate",
+   "secao": "mundo",
    "n_fontes": 1,
    "fontes": [
-    "g1"
+    "im"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "g1",
-     "titulo": "'Grande conquista': pescadora de 25 anos captura peixe gigante de 76 quilos em SC; VÍDEO",
-     "url": "https://g1.globo.com/sc/santa-catarina/noticia/2027/01/02/grande-conquista-pescadora-de-25-anos-captura-peixe-gigante-de-76-quilos-em-sc-video.ghtml",
-     "hora": "02/01 04h00"
+     "veiculo": "InfoMoney",
+     "titulo": "Eleição na França coloca orçamento europeu e acordo com Mercosul em debate",
+     "url": "https://www.infomoney.com.br/mundo/eleicao-na-franca-coloca-orcamento-europeu-e-acordo-com-mercosul-em-debate/",
+     "hora": "02/01 07h00"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T04:00-03:00"
+   "ultima_iso": "2027-01-02T07:00-03:00"
   },
   {
-   "assunto": "'Quem ama cuida': Fábia fica em apuros após descoberta envolvendo morte de Arthur",
+   "assunto": "Fim da escala 6×1: o que muda na jornada de trabalho em 2027",
+   "secao": "economia",
+   "n_fontes": 1,
+   "fontes": [
+    "im"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Fim da escala 6×1: o que muda na jornada de trabalho em 2027",
+     "url": "https://www.infomoney.com.br/politica/fim-da-escala-6x1-o-que-muda-na-jornada-de-trabalho-em-2027/",
+     "hora": "02/01 07h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-02T07:00-03:00"
+  },
+  {
+   "assunto": "Homem é morto pelo cunhado após discussão durante confraternização de família no RS",
    "secao": "brasil",
    "n_fontes": 1,
    "fontes": [
-    "oglobo"
+    "g1"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "O Globo",
-     "titulo": "'Quem ama cuida': Fábia fica em apuros após descoberta envolvendo morte de Arthur",
-     "url": "https://oglobo.globo.com/play/novelas/noticia/2027/01/02/quem-ama-cuida-fabia-fica-em-apuros-apos-descoberta-envolvendo-morte-de-arthur.ghtml",
-     "hora": "02/01 02h00"
+     "veiculo": "g1",
+     "titulo": "Homem é morto pelo cunhado após discussão durante confraternização de família no RS",
+     "url": "https://g1.globo.com/rs/rio-grande-do-sul/noticia/2027/01/02/homem-morto-facadas-cunhado-rs.ghtml",
+     "hora": "02/01 06h50"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T02:00-03:00"
+   "ultima_iso": "2027-01-02T06:50-03:00"
   },
   {
-   "assunto": "2027 chegou: como filmes, livros e videogames imaginaram o novo ano décadas atrás",
-   "secao": null,
+   "assunto": "Israel confirma Khamenei como alvo de ofensiva",
+   "secao": "mundo",
    "n_fontes": 1,
    "fontes": [
-    "oglobo"
+    "antag"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "O Globo",
-     "titulo": "2027 chegou: como filmes, livros e videogames imaginaram o novo ano décadas atrás",
-     "url": "https://oglobo.globo.com/cultura/noticia/2027/01/02/2027-chegou-como-filmes-livros-e-video-games-imaginaram-o-novo-ano-decadas-atras.ghtml",
-     "hora": "02/01 03h30"
+     "veiculo": "O Antagonista",
+     "titulo": "Israel confirma Khamenei como alvo de ofensiva",
+     "url": "https://oantagonista.com.br/mundo/israel-confirma-khamenei-como-alvo-de-ofensiva/",
+     "hora": "02/01 06h49"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T03:30-03:00"
+   "ultima_iso": "2027-01-02T06:49-03:00"
   },
   {
-   "assunto": "2027 é um 'superprimo': veja 7 curiosidades matemáticas do novo ano",
+   "assunto": "Mega da Virada: apostas que acertaram cinco números e levaram juntas R$ 1,4 milhão foram feitas de forma simples e bolão em 27 cidades de Goiás; veja prêmios",
    "secao": null,
    "n_fontes": 1,
    "fontes": [
@@ -764,16 +170,17 @@
    "manchetes": [
     {
      "veiculo": "g1",
-     "titulo": "2027 é um 'superprimo': veja 7 curiosidades matemáticas do novo ano",
-     "url": "https://g1.globo.com/educacao/noticia/2027/01/02/2027-superprimo-curiosidades-matematicas-novo-ano.ghtml",
-     "hora": "02/01 05h00"
+     "titulo": "Mega da Virada: apostas que acertaram cinco números e levaram juntas R$ 1,4 milhão foram feitas de forma simples e bolão em 27 cidades de Goiás; veja prêmios",
+     "url": "https://g1.globo.com/go/goias/noticia/2027/01/02/mega-da-virada-apostas-que-acertaram-cinco-numeros-e-levaram-juntas-r-14-milhao-foram-feitas-de-forma-simples-e-bolao-em-27-cidades-de-goias-veja-premios.ghtml",
+     "hora": "02/01 06h56"
     }
    ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T05:00-03:00"
+   "n_fontes_90min": 0,
+   "ultima_iso": "2027-01-02T06:56-03:00",
+   "lixo": true
   },
   {
-   "assunto": "2027: para além dos bons hábitos",
+   "assunto": "Nota 0: conteúdos incompletos na HBO Max.",
    "secao": null,
    "n_fontes": 1,
    "fontes": [
@@ -784,118 +191,139 @@
    "manchetes": [
     {
      "veiculo": "O Globo",
-     "titulo": "2027: para além dos bons hábitos",
-     "url": "https://oglobo.globo.com/saude/arthur-guerra/post/2027/01/2027-para-alem-dos-bons-habitos.ghtml",
-     "hora": "02/01 04h30"
+     "titulo": "Nota 0: conteúdos incompletos na HBO Max.",
+     "url": "https://oglobo.globo.com/play/noticia/2027/01/02/nota-0-conteudos-incompletos-na-hbo-max.ghtml",
+     "hora": "02/01 06h43"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T04:30-03:00"
+   "ultima_iso": "2027-01-02T06:43-03:00"
+  },
+  {
+   "assunto": "Nota 10: a edição caprichada da 'Retrospectiva 2026",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Nota 10: a edição caprichada da 'Retrospectiva 2026",
+     "url": "https://oglobo.globo.com/play/noticia/2027/01/02/nota-10-a-edicao-caprichada-da-retrospectiva-2026.ghtml",
+     "hora": "02/01 06h45"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-02T06:45-03:00"
+  },
+  {
+   "assunto": "O que esperar dos sambas do Carnaval 2027: somente um tem força para levantar Sapucaí",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "veja"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "O que esperar dos sambas do Carnaval 2027: somente um tem força para levantar Sapucaí",
+     "url": "https://veja.abril.com.br/cultura/o-que-esperar-dos-sambas-do-carnaval-2027-somente-um-tem-forca-para-levantar-sapucai/",
+     "hora": "02/01 07h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-02T07:00-03:00"
+  },
+  {
+   "assunto": "Operadora de caixa paga do próprio bolso uma diferença de R$ 130 e descobre que a empresa precisava seguir algumas regras",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Operadora de caixa paga do próprio bolso uma diferença de R$ 130 e descobre que a empresa precisava seguir algumas regras",
+     "url": "https://oantagonista.com.br/ladooa/entretenimento/operadora-de-caixa-paga-do-proprio-bolso-uma-diferenca-de-r-130-e-descobre-que-a-empresa-precisava-seguir-algumas-regras/",
+     "hora": "02/01 06h53"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-02T06:53-03:00"
+  },
+  {
+   "assunto": "Sitiante cava um açude pequeno, teme perder uma faixa de pasto em volta da água e descobre que a lei trata diferente até 1 hectare",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Sitiante cava um açude pequeno, teme perder uma faixa de pasto em volta da água e descobre que a lei trata diferente até 1 hectare",
+     "url": "https://oantagonista.com.br/ladooa/entretenimento/sitiante-cava-um-acude-pequeno-teme-perder-uma-faixa-de-pasto-em-volta-da-agua-e-descobre-que-a-lei-trata-diferente-ate-1-hectare/",
+     "hora": "02/01 06h43"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-02T06:43-03:00"
   }
  ],
  "em_pautas": {
   "trump-avalia-nova-rodada-ataques-ira": {
    "secao": "mundo",
-   "n_fontes": 11,
+   "n_fontes": 4,
    "manchetes": [
     {
-     "veiculo": "O Globo",
-     "titulo": "China condena ofensiva e Alemanha convoca conselho de segurança; veja reações aos ataques dos EUA e de Israel contra o Irã",
-     "url": "https://oglobo.globo.com/mundo/noticia/2027/01/02/china-condena-ofensiva-e-alemanha-convoca-conselho-de-seguranca-veja-reacoes-aos-ataques-dos-eua-e-de-israel-contra-o-ira.ghtml",
-     "hora": "02/01 06h42"
+     "veiculo": "Metrópoles",
+     "titulo": "Irã pede reunião de emergência do Conselho da ONU após ataques dos EUA",
+     "url": "https://www.metropoles.com/mundo/ira-pede-reuniao-de-emergencia-no-conselho-da-onu-apos-ataques-dos-eua",
+     "hora": "02/01 06h49"
     },
     {
      "veiculo": "g1",
      "titulo": "SIGA: EUA e Israel retomam ataques de larga escala contra o Irã",
      "url": "https://g1.globo.com/mundo/ao-vivo/eua-ataque-ira.ghtml",
-     "hora": "02/01 06h40"
+     "hora": "02/01 06h49"
     },
     {
-     "veiculo": "Estadão Internacional",
-     "titulo": "Embaixadas dos EUA no Iraque e Arábia Saudita são atingidas por drones após onda de ataques ao Irã",
-     "url": "https://www.estadao.com.br/internacional/embaixadas-eua-arabia-saudita-iraque-ataques-npr/",
-     "hora": "02/01 05h30"
+     "veiculo": "Revista Oeste",
+     "titulo": "Depois de ataques, Irã pede reunião do Conselho de Segurança da ONU",
+     "url": "https://revistaoeste.com/mundo/depois-de-ataques-ira-pede-reuniao-do-conselho-de-seguranca-da-onu/",
+     "hora": "02/01 06h45"
     },
-    {
-     "veiculo": "Estadão Internacional",
-     "titulo": "Irã pede reunião de emergência do Conselho de Segurança da ONU após ataques dos EUA e de Israel",
-     "url": "https://www.estadao.com.br/internacional/ira-reuniao-conselho-seguranca-onu-npr/",
-     "hora": "02/01 04h23"
-    }
-   ]
-  },
-  "esplanada-fechada-posse-lula-ate-6-janeiro": {
-   "secao": "politica",
-   "n_fontes": 1,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Mais de 130 países e 37 organismos internacionais confirmam presença em posse de Lula",
-     "url": "https://www.cnnbrasil.com.br/politica/posse-lula-presenca-delegacoes-confirmadas/",
-     "hora": "01/01 21h46"
-    },
-    {
-     "veiculo": "g1 Política",
-     "titulo": "China e Rússia enviam representantes de nível mais alto que os EUA para a posse de Lula",
-     "url": "https://g1.globo.com/politica/noticia/2027/01/02/china-e-russia-enviam-representantes-de-nivel-mais-alto-que-os-eua-para-a-posse-de-lula.ghtml",
-     "hora": "02/01 00h00"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Flores, telões, comes e bebes: os bastidores da posse de Lula no Planalto",
-     "url": "https://www.metropoles.com/brasil/flores-teloes-comes-e-bebes-os-bastidores-da-posse-de-lula-no-planalto",
-     "hora": "02/01 04h30"
-    }
-   ]
-  },
-  "lula-veta-ldo-regra-congresso-judiciario-meta-fiscal": {
-   "secao": "politica",
-   "n_fontes": 1,
-   "manchetes": [
     {
      "veiculo": "O Globo",
-     "titulo": "Lula veta regra que poupava Congresso e Judiciário de cortes para cumprir meta fiscal; veja outras medidas",
-     "url": "https://oglobo.globo.com/politica/noticia/2027/01/02/lula-veta-regra-que-poupava-congresso-e-judiciario-de-cortes-para-cumprir-meta-fiscal-veja-outras-medidas.ghtml",
-     "hora": "02/01 03h30"
+     "titulo": "China condena ofensiva e Alemanha convoca conselho de segurança; veja reações aos ataques dos EUA e de Israel contra o Irã",
+     "url": "https://oglobo.globo.com/mundo/noticia/2027/01/02/china-condena-ofensiva-e-alemanha-convoca-conselho-de-seguranca-veja-reacoes-aos-ataques-dos-eua-e-de-israel-contra-o-ira.ghtml",
+     "hora": "02/01 06h42"
     }
    ]
   }
  },
  "novos_relatos": {
-  "cuba-diaz-canel-inferno-invasao-eua": {
+  "esplanada-fechada-posse-lula-ate-6-janeiro": {
    "n": 1,
    "n_fontes": 1,
    "fontes": [
-    "oglobo"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "01/01 23h13",
-   "ultima_iso": "2027-01-01T23:13-03:00",
-   "pauta_atualizada_em": "2027-01-01T21:48-03:00",
-   "horas_sem_atualizar": 9.0,
-   "principal": true,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Cuba admite fabricar drones militares em instalações alvos dos EUA, mas nega ameaça",
-     "url": "https://oglobo.globo.com/mundo/noticia/2027/01/01/cuba-admite-fabricar-drones-militares-em-instalacoes-alvos-dos-eua-mas-nega-ameaca.ghtml",
-     "hora": "01/01 23h13"
-    }
-   ]
-  },
-  "esplanada-fechada-posse-lula-ate-6-janeiro": {
-   "n": 3,
-   "n_fontes": 3,
-   "fontes": [
-    "cnn",
-    "g1",
     "met"
    ],
    "n_fontes_90min": 1,
    "ultima": "02/01 04h30",
    "ultima_iso": "2027-01-02T04:30-03:00",
    "pauta_atualizada_em": "2027-01-01T18:50-03:00",
-   "horas_sem_atualizar": 12.0,
+   "horas_sem_atualizar": 12.2,
    "principal": false,
    "manchetes": [
     {
@@ -903,67 +331,34 @@
      "titulo": "Flores, telões, comes e bebes: os bastidores da posse de Lula no Planalto",
      "url": "https://www.metropoles.com/brasil/flores-teloes-comes-e-bebes-os-bastidores-da-posse-de-lula-no-planalto",
      "hora": "02/01 04h30"
-    },
-    {
-     "veiculo": "g1 Política",
-     "titulo": "China e Rússia enviam representantes de nível mais alto que os EUA para a posse de Lula",
-     "url": "https://g1.globo.com/politica/noticia/2027/01/02/china-e-russia-enviam-representantes-de-nivel-mais-alto-que-os-eua-para-a-posse-de-lula.ghtml",
-     "hora": "02/01 00h00"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Mais de 130 países e 37 organismos internacionais confirmam presença em posse de Lula",
-     "url": "https://www.cnnbrasil.com.br/politica/posse-lula-presenca-delegacoes-confirmadas/",
-     "hora": "01/01 21h46"
     }
    ]
   },
   "trump-avalia-nova-rodada-ataques-ira": {
-   "n": 5,
-   "n_fontes": 5,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
-    "estadao",
-    "folha",
     "g1",
-    "im",
     "oglobo"
    ],
    "n_fontes_90min": 2,
-   "ultima": "02/01 06h42",
-   "ultima_iso": "2027-01-02T06:42-03:00",
-   "pauta_atualizada_em": "2027-01-01T21:48-03:00",
-   "horas_sem_atualizar": 9.0,
+   "ultima": "02/01 06h49",
+   "ultima_iso": "2027-01-02T06:49-03:00",
+   "pauta_atualizada_em": "2027-01-02T06:42-03:00",
+   "horas_sem_atualizar": 0.3,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "SIGA: EUA e Israel retomam ataques de larga escala contra o Irã",
+     "url": "https://g1.globo.com/mundo/ao-vivo/eua-ataque-ira.ghtml",
+     "hora": "02/01 06h49"
+    },
     {
      "veiculo": "O Globo",
      "titulo": "China condena ofensiva e Alemanha convoca conselho de segurança; veja reações aos ataques dos EUA e de Israel contra o Irã",
      "url": "https://oglobo.globo.com/mundo/noticia/2027/01/02/china-condena-ofensiva-e-alemanha-convoca-conselho-de-seguranca-veja-reacoes-aos-ataques-dos-eua-e-de-israel-contra-o-ira.ghtml",
      "hora": "02/01 06h42"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "SIGA: EUA e Israel retomam ataques de larga escala contra o Irã",
-     "url": "https://g1.globo.com/mundo/ao-vivo/eua-ataque-ira.ghtml",
-     "hora": "02/01 06h40"
-    },
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "O que diz o relatório de inteligência dos EUA para legitimar a ofensiva contra o Irã",
-     "url": "https://www.infomoney.com.br/mundo/casa-branca-relatorio-inteligencia-operacoes-ira/",
-     "hora": "02/01 04h15"
-    },
-    {
-     "veiculo": "Folha Mundo",
-     "titulo": "Premiê de Israel afirma que ofensiva junto aos EUA mira programa nuclear do Irã",
-     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2027/01/premie-de-israel-afirma-que-ofensiva-junto-aos-eua-mira-programa-nuclear-do-ira.shtml",
-     "hora": "01/01 22h46"
-    },
-    {
-     "veiculo": "Estadão Internacional",
-     "titulo": "Entenda por que EUA e Israel voltaram a atacar o Irã",
-     "url": "https://www.estadao.com.br/internacional/entenda-por-que-eua-e-israel-voltaram-a-atacar-o-ira/",
-     "hora": "01/01 22h23"
     }
    ]
   },
@@ -977,7 +372,7 @@
    "ultima": "02/01 03h30",
    "ultima_iso": "2027-01-02T03:30-03:00",
    "pauta_atualizada_em": "2027-01-01T14:42-03:00",
-   "horas_sem_atualizar": 16.1,
+   "horas_sem_atualizar": 16.3,
    "principal": false,
    "manchetes": [
     {
@@ -985,6 +380,69 @@
      "titulo": "Lula veta regra que poupava Congresso e Judiciário de cortes para cumprir meta fiscal; veja outras medidas",
      "url": "https://oglobo.globo.com/politica/noticia/2027/01/02/lula-veta-regra-que-poupava-congresso-e-judiciario-de-cortes-para-cumprir-meta-fiscal-veja-outras-medidas.ghtml",
      "hora": "02/01 03h30"
+    }
+   ]
+  },
+  "embaixadas-eua-iraque-arabia-saudita-drones": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "estadao"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "02/01 05h30",
+   "ultima_iso": "2027-01-02T05:30-03:00",
+   "pauta_atualizada_em": "2027-01-02T05:30-03:00",
+   "horas_sem_atualizar": 1.5,
+   "principal": true,
+   "manchetes": [
+    {
+     "veiculo": "Estadão Internacional",
+     "titulo": "Embaixadas dos EUA no Iraque e Arábia Saudita são atingidas por drones após onda de ataques ao Irã",
+     "url": "https://www.estadao.com.br/internacional/embaixadas-eua-arabia-saudita-iraque-ataques-npr/",
+     "hora": "02/01 05h30"
+    }
+   ]
+  },
+  "trump-159-locais-ira-rejeita-acordo": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "02/01 06h32",
+   "ultima_iso": "2027-01-02T06:32-03:00",
+   "pauta_atualizada_em": "2027-01-02T06:32-03:00",
+   "horas_sem_atualizar": 0.5,
+   "principal": true,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Trump publica mapa de ataques ao Irã, com 159 locais atingidos",
+     "url": "https://www.metropoles.com/mundo/trump-publica-mapa-de-ataques-ao-ira-com-159-locais-atingidos",
+     "hora": "02/01 06h32"
+    }
+   ]
+  },
+  "copinha-2027-comeca-sabado-quatro-jogos": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "cnn"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "02/01 05h00",
+   "ultima_iso": "2027-01-02T05:00-03:00",
+   "pauta_atualizada_em": "2027-01-02T05:00-03:00",
+   "horas_sem_atualizar": 2.0,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Copinha 2027 começa neste sábado (2); veja jogos do dia",
+     "url": "https://www.cnnbrasil.com.br/esportes/futebol/copinha-2027-comeca-neste-sabado-2-veja-jogos-do-dia/",
+     "hora": "02/01 05h00"
     }
    ]
   }
@@ -1173,30 +631,6 @@
  ],
  "avaliados": [
   {
-   "tipo": "pauta",
-   "pid": "esplanada-fechada-posse-lula-ate-6-janeiro",
-   "id": null,
-   "chave": null,
-   "n_fontes": 8,
-   "em": "2027-01-01T18:50-03:00"
-  },
-  {
-   "tipo": "pauta",
-   "pid": "caso-master",
-   "id": null,
-   "chave": null,
-   "n_fontes": 3,
-   "em": "2027-01-01T18:50-03:00"
-  },
-  {
-   "tipo": "pauta",
-   "pid": "lula-veta-ldo-regra-congresso-judiciario-meta-fiscal",
-   "id": null,
-   "chave": null,
-   "n_fontes": 5,
-   "em": "2027-01-01T18:50-03:00"
-  },
-  {
    "tipo": "novo",
    "pid": null,
    "id": null,
@@ -1281,154 +715,29 @@
    ],
    "n_fontes": 4,
    "em": "2027-01-01T21:42-03:00"
+  },
+  {
+   "tipo": "pauta",
+   "pid": "trump-avalia-nova-rodada-ataques-ira",
+   "id": null,
+   "chave": null,
+   "n_fontes": 5,
+   "em": "2027-01-02T06:49-03:00"
   }
  ],
- "breves_no_feed": 30,
+ "breves_no_feed": 28,
  "breves_faltam": 0,
- "breves_sugeridas": [
-  {
-   "assunto": "Agência nuclear da ONU busca informações após ataque a instalação no Irã",
-   "secao": "mundo",
-   "n_fontes": 4,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Agência nuclear da ONU busca informações após ataque a instalação no Irã",
-     "url": "https://g1.globo.com/mundo/noticia/2027/01/02/agencia-nuclear-da-onu-monitora-situacao-apos-ataque-a-instalacao-no-ira.ghtml",
-     "hora": "02/01 03h23"
-    },
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Ataque ao Irã: agência anuncia morte de integrante da cúpula do regime",
-     "url": "https://revistaoeste.com/mundo/ataque-ao-ira-agencia-anuncia-morte-de-integrante-da-cupula-do-regime/",
-     "hora": "02/01 00h12"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Ex-negociador nuclear do Irã é morto em ataque, diz mídia iraniana",
-     "url": "https://www.cnnbrasil.com.br/internacional/ex-negociador-nuclear-do-ira-e-morto-em-ataque-diz-midia-iraniana/",
-     "hora": "01/01 23h13"
-    },
-    {
-     "veiculo": "Estadão Internacional",
-     "titulo": "Eisenkot diz que ataque ao Irã foi contra sua capacidade nuclear e não busca mudança de regime",
-     "url": "https://www.estadao.com.br/internacional/eisenkot-diz-que-ataque-ao-ira-foi-contra-sua-capacidade-nuclear-e-nao-busca-mudanca-de-regime/",
-     "hora": "01/01 22h26"
-    }
-   ]
-  },
-  {
-   "assunto": "Frente fria chega e traz risco de pancadas de chuva para o primeiro fim de semana de 2027 no Vale do Paraíba e região",
-   "secao": "brasil",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Frente fria chega e traz risco de pancadas de chuva para o primeiro fim de semana de 2027 no Vale do Paraíba e região",
-     "url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2027/01/02/frente-fria-chega-e-traz-risco-de-pancadas-de-chuva-para-o-primeiro-fim-de-semana-de-2027-no-vale-do-paraiba-e-regiao.ghtml",
-     "hora": "02/01 06h00"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Rio, SP e MG tem alerta de tempestade no primeiro fim de semana do ano; veja a previsão para todo o Brasil",
-     "url": "https://oglobo.globo.com/blogs/clima-extremo/post/2027/01/rio-sp-e-mg-tem-alerta-de-tempestade-no-primeiro-fim-de-semana-do-ano-veja-a-previsao-para-todo-o-brasil.ghtml",
-     "hora": "02/01 00h00"
-    }
-   ]
-  },
-  {
-   "assunto": "Governo estima R$ 495,6 bilhões para programas sociais em 2027",
-   "secao": "politica",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "Poder360",
-     "titulo": "Governo estima R$ 495,6 bilhões para programas sociais em 2027",
-     "url": "https://www.poder360.com.br/poder-economia/governo-estima-r-4956-bilhoes-para-programas-sociais-em-2027/",
-     "hora": "02/01 06h00"
-    },
-    {
-     "veiculo": "Poder360",
-     "titulo": "Governo mira superavit de R$ 73 bilhões em 2027",
-     "url": "https://www.poder360.com.br/poder-economia/governo-mira-superavit-de-r-73-bilhoes-em-2027/",
-     "hora": "02/01 06h00"
-    },
-    {
-     "veiculo": "g1 Política",
-     "titulo": "Governo paga R$ 46,1 bilhões em emendas parlamentares em 2026; valor é recorde",
-     "url": "https://g1.globo.com/politica/noticia/2027/01/02/governo-paga-r-461-bilhoes-em-emendas-parlamentares-em-2026-valor-e-recorde.ghtml",
-     "hora": "02/01 00h00"
-    }
-   ]
-  },
-  {
-   "assunto": "Guerra no Irã se intensifica com ataques no Golfo e ameaças ao transporte de petróleo",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "Folha Mundo",
-     "titulo": "Guerra no Irã se intensifica com ataques no Golfo e ameaças ao transporte de petróleo",
-     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2027/01/guerra-no-ira-se-intensifica-com-ataques-no-golfo-e-ameacas-ao-transporte-de-petroleo.shtml",
-     "hora": "02/01 06h40"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Ataques ao Irã ameaçam provocar novo salto do petróleo, além de “ciclo de hostilidades crescentes em toda região”, dizem analistas",
-     "url": "https://www.cnnbrasil.com.br/economia/money/mercado/ataques-ao-ira-ameacam-provocar-novo-salto-do-petroleo-alem-de-ciclo-de-hostilidades-crescentes-em-toda-regiao-dizem-analistas/",
-     "hora": "01/01 23h26"
-    }
-   ]
-  },
-  {
-   "assunto": "Trump publica mapa de ataques ao Irã, com 159 locais atingidos",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Trump publica mapa de ataques ao Irã, com 159 locais atingidos",
-     "url": "https://www.metropoles.com/mundo/trump-publica-mapa-de-ataques-ao-ira-com-159-locais-atingidos",
-     "hora": "02/01 06h32"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Trump diz ter atingido 159 locais no Irã; veja MAPA",
-     "url": "https://g1.globo.com/mundo/noticia/2027/01/02/trump-diz-ter-atingido-159-locais-ira-mapa.ghtml",
-     "hora": "02/01 05h57"
-    }
-   ]
-  },
-  {
-   "assunto": "Trump rechaça acordo com Irã: ‘Dei todas as oportunidades a eles’",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Trump rechaça acordo com Irã: ‘Dei todas as oportunidades a eles’",
-     "url": "https://revistaoeste.com/mundo/trump-rechaca-acordo-com-ira-dei-todas-as-oportunidades-a-eles/",
-     "hora": "02/01 06h23"
-    },
-    {
-     "veiculo": "Estadão Internacional",
-     "titulo": "Em entrevista, Trump diz que quer vitória sobre o Irã, não um acordo: ‘Dei todas as oportunidades’",
-     "url": "https://www.estadao.com.br/internacional/entrevista-trump-ira-npr/",
-     "hora": "02/01 02h49"
-    }
-   ]
-  }
- ],
- "ultima_rodada": "2027-01-02T00:14-03:00",
+ "breves_sugeridas": [],
+ "ultima_rodada": "2027-01-02T06:59-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
-  "CNN Brasil": "ok: 60 itens, 60 nas últimas 10 h",
+  "CNN Brasil": "ok: 60 itens, 59 nas últimas 10 h",
   "Agência Brasil": "ok: 10 itens, 0 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
   "g1 Política": "ok: 100 itens, 2 nas últimas 10 h",
   "g1 Economia": "ok: 100 itens, 2 nas últimas 10 h",
-  "g1 Mundo": "ok: 100 itens, 12 nas últimas 10 h",
+  "g1 Mundo": "ok: 100 itens, 11 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 1 nas últimas 10 h",
   "ge": "ok: 100 itens, 40 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 4 nas últimas 10 h",
@@ -1447,14 +756,14 @@
   "Estadão Internacional": "ok: 20 itens, 12 nas últimas 10 h",
   "O Globo": "ok: 100 itens, 73 nas últimas 10 h",
   "Valor Econômico": "ok: 100 itens, 6 nas últimas 10 h",
-  "Exame": "ok: 25 itens, 6 nas últimas 10 h",
-  "Veja": "ok: 20 itens, 6 nas últimas 10 h",
+  "Exame": "ok: 25 itens, 5 nas últimas 10 h",
+  "Veja": "ok: 20 itens, 7 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 2 nas últimas 10 h",
-  "DW Brasil": "ok: 56 itens, 3 nas últimas 10 h",
+  "DW Brasil": "ok: 56 itens, 2 nas últimas 10 h",
   "Gazeta do Povo República": "ok: 28 itens, 0 nas últimas 10 h",
   "Gazeta do Povo Economia": "ok: 24 itens, 2 nas últimas 10 h",
   "Revista Oeste": "ok: 10 itens, 10 nas últimas 10 h",
-  "Jovem Pan": "ok: 10 itens, 8 nas últimas 10 h",
+  "Jovem Pan": "ok: 10 itens, 5 nas últimas 10 h",
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
   "CartaCapital": "falhou: <HTTPError 403: 'Forbidden'>",
   "Brasil de Fato": "ok: 99 itens, 1 nas últimas 10 h",
