@@ -1,16 +1,16 @@
 {
- "gerado": "2027-01-02T03:15-03:00",
- "desde": "2027-01-01T17:05-03:00",
+ "gerado": "2027-01-02T03:26-03:00",
+ "desde": "2027-01-01T17:16-03:00",
  "feed_atualizado_em": "2027-01-02T00:14:00-03:00",
  "resumo": {
-  "manchetes": 357,
-  "assuntos_novos_relevantes": 6,
-  "assuntos_novos": 140,
-  "pautas_com_novidade": 5,
+  "manchetes": 296,
+  "assuntos_novos_relevantes": 8,
+  "assuntos_novos": 158,
+  "pautas_com_novidade": 7,
   "pautas_com_novidade_3_fontes": 1,
-  "pautas_com_relatos": 5,
+  "pautas_com_relatos": 7,
   "acionar_itens": 1,
-  "ja_avaliados": 1
+  "ja_avaliados": 2
  },
  "acionar": true,
  "acionar_motivo": "pauta trump-avalia-nova-rodada-ataques-ira: 4 veículos em 90 min depois da última atualização",
@@ -48,6 +48,53 @@
  ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
+  {
+   "assunto": "Agência nuclear da ONU busca informações após ataque a instalação no Irã",
+   "secao": "mundo",
+   "n_fontes": 5,
+   "fontes": [
+    "cnn",
+    "estadao",
+    "g1",
+    "oeste"
+   ],
+   "ja_e_breve": false,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "g1 Mundo",
+     "titulo": "Agência nuclear da ONU busca informações após ataque a instalação no Irã",
+     "url": "https://g1.globo.com/mundo/noticia/2027/01/02/agencia-nuclear-da-onu-monitora-situacao-apos-ataque-a-instalacao-no-ira.ghtml",
+     "hora": "02/01 03h23"
+    },
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Ataque ao Irã: agência anuncia morte de integrante da cúpula do regime",
+     "url": "https://revistaoeste.com/mundo/ataque-ao-ira-agencia-anuncia-morte-de-integrante-da-cupula-do-regime/",
+     "hora": "02/01 00h12"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Ex-negociador nuclear do Irã é morto em ataque, diz mídia iraniana",
+     "url": "https://www.cnnbrasil.com.br/internacional/ex-negociador-nuclear-do-ira-e-morto-em-ataque-diz-midia-iraniana/",
+     "hora": "01/01 23h13"
+    },
+    {
+     "veiculo": "Estadão Internacional",
+     "titulo": "Eisenkot diz que ataque ao Irã foi contra sua capacidade nuclear e não busca mudança de regime",
+     "url": "https://www.estadao.com.br/internacional/eisenkot-diz-que-ataque-ao-ira-foi-contra-sua-capacidade-nuclear-e-nao-busca-mudanca-de-regime/",
+     "hora": "01/01 22h26"
+    },
+    {
+     "veiculo": "Folha Mundo",
+     "titulo": "O que é a 'Montanha da Picareta', instalação nuclear iraniana que Trump ameaça atacar",
+     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2027/01/o-que-e-a-montanha-da-picareta-instalacao-nuclear-iraniana-que-trump-ameaca-atacar.shtml",
+     "hora": "02/01 00h40"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2027-01-02T03:23-03:00"
+  },
   {
    "assunto": "Ataques matam dois nomes do alto escalão do Irã; destino do líder supremo é incerto",
    "secao": "mundo",
@@ -131,38 +178,57 @@
    "ultima_iso": "2027-01-01T23:47-03:00"
   },
   {
-   "assunto": "Ataque ao Irã: agência anuncia morte de integrante da cúpula do regime",
+   "assunto": "Líder dos democratas diz que Senado usará todos os instrumentos constitucionais para encerrar a guerra com o Irã",
    "secao": "mundo",
-   "n_fontes": 3,
+   "n_fontes": 6,
    "fontes": [
-    "cnn",
     "estadao",
-    "oeste"
+    "im",
+    "jp",
+    "oglobo"
    ],
-   "ja_e_breve": false,
+   "ja_e_breve": true,
    "relevante": true,
    "manchetes": [
     {
-     "veiculo": "Revista Oeste",
-     "titulo": "Ataque ao Irã: agência anuncia morte de integrante da cúpula do regime",
-     "url": "https://revistaoeste.com/mundo/ataque-ao-ira-agencia-anuncia-morte-de-integrante-da-cupula-do-regime/",
-     "hora": "02/01 00h12"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Ex-negociador nuclear do Irã é morto em ataque, diz mídia iraniana",
-     "url": "https://www.cnnbrasil.com.br/internacional/ex-negociador-nuclear-do-ira-e-morto-em-ataque-diz-midia-iraniana/",
-     "hora": "01/01 23h13"
+     "veiculo": "O Globo",
+     "titulo": "Líder dos democratas diz que Senado usará todos os instrumentos constitucionais para encerrar a guerra com o Irã",
+     "url": "https://oglobo.globo.com/mundo/noticia/2027/01/01/lider-dos-democratas-diz-que-senado-usara-todos-os-instrumentos-constitucionais-para-encerrar-a-guerra-com-o-ira.ghtml",
+     "hora": "01/01 21h31"
     },
     {
      "veiculo": "Estadão Internacional",
-     "titulo": "Eisenkot diz que ataque ao Irã foi contra sua capacidade nuclear e não busca mudança de regime",
-     "url": "https://www.estadao.com.br/internacional/eisenkot-diz-que-ataque-ao-ira-foi-contra-sua-capacidade-nuclear-e-nao-busca-mudanca-de-regime/",
-     "hora": "01/01 22h26"
+     "titulo": "Líderes do Reino Unido e da Arábia Saudita tentaram convencer Trump a não retomar guerra com o Irã",
+     "url": "https://www.estadao.com.br/internacional/lideres-do-reino-unido-e-da-arabia-saudita-tentaram-convencer-trump-a-nao-retomar-guerra-com-o-ira/",
+     "hora": "01/01 21h28"
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Democratas preparam votação contra guerra no Irã e pedido de impeachment de Trump",
+     "url": "https://www.infomoney.com.br/mundo/democratas-buscarao-fim-a-guerra-no-ira-diz-futuro-presidente-da-camara-dos-eua/",
+     "hora": "01/01 21h24"
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Democratas prometem agir para encerrar guerra no Irã na próxima semana",
+     "url": "https://jovempan.com.br/mundo/democratas-prometem-agir-para-encerrar-guerra-no-ira-na-proxima-semana/",
+     "hora": "01/01 20h47"
+    },
+    {
+     "veiculo": "Folha Mundo",
+     "titulo": "Líder democrata promete mobilizar Senado para barrar guerra com o Irã",
+     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2027/01/lider-democrata-promete-mobilizar-senado-para-barrar-guerra-com-o-ira.shtml",
+     "hora": "01/01 22h34"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Líder democrata no Senado promete usar “todos os instrumentos constitucionais” para acabar com a guerra com o Irã",
+     "url": "https://www.cnnbrasil.com.br/internacional/schumer-promete-que-democratas-do-senado-usarao-todos-os-instrumentos-constitucionais-para-acabar-com-a-guerra-com-o-ira/",
+     "hora": "01/01 21h20"
     }
    ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2027-01-02T00:12-03:00"
+   "n_fontes_90min": 4,
+   "ultima_iso": "2027-01-01T21:31-03:00"
   },
   {
    "assunto": "Bombardeio militar contra grupo narcotraficante deixa ao menos 31 mortos na Colômbia",
@@ -197,6 +263,41 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2027-01-01T22:45-03:00"
+  },
+  {
+   "assunto": "EUA alertam cidadãos a evitarem viagens para Arábia Saudita, Catar e Emirados Árabes Unidos após retomada da guerra com Irã",
+   "secao": "mundo",
+   "n_fontes": 3,
+   "fontes": [
+    "cnn",
+    "folha",
+    "icl"
+   ],
+   "ja_e_breve": true,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "EUA alertam cidadãos a evitarem viagens para Arábia Saudita, Catar e Emirados Árabes Unidos após retomada da guerra com Irã",
+     "url": "https://www.cnnbrasil.com.br/internacional/eua-alertam-cidadaos-a-evitarem-viagens-para-arabia-saudita-catar-e-emirados-arabes-unidos-apos-retomada-da-guerra-com-ira/",
+     "hora": "01/01 21h27"
+    },
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Estados Unidos e Israel fazem novos ataques a cidades iranianas",
+     "url": "https://iclnoticias.com.br/estados-unidos-israel-ataques-cidades-iranianas/",
+     "hora": "01/01 20h51"
+    },
+    {
+     "veiculo": "Folha Mundo",
+     "titulo": "Estados Unidos e Israel retomam guerra e atacam Irã, que retalia",
+     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2027/01/eua-e-israel-lancam-ataques-contra-ira.shtml",
+     "hora": "01/01 20h13"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2027-01-01T21:27-03:00",
+   "pid_provavel": "trump-avalia-nova-rodada-ataques-ira"
   },
   {
    "assunto": "Israel detecta lançamento de mísseis do Irã e aciona defesa aérea",
@@ -234,38 +335,39 @@
    "pid_provavel": "trump-avalia-nova-rodada-ataques-ira"
   },
   {
-   "assunto": "Líderes do Reino Unido e da Arábia Saudita tentaram convencer Trump a não retomar guerra com o Irã",
-   "secao": "mundo",
+   "assunto": "Horóscopo 2027: confira a previsão de hoje (2/1) para seu signo",
+   "secao": null,
    "n_fontes": 3,
    "fontes": [
-    "estadao",
-    "im",
-    "jp"
+    "antag",
+    "met",
+    "oglobo"
    ],
-   "ja_e_breve": true,
-   "relevante": true,
+   "ja_e_breve": false,
+   "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Estadão Internacional",
-     "titulo": "Líderes do Reino Unido e da Arábia Saudita tentaram convencer Trump a não retomar guerra com o Irã",
-     "url": "https://www.estadao.com.br/internacional/lideres-do-reino-unido-e-da-arabia-saudita-tentaram-convencer-trump-a-nao-retomar-guerra-com-o-ira/",
-     "hora": "01/01 21h28"
+     "veiculo": "Metrópoles",
+     "titulo": "Horóscopo 2027: confira a previsão de hoje (2/1) para seu signo",
+     "url": "https://www.metropoles.com/vida-e-estilo/horoscopo/horoscopo-2027-confira-a-previsao-de-hoje-2-1-para-seu-signo",
+     "hora": "02/01 02h00"
     },
     {
-     "veiculo": "InfoMoney",
-     "titulo": "Democratas preparam votação contra guerra no Irã e pedido de impeachment de Trump",
-     "url": "https://www.infomoney.com.br/mundo/democratas-buscarao-fim-a-guerra-no-ira-diz-futuro-presidente-da-camara-dos-eua/",
-     "hora": "01/01 21h24"
+     "veiculo": "O Antagonista",
+     "titulo": "Horóscopo do dia: previsão para os 12 signos em 02/01/2027",
+     "url": "https://oantagonista.com.br/ladooa/variedades/horoscopo-do-dia-previsao-para-os-12-signos-em-02-01-2027/",
+     "hora": "02/01 01h04"
     },
     {
-     "veiculo": "Jovem Pan",
-     "titulo": "Democratas prometem agir para encerrar guerra no Irã na próxima semana",
-     "url": "https://jovempan.com.br/mundo/democratas-prometem-agir-para-encerrar-guerra-no-ira-na-proxima-semana/",
-     "hora": "01/01 20h47"
+     "veiculo": "O Globo",
+     "titulo": "Horóscopo de hoje: veja previsão para seu signo no dia 02/01",
+     "url": "https://oglobo.globo.com/cultura/horoscopo/noticia/2027/01/02/horoscopo-de-hoje-veja-previsao-para-seu-signo-no-dia-0201.ghtml",
+     "hora": "02/01 00h01"
     }
    ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2027-01-01T21:28-03:00"
+   "n_fontes_90min": 0,
+   "ultima_iso": "2027-01-02T02:00-03:00",
+   "lixo": true
   },
   {
    "assunto": "BRB segue com Pix fora do ar pelo 3º dia seguido após ocorrência de segurança",
@@ -295,39 +397,12 @@
    "ultima_iso": "2027-01-01T18:59-03:00"
   },
   {
-   "assunto": "Caminhão explode em Nova York e fere oito pessoas",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "fontes": [
-    "folha",
-    "g1"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Folha Mundo",
-     "titulo": "Caminhão explode em Nova York e fere oito pessoas",
-     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2027/01/caminhao-explode-em-nova-york-e-fere-oito-pessoas.shtml",
-     "hora": "01/01 19h24"
-    },
-    {
-     "veiculo": "g1 Mundo",
-     "titulo": "Caminhão explode em Nova York e deixa 8 feridos, 2 em estado grave",
-     "url": "https://g1.globo.com/mundo/noticia/2027/01/01/caminhao-explode-em-nova-york.ghtml",
-     "hora": "01/01 17h11"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-01T19:24-03:00"
-  },
-  {
    "assunto": "Caso Eloá: condenado pelo sequestro e assassinato da jovem, Lindemberg é recapturado pela PM em SP",
    "secao": "brasil",
    "n_fontes": 2,
    "fontes": [
     "cnn",
-    "folha"
+    "oglobo"
    ],
    "ja_e_breve": true,
    "relevante": false,
@@ -339,13 +414,13 @@
      "hora": "01/01 20h06"
     },
     {
-     "veiculo": "Folha Cotidiano",
-     "titulo": "PM prende Lindemberg, do caso Eloá, após saída temporária ser revogada",
-     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2027/01/pm-prende-lindemberg-do-caso-eloa-apos-saida-temporaria-ser-revogada.shtml",
-     "hora": "01/01 18h49"
+     "veiculo": "O Globo",
+     "titulo": "Condenado pelo assassinato de Eloá Pimentel, Lindemberg Alves é recapturado no litoral paulista",
+     "url": "https://oglobo.globo.com/brasil/noticia/2027/01/01/condenado-pelo-assassinato-de-eloa-pimentel-lindemberg-alves-e-recapturado-no-litoral-paulista.ghtml",
+     "hora": "01/01 18h24"
     }
    ],
-   "n_fontes_90min": 2,
+   "n_fontes_90min": 1,
    "ultima_iso": "2027-01-01T20:06-03:00"
   },
   {
@@ -403,65 +478,31 @@
    "ultima_iso": "2027-01-01T21:58-03:00"
   },
   {
-   "assunto": "Horóscopo 2027: confira a previsão de hoje (2/1) para seu signo",
-   "secao": null,
-   "n_fontes": 2,
-   "fontes": [
-    "antag",
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Horóscopo 2027: confira a previsão de hoje (2/1) para seu signo",
-     "url": "https://www.metropoles.com/vida-e-estilo/horoscopo/horoscopo-2027-confira-a-previsao-de-hoje-2-1-para-seu-signo",
-     "hora": "02/01 02h00"
-    },
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Horóscopo do dia: previsão para os 12 signos em 02/01/2027",
-     "url": "https://oantagonista.com.br/ladooa/variedades/horoscopo-do-dia-previsao-para-os-12-signos-em-02-01-2027/",
-     "hora": "02/01 01h04"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2027-01-02T02:00-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Instalação nuclear de Fordow é alvo de ataque dos EUA e de Israel, informa imprensa iraniana",
+   "assunto": "Em entrevista, Trump diz que quer vitória sobre o Irã, não um acordo: ‘Já negociei com eles’",
    "secao": "mundo",
    "n_fontes": 2,
    "fontes": [
-    "cnn",
-    "folha"
+    "estadao",
+    "im"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "CNN Brasil",
-     "titulo": "Instalação nuclear de Fordow é alvo de ataque dos EUA e de Israel, informa imprensa iraniana",
-     "url": "https://www.cnnbrasil.com.br/internacional/instalacao-nuclear-de-fordow-e-alvo-de-ataque-dos-eua-e-de-israel-informa-imprensa-iraniana/",
-     "hora": "02/01 00h47"
+     "veiculo": "Estadão Internacional",
+     "titulo": "Em entrevista, Trump diz que quer vitória sobre o Irã, não um acordo: ‘Já negociei com eles’",
+     "url": "https://www.estadao.com.br/internacional/entrevista-trump-ira-npr/",
+     "hora": "02/01 02h49"
     },
     {
-     "veiculo": "Folha Mundo",
-     "titulo": "O que é a 'Montanha da Picareta', instalação nuclear iraniana que Trump ameaça atacar",
-     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2027/01/o-que-e-a-montanha-da-picareta-instalacao-nuclear-iraniana-que-trump-ameaca-atacar.shtml",
-     "hora": "02/01 00h40"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Trump diz que é “muito provável” atacar Montanha Pickaxe, suposto sítio nuclear iraniano: “Não há nada a fazer”",
-     "url": "https://www.cnnbrasil.com.br/internacional/trump-afirma-que-os-eua-provavelmente-atacarao-o-monte-pickaxe-antes-que-tudo-termine/",
-     "hora": "01/01 23h24"
+     "veiculo": "InfoMoney",
+     "titulo": "Trump descarta acordo com o Irã e diz que ofensiva não tem prazo para acabar",
+     "url": "https://www.infomoney.com.br/mundo/trump-descarta-acordo-com-o-ira-e-diz-que-ofensiva-nao-tem-prazo-para-acabar/",
+     "hora": "02/01 00h03"
     }
    ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2027-01-02T00:47-03:00"
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-02T02:49-03:00"
   },
   {
    "assunto": "Irã ameaça destruir terminais que receberem petroleiros no Golfo, diz mídia estatal",
@@ -491,31 +532,37 @@
    "ultima_iso": "2027-01-02T02:44-03:00"
   },
   {
-   "assunto": "Líder democrata promete mobilizar Senado para barrar guerra com o Irã",
-   "secao": "mundo",
+   "assunto": "Lula deve um aceno à base",
+   "secao": "politica",
    "n_fontes": 2,
    "fontes": [
-    "cnn",
-    "folha"
+    "estadao",
+    "oglobo"
    ],
    "ja_e_breve": true,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Folha Mundo",
-     "titulo": "Líder democrata promete mobilizar Senado para barrar guerra com o Irã",
-     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2027/01/lider-democrata-promete-mobilizar-senado-para-barrar-guerra-com-o-ira.shtml",
-     "hora": "01/01 22h34"
+     "veiculo": "O Globo",
+     "titulo": "Lula deve um aceno à base",
+     "url": "https://oglobo.globo.com/opiniao/flavia-oliveira/coluna/2027/01/lula-deve-um-aceno-a-base.ghtml",
+     "hora": "02/01 00h05"
     },
     {
-     "veiculo": "CNN Brasil",
-     "titulo": "Líder democrata no Senado promete usar “todos os instrumentos constitucionais” para acabar com a guerra com o Irã",
-     "url": "https://www.cnnbrasil.com.br/internacional/schumer-promete-que-democratas-do-senado-usarao-todos-os-instrumentos-constitucionais-para-acabar-com-a-guerra-com-o-ira/",
-     "hora": "01/01 21h20"
+     "veiculo": "Estadão Política",
+     "titulo": "Janones sai em defesa de Lula: ‘Ninguém deve nada a ninguém’",
+     "url": "https://www.estadao.com.br/politica/janones-sai-em-defesa-de-lula-ninguem-deve-nada-a-ninguem/",
+     "hora": "01/01 21h45"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Janones diz que 'ninguém deve nada a ninguém' em meio a críticas a Lula por decisão de deixar Marina fora do governo",
+     "url": "https://oglobo.globo.com/blogs/sonar-a-escuta-das-redes/post/2027/01/janones-diz-que-ninguem-deve-nada-a-ninguem-em-meio-a-criticas-a-lula-por-decisao-de-deixar-marina-fora-do-governo.ghtml",
+     "hora": "01/01 18h24"
     }
    ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2027-01-01T22:34-03:00"
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-02T00:05-03:00"
   },
   {
    "assunto": "Quem era médica que morreu após desabamento durante festa de Réveillon em Salvador",
@@ -545,24 +592,24 @@
    "ultima_iso": "2027-01-01T19:30-03:00"
   },
   {
-   "assunto": "'Cadê meu filho?': primo relata as últimas palavras de Diógenes após pular no mar à procura do bebê e sumir ao ser atingido por onda",
-   "secao": null,
+   "assunto": "'Quem ama cuida': Fábia fica em apuros após descoberta envolvendo morte de Arthur",
+   "secao": "brasil",
    "n_fontes": 1,
    "fontes": [
-    "g1"
+    "oglobo"
    ],
-   "ja_e_breve": true,
+   "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "g1",
-     "titulo": "'Cadê meu filho?': primo relata as últimas palavras de Diógenes após pular no mar à procura do bebê e sumir ao ser atingido por onda",
-     "url": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2027/01/02/cade-meu-filho-primo-relata-as-ultimas-palavras-de-diogenes-apos-pular-no-mar-a-procura-do-bebe-e-sumir-ao-ser-atingido-por-onda.ghtml",
-     "hora": "02/01 03h00"
+     "veiculo": "O Globo",
+     "titulo": "'Quem ama cuida': Fábia fica em apuros após descoberta envolvendo morte de Arthur",
+     "url": "https://oglobo.globo.com/play/novelas/noticia/2027/01/02/quem-ama-cuida-fabia-fica-em-apuros-apos-descoberta-envolvendo-morte-de-arthur.ghtml",
+     "hora": "02/01 02h00"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T03:00-03:00"
+   "ultima_iso": "2027-01-02T02:00-03:00"
   },
   {
    "assunto": "10 livros para ler em janeiro e começar o ano com boas histórias",
@@ -705,6 +752,26 @@
    "ultima_iso": "2027-01-01T18:37-03:00"
   },
   {
+   "assunto": "A medida de um homem",
+   "secao": null,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "A medida de um homem",
+     "url": "https://oglobo.globo.com/esportes/gustavo-poli/coluna/2027/01/a-medida-de-um-homem.ghtml",
+     "hora": "02/01 02h30"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-02T02:30-03:00"
+  },
+  {
    "assunto": "A paz é uma invenção humana?",
    "secao": "economia",
    "n_fontes": 1,
@@ -743,90 +810,39 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2027-01-02T00:00-03:00"
-  },
-  {
-   "assunto": "Ai, que calor! 5 posições para uma transa rapidinha no chuveiro",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Ai, que calor! 5 posições para uma transa rapidinha no chuveiro",
-     "url": "https://www.metropoles.com/colunas/pouca-vergonha/ai-que-calor-5-posicoes-para-uma-transa-rapidinha-no-chuveiro",
-     "hora": "02/01 02h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T02:00-03:00"
-  },
-  {
-   "assunto": "Análise: Lula busca legado e blindagem contra a falta de perspectiva de poder em 2030",
-   "secao": "politica",
-   "n_fontes": 1,
-   "fontes": [
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Análise: Lula busca legado e blindagem contra a falta de perspectiva de poder em 2030",
-     "url": "https://valor.globo.com/politica/especial/analise-lula-busca-legado-e-blindagem-contra-a-falta-de-perspectiva-de-poder-em-2030.ghtml",
-     "hora": "01/01 19h08"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-01T19:08-03:00"
-  },
-  {
-   "assunto": "Apostador cobra R$ 5,5 milhões da Mega-Sena após falha em app",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Apostador cobra R$ 5,5 milhões da Mega-Sena após falha em app",
-     "url": "https://www.metropoles.com/colunas/tacio-lorran/apostador-cobra-r-55-milhoes-da-mega-sena-apos-falha-em-app",
-     "hora": "02/01 02h00"
-    }
-   ],
-   "n_fontes_90min": 0,
-   "ultima_iso": "2027-01-02T02:00-03:00",
-   "lixo": true
-  },
-  {
-   "assunto": "Após 81 anos de história, ONU passa a ser comandada por uma mulher pela primeira vez",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "ex"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Exame",
-     "titulo": "Após 81 anos de história, ONU passa a ser comandada por uma mulher pela primeira vez",
-     "url": "https://exame.com/mundo/apos-81-anos-de-historia-onu-passa-a-ser-comandada-por-uma-mulher-pela-primeira-vez/",
-     "hora": "01/01 17h16"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-01T17:16-03:00"
   }
  ],
  "em_pautas": {
+  "cuba-diaz-canel-inferno-invasao-eua": {
+   "secao": "mundo",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Cuba admite fabricar drones militares em instalações alvos dos EUA, mas nega ameaça",
+     "url": "https://oglobo.globo.com/mundo/noticia/2027/01/01/cuba-admite-fabricar-drones-militares-em-instalacoes-alvos-dos-eua-mas-nega-ameaca.ghtml",
+     "hora": "01/01 23h13"
+    },
+    {
+     "veiculo": "BBC News Brasil",
+     "titulo": "Cuba abre visita a complexo bombardeado pelos EUA e diz que drones eram para defesa",
+     "url": "https://www.bbc.com/portuguese/articles/c6wyywx505jgo?at_medium=RSS&at_campaign=rss",
+     "hora": "01/01 18h59"
+    },
+    {
+     "veiculo": "Folha Mundo",
+     "titulo": "EUA deslocam equipamentos militares para possível novo ataque a Cuba, diz jornal",
+     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2027/01/eua-deslocam-equipamentos-militares-para-possivel-novo-ataque-a-cuba-diz-jornal.shtml",
+     "hora": "01/01 18h56"
+    },
+    {
+     "veiculo": "g1 Mundo",
+     "titulo": "Cuba abre visita à base bombardeada pelos EUA e nega produção de drones de ataque",
+     "url": "https://g1.globo.com/mundo/noticia/2027/01/01/cuba-abre-visita-a-base-bombardeada-pelos-eua-e-nega-producao-de-drones-de-ataque.ghtml",
+     "hora": "01/01 17h30"
+    }
+   ]
+  },
   "esplanada-fechada-posse-lula-ate-6-janeiro": {
    "secao": "politica",
    "n_fontes": 1,
@@ -865,10 +881,10 @@
   },
   "trump-avalia-nova-rodada-ataques-ira": {
    "secao": "mundo",
-   "n_fontes": 8,
+   "n_fontes": 9,
    "manchetes": [
     {
-     "veiculo": "g1",
+     "veiculo": "g1 Mundo",
      "titulo": "Aeroporto de Dubai, um dos mais movimentados do mundo, cancela voos após ataques dos EUA e Israel ao Irã",
      "url": "https://g1.globo.com/mundo/noticia/2027/01/02/aeroporto-de-dubai-um-dos-mais-movimentados-do-mundo-cancela-voos-apos-ataques-dos-eua-e-israel-ao-ira.ghtml",
      "hora": "02/01 02h50"
@@ -898,6 +914,12 @@
      "hora": "02/01 01h24"
     },
     {
+     "veiculo": "O Globo",
+     "titulo": "Irã diz que EUA e Israel atacaram instalação nuclear de Fordow; conheça o local",
+     "url": "https://oglobo.globo.com/mundo/noticia/2027/01/02/ira-diz-que-eua-e-israel-atacaram-instalacao-nuclear-de-fordow-conheca-o-local.ghtml",
+     "hora": "02/01 00h29"
+    },
+    {
      "veiculo": "CNN Brasil",
      "titulo": "Irã divulga imagens dos ataques com drones e mísseis realizados contra Israel",
      "url": "https://www.cnnbrasil.com.br/internacional/ira-divulga-imagens-dos-ataques-com-drones-e-misseis-realizados-contra-israel/",
@@ -908,12 +930,6 @@
      "titulo": "Saeed Jalili, ex-negociador nuclear do Irã, é morto em ataque de EUA e Israel, diz TV estatal",
      "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2027/01/saeed-jalili-ex-negociador-nuclear-do-ira-e-morto-em-ataque-de-eua-e-israel-diz-tv-estatal.shtml",
      "hora": "01/01 23h48"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Conselheiro do líder do Irã morre com a família em ataque dos EUA e de Israel, diz mídia estatal",
-     "url": "https://jovempan.com.br/mundo/conselheiro-do-lider-do-ira-morre-com-a-familia-em-ataque-dos-eua-e-de-israel-diz-midia-estatal/",
-     "hora": "01/01 23h16"
     },
     {
      "veiculo": "CNN Brasil",
@@ -934,10 +950,10 @@
      "hora": "01/01 23h35"
     },
     {
-     "veiculo": "Folha Mundo",
-     "titulo": "Ataque ao Irã tem proporção raramente vista na era militar moderna, diz Trump",
-     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2027/01/ataque-ao-ira-tem-proporcao-raramente-vista-na-era-militar-moderna-diz-trump.shtml",
-     "hora": "01/01 21h13"
+     "veiculo": "O Globo",
+     "titulo": "Grupos israelenses e aliados de Trump se posicionam contra ataque ao Irã",
+     "url": "https://oglobo.globo.com/mundo/noticia/2027/01/01/grupos-israelenses-e-aliados-de-trump-se-posicionam-contra-ataque-ao-ira.ghtml",
+     "hora": "01/01 21h52"
     },
     {
      "veiculo": "Jovem Pan",
@@ -998,6 +1014,18 @@
      "titulo": "Mortes sobem 168% em meio à onda de calor no Rio de Janeiro e se concentram entre idosos",
      "url": "https://veja.abril.com.br/saude/mortes-sobem-168-em-meio-a-onda-de-calor-no-rio-de-janeiro-e-se-concentram-entre-idosos/",
      "hora": "01/01 18h44"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Apagão no Rio: cidade ainda tem quase 36 mil imóveis sem luz; Copacabana, onde houve um panelaço hoje, é o local mais atingido",
+     "url": "https://oglobo.globo.com/rio/noticia/2027/01/01/apagao-no-rio-cidade-ainda-tem-quase-36-imoveis-sem-luz-copacabana-onde-houve-um-panelaco-e-o-bairro-mais-atingido.ghtml",
+     "hora": "01/01 19h44"
+    },
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "Light corta energia em Copacabana e Rio chega a 38,8 mil clientes sem luz",
+     "url": "https://iclnoticias.com.br/light-corta-energia-em-copacabana-e-rio-chega-a/",
+     "hora": "01/01 18h52"
     }
    ]
   },
@@ -1018,22 +1046,62 @@
      "hora": "01/01 18h55"
     }
    ]
+  },
+  "celina-leao-exonera-comissionados-gdf-2027": {
+   "secao": "politica",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Celina Leão exonera todos os servidores comissionados do governo do DF e bloqueia 20% das vagas",
+     "url": "https://oglobo.globo.com/politica/noticia/2027/01/01/celina-leao-exonera-todos-os-servidores-comissionados-do-governo-do-df-e-bloqueia-20percent-das-vagas.ghtml",
+     "hora": "01/01 19h23"
+    }
+   ]
   }
  },
  "novos_relatos": {
-  "rio-calor-nivel-4-natal": {
+  "cuba-diaz-canel-inferno-invasao-eua": {
    "n": 1,
    "n_fontes": 1,
    "fontes": [
-    "veja"
+    "oglobo"
    ],
    "n_fontes_90min": 1,
-   "ultima": "01/01 18h44",
-   "ultima_iso": "2027-01-01T18:44-03:00",
+   "ultima": "01/01 23h13",
+   "ultima_iso": "2027-01-01T23:13-03:00",
+   "pauta_atualizada_em": "2027-01-01T21:48-03:00",
+   "horas_sem_atualizar": 5.6,
+   "principal": true,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Cuba admite fabricar drones militares em instalações alvos dos EUA, mas nega ameaça",
+     "url": "https://oglobo.globo.com/mundo/noticia/2027/01/01/cuba-admite-fabricar-drones-militares-em-instalacoes-alvos-dos-eua-mas-nega-ameaca.ghtml",
+     "hora": "01/01 23h13"
+    }
+   ]
+  },
+  "rio-calor-nivel-4-natal": {
+   "n": 2,
+   "n_fontes": 2,
+   "fontes": [
+    "oglobo",
+    "veja"
+   ],
+   "n_fontes_90min": 2,
+   "ultima": "01/01 19h44",
+   "ultima_iso": "2027-01-01T19:44-03:00",
    "pauta_atualizada_em": "2027-01-01T06:52-03:00",
-   "horas_sem_atualizar": 20.4,
+   "horas_sem_atualizar": 20.6,
    "principal": false,
    "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Apagão no Rio: cidade ainda tem quase 36 mil imóveis sem luz; Copacabana, onde houve um panelaço hoje, é o local mais atingido",
+     "url": "https://oglobo.globo.com/rio/noticia/2027/01/01/apagao-no-rio-cidade-ainda-tem-quase-36-imoveis-sem-luz-copacabana-onde-houve-um-panelaco-e-o-bairro-mais-atingido.ghtml",
+     "hora": "01/01 19h44"
+    },
     {
      "veiculo": "Veja",
      "titulo": "Mortes sobem 168% em meio à onda de calor no Rio de Janeiro e se concentram entre idosos",
@@ -1052,7 +1120,7 @@
    "ultima": "01/01 18h00",
    "ultima_iso": "2027-01-01T18:00-03:00",
    "pauta_atualizada_em": "2027-01-01T10:48-03:00",
-   "horas_sem_atualizar": 16.5,
+   "horas_sem_atualizar": 16.6,
    "principal": false,
    "manchetes": [
     {
@@ -1074,7 +1142,7 @@
    "ultima": "02/01 00h00",
    "ultima_iso": "2027-01-02T00:00-03:00",
    "pauta_atualizada_em": "2027-01-01T18:50-03:00",
-   "horas_sem_atualizar": 8.4,
+   "horas_sem_atualizar": 8.6,
    "principal": false,
    "manchetes": [
     {
@@ -1105,7 +1173,7 @@
    "ultima": "02/01 00h26",
    "ultima_iso": "2027-01-02T00:26-03:00",
    "pauta_atualizada_em": "2027-01-01T21:48-03:00",
-   "horas_sem_atualizar": 5.5,
+   "horas_sem_atualizar": 5.6,
    "principal": true,
    "manchetes": [
     {
@@ -1146,6 +1214,27 @@
     }
    ]
   },
+  "celina-leao-exonera-comissionados-gdf-2027": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "oglobo"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "01/01 19h23",
+   "ultima_iso": "2027-01-01T19:23-03:00",
+   "pauta_atualizada_em": "2027-01-01T10:19-03:00",
+   "horas_sem_atualizar": 17.1,
+   "principal": false,
+   "manchetes": [
+    {
+     "veiculo": "O Globo",
+     "titulo": "Celina Leão exonera todos os servidores comissionados do governo do DF e bloqueia 20% das vagas",
+     "url": "https://oglobo.globo.com/politica/noticia/2027/01/01/celina-leao-exonera-todos-os-servidores-comissionados-do-governo-do-df-e-bloqueia-20percent-das-vagas.ghtml",
+     "hora": "01/01 19h23"
+    }
+   ]
+  },
   "petrobras-reduz-querosene-aviacao-20-9": {
    "n": 2,
    "n_fontes": 2,
@@ -1157,7 +1246,7 @@
    "ultima": "01/01 19h56",
    "ultima_iso": "2027-01-01T19:56-03:00",
    "pauta_atualizada_em": "2027-01-01T13:33-03:00",
-   "horas_sem_atualizar": 13.7,
+   "horas_sem_atualizar": 13.9,
    "principal": false,
    "manchetes": [
     {
@@ -1473,6 +1562,37 @@
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
+   "assunto": "Agência nuclear da ONU busca informações após ataque a instalação no Irã",
+   "secao": "mundo",
+   "n_fontes": 4,
+   "manchetes": [
+    {
+     "veiculo": "g1 Mundo",
+     "titulo": "Agência nuclear da ONU busca informações após ataque a instalação no Irã",
+     "url": "https://g1.globo.com/mundo/noticia/2027/01/02/agencia-nuclear-da-onu-monitora-situacao-apos-ataque-a-instalacao-no-ira.ghtml",
+     "hora": "02/01 03h23"
+    },
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Ataque ao Irã: agência anuncia morte de integrante da cúpula do regime",
+     "url": "https://revistaoeste.com/mundo/ataque-ao-ira-agencia-anuncia-morte-de-integrante-da-cupula-do-regime/",
+     "hora": "02/01 00h12"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Ex-negociador nuclear do Irã é morto em ataque, diz mídia iraniana",
+     "url": "https://www.cnnbrasil.com.br/internacional/ex-negociador-nuclear-do-ira-e-morto-em-ataque-diz-midia-iraniana/",
+     "hora": "01/01 23h13"
+    },
+    {
+     "veiculo": "Estadão Internacional",
+     "titulo": "Eisenkot diz que ataque ao Irã foi contra sua capacidade nuclear e não busca mudança de regime",
+     "url": "https://www.estadao.com.br/internacional/eisenkot-diz-que-ataque-ao-ira-foi-contra-sua-capacidade-nuclear-e-nao-busca-mudanca-de-regime/",
+     "hora": "01/01 22h26"
+    }
+   ]
+  },
+  {
    "assunto": "Ataques matam dois nomes do alto escalão do Irã; destino do líder supremo é incerto",
    "secao": "mundo",
    "n_fontes": 4,
@@ -1535,27 +1655,46 @@
    ]
   },
   {
-   "assunto": "Ataque ao Irã: agência anuncia morte de integrante da cúpula do regime",
+   "assunto": "Primeiro-ministro pede que israelenses se preparem para 'dias desafiadores' de guerra com o Irã",
    "secao": "mundo",
    "n_fontes": 3,
    "manchetes": [
     {
-     "veiculo": "Revista Oeste",
-     "titulo": "Ataque ao Irã: agência anuncia morte de integrante da cúpula do regime",
-     "url": "https://revistaoeste.com/mundo/ataque-ao-ira-agencia-anuncia-morte-de-integrante-da-cupula-do-regime/",
-     "hora": "02/01 00h12"
+     "veiculo": "O Globo",
+     "titulo": "Primeiro-ministro pede que israelenses se preparem para 'dias desafiadores' de guerra com o Irã",
+     "url": "https://oglobo.globo.com/mundo/noticia/2027/01/02/primeiro-ministro-pede-que-israelenses-se-preparem-para-dias-desafiadores-de-guerra-com-o-ira.ghtml",
+     "hora": "02/01 03h03"
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Premiê britânico pediu a Trump que buscasse alternativas aos ataques contra o Irã",
+     "url": "https://jovempan.com.br/mundo/premie-britanico-diz-a-trump-que-e-preciso-considerar-todas-as-alternativas-a-acao-militar-no-ira/",
+     "hora": "01/01 20h50"
     },
     {
      "veiculo": "CNN Brasil",
-     "titulo": "Ex-negociador nuclear do Irã é morto em ataque, diz mídia iraniana",
-     "url": "https://www.cnnbrasil.com.br/internacional/ex-negociador-nuclear-do-ira-e-morto-em-ataque-diz-midia-iraniana/",
-     "hora": "01/01 23h13"
-    },
+     "titulo": "Primeiro-ministro britânico pediu para Trump considerar alternativas à ação militar no Irã",
+     "url": "https://www.cnnbrasil.com.br/internacional/primeiro-ministro-britanico-pediu-para-trump-considerar-alternativas-a-acao-militar-no-ira/",
+     "hora": "01/01 20h30"
+    }
+   ]
+  },
+  {
+   "assunto": "Em entrevista, Trump diz que quer vitória sobre o Irã, não um acordo: ‘Já negociei com eles’",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "manchetes": [
     {
      "veiculo": "Estadão Internacional",
-     "titulo": "Eisenkot diz que ataque ao Irã foi contra sua capacidade nuclear e não busca mudança de regime",
-     "url": "https://www.estadao.com.br/internacional/eisenkot-diz-que-ataque-ao-ira-foi-contra-sua-capacidade-nuclear-e-nao-busca-mudanca-de-regime/",
-     "hora": "01/01 22h26"
+     "titulo": "Em entrevista, Trump diz que quer vitória sobre o Irã, não um acordo: ‘Já negociei com eles’",
+     "url": "https://www.estadao.com.br/internacional/entrevista-trump-ira-npr/",
+     "hora": "02/01 02h49"
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Trump descarta acordo com o Irã e diz que ofensiva não tem prazo para acabar",
+     "url": "https://www.infomoney.com.br/mundo/trump-descarta-acordo-com-o-ira-e-diz-que-ofensiva-nao-tem-prazo-para-acabar/",
+     "hora": "02/01 00h03"
     }
    ]
   },
@@ -1608,15 +1747,15 @@
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
   "CNN Brasil": "ok: 60 itens, 60 nas últimas 10 h",
-  "Agência Brasil": "ok: 10 itens, 4 nas últimas 10 h",
+  "Agência Brasil": "ok: 10 itens, 3 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
-  "g1": "ok: 100 itens, 100 nas últimas 10 h",
+  "g1": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
   "g1 Política": "ok: 100 itens, 3 nas últimas 10 h",
   "g1 Economia": "ok: 100 itens, 1 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 15 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "ge": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
-  "Folha Poder": "ok: 100 itens, 6 nas últimas 10 h",
+  "Folha Poder": "ok: 100 itens, 5 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 9 nas últimas 10 h",
   "Folha Cotidiano": "ok: 100 itens, 2 nas últimas 10 h",
   "Folha Mundo": "ok: 100 itens, 16 nas últimas 10 h",
@@ -1626,13 +1765,13 @@
   "BBC News Brasil": "ok: 30 itens, 2 nas últimas 10 h",
   "Agência Senado": "ok: 15 itens, 0 nas últimas 10 h",
   "Agência Câmara": "ok: 20 itens, 0 nas últimas 10 h",
-  "Estadão Política": "ok: 20 itens, 4 nas últimas 10 h",
+  "Estadão Política": "ok: 20 itens, 3 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 2 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 2 nas últimas 10 h",
-  "Estadão Internacional": "ok: 20 itens, 13 nas últimas 10 h",
-  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
-  "Valor Econômico": "ok: 100 itens, 12 nas últimas 10 h",
-  "Exame": "ok: 25 itens, 5 nas últimas 10 h",
+  "Estadão Internacional": "ok: 20 itens, 14 nas últimas 10 h",
+  "O Globo": "ok: 100 itens, 42 nas últimas 10 h",
+  "Valor Econômico": "ok: 100 itens, 11 nas últimas 10 h",
+  "Exame": "ok: 25 itens, 4 nas últimas 10 h",
   "Veja": "ok: 20 itens, 8 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 2 nas últimas 10 h",
   "DW Brasil": "ok: 56 itens, 6 nas últimas 10 h",
