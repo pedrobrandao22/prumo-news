@@ -1,16 +1,16 @@
 {
- "gerado": "2027-01-02T12:14-03:00",
+ "gerado": "2027-01-02T12:25-03:00",
  "desde": "2027-01-02T10:38-03:00",
  "feed_atualizado_em": "2027-01-02T11:13:00-03:00",
  "resumo": {
-  "manchetes": 237,
-  "assuntos_novos_relevantes": 4,
-  "assuntos_novos": 155,
-  "pautas_com_novidade": 4,
+  "manchetes": 268,
+  "assuntos_novos_relevantes": 6,
+  "assuntos_novos": 173,
+  "pautas_com_novidade": 6,
   "pautas_com_novidade_3_fontes": 2,
-  "pautas_com_relatos": 9,
+  "pautas_com_relatos": 11,
   "acionar_itens": 2,
-  "ja_avaliados": 3
+  "ja_avaliados": 4
  },
  "acionar": true,
  "acionar_motivo": "pauta trump-avalia-nova-rodada-ataques-ira: 7 veículos em 90 min depois da última atualização; pauta eua-usam-mae-de-todas-as-bombas-ira: 4 veículos em 90 min depois da última atualização",
@@ -49,7 +49,7 @@
    "tipo": "pauta",
    "pid": "eua-usam-mae-de-todas-as-bombas-ira",
    "titulo": "O que é a 'mãe de todas as bombas', usada pelos EUA em ataque contra o Irã",
-   "n_fontes": 8,
+   "n_fontes": 9,
    "motivo": "pauta eua-usam-mae-de-todas-as-bombas-ira: 4 veículos em 90 min depois da última atualização",
    "acao": "atualiza: eua-usam-mae-de-todas-as-bombas-ira",
    "manchetes": [
@@ -60,24 +60,69 @@
      "hora": "02/01 12h10"
     },
     {
+     "veiculo": "O Globo",
+     "titulo": "Por que a devastadora 'mãe de todas as bombas' dos EUA não consegue destruir as instalações nucleares do Irã?",
+     "url": "https://oglobo.globo.com/mundo/noticia/2027/01/02/por-que-a-mae-de-todas-as-bombas-nao-consegue-destruir-as-instalacoes-nucleares-do-ira.ghtml",
+     "hora": "02/01 12h05",
+     "lide": "MOAB, como é conhecida, é a arma convencional mais poderosa do arsenal americano, capaz de destruir uma área equivalente a nove quarteirões"
+    },
+    {
      "veiculo": "BBC News Brasil",
      "titulo": "O que é a 'Mãe de Todas as Bombas' e qual o poder da arma dos EUA usada em ataques ao Irã",
      "url": "https://www.bbc.com/portuguese/articles/cq9vvg24p4d7o?at_medium=RSS&at_campaign=rss",
      "hora": "02/01 11h49",
      "lide": "Os Estados Unidos afirmam ter atingido a ilha de Farsi, no Irã, usando uma bomba considerada uma das armas não nucleares mais poderosas de seu arsenal."
-    },
-    {
-     "veiculo": "Estadão Internacional",
-     "titulo": "O que é a ‘mãe de todas as bombas’ lançada pelos Estados Unidos no Irã?",
-     "url": "https://www.estadao.com.br/internacional/o-que-e-a-mae-de-todas-as-bombas-lancada-pelos-estados-unidos-no-ira/",
-     "hora": "02/01 11h16",
-     "lide": "MOAB é o artefato não nuclear mais potente do arsenal americano"
     }
    ]
   }
  ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
+  {
+   "assunto": "Trump diz que ataques ao Irã continuarão até ‘destruição da máquina de guerra’ do país",
+   "secao": "mundo",
+   "n_fontes": 7,
+   "fontes": [
+    "cnn",
+    "folha",
+    "icl",
+    "jp",
+    "met",
+    "oglobo",
+    "valor"
+   ],
+   "ja_e_breve": true,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Trump diz que ataques ao Irã continuarão até ‘destruição da máquina de guerra’ do país",
+     "url": "https://jovempan.com.br/mundo/trump-diz-que-ataques-ao-ira-continuarao-ate-destruicao-da-maquina-de-guerra-do-pais/",
+     "hora": "02/01 12h19"
+    },
+    {
+     "veiculo": "ICL Notícias",
+     "titulo": "‘Negociamos com bombas’: Trump promete manter ataques ao Irã até alcançar ‘vitória total’",
+     "url": "https://iclnoticias.com.br/trump-promete-manter-ataques-ate-vitoria-total/",
+     "hora": "02/01 12h18"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Trump diz que os recentes ataques contra o Irã fizeram a “Operação Epic Fury” parecer pequena",
+     "url": "https://www.cnnbrasil.com.br/internacional/trump-diz-que-os-recentes-ataques-contra-o-ira-fizeram-a-operacao-epic-fury-parecer-pequena/",
+     "hora": "02/01 12h00"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Trump minimiza ataques do Irã a outros países: “Estão atacando de forma modesta”",
+     "url": "https://www.cnnbrasil.com.br/internacional/trump-minimiza-ataques-do-ira-a-outros-paises-estao-atacando-de-forma-modesta/",
+     "hora": "02/01 11h45"
+    }
+   ],
+   "n_fontes_90min": 7,
+   "ultima_iso": "2027-01-02T12:19-03:00",
+   "pid_provavel": "petroleo-ofensiva-ira-risco-novo-salto"
+  },
   {
    "assunto": "Caos no transporte aéreo atinge Oriente Médio após retomada de ataques contra Irã",
    "secao": "mundo",
@@ -121,61 +166,25 @@
    "ultima_iso": "2027-01-02T11:41-03:00"
   },
   {
-   "assunto": "Trump minimiza ataques do Irã a outros países: “Estão atacando de forma modesta”",
-   "secao": "mundo",
-   "n_fontes": 5,
-   "fontes": [
-    "cnn",
-    "folha",
-    "met",
-    "oglobo",
-    "valor"
-   ],
-   "ja_e_breve": true,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Trump minimiza ataques do Irã a outros países: “Estão atacando de forma modesta”",
-     "url": "https://www.cnnbrasil.com.br/internacional/trump-minimiza-ataques-do-ira-a-outros-paises-estao-atacando-de-forma-modesta/",
-     "hora": "02/01 11h45"
-    },
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Trump ataca democratas e diz que EUA não vai abandonar guerra contra o Irã",
-     "url": "https://www.metropoles.com/mundo/trump-fala-sobre-ataques-ao-ira",
-     "hora": "02/01 11h41"
-    },
-    {
-     "veiculo": "Folha Mundo",
-     "titulo": "Trump diz que nova ofensiva contra Irã supera a que deu início à guerra",
-     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2027/01/trump-diz-que-nao-abandonara-guerra-contra-ira-e-critica-democratas.shtml",
-     "hora": "02/01 11h40"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Horas depois retomar guerra contra o Irã, Trump defende os ataques, sem detalhar, mais uma vez, seus objetivos",
-     "url": "https://oglobo.globo.com/mundo/noticia/2027/01/02/horas-depois-retomar-guerra-contra-o-ira-trump-defende-os-ataques-sem-detalhar-mais-uma-vez-seus-objetivos.ghtml",
-     "hora": "02/01 11h24"
-    }
-   ],
-   "n_fontes_90min": 5,
-   "ultima_iso": "2027-01-02T11:45-03:00",
-   "pid_provavel": "petroleo-ofensiva-ira-risco-novo-salto"
-  },
-  {
-   "assunto": "Fachin propõe reunião no STF para discutir mudanças no regimento e limites a decisões monocráticas",
+   "assunto": "Fachin quer reunião com Moraes, Kassio e Fux sobre mudanças em regimento",
    "secao": "politica",
-   "n_fontes": 4,
+   "n_fontes": 5,
    "fontes": [
     "estadao",
     "ex",
     "gp",
-    "jp"
+    "jp",
+    "met"
    ],
    "ja_e_breve": false,
    "relevante": true,
    "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Fachin quer reunião com Moraes, Kassio e Fux sobre mudanças em regimento",
+     "url": "https://www.metropoles.com/colunas/manoela-alcantara/fachin-quer-reuniao-com-moraes-kassio-e-fux-sobre-mudancas-em-regimento",
+     "hora": "02/01 12h17"
+    },
     {
      "veiculo": "Gazeta do Povo República",
      "titulo": "Fachin propõe reunião no STF para discutir mudanças no regimento e limites a decisões monocráticas",
@@ -193,57 +202,154 @@
      "titulo": "Fachin propõe reunião para mudar regras do STF após embates entre ministros",
      "url": "https://exame.com/brasil/fachin-reuniao-regras-stf-embates-ministros/",
      "hora": "02/01 10h52"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Fachin propõe reunião de comissão do STF para discutir mudanças no regimento interno",
-     "url": "https://jovempan.com.br/politica/fachin-propoe-reuniao-de-comissao-do-stf-para-discutir-mudancas-no-regimento-interno/",
-     "hora": "02/01 10h46"
     }
    ],
    "n_fontes_90min": 4,
-   "ultima_iso": "2027-01-02T11:59-03:00",
+   "ultima_iso": "2027-01-02T12:17-03:00",
    "pid_provavel": "fachin-regra-guerra-liminares-stf"
   },
   {
-   "assunto": "Quem assume o poder no Irã em caso de morte do líder supremo?",
-   "secao": null,
+   "assunto": "Brighton vence, assume vice-liderança e interrompe recuperação do United na Premier League",
+   "secao": "esportes",
    "n_fontes": 3,
    "fontes": [
-    "g1",
-    "met",
-    "oeste"
+    "cnn",
+    "ge",
+    "met"
    ],
    "ja_e_breve": false,
    "relevante": true,
    "manchetes": [
     {
-     "veiculo": "g1",
-     "titulo": "Quem assume o poder no Irã em caso de morte do líder supremo?",
-     "url": "https://g1.globo.com/mundo/noticia/2027/01/02/quem-assume-o-poder-no-ira-em-caso-de-morte-do-lider-supremo.ghtml",
-     "hora": "02/01 11h56"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Mojtaba Khamenei: o que faz um líder supremo do Irã?",
-     "url": "https://g1.globo.com/mundo/noticia/2027/01/02/mojtaba-khamenei-o-que-faz-um-lider-supremo-do-ira.ghtml",
-     "hora": "02/01 11h44"
-    },
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Quem é o aiatolá Mojtaba Khamenei, líder supremo do Irã",
-     "url": "https://revistaoeste.com/mundo/quem-e-o-aiatola-mojtaba-khamenei-lider-supremo-do-ira/",
-     "hora": "02/01 11h32"
+     "veiculo": "CNN Brasil",
+     "titulo": "Brighton vence, assume vice-liderança e interrompe recuperação do United na Premier League",
+     "url": "https://www.cnnbrasil.com.br/esportes/futebol/futebol-internacional/futebol-ingles/brighton-vence-assume-vice-lideranca-e-interrompe-recuperacao-do-united-na-premier-league/",
+     "hora": "02/01 11h48"
     },
     {
      "veiculo": "Metrópoles",
-     "titulo": "Chanceler do Irã não falou com líder supremo, mas confia que ele está bem",
-     "url": "https://www.metropoles.com/mundo/chanceler-do-ira-nao-falou-com-lider-supremo-mas-confia-que-ele-esta-bem",
-     "hora": "02/01 11h24"
+     "titulo": "Premier League: em jogo de seis gols, Brighton derrota Manchester United",
+     "url": "https://www.metropoles.com/esportes/premier-league-em-jogo-de-seis-gols-brighton-derrota-manchester-united",
+     "hora": "02/01 11h40"
+    },
+    {
+     "veiculo": "ge",
+     "titulo": "Brighton deslancha no segundo tempo, vence United e é vice-líder da Premier League",
+     "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-ingles/noticia/2027/01/02/brighton-deslancha-no-segundo-tempo-vence-united-e-e-vice-lider-da-premier-league.ghtml",
+     "hora": "02/01 11h27"
     }
    ],
    "n_fontes_90min": 3,
-   "ultima_iso": "2027-01-02T11:56-03:00"
+   "ultima_iso": "2027-01-02T11:48-03:00"
+  },
+  {
+   "assunto": "Trump afirma que o Irã quer “envergonhar” os Estados Unidos perante o mundo",
+   "secao": "mundo",
+   "n_fontes": 3,
+   "fontes": [
+    "cnn",
+    "estadao",
+    "veja"
+   ],
+   "ja_e_breve": true,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Trump afirma que o Irã quer “envergonhar” os Estados Unidos perante o mundo",
+     "url": "https://www.cnnbrasil.com.br/internacional/trump-afirma-que-o-ira-quer-envergonhar-os-estados-unidos-perante-o-mundo/",
+     "hora": "02/01 12h11"
+    },
+    {
+     "veiculo": "Veja",
+     "titulo": "A reação da Rússia aos novos ataques dos Estados Unidos contra o Irã",
+     "url": "https://veja.abril.com.br/mundo/a-reacao-da-russia-aos-novos-ataques-dos-estados-unidos-contra-o-ira/",
+     "hora": "02/01 11h23"
+    },
+    {
+     "veiculo": "Estadão Internacional",
+     "titulo": "O que é a ‘mãe de todas as bombas’ lançada pelos Estados Unidos no Irã?",
+     "url": "https://www.estadao.com.br/internacional/o-que-e-a-mae-de-todas-as-bombas-lancada-pelos-estados-unidos-no-ira/",
+     "hora": "02/01 11h16"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2027-01-02T12:11-03:00",
+   "pid_provavel": "eua-usam-mae-de-todas-as-bombas-ira"
+  },
+  {
+   "assunto": "Trump diz que EUA manterão ofensiva contra o Irã até alcançar ‘vitória total’",
+   "secao": "mundo",
+   "n_fontes": 4,
+   "fontes": [
+    "cnn",
+    "g1",
+    "oeste"
+   ],
+   "ja_e_breve": true,
+   "relevante": true,
+   "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Trump diz que EUA manterão ofensiva contra o Irã até alcançar ‘vitória total’",
+     "url": "https://revistaoeste.com/mundo/ofensiva-contra-o-ira-trump-vitoria-total/",
+     "hora": "02/01 12h20"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Trump alega que o Irã estava desenvolvendo armas químicas para uso contra tropas dos EUA",
+     "url": "https://www.cnnbrasil.com.br/internacional/trump-alega-que-o-ira-estava-desenvolvendo-armas-quimicas-para-uso-contra-tropas-dos-eua/",
+     "hora": "02/01 12h08"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Trump diz que os EUA tentaram a diplomacia com o Irã, mas sugere que sua paciência se esgotou",
+     "url": "https://www.cnnbrasil.com.br/internacional/trump-diz-que-os-eua-tentaram-a-diplomacia-com-o-ira-mas-sugere-que-sua-paciencia-se-esgotou/",
+     "hora": "02/01 12h02"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "EUA e Israel continuarão bombardeios até 'vitória total' contra Irã, diz Trump; 'Negociamos com bombas', diz secretário",
+     "url": "https://g1.globo.com/mundo/noticia/2027/01/02/trump-coletiva-retomada-ataques-ira.ghtml",
+     "hora": "02/01 11h22"
+    },
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Chefes da inteligência dos EUA afirmam que Irã está desenvolvendo de armas químicas",
+     "url": "https://www.infomoney.com.br/mundo/chefes-da-inteligencia-dos-eua-afirmam-que-ira-esta-desenvolvendo-de-armas-quimicas/",
+     "hora": "02/01 11h33"
+    }
+   ],
+   "n_fontes_90min": 3,
+   "ultima_iso": "2027-01-02T12:20-03:00",
+   "pid_provavel": "eua-usam-mae-de-todas-as-bombas-ira"
+  },
+  {
+   "assunto": "Após atacar o Irã, Trump fala que tem boa relação com novo premiê de Israel",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "jp",
+    "met"
+   ],
+   "ja_e_breve": true,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Após atacar o Irã, Trump fala que tem boa relação com novo premiê de Israel",
+     "url": "https://www.metropoles.com/mundo/apos-atacar-o-ira-trump-fala-que-tem-boa-relacao-com-novo-premie-de-israel",
+     "hora": "02/01 12h16"
+    },
+    {
+     "veiculo": "Jovem Pan",
+     "titulo": "Premiê de Israel diz que ataques contra o Irã foram bem-sucedidos: ‘Estamos apenas no início’",
+     "url": "https://jovempan.com.br/mundo/premie-de-israel-diz-que-ataques-contra-o-ira-foram-bem-sucedidos-estamos-apenas-no-inicio/",
+     "hora": "02/01 11h20"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2027-01-02T12:16-03:00"
   },
   {
    "assunto": "Ataque a tiros deixa três mortos, incluindo dois irmãos, em SE",
@@ -271,33 +377,6 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2027-01-02T11:55-03:00"
-  },
-  {
-   "assunto": "Botafogo anuncia a rescisão de contrato do meio-campista Cristian Medina",
-   "secao": "esportes",
-   "n_fontes": 2,
-   "fontes": [
-    "ge",
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Botafogo anuncia a rescisão de contrato do meio-campista Cristian Medina",
-     "url": "https://www.metropoles.com/esportes/botafogo-anuncia-a-rescisao-de-contrato-do-meio-campista-cristian-medina",
-     "hora": "02/01 11h37"
-    },
-    {
-     "veiculo": "ge",
-     "titulo": "Botafogo anuncia rescisão de contrato em comum acordo com Medina",
-     "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/02/botafogo-anuncia-rescisao-de-contrato-amigavel-com-medina.ghtml",
-     "hora": "02/01 10h39"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2027-01-02T11:37-03:00"
   },
   {
    "assunto": "Bruno Vilarinho toma posse como presidente da Câmara Municipal de Teresina para o biênio 2027-2028",
@@ -352,6 +431,33 @@
    ],
    "n_fontes_90min": 2,
    "ultima_iso": "2027-01-02T11:14-03:00"
+  },
+  {
+   "assunto": "Cruzeiro anuncia a contratação do lateral-direito Vitinho, do Botafogo",
+   "secao": "esportes",
+   "n_fontes": 2,
+   "fontes": [
+    "ge",
+    "met"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Cruzeiro anuncia a contratação do lateral-direito Vitinho, do Botafogo",
+     "url": "https://www.metropoles.com/esportes/cruzeiro-anuncia-a-contratacao-do-lateral-direito-vitinho-do-botafogo",
+     "hora": "02/01 12h13"
+    },
+    {
+     "veiculo": "ge",
+     "titulo": "Cruzeiro anuncia a contratação de Vitinho, do Botafogo",
+     "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/02/botafogo-acerta-venda-de-vitinho-para-o-cruzeiro.ghtml",
+     "hora": "02/01 11h00"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2027-01-02T12:13-03:00"
   },
   {
    "assunto": "Edu Hyde, maquiador de celebridades, é encontrado morto em rua de SP",
@@ -409,34 +515,6 @@
    "ultima_iso": "2027-01-02T11:52-03:00"
   },
   {
-   "assunto": "Irã nega posse de armas químicas e diz que EUA usam mentiras para justificar ofensiva",
-   "secao": "mundo",
-   "n_fontes": 2,
-   "fontes": [
-    "cnn",
-    "im"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Irã nega posse de armas químicas e diz que EUA usam mentiras para justificar ofensiva",
-     "url": "https://www.cnnbrasil.com.br/internacional/ira-nega-posse-de-armas-quimicas-e-diz-que-eua-usam-mentiras-para-justificar-ofensiva/",
-     "hora": "02/01 11h41"
-    },
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Chefes da inteligência dos EUA afirmam que Irã está desenvolvendo de armas químicas",
-     "url": "https://www.infomoney.com.br/mundo/chefes-da-inteligencia-dos-eua-afirmam-que-ira-esta-desenvolvendo-de-armas-quimicas/",
-     "hora": "02/01 11h33"
-    }
-   ],
-   "n_fontes_90min": 2,
-   "ultima_iso": "2027-01-02T11:41-03:00",
-   "pid_provavel": "eua-usam-mae-de-todas-as-bombas-ira"
-  },
-  {
    "assunto": "Justiça manda soltar Lindemberg Alves após reconhecer autorização para viagem ao Litoral de SP durante saída temporária",
    "secao": "brasil",
    "n_fontes": 2,
@@ -491,31 +569,65 @@
    "ultima_iso": "2027-01-02T11:08-03:00"
   },
   {
-   "assunto": "Premier League: em jogo de seis gols, Brighton derrota Manchester United",
-   "secao": "esportes",
+   "assunto": "Quem assume o poder no Irã em caso de morte do líder supremo?",
+   "secao": null,
    "n_fontes": 2,
    "fontes": [
-    "ge",
-    "met"
+    "g1",
+    "oeste"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Metrópoles",
-     "titulo": "Premier League: em jogo de seis gols, Brighton derrota Manchester United",
-     "url": "https://www.metropoles.com/esportes/premier-league-em-jogo-de-seis-gols-brighton-derrota-manchester-united",
-     "hora": "02/01 11h40"
+     "veiculo": "g1",
+     "titulo": "Quem assume o poder no Irã em caso de morte do líder supremo?",
+     "url": "https://g1.globo.com/mundo/noticia/2027/01/02/quem-assume-o-poder-no-ira-em-caso-de-morte-do-lider-supremo.ghtml",
+     "hora": "02/01 11h56"
     },
     {
-     "veiculo": "ge",
-     "titulo": "Brighton deslancha no segundo tempo, vence United e é vice-líder da Premier League",
-     "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-ingles/noticia/2027/01/02/brighton-deslancha-no-segundo-tempo-vence-united-e-e-vice-lider-da-premier-league.ghtml",
-     "hora": "02/01 11h27"
+     "veiculo": "g1",
+     "titulo": "Mojtaba Khamenei: o que faz um líder supremo do Irã?",
+     "url": "https://g1.globo.com/mundo/noticia/2027/01/02/mojtaba-khamenei-o-que-faz-um-lider-supremo-do-ira.ghtml",
+     "hora": "02/01 11h44"
+    },
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Quem é o aiatolá Mojtaba Khamenei, líder supremo do Irã",
+     "url": "https://revistaoeste.com/mundo/quem-e-o-aiatola-mojtaba-khamenei-lider-supremo-do-ira/",
+     "hora": "02/01 11h32"
     }
    ],
    "n_fontes_90min": 2,
-   "ultima_iso": "2027-01-02T11:40-03:00"
+   "ultima_iso": "2027-01-02T11:56-03:00"
+  },
+  {
+   "assunto": "Repórter iraquiana é atingida por bombardeiro durante entrada ao vivo",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "oglobo",
+    "veja"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Veja",
+     "titulo": "Repórter iraquiana é atingida por bombardeiro durante entrada ao vivo",
+     "url": "https://veja.abril.com.br/mundo/reporter-iraquiana-e-atingida-por-bombardeiro-durante-entrada-ao-vivo/",
+     "hora": "02/01 12h21"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Repórter passa por cirurgia de emergência após ser atingida por bombardeio durante transmissão ao vivo no Iraque; vídeo",
+     "url": "https://oglobo.globo.com/mundo/noticia/2027/01/02/reporter-passa-por-cirurgia-de-emergencia-apos-ser-atingida-por-bombardeio-durante-transmissao-ao-vivo-no-iraque-video.ghtml",
+     "hora": "02/01 10h45"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-02T12:21-03:00",
+   "lixo": true
   },
   {
    "assunto": "São Paulo anuncia a contratação do zagueiro Kanu, do Bahia",
@@ -632,6 +744,26 @@
    "n_fontes_90min": 0,
    "ultima_iso": "2027-01-02T11:27-03:00",
    "lixo": true
+  },
+  {
+   "assunto": "Acidente com carreta provoca uma morte e deixa BR-381 fechada ena Grande BH",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Acidente com carreta provoca uma morte e deixa BR-381 fechada ena Grande BH",
+     "url": "https://g1.globo.com/mg/minas-gerais/noticia/2027/01/02/acidente-com-carreta-provoca-uma-morte-e-deixa-br-381-fechada-ena-grande-bh.ghtml",
+     "hora": "02/01 12h18"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-02T12:18-03:00"
   },
   {
    "assunto": "Acidente entre carro e moto deixa uma mulher ferida em rodovia de Boquim",
@@ -752,113 +884,19 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2027-01-02T10:57-03:00"
-  },
-  {
-   "assunto": "André Burger: ‘Populismo monetário’",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oeste"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "André Burger: ‘Populismo monetário’",
-     "url": "https://revistaoeste.com/economia/andre-burger-populismo-monetario/",
-     "hora": "02/01 11h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T11:00-03:00"
-  },
-  {
-   "assunto": "Ano que vem tem Olimpíadas: veja as 40 maiores chances de medalha do Brasil",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Ano que vem tem Olimpíadas: veja as 40 maiores chances de medalha do Brasil",
-     "url": "https://ge.globo.com/olimpiadas/blogs/brasil-em-los-angeles/noticia/2027/01/02/ano-que-vem-tem-olimpiadas-veja-as-40-maiores-chances-de-medalha-do-brasil.ghtml",
-     "hora": "02/01 12h00"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T12:00-03:00"
-  },
-  {
-   "assunto": "Anthropic pede desculpas por compartilhar dados de conversas e localização de usuários do Claude",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Anthropic pede desculpas por compartilhar dados de conversas e localização de usuários do Claude",
-     "url": "https://valor.globo.com/empresas/noticia/2027/01/02/anthropic-pede-desculpas-por-compartilhar-dados-de-conversas-e-localizao-de-usurios-do-claude.ghtml",
-     "hora": "02/01 10h51"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T10:51-03:00"
-  },
-  {
-   "assunto": "Análise: Recrudescimento da guerra no Irã desafia Trabuco antes da posse",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "valor"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Valor Econômico",
-     "titulo": "Análise: Recrudescimento da guerra no Irã desafia Trabuco antes da posse",
-     "url": "https://valor.globo.com/brasil/noticia/2027/01/02/analise-recrudescimento-da-guerra-no-ira-desafia-trabuco-antes-da-posse.ghtml",
-     "hora": "02/01 12h04"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T12:04-03:00"
-  },
-  {
-   "assunto": "Análise: renovação do elenco é principal desafio do Central para 2027",
-   "secao": "esportes",
-   "n_fontes": 1,
-   "fontes": [
-    "ge"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "ge",
-     "titulo": "Análise: renovação do elenco é principal desafio do Central para 2027",
-     "url": "https://ge.globo.com/pe/caruaru-regiao/futebol/times/central/noticia/2027/01/02/analise-renovacao-do-elenco-e-principal-desafio-do-central-em-2027.ghtml",
-     "hora": "02/01 11h10"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T11:10-03:00"
   }
  ],
  "em_pautas": {
   "trump-avalia-nova-rodada-ataques-ira": {
    "secao": "mundo",
-   "n_fontes": 10,
+   "n_fontes": 12,
    "manchetes": [
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "EUA e Israel investigam possível morte do líder supremo do Irã",
+     "url": "https://revistaoeste.com/mundo/eua-e-israel-investigam-possivel-morte-do-lider-supremo-do-ira/",
+     "hora": "02/01 12h19"
+    },
     {
      "veiculo": "Valor Econômico",
      "titulo": "Governo brasileiro condena ataques de EUA e Israel ao Irã: 'flagrante violação ao direito internacional'",
@@ -876,36 +914,6 @@
      "titulo": "Trump diz que ofensiva dos EUA e de Israel contra o Irã seguirá até a ‘vitória total’; acompanhe",
      "url": "https://www.estadao.com.br/internacional/trump-faz-pronunciamento-sobre-ataques-ao-ira-acompanhe-npr/",
      "hora": "02/01 11h49"
-    },
-    {
-     "veiculo": "BBC News Brasil",
-     "titulo": "O que é a 'Mãe de Todas as Bombas' e qual o poder da arma dos EUA usada em ataques ao Irã",
-     "url": "https://www.bbc.com/portuguese/articles/cq9vvg24p4d7o?at_medium=RSS&at_campaign=rss",
-     "hora": "02/01 11h49"
-    },
-    {
-     "veiculo": "CNN Brasil",
-     "titulo": "Irã revela acordo secreto para liberar Estreito de Ormuz antes de novos ataques dos EUA",
-     "url": "https://www.cnnbrasil.com.br/internacional/ira-revela-acordo-secreto-para-liberar-estreito-de-ormuz-antes-de-novos-ataques-dos-eua/",
-     "hora": "02/01 11h14"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "O que sabemos sobre os mais recentes ataques dos EUA e de Israel ao Irã",
-     "url": "https://g1.globo.com/mundo/noticia/2027/01/02/o-que-sabemos-sobre-os-mais-recentes-ataques-dos-eua-e-de-israel-ao-ira.ghtml",
-     "hora": "02/01 11h09"
-    },
-    {
-     "veiculo": "ICL Notícias",
-     "titulo": "Lideranças do Irã prometem ‘vingar sangue’ e dizem que ataques aos EUA vão continuar",
-     "url": "https://iclnoticias.com.br/liderancas-do-ira-prometem-vingar-sangue-e-dizem-que-ataques-aos-eua-vao-continuar/",
-     "hora": "02/01 11h09"
-    },
-    {
-     "veiculo": "InfoMoney",
-     "titulo": "Nova onda ataques entre Estados Unidos e Irã deixa mais de 100 mortos",
-     "url": "https://www.infomoney.com.br/mundo/nova-onda-ataques-entre-estados-unidos-e-ira-deixa-mais-de-100-mortos/",
-     "hora": "02/01 11h05"
     },
     {
      "veiculo": "Revista Oeste",
@@ -926,16 +934,16 @@
      "hora": "02/01 12h10"
     },
     {
-     "veiculo": "Veja",
-     "titulo": "A reação da Rússia aos novos ataques dos Estados Unidos contra o Irã",
-     "url": "https://veja.abril.com.br/mundo/a-reacao-da-russia-aos-novos-ataques-dos-estados-unidos-contra-o-ira/",
-     "hora": "02/01 11h23"
+     "veiculo": "O Globo",
+     "titulo": "Por que a devastadora 'mãe de todas as bombas' dos EUA não consegue destruir as instalações nucleares do Irã?",
+     "url": "https://oglobo.globo.com/mundo/noticia/2027/01/02/por-que-a-mae-de-todas-as-bombas-nao-consegue-destruir-as-instalacoes-nucleares-do-ira.ghtml",
+     "hora": "02/01 12h05"
     },
     {
-     "veiculo": "Estadão Internacional",
-     "titulo": "O que é a ‘mãe de todas as bombas’ lançada pelos Estados Unidos no Irã?",
-     "url": "https://www.estadao.com.br/internacional/o-que-e-a-mae-de-todas-as-bombas-lancada-pelos-estados-unidos-no-ira/",
-     "hora": "02/01 11h16"
+     "veiculo": "Revista Oeste",
+     "titulo": "Ofensiva contra o Irã atinge 3 instalações nucleares",
+     "url": "https://revistaoeste.com/mundo/ofensiva-contra-o-ira-atinge-3-instalacoes-nucleares/",
+     "hora": "02/01 11h09"
     }
    ]
   },
@@ -980,6 +988,36 @@
      "hora": "02/01 11h53"
     }
    ]
+  },
+  "embaixadas-eua-iraque-arabia-saudita-drones": {
+   "secao": "mundo",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Irã ataca embaixadas dos EUA no Iraque, Arábia Saudita e Qatar",
+     "url": "https://www.poder360.com.br/poder-internacional/ira-ataca-embaixadas-dos-eua-no-iraque-arabia-saudita-e-qatar/",
+     "hora": "02/01 12h15"
+    },
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Arábia Saudita diz ter interceptado sete mísseis lançados pelo Irã e afirma se reservar ao direito de responder",
+     "url": "https://www.cnnbrasil.com.br/internacional/arabia-saudita-diz-ter-interceptado-sete-misseis-lancados-pelo-ira-e-afirma-se-reservar-ao-direito-de-responder/",
+     "hora": "02/01 12h03"
+    }
+   ]
+  },
+  "diogenes-goleiro-santos-desaparecido-acidente-lanchas-buzios": {
+   "secao": "brasil",
+   "n_fontes": 1,
+   "manchetes": [
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Mortes em acidente expõem desafio de Búzios em meio a acusação de corrupção e aumento de lanchas",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2027/01/mortes-em-acidente-expoem-desafio-de-buzios-em-meio-a-acusacao-de-corrupcao-e-aumento-de-lanchas.shtml",
+     "hora": "02/01 12h13"
+    }
+   ]
   }
  },
  "novos_relatos": {
@@ -993,7 +1031,7 @@
    "ultima": "02/01 08h00",
    "ultima_iso": "2027-01-02T08:00-03:00",
    "pauta_atualizada_em": "2027-01-01T18:50-03:00",
-   "horas_sem_atualizar": 17.4,
+   "horas_sem_atualizar": 17.6,
    "principal": true,
    "manchetes": [
     {
@@ -1015,7 +1053,7 @@
    "ultima": "02/01 11h51",
    "ultima_iso": "2027-01-02T11:51-03:00",
    "pauta_atualizada_em": "2027-01-01T06:52-03:00",
-   "horas_sem_atualizar": 29.4,
+   "horas_sem_atualizar": 29.6,
    "principal": false,
    "manchetes": [
     {
@@ -1044,6 +1082,48 @@
     }
    ]
   },
+  "fachin-regra-guerra-liminares-stf": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "met"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "02/01 12h17",
+   "ultima_iso": "2027-01-02T12:17-03:00",
+   "pauta_atualizada_em": "2027-01-02T10:48-03:00",
+   "horas_sem_atualizar": 1.6,
+   "principal": true,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Fachin quer reunião com Moraes, Kassio e Fux sobre mudanças em regimento",
+     "url": "https://www.metropoles.com/colunas/manoela-alcantara/fachin-quer-reuniao-com-moraes-kassio-e-fux-sobre-mudancas-em-regimento",
+     "hora": "02/01 12h17"
+    }
+   ]
+  },
+  "diogenes-goleiro-santos-desaparecido-acidente-lanchas-buzios": {
+   "n": 1,
+   "n_fontes": 1,
+   "fontes": [
+    "folha"
+   ],
+   "n_fontes_90min": 1,
+   "ultima": "02/01 12h13",
+   "ultima_iso": "2027-01-02T12:13-03:00",
+   "pauta_atualizada_em": "2027-01-01T21:48-03:00",
+   "horas_sem_atualizar": 14.6,
+   "principal": true,
+   "manchetes": [
+    {
+     "veiculo": "Folha Cotidiano",
+     "titulo": "Mortes em acidente expõem desafio de Búzios em meio a acusação de corrupção e aumento de lanchas",
+     "url": "https://redir.folha.com.br/redir/online/cotidiano/rss091/*https://www1.folha.uol.com.br/cotidiano/2027/01/mortes-em-acidente-expoem-desafio-de-buzios-em-meio-a-acusacao-de-corrupcao-e-aumento-de-lanchas.shtml",
+     "hora": "02/01 12h13"
+    }
+   ]
+  },
   "esplanada-fechada-posse-lula-ate-6-janeiro": {
    "n": 2,
    "n_fontes": 2,
@@ -1055,7 +1135,7 @@
    "ultima": "02/01 11h53",
    "ultima_iso": "2027-01-02T11:53-03:00",
    "pauta_atualizada_em": "2027-01-01T18:50-03:00",
-   "horas_sem_atualizar": 17.4,
+   "horas_sem_atualizar": 17.6,
    "principal": false,
    "manchetes": [
     {
@@ -1088,7 +1168,7 @@
    "ultima": "02/01 12h03",
    "ultima_iso": "2027-01-02T12:03-03:00",
    "pauta_atualizada_em": "2027-01-02T10:48-03:00",
-   "horas_sem_atualizar": 1.4,
+   "horas_sem_atualizar": 1.6,
    "principal": true,
    "manchetes": [
     {
@@ -1139,7 +1219,7 @@
    "ultima": "02/01 09h12",
    "ultima_iso": "2027-01-02T09:12-03:00",
    "pauta_atualizada_em": "2027-01-01T13:33-03:00",
-   "horas_sem_atualizar": 22.7,
+   "horas_sem_atualizar": 22.9,
    "principal": false,
    "manchetes": [
     {
@@ -1151,8 +1231,8 @@
    ]
   },
   "eua-usam-mae-de-todas-as-bombas-ira": {
-   "n": 8,
-   "n_fontes": 8,
+   "n": 9,
+   "n_fontes": 9,
    "fontes": [
     "bbc",
     "cnn",
@@ -1160,6 +1240,7 @@
     "ex",
     "icl",
     "jp",
+    "oglobo",
     "p360",
     "veja"
    ],
@@ -1167,7 +1248,7 @@
    "ultima": "02/01 12h10",
    "ultima_iso": "2027-01-02T12:10-03:00",
    "pauta_atualizada_em": "2027-01-01T23:47-03:00",
-   "horas_sem_atualizar": 12.5,
+   "horas_sem_atualizar": 12.6,
    "principal": false,
    "manchetes": [
     {
@@ -1175,6 +1256,12 @@
      "titulo": "O que é a 'mãe de todas as bombas', usada pelos EUA em ataque contra o Irã",
      "url": "https://exame.com/mundo/o-que-e-a-mae-de-todas-as-bombas-usada-pelos-eua-em-ataque-contra-o-ira/",
      "hora": "02/01 12h10"
+    },
+    {
+     "veiculo": "O Globo",
+     "titulo": "Por que a devastadora 'mãe de todas as bombas' dos EUA não consegue destruir as instalações nucleares do Irã?",
+     "url": "https://oglobo.globo.com/mundo/noticia/2027/01/02/por-que-a-mae-de-todas-as-bombas-nao-consegue-destruir-as-instalacoes-nucleares-do-ira.ghtml",
+     "hora": "02/01 12h05"
     },
     {
      "veiculo": "BBC News Brasil",
@@ -1199,28 +1286,29 @@
      "titulo": "EUA lançam a ‘mãe de todas as bombas’ contra o Irã; conheça o armamento",
      "url": "https://veja.abril.com.br/mundo/eua-lancam-a-mae-de-todas-as-bombas-contra-o-ira-conheca-o-armamento/",
      "hora": "02/01 09h40"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Entenda o que é a ‘Mãe de Todas as Bombas’, utilizada pelos EUA em ataque ao Irã",
-     "url": "https://jovempan.com.br/mundo/entenda-o-que-e-a-mae-de-todas-as-bombas-utilizada-pelos-eua-em-ataque-ao-ira/",
-     "hora": "02/01 09h29"
     }
    ]
   },
   "embaixadas-eua-iraque-arabia-saudita-drones": {
-   "n": 1,
-   "n_fontes": 1,
+   "n": 2,
+   "n_fontes": 2,
    "fontes": [
-    "ex"
+    "ex",
+    "p360"
    ],
    "n_fontes_90min": 1,
-   "ultima": "02/01 08h19",
-   "ultima_iso": "2027-01-02T08:19-03:00",
+   "ultima": "02/01 12h15",
+   "ultima_iso": "2027-01-02T12:15-03:00",
    "pauta_atualizada_em": "2027-01-02T05:30-03:00",
-   "horas_sem_atualizar": 6.7,
+   "horas_sem_atualizar": 6.9,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "Poder360",
+     "titulo": "Irã ataca embaixadas dos EUA no Iraque, Arábia Saudita e Qatar",
+     "url": "https://www.poder360.com.br/poder-internacional/ira-ataca-embaixadas-dos-eua-no-iraque-arabia-saudita-e-qatar/",
+     "hora": "02/01 12h15"
+    },
     {
      "veiculo": "Exame",
      "titulo": "Embaixada dos EUA na Arábia Saudita é atingida por drones; ataques do Irã deixam 12 mortos",
@@ -1239,7 +1327,7 @@
    "ultima": "02/01 07h23",
    "ultima_iso": "2027-01-02T07:23-03:00",
    "pauta_atualizada_em": "2027-01-02T06:32-03:00",
-   "horas_sem_atualizar": 5.7,
+   "horas_sem_atualizar": 5.9,
    "principal": true,
    "manchetes": [
     {
@@ -1260,7 +1348,7 @@
    "ultima": "02/01 08h00",
    "ultima_iso": "2027-01-02T08:00-03:00",
    "pauta_atualizada_em": "2027-01-02T05:00-03:00",
-   "horas_sem_atualizar": 7.2,
+   "horas_sem_atualizar": 7.4,
    "principal": false,
    "manchetes": [
     {
@@ -1618,6 +1706,31 @@
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
+   "assunto": "Brighton vence, assume vice-liderança e interrompe recuperação do United na Premier League",
+   "secao": "esportes",
+   "n_fontes": 3,
+   "manchetes": [
+    {
+     "veiculo": "CNN Brasil",
+     "titulo": "Brighton vence, assume vice-liderança e interrompe recuperação do United na Premier League",
+     "url": "https://www.cnnbrasil.com.br/esportes/futebol/futebol-internacional/futebol-ingles/brighton-vence-assume-vice-lideranca-e-interrompe-recuperacao-do-united-na-premier-league/",
+     "hora": "02/01 11h48"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Premier League: em jogo de seis gols, Brighton derrota Manchester United",
+     "url": "https://www.metropoles.com/esportes/premier-league-em-jogo-de-seis-gols-brighton-derrota-manchester-united",
+     "hora": "02/01 11h40"
+    },
+    {
+     "veiculo": "ge",
+     "titulo": "Brighton deslancha no segundo tempo, vence United e é vice-líder da Premier League",
+     "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-ingles/noticia/2027/01/02/brighton-deslancha-no-segundo-tempo-vence-united-e-e-vice-lider-da-premier-league.ghtml",
+     "hora": "02/01 11h27"
+    }
+   ]
+  },
+  {
    "assunto": "Ataque a tiros deixa três mortos, incluindo dois irmãos, em SE",
    "secao": "brasil",
    "n_fontes": 2,
@@ -1633,25 +1746,6 @@
      "titulo": "Irmãos vítimas de ataque a tiros em Aracaju são sepultados",
      "url": "https://g1.globo.com/se/sergipe/noticia/2027/01/02/vitimas-de-ataque-a-tiros-em-aracaju-sao-sepultadas.ghtml",
      "hora": "02/01 11h34"
-    }
-   ]
-  },
-  {
-   "assunto": "Botafogo anuncia a rescisão de contrato do meio-campista Cristian Medina",
-   "secao": "esportes",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Botafogo anuncia a rescisão de contrato do meio-campista Cristian Medina",
-     "url": "https://www.metropoles.com/esportes/botafogo-anuncia-a-rescisao-de-contrato-do-meio-campista-cristian-medina",
-     "hora": "02/01 11h37"
-    },
-    {
-     "veiculo": "ge",
-     "titulo": "Botafogo anuncia rescisão de contrato em comum acordo com Medina",
-     "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/02/botafogo-anuncia-rescisao-de-contrato-amigavel-com-medina.ghtml",
-     "hora": "02/01 10h39"
     }
    ]
   },
@@ -1675,6 +1769,25 @@
    ]
   },
   {
+   "assunto": "Cruzeiro anuncia a contratação do lateral-direito Vitinho, do Botafogo",
+   "secao": "esportes",
+   "n_fontes": 2,
+   "manchetes": [
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Cruzeiro anuncia a contratação do lateral-direito Vitinho, do Botafogo",
+     "url": "https://www.metropoles.com/esportes/cruzeiro-anuncia-a-contratacao-do-lateral-direito-vitinho-do-botafogo",
+     "hora": "02/01 12h13"
+    },
+    {
+     "veiculo": "ge",
+     "titulo": "Cruzeiro anuncia a contratação de Vitinho, do Botafogo",
+     "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/02/botafogo-acerta-venda-de-vitinho-para-o-cruzeiro.ghtml",
+     "hora": "02/01 11h00"
+    }
+   ]
+  },
+  {
    "assunto": "GPA conclui recuperação extrajudicial e diminui dívida para R$ 1,3 bilhão",
    "secao": "economia",
    "n_fontes": 2,
@@ -1692,42 +1805,23 @@
      "hora": "02/01 11h19"
     }
    ]
-  },
-  {
-   "assunto": "Premier League: em jogo de seis gols, Brighton derrota Manchester United",
-   "secao": "esportes",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Premier League: em jogo de seis gols, Brighton derrota Manchester United",
-     "url": "https://www.metropoles.com/esportes/premier-league-em-jogo-de-seis-gols-brighton-derrota-manchester-united",
-     "hora": "02/01 11h40"
-    },
-    {
-     "veiculo": "ge",
-     "titulo": "Brighton deslancha no segundo tempo, vence United e é vice-líder da Premier League",
-     "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-ingles/noticia/2027/01/02/brighton-deslancha-no-segundo-tempo-vence-united-e-e-vice-lider-da-premier-league.ghtml",
-     "hora": "02/01 11h27"
-    }
-   ]
   }
  ],
  "ultima_rodada": "2027-01-02T11:13-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
-  "CNN Brasil": "ok: 60 itens, 56 nas últimas 10 h",
-  "Agência Brasil": "ok: 10 itens, 3 nas últimas 10 h",
+  "CNN Brasil": "ok: 60 itens, 60 nas últimas 10 h",
+  "Agência Brasil": "ok: 10 itens, 5 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
   "g1 Política": "ok: 100 itens, 4 nas últimas 10 h",
   "g1 Economia": "ok: 100 itens, 5 nas últimas 10 h",
   "g1 Mundo": "ok: 100 itens, 25 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 1 nas últimas 10 h",
-  "ge": "ok: 100 itens, 84 nas últimas 10 h",
-  "Folha Poder": "ok: 100 itens, 2 nas últimas 10 h",
+  "ge": "ok: 100 itens, 86 nas últimas 10 h",
+  "Folha Poder": "ok: 100 itens, 3 nas últimas 10 h",
   "Folha Mercado": "ok: 100 itens, 3 nas últimas 10 h",
-  "Folha Cotidiano": "ok: 100 itens, 7 nas últimas 10 h",
+  "Folha Cotidiano": "ok: 100 itens, 8 nas últimas 10 h",
   "Folha Mundo": "ok: 100 itens, 9 nas últimas 10 h",
   "Folha Educação": "ok: 100 itens, 0 nas últimas 10 h",
   "Folha Esporte": "ok: 100 itens, 0 nas últimas 10 h",
@@ -1739,10 +1833,10 @@
   "Estadão Economia": "ok: 20 itens, 1 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 1 nas últimas 10 h",
   "Estadão Internacional": "ok: 20 itens, 12 nas últimas 10 h",
-  "O Globo": "ok: 100 itens, 88 nas últimas 10 h",
-  "Valor Econômico": "ok: 100 itens, 25 nas últimas 10 h",
+  "O Globo": "ok: 100 itens, 89 nas últimas 10 h",
+  "Valor Econômico": "ok: 100 itens, 27 nas últimas 10 h",
   "Exame": "ok: 25 itens, 25 nas últimas 10 h",
-  "Veja": "ok: 20 itens, 19 nas últimas 10 h",
+  "Veja": "ok: 20 itens, 20 nas últimas 10 h",
   "Nexo": "ok: 20 itens, 1 nas últimas 10 h",
   "DW Brasil": "ok: 54 itens, 2 nas últimas 10 h",
   "Gazeta do Povo República": "ok: 24 itens, 3 nas últimas 10 h",
@@ -1752,6 +1846,6 @@
   "O Antagonista": "ok: 15 itens, 15 nas últimas 10 h",
   "CartaCapital": "ok: 20 itens, 10 nas últimas 10 h",
   "Brasil de Fato": "falhou: ParseError('junk after document element: line 5098, column 3')",
-  "ICL Notícias": "ok: 10 itens, 8 nas últimas 10 h"
+  "ICL Notícias": "ok: 10 itens, 9 nas últimas 10 h"
  }
 }
