@@ -1,19 +1,19 @@
 {
- "gerado": "2027-01-02T08:24-03:00",
+ "gerado": "2027-01-02T08:35-03:00",
  "desde": "2027-01-02T06:42-03:00",
  "feed_atualizado_em": "2027-01-02T07:13:00-03:00",
  "resumo": {
-  "manchetes": 122,
-  "assuntos_novos_relevantes": 2,
-  "assuntos_novos": 94,
-  "pautas_com_novidade": 8,
+  "manchetes": 116,
+  "assuntos_novos_relevantes": 1,
+  "assuntos_novos": 88,
+  "pautas_com_novidade": 7,
   "pautas_com_novidade_3_fontes": 1,
-  "pautas_com_relatos": 9,
-  "acionar_itens": 1,
-  "ja_avaliados": 0
+  "pautas_com_relatos": 7,
+  "acionar_itens": 2,
+  "ja_avaliados": 1
  },
  "acionar": true,
- "acionar_motivo": "pauta trump-159-locais-ira-rejeita-acordo: 4 veículos em 90 min depois da última atualização",
+ "acionar_motivo": "pauta trump-159-locais-ira-rejeita-acordo: 4 veículos em 90 min depois da última atualização; pauta principal embaixadas-eua-iraque-arabia-saudita-drones sem atualização há 3.1 h e 3 veículos com relatos novos",
  "acionar_itens": [
   {
    "tipo": "pauta",
@@ -45,27 +45,71 @@
      "lide": "Entre os alvos, estão regiões da capital Teerã e cidades como Isfahan, Bushehr, Hamadan e Kermanshah"
     }
    ]
+  },
+  {
+   "tipo": "pauta",
+   "pid": "embaixadas-eua-iraque-arabia-saudita-drones",
+   "titulo": "Embaixada dos EUA na Arábia Saudita é atingida por drones em meio à ofensiva contra o Irã",
+   "n_fontes": 3,
+   "motivo": "pauta principal embaixadas-eua-iraque-arabia-saudita-drones sem atualização há 3.1 h e 3 veículos com relatos novos",
+   "acao": "atualiza: embaixadas-eua-iraque-arabia-saudita-drones",
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Embaixada dos EUA na Arábia Saudita é atingida por drones em meio à ofensiva contra o Irã",
+     "url": "https://exame.com/mundo/embaixada-dos-eua-na-arabia-saudita-e-atinginda-por-drones-em-meio-a-ofensiva-contra-o-ira/",
+     "hora": "02/01 08h19"
+    },
+    {
+     "veiculo": "Revista Oeste",
+     "titulo": "Embaixadas dos EUA no Iraque e na Arábia Saudita são alvos de drones",
+     "url": "https://revistaoeste.com/mundo/embaixadas-dos-eua-no-iraque-e-na-arabia-saudita-sao-alvos-de-drones/",
+     "hora": "02/01 07h05",
+     "lide": "Washington e Israel retomaram ofensiva contra o Irã na sexta-feira 1º"
+    },
+    {
+     "veiculo": "Estadão Internacional",
+     "titulo": "Embaixadas dos EUA no Iraque e Arábia Saudita são atingidas por drones após onda de ataques ao Irã",
+     "url": "https://www.estadao.com.br/internacional/embaixadas-eua-arabia-saudita-iraque-ataques-npr/",
+     "hora": "02/01 05h30",
+     "lide": "Ataques aconteceram neste sábado, 2, após EUA e Israel lançarem uma nova ofensiva contra os iranianos"
+    }
+   ]
   }
  ],
  "regra": "acionar = (a) assunto novo ou pauta com 3+ veículos em 90 min (peso por seção: Política/Economia 3, Brasil/Mundo 4, Educação 5, Esportes 6; sem lixo), (b) pauta principal parada há 3 h+ com relatos novos de 2+ veículos, ou (c) dado oficial novo (oficiais.json); itens que uma rodada já viu só voltam se ganharem 2+ veículos ou se a pauta for atualizada depois; assunto que já é breve também aciona (18/11). Cada item traz acao: 'atualiza: <pid>' (update_add) ou 'nova' (add_pauta), nunca breve",
  "novos": [
   {
-   "assunto": "Ex-ministro iraniano ligado a pesquisas sobre armas nucleares morre em ataque",
+   "assunto": "Irã diz que líder supremo está vivo; Israel e EUA afirmam que o tinham como alvo",
    "secao": "mundo",
-   "n_fontes": 3,
+   "n_fontes": 5,
    "fontes": [
     "antag",
+    "folha",
     "g1",
-    "oeste"
+    "met",
+    "p360"
    ],
-   "ja_e_breve": false,
+   "ja_e_breve": true,
    "relevante": true,
    "manchetes": [
     {
-     "veiculo": "Revista Oeste",
-     "titulo": "Ex-ministro iraniano ligado a pesquisas sobre armas nucleares morre em ataque",
-     "url": "https://revistaoeste.com/mundo/ex-ministro-iraniano-ligado-a-pesquisas-sobre-armas-nucleares-morre-em-ataque/",
-     "hora": "02/01 07h22"
+     "veiculo": "Folha Mundo",
+     "titulo": "Irã diz que líder supremo está vivo; Israel e EUA afirmam que o tinham como alvo",
+     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2027/01/ira-diz-que-lider-supremo-esta-vivo-israel-e-eua-afirmam-que-o-tinha-como-alvo.shtml",
+     "hora": "02/01 08h07"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Quem são os líderes iranianos mortos em ataque dos EUA e de Israel",
+     "url": "https://g1.globo.com/mundo/noticia/2027/01/02/quem-sao-os-lideres-iranianos-mortos-em-ataque-dos-eua-e-de-israel.ghtml",
+     "hora": "02/01 08h06"
+    },
+    {
+     "veiculo": "Metrópoles",
+     "titulo": "Após Trump levantar hipótese de morte, Irã diz que líder supremo está vivo",
+     "url": "https://www.metropoles.com/mundo/apos-trump-sugerir-chance-de-morte-ira-diz-que-lider-supremo-esta-vivo",
+     "hora": "02/01 07h46"
     },
     {
      "veiculo": "g1",
@@ -74,32 +118,10 @@
      "hora": "02/01 07h17"
     },
     {
-     "veiculo": "O Antagonista",
-     "titulo": "Cientista nuclear iraniano é morto em ataque dos EUA e de Israel",
-     "url": "https://oantagonista.com.br/mundo/cientista-nuclear-iraniano-e-morto-em-ataque-dos-eua-e-de-israel/",
-     "hora": "02/01 07h01"
-    }
-   ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2027-01-02T07:22-03:00"
-  },
-  {
-   "assunto": "Trump diz que 159 locais foram atingidos no Irã e divulga mapa da ofensiva",
-   "secao": "mundo",
-   "n_fontes": 3,
-   "fontes": [
-    "cnn",
-    "folha",
-    "jp"
-   ],
-   "ja_e_breve": false,
-   "relevante": true,
-   "manchetes": [
-    {
-     "veiculo": "Folha Mundo",
-     "titulo": "Trump diz que 159 locais foram atingidos no Irã e divulga mapa da ofensiva",
-     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2027/01/trump-diz-que-159-locais-foram-atingidos-no-ira-e-divulga-mapa-da-ofensiva.shtml",
-     "hora": "02/01 08h18"
+     "veiculo": "Jovem Pan",
+     "titulo": "Ministro do Irã diz que líder supremo sobreviveu a ataques; jornal de Israel afirma que ele morreu",
+     "url": "https://jovempan.com.br/mundo/lider-supremo-ira-ataques-estados-unidos-israel/",
+     "hora": "02/01 07h50"
     },
     {
      "veiculo": "Jovem Pan",
@@ -114,9 +136,9 @@
      "hora": "02/01 06h48"
     }
    ],
-   "n_fontes_90min": 3,
-   "ultima_iso": "2027-01-02T08:18-03:00",
-   "pid_provavel": "trump-159-locais-ira-rejeita-acordo"
+   "n_fontes_90min": 5,
+   "ultima_iso": "2027-01-02T08:07-03:00",
+   "pid_provavel": "trump-avalia-nova-rodada-ataques-ira"
   },
   {
    "assunto": "Manifestante joga tinta vermelha no quadro 'A Noite Estrelada', de Van Gogh, em Nova York",
@@ -146,6 +168,34 @@
    "ultima_iso": "2027-01-02T07:49-03:00"
   },
   {
+   "assunto": "Trump diz que 159 locais foram atingidos no Irã e divulga mapa da ofensiva",
+   "secao": "mundo",
+   "n_fontes": 2,
+   "fontes": [
+    "folha",
+    "g1"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Folha Mundo",
+     "titulo": "Trump diz que 159 locais foram atingidos no Irã e divulga mapa da ofensiva",
+     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2027/01/trump-diz-que-159-locais-foram-atingidos-no-ira-e-divulga-mapa-da-ofensiva.shtml",
+     "hora": "02/01 08h18"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Ofensiva de Trump contra o Irã expõe fragilidade política do presidente diante da perda do Congresso, dizem especialistas",
+     "url": "https://g1.globo.com/mundo/noticia/2027/01/02/ofensiva-de-trump-contra-o-ira-expoe-fragilidade-politica-do-presidente-diante-da-perda-de-controle-do-congresso-dizem-especialistas.ghtml",
+     "hora": "02/01 07h19"
+    }
+   ],
+   "n_fontes_90min": 2,
+   "ultima_iso": "2027-01-02T08:18-03:00",
+   "pid_provavel": "trump-159-locais-ira-rejeita-acordo"
+  },
+  {
    "assunto": "'Brasil gasta muito mais com beleza do que o PIB sugeriria', diz presidente da Unilever",
    "secao": "economia",
    "n_fontes": 1,
@@ -165,26 +215,6 @@
    "n_fontes_90min": 0,
    "ultima_iso": "2027-01-02T07:00-03:00",
    "lixo": true
-  },
-  {
-   "assunto": "'Geração livre do fumo': Reino Unido proíbe venda de cigarro para menores de 18 anos; entenda",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": true,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "'Geração livre do fumo': Reino Unido proíbe venda de cigarro para menores de 18 anos; entenda",
-     "url": "https://oglobo.globo.com/saude/noticia/2027/01/02/geracao-livre-do-fumo-reino-unido-proibe-venda-de-cigarro-para-menores-de-18-anos-entenda.ghtml",
-     "hora": "02/01 07h53"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T07:53-03:00"
   },
   {
    "assunto": "'Ouvi barulho de algo quebrando', conta neurocirurgiã atingida durante desabamento em festa de réveillon em Salvador",
@@ -227,6 +257,26 @@
    "ultima_iso": "2027-01-02T06:57-03:00"
   },
   {
+   "assunto": "Afundaram 36 tubos de 4.500 toneladas no leito de um rio da Argentina, e por dentro deles passam carros e caminhões há 57 anos",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "antag"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "O Antagonista",
+     "titulo": "Afundaram 36 tubos de 4.500 toneladas no leito de um rio da Argentina, e por dentro deles passam carros e caminhões há 57 anos",
+     "url": "https://oantagonista.com.br/ladooa/entretenimento/afundaram-36-tubos-de-4-500-toneladas-no-leito-de-um-rio-da-argentina-e-por-dentro-deles-passam-carros-e-caminhoes-ha-57-anos/",
+     "hora": "02/01 08h23"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-02T08:23-03:00"
+  },
+  {
    "assunto": "Agropecuarista diz que achava que mãe era bem cuidada em instituição onde idosos foram encontrados amarrados a camas: 'Revoltante’",
    "secao": null,
    "n_fontes": 1,
@@ -267,26 +317,6 @@
    "ultima_iso": "2027-01-02T06:58-03:00"
   },
   {
-   "assunto": "Aline Fanju fala do diagnóstico de mieloma múltiplo, da preparação para transplante e do apoio da família",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Aline Fanju fala do diagnóstico de mieloma múltiplo, da preparação para transplante e do apoio da família",
-     "url": "https://oglobo.globo.com/play/entrevistas/noticia/2027/01/02/aline-fanju-fala-do-diagnostico-de-mieloma-multiplo-da-preparacao-para-transplante-e-do-apoio-da-familia.ghtml",
-     "hora": "02/01 06h55"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T06:55-03:00"
-  },
-  {
    "assunto": "Allianz: susto do mercado com as eleições limita potencial de recuperação do real",
    "secao": "economia",
    "n_fontes": 1,
@@ -320,11 +350,11 @@
      "veiculo": "ge",
      "titulo": "América-SP x Athletic Club - Copa São Paulo de Futebol Júnior 2027 - Ao vivo - globoesporte.com",
      "url": "https://ge.globo.com/mg/zona-da-mata-centro-oeste/futebol/copa-sp-de-futebol-junior/jogo/02-01-2027/america-sp-athletic-club.ghtml",
-     "hora": "02/01 08h18"
+     "hora": "02/01 08h34"
     }
    ],
    "n_fontes_90min": 0,
-   "ultima_iso": "2027-01-02T08:18-03:00",
+   "ultima_iso": "2027-01-02T08:34-03:00",
    "lixo": true
   },
   {
@@ -348,26 +378,6 @@
    "ultima_iso": "2027-01-02T08:00-03:00"
   },
   {
-   "assunto": "Após Trump levantar hipótese de morte, Irã diz que líder supremo está vivo",
-   "secao": "mundo",
-   "n_fontes": 1,
-   "fontes": [
-    "met"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "Metrópoles",
-     "titulo": "Após Trump levantar hipótese de morte, Irã diz que líder supremo está vivo",
-     "url": "https://www.metropoles.com/mundo/apos-trump-sugerir-chance-de-morte-ira-diz-que-lider-supremo-esta-vivo",
-     "hora": "02/01 07h46"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T07:46-03:00"
-  },
-  {
    "assunto": "Assista aos telejornais da TV Bahia",
    "secao": "esportes",
    "n_fontes": 1,
@@ -389,24 +399,24 @@
    "lixo": true
   },
   {
-   "assunto": "Brasil amplia mercados para o agro na África e na América Central",
-   "secao": "mundo",
+   "assunto": "Bancos redirecionam gastos de tecnologia para segurança cibernética",
+   "secao": "economia",
    "n_fontes": 1,
    "fontes": [
-    "p360"
+    "im"
    ],
    "ja_e_breve": false,
    "relevante": false,
    "manchetes": [
     {
-     "veiculo": "Poder360",
-     "titulo": "Brasil amplia mercados para o agro na África e na América Central",
-     "url": "https://www.poder360.com.br/poder-economia/brasil-amplia-mercados-para-o-agro-na-africa-e-na-america-central/",
-     "hora": "02/01 06h45"
+     "veiculo": "InfoMoney",
+     "titulo": "Bancos redirecionam gastos de tecnologia para segurança cibernética",
+     "url": "https://www.infomoney.com.br/business/bancos-redirecionam-gastos-de-tecnologia-para-seguranca-cibernetica/",
+     "hora": "02/01 08h30"
     }
    ],
    "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T06:45-03:00"
+   "ultima_iso": "2027-01-02T08:30-03:00"
   },
   {
    "assunto": "Brighton x Manchester United: saiba onde assistir ao jogo da Premier League",
@@ -428,26 +438,6 @@
    "n_fontes_90min": 0,
    "ultima_iso": "2027-01-02T07:22-03:00",
    "lixo": true
-  },
-  {
-   "assunto": "Caso Julieta Hernández: família processa Amazonas e pede R$ 2 milhões por falhas na investigação",
-   "secao": null,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "ja_e_breve": false,
-   "relevante": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Caso Julieta Hernández: família processa Amazonas e pede R$ 2 milhões por falhas na investigação",
-     "url": "https://oglobo.globo.com/blogs/lauro-jardim/post/2027/01/caso-julieta-hernandez-familia-processa-amazonas-e-pede-r-2-milhoes-por-falhas-na-investigacao.ghtml",
-     "hora": "02/01 07h21"
-    }
-   ],
-   "n_fontes_90min": 1,
-   "ultima_iso": "2027-01-02T07:21-03:00"
   },
   {
    "assunto": "Casos de síndrome respiratória aguda grave por covid aumentam",
@@ -688,30 +678,70 @@
    ],
    "n_fontes_90min": 1,
    "ultima_iso": "2027-01-02T07:03-03:00"
+  },
+  {
+   "assunto": "Ele comprou lojas da Chiquinho Sorvetes na pandemia. Hoje, comanda operação de R$ 11 milhões",
+   "secao": "brasil",
+   "n_fontes": 1,
+   "fontes": [
+    "ex"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "Exame",
+     "titulo": "Ele comprou lojas da Chiquinho Sorvetes na pandemia. Hoje, comanda operação de R$ 11 milhões",
+     "url": "https://exame.com/negocios/ele-comprou-lojas-da-chiquinho-sorvetes-na-pandemia-hoje-comanda-operacao-de-r-11-milhoes-2/",
+     "hora": "02/01 07h07"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-02T07:07-03:00"
+  },
+  {
+   "assunto": "Eleição na França coloca orçamento europeu e acordo com Mercosul em debate",
+   "secao": "mundo",
+   "n_fontes": 1,
+   "fontes": [
+    "im"
+   ],
+   "ja_e_breve": false,
+   "relevante": false,
+   "manchetes": [
+    {
+     "veiculo": "InfoMoney",
+     "titulo": "Eleição na França coloca orçamento europeu e acordo com Mercosul em debate",
+     "url": "https://www.infomoney.com.br/mundo/eleicao-na-franca-coloca-orcamento-europeu-e-acordo-com-mercosul-em-debate/",
+     "hora": "02/01 07h00"
+    }
+   ],
+   "n_fontes_90min": 1,
+   "ultima_iso": "2027-01-02T07:00-03:00"
   }
  ],
  "em_pautas": {
   "trump-avalia-nova-rodada-ataques-ira": {
    "secao": "mundo",
-   "n_fontes": 10,
+   "n_fontes": 6,
    "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Países relatam mortes após retomada de ataques de EUA e Israel contra o Irã",
+     "url": "https://g1.globo.com/mundo/noticia/2027/01/02/paises-relatam-mortes-apos-retomada-de-ataques-de-eua-e-israel-contra-o-ira.ghtml",
+     "hora": "02/01 08h30"
+    },
+    {
+     "veiculo": "g1",
+     "titulo": "Nova ofensiva de EUA e Israel contra o Irã reacende temor de petróleo a US$ 100",
+     "url": "https://g1.globo.com/economia/noticia/2027/01/02/nova-ofensiva-de-eua-e-israel-contra-o-ira-reacende-temor-de-petroleo-a-us-100.ghtml",
+     "hora": "02/01 08h25"
+    },
     {
      "veiculo": "CNN Brasil",
      "titulo": "Embaixadas do Brasil vão se reunir para discutir ataques dos EUA e Israel ao Irã",
      "url": "https://www.cnnbrasil.com.br/politica/embaixadas-do-brasil-vao-se-reunir-para-discutir-ataques-dos-eua-e-israel-ao-ira/",
      "hora": "02/01 08h07"
-    },
-    {
-     "veiculo": "Folha Mundo",
-     "titulo": "Irã diz que líder supremo está vivo; Israel e EUA afirmam que o tinham como alvo",
-     "url": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2027/01/ira-diz-que-lider-supremo-esta-vivo-israel-e-eua-afirmam-que-o-tinha-como-alvo.shtml",
-     "hora": "02/01 08h07"
-    },
-    {
-     "veiculo": "Jovem Pan",
-     "titulo": "Ministro do Irã diz que líder supremo sobreviveu a ataques; jornal de Israel afirma que ele morreu",
-     "url": "https://jovempan.com.br/mundo/lider-supremo-ira-ataques-estados-unidos-israel/",
-     "hora": "02/01 07h50"
     },
     {
      "veiculo": "g1",
@@ -727,7 +757,7 @@
    "manchetes": [
     {
      "veiculo": "Exame",
-     "titulo": "Embaixada dos EUA na Arábia Saudita é atinginda por drones em meio à ofensiva contra o Irã",
+     "titulo": "Embaixada dos EUA na Arábia Saudita é atingida por drones em meio à ofensiva contra o Irã",
      "url": "https://exame.com/mundo/embaixada-dos-eua-na-arabia-saudita-e-atinginda-por-drones-em-meio-a-ofensiva-contra-o-ira/",
      "hora": "02/01 08h19"
     },
@@ -784,24 +814,6 @@
      "titulo": "EUA dizem que Cuba depende da China para desenvolver drones",
      "url": "https://www.poder360.com.br/poder-internacional/eua-dizem-que-cuba-depende-da-china-para-desenvolver-drones/",
      "hora": "02/01 07h43"
-    }
-   ]
-  },
-  "rio-calor-nivel-4-natal": {
-   "secao": "brasil",
-   "n_fontes": 2,
-   "manchetes": [
-    {
-     "veiculo": "g1",
-     "titulo": "Três dias após tempestade com duas mortes, mais de 80 mil imóveis seguem sem luz no RS",
-     "url": "https://g1.globo.com/rs/rio-grande-do-sul/noticia/2027/01/02/temporais-rio-grande-sul-falta-energia-mortes-rs.ghtml",
-     "hora": "02/01 07h54"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "Apagão no Rio: cidade ainda tem mais de 30 mil imóveis sem luz; mais um bueiro explode em Copacabana",
-     "url": "https://oglobo.globo.com/rio/noticia/2027/01/02/apagao-no-rio-cidade-ainda-tem-mais-de-30-mil-imoveis-sem-luz-mais-um-bueiro-explode-em-copacabana.ghtml",
-     "hora": "02/01 07h51"
     }
    ]
   },
@@ -841,7 +853,7 @@
    "ultima": "02/01 08h00",
    "ultima_iso": "2027-01-02T08:00-03:00",
    "pauta_atualizada_em": "2027-01-01T18:50-03:00",
-   "horas_sem_atualizar": 13.6,
+   "horas_sem_atualizar": 13.8,
    "principal": true,
    "manchetes": [
     {
@@ -862,7 +874,7 @@
    "ultima": "02/01 07h43",
    "ultima_iso": "2027-01-02T07:43-03:00",
    "pauta_atualizada_em": "2027-01-01T21:48-03:00",
-   "horas_sem_atualizar": 10.6,
+   "horas_sem_atualizar": 10.8,
    "principal": true,
    "manchetes": [
     {
@@ -873,73 +885,30 @@
     }
    ]
   },
-  "rio-calor-nivel-4-natal": {
-   "n": 1,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "02/01 07h51",
-   "ultima_iso": "2027-01-02T07:51-03:00",
-   "pauta_atualizada_em": "2027-01-01T06:52-03:00",
-   "horas_sem_atualizar": 25.5,
-   "principal": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Apagão no Rio: cidade ainda tem mais de 30 mil imóveis sem luz; mais um bueiro explode em Copacabana",
-     "url": "https://oglobo.globo.com/rio/noticia/2027/01/02/apagao-no-rio-cidade-ainda-tem-mais-de-30-mil-imoveis-sem-luz-mais-um-bueiro-explode-em-copacabana.ghtml",
-     "hora": "02/01 07h51"
-    }
-   ]
-  },
   "trump-avalia-nova-rodada-ataques-ira": {
    "n": 2,
-   "n_fontes": 2,
+   "n_fontes": 1,
    "fontes": [
-    "g1",
-    "oglobo"
+    "g1"
    ],
-   "n_fontes_90min": 2,
-   "ultima": "02/01 07h33",
-   "ultima_iso": "2027-01-02T07:33-03:00",
+   "n_fontes_90min": 1,
+   "ultima": "02/01 08h30",
+   "ultima_iso": "2027-01-02T08:30-03:00",
    "pauta_atualizada_em": "2027-01-02T06:42-03:00",
-   "horas_sem_atualizar": 1.7,
+   "horas_sem_atualizar": 1.9,
    "principal": true,
    "manchetes": [
+    {
+     "veiculo": "g1",
+     "titulo": "Países relatam mortes após retomada de ataques de EUA e Israel contra o Irã",
+     "url": "https://g1.globo.com/mundo/noticia/2027/01/02/paises-relatam-mortes-apos-retomada-de-ataques-de-eua-e-israel-contra-o-ira.ghtml",
+     "hora": "02/01 08h30"
+    },
     {
      "veiculo": "g1",
      "titulo": "SIGA: EUA e Israel retomam ataques de larga escala contra o Irã",
      "url": "https://g1.globo.com/mundo/ao-vivo/eua-ataque-ira.ghtml",
      "hora": "02/01 07h33"
-    },
-    {
-     "veiculo": "O Globo",
-     "titulo": "China condena ofensiva e Alemanha convoca conselho de segurança; veja reações aos ataques dos EUA e de Israel contra o Irã",
-     "url": "https://oglobo.globo.com/mundo/noticia/2027/01/02/china-condena-ofensiva-e-alemanha-convoca-conselho-de-seguranca-veja-reacoes-aos-ataques-dos-eua-e-de-israel-contra-o-ira.ghtml",
-     "hora": "02/01 06h42"
-    }
-   ]
-  },
-  "lula-veta-ldo-regra-congresso-judiciario-meta-fiscal": {
-   "n": 1,
-   "n_fontes": 1,
-   "fontes": [
-    "oglobo"
-   ],
-   "n_fontes_90min": 1,
-   "ultima": "02/01 03h30",
-   "ultima_iso": "2027-01-02T03:30-03:00",
-   "pauta_atualizada_em": "2027-01-01T14:42-03:00",
-   "horas_sem_atualizar": 17.7,
-   "principal": false,
-   "manchetes": [
-    {
-     "veiculo": "O Globo",
-     "titulo": "Lula veta regra que poupava Congresso e Judiciário de cortes para cumprir meta fiscal; veja outras medidas",
-     "url": "https://oglobo.globo.com/politica/noticia/2027/01/02/lula-veta-regra-que-poupava-congresso-e-judiciario-de-cortes-para-cumprir-meta-fiscal-veja-outras-medidas.ghtml",
-     "hora": "02/01 03h30"
     }
    ]
   },
@@ -954,7 +923,7 @@
    "ultima": "02/01 08h24",
    "ultima_iso": "2027-01-02T08:24-03:00",
    "pauta_atualizada_em": "2027-01-01T23:47-03:00",
-   "horas_sem_atualizar": 8.6,
+   "horas_sem_atualizar": 8.8,
    "principal": false,
    "manchetes": [
     {
@@ -983,12 +952,12 @@
    "ultima": "02/01 08h19",
    "ultima_iso": "2027-01-02T08:19-03:00",
    "pauta_atualizada_em": "2027-01-02T05:30-03:00",
-   "horas_sem_atualizar": 2.9,
+   "horas_sem_atualizar": 3.1,
    "principal": true,
    "manchetes": [
     {
      "veiculo": "Exame",
-     "titulo": "Embaixada dos EUA na Arábia Saudita é atinginda por drones em meio à ofensiva contra o Irã",
+     "titulo": "Embaixada dos EUA na Arábia Saudita é atingida por drones em meio à ofensiva contra o Irã",
      "url": "https://exame.com/mundo/embaixada-dos-eua-na-arabia-saudita-e-atinginda-por-drones-em-meio-a-ofensiva-contra-o-ira/",
      "hora": "02/01 08h19"
     },
@@ -1019,7 +988,7 @@
    "ultima": "02/01 07h27",
    "ultima_iso": "2027-01-02T07:27-03:00",
    "pauta_atualizada_em": "2027-01-02T06:32-03:00",
-   "horas_sem_atualizar": 1.9,
+   "horas_sem_atualizar": 2.1,
    "principal": true,
    "manchetes": [
     {
@@ -1059,7 +1028,7 @@
    "ultima": "02/01 08h00",
    "ultima_iso": "2027-01-02T08:00-03:00",
    "pauta_atualizada_em": "2027-01-02T05:00-03:00",
-   "horas_sem_atualizar": 3.4,
+   "horas_sem_atualizar": 3.6,
    "principal": false,
    "manchetes": [
     {
@@ -1359,31 +1328,6 @@
  "breves_faltam": 0,
  "breves_sugeridas": [
   {
-   "assunto": "Ex-ministro iraniano ligado a pesquisas sobre armas nucleares morre em ataque",
-   "secao": "mundo",
-   "n_fontes": 3,
-   "manchetes": [
-    {
-     "veiculo": "Revista Oeste",
-     "titulo": "Ex-ministro iraniano ligado a pesquisas sobre armas nucleares morre em ataque",
-     "url": "https://revistaoeste.com/mundo/ex-ministro-iraniano-ligado-a-pesquisas-sobre-armas-nucleares-morre-em-ataque/",
-     "hora": "02/01 07h22"
-    },
-    {
-     "veiculo": "g1",
-     "titulo": "Ministro iraniano diz que líder supremo do país está vivo; Mojtaba Khamenei foi alvo de ataque dos EUA",
-     "url": "https://g1.globo.com/mundo/noticia/2027/01/02/ira-afirma-que-lider-supremo-esta-vivo.ghtml",
-     "hora": "02/01 07h17"
-    },
-    {
-     "veiculo": "O Antagonista",
-     "titulo": "Cientista nuclear iraniano é morto em ataque dos EUA e de Israel",
-     "url": "https://oantagonista.com.br/mundo/cientista-nuclear-iraniano-e-morto-em-ataque-dos-eua-e-de-israel/",
-     "hora": "02/01 07h01"
-    }
-   ]
-  },
-  {
    "assunto": "Manifestante joga tinta vermelha no quadro 'A Noite Estrelada', de Van Gogh, em Nova York",
    "secao": "mundo",
    "n_fontes": 2,
@@ -1406,13 +1350,13 @@
  "ultima_rodada": "2027-01-02T07:13-03:00",
  "fontes": {
   "Poder360": "ok: 10 itens, 10 nas últimas 10 h",
-  "CNN Brasil": "ok: 60 itens, 46 nas últimas 10 h",
+  "CNN Brasil": "ok: 60 itens, 44 nas últimas 10 h",
   "Agência Brasil": "ok: 10 itens, 0 nas últimas 10 h",
   "Metrópoles": "ok: 20 itens, 20 nas últimas 10 h",
   "g1": "ok: 100 itens, 100 nas últimas 10 h",
   "g1 Política": "ok: 100 itens, 2 nas últimas 10 h",
-  "g1 Economia": "ok: 100 itens, 3 nas últimas 10 h",
-  "g1 Mundo": "ok: 100 itens, 15 nas últimas 10 h",
+  "g1 Economia": "ok: 100 itens, 4 nas últimas 10 h",
+  "g1 Mundo": "ok: 100 itens, 17 nas últimas 10 h",
   "g1 Educação": "ok: 100 itens, 1 nas últimas 10 h",
   "ge": "ok: 100 itens, 45 nas últimas 10 h",
   "Folha Poder": "ok: 100 itens, 3 nas últimas 10 h",
@@ -1428,8 +1372,8 @@
   "Estadão Política": "ok: 20 itens, 2 nas últimas 10 h",
   "Estadão Economia": "ok: 20 itens, 1 nas últimas 10 h",
   "Estadão Brasil": "ok: 20 itens, 1 nas últimas 10 h",
-  "Estadão Internacional": "ok: 20 itens, 8 nas últimas 10 h",
-  "O Globo": "ok: 100 itens, 78 nas últimas 10 h",
+  "Estadão Internacional": "ok: 20 itens, 7 nas últimas 10 h",
+  "O Globo": "falhou: ParseError('not well-formed (invalid token): line 1, column 0')",
   "Valor Econômico": "ok: 100 itens, 9 nas últimas 10 h",
   "Exame": "ok: 25 itens, 11 nas últimas 10 h",
   "Veja": "ok: 20 itens, 9 nas últimas 10 h",
